@@ -1,0 +1,67 @@
+{
+  "sha256": "cb4b60fca53bc26ae2543d6bebd5edfa5d51a2fe82db4fe567af2eddc094b926",
+  "reference": "dd58245f9",
+  "passed": 220,
+  "cases": 221,
+  "complete": true,
+  "suites": [
+    {
+      "name": "basket",
+      "passed": 83,
+      "cases": 83,
+      "complete": true,
+      "result": 0,
+      "failures": []
+    },
+    {
+      "name": "checkout",
+      "passed": 41,
+      "cases": 41,
+      "complete": true,
+      "result": 0,
+      "failures": []
+    },
+    {
+      "name": "checkout_holdout",
+      "passed": 7,
+      "cases": 7,
+      "complete": true,
+      "result": 0,
+      "failures": []
+    },
+    {
+      "name": "refusal_store",
+      "passed": 10,
+      "cases": 10,
+      "complete": true,
+      "result": 0,
+      "failures": []
+    },
+    {
+      "name": "refresh_correction",
+      "passed": 29,
+      "cases": 30,
+      "complete": true,
+      "result": 1,
+      "failures": [
+        "BAD price valid replacement above old subtotal {\"actual_checkouts\": [1500, 1600], \"bought\": {\"p-c00009\": 1}, \"calls\": [\"cart_show\", \"checkout refused\", \"p-c00001=0\", \"p-c00009=1\", \"checkout 1600\"], \"expected_checkouts\": [1500, 1600], \"holds\": [], \"outcome\": \"bought\", \"quote_reads_after_refusal\": []}"
+      ]
+    },
+    {
+      "name": "spending_correction",
+      "passed": 24,
+      "cases": 24,
+      "complete": true,
+      "result": 0,
+      "failures": []
+    },
+    {
+      "name": "review_correction",
+      "passed": 26,
+      "cases": 26,
+      "complete": true,
+      "result": 0,
+      "failures": []
+    }
+  ]
+}

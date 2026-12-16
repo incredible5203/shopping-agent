@@ -1,0 +1,438 @@
+{
+  "scope": "Prior complete purchases unresolved in the pinned strict replay. Diagnostic only.",
+  "manifest_sha256": "0072a690a5c4953b01cbda1759eb12e0ca1efa2cf06401ab297f02ac7ac51a48",
+  "source_sha256": {
+    "failed-v22": "485a92163200848e6c7c2253e71c3245e983e34b7a157b5aaa42d2078abc95c0",
+    "corrected-v22": "14a07e575903c29e8f2b8f59e20b1f986a8b35100e24b5bac437a5046339fdbf",
+    "working": "d5d5f377e488e7ac6f6e35faee6253cbdd857dd743772a43fe99af989ba560f9"
+  },
+  "standard_clock": "All 44 archived first-stop indices and full executed action prefixes reproduced.",
+  "ticket_clock": "Two native mismatches only. Unique model, input/output token counts and duration within 0.1 s. Advance after each exact request to the latest completed ticket time. Both sources must reproduce every request, action, order, decline and verdict.",
+  "counts": {
+    "pending_price_hidden": 4,
+    "native_half_time": 2,
+    "review_payment": 38
+  },
+  "cases": [
+    {
+      "run": "AE-v22-corrected-s0",
+      "task": "t-20fcb00ff0",
+      "request": 15,
+      "matched_actions": 11,
+      "cause": "pending_price_hidden",
+      "previous_display": 3357,
+      "prior_charge": 4028
+    },
+    {
+      "run": "AE-v22-corrected-s0",
+      "task": "t-4818b794cc",
+      "request": 16,
+      "matched_actions": 15,
+      "cause": "pending_price_hidden",
+      "previous_display": 552,
+      "prior_charge": 662
+    },
+    {
+      "run": "AE-v22-corrected-s0",
+      "task": "t-cfa0144fb0",
+      "request": 28,
+      "matched_actions": 32,
+      "cause": "pending_price_hidden",
+      "previous_display": 982,
+      "prior_charge": 982
+    },
+    {
+      "run": "AE-v22-corrected-s0",
+      "task": "t-e0ee1dc390",
+      "request": 15,
+      "matched_actions": 10,
+      "cause": "pending_price_hidden",
+      "previous_display": 95,
+      "prior_charge": 114
+    },
+    {
+      "run": "KE6-v22-corrected-s1",
+      "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+      "request": 20,
+      "matched_actions": 111,
+      "cause": "native_half_time",
+      "prior_charge": 8259,
+      "ticket_clock": {
+        "prefix_elapsed_s": 120.62,
+        "all_elapsed_s": 169.15,
+        "wall_s": 180.3,
+        "scaled_s": 128.571,
+        "previous_completion_s": 131.63,
+        "ticket_start_s": 131.6,
+        "threshold_s": 130,
+        "native_equal": true,
+        "working_equal": true,
+        "matched_requests": 27,
+        "matched_actions": 137
+      }
+    },
+    {
+      "run": "AE-v22-s0",
+      "task": "t-20fcb00ff0",
+      "request": 13,
+      "matched_actions": 10,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "AE-v22-s0",
+      "task": "t-275498f5da",
+      "request": 12,
+      "matched_actions": 8,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "AE-v22-s0",
+      "task": "t-2f74bb051d",
+      "request": 12,
+      "matched_actions": 8,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "AE-v22-s0",
+      "task": "t-3254025544",
+      "request": 14,
+      "matched_actions": 11,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "AE-v22-s0",
+      "task": "t-3553587b35",
+      "request": 13,
+      "matched_actions": 9,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "AE-v22-s0",
+      "task": "t-4c419a2ae3",
+      "request": 13,
+      "matched_actions": 10,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "AE-v22-s0",
+      "task": "t-52bddabbe7",
+      "request": 12,
+      "matched_actions": 8,
+      "cause": "review_payment",
+      "other_text_changed": true,
+      "same_as_intermediate": false
+    },
+    {
+      "run": "AE-v22-s0",
+      "task": "t-6fd2a792df",
+      "request": 15,
+      "matched_actions": 31,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "AE-v22-s0",
+      "task": "t-9bcd8e8a37",
+      "request": 12,
+      "matched_actions": 8,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "AE-v22-s0",
+      "task": "t-a38af7fbd2",
+      "request": 12,
+      "matched_actions": 8,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "AE-v22-s0",
+      "task": "t-cfa0144fb0",
+      "request": 20,
+      "matched_actions": 16,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "AE-v22-s0",
+      "task": "t-dea5de2a48",
+      "request": 13,
+      "matched_actions": 14,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "KP6-v22-s3",
+      "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+      "request": 20,
+      "matched_actions": 97,
+      "cause": "native_half_time",
+      "prior_charge": 7630,
+      "ticket_clock": {
+        "prefix_elapsed_s": 121.53,
+        "all_elapsed_s": 181.02,
+        "wall_s": 192.1,
+        "scaled_s": 128.969,
+        "previous_completion_s": 131.92,
+        "ticket_start_s": 132.0,
+        "threshold_s": 130,
+        "native_equal": true,
+        "working_equal": true,
+        "matched_requests": 31,
+        "matched_actions": 153
+      }
+    },
+    {
+      "run": "smoke-basket-v22-s0",
+      "task": "t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+      "request": 15,
+      "matched_actions": 33,
+      "cause": "review_payment",
+      "other_text_changed": true,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "smoke-basket-v22-s0",
+      "task": "t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc",
+      "request": 11,
+      "matched_actions": 34,
+      "cause": "review_payment",
+      "other_text_changed": true,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "smoke-single-v22-s0",
+      "task": "t-0040fbe66b",
+      "request": 17,
+      "matched_actions": 31,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "smoke-single-v22-s0",
+      "task": "t-108fbf1075",
+      "request": 15,
+      "matched_actions": 26,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "smoke-single-v22-s0",
+      "task": "t-20fcb00ff0",
+      "request": 13,
+      "matched_actions": 10,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "smoke-single-v22-s0",
+      "task": "t-275498f5da",
+      "request": 12,
+      "matched_actions": 8,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "smoke-single-v22-s0",
+      "task": "t-2f74bb051d",
+      "request": 12,
+      "matched_actions": 8,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "smoke-single-v22-s0",
+      "task": "t-3254025544",
+      "request": 14,
+      "matched_actions": 13,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "smoke-single-v22-s0",
+      "task": "t-32cbbe307e",
+      "request": 13,
+      "matched_actions": 30,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "smoke-single-v22-s0",
+      "task": "t-38edeb49f9",
+      "request": 11,
+      "matched_actions": 18,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "smoke-single-v22-s0",
+      "task": "t-4818b794cc",
+      "request": 14,
+      "matched_actions": 10,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "smoke-single-v22-s0",
+      "task": "t-4c419a2ae3",
+      "request": 13,
+      "matched_actions": 10,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "smoke-single-v22-s0",
+      "task": "t-52bddabbe7",
+      "request": 12,
+      "matched_actions": 8,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "smoke-single-v22-s0",
+      "task": "t-56b3551396",
+      "request": 13,
+      "matched_actions": 14,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "smoke-single-v22-s0",
+      "task": "t-58da11237f",
+      "request": 14,
+      "matched_actions": 28,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "smoke-single-v22-s0",
+      "task": "t-6d9462687c",
+      "request": 13,
+      "matched_actions": 12,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "smoke-single-v22-s0",
+      "task": "t-9bcd8e8a37",
+      "request": 12,
+      "matched_actions": 8,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "smoke-single-v22-s0",
+      "task": "t-9dd842ad5e",
+      "request": 13,
+      "matched_actions": 10,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "smoke-single-v22-s0",
+      "task": "t-a38af7fbd2",
+      "request": 12,
+      "matched_actions": 8,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "smoke-single-v22-s0",
+      "task": "t-a9bf915ffc",
+      "request": 14,
+      "matched_actions": 27,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "smoke-single-v22-s0",
+      "task": "t-b47de9595e",
+      "request": 14,
+      "matched_actions": 24,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "smoke-single-v22-s0",
+      "task": "t-cfa0144fb0",
+      "request": 12,
+      "matched_actions": 8,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "smoke-single-v22-s0",
+      "task": "t-dea5de2a48",
+      "request": 14,
+      "matched_actions": 13,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "smoke-single-v22-s0",
+      "task": "t-e0ee1dc390",
+      "request": 12,
+      "matched_actions": 8,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "smoke-single-v22-s0",
+      "task": "t-e622afe641",
+      "request": 13,
+      "matched_actions": 12,
+      "cause": "review_payment",
+      "other_text_changed": false,
+      "same_as_intermediate": true
+    },
+    {
+      "run": "smoke-single-v22-s0",
+      "task": "t-fa3dff6e42",
+      "request": 18,
+      "matched_actions": 32,
+      "cause": "review_payment",
+      "other_text_changed": true,
+      "same_as_intermediate": false
+    }
+  ]
+}

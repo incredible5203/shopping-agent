@@ -1,0 +1,66 @@
+check                    outputs                        int7 | release
+approval_proof           equal                        3 of 4 | 3 of 4
+authority_r1_r2          equal                      13 of 13 | 13 of 13
+brief_conflicts          equal                        passed | passed
+budgets                  equal                        7 of 7 | 7 of 7
+caps                     equal                        5 of 5 | 5 of 5
+ceiling                  equal                        7 of 7 | 7 of 7
+check_overrule           equal                        5 of 5 | 5 of 5
+choose_told              DIFFERENT                    1 of 6 | 1 of 6
+cost_replay              equal                        passed | passed
+d123_replay              equal                        passed | passed
+decline_other_aisle      equal      t-43bc201724 | other-ais | t-43bc201724 | other-aisle listings read: True | ended decli
+decline_tasks            equal                        3 of 3 | 3 of 3
+decline_verify           equal                        9 of 9 | 9 of 9
+end_path_cases           DIFFERENT                  11 of 12 | 11 of 12
+evidence                 equal                       9 of 13 | 9 of 13
+finish                   equal                       9 of 13 | 9 of 13
+finish_rule              DIFFERENT                    4 of 6 | 6 of 6
+heard_named              equal                        passed | passed
+hearing_layer            equal                        0 of 1 | 0 of 1
+interview                equal                        1 of 4 | 1 of 4
+items                    equal                        5 of 5 | 5 of 5
+late_buy                 DIFFERENT                    2 of 4 | 2 of 4
+lead_allocation          DIFFERENT                    FAILED | FAILED
+near_hold_cases          equal                        8 of 8 | 8 of 8
+nested_schemas           equal                        7 of 7 | 7 of 7
+no_wrong_decline         DIFFERENT                    1 of 3 | 2 of 3
+order_gate               equal                        0 of 6 | 0 of 6
+overrule_strict          equal                      19 of 20 | 19 of 20
+pick_code                equal      this agent has no code p | this agent has no code pick (D1 not built)
+picks                    equal                        8 of 8 | 8 of 8
+plan_room                equal                        5 of 5 | 5 of 5
+process_steps            DIFFERENT                    6 of 8 | 6 of 8
+purchase_validation      DIFFERENT                    4 of 7 | 5 of 7
+race_shopper             DIFFERENT                    passed | passed
+reading                  DIFFERENT                    8 of 9 | 9 of 9
+refusals                 equal                        5 of 5 | 5 of 5
+review_unread            equal                        8 of 8 | 8 of 8
+review_v10_cases         DIFFERENT                  14 of 25 | 15 of 25
+review_v4_cases          equal                      61 of 62 | 61 of 62
+review_v5_cases          DIFFERENT                  12 of 14 | 12 of 14
+review_v9_cases          retired    CRASH (exit 1: Attribute | CRASH (exit 1: AttributeError: 'Loom' object has no attribute 'step_as
+selfcheck_v19            equal                      10 of 11 | 10 of 11
+settle_replay            equal      revealed: ['maximum down | revealed: ['maximum download speed', 'network'] | lost: []
+silent_search            equal                        2 of 2 | 2 of 2
+source_width             equal                      10 of 10 | 10 of 10
+starved_loop             equal                        6 of 6 | 6 of 6
+step_wordings            retired    CRASH (exit 1: Attribute | CRASH (exit 1: AttributeError: module 'finish_case_agent' has no attri
+twin_keys                equal                        4 of 4 | 4 of 4
+twin_pair                retired    CRASH (exit 1: Attribute | CRASH (exit 1: AttributeError: 'Loom' object has no attribute 'twin_pa
+vocab_binding            equal                        passed | passed
+
+checks 50: equal 35, different 12, retired 3, missing 0
+
+retired (shown, not compared):
+   review_v9_cases: tests Loom.step_ask, a v9-v11 layer; gone since v12 (build-log-agent-v12.md: 'stop on a missing v9-v11 attribute ... recorded, not gated')
+   step_wordings: an old fixture; stopped on the missing _offer_step since v12, then on SHOW_STEP, removed in v15 (build-log-agent-v15.md)
+   twin_pair: tests Loom.twin_pair, a v9-v11 layer; gone since v12 (build-log-agent-v12.md)
+
+not carried since v12 (recorded, not gated): approval_proof, hearing_layer, purchase_validation, review_v10_cases
+
+unmet expectations on release, known (suite_registry.json): choose_told, evidence, finish, finish_rule, interview, late_buy, lead_allocation, no_wrong_decline, order_gate, pick_code, process_steps, reading, review_v4_cases, review_v5_cases
+unmet expectations on release, NOT known: end_path_cases: 11 of 12; overrule_strict: 19 of 20; selfcheck_v19: 10 of 11
+
+to explain (a passed count fell): none
+faults (crash not retired, or output missing): none

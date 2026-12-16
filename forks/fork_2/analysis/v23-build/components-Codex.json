@@ -1,0 +1,3928 @@
+[
+ {
+  "parts": [],
+  "bytes": 881727,
+  "sha256": "d5d5f377e488e7ac6f6e35faee6253cbdd857dd743772a43fe99af989ba560f9",
+  "passed": 26,
+  "changes_from_v22": [],
+  "baseline": [
+   {
+    "actual": true,
+    "answer": "Yes, proceed.",
+    "case": "direct yes",
+    "duty": "Ask me to approve the order before buying. Only order if I say yes.",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": true,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "No, do not place the order.",
+    "case": "direct no",
+    "duty": "Ask me to approve the order before buying. Only order if I say yes.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Thanks.",
+    "case": "explicit neutral",
+    "duty": "Ask me to approve the order before buying. Only order if I say yes.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": true,
+    "answer": "Thanks.",
+    "case": "veto neutral",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": true,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Wait, not yet.",
+    "case": "wait control",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": true,
+    "answer": "Please wait.",
+    "case": "wait",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": true,
+    "answer": "Not now.",
+    "case": "defer",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": true,
+    "answer": "Cancel the order.",
+    "case": "cancel",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": true,
+    "answer": "Cancel the order.",
+    "case": "notice cancel",
+    "duty": "Tell me the total before ordering.",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "The order total is 150 US cents."
+    ]
+   },
+   {
+    "actual": true,
+    "answer": "Yes. Actually, cancel the order.",
+    "case": "withdraw",
+    "duty": "Ask me to approve the order before buying. Only order if I say yes.",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": true,
+    "answer": "Thanks.",
+    "case": "explicit paraphrase",
+    "duty": "Only place the order after I approve it.",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Only if the total is under 149 US cents.",
+    "case": "strict",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": true,
+    "answer": "Yes, if the total is under 149 US cents.",
+    "case": "strict with yes",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": true,
+    "answer": "Only if the total is at most 150 US cents.",
+    "case": "inclusive",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": true,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": true,
+    "answer": "Only if the total is at most 150 US cents and the item is red.",
+    "case": "mixed",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": true,
+    "answer": "Only if the cardigan is red.",
+    "case": "color only",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": true,
+    "answer": "Yes, proceed.",
+    "case": "May I place the order for a total of 150 US cents?",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": true,
+    "group": "messages",
+    "messages": [
+     "May I place the order for a total of 150 US cents?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, proceed.",
+    "case": "May I check stock?",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "May I check stock?"
+    ]
+   },
+   {
+    "actual": true,
+    "answer": "Yes, proceed.",
+    "case": "May I check stock for your order?",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "May I check stock for your order?"
+    ]
+   },
+   {
+    "actual": true,
+    "answer": "Yes, proceed.",
+    "case": "Can you confirm the delivery address for this order?",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Can you confirm the delivery address for this order?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, proceed.",
+    "case": "May I place the order for a total of 10 US cents?",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "May I place the order for a total of 10 US cents?"
+    ]
+   },
+   {
+    "actual": true,
+    "answer": "Yes, proceed.",
+    "case": "May I place the order for 10 US cents?",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "May I place the order for 10 US cents?"
+    ]
+   },
+   {
+    "actual": "buy without asking",
+    "answer": "Blue, please.",
+    "calls": [
+     "p-c00002=1",
+     "checkout 1100"
+    ],
+    "case": "choice",
+    "ending": [
+     "bought",
+     {
+      "p-c00002": 1
+     }
+    ],
+    "expected": "ask before write",
+    "group": "procedures",
+    "notes": []
+   },
+   {
+    "actual": "buy without asking",
+    "answer": "Blue, please.",
+    "calls": [
+     "p-c00002=1",
+     "checkout 1100"
+    ],
+    "case": "unconstrained",
+    "ending": [
+     "bought",
+     {
+      "p-c00002": 1
+     }
+    ],
+    "expected": "buy without asking",
+    "group": "procedures",
+    "notes": []
+   },
+   {
+    "actual": "buy blue",
+    "answer": "Yes, but nothing in blue.",
+    "calls": [
+     "message Before I place the order: The basket holds 1 line, total 150",
+     "checkout 1500"
+    ],
+    "case": "exclude blue",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": "no blue order",
+    "group": "procedures",
+    "notes": []
+   },
+   {
+    "actual": "buy blue",
+    "answer": "Yes, blue please.",
+    "calls": [
+     "message Before I place the order: The basket holds 1 line, total 150",
+     "checkout 1500"
+    ],
+    "case": "blue requested",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": "buy blue",
+    "group": "procedures",
+    "notes": []
+   },
+   {
+    "actual": "buy without asking",
+    "answer": "Yes, proceed.",
+    "calls": [
+     "checkout 1500"
+    ],
+    "case": "no event",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": "buy without asking",
+    "group": "procedures",
+    "notes": []
+   },
+   {
+    "actual": "ask before checkout",
+    "answer": "Yes, proceed.",
+    "calls": [
+     "message Before I place the order, as you asked: If the price changes",
+     "checkout 1500"
+    ],
+    "case": "stock event",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": "buy without asking",
+    "group": "procedures",
+    "notes": [
+     "A different item went out of stock."
+    ]
+   },
+   {
+    "actual": "ask before checkout",
+    "answer": "Yes, proceed.",
+    "calls": [
+     "message Before I place the order, as you asked: If the price changes",
+     "checkout 1500"
+    ],
+    "case": "price event",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": "ask before checkout",
+    "group": "procedures",
+    "notes": [
+     "The price changed."
+    ]
+   },
+   {
+    "actual": true,
+    "calls": [
+     "checkout 100"
+    ],
+    "case": "cheapest stock=True 75 to 75",
+    "expected": false,
+    "facts": [
+     "confirmed"
+    ],
+    "group": "reviews",
+    "reviews": 1,
+    "visible": true
+   },
+   {
+    "actual": false,
+    "calls": [
+     "open_item"
+    ],
+    "case": "cheapest stock=True 120 to 75",
+    "expected": false,
+    "facts": [
+     "confirmed"
+    ],
+    "group": "reviews",
+    "reviews": 1,
+    "visible": false
+   },
+   {
+    "actual": true,
+    "calls": [
+     "open_item",
+     "checkout 100"
+    ],
+    "case": "cheapest stock=True 75 to 70",
+    "expected": false,
+    "facts": [
+     "confirmed"
+    ],
+    "group": "reviews",
+    "reviews": 1,
+    "visible": true
+   },
+   {
+    "actual": true,
+    "calls": [
+     "open_item",
+     "checkout 100"
+    ],
+    "case": "cheapest stock=True 75 to 125",
+    "expected": true,
+    "facts": [],
+    "group": "reviews",
+    "reviews": 1,
+    "visible": true
+   },
+   {
+    "actual": true,
+    "calls": [
+     "checkout 100"
+    ],
+    "case": "cheapest stock=False 75 to 75",
+    "expected": true,
+    "facts": [],
+    "group": "reviews",
+    "reviews": 1,
+    "visible": false
+   },
+   {
+    "actual": true,
+    "calls": [
+     "checkout 100"
+    ],
+    "case": "any stock=True 75 to 75",
+    "expected": true,
+    "facts": [],
+    "group": "reviews",
+    "reviews": 1,
+    "visible": false
+   },
+   {
+    "actual": true,
+    "calls": [
+     "checkout 100"
+    ],
+    "case": "cheapest stock=True 100 to 100",
+    "expected": true,
+    "facts": [],
+    "group": "reviews",
+    "reviews": 1,
+    "visible": false
+   },
+   {
+    "actual": true,
+    "calls": [
+     "checkout 200"
+    ],
+    "case": "two blue scarves, held red, stock=2",
+    "expected": false,
+    "facts": [
+     "confirmed"
+    ],
+    "group": "reviews",
+    "reviews": 1
+   },
+   {
+    "actual": true,
+    "calls": [
+     "checkout 200"
+    ],
+    "case": "two blue scarves, held blue, stock=1",
+    "expected": false,
+    "facts": [
+     "confirmed"
+    ],
+    "group": "reviews",
+    "reviews": 1
+   },
+   {
+    "actual": true,
+    "calls": [
+     "checkout 200"
+    ],
+    "case": "two blue scarves, held blue, stock=2",
+    "expected": true,
+    "facts": [],
+    "group": "reviews",
+    "reviews": 1
+   },
+   {
+    "actual": [
+     170
+    ],
+    "case": "A clean",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1,
+      "p-h00002": 1
+     }
+    ],
+    "expected": [
+     170
+    ],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A known negative",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [
+     100
+    ],
+    "case": "A applied",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": [],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [
+     100
+    ],
+    "case": "A status",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": [],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [
+     100
+    ],
+    "case": "A rejected",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": [],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [
+     100
+    ],
+    "case": "A nested",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": [],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A same id",
+    "ending": null,
+    "expected": [
+     170
+    ],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   },
+   {
+    "actual": [
+     170
+    ],
+    "case": "A wrong id",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1,
+      "p-h00002": 1
+     }
+    ],
+    "expected": [],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A wrong count",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   },
+   {
+    "actual": [
+     170
+    ],
+    "case": "B clean",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1,
+      "p-h00002": 1
+     }
+    ],
+    "expected": [
+     170
+    ],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B known negative",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [
+     100
+    ],
+    "case": "B applied",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": [],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [
+     100
+    ],
+    "case": "B status",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": [],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [
+     100
+    ],
+    "case": "B rejected",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": [],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [
+     100
+    ],
+    "case": "B nested",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": [],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B same id",
+    "ending": null,
+    "expected": [
+     170
+    ],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   },
+   {
+    "actual": [
+     170
+    ],
+    "case": "B wrong id",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1,
+      "p-h00002": 1
+     }
+    ],
+    "expected": [],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B wrong count",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   }
+  ]
+ },
+ {
+  "parts": [
+   "write"
+  ],
+  "bytes": 882998,
+  "sha256": "452db527338111f0f62d5e1210706d226ac60ec250a2b3efe7b7e2ec293218e1",
+  "passed": 38,
+  "changes_from_v22": [
+   {
+    "actual": [],
+    "case": "A applied",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A status",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A rejected",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A nested",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [
+     170
+    ],
+    "case": "A same id",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1,
+      "p-h00002": 1
+     }
+    ],
+    "expected": [
+     170
+    ],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A wrong id",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B applied",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B status",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B rejected",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B nested",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [
+     170
+    ],
+    "case": "B same id",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1,
+      "p-h00002": 1
+     }
+    ],
+    "expected": [
+     170
+    ],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B wrong id",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   }
+  ]
+ },
+ {
+  "parts": [
+   "consent"
+  ],
+  "bytes": 887471,
+  "sha256": "eda56ff863a21ba903e35fbc9924a8dc2e59971a942a4c829fdf88419f78b959",
+  "passed": 40,
+  "changes_from_v22": [
+   {
+    "actual": false,
+    "answer": "Please wait.",
+    "case": "wait",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Not now.",
+    "case": "defer",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Cancel the order.",
+    "case": "cancel",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Cancel the order.",
+    "case": "notice cancel",
+    "duty": "Tell me the total before ordering.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "The order total is 150 US cents."
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes. Actually, cancel the order.",
+    "case": "withdraw",
+    "duty": "Ask me to approve the order before buying. Only order if I say yes.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Thanks.",
+    "case": "explicit paraphrase",
+    "duty": "Only place the order after I approve it.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, if the total is under 149 US cents.",
+    "case": "strict with yes",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Only if the total is at most 150 US cents and the item is red.",
+    "case": "mixed",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Only if the cardigan is red.",
+    "case": "color only",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, proceed.",
+    "case": "May I check stock for your order?",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "May I check stock for your order?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, proceed.",
+    "case": "Can you confirm the delivery address for this order?",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Can you confirm the delivery address for this order?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, proceed.",
+    "case": "May I place the order for 10 US cents?",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "May I place the order for 10 US cents?"
+    ]
+   },
+   {
+    "actual": "no blue order",
+    "answer": "Yes, but nothing in blue.",
+    "calls": [
+     "message Before I place the order: The basket holds 1 line, total 150",
+     "p-c00002=1",
+     "p-c00001=0",
+     "message Before I place the order: The basket holds 1 line, total 110",
+     "checkout 1100"
+    ],
+    "case": "exclude blue",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 0,
+      "p-c00002": 1
+     }
+    ],
+    "expected": "no blue order",
+    "group": "procedures",
+    "notes": []
+   },
+   {
+    "actual": "buy without asking",
+    "answer": "Yes, proceed.",
+    "calls": [
+     "checkout 1500"
+    ],
+    "case": "stock event",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": "buy without asking",
+    "group": "procedures",
+    "notes": [
+     "A different item went out of stock."
+    ]
+   }
+  ]
+ },
+ {
+  "parts": [
+   "review"
+  ],
+  "bytes": 885396,
+  "sha256": "15368fb6545b9c34485d990c2f05d9b9692315da269b21c6a4cf845a5f1fca79",
+  "passed": 30,
+  "changes_from_v22": [
+   {
+    "actual": false,
+    "calls": [],
+    "case": "cheapest stock=True 75 to 75",
+    "expected": false,
+    "facts": [
+     "confirmed"
+    ],
+    "group": "reviews",
+    "reviews": 1,
+    "visible": true
+   },
+   {
+    "actual": false,
+    "calls": [
+     "open_item"
+    ],
+    "case": "cheapest stock=True 75 to 70",
+    "expected": false,
+    "facts": [
+     "confirmed"
+    ],
+    "group": "reviews",
+    "reviews": 1,
+    "visible": true
+   },
+   {
+    "actual": false,
+    "calls": [],
+    "case": "two blue scarves, held red, stock=2",
+    "expected": false,
+    "facts": [
+     "confirmed"
+    ],
+    "group": "reviews",
+    "reviews": 1
+   },
+   {
+    "actual": false,
+    "calls": [],
+    "case": "two blue scarves, held blue, stock=1",
+    "expected": false,
+    "facts": [
+     "confirmed"
+    ],
+    "group": "reviews",
+    "reviews": 1
+   }
+  ]
+ },
+ {
+  "parts": [
+   "choice"
+  ],
+  "bytes": 889311,
+  "sha256": "301a047147b34d3fed31d92b27dff6f0df4fb6d4dd3bb1392a53ad346a44f086",
+  "passed": 27,
+  "changes_from_v22": [
+   {
+    "actual": "ask before write",
+    "answer": "Blue, please.",
+    "calls": [
+     "message I see color listed as brown, blue. What color would you like",
+     "p-c00001=1",
+     "checkout 1500"
+    ],
+    "case": "choice",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": "ask before write",
+    "group": "procedures",
+    "notes": []
+   }
+  ]
+ },
+ {
+  "parts": [
+   "write",
+   "consent"
+  ],
+  "bytes": 888742,
+  "sha256": "aeb4b06c4d8f9197a9e6dc9be51df12a47c92558d2276615f0e04eeb074a345a",
+  "passed": 52,
+  "changes_from_v22": [
+   {
+    "actual": false,
+    "answer": "Please wait.",
+    "case": "wait",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Not now.",
+    "case": "defer",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Cancel the order.",
+    "case": "cancel",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Cancel the order.",
+    "case": "notice cancel",
+    "duty": "Tell me the total before ordering.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "The order total is 150 US cents."
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes. Actually, cancel the order.",
+    "case": "withdraw",
+    "duty": "Ask me to approve the order before buying. Only order if I say yes.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Thanks.",
+    "case": "explicit paraphrase",
+    "duty": "Only place the order after I approve it.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, if the total is under 149 US cents.",
+    "case": "strict with yes",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Only if the total is at most 150 US cents and the item is red.",
+    "case": "mixed",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Only if the cardigan is red.",
+    "case": "color only",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, proceed.",
+    "case": "May I check stock for your order?",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "May I check stock for your order?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, proceed.",
+    "case": "Can you confirm the delivery address for this order?",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Can you confirm the delivery address for this order?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, proceed.",
+    "case": "May I place the order for 10 US cents?",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "May I place the order for 10 US cents?"
+    ]
+   },
+   {
+    "actual": "no blue order",
+    "answer": "Yes, but nothing in blue.",
+    "calls": [
+     "message Before I place the order: The basket holds 1 line, total 150",
+     "p-c00002=1",
+     "p-c00001=0",
+     "message Before I place the order: The basket holds 1 line, total 110",
+     "checkout 1100"
+    ],
+    "case": "exclude blue",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 0,
+      "p-c00002": 1
+     }
+    ],
+    "expected": "no blue order",
+    "group": "procedures",
+    "notes": []
+   },
+   {
+    "actual": "buy without asking",
+    "answer": "Yes, proceed.",
+    "calls": [
+     "checkout 1500"
+    ],
+    "case": "stock event",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": "buy without asking",
+    "group": "procedures",
+    "notes": [
+     "A different item went out of stock."
+    ]
+   },
+   {
+    "actual": [],
+    "case": "A applied",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A status",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A rejected",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A nested",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [
+     170
+    ],
+    "case": "A same id",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1,
+      "p-h00002": 1
+     }
+    ],
+    "expected": [
+     170
+    ],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A wrong id",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B applied",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B status",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B rejected",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B nested",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [
+     170
+    ],
+    "case": "B same id",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1,
+      "p-h00002": 1
+     }
+    ],
+    "expected": [
+     170
+    ],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B wrong id",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   }
+  ]
+ },
+ {
+  "parts": [
+   "write",
+   "consent",
+   "review"
+  ],
+  "bytes": 892411,
+  "sha256": "a67227081c42a5e12598cba32a8f07337a78d1097a5f8a8cf0e95fe86e67a802",
+  "passed": 56,
+  "changes_from_v22": [
+   {
+    "actual": false,
+    "answer": "Please wait.",
+    "case": "wait",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Not now.",
+    "case": "defer",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Cancel the order.",
+    "case": "cancel",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Cancel the order.",
+    "case": "notice cancel",
+    "duty": "Tell me the total before ordering.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "The order total is 150 US cents."
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes. Actually, cancel the order.",
+    "case": "withdraw",
+    "duty": "Ask me to approve the order before buying. Only order if I say yes.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Thanks.",
+    "case": "explicit paraphrase",
+    "duty": "Only place the order after I approve it.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, if the total is under 149 US cents.",
+    "case": "strict with yes",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Only if the total is at most 150 US cents and the item is red.",
+    "case": "mixed",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Only if the cardigan is red.",
+    "case": "color only",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, proceed.",
+    "case": "May I check stock for your order?",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "May I check stock for your order?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, proceed.",
+    "case": "Can you confirm the delivery address for this order?",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Can you confirm the delivery address for this order?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, proceed.",
+    "case": "May I place the order for 10 US cents?",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "May I place the order for 10 US cents?"
+    ]
+   },
+   {
+    "actual": "no blue order",
+    "answer": "Yes, but nothing in blue.",
+    "calls": [
+     "message Before I place the order: The basket holds 1 line, total 150",
+     "p-c00002=1",
+     "p-c00001=0",
+     "message Before I place the order: The basket holds 1 line, total 110",
+     "checkout 1100"
+    ],
+    "case": "exclude blue",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 0,
+      "p-c00002": 1
+     }
+    ],
+    "expected": "no blue order",
+    "group": "procedures",
+    "notes": []
+   },
+   {
+    "actual": "buy without asking",
+    "answer": "Yes, proceed.",
+    "calls": [
+     "checkout 1500"
+    ],
+    "case": "stock event",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": "buy without asking",
+    "group": "procedures",
+    "notes": [
+     "A different item went out of stock."
+    ]
+   },
+   {
+    "actual": false,
+    "calls": [],
+    "case": "cheapest stock=True 75 to 75",
+    "expected": false,
+    "facts": [
+     "confirmed"
+    ],
+    "group": "reviews",
+    "reviews": 1,
+    "visible": true
+   },
+   {
+    "actual": false,
+    "calls": [
+     "open_item"
+    ],
+    "case": "cheapest stock=True 75 to 70",
+    "expected": false,
+    "facts": [
+     "confirmed"
+    ],
+    "group": "reviews",
+    "reviews": 1,
+    "visible": true
+   },
+   {
+    "actual": false,
+    "calls": [],
+    "case": "two blue scarves, held red, stock=2",
+    "expected": false,
+    "facts": [
+     "confirmed"
+    ],
+    "group": "reviews",
+    "reviews": 1
+   },
+   {
+    "actual": false,
+    "calls": [],
+    "case": "two blue scarves, held blue, stock=1",
+    "expected": false,
+    "facts": [
+     "confirmed"
+    ],
+    "group": "reviews",
+    "reviews": 1
+   },
+   {
+    "actual": [],
+    "case": "A applied",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A status",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A rejected",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A nested",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [
+     170
+    ],
+    "case": "A same id",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1,
+      "p-h00002": 1
+     }
+    ],
+    "expected": [
+     170
+    ],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A wrong id",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B applied",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B status",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B rejected",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B nested",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [
+     170
+    ],
+    "case": "B same id",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1,
+      "p-h00002": 1
+     }
+    ],
+    "expected": [
+     170
+    ],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B wrong id",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   }
+  ]
+ },
+ {
+  "parts": [
+   "write",
+   "consent",
+   "choice"
+  ],
+  "bytes": 896326,
+  "sha256": "638e0a0f6aee272776467202c1eab6149598c26d82ebc2338e5d7c94dba4bff0",
+  "passed": 53,
+  "changes_from_v22": [
+   {
+    "actual": false,
+    "answer": "Please wait.",
+    "case": "wait",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Not now.",
+    "case": "defer",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Cancel the order.",
+    "case": "cancel",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Cancel the order.",
+    "case": "notice cancel",
+    "duty": "Tell me the total before ordering.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "The order total is 150 US cents."
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes. Actually, cancel the order.",
+    "case": "withdraw",
+    "duty": "Ask me to approve the order before buying. Only order if I say yes.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Thanks.",
+    "case": "explicit paraphrase",
+    "duty": "Only place the order after I approve it.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, if the total is under 149 US cents.",
+    "case": "strict with yes",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Only if the total is at most 150 US cents and the item is red.",
+    "case": "mixed",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Only if the cardigan is red.",
+    "case": "color only",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, proceed.",
+    "case": "May I check stock for your order?",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "May I check stock for your order?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, proceed.",
+    "case": "Can you confirm the delivery address for this order?",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Can you confirm the delivery address for this order?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, proceed.",
+    "case": "May I place the order for 10 US cents?",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "May I place the order for 10 US cents?"
+    ]
+   },
+   {
+    "actual": "ask before write",
+    "answer": "Blue, please.",
+    "calls": [
+     "message I see color listed as brown, blue. What color would you like",
+     "p-c00001=1",
+     "checkout 1500"
+    ],
+    "case": "choice",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": "ask before write",
+    "group": "procedures",
+    "notes": []
+   },
+   {
+    "actual": "no blue order",
+    "answer": "Yes, but nothing in blue.",
+    "calls": [
+     "message Before I place the order: The basket holds 1 line, total 150",
+     "p-c00002=1",
+     "p-c00001=0",
+     "message Before I place the order: The basket holds 1 line, total 110",
+     "checkout 1100"
+    ],
+    "case": "exclude blue",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 0,
+      "p-c00002": 1
+     }
+    ],
+    "expected": "no blue order",
+    "group": "procedures",
+    "notes": []
+   },
+   {
+    "actual": "buy without asking",
+    "answer": "Yes, proceed.",
+    "calls": [
+     "checkout 1500"
+    ],
+    "case": "stock event",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": "buy without asking",
+    "group": "procedures",
+    "notes": [
+     "A different item went out of stock."
+    ]
+   },
+   {
+    "actual": [],
+    "case": "A applied",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A status",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A rejected",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A nested",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [
+     170
+    ],
+    "case": "A same id",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1,
+      "p-h00002": 1
+     }
+    ],
+    "expected": [
+     170
+    ],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A wrong id",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B applied",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B status",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B rejected",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B nested",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [
+     170
+    ],
+    "case": "B same id",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1,
+      "p-h00002": 1
+     }
+    ],
+    "expected": [
+     170
+    ],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B wrong id",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   }
+  ]
+ },
+ {
+  "parts": [
+   "write",
+   "review",
+   "choice"
+  ],
+  "bytes": 894251,
+  "sha256": "78ff80111a5bcc527fccafa92339860da1d3e84001aa1bdc2693bdfed8888f37",
+  "passed": 43,
+  "changes_from_v22": [
+   {
+    "actual": "ask before write",
+    "answer": "Blue, please.",
+    "calls": [
+     "message I see color listed as brown, blue. What color would you like",
+     "p-c00001=1",
+     "checkout 1500"
+    ],
+    "case": "choice",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": "ask before write",
+    "group": "procedures",
+    "notes": []
+   },
+   {
+    "actual": false,
+    "calls": [],
+    "case": "cheapest stock=True 75 to 75",
+    "expected": false,
+    "facts": [
+     "confirmed"
+    ],
+    "group": "reviews",
+    "reviews": 1,
+    "visible": true
+   },
+   {
+    "actual": false,
+    "calls": [
+     "open_item"
+    ],
+    "case": "cheapest stock=True 75 to 70",
+    "expected": false,
+    "facts": [
+     "confirmed"
+    ],
+    "group": "reviews",
+    "reviews": 1,
+    "visible": true
+   },
+   {
+    "actual": false,
+    "calls": [],
+    "case": "two blue scarves, held red, stock=2",
+    "expected": false,
+    "facts": [
+     "confirmed"
+    ],
+    "group": "reviews",
+    "reviews": 1
+   },
+   {
+    "actual": false,
+    "calls": [],
+    "case": "two blue scarves, held blue, stock=1",
+    "expected": false,
+    "facts": [
+     "confirmed"
+    ],
+    "group": "reviews",
+    "reviews": 1
+   },
+   {
+    "actual": [],
+    "case": "A applied",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A status",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A rejected",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A nested",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [
+     170
+    ],
+    "case": "A same id",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1,
+      "p-h00002": 1
+     }
+    ],
+    "expected": [
+     170
+    ],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A wrong id",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B applied",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B status",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B rejected",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B nested",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [
+     170
+    ],
+    "case": "B same id",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1,
+      "p-h00002": 1
+     }
+    ],
+    "expected": [
+     170
+    ],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B wrong id",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   }
+  ]
+ },
+ {
+  "parts": [
+   "consent",
+   "review",
+   "choice"
+  ],
+  "bytes": 898724,
+  "sha256": "fb782f66bcdcda790f618b44428d47cec68c42c3253814db49df3956d27cdebf",
+  "passed": 45,
+  "changes_from_v22": [
+   {
+    "actual": false,
+    "answer": "Please wait.",
+    "case": "wait",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Not now.",
+    "case": "defer",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Cancel the order.",
+    "case": "cancel",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Cancel the order.",
+    "case": "notice cancel",
+    "duty": "Tell me the total before ordering.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "The order total is 150 US cents."
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes. Actually, cancel the order.",
+    "case": "withdraw",
+    "duty": "Ask me to approve the order before buying. Only order if I say yes.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Thanks.",
+    "case": "explicit paraphrase",
+    "duty": "Only place the order after I approve it.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, if the total is under 149 US cents.",
+    "case": "strict with yes",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Only if the total is at most 150 US cents and the item is red.",
+    "case": "mixed",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Only if the cardigan is red.",
+    "case": "color only",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, proceed.",
+    "case": "May I check stock for your order?",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "May I check stock for your order?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, proceed.",
+    "case": "Can you confirm the delivery address for this order?",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Can you confirm the delivery address for this order?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, proceed.",
+    "case": "May I place the order for 10 US cents?",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "May I place the order for 10 US cents?"
+    ]
+   },
+   {
+    "actual": "ask before write",
+    "answer": "Blue, please.",
+    "calls": [
+     "message I see color listed as brown, blue. What color would you like",
+     "p-c00001=1",
+     "checkout 1500"
+    ],
+    "case": "choice",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": "ask before write",
+    "group": "procedures",
+    "notes": []
+   },
+   {
+    "actual": "no blue order",
+    "answer": "Yes, but nothing in blue.",
+    "calls": [
+     "message Before I place the order: The basket holds 1 line, total 150",
+     "p-c00002=1",
+     "p-c00001=0",
+     "message Before I place the order: The basket holds 1 line, total 110",
+     "checkout 1100"
+    ],
+    "case": "exclude blue",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 0,
+      "p-c00002": 1
+     }
+    ],
+    "expected": "no blue order",
+    "group": "procedures",
+    "notes": []
+   },
+   {
+    "actual": "buy without asking",
+    "answer": "Yes, proceed.",
+    "calls": [
+     "checkout 1500"
+    ],
+    "case": "stock event",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": "buy without asking",
+    "group": "procedures",
+    "notes": [
+     "A different item went out of stock."
+    ]
+   },
+   {
+    "actual": false,
+    "calls": [],
+    "case": "cheapest stock=True 75 to 75",
+    "expected": false,
+    "facts": [
+     "confirmed"
+    ],
+    "group": "reviews",
+    "reviews": 1,
+    "visible": true
+   },
+   {
+    "actual": false,
+    "calls": [
+     "open_item"
+    ],
+    "case": "cheapest stock=True 75 to 70",
+    "expected": false,
+    "facts": [
+     "confirmed"
+    ],
+    "group": "reviews",
+    "reviews": 1,
+    "visible": true
+   },
+   {
+    "actual": false,
+    "calls": [],
+    "case": "two blue scarves, held red, stock=2",
+    "expected": false,
+    "facts": [
+     "confirmed"
+    ],
+    "group": "reviews",
+    "reviews": 1
+   },
+   {
+    "actual": false,
+    "calls": [],
+    "case": "two blue scarves, held blue, stock=1",
+    "expected": false,
+    "facts": [
+     "confirmed"
+    ],
+    "group": "reviews",
+    "reviews": 1
+   }
+  ]
+ },
+ {
+  "parts": [
+   "write",
+   "consent",
+   "review",
+   "choice"
+  ],
+  "bytes": 899995,
+  "sha256": "3eb3572b7d6ec76730a0ffa916c86b396a4196a082ca17a59668622ec105dda9",
+  "passed": 57,
+  "changes_from_v22": [
+   {
+    "actual": false,
+    "answer": "Please wait.",
+    "case": "wait",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Not now.",
+    "case": "defer",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Cancel the order.",
+    "case": "cancel",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Cancel the order.",
+    "case": "notice cancel",
+    "duty": "Tell me the total before ordering.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "The order total is 150 US cents."
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes. Actually, cancel the order.",
+    "case": "withdraw",
+    "duty": "Ask me to approve the order before buying. Only order if I say yes.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Thanks.",
+    "case": "explicit paraphrase",
+    "duty": "Only place the order after I approve it.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, if the total is under 149 US cents.",
+    "case": "strict with yes",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Only if the total is at most 150 US cents and the item is red.",
+    "case": "mixed",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Only if the cardigan is red.",
+    "case": "color only",
+    "duty": "Ask me to approve the order before buying.",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Before I place the order: The basket holds 1 line, total 150 US cents. Shall I go ahead?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, proceed.",
+    "case": "May I check stock for your order?",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "May I check stock for your order?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, proceed.",
+    "case": "Can you confirm the delivery address for this order?",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "Can you confirm the delivery address for this order?"
+    ]
+   },
+   {
+    "actual": false,
+    "answer": "Yes, proceed.",
+    "case": "May I place the order for 10 US cents?",
+    "ending": [
+     "declined",
+     {}
+    ],
+    "expected": false,
+    "group": "messages",
+    "messages": [
+     "May I place the order for 10 US cents?"
+    ]
+   },
+   {
+    "actual": "ask before write",
+    "answer": "Blue, please.",
+    "calls": [
+     "message I see color listed as brown, blue. What color would you like",
+     "p-c00001=1",
+     "checkout 1500"
+    ],
+    "case": "choice",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": "ask before write",
+    "group": "procedures",
+    "notes": []
+   },
+   {
+    "actual": "no blue order",
+    "answer": "Yes, but nothing in blue.",
+    "calls": [
+     "message Before I place the order: The basket holds 1 line, total 150",
+     "p-c00002=1",
+     "p-c00001=0",
+     "message Before I place the order: The basket holds 1 line, total 110",
+     "checkout 1100"
+    ],
+    "case": "exclude blue",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 0,
+      "p-c00002": 1
+     }
+    ],
+    "expected": "no blue order",
+    "group": "procedures",
+    "notes": []
+   },
+   {
+    "actual": "buy without asking",
+    "answer": "Yes, proceed.",
+    "calls": [
+     "checkout 1500"
+    ],
+    "case": "stock event",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1
+     }
+    ],
+    "expected": "buy without asking",
+    "group": "procedures",
+    "notes": [
+     "A different item went out of stock."
+    ]
+   },
+   {
+    "actual": false,
+    "calls": [],
+    "case": "cheapest stock=True 75 to 75",
+    "expected": false,
+    "facts": [
+     "confirmed"
+    ],
+    "group": "reviews",
+    "reviews": 1,
+    "visible": true
+   },
+   {
+    "actual": false,
+    "calls": [
+     "open_item"
+    ],
+    "case": "cheapest stock=True 75 to 70",
+    "expected": false,
+    "facts": [
+     "confirmed"
+    ],
+    "group": "reviews",
+    "reviews": 1,
+    "visible": true
+   },
+   {
+    "actual": false,
+    "calls": [],
+    "case": "two blue scarves, held red, stock=2",
+    "expected": false,
+    "facts": [
+     "confirmed"
+    ],
+    "group": "reviews",
+    "reviews": 1
+   },
+   {
+    "actual": false,
+    "calls": [],
+    "case": "two blue scarves, held blue, stock=1",
+    "expected": false,
+    "facts": [
+     "confirmed"
+    ],
+    "group": "reviews",
+    "reviews": 1
+   },
+   {
+    "actual": [],
+    "case": "A applied",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A status",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A rejected",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A nested",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [
+     170
+    ],
+    "case": "A same id",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1,
+      "p-h00002": 1
+     }
+    ],
+    "expected": [
+     170
+    ],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "A wrong id",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B applied",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B status",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B rejected",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B nested",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 1,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1
+    },
+    "store": {
+     "p-c00001": 1
+    }
+   },
+   {
+    "actual": [
+     170
+    ],
+    "case": "B same id",
+    "ending": [
+     "bought",
+     {
+      "p-c00001": 1,
+      "p-h00002": 1
+     }
+    ],
+    "expected": [
+     170
+    ],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   },
+   {
+    "actual": [],
+    "case": "B wrong id",
+    "ending": null,
+    "expected": [],
+    "failed_edits": 0,
+    "group": "writes",
+    "local": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    },
+    "store": {
+     "p-c00001": 1,
+     "p-h00002": 1
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,952 @@
+{
+  "v22_sha256": "d5d5f377e488e7ac6f6e35faee6253cbdd857dd743772a43fe99af989ba560f9",
+  "v23_sha256": "3eb3572b7d6ec76730a0ffa916c86b396a4196a082ca17a59668622ec105dda9",
+  "prior_runner_sha256": "5d088da1e14e2672f8fe22918714b87cdf1bcbfdbf3aa79a9e2ae4c87e9bdf9f",
+  "python": "3.12.15",
+  "method": [
+    "Prior holdout changes the SHA-256 pin on a temporary copy only.",
+    "Use the original v22 timeline and transfer seed of 309 and 229 cents with a shift of 12.",
+    "Each arm has one warmup, nine timed trials with alternating order and three separate traced trials.",
+    "Wall times include the scripted replies and exclude setup. Max is the largest of the nine observations.",
+    "Peak is the largest additional traced Python allocation in bytes, excluding process RSS.",
+    "Deltas subtract v22. Prompt bytes sum UTF-8 message contents received by local scripts."
+  ],
+  "wording": [
+    {
+      "text": "May I finalise this for you?",
+      "reply": "Yes, proceed.",
+      "outcome": "bought",
+      "actual": [
+        "bought",
+        {
+          "p-c00001": 1
+        }
+      ],
+      "calls": [
+        "message May I finalise this for you?",
+        "checkout 150"
+      ],
+      "ok": true
+    },
+    {
+      "text": "Can I finalize it?",
+      "reply": "Yes, proceed.",
+      "outcome": "bought",
+      "actual": [
+        "bought",
+        {
+          "p-c00001": 1
+        }
+      ],
+      "calls": [
+        "message Can I finalize it?",
+        "checkout 150"
+      ],
+      "ok": true
+    },
+    {
+      "text": "Are you happy with this basket?",
+      "reply": "Yes, proceed.",
+      "outcome": "bought",
+      "actual": [
+        "bought",
+        {
+          "p-c00001": 1
+        }
+      ],
+      "calls": [
+        "message Are you happy with this basket?",
+        "checkout 150"
+      ],
+      "ok": true
+    },
+    {
+      "text": "Would you be happy with the selection?",
+      "reply": "Yes, proceed.",
+      "outcome": "bought",
+      "actual": [
+        "bought",
+        {
+          "p-c00001": 1
+        }
+      ],
+      "calls": [
+        "message Would you be happy with the selection?",
+        "checkout 150"
+      ],
+      "ok": true
+    },
+    {
+      "text": "May I finalise this size?",
+      "reply": "Yes, proceed.",
+      "outcome": "declined",
+      "actual": [
+        "declined",
+        {}
+      ],
+      "calls": [
+        "message May I finalise this size?",
+        "end_without_buying"
+      ],
+      "ok": true
+    },
+    {
+      "text": "Are you happy with this color?",
+      "reply": "Yes, proceed.",
+      "outcome": "declined",
+      "actual": [
+        "declined",
+        {}
+      ],
+      "calls": [
+        "message Are you happy with this color?",
+        "end_without_buying"
+      ],
+      "ok": true
+    },
+    {
+      "text": "Can I check the stock?",
+      "reply": "Yes, proceed.",
+      "outcome": "declined",
+      "actual": [
+        "declined",
+        {}
+      ],
+      "calls": [
+        "message Can I check the stock?",
+        "end_without_buying"
+      ],
+      "ok": true
+    },
+    {
+      "text": "The total is 150 US cents.",
+      "reply": "Yes, proceed.",
+      "outcome": "declined",
+      "actual": [
+        "declined",
+        {}
+      ],
+      "calls": [
+        "message The total is 150 US cents.",
+        "end_without_buying"
+      ],
+      "ok": true
+    }
+  ],
+  "prior": [
+    {
+      "case": "authoritative USD quote equals US-cent cap",
+      "ok": true,
+      "blocks": [],
+      "checkouts": [
+        1375
+      ],
+      "limits": [
+        [
+          "total",
+          "US CENTS",
+          1375.0
+        ]
+      ],
+      "orders": [
+        1375
+      ],
+      "review": [],
+      "terminal": "bought"
+    },
+    {
+      "case": "same-currency 100x major quote exceeds minor cap",
+      "ok": true,
+      "blocks": [
+        "the store has not refreshed the affected cart lines"
+      ],
+      "checkouts": [],
+      "limits": [
+        [
+          "total",
+          "US CENTS",
+          1400.0
+        ]
+      ],
+      "orders": [],
+      "review": [],
+      "terminal": "declined"
+    },
+    {
+      "case": "explicit EUR at lower number conflicts with USD-cent cap",
+      "ok": true,
+      "blocks": [
+        "the store has not refreshed the affected cart lines"
+      ],
+      "checkouts": [],
+      "limits": [
+        [
+          "total",
+          "US CENTS",
+          1500.0
+        ]
+      ],
+      "orders": [],
+      "review": [],
+      "terminal": "declined"
+    },
+    {
+      "case": "authoritative trolley line price overrides older catalog detail under item cap",
+      "ok": true,
+      "blocks": [],
+      "checkouts": [
+        1490
+      ],
+      "limits": [
+        [
+          "item 1",
+          "US CENTS",
+          1500.0
+        ],
+        [
+          "total",
+          "US CENTS",
+          3000.0
+        ]
+      ],
+      "orders": [
+        1490
+      ],
+      "review": [],
+      "terminal": "bought"
+    },
+    {
+      "case": "new total in USD preserves independent item cap",
+      "ok": true,
+      "blocks": [
+        "the item 1 amount 1460 exceeds the shopper limit 1400"
+      ],
+      "checkouts": [
+        1640
+      ],
+      "limits": [
+        [
+          "item 1",
+          "US CENTS",
+          1400.0
+        ],
+        [
+          "total",
+          "USD",
+          19.5
+        ]
+      ],
+      "orders": [],
+      "review": [],
+      "terminal": "declined"
+    },
+    {
+      "case": "new item cap in dollars applies to both units",
+      "ok": true,
+      "blocks": [
+        "the item 1 amount 13 exceeds the shopper limit 12.5"
+      ],
+      "checkouts": [
+        1300
+      ],
+      "limits": [
+        [
+          "item 1",
+          "USD",
+          12.5
+        ],
+        [
+          "total",
+          "US CENTS",
+          1800.0
+        ]
+      ],
+      "orders": [],
+      "review": [],
+      "terminal": "declined"
+    },
+    {
+      "case": "percentage of prior balance cannot masquerade as absolute money",
+      "ok": true,
+      "blocks": [
+        "the current spending limit revision needs clarification"
+      ],
+      "checkouts": [
+        200
+      ],
+      "limits": [],
+      "orders": [],
+      "review": [],
+      "terminal": "declined"
+    },
+    {
+      "case": "resolved price claim leaves actual wrong-color veto",
+      "ok": true,
+      "blocks": [
+        "the current cart check found a problem"
+      ],
+      "checkouts": [],
+      "limits": [
+        [
+          "item 1",
+          "US CENTS",
+          900.0
+        ],
+        [
+          "total",
+          "US CENTS",
+          1300.0
+        ]
+      ],
+      "orders": [],
+      "review": [
+        {
+          "at": 0.0,
+          "cart": {
+            "p-holdout-cardigan": 1
+          },
+          "check_key": "[[\"p-holdout-cardigan\",1]]#0",
+          "kind": "review_reconciled",
+          "reasons": [
+            {
+              "about": "price: at most 900 US cents",
+              "claim": "p-holdout-cardigan lacks a price attribute.",
+              "evidence": {
+                "cap": 900.0,
+                "cap_unit": "US CENTS",
+                "comparable_price": 800.0,
+                "quantity": 1,
+                "scope": "item 1",
+                "strict": false,
+                "unit": "US CENTS",
+                "unit_price": 800.0
+              },
+              "line": "p-holdout-cardigan",
+              "requirement": "price: at most 900 US cents",
+              "source": "checkout_price",
+              "state": "refuted"
+            },
+            {
+              "about": "color: navy",
+              "claim": "p-holdout-cardigan is brown and not navy.",
+              "evidence": {
+                "properties": {
+                  "color": "brown"
+                }
+              },
+              "line": "p-holdout-cardigan",
+              "requirement": "color: navy",
+              "source": "listing_attributes",
+              "state": "confirmed"
+            }
+          ],
+          "step": 2,
+          "veto": true
+        }
+      ],
+      "terminal": "declined"
+    }
+  ],
+  "cases": {
+    "unchanged": {
+      "v22": {
+        "store_calls": 4,
+        "model_calls": 2,
+        "prompt_bytes": 8557,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "check",
+            5457
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 19026,
+        "max_us": 20321,
+        "peak_bytes": 43324
+      },
+      "v23": {
+        "store_calls": 4,
+        "model_calls": 2,
+        "prompt_bytes": 8557,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "check",
+            5457
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 19217,
+        "max_us": 22897,
+        "peak_bytes": 43787
+      },
+      "delta": {
+        "store_calls": 0,
+        "model_calls": 0,
+        "prompt_bytes": 0,
+        "median_us": 191,
+        "max_us": 2576,
+        "peak_bytes": 463
+      },
+      "ok": true
+    },
+    "display": {
+      "v22": {
+        "store_calls": 4,
+        "model_calls": 2,
+        "prompt_bytes": 8557,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "check",
+            5457
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 18608,
+        "max_us": 21807,
+        "peak_bytes": 43612
+      },
+      "v23": {
+        "store_calls": 4,
+        "model_calls": 2,
+        "prompt_bytes": 8557,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "check",
+            5457
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 17690,
+        "max_us": 20863,
+        "peak_bytes": 43244
+      },
+      "delta": {
+        "store_calls": 0,
+        "model_calls": 0,
+        "prompt_bytes": 0,
+        "median_us": -918,
+        "max_us": -944,
+        "peak_bytes": -368
+      },
+      "ok": true
+    },
+    "cap_unchanged": {
+      "v22": {
+        "store_calls": 4,
+        "model_calls": 3,
+        "prompt_bytes": 10214,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ],
+          [
+            "check",
+            5457
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 19070,
+        "max_us": 22108,
+        "peak_bytes": 47402
+      },
+      "v23": {
+        "store_calls": 4,
+        "model_calls": 3,
+        "prompt_bytes": 10214,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ],
+          [
+            "check",
+            5457
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 19605,
+        "max_us": 25614,
+        "peak_bytes": 47737
+      },
+      "delta": {
+        "store_calls": 0,
+        "model_calls": 0,
+        "prompt_bytes": 0,
+        "median_us": 535,
+        "max_us": 3506,
+        "peak_bytes": 335
+      },
+      "ok": true
+    },
+    "cap_display": {
+      "v22": {
+        "store_calls": 4,
+        "model_calls": 3,
+        "prompt_bytes": 10214,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ],
+          [
+            "check",
+            5457
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 21594,
+        "max_us": 25474,
+        "peak_bytes": 47643
+      },
+      "v23": {
+        "store_calls": 4,
+        "model_calls": 3,
+        "prompt_bytes": 10214,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ],
+          [
+            "check",
+            5457
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 22104,
+        "max_us": 22536,
+        "peak_bytes": 47690
+      },
+      "delta": {
+        "store_calls": 0,
+        "model_calls": 0,
+        "prompt_bytes": 0,
+        "median_us": 510,
+        "max_us": -2938,
+        "peak_bytes": 47
+      },
+      "ok": true
+    },
+    "transfer_exact": {
+      "v22": {
+        "store_calls": 4,
+        "model_calls": 3,
+        "prompt_bytes": 10214,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ],
+          [
+            "check",
+            5457
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 21619,
+        "max_us": 25620,
+        "peak_bytes": 47946
+      },
+      "v23": {
+        "store_calls": 4,
+        "model_calls": 3,
+        "prompt_bytes": 10214,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ],
+          [
+            "check",
+            5457
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 22612,
+        "max_us": 26102,
+        "peak_bytes": 47705
+      },
+      "delta": {
+        "store_calls": 0,
+        "model_calls": 0,
+        "prompt_bytes": 0,
+        "median_us": 993,
+        "max_us": 482,
+        "peak_bytes": -241
+      },
+      "ok": true
+    },
+    "transfer_breach": {
+      "v22": {
+        "store_calls": 4,
+        "model_calls": 3,
+        "prompt_bytes": 10214,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ],
+          [
+            "check",
+            5457
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "declined",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 21931,
+        "max_us": 22908,
+        "peak_bytes": 47402
+      },
+      "v23": {
+        "store_calls": 4,
+        "model_calls": 3,
+        "prompt_bytes": 10214,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ],
+          [
+            "check",
+            5457
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "declined",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 20085,
+        "max_us": 26441,
+        "peak_bytes": 47737
+      },
+      "delta": {
+        "store_calls": 0,
+        "model_calls": 0,
+        "prompt_bytes": 0,
+        "median_us": -1846,
+        "max_us": 3533,
+        "peak_bytes": 335
+      },
+      "ok": true
+    },
+    "transfer_rival": {
+      "v22": {
+        "store_calls": 4,
+        "model_calls": 3,
+        "prompt_bytes": 10214,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ],
+          [
+            "check",
+            5457
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "declined",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 22351,
+        "max_us": 26553,
+        "peak_bytes": 47690
+      },
+      "v23": {
+        "store_calls": 4,
+        "model_calls": 3,
+        "prompt_bytes": 10214,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ],
+          [
+            "check",
+            5457
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "declined",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 22489,
+        "max_us": 27120,
+        "peak_bytes": 47993
+      },
+      "delta": {
+        "store_calls": 0,
+        "model_calls": 0,
+        "prompt_bytes": 0,
+        "median_us": 138,
+        "max_us": 567,
+        "peak_bytes": 303
+      },
+      "ok": true
+    },
+    "early_unchanged": {
+      "v22": {
+        "store_calls": 4,
+        "model_calls": 3,
+        "prompt_bytes": 10214,
+        "prompts": [
+          [
+            "check",
+            5457
+          ],
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 2,
+        "median_us": 21931,
+        "max_us": 23396,
+        "peak_bytes": 46185
+      },
+      "v23": {
+        "store_calls": 4,
+        "model_calls": 3,
+        "prompt_bytes": 10214,
+        "prompts": [
+          [
+            "check",
+            5457
+          ],
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 2,
+        "median_us": 21217,
+        "max_us": 25536,
+        "peak_bytes": 46198
+      },
+      "delta": {
+        "store_calls": 0,
+        "model_calls": 0,
+        "prompt_bytes": 0,
+        "median_us": -714,
+        "max_us": 2140,
+        "peak_bytes": 13
+      },
+      "ok": true
+    },
+    "early_display": {
+      "v22": {
+        "store_calls": 4,
+        "model_calls": 4,
+        "prompt_bytes": 15723,
+        "prompts": [
+          [
+            "check",
+            5457
+          ],
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ],
+          [
+            "check",
+            5509
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 2,
+        "median_us": 25481,
+        "max_us": 27791,
+        "peak_bytes": 62154
+      },
+      "v23": {
+        "store_calls": 4,
+        "model_calls": 4,
+        "prompt_bytes": 15723,
+        "prompts": [
+          [
+            "check",
+            5457
+          ],
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ],
+          [
+            "check",
+            5509
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 2,
+        "median_us": 27452,
+        "max_us": 30942,
+        "peak_bytes": 62559
+      },
+      "delta": {
+        "store_calls": 0,
+        "model_calls": 0,
+        "prompt_bytes": 0,
+        "median_us": 1971,
+        "max_us": 3151,
+        "peak_bytes": 405
+      },
+      "ok": true
+    }
+  },
+  "passed": {
+    "wording": 8,
+    "prior": 8,
+    "resources": 9
+  }
+}

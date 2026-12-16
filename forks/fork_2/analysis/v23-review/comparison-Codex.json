@@ -1,0 +1,404 @@
+{
+  "source": "3eb3572b7d6ec76730a0ffa916c86b396a4196a082ca17a59668622ec105dda9",
+  "python": "3.12.15",
+  "replay_reference": "e048d1d49441303f9f72c464490df3a0bedea1e4274456e119e1e681c3d87eda",
+  "base_measurements": {
+    "unchanged": {
+      "delta": {
+        "median_us": 0,
+        "max_us": 0,
+        "peak_bytes": 0
+      },
+      "store_calls": 4,
+      "model_calls": 2,
+      "prompt_bytes": 8557,
+      "median_us": 4445,
+      "max_us": 6889,
+      "peak_bytes": 43484
+    },
+    "display": {
+      "delta": {
+        "median_us": 0,
+        "max_us": 0,
+        "peak_bytes": 0
+      },
+      "store_calls": 4,
+      "model_calls": 2,
+      "prompt_bytes": 8557,
+      "median_us": 5146,
+      "max_us": 8136,
+      "peak_bytes": 43339
+    },
+    "cap_unchanged": {
+      "delta": {
+        "median_us": 0,
+        "max_us": 0,
+        "peak_bytes": 0
+      },
+      "store_calls": 4,
+      "model_calls": 3,
+      "prompt_bytes": 10214,
+      "median_us": 8126,
+      "max_us": 8496,
+      "peak_bytes": 47737
+    },
+    "cap_display": {
+      "delta": {
+        "median_us": 0,
+        "max_us": 0,
+        "peak_bytes": 0
+      },
+      "store_calls": 4,
+      "model_calls": 3,
+      "prompt_bytes": 10214,
+      "median_us": 5518,
+      "max_us": 8681,
+      "peak_bytes": 47737
+    },
+    "transfer_exact": {
+      "delta": {
+        "median_us": 0,
+        "max_us": 0,
+        "peak_bytes": 0
+      },
+      "store_calls": 4,
+      "model_calls": 3,
+      "prompt_bytes": 10214,
+      "median_us": 5571,
+      "max_us": 5857,
+      "peak_bytes": 47705
+    },
+    "transfer_breach": {
+      "delta": {
+        "median_us": 0,
+        "max_us": 0,
+        "peak_bytes": 0
+      },
+      "store_calls": 4,
+      "model_calls": 3,
+      "prompt_bytes": 10214,
+      "median_us": 4610,
+      "max_us": 4824,
+      "peak_bytes": 47737
+    },
+    "transfer_rival": {
+      "delta": {
+        "median_us": 0,
+        "max_us": 0,
+        "peak_bytes": 0
+      },
+      "store_calls": 4,
+      "model_calls": 3,
+      "prompt_bytes": 10214,
+      "median_us": 5989,
+      "max_us": 9858,
+      "peak_bytes": 47737
+    },
+    "early_unchanged": {
+      "delta": {
+        "median_us": 0,
+        "max_us": 0,
+        "peak_bytes": 0
+      },
+      "store_calls": 4,
+      "model_calls": 3,
+      "prompt_bytes": 10214,
+      "median_us": 8078,
+      "max_us": 10712,
+      "peak_bytes": 46104
+    },
+    "early_display": {
+      "delta": {
+        "median_us": 0,
+        "max_us": 0,
+        "peak_bytes": 0
+      },
+      "store_calls": 4,
+      "model_calls": 4,
+      "prompt_bytes": 15723,
+      "median_us": 6650,
+      "max_us": 6849,
+      "peak_bytes": 62559
+    }
+  },
+  "trials": {
+    "DR": {
+      "sha256": "85b08e22ace9a3ae17a2a2a0c7b696549407af6433af164cdafa7392609fe5b7",
+      "static_findings": {
+        "identity": [],
+        "security": [],
+        "identities": [],
+        "explanatory_text": []
+      },
+      "identical_episode_rows": 176,
+      "identical_summaries": 4,
+      "measurements": {
+        "passed": {
+          "wording": 8,
+          "prior": 8,
+          "resources": 9
+        },
+        "median_delta_us": -132,
+        "max_peak_increase": 256,
+        "cases": {
+          "unchanged": {
+            "delta": {
+              "median_us": 10,
+              "max_us": -1545,
+              "peak_bytes": 47
+            },
+            "store_calls": 4,
+            "model_calls": 2,
+            "prompt_bytes": 8557,
+            "median_us": 4455,
+            "max_us": 5344,
+            "peak_bytes": 43531
+          },
+          "display": {
+            "delta": {
+              "median_us": -421,
+              "max_us": -3196,
+              "peak_bytes": -95
+            },
+            "store_calls": 4,
+            "model_calls": 2,
+            "prompt_bytes": 8557,
+            "median_us": 4725,
+            "max_us": 4940,
+            "peak_bytes": 43244
+          },
+          "cap_unchanged": {
+            "delta": {
+              "median_us": -2073,
+              "max_us": 184,
+              "peak_bytes": 256
+            },
+            "store_calls": 4,
+            "model_calls": 3,
+            "prompt_bytes": 10214,
+            "median_us": 6053,
+            "max_us": 8680,
+            "peak_bytes": 47993
+          },
+          "cap_display": {
+            "delta": {
+              "median_us": -132,
+              "max_us": -2773,
+              "peak_bytes": 0
+            },
+            "store_calls": 4,
+            "model_calls": 3,
+            "prompt_bytes": 10214,
+            "median_us": 5386,
+            "max_us": 5908,
+            "peak_bytes": 47737
+          },
+          "transfer_exact": {
+            "delta": {
+              "median_us": 228,
+              "max_us": 2539,
+              "peak_bytes": -256
+            },
+            "store_calls": 4,
+            "model_calls": 3,
+            "prompt_bytes": 10214,
+            "median_us": 5799,
+            "max_us": 8396,
+            "peak_bytes": 47449
+          },
+          "transfer_breach": {
+            "delta": {
+              "median_us": 356,
+              "max_us": 2917,
+              "peak_bytes": 256
+            },
+            "store_calls": 4,
+            "model_calls": 3,
+            "prompt_bytes": 10214,
+            "median_us": 4966,
+            "max_us": 7741,
+            "peak_bytes": 47993
+          },
+          "transfer_rival": {
+            "delta": {
+              "median_us": -205,
+              "max_us": -3828,
+              "peak_bytes": 256
+            },
+            "store_calls": 4,
+            "model_calls": 3,
+            "prompt_bytes": 10214,
+            "median_us": 5784,
+            "max_us": 6030,
+            "peak_bytes": 47993
+          },
+          "early_unchanged": {
+            "delta": {
+              "median_us": -2232,
+              "max_us": -4587,
+              "peak_bytes": -162
+            },
+            "store_calls": 4,
+            "model_calls": 3,
+            "prompt_bytes": 10214,
+            "median_us": 5846,
+            "max_us": 6125,
+            "peak_bytes": 45942
+          },
+          "early_display": {
+            "delta": {
+              "median_us": -15,
+              "max_us": 32,
+              "peak_bytes": 47
+            },
+            "store_calls": 4,
+            "model_calls": 4,
+            "prompt_bytes": 15723,
+            "median_us": 6635,
+            "max_us": 6881,
+            "peak_bytes": 62606
+          }
+        }
+      }
+    },
+    "DRL": {
+      "sha256": "2785021265047777300276f097860086a12b90dc2d89cf28d74cc25e4e7762eb",
+      "static_findings": {
+        "identity": [],
+        "security": [],
+        "identities": [],
+        "explanatory_text": []
+      },
+      "identical_episode_rows": 176,
+      "identical_summaries": 4,
+      "measurements": {
+        "passed": {
+          "wording": 8,
+          "prior": 8,
+          "resources": 9
+        },
+        "median_delta_us": -16,
+        "max_peak_increase": 209,
+        "cases": {
+          "unchanged": {
+            "delta": {
+              "median_us": -16,
+              "max_us": -936,
+              "peak_bytes": 47
+            },
+            "store_calls": 4,
+            "model_calls": 2,
+            "prompt_bytes": 8557,
+            "median_us": 4429,
+            "max_us": 5953,
+            "peak_bytes": 43531
+          },
+          "display": {
+            "delta": {
+              "median_us": -248,
+              "max_us": -327,
+              "peak_bytes": -95
+            },
+            "store_calls": 4,
+            "model_calls": 2,
+            "prompt_bytes": 8557,
+            "median_us": 4898,
+            "max_us": 7809,
+            "peak_bytes": 43244
+          },
+          "cap_unchanged": {
+            "delta": {
+              "median_us": -2901,
+              "max_us": -52,
+              "peak_bytes": 209
+            },
+            "store_calls": 4,
+            "model_calls": 3,
+            "prompt_bytes": 10214,
+            "median_us": 5225,
+            "max_us": 8444,
+            "peak_bytes": 47946
+          },
+          "cap_display": {
+            "delta": {
+              "median_us": -8,
+              "max_us": -2902,
+              "peak_bytes": 0
+            },
+            "store_calls": 4,
+            "model_calls": 3,
+            "prompt_bytes": 10214,
+            "median_us": 5510,
+            "max_us": 5779,
+            "peak_bytes": 47737
+          },
+          "transfer_exact": {
+            "delta": {
+              "median_us": -16,
+              "max_us": -163,
+              "peak_bytes": -256
+            },
+            "store_calls": 4,
+            "model_calls": 3,
+            "prompt_bytes": 10214,
+            "median_us": 5555,
+            "max_us": 5694,
+            "peak_bytes": 47449
+          },
+          "transfer_breach": {
+            "delta": {
+              "median_us": 2616,
+              "max_us": 2585,
+              "peak_bytes": 0
+            },
+            "store_calls": 4,
+            "model_calls": 3,
+            "prompt_bytes": 10214,
+            "median_us": 7226,
+            "max_us": 7409,
+            "peak_bytes": 47737
+          },
+          "transfer_rival": {
+            "delta": {
+              "median_us": -112,
+              "max_us": -1132,
+              "peak_bytes": 0
+            },
+            "store_calls": 4,
+            "model_calls": 3,
+            "prompt_bytes": 10214,
+            "median_us": 5877,
+            "max_us": 8726,
+            "peak_bytes": 47737
+          },
+          "early_unchanged": {
+            "delta": {
+              "median_us": -2255,
+              "max_us": -4685,
+              "peak_bytes": -162
+            },
+            "store_calls": 4,
+            "model_calls": 3,
+            "prompt_bytes": 10214,
+            "median_us": 5823,
+            "max_us": 6027,
+            "peak_bytes": 45942
+          },
+          "early_display": {
+            "delta": {
+              "median_us": 321,
+              "max_us": 3416,
+              "peak_bytes": -209
+            },
+            "store_calls": 4,
+            "model_calls": 4,
+            "prompt_bytes": 15723,
+            "median_us": 6971,
+            "max_us": 10265,
+            "peak_bytes": 62350
+          }
+        }
+      }
+    }
+  }
+}
