@@ -59,7 +59,7 @@ def status(ep, ident):
     return 'read' if ident in ep.full else 'shown' if ident in ep.rows else 'unseen'
 
 
-def run(version, rows, expected, target=None):
+def run(version, rows, expected, target=None, *, capture_next_request=False):
     task = expected['task']
     basket = '+' in task
     variants = ('subject_shopper',)
@@ -76,6 +76,8 @@ def run(version, rows, expected, target=None):
             n = self.index
             if n >= len(rows) or body != rows[n]['request']:
                 result['first_change'] = n + 1
+                if capture_next_request:
+                    result['next_request'] = copy.deepcopy(body)
                 if n < len(rows):
                     prev = rows[n]['request']
                     result['changed_fields'] = sorted(key for key in prev.keys() | body.keys()

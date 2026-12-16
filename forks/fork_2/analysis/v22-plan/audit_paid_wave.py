@@ -1,15 +1,19 @@
 """Reconcile v22 paid-wave runner files against the D-F2-1 ledger.
 
-Run with the P1 folder and, when available, the P2 folder. This tool reads
-local records only. Use --require-complete for a final accounting check.
+Run with the registered P1/P2 or checkout-correction wave folders. This
+tool reads local records only. Use --require-complete for final accounting.
 Provider-reported usage and the runner's conservative fallbacks are separate.
 """
 
 import argparse
 import json
+import sys
 from collections import Counter
 from decimal import Decimal
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from checkout_correction_matrix import load_matrix, verify_correction_plan, verify_runner_plan
 
 
 ZERO = Decimal('0')
@@ -44,6 +48,28 @@ def call_estimate(request):
     return Decimal(prompt_size) / 3 * price_in + int(request.get('max_tokens') or 4096) * price_out
 
 
+def request_charge(row, reserve):
+    if row.get('capped'):
+        return ZERO, ZERO
+    if row.get('cost_reported') is True:
+        return amount(row['cost']), ZERO
+    if row.get('cost') is not None:
+        return ZERO, amount(row['cost'])
+    return ZERO, reserve
+
+
+def reservation_peak(rows):
+    """One worker. Use upper estimates after unpriced offline requests."""
+    provider = fallback = peak = ZERO
+    for row in rows:
+        reserve = call_estimate(row.get('request', row))
+        peak = max(peak, provider + fallback + reserve)
+        charge, estimate = request_charge(row, reserve)
+        provider += charge
+        fallback += estimate
+    return dict(peak_usd=peak, provider_usd=provider, fallback_usd=fallback, requests=len(rows))
+
+
 def audit_job(directory, job, finish):
     name = job['name']
     if Path(name).name != name or name in ('', '.', '..'):
@@ -53,7 +79,7 @@ def audit_job(directory, job, finish):
     calls, partial_calls = jsonl(folder / 'calls.jsonl')
     episodes, partial_episodes = jsonl(folder / 'episodes.jsonl')
     provider = fallback = ZERO
-    budget_capped = account_errors = 0
+    budget_capped = account_errors = unreported_charge = 0
     for row in calls:
         account_errors += str(row.get('status')) in ('401', '402', '403')
         if row.get('capped'):
@@ -62,8 +88,10 @@ def audit_job(directory, job, finish):
             provider += amount(row['cost'])
         elif row.get('transport_error'):
             fallback += call_estimate(row['request'])
+            unreported_charge += 1
         elif row.get('cost') is not None:
             fallback += amount(row['cost'])
+            unreported_charge += row.get('status') == 200
 
     issues = []
     summary = folder / 'summary.json'
@@ -73,6 +101,15 @@ def audit_job(directory, job, finish):
         phase = 'in_progress'
     if finish is not None:
         phase = 'incomplete'
+        if 'tasks' in job:
+            try:
+                verify_runner_plan(folder, job)
+                if [(episode['slot'], episode['task']) for episode in episodes] != [('X0', task) for task in job['tasks']]:
+                    issues.append('runner episodes differ from the ordered correction tasks')
+            except (OSError, ValueError, KeyError) as exc:
+                issues.append(str(exc))
+            if unreported_charge:
+                issues.append('runner has calls without verified provider charges')
         if summary.is_file():
             data = json.loads(summary.read_text())
             if (data.get('build') != job['build'] or data.get('dry') is not False
@@ -115,42 +152,72 @@ def audit(directory):
     exits, partial = jsonl(directory / 'wave-status.jsonl')
     budget = sum((amount(job['limit_usd']) for job in jobs), ZERO)
     names = {job['name'] for job in jobs}
-    if (len(names) != len(jobs) or PLANNED.get(phase) != (len(jobs), budget)
+    registered = PLANNED.get(phase)
+    build = None
+    if phase in ('checkout', 'remaining'):
+        matrix = load_matrix()
+        wave = matrix['waves'][phase]
+        build = verify_correction_plan(plan, matrix)
+        registered = (wave['run_count'], amount(wave['cap_usd']))
+    if (len(names) != len(jobs) or registered != (len(jobs), budget)
             or budget != amount(plan['planned_limit_usd'])):
-        raise ValueError('wave plan count, unique job names or total cap does not match v22')
+        raise ValueError('wave plan count, unique job names or total cap differs from registration')
     ends = {row['name']: row for row in exits if row['event'] == 'end'}
     if len(ends) != len(exits) or not ends.keys() <= names:
         raise ValueError('unexpected or repeated runner completion row')
     rows = [audit_job(directory, job, ends.get(job['name'])) for job in jobs]
     costs = {key: sum((row[key] for row in rows), ZERO) for key in (
         'provider_reported_usd', 'fallback_accounted_usd', 'accounted_usd', 'outstanding_cap_usd')}
-    return dict(phase=phase, planned_cap_usd=budget, counts=dict(Counter(row['state'] for row in rows)),
+    return dict(phase=phase, candidate=build, planned_cap_usd=budget, counts=dict(Counter(row['state'] for row in rows)),
                 has_wave_summary=(directory / 'wave-summary.json').is_file(), partial_status_row=partial,
                 **costs, runs=rows)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('waves', type=Path, nargs='+')
-    parser.add_argument('--prior-spend', default='40.0311')
+    parser.add_argument('waves', type=Path, nargs='*')
+    parser.add_argument('--prior-spend')
     parser.add_argument('--ledger-limit', default='55.00')
+    parser.add_argument('--competing-reserve', default='0')
+    parser.add_argument('--request-log', type=Path, help='replay reservations on local JSONL requests with one worker')
+    parser.add_argument('--run-cap', help='required with --request-log')
     parser.add_argument('--require-complete', action='store_true')
     args = parser.parse_args()
+    if args.request_log:
+        if args.waves or args.run_cap is None:
+            parser.error('--request-log needs --run-cap and no wave folders')
+        rows, partial = jsonl(args.request_log)
+        cap = amount(args.run_cap)
+        report = reservation_peak(rows)
+        passes = bool(rows) and not partial and report['peak_usd'] <= cap
+        print(json.dumps(dict(**report, cap_usd=cap, partial=partial, passes=passes), default=str))
+        return int(not passes)
+    if not args.waves or args.run_cap is not None:
+        parser.error('supply wave folders or a request log and run cap')
     phases = [audit(directory) for directory in args.waves]
     if len({phase['phase'] for phase in phases}) != len(phases):
         parser.error('pass no more than one folder per phase')
-    prior, limit = amount(args.prior_spend), amount(args.ledger_limit)
+    candidates = {phase['candidate'] for phase in phases if phase['candidate'] is not None}
+    if len(candidates) > 1:
+        parser.error('both correction waves must run the same candidate')
+    if candidates and any(phase['candidate'] is None for phase in phases):
+        parser.error('audit the closed v22 campaign and the correction waves separately')
+    default_prior = load_matrix()['budget']['ledger_usd'] if candidates else '40.0311'
+    prior, limit = amount(args.prior_spend or default_prior), amount(args.ledger_limit)
+    competing_reserve = amount(args.competing_reserve)
     accounted = prior + sum((phase['accounted_usd'] for phase in phases), ZERO)
     outstanding = sum((phase['outstanding_cap_usd'] for phase in phases), ZERO)
     issues = [f"{phase['phase']} {row['name']}: {issue}" for phase in phases
               for row in phase['runs'] for issue in row['issues']]
-    if accounted + outstanding > limit:
-        issues.append('accounted spend plus pending run caps exceeds D-F2-1')
+    if accounted + outstanding + competing_reserve > limit:
+        issues.append('accounted spend plus pending and competing run caps exceeds D-F2-1')
     if args.require_complete and any(not phase['has_wave_summary'] or phase['partial_status_row'] or
             any(row['state'] != 'complete' for row in phase['runs']) for phase in phases):
         issues.append('a wave is incomplete')
     print(json.dumps(dict(prior_usd=prior, ledger_limit_usd=limit, accounted_ledger_usd=accounted,
                           remaining_usd=limit - accounted, pending_run_cap_usd=outstanding,
+                          competing_reserve_usd=competing_reserve,
+                          available_after_reservations_usd=limit - accounted - outstanding - competing_reserve,
                           phase_reports=phases, issues=issues), indent=2, default=str))
     return int(bool(issues))
 

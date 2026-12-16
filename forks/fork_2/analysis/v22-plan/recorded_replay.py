@@ -1,4 +1,4 @@
-"""Replay v21 F or G recordings and stop at the first changed model request.
+"""Replay v21 F or G and failed v22 recordings up to a changed model request.
 
 Run with Python in isolated mode. Pass each recorded run directory with --run.
 Only episodes whose native source reproduces the recording enter a comparison.
@@ -12,16 +12,23 @@ import json
 import os
 import re
 import runpy
+import sys
 from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from audit_paid_wave import call_estimate, reservation_peak
 
 
 FORK = Path(__file__).resolve().parents[2]
 ROOT = FORK.parents[1]
 F_SHA = 'a69689fddf4eb8a1a321c28375a2eae487652ef78dffded5bd8de5d5bb305b5b'
 G_SHA = '68b816451ce4161d27cac5efa0591e669c15eb4d371e5bea4b997fc4ad45dd08'
-ARMS = {F_SHA: 'F', G_SHA: 'G'}
+FAILED_V22_SHA = '485a92163200848e6c7c2253e71c3245e983e34b7a157b5aaa42d2078abc95c0'
+FAILED_V22_BUILD = '5d2577ce5ebd64e27c69894db2d6373f5d6a6d8f'
+FAILED_V22_PATH = 'forks/fork_2/agent.py'
+ARMS = {F_SHA: 'F', G_SHA: 'G', FAILED_V22_SHA: 'failed-v22'}
 
 
 def sha(path):
@@ -58,10 +65,12 @@ def load_run(directory, load_calls):
     if (plan['artifacts'] != summary['artifacts'] or plan['build'] != summary['build']
             or plan['dry'] or summary['dry']):
         raise ValueError(f'{directory}: plan and summary do not identify a recorded run')
-    digest = summary['artifacts']['X0'][1]
+    artifact_path, digest = summary['artifacts']['X0']
     native = ARMS.get(digest)
     if native is None:
         raise ValueError(f'{directory}: unsupported recording artifact {digest}')
+    if native == 'failed-v22' and (summary['build'], artifact_path) != (FAILED_V22_BUILD, FAILED_V22_PATH):
+        raise ValueError(f'{directory}: wrong failed-v22 build or artifact path')
     episodes = [json.loads(line) for line in files['episodes.jsonl'].read_text().splitlines()]
     tasks = [row['task'] for row in episodes]
     if len(set(tasks)) != len(tasks) or any(row['slot'] != 'X0' for row in episodes):
@@ -158,7 +167,8 @@ def replay_run(args, directory, helper, source_hashes):
 
         for arm in targets:
             try:
-                result, candidate_calls = helper['run'](arm, copy.deepcopy(rows), expected)
+                result, candidate_calls = helper['run'](arm, copy.deepcopy(rows), expected,
+                                                        capture_next_request=args.reservations)
             except Exception as exc:
                 counts[f'{arm}:error'] += 1
                 emit(kind='comparison', arm=arm, status='error', error=type(exc).__name__, detail=str(exc)[:300], **context)
@@ -171,11 +181,22 @@ def replay_run(args, directory, helper, source_hashes):
             else:
                 verdict = 'different_ending'
             counts[f'{arm}:{verdict}'] += 1
+            reservations = {}
+            if args.reservations:
+                prefix = reservation_peak(rows[:result['matched_calls']])
+                pending = call_estimate(result['next_request']) if 'next_request' in result else None
+                peak = prefix['peak_usd']
+                if pending is not None:
+                    peak = max(peak, prefix['provider_usd'] + prefix['fallback_usd'] + pending)
+                reservations['episode_reservation'] = dict(
+                    matched_requests=prefix['requests'], provider_prefix_usd=str(prefix['provider_usd']),
+                    estimated_prefix_usd=str(prefix['fallback_usd']), next_estimate_usd=str(pending) if pending is not None else None,
+                    observed_peak_usd=str(peak), complete=verdict != 'stopped_on_model_request')
             emit(kind='comparison', arm=arm, status=verdict, matched_model_calls=result['matched_calls'],
                  model_call=result.get('first_change'), changed_fields=result.get('changed_fields'),
                  at_change=result.get('at_change'), first_action_difference=difference,
                  first_trace_difference=helper['first_trace_difference'](native_result['trace'], result['trace']),
-                 native_verdict=native_result.get('verdict'), verdict=result.get('verdict'), **context)
+                 native_verdict=native_result.get('verdict'), verdict=result.get('verdict'), **reservations, **context)
 
     if any(sha(path) != digest for path, digest in hashes.items()):
         raise ValueError(f'{directory}: a recording changed during replay')
@@ -188,11 +209,14 @@ def main():
     parser.add_argument('--run', type=Path, action='append', required=True)
     parser.add_argument('--stage-f', type=Path, help='path to the v21 stage F source')
     parser.add_argument('--stage-g', type=Path, default=FORK / 'agent_v21.py')
+    parser.add_argument('--failed-v22', type=Path, help='path to the original paid v22 source')
     parser.add_argument('--working', type=Path, default=FORK / 'agent.py')
     parser.add_argument('--working-sha256', help='require this exact working source hash')
+    parser.add_argument('--reservations', action='store_true',
+                        help='estimate one-worker episode reservations through the first changed request')
     arms = parser.add_mutually_exclusive_group()
     arms.add_argument('--native-only', action='store_true')
-    arms.add_argument('--arm', choices=('F', 'G', 'working'), action='append')
+    arms.add_argument('--arm', choices=('F', 'G', 'failed-v22', 'working'), action='append')
     parser.add_argument('--task', action='append')
     parser.add_argument('--seed', type=int, help='for a recording folder without a seed suffix')
     parser.add_argument('--limit', type=int, help='maximum selected episodes per run directory')
@@ -201,7 +225,8 @@ def main():
         parser.error('--limit must be positive')
     args.arm = list(dict.fromkeys(args.arm or ('G', 'working')))
     args.run = [path.resolve() for path in args.run]
-    inputs = {'F': (args.stage_f, F_SHA), 'G': (args.stage_g, G_SHA)}
+    inputs = {'F': (args.stage_f, F_SHA), 'G': (args.stage_g, G_SHA),
+              'failed-v22': (args.failed_v22, FAILED_V22_SHA)}
     if not args.native_only and 'working' in args.arm:
         inputs['working'] = (args.working, args.working_sha256)
     paths = {arm: path.resolve() for arm, (path, _) in inputs.items() if path is not None}

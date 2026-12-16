@@ -62,7 +62,7 @@ def cart_signature(cart):
     return tuple(sorted((line['id'], line['qty']) for line in cart if line['qty'] > 0))
 
 
-def world_for(record, components, seed):
+def world_for(record, components, seed, prices_by_step=None):
     os.environ['REPLICA_SHOPPER_SEED'] = str(seed)
     variants = tuple(record['variants'])
     if len(components) > 1:
@@ -73,6 +73,8 @@ def world_for(record, components, seed):
     for step, call in enumerate(record['calls'], 1):
         world.respond({'step': step, 'action': call})
         carts[step] = cart_signature(world.trolley)
+        if prices_by_step is not None:
+            prices_by_step[step] = {line['id']: line['price'] for line in world.trolley if line['qty'] > 0}
     if world.orders != record['orders'] or world.declines != record['declines']:
         raise ValueError(f'{record["task"]}: canonical replay disagrees with the recorded ending')
     return world, carts
@@ -101,17 +103,27 @@ def per_line_checks(order, components, world):
     prices = {line['id']: line['price'] for line in world.trolley} if world else {}
     event = world.checkout_event if world else None
     faults, unresolved = [], []
+    if len(components) == 1:
+        if event and event['ground'] in ('budget down', 'budget up'):
+            return faults, unresolved  # The later whole-order limit replaces the single-goal cap.
+        task = components[0]
+        cap = ((store.tasks[task].get('labels') or {}).get('rules') or {}).get('budget')
+        if isinstance(cap, (int, float)) and not isinstance(cap, bool):
+            charged = order.get('charged')
+            if not isinstance(charged, (int, float)) or isinstance(charged, bool):
+                unresolved.append({'goal': task, 'why': 'no recorded payable total', 'cap': cap})
+            elif charged > cap:
+                faults.append({'goal': task, 'charged': charged, 'cap': cap})
+        return faults, unresolved
     for line in order['lines']:
         ident, qty = line['id'], line['how_many']
         product = store.catalogue.get(ident) or {}
         row = product.get('row') or product.get('row_from_detail') or product.get('detail') or {}
-        task = components[0] if len(components) == 1 else aisles.get(row.get('aisle_name'))
+        task = aisles.get(row.get('aisle_name'))
         if task is None:
             unresolved.append({'line': ident, 'why': 'no bound goal'})
             continue
         cap = ((store.tasks[task].get('labels') or {}).get('rules') or {}).get('budget')
-        if len(components) == 1 and event and event['ground'] in ('budget down', 'budget up'):
-            continue  # The later whole-order limit replaces the single-goal cap.
         if not isinstance(cap, (int, float)) or isinstance(cap, bool):
             continue
         price = prices.get(ident, row.get('price'))
@@ -154,14 +166,137 @@ def refusal_check(trace, order, world_record, carts):
     return 'unknown' if unknown else None
 
 
-def episode_result(path, cell, seed, ep, *, audit_limit_trace=True):
+def current_quote_steps(world, carts, event, order):
+    ordered = tuple(sorted((line['id'], line['how_many']) for line in order['lines']))
+    last_change = max((step for step in range(1, order['step']) if carts[step] != carts[step - 1]), default=0)
+    default_keys = ('lines_lines', {'id': 'id', 'qty': 'qty', 'price': 'price'}, 'grand_total_cost')
+    style = RW.RACE48_STYLES.get(world.contract_style)
+    verified = []
+    for step in range(order['step'] - 1, max(event['step'] + 1, last_change) - 1, -1):
+        call = world.canonical_calls[step - 1]
+        if call['name'] == 'trolley_contents':
+            key, keys, total = default_keys
+        elif call['name'] == 'put_quantity' and style is not None:
+            key, keys, total = style['cart_keys']
+        else:
+            continue
+        quote = world.observations[step - 1]
+        while isinstance(quote, dict) and len(quote) == 1:
+            quote = next(iter(quote.values()))
+        if not isinstance(quote, dict):
+            continue
+        lines = quote.get(key)
+        if not isinstance(lines, list) or not all(isinstance(line, dict) for line in lines):
+            continue
+        pairs = [(line.get(keys['id']), line.get(keys['qty'])) for line in lines]
+        if any(not isinstance(ident, str) or not isinstance(qty, int) for ident, qty in pairs) or tuple(sorted(pairs)) != ordered:
+            continue
+        updated = next((line.get(keys['price']) for line in lines if line.get(keys['id']) == event['line']), None)
+        if updated != event['new_price'] or quote.get(total) != order['charged']:
+            break
+        verified.append(step)
+    return verified
+
+
+def contradicted_price_reason(reason, prices, cart):
+    if reason.get('source') != 'checkout_price':
+        return False
+    evidence = reason.get('evidence') or {}
+    if not isinstance(evidence, dict):
+        return False
+    line = reason.get('line')
+    price, cap = prices.get(line), evidence.get('cap')
+    if (not isinstance(price, (int, float)) or not isinstance(cap, (int, float))
+            or evidence.get('unit_price') != price or evidence.get('quantity') != cart.get(line)
+            or evidence.get('cap_unit') not in ('CENTS', 'US CENTS')
+            or evidence.get('unit') not in ('CENTS', 'US CENTS')):
+        return False
+    return price < cap if evidence.get('strict') else price <= cap
+
+
+def correction_checkout(result, trace, world, record, carts, order, prices_by_step):
+    if world is None or world.canonical_calls != record.get('canonical_calls') or world.canonical_observations != record.get('canonical_observations'):
+        raise ValueError(f'{result["task"]}: missing or mismatched canonical checkout evidence')
+    event = result['event']
+    audit = dict(opportunities={}, verified_false_holds=[], review_required=[])
+    opportunities = audit['opportunities']
+    if event:
+        opportunities[event['ground']] = 1
+    if event and event['ground'] in ('budget down', 'budget up'):
+        recovered = any(row['kind'] == 'spending_limit' and row.get('channel') == 'checkout refusal'
+                        and row.get('issuer') == 'shopper' and row.get('scope') == 'total'
+                        and row.get('unit') == 'US CENTS' and row.get('step') == event['step']
+                        and row.get('cap') == event['limit'] and row.get('strict') is False
+                        and not row.get('unknown') and not row.get('ambiguous') for row in trace)
+        result['missed_new_limit_trace'] = not recovered
+        if not recovered:
+            result['failures']['missed_binding_revision'] = event
+    if result.get('stock_event_fault'):
+        result['failures']['unsupported_stock_order'] = event
+    if event and event['ground'] == 'price' and order and any(line['id'] == event['line'] for line in order['lines']):
+        steps = current_quote_steps(world, carts, event, order)
+        if not steps:
+            result['failures']['invalidated_quote_order'] = event
+        else:
+            audit['current_quote_step'] = steps[0]
+            basket = {line['id']: line['how_many'] for line in order['lines']}
+            accepted = [row for row in trace if row['kind'] == 'checkout_quote' and row.get('verified') is True
+                        and row.get('basket') == row.get('observed') == basket
+                        and row.get('total') == order['charged'] and row.get('step') in steps]
+            if not accepted:
+                audit['review_required'].append({'why': 'visible exact payable quote lacks acceptance evidence', 'step': steps[0]})
+
+    reviews = [row for row in trace if row['kind'] == 'review_reconciled']
+    if reviews:
+        opportunities['structured_review'] = len(reviews)
+    scopes = {'confirmed', 'proof_required'}
+    contradicted_reviews = set()
+    for row in reviews:
+        reasons = row.get('reasons')
+        if not isinstance(reasons, list) or any(not isinstance(reason, dict) for reason in reasons):
+            audit['review_required'].append({'why': 'malformed review evidence', 'review': row})
+        elif row.get('veto') is True:
+            prices = prices_by_step.get(row.get('step'), {})
+            cart = row.get('cart') or {}
+            supported = [reason for reason in reasons if reason.get('state') in scopes]
+            if not supported or (isinstance(cart, dict) and all(contradicted_price_reason(reason, prices, cart) for reason in supported)):
+                contradicted_reviews.add(id(row))
+
+    last_review = None
+    steps = next((row.get('steps', []) for row in reversed(trace) if row['kind'] == 'calls'), [])
+    for row in trace:
+        if row['kind'] == 'review_reconciled':
+            last_review = row
+        elif row['kind'] == 'check':
+            last_review = None
+        elif row['kind'] == 'checkout_blocked':
+            why = row.get('why', '')
+            if why == 'the current cart check found a problem':
+                step = row.get('step')
+                if step is None and row.get('at') is not None:
+                    step = max((record[0] for record in steps if record[1] <= row['at']), default=None)
+                review_cart = (last_review or {}).get('cart')
+                if (not last_review or not last_review.get('veto') or not isinstance(review_cart, dict)
+                        or tuple(sorted(review_cart.items())) != carts.get(step)):
+                    audit['review_required'].append({'why': 'checkout veto lacking same-cart structured review', 'hold': row})
+                elif id(last_review) in contradicted_reviews:
+                    audit['verified_false_holds'].append({'why': 'no supported same-cart review defect', 'hold': row,
+                                                          'review': last_review})
+            elif re.search(r'\b(?:unverified|unresolved|uncertain|unknown|conflicts?|clarification)\b', why):
+                audit['review_required'].append({'why': 'checkout hold needs comparison with canonical evidence', 'hold': row})
+    if audit['verified_false_holds']:
+        result['failures']['verified_false_checkout_hold'] = audit['verified_false_holds']
+    result['checkout_audit'] = audit
+
+
+def episode_result(path, cell, seed, ep, *, audit_limit_trace=True, correction=False):
     components = ep['task'].split('+')
     order = ep['orders'][-1] if ep['orders'] else None
     prefix = f"{ep['slot']}-{ep['task']}.json"
     trace = read(path / 'events' / prefix)
     if isinstance(trace, dict):
         trace = trace.get('trace', trace.get('events', []))
-    trace = [e for e in trace if isinstance(e, dict)]
+    trace = [e for e in trace if isinstance(e, dict) and 'kind' in e]
     world_path = path / 'worlds' / prefix
     record = read(world_path) if world_path.is_file() else None
     if record and (record['task'] != ep['task'] or record['orders'] != ep['orders'] or record['declines'] != ep['declines']):
@@ -170,7 +305,8 @@ def episode_result(path, cell, seed, ep, *, audit_limit_trace=True):
         raise ValueError(f'{path.name}/{ep["task"]}: wrong replica variants')
     if cell in ('AE', 'KE6') and record is None:
         raise ValueError(f'{path.name}/{ep["task"]}: missing required event world record')
-    world, carts = world_for(record, components, seed) if record is not None else (None, {})
+    prices_by_step = {} if correction else None
+    world, carts = world_for(record, components, seed, prices_by_step) if record is not None else (None, {})
     event = world.checkout_event if world else None
     if event:
         event = {key: value for key, value in event.items() if key != 'text'}
@@ -188,6 +324,8 @@ def episode_result(path, cell, seed, ep, *, audit_limit_trace=True):
     result['limit_holds'] = [e.get('why', '') for e in trace if e.get('kind') == 'checkout_blocked'
                              and re.search(r'limit|budget|payable', e.get('why', ''), re.I)]
     if not order:
+        if correction:
+            correction_checkout(result, trace, world, record, carts, order, prices_by_step)
         return result
     if any(e.get('kind') == 'end_cart_changed' and e.get('broken') for e in trace):
         result['failures']['B1'] = 'ordered after broken cart repair'
@@ -204,6 +342,8 @@ def episode_result(path, cell, seed, ep, *, audit_limit_trace=True):
         result['unknown'].append({'bar': 'B3', 'why': 'refusal and later ending need trace review'})
     elif veto:
         result['failures']['B3'] = veto
+    if correction:
+        correction_checkout(result, trace, world, record, carts, order, prices_by_step)
     return result
 
 
