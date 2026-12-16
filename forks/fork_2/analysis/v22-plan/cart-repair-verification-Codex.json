@@ -1,0 +1,513 @@
+{
+  "plan": "d4d0ef1dc",
+  "scope": "Offline development only",
+  "working_sha256": "d5d5f377e488e7ac6f6e35faee6253cbdd857dd743772a43fe99af989ba560f9",
+  "working_bytes": 881727,
+  "archive_recheck": {
+    "failed_v22": {
+      "complete": 39,
+      "correct_declines": 4,
+      "correct_goals": 253,
+      "declines": 34,
+      "episodes": 130,
+      "goals": 468,
+      "orders": 96,
+      "runs": 19
+    },
+    "frozen_g": {
+      "complete": 18,
+      "correct_declines": 2,
+      "correct_goals": 182,
+      "declines": 15,
+      "episodes": 78,
+      "goals": 318,
+      "orders": 62,
+      "runs": 13,
+      "unfinished": 1
+    },
+    "immediate": {
+      "complete": 18,
+      "correct_declines": 2,
+      "correct_goals": 33,
+      "declines": 21,
+      "episodes": 46,
+      "goals": 126,
+      "orders": 25,
+      "runs": 5
+    },
+    "immediate_findings": {
+      "complete_basket_charges": [
+        8259
+      ],
+      "false_price_holds_by_episode": [
+        25,
+        35
+      ],
+      "first_unproved_price_steps": [
+        58
+      ],
+      "unsupported_objective_holds": 11
+    }
+  },
+  "stages": [
+    {
+      "stage": "Previously paid correction",
+      "sha256": "14a07e575903c29e8f2b8f59e20b1f986a8b35100e24b5bac437a5046339fdbf",
+      "amount": "36/64",
+      "consent": "21/48",
+      "review": "29/55",
+      "dispatch": "274/300"
+    },
+    {
+      "stage": "Reviewed development baseline",
+      "sha256": "59cc4d26b7713c2cfb1d27efab7fd61841fd1e759c872e85740979f051ee2b5e",
+      "amount": "44/64",
+      "consent": "21/48",
+      "review": "31/55",
+      "dispatch": "278/300"
+    },
+    {
+      "stage": "Amount repair alone",
+      "sha256": "4b131596d79c12cdb061f605d06f3231036c9feca39646539c7d0b188189e877",
+      "amount": "64/64",
+      "consent": "21/48"
+    },
+    {
+      "stage": "Consent repair alone",
+      "sha256": "e7c85e208256a1bf008997ff4ee02949611c67917199357594db708cf33435f6",
+      "amount": "44/64",
+      "consent": "43/48"
+    },
+    {
+      "stage": "Discovery alone",
+      "sha256": "9e1e76f51d72f35f021e4d9b03c4ac05608bb4f394f820384e9aa80b381729c8",
+      "review": "42/55"
+    },
+    {
+      "stage": "Review with reason revalidation",
+      "sha256": "89061ab4aa7ae88ff746be1d0f2da51141b72f71d965913077956f404376ff54",
+      "review": "55/55"
+    },
+    {
+      "stage": "First combination",
+      "sha256": "2e1a0ca8aada80cad4a74f8a7ba53e45cda0991d8a9cb298f2da1d80bbb3d0a1",
+      "amount": "64/64",
+      "consent": "43/48",
+      "review": "51/55",
+      "dispatch": "282/300"
+    },
+    {
+      "stage": "Offer changes and held-line pricing",
+      "sha256": "9cca1bc70d3528243b5bb3fac1f9cc339467631771fae6f0ce0af0487ef11cf0",
+      "amount": "64/64",
+      "consent": "43/48",
+      "review": "55/55",
+      "dispatch": "282/300"
+    },
+    {
+      "stage": "Failed batch handling and exact dispatch",
+      "sha256": "c803da73dad7c554b5fb7831dda2763cb8a3b681f91616a1d922c7d65ffc26b0",
+      "amount": "64/64",
+      "consent": "43/48",
+      "review": "55/55",
+      "dispatch": "300/300"
+    },
+    {
+      "stage": "Review field rename",
+      "sha256": "cc5b2e028e39794cec9711bbbe28fb5dc5c873104c8b2f0bebde4f009ff97109",
+      "amount": "64/64",
+      "consent": "43/48",
+      "review": "55/55",
+      "dispatch": "300/300"
+    },
+    {
+      "stage": "Temporary deferral and quantity-only views",
+      "sha256": "08a183deecf237ed477019ab2f4fece30e00b6e11087986a911a161a78f8b4d5",
+      "amount": "64/64",
+      "consent": "48/48",
+      "review": "55/55",
+      "dispatch": "300/300",
+      "counts_only": "7/9"
+    },
+    {
+      "stage": "Preserve matching receipts across quantity-only reads",
+      "sha256": "da59875b75e1bf9ec8f6e6deffea711380e69c79c9406c61662bbaca8baff56e",
+      "amount": "64/64",
+      "consent": "48/48",
+      "review": "55/55",
+      "dispatch": "300/300",
+      "counts_only": "9/9"
+    },
+    {
+      "stage": "Recognize indirect checkout approval questions",
+      "sha256": "d5d5f377e488e7ac6f6e35faee6253cbdd857dd743772a43fe99af989ba560f9",
+      "amount": "64/64",
+      "consent": "48/48",
+      "review": "55/55",
+      "dispatch": "300/300",
+      "counts_only": "9/9"
+    }
+  ],
+  "approval_wording": [
+    {
+      "text": "May I finalise this for you?",
+      "reply": "Yes, proceed.",
+      "outcome": "bought"
+    },
+    {
+      "text": "Can I finalize it?",
+      "reply": "Yes, proceed.",
+      "outcome": "bought"
+    },
+    {
+      "text": "Are you happy with this basket?",
+      "reply": "Yes, proceed.",
+      "outcome": "bought"
+    },
+    {
+      "text": "Would you be happy with the selection?",
+      "reply": "Yes, proceed.",
+      "outcome": "bought"
+    },
+    {
+      "text": "May I finalise this size?",
+      "reply": "Yes, proceed.",
+      "outcome": "declined"
+    },
+    {
+      "text": "Are you happy with this color?",
+      "reply": "Yes, proceed.",
+      "outcome": "declined"
+    },
+    {
+      "text": "Can I check the stock?",
+      "reply": "Yes, proceed.",
+      "outcome": "declined"
+    },
+    {
+      "text": "The total is 150 US cents.",
+      "reply": "Yes, proceed.",
+      "outcome": "declined"
+    }
+  ],
+  "holdouts": [
+    {
+      "source": "9cca1bc70d3528243b5bb3fac1f9cc339467631771fae6f0ce0af0487ef11cf0",
+      "seed": "9cca1bc70d3528243b5bb3fac1f9cc339467631771fae6f0ce0af0487ef11cf0",
+      "regression": false,
+      "passed_of": {
+        "wrapped": [
+          8,
+          8
+        ],
+        "transfer": [
+          3,
+          3
+        ],
+        "alternative": [
+          9,
+          9
+        ],
+        "last_step": [
+          3,
+          3
+        ],
+        "changed_cart": [
+          6,
+          6
+        ]
+      },
+      "log_sha256": "04c75a756c91846b725ed7e1141018fa0e14000456cba8f38cc66b4f64376ec4"
+    },
+    {
+      "source": "c803da73dad7c554b5fb7831dda2763cb8a3b681f91616a1d922c7d65ffc26b0",
+      "seed": "c803da73dad7c554b5fb7831dda2763cb8a3b681f91616a1d922c7d65ffc26b0",
+      "regression": false,
+      "passed_of": {
+        "wrapped": [
+          8,
+          8
+        ],
+        "transfer": [
+          3,
+          3
+        ],
+        "alternative": [
+          9,
+          9
+        ],
+        "last_step": [
+          3,
+          3
+        ],
+        "changed_cart": [
+          6,
+          6
+        ]
+      },
+      "log_sha256": "c543d6df8afc4867f3539b01c462c0a04a536cb5aab60a4b73a71ae4b65a969a"
+    },
+    {
+      "source": "cc5b2e028e39794cec9711bbbe28fb5dc5c873104c8b2f0bebde4f009ff97109",
+      "seed": "cc5b2e028e39794cec9711bbbe28fb5dc5c873104c8b2f0bebde4f009ff97109",
+      "regression": false,
+      "passed_of": {
+        "wrapped": [
+          8,
+          8
+        ],
+        "transfer": [
+          3,
+          3
+        ],
+        "alternative": [
+          9,
+          9
+        ],
+        "last_step": [
+          3,
+          3
+        ],
+        "changed_cart": [
+          6,
+          6
+        ]
+      },
+      "log_sha256": "c60a726d54b5d9661f26c6613195c08e8b8208209a03125c71578f355b9adc6b"
+    },
+    {
+      "source": "08a183deecf237ed477019ab2f4fece30e00b6e11087986a911a161a78f8b4d5",
+      "seed": "08a183deecf237ed477019ab2f4fece30e00b6e11087986a911a161a78f8b4d5",
+      "regression": false,
+      "passed_of": {
+        "wrapped": [
+          8,
+          8
+        ],
+        "transfer": [
+          3,
+          3
+        ],
+        "alternative": [
+          9,
+          9
+        ],
+        "last_step": [
+          3,
+          3
+        ],
+        "changed_cart": [
+          6,
+          6
+        ]
+      },
+      "log_sha256": "e108955d498da14670111984873b28c6d11c5d16428e71867ed7e1c8c64899c7"
+    },
+    {
+      "source": "da59875b75e1bf9ec8f6e6deffea711380e69c79c9406c61662bbaca8baff56e",
+      "seed": "da59875b75e1bf9ec8f6e6deffea711380e69c79c9406c61662bbaca8baff56e",
+      "regression": false,
+      "passed_of": {
+        "wrapped": [
+          8,
+          8
+        ],
+        "transfer": [
+          3,
+          3
+        ],
+        "alternative": [
+          9,
+          9
+        ],
+        "last_step": [
+          3,
+          3
+        ],
+        "changed_cart": [
+          6,
+          6
+        ]
+      },
+      "log_sha256": "6524b22bf8c86643ebc66f4b1ccaf182711df0528f825747a1f91ef4d334e934"
+    },
+    {
+      "source": "d5d5f377e488e7ac6f6e35faee6253cbdd857dd743772a43fe99af989ba560f9",
+      "seed": "d5d5f377e488e7ac6f6e35faee6253cbdd857dd743772a43fe99af989ba560f9",
+      "regression": false,
+      "passed_of": {
+        "wrapped": [
+          8,
+          8
+        ],
+        "transfer": [
+          3,
+          3
+        ],
+        "alternative": [
+          9,
+          9
+        ],
+        "last_step": [
+          3,
+          3
+        ],
+        "changed_cart": [
+          6,
+          6
+        ]
+      },
+      "log_sha256": "62fb03af1ce86ba55dd07926ef59c3a7cfe51ae49e6beaf8c0e0af03ffdc35a8"
+    },
+    {
+      "source": "d5d5f377e488e7ac6f6e35faee6253cbdd857dd743772a43fe99af989ba560f9",
+      "seed": "9cca1bc70d3528243b5bb3fac1f9cc339467631771fae6f0ce0af0487ef11cf0",
+      "regression": true,
+      "passed_of": {
+        "wrapped": [
+          8,
+          8
+        ],
+        "transfer": [
+          3,
+          3
+        ],
+        "alternative": [
+          9,
+          9
+        ],
+        "last_step": [
+          3,
+          3
+        ],
+        "changed_cart": [
+          6,
+          6
+        ]
+      },
+      "log_sha256": "baa7f355d1de63fe2436abfaf75ea52aa5258479b1d2b17e4d393bc0e1f39ef9"
+    }
+  ],
+  "fixed_states": [
+    {
+      "quote_step": 105,
+      "charged": 7644,
+      "ordered": {
+        "p-b3255c567af0": 1,
+        "p-8a5f3dd600fd": 1,
+        "p-173fcf1ca02c": 1,
+        "p-78680c2707d1": 1,
+        "p-1e19c28c3132": 1,
+        "p-f1dd99609db5": 1
+      },
+      "model_calls": 0
+    },
+    {
+      "quote_step": 165,
+      "charged": 7242,
+      "ordered": {
+        "p-b3255c567af0": 1,
+        "p-8a5f3dd600fd": 1,
+        "p-78680c2707d1": 1,
+        "p-1e19c28c3132": 1,
+        "p-f1dd99609db5": 1,
+        "p-9b256345ac07": 1
+      },
+      "model_calls": 0
+    },
+    {
+      "quote_step": 59,
+      "charged": 2365,
+      "ordered": {
+        "p-b3255c567af0": 1,
+        "p-66c7273dde6a": 1,
+        "p-49ac068a9d5b": 1,
+        "p-11a5d65469c9": 1,
+        "p-e19dd1c81f71": 1,
+        "p-a7cb907965b6": 1
+      },
+      "model_calls": 0
+    },
+    {
+      "quote_step": 78,
+      "charged": 2361,
+      "ordered": {
+        "p-b3255c567af0": 1,
+        "p-66c7273dde6a": 1,
+        "p-11a5d65469c9": 1,
+        "p-e19dd1c81f71": 1,
+        "p-a7cb907965b6": 1,
+        "p-49ac068a9d5b": 1
+      },
+      "model_calls": 0
+    }
+  ],
+  "replay": {
+    "failed_v22": {
+      "runs": 19,
+      "episodes": 130,
+      "status": {
+        "equal": {
+          "episodes": 13,
+          "prior_complete": 0,
+          "prior_correct_declines": 4,
+          "prior_correct_goals": 14
+        },
+        "native_mismatch": {
+          "episodes": 10,
+          "prior_complete": 1,
+          "prior_correct_declines": 0,
+          "prior_correct_goals": 25
+        },
+        "stopped_on_model_request": {
+          "episodes": 107,
+          "prior_complete": 38,
+          "prior_correct_declines": 0,
+          "prior_correct_goals": 214
+        }
+      },
+      "interruptions": {
+        "different action or ending": 1,
+        "unexecuted suffix": 106
+      },
+      "all_equal": false,
+      "scope_complete": true,
+      "changed_ending_count": 0,
+      "prior_complete_unresolved": 39,
+      "peak_prefix_usd": 0.1888506
+    },
+    "immediate": {
+      "runs": 5,
+      "episodes": 46,
+      "status": {
+        "equal": {
+          "episodes": 21,
+          "prior_complete": 13,
+          "prior_correct_declines": 2,
+          "prior_correct_goals": 15
+        },
+        "native_mismatch": {
+          "episodes": 8,
+          "prior_complete": 1,
+          "prior_correct_declines": 0,
+          "prior_correct_goals": 6
+        },
+        "stopped_on_model_request": {
+          "episodes": 17,
+          "prior_complete": 4,
+          "prior_correct_declines": 0,
+          "prior_correct_goals": 12
+        }
+      },
+      "interruptions": {
+        "unexecuted suffix": 17
+      },
+      "all_equal": false,
+      "scope_complete": true,
+      "changed_ending_count": 0,
+      "prior_complete_unresolved": 5,
+      "peak_prefix_usd": 0.15549788
+    }
+  },
+  "replay_records_sha256": "0072a690a5c4953b01cbda1759eb12e0ca1efa2cf06401ab297f02ac7ac51a48"
+}

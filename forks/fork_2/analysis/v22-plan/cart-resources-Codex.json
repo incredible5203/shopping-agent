@@ -1,0 +1,611 @@
+{
+  "held_sha256": "59cc4d26b7713c2cfb1d27efab7fd61841fd1e759c872e85740979f051ee2b5e",
+  "candidate_and_seed_sha256": "d5d5f377e488e7ac6f6e35faee6253cbdd857dd743772a43fe99af989ba560f9",
+  "python": "3.12.15",
+  "first_cents": 309,
+  "second_cents": 229,
+  "shift_cents": 12,
+  "method": [
+    "Both arms use the same local scripted replies. Two explicit carry_out reads deliver both receipts without network calls.",
+    "Store calls exclude setup. Prompt bytes sum UTF-8 message contents received by the script.",
+    "One warmup, alternating order, median of nine untraced wall times in microseconds.",
+    "Peak bytes are the maximum additional traced Python allocations in three separate trials, excluding setup. This does not measure RSS.",
+    "Deltas subtract the held arm. Timing and allocation figures vary across runs.",
+    "Transfers keep the total fixed. A cheaper rival has zero stock except in transfer_rival.",
+    "Early cases review before the cap revision. A repeated check can reuse an identical cached prompt."
+  ],
+  "cases": {
+    "unchanged": {
+      "held": {
+        "store_calls": 4,
+        "model_calls": 2,
+        "prompt_bytes": 8557,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "check",
+            5457
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 18685,
+        "peak_bytes": 42984
+      },
+      "candidate": {
+        "store_calls": 4,
+        "model_calls": 2,
+        "prompt_bytes": 8557,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "check",
+            5457
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 27270,
+        "peak_bytes": 43680
+      },
+      "delta": {
+        "store_calls": 0,
+        "model_calls": 0,
+        "prompt_bytes": 0,
+        "median_us": 8585,
+        "peak_bytes": 696
+      }
+    },
+    "display": {
+      "held": {
+        "store_calls": 4,
+        "model_calls": 2,
+        "prompt_bytes": 8557,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "check",
+            5457
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "declined",
+        "expected_dispatch": false,
+        "review_passes": 1,
+        "median_us": 12603,
+        "peak_bytes": 43528
+      },
+      "candidate": {
+        "store_calls": 4,
+        "model_calls": 2,
+        "prompt_bytes": 8557,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "check",
+            5457
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 21654,
+        "peak_bytes": 43297
+      },
+      "delta": {
+        "store_calls": 0,
+        "model_calls": 0,
+        "prompt_bytes": 0,
+        "median_us": 9051,
+        "peak_bytes": -231
+      }
+    },
+    "cap_unchanged": {
+      "held": {
+        "store_calls": 4,
+        "model_calls": 4,
+        "prompt_bytes": 13363,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ],
+          [
+            "check",
+            5457
+          ],
+          [
+            "gate",
+            3149
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 23059,
+        "peak_bytes": 47976
+      },
+      "candidate": {
+        "store_calls": 4,
+        "model_calls": 3,
+        "prompt_bytes": 10214,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ],
+          [
+            "check",
+            5457
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 23942,
+        "peak_bytes": 47899
+      },
+      "delta": {
+        "store_calls": 0,
+        "model_calls": -1,
+        "prompt_bytes": -3149,
+        "median_us": 883,
+        "peak_bytes": -77
+      }
+    },
+    "cap_display": {
+      "held": {
+        "store_calls": 5,
+        "model_calls": 4,
+        "prompt_bytes": 13552,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ],
+          [
+            "check",
+            5457
+          ],
+          [
+            "gate",
+            3338
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents.",
+          "The order total is 5.38 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 21024,
+        "peak_bytes": 50406
+      },
+      "candidate": {
+        "store_calls": 4,
+        "model_calls": 3,
+        "prompt_bytes": 10214,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ],
+          [
+            "check",
+            5457
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 22532,
+        "peak_bytes": 47690
+      },
+      "delta": {
+        "store_calls": -1,
+        "model_calls": -1,
+        "prompt_bytes": -3338,
+        "median_us": 1508,
+        "peak_bytes": -2716
+      }
+    },
+    "transfer_exact": {
+      "held": {
+        "store_calls": 5,
+        "model_calls": 4,
+        "prompt_bytes": 13552,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ],
+          [
+            "check",
+            5457
+          ],
+          [
+            "gate",
+            3338
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents.",
+          "The order total is 5.38 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 20565,
+        "peak_bytes": 50615
+      },
+      "candidate": {
+        "store_calls": 4,
+        "model_calls": 3,
+        "prompt_bytes": 10214,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ],
+          [
+            "check",
+            5457
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 22377,
+        "peak_bytes": 47355
+      },
+      "delta": {
+        "store_calls": -1,
+        "model_calls": -1,
+        "prompt_bytes": -3338,
+        "median_us": 1812,
+        "peak_bytes": -3260
+      }
+    },
+    "transfer_breach": {
+      "held": {
+        "store_calls": 5,
+        "model_calls": 4,
+        "prompt_bytes": 13552,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ],
+          [
+            "check",
+            5457
+          ],
+          [
+            "gate",
+            3338
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents.",
+          "The order total is 5.38 US cents."
+        ],
+        "ending": "declined",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 24935,
+        "peak_bytes": 50406
+      },
+      "candidate": {
+        "store_calls": 4,
+        "model_calls": 3,
+        "prompt_bytes": 10214,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ],
+          [
+            "check",
+            5457
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "declined",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 28310,
+        "peak_bytes": 47611
+      },
+      "delta": {
+        "store_calls": -1,
+        "model_calls": -1,
+        "prompt_bytes": -3338,
+        "median_us": 3375,
+        "peak_bytes": -2795
+      }
+    },
+    "transfer_rival": {
+      "held": {
+        "store_calls": 5,
+        "model_calls": 4,
+        "prompt_bytes": 13552,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ],
+          [
+            "check",
+            5457
+          ],
+          [
+            "gate",
+            3338
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents.",
+          "The order total is 5.38 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": false,
+        "review_passes": 1,
+        "median_us": 23635,
+        "peak_bytes": 50374
+      },
+      "candidate": {
+        "store_calls": 4,
+        "model_calls": 3,
+        "prompt_bytes": 10214,
+        "prompts": [
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ],
+          [
+            "check",
+            5457
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "declined",
+        "expected_dispatch": true,
+        "review_passes": 1,
+        "median_us": 30652,
+        "peak_bytes": 47530
+      },
+      "delta": {
+        "store_calls": -1,
+        "model_calls": -1,
+        "prompt_bytes": -3338,
+        "median_us": 7017,
+        "peak_bytes": -2844
+      }
+    },
+    "early_unchanged": {
+      "held": {
+        "store_calls": 4,
+        "model_calls": 4,
+        "prompt_bytes": 13363,
+        "prompts": [
+          [
+            "check",
+            5457
+          ],
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ],
+          [
+            "gate",
+            3149
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 2,
+        "median_us": 31749,
+        "peak_bytes": 50829
+      },
+      "candidate": {
+        "store_calls": 4,
+        "model_calls": 3,
+        "prompt_bytes": 10214,
+        "prompts": [
+          [
+            "check",
+            5457
+          ],
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 2,
+        "median_us": 33966,
+        "peak_bytes": 46023
+      },
+      "delta": {
+        "store_calls": 0,
+        "model_calls": -1,
+        "prompt_bytes": -3149,
+        "median_us": 2217,
+        "peak_bytes": -4806
+      }
+    },
+    "early_display": {
+      "held": {
+        "store_calls": 5,
+        "model_calls": 5,
+        "prompt_bytes": 19061,
+        "prompts": [
+          [
+            "check",
+            5457
+          ],
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ],
+          [
+            "check",
+            5509
+          ],
+          [
+            "gate",
+            3338
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents.",
+          "The order total is 5.38 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 2,
+        "median_us": 43547,
+        "peak_bytes": 59085
+      },
+      "candidate": {
+        "store_calls": 4,
+        "model_calls": 4,
+        "prompt_bytes": 15723,
+        "prompts": [
+          [
+            "check",
+            5457
+          ],
+          [
+            "gate",
+            3100
+          ],
+          [
+            "note",
+            1657
+          ],
+          [
+            "check",
+            5509
+          ]
+        ],
+        "messages": [
+          "The order total is 538 US cents."
+        ],
+        "ending": "bought",
+        "expected_dispatch": true,
+        "review_passes": 2,
+        "median_us": 48516,
+        "peak_bytes": 62457
+      },
+      "delta": {
+        "store_calls": -1,
+        "model_calls": -1,
+        "prompt_bytes": -3338,
+        "median_us": 4969,
+        "peak_bytes": 3372
+      }
+    }
+  }
+}

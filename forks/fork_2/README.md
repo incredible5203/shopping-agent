@@ -32,14 +32,22 @@ eligibility and advantage of recommended replacements. All four recorded
 cart controls dispatched at their verified totals. Both baskets still
 missed product requirements.
 
-**Hold `97b8f55bf` for repairs.** The [preservation review](analysis/v22-plan/cart-evidence-preservation-review.md)
+**Why `97b8f55bf` was held.** The [preservation review](analysis/v22-plan/cart-evidence-preservation-review.md)
 found an over-limit dispatch, a lost affordable dispatch and missing
 eligible alternatives in local comparisons. The [final repair plan](update-plan-agent-v22-cart-evidence-2026-12-16.md)
 covers the first checkout, retries, changing limits, customer approval
 and updated alternatives. The [Codex impact analysis](../../notes/review-fork2-v22-cart-plan-codex-2026-12-16/impact-Codex.md)
 specifies the paired controls and adds the 46 immediate recordings to
-the two earlier reference sets. The next build must pass the offline checks.
-No new paid run, freeze or submission took place.
+the two earlier reference sets.
+
+**December 16 repair build `d5d5f377` remains unfrozen.** The
+[Codex build record](build-log-agent-v22-cart-repair-Codex.md) covers
+receipt validation, shopper approval, replacement reviews and all six
+checkout paths. The 261 existing controls and 300 dispatch checks passed.
+Strict replay reproduced 13 of the most recent 18 complete purchases.
+Four stopped at changed requests and one basket failed native replay.
+The [verification record](analysis/v22-plan/cart-repair-verification-Codex.json)
+keeps these outcomes open. No new paid run, freeze or submission took place.
 
 ## Unpublished code: a `sasu_v8` copy (not used)
 

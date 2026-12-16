@@ -1,0 +1,28 @@
+{
+  "schema": "cart-repair/1",
+  "plan": "forks/fork_2/update-plan-agent-v22-cart-evidence-2026-12-16.md",
+  "held_sha256": "59cc4d26b7713c2cfb1d27efab7fd61841fd1e759c872e85740979f051ee2b5e",
+  "matrix_sha256": "184e8ead48f178185efa06ff26b6de07a1f9180fcd798bb0e0107fd331d41e05",
+  "archive_index": "notes/review-fork2-v22-cart-plan-codex-2026-12-16/out/exposure-Codex.json",
+  "archive_index_sha256": "96fd246e2d8e6f12623666206b8b365b84968a01957775a0b18c169a193ff088",
+  "replica_sha256": {
+    "tests/r20_replica_world.py": "413bc4669624c682ac9b14212307eba45a2ed6c4d1298959cd6e4dfaa5c1f58a",
+    "forks/fork_1/replica_basket.py": "bf96b68a16800a01e14fc15d4e249e110b191f7b050dd1179435ed9837bd7205"
+  },
+  "last_settled_usd": "46.077265020",
+  "limit_usd": "55",
+  "expected_immediate": {
+    "false_price_holds_by_episode": [25, 35],
+    "first_unproved_price_steps": [58],
+    "unsupported_objective_holds": 11,
+    "complete_basket_charges": [8259]
+  },
+  "negative_controls": [
+    "refused", "fault_text", "was_applied=false", "same quantity replacement",
+    "wrong line or quantity at correct charge", "conflicting prices or currency",
+    "missing mandatory fee", "unknown mandatory charge", "unproved line cap",
+    "ineligible product", "stock shortage", "unverified rounded step",
+    "combined 2193 over 1500", "incomplete calls", "duplicate jobs",
+    "reused source", "mixed waves", "quality flag remains open"
+  ]
+}
