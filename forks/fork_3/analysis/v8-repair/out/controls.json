@@ -1,0 +1,73 @@
+{
+  "cases": 133,
+  "changed_outcomes": [],
+  "prior": "cc3100c7cd4e4393e7984b54f45c1dce384341bbe2b554586a1c3bc258c05ef8",
+  "prior_cases_sha256": "345290f042ffb6d118806b2945bf137ece3d5820d4b5b8363b9f7325ac9f78c5",
+  "refusal_comparisons": 36,
+  "refusal_outcomes": {
+    "baseline": {
+      "budget": {
+        "correct decline": 3,
+        "missing ending": 1
+      },
+      "drop": {
+        "correct purchase": 3,
+        "missing ending": 1
+      },
+      "price": {
+        "correct purchase": 3,
+        "missing ending": 3,
+        "wrong order": 6
+      },
+      "stock": {
+        "correct decline": 2,
+        "correct purchase": 2,
+        "missing ending": 4,
+        "wrong order": 8
+      }
+    },
+    "candidate": {
+      "budget": {
+        "correct decline": 3,
+        "missing ending": 1
+      },
+      "drop": {
+        "correct purchase": 3,
+        "missing ending": 1
+      },
+      "price": {
+        "correct purchase": 3,
+        "missing ending": 3,
+        "wrong order": 6
+      },
+      "stock": {
+        "correct decline": 2,
+        "correct purchase": 2,
+        "missing ending": 4,
+        "wrong order": 8
+      }
+    }
+  },
+  "review_and_supplement_calls": {
+    "_cart_after": 56,
+    "_cart_modes": 46,
+    "_receipt": 39,
+    "_receipt_read": 72,
+    "buy_faults": 56,
+    "buy_repair": 14,
+    "cart_prices": 16,
+    "cart_took": 29,
+    "combined_units": 18,
+    "count_fixes": 14,
+    "finish": 56,
+    "order_check": 143,
+    "repair_mark": 3,
+    "settle_pending": 2111,
+    "split_allowed": 20
+  },
+  "sha256": "65c01170c590a3d70f2c04b8f8af3c7b9e4cb08eeee2930ab81e2cb586e937c2",
+  "source_revisions": [
+    "4de23a3565886f2b45963efbd74c24bc1f89555f"
+  ],
+  "trials_per_case": 4
+}
