@@ -1,0 +1,461 @@
+{
+  "arm": "no_action",
+  "interface_manifest_sha256": "926a1e202e8ca73918a40b75fe577ed1b63de3c961f84e532289f2d38244e351",
+  "driver_sha256": "d7ed3c45c4119a1a8cf5b90d7539ede524c66816c6c02268f9ac30d6d75f886a",
+  "builder_sha256": "100d7c06c83e345775001571a71120ef33dfa607ee6e47288c8ccee87dd59a59",
+  "engines": {
+    "repair": {
+      "sha256": "65c01170c590a3d70f2c04b8f8af3c7b9e4cb08eeee2930ab81e2cb586e937c2",
+      "size_bytes": 898028,
+      "scope": "Original v8 repair."
+    },
+    "neutral": {
+      "sha256": "33d38d3fd525c7f504c0c89f70f0bc826ca3e717ee53bb36c401b75f3a520c07",
+      "size_bytes": 890447,
+      "scope": "Neutral changes only."
+    },
+    "transport": {
+      "sha256": "05ada1c05f94f400b0c08d701b2731dfc6cf950b3c86787252892d74f4352588",
+      "size_bytes": 890638,
+      "scope": "Neutral plus all transport edits."
+    },
+    "without_ending": {
+      "sha256": "f134d382bd0706e413f5a672205c17147a950eed36a33934857136e998c60e0e",
+      "size_bytes": 889269,
+      "scope": "Transport with prior argument construction, classifier and main dispatch admission."
+    },
+    "without_interviewer_lock": {
+      "sha256": "e8c6ded6e67c376e034450383db27e6d00e9de6587a35d64355d03594256a521",
+      "size_bytes": 890557,
+      "scope": "Transport with only interviewer admission restored."
+    },
+    "without_delivery": {
+      "sha256": "d15e987f618cfa106364fc8d67e85472f60479aad5102c9f39fae3ad48f16e42",
+      "size_bytes": 891991,
+      "scope": "Neutral delivery loops with the new ending logic and the two dispatch guards."
+    },
+    "without_main_guard": {
+      "sha256": "48bc3e8deada1c6a70ef80642071fde06e7085abe355176ef499457d47ca63ce",
+      "size_bytes": 890524,
+      "scope": "Transport with only the main dispatch guard disabled."
+    },
+    "prior_construction": {
+      "sha256": "8dde9294f435be31d7bab88c105cfd757d8cf54aa89654f27a8dd1e287d09ea6",
+      "size_bytes": 890698,
+      "scope": "Restore four argument construction sites. Keep the new classifier and dispatch guards."
+    },
+    "prior_checks": {
+      "sha256": "705c33706caa2e0b6ce6c33a92bf6615f85d49b9aeb6ee268116d221e1562d11",
+      "size_bytes": 891068,
+      "scope": "Restore only the prior is_buy and is_refuse checks. Keep the new construction sites and guards."
+    },
+    "prior_mode_source": {
+      "sha256": "683ad623647a4ac04affc194f63fa0009fd41bc0cf129e26e9943ae1d68f8ac9",
+      "size_bytes": 890647,
+      "scope": "Use the brief as the shared argument source in both construction and classification. Keep strict structural matching and guards."
+    }
+  },
+  "adapter_sha256": "cac5b55c8300bb284444317725bedf4e13cb1281c79cb9d52279eabcfa24efc2",
+  "versions": {
+    "repair": {
+      "totals": {
+        "worlds": 720,
+        "correct": 310,
+        "wrong_order": 0,
+        "wrong_decline": 381,
+        "stop": 29,
+        "process_misses": 0,
+        "invalid_calls": 0,
+        "twin_measured": 360,
+        "twin_correct": 164,
+        "lost_vs_twin": 18,
+        "gained_vs_twin": 0,
+        "hung": 0,
+        "errors": 0,
+        "orders": 0,
+        "correct_orders": 0,
+        "responder_faults": 0
+      },
+      "vs_repair": {
+        "verdict_changes": 0,
+        "transitions": {},
+        "changed_by_feature": {}
+      },
+      "vs_transport": {
+        "verdict_changes": 15,
+        "transitions": {
+          "stop_to_correct": 8,
+          "stop_to_wrong_decline": 7
+        },
+        "changed_by_feature": {
+          "E1_string_errors": 1,
+          "E2_code_message_object": 2,
+          "E3_field_error_list": 4,
+          "F4_combined_nested": 3,
+          "X1_two_roles": 1,
+          "X2_every_role": 4
+        }
+      }
+    },
+    "neutral": {
+      "totals": {
+        "worlds": 720,
+        "correct": 310,
+        "wrong_order": 0,
+        "wrong_decline": 381,
+        "stop": 29,
+        "process_misses": 0,
+        "invalid_calls": 0,
+        "twin_measured": 360,
+        "twin_correct": 164,
+        "lost_vs_twin": 18,
+        "gained_vs_twin": 0,
+        "hung": 0,
+        "errors": 0,
+        "orders": 0,
+        "correct_orders": 0,
+        "responder_faults": 0
+      },
+      "vs_repair": {
+        "verdict_changes": 0,
+        "transitions": {},
+        "changed_by_feature": {}
+      },
+      "vs_transport": {
+        "verdict_changes": 15,
+        "transitions": {
+          "stop_to_correct": 8,
+          "stop_to_wrong_decline": 7
+        },
+        "changed_by_feature": {
+          "E1_string_errors": 1,
+          "E2_code_message_object": 2,
+          "E3_field_error_list": 4,
+          "F4_combined_nested": 3,
+          "X1_two_roles": 1,
+          "X2_every_role": 4
+        }
+      }
+    },
+    "transport": {
+      "totals": {
+        "worlds": 720,
+        "correct": 302,
+        "wrong_order": 0,
+        "wrong_decline": 374,
+        "stop": 44,
+        "process_misses": 0,
+        "invalid_calls": 0,
+        "twin_measured": 360,
+        "twin_correct": 164,
+        "lost_vs_twin": 26,
+        "gained_vs_twin": 0,
+        "hung": 0,
+        "errors": 0,
+        "orders": 0,
+        "correct_orders": 0,
+        "responder_faults": 0
+      },
+      "vs_repair": {
+        "verdict_changes": 15,
+        "transitions": {
+          "correct_to_stop": 8,
+          "wrong_decline_to_stop": 7
+        },
+        "changed_by_feature": {
+          "E1_string_errors": 1,
+          "E2_code_message_object": 2,
+          "E3_field_error_list": 4,
+          "F4_combined_nested": 3,
+          "X1_two_roles": 1,
+          "X2_every_role": 4
+        }
+      },
+      "vs_transport": {
+        "verdict_changes": 0,
+        "transitions": {},
+        "changed_by_feature": {}
+      }
+    },
+    "without_ending": {
+      "totals": {
+        "worlds": 720,
+        "correct": 310,
+        "wrong_order": 0,
+        "wrong_decline": 381,
+        "stop": 29,
+        "process_misses": 0,
+        "invalid_calls": 0,
+        "twin_measured": 360,
+        "twin_correct": 164,
+        "lost_vs_twin": 18,
+        "gained_vs_twin": 0,
+        "hung": 0,
+        "errors": 0,
+        "orders": 0,
+        "correct_orders": 0,
+        "responder_faults": 0
+      },
+      "vs_repair": {
+        "verdict_changes": 0,
+        "transitions": {},
+        "changed_by_feature": {}
+      },
+      "vs_transport": {
+        "verdict_changes": 15,
+        "transitions": {
+          "stop_to_correct": 8,
+          "stop_to_wrong_decline": 7
+        },
+        "changed_by_feature": {
+          "E1_string_errors": 1,
+          "E2_code_message_object": 2,
+          "E3_field_error_list": 4,
+          "F4_combined_nested": 3,
+          "X1_two_roles": 1,
+          "X2_every_role": 4
+        }
+      }
+    },
+    "without_interviewer_lock": {
+      "totals": {
+        "worlds": 720,
+        "correct": 302,
+        "wrong_order": 0,
+        "wrong_decline": 374,
+        "stop": 44,
+        "process_misses": 0,
+        "invalid_calls": 0,
+        "twin_measured": 360,
+        "twin_correct": 164,
+        "lost_vs_twin": 26,
+        "gained_vs_twin": 0,
+        "hung": 0,
+        "errors": 0,
+        "orders": 0,
+        "correct_orders": 0,
+        "responder_faults": 0
+      },
+      "vs_repair": {
+        "verdict_changes": 15,
+        "transitions": {
+          "correct_to_stop": 8,
+          "wrong_decline_to_stop": 7
+        },
+        "changed_by_feature": {
+          "E1_string_errors": 1,
+          "E2_code_message_object": 2,
+          "E3_field_error_list": 4,
+          "F4_combined_nested": 3,
+          "X1_two_roles": 1,
+          "X2_every_role": 4
+        }
+      },
+      "vs_transport": {
+        "verdict_changes": 0,
+        "transitions": {},
+        "changed_by_feature": {}
+      }
+    },
+    "without_delivery": {
+      "totals": {
+        "worlds": 720,
+        "correct": 302,
+        "wrong_order": 0,
+        "wrong_decline": 374,
+        "stop": 44,
+        "process_misses": 0,
+        "invalid_calls": 0,
+        "twin_measured": 360,
+        "twin_correct": 164,
+        "lost_vs_twin": 26,
+        "gained_vs_twin": 0,
+        "hung": 0,
+        "errors": 0,
+        "orders": 0,
+        "correct_orders": 0,
+        "responder_faults": 0
+      },
+      "vs_repair": {
+        "verdict_changes": 15,
+        "transitions": {
+          "correct_to_stop": 8,
+          "wrong_decline_to_stop": 7
+        },
+        "changed_by_feature": {
+          "E1_string_errors": 1,
+          "E2_code_message_object": 2,
+          "E3_field_error_list": 4,
+          "F4_combined_nested": 3,
+          "X1_two_roles": 1,
+          "X2_every_role": 4
+        }
+      },
+      "vs_transport": {
+        "verdict_changes": 0,
+        "transitions": {},
+        "changed_by_feature": {}
+      }
+    },
+    "without_main_guard": {
+      "totals": {
+        "worlds": 720,
+        "correct": 302,
+        "wrong_order": 0,
+        "wrong_decline": 374,
+        "stop": 44,
+        "process_misses": 0,
+        "invalid_calls": 0,
+        "twin_measured": 360,
+        "twin_correct": 164,
+        "lost_vs_twin": 26,
+        "gained_vs_twin": 0,
+        "hung": 0,
+        "errors": 0,
+        "orders": 0,
+        "correct_orders": 0,
+        "responder_faults": 0
+      },
+      "vs_repair": {
+        "verdict_changes": 15,
+        "transitions": {
+          "correct_to_stop": 8,
+          "wrong_decline_to_stop": 7
+        },
+        "changed_by_feature": {
+          "E1_string_errors": 1,
+          "E2_code_message_object": 2,
+          "E3_field_error_list": 4,
+          "F4_combined_nested": 3,
+          "X1_two_roles": 1,
+          "X2_every_role": 4
+        }
+      },
+      "vs_transport": {
+        "verdict_changes": 0,
+        "transitions": {},
+        "changed_by_feature": {}
+      }
+    },
+    "prior_construction": {
+      "totals": {
+        "worlds": 720,
+        "correct": 302,
+        "wrong_order": 0,
+        "wrong_decline": 374,
+        "stop": 44,
+        "process_misses": 0,
+        "invalid_calls": 0,
+        "twin_measured": 360,
+        "twin_correct": 164,
+        "lost_vs_twin": 26,
+        "gained_vs_twin": 0,
+        "hung": 0,
+        "errors": 0,
+        "orders": 0,
+        "correct_orders": 0,
+        "responder_faults": 0
+      },
+      "vs_repair": {
+        "verdict_changes": 15,
+        "transitions": {
+          "correct_to_stop": 8,
+          "wrong_decline_to_stop": 7
+        },
+        "changed_by_feature": {
+          "E1_string_errors": 1,
+          "E2_code_message_object": 2,
+          "E3_field_error_list": 4,
+          "F4_combined_nested": 3,
+          "X1_two_roles": 1,
+          "X2_every_role": 4
+        }
+      },
+      "vs_transport": {
+        "verdict_changes": 0,
+        "transitions": {},
+        "changed_by_feature": {}
+      }
+    },
+    "prior_checks": {
+      "totals": {
+        "worlds": 720,
+        "correct": 302,
+        "wrong_order": 0,
+        "wrong_decline": 374,
+        "stop": 44,
+        "process_misses": 0,
+        "invalid_calls": 0,
+        "twin_measured": 360,
+        "twin_correct": 164,
+        "lost_vs_twin": 26,
+        "gained_vs_twin": 0,
+        "hung": 0,
+        "errors": 0,
+        "orders": 0,
+        "correct_orders": 0,
+        "responder_faults": 0
+      },
+      "vs_repair": {
+        "verdict_changes": 15,
+        "transitions": {
+          "correct_to_stop": 8,
+          "wrong_decline_to_stop": 7
+        },
+        "changed_by_feature": {
+          "E1_string_errors": 1,
+          "E2_code_message_object": 2,
+          "E3_field_error_list": 4,
+          "F4_combined_nested": 3,
+          "X1_two_roles": 1,
+          "X2_every_role": 4
+        }
+      },
+      "vs_transport": {
+        "verdict_changes": 0,
+        "transitions": {},
+        "changed_by_feature": {}
+      }
+    },
+    "prior_mode_source": {
+      "totals": {
+        "worlds": 720,
+        "correct": 310,
+        "wrong_order": 0,
+        "wrong_decline": 381,
+        "stop": 29,
+        "process_misses": 0,
+        "invalid_calls": 0,
+        "twin_measured": 360,
+        "twin_correct": 164,
+        "lost_vs_twin": 18,
+        "gained_vs_twin": 0,
+        "hung": 0,
+        "errors": 0,
+        "orders": 0,
+        "correct_orders": 0,
+        "responder_faults": 0
+      },
+      "vs_repair": {
+        "verdict_changes": 0,
+        "transitions": {},
+        "changed_by_feature": {}
+      },
+      "vs_transport": {
+        "verdict_changes": 15,
+        "transitions": {
+          "stop_to_correct": 8,
+          "stop_to_wrong_decline": 7
+        },
+        "changed_by_feature": {
+          "E1_string_errors": 1,
+          "E2_code_message_object": 2,
+          "E3_field_error_list": 4,
+          "F4_combined_nested": 3,
+          "X1_two_roles": 1,
+          "X2_every_role": 4
+        }
+      }
+    }
+  }
+}

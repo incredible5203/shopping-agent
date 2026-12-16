@@ -1,0 +1,191 @@
+{
+  "arm": "no_action",
+  "interface_manifest_sha256": "926a1e202e8ca73918a40b75fe577ed1b63de3c961f84e532289f2d38244e351",
+  "driver_sha256": "9aaec381fadca083b9d155e1245df0ac5891bc3dd02b577ffa275b95e7f7565d",
+  "builder_sha256": "9597deba74f4cb42c8ff61de856e8335f1e0e4ea02423480ee975745fcbe95f7",
+  "engines": {
+    "repair": {
+      "sha256": "65c01170c590a3d70f2c04b8f8af3c7b9e4cb08eeee2930ab81e2cb586e937c2",
+      "size_bytes": 898028,
+      "scope": "Original v8 repair."
+    },
+    "final": {
+      "sha256": "edefc6c9688178a6ad67734a81ac95dffa49c9938f6fa0de8ba10c244b7df938",
+      "size_bytes": 899686,
+      "scope": "Unchanged recovery candidate."
+    },
+    "selection_only": {
+      "sha256": "a3676b038ff641b62290c8118505b2005fda4ef0ae58e6b758541be1fa597bff",
+      "size_bytes": 899699,
+      "scope": "Return the fixed arguments for classification. Preserve one-match, nonempty and typed matching checks. The unchanged constructor calls the classifier."
+    },
+    "construction_only": {
+      "sha256": "cef2fc3c78620c7dafbfa30e73c0a324aadd55f06cbe4889945651ae70efd1a9",
+      "size_bytes": 899703,
+      "scope": "Return the fixed arguments for construction. Preserve the original schema-based classifier."
+    }
+  },
+  "adapter_sha256": "cac5b55c8300bb284444317725bedf4e13cb1281c79cb9d52279eabcfa24efc2",
+  "versions": {
+    "repair": {
+      "totals": {
+        "worlds": 720,
+        "correct": 310,
+        "wrong_order": 0,
+        "wrong_decline": 381,
+        "stop": 29,
+        "process_misses": 0,
+        "invalid_calls": 0,
+        "twin_measured": 360,
+        "twin_correct": 164,
+        "lost_vs_twin": 18,
+        "gained_vs_twin": 0,
+        "hung": 0,
+        "errors": 0,
+        "orders": 0,
+        "correct_orders": 0,
+        "responder_faults": 0
+      },
+      "vs_repair": {
+        "verdict_changes": 0,
+        "transitions": {},
+        "changed_by_feature": {}
+      },
+      "vs_final": {
+        "verdict_changes": 15,
+        "transitions": {
+          "stop_to_correct": 8,
+          "stop_to_wrong_decline": 7
+        },
+        "changed_by_feature": {
+          "E1_string_errors": 1,
+          "E2_code_message_object": 2,
+          "E3_field_error_list": 4,
+          "F4_combined_nested": 3,
+          "X1_two_roles": 1,
+          "X2_every_role": 4
+        }
+      }
+    },
+    "final": {
+      "totals": {
+        "worlds": 720,
+        "correct": 302,
+        "wrong_order": 0,
+        "wrong_decline": 374,
+        "stop": 44,
+        "process_misses": 0,
+        "invalid_calls": 0,
+        "twin_measured": 360,
+        "twin_correct": 164,
+        "lost_vs_twin": 26,
+        "gained_vs_twin": 0,
+        "hung": 0,
+        "errors": 0,
+        "orders": 0,
+        "correct_orders": 0,
+        "responder_faults": 0
+      },
+      "vs_repair": {
+        "verdict_changes": 15,
+        "transitions": {
+          "correct_to_stop": 8,
+          "wrong_decline_to_stop": 7
+        },
+        "changed_by_feature": {
+          "E1_string_errors": 1,
+          "E2_code_message_object": 2,
+          "E3_field_error_list": 4,
+          "F4_combined_nested": 3,
+          "X1_two_roles": 1,
+          "X2_every_role": 4
+        }
+      },
+      "vs_final": {
+        "verdict_changes": 0,
+        "transitions": {},
+        "changed_by_feature": {}
+      }
+    },
+    "selection_only": {
+      "totals": {
+        "worlds": 720,
+        "correct": 310,
+        "wrong_order": 0,
+        "wrong_decline": 381,
+        "stop": 29,
+        "process_misses": 0,
+        "invalid_calls": 0,
+        "twin_measured": 360,
+        "twin_correct": 164,
+        "lost_vs_twin": 18,
+        "gained_vs_twin": 0,
+        "hung": 0,
+        "errors": 0,
+        "orders": 0,
+        "correct_orders": 0,
+        "responder_faults": 0
+      },
+      "vs_repair": {
+        "verdict_changes": 0,
+        "transitions": {},
+        "changed_by_feature": {}
+      },
+      "vs_final": {
+        "verdict_changes": 15,
+        "transitions": {
+          "stop_to_correct": 8,
+          "stop_to_wrong_decline": 7
+        },
+        "changed_by_feature": {
+          "E1_string_errors": 1,
+          "E2_code_message_object": 2,
+          "E3_field_error_list": 4,
+          "F4_combined_nested": 3,
+          "X1_two_roles": 1,
+          "X2_every_role": 4
+        }
+      }
+    },
+    "construction_only": {
+      "totals": {
+        "worlds": 720,
+        "correct": 302,
+        "wrong_order": 0,
+        "wrong_decline": 374,
+        "stop": 44,
+        "process_misses": 0,
+        "invalid_calls": 0,
+        "twin_measured": 360,
+        "twin_correct": 164,
+        "lost_vs_twin": 26,
+        "gained_vs_twin": 0,
+        "hung": 0,
+        "errors": 0,
+        "orders": 0,
+        "correct_orders": 0,
+        "responder_faults": 0
+      },
+      "vs_repair": {
+        "verdict_changes": 15,
+        "transitions": {
+          "correct_to_stop": 8,
+          "wrong_decline_to_stop": 7
+        },
+        "changed_by_feature": {
+          "E1_string_errors": 1,
+          "E2_code_message_object": 2,
+          "E3_field_error_list": 4,
+          "F4_combined_nested": 3,
+          "X1_two_roles": 1,
+          "X2_every_role": 4
+        }
+      },
+      "vs_final": {
+        "verdict_changes": 0,
+        "transitions": {},
+        "changed_by_feature": {}
+      }
+    }
+  }
+}

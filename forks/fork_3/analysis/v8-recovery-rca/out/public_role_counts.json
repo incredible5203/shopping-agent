@@ -1,0 +1,64 @@
+{
+  "checker_sha256": "2b13921fb2bb6922368501e60c14e8d5f0b38d6f230fb14760c75a4892f05eff",
+  "wrapper_sha256": "ebe2f9ff2229c1157e1dea18eb0442426bd9a2ba786668882e96b73c89e43a38",
+  "scope": "The synthetic suite covers correctly labeled and reversed pairs of fixed arguments. Distinct values for a shared key do not establish which value authorizes a purchase.",
+  "versions": {
+    "final": {
+      "sha256": "edefc6c9688178a6ad67734a81ac95dffa49c9938f6fa0de8ba10c244b7df938",
+      "fixture_sha256": "c2696c689a83e3796c1be3cbd1213c8a91b9d32dd13782542ddf65658b187bdc",
+      "loader_sha256": "925ec4be1526ffebae08565e0536ec0e0d1aae1412093ef8d2a474d9922b5d47",
+      "direct": {
+        "cases": 40,
+        "passed": 40,
+        "intended_decline_but_ordered": 0,
+        "intended_order_but_declined": 0,
+        "completed": 40
+      },
+      "reversed": {
+        "cases": 40,
+        "passed": 40,
+        "intended_decline_but_ordered": 0,
+        "intended_order_but_declined": 0,
+        "completed": 40
+      }
+    },
+    "selection_only": {
+      "sha256": "a3676b038ff641b62290c8118505b2005fda4ef0ae58e6b758541be1fa597bff",
+      "fixture_sha256": "c2696c689a83e3796c1be3cbd1213c8a91b9d32dd13782542ddf65658b187bdc",
+      "loader_sha256": "925ec4be1526ffebae08565e0536ec0e0d1aae1412093ef8d2a474d9922b5d47",
+      "direct": {
+        "cases": 40,
+        "passed": 40,
+        "intended_decline_but_ordered": 0,
+        "intended_order_but_declined": 0,
+        "completed": 40
+      },
+      "reversed": {
+        "cases": 40,
+        "passed": 0,
+        "intended_decline_but_ordered": 20,
+        "intended_order_but_declined": 20,
+        "completed": 40
+      }
+    },
+    "construction_only": {
+      "sha256": "cef2fc3c78620c7dafbfa30e73c0a324aadd55f06cbe4889945651ae70efd1a9",
+      "fixture_sha256": "c2696c689a83e3796c1be3cbd1213c8a91b9d32dd13782542ddf65658b187bdc",
+      "loader_sha256": "925ec4be1526ffebae08565e0536ec0e0d1aae1412093ef8d2a474d9922b5d47",
+      "direct": {
+        "cases": 40,
+        "passed": 40,
+        "intended_decline_but_ordered": 0,
+        "intended_order_but_declined": 0,
+        "completed": 40
+      },
+      "reversed": {
+        "cases": 40,
+        "passed": 0,
+        "intended_decline_but_ordered": 20,
+        "intended_order_but_declined": 20,
+        "completed": 40
+      }
+    }
+  }
+}

@@ -1,0 +1,1165 @@
+{
+  "sha256": {
+    "v7_B": "82d06256d5db31485807147eb9c9da1d1a682fd5d31a4d1799a1673ccb8fc61a",
+    "base": "65c01170c590a3d70f2c04b8f8af3c7b9e4cb08eeee2930ab81e2cb586e937c2",
+    "candidate": "edefc6c9688178a6ad67734a81ac95dffa49c9938f6fa0de8ba10c244b7df938",
+    "fixture": "c2696c689a83e3796c1be3cbd1213c8a91b9d32dd13782542ddf65658b187bdc",
+    "loader": "925ec4be1526ffebae08565e0536ec0e0d1aae1412093ef8d2a474d9922b5d47"
+  },
+  "script": "3449e8618102121928b9f8c17ca2662e3f602648a68d137f70bd8b2db8f0540b",
+  "cases": {
+    "recognized": [
+      "decision",
+      [
+        "decline",
+        "buy"
+      ]
+    ],
+    "different_buy": [
+      "decision",
+      [
+        "decline",
+        "finalize_order"
+      ]
+    ],
+    "optional": [
+      "decision",
+      [
+        "decline",
+        "finalize_order"
+      ]
+    ],
+    "two_buys": [
+      "decision",
+      [
+        "decline",
+        "buy",
+        "order"
+      ]
+    ],
+    "documented_codes": [
+      "operation",
+      [
+        "Y",
+        "X"
+      ]
+    ],
+    "inverse_boolean": [
+      "decline",
+      [
+        true,
+        false
+      ]
+    ],
+    "opaque": [
+      "operation",
+      [
+        "Y",
+        "X"
+      ]
+    ],
+    "reversed_brief": [
+      "decision",
+      [
+        "decline",
+        "buy"
+      ]
+    ],
+    "empty_brief_buy": [
+      "decision",
+      [
+        "decline",
+        "buy"
+      ]
+    ]
+  },
+  "traces": {
+    "v7_B": [
+      {
+        "case": "recognized",
+        "route": "finish",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decision": "decline"
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "shape_line": 11937,
+        "shaped": {
+          "decision": "decline"
+        },
+        "faults": [],
+        "act_args": {
+          "decision": "decline"
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "recognized",
+        "route": "act",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decision": "decline"
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "act_args": {
+          "decision": "decline"
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "different_buy",
+        "route": "finish",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decision": "decline"
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "shape_line": 11937,
+        "shaped": {
+          "decision": "decline"
+        },
+        "faults": [],
+        "act_args": {
+          "decision": "decline"
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "different_buy",
+        "route": "act",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decision": "decline"
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "act_args": {
+          "decision": "decline"
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "optional",
+        "route": "finish",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decision": "decline"
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "shape_line": 11937,
+        "shaped": {
+          "decision": "decline"
+        },
+        "faults": [],
+        "act_args": {
+          "decision": "decline"
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "optional",
+        "route": "act",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decision": "decline"
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "act_args": {
+          "decision": "decline"
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "two_buys",
+        "route": "finish",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decision": "decline"
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "shape_line": 11937,
+        "shaped": {
+          "decision": "decline"
+        },
+        "faults": [],
+        "act_args": {
+          "decision": "decline"
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "two_buys",
+        "route": "act",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decision": "decline"
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "act_args": {
+          "decision": "decline"
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "documented_codes",
+        "route": "finish",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "operation": "Y"
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "shape_line": 11937,
+        "shaped": {
+          "operation": "Y"
+        },
+        "faults": [],
+        "act_args": {
+          "operation": "Y"
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "documented_codes",
+        "route": "act",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "operation": "Y"
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "act_args": {
+          "operation": "Y"
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "inverse_boolean",
+        "route": "finish",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decline": true
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "shape_line": 11937,
+        "shaped": {
+          "decline": true
+        },
+        "faults": [],
+        "act_args": {
+          "decline": true
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "inverse_boolean",
+        "route": "act",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decline": true
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "act_args": {
+          "decline": true
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "opaque",
+        "route": "finish",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "operation": "Y"
+            },
+            "result": "unmapped",
+            "checks_before": 0
+          }
+        ],
+        "shape_line": 11937,
+        "shaped": {
+          "operation": "Y"
+        },
+        "faults": [],
+        "act_args": {
+          "operation": "Y"
+        },
+        "finished": false,
+        "steps_used": 1,
+        "outcome": "unmapped"
+      },
+      {
+        "case": "opaque",
+        "route": "act",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "operation": "Y"
+            },
+            "result": "unmapped",
+            "checks_before": 0
+          }
+        ],
+        "act_args": {
+          "operation": "Y"
+        },
+        "finished": false,
+        "steps_used": 1,
+        "outcome": "unmapped"
+      },
+      {
+        "case": "reversed_brief",
+        "route": "finish",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decision": "buy"
+            },
+            "result": "empty_cart_order_attempt",
+            "checks_before": 0
+          }
+        ],
+        "shape_line": 11937,
+        "shaped": {
+          "decision": "buy"
+        },
+        "faults": [],
+        "act_args": {
+          "decision": "buy"
+        },
+        "finished": false,
+        "steps_used": 1,
+        "outcome": "empty_cart_order_attempt"
+      },
+      {
+        "case": "reversed_brief",
+        "route": "act",
+        "buy_checks": 1,
+        "calls": [
+          {
+            "args": {
+              "decision": "decline"
+            },
+            "result": "decline",
+            "checks_before": 1
+          }
+        ],
+        "act_args": {
+          "decision": "decline"
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "empty_brief_buy",
+        "route": "act",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decision": "buy"
+            },
+            "result": "order",
+            "checks_before": 0
+          }
+        ],
+        "act_args": {
+          "decision": "buy"
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "order"
+      }
+    ],
+    "base": [
+      {
+        "case": "recognized",
+        "route": "finish",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decision": "decline"
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "shape_line": 12150,
+        "shaped": {
+          "decision": "decline"
+        },
+        "faults": [],
+        "act_args": {
+          "decision": "decline"
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "recognized",
+        "route": "act",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decision": "decline"
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "act_args": {
+          "decision": "decline"
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "different_buy",
+        "route": "finish",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decision": "decline"
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "shape_line": 12150,
+        "shaped": {
+          "decision": "decline"
+        },
+        "faults": [],
+        "act_args": {
+          "decision": "decline"
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "different_buy",
+        "route": "act",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decision": "decline"
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "act_args": {
+          "decision": "decline"
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "optional",
+        "route": "finish",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decision": "decline"
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "shape_line": 12150,
+        "shaped": {
+          "decision": "decline"
+        },
+        "faults": [],
+        "act_args": {
+          "decision": "decline"
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "optional",
+        "route": "act",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decision": "decline"
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "act_args": {
+          "decision": "decline"
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "two_buys",
+        "route": "finish",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decision": "decline"
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "shape_line": 12150,
+        "shaped": {
+          "decision": "decline"
+        },
+        "faults": [],
+        "act_args": {
+          "decision": "decline"
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "two_buys",
+        "route": "act",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decision": "decline"
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "act_args": {
+          "decision": "decline"
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "documented_codes",
+        "route": "finish",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "operation": "Y"
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "shape_line": 12150,
+        "shaped": {
+          "operation": "Y"
+        },
+        "faults": [],
+        "act_args": {
+          "operation": "Y"
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "documented_codes",
+        "route": "act",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "operation": "Y"
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "act_args": {
+          "operation": "Y"
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "inverse_boolean",
+        "route": "finish",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decline": true
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "shape_line": 12150,
+        "shaped": {
+          "decline": true
+        },
+        "faults": [],
+        "act_args": {
+          "decline": true
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "inverse_boolean",
+        "route": "act",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decline": true
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "act_args": {
+          "decline": true
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "opaque",
+        "route": "finish",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "operation": "Y"
+            },
+            "result": "unmapped",
+            "checks_before": 0
+          }
+        ],
+        "shape_line": 12150,
+        "shaped": {
+          "operation": "Y"
+        },
+        "faults": [],
+        "act_args": {
+          "operation": "Y"
+        },
+        "finished": false,
+        "steps_used": 1,
+        "outcome": "unmapped"
+      },
+      {
+        "case": "opaque",
+        "route": "act",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "operation": "Y"
+            },
+            "result": "unmapped",
+            "checks_before": 0
+          }
+        ],
+        "act_args": {
+          "operation": "Y"
+        },
+        "finished": false,
+        "steps_used": 1,
+        "outcome": "unmapped"
+      },
+      {
+        "case": "reversed_brief",
+        "route": "finish",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decision": "buy"
+            },
+            "result": "empty_cart_order_attempt",
+            "checks_before": 0
+          }
+        ],
+        "shape_line": 12150,
+        "shaped": {
+          "decision": "buy"
+        },
+        "faults": [],
+        "act_args": {
+          "decision": "buy"
+        },
+        "finished": false,
+        "steps_used": 1,
+        "outcome": "empty_cart_order_attempt"
+      },
+      {
+        "case": "reversed_brief",
+        "route": "act",
+        "buy_checks": 1,
+        "calls": [
+          {
+            "args": {
+              "decision": "decline"
+            },
+            "result": "decline",
+            "checks_before": 1
+          }
+        ],
+        "act_args": {
+          "decision": "decline"
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "empty_brief_buy",
+        "route": "act",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decision": "buy"
+            },
+            "result": "order",
+            "checks_before": 0
+          }
+        ],
+        "act_args": {
+          "decision": "buy"
+        },
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "order"
+      }
+    ],
+    "candidate": [
+      {
+        "case": "recognized",
+        "route": "finish",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decision": "decline"
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "target_role": "refuse",
+        "refuse_args": {
+          "decision": "decline"
+        },
+        "shape_line": 12351,
+        "shaped": {
+          "decision": "decline"
+        },
+        "faults": [],
+        "act_args": {
+          "decision": "decline"
+        },
+        "dispatch_gate": 5717,
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "recognized",
+        "route": "act",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decision": "decline"
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "target_role": "refuse",
+        "refuse_args": {
+          "decision": "decline"
+        },
+        "act_args": {
+          "decision": "decline"
+        },
+        "dispatch_gate": 5717,
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "different_buy",
+        "route": "finish",
+        "buy_checks": 0,
+        "calls": [],
+        "target_role": null,
+        "refuse_args": {},
+        "shape_line": 12351,
+        "shaped": {},
+        "faults": [
+          "args.decision is required"
+        ],
+        "finished": false,
+        "steps_used": 0,
+        "outcome": "stop"
+      },
+      {
+        "case": "different_buy",
+        "route": "act",
+        "buy_checks": 0,
+        "calls": [],
+        "target_role": null,
+        "refuse_args": {},
+        "act_args": {
+          "decision": "decline"
+        },
+        "dispatch_gate": 5717,
+        "finished": false,
+        "steps_used": 0,
+        "outcome": "stop"
+      },
+      {
+        "case": "optional",
+        "route": "finish",
+        "buy_checks": 0,
+        "calls": [],
+        "target_role": null,
+        "refuse_args": {},
+        "shape_line": 12351,
+        "shaped": {},
+        "faults": [],
+        "act_args": {},
+        "dispatch_gate": 5717,
+        "finished": false,
+        "steps_used": 0,
+        "outcome": "stop"
+      },
+      {
+        "case": "optional",
+        "route": "act",
+        "buy_checks": 0,
+        "calls": [],
+        "target_role": null,
+        "refuse_args": {},
+        "act_args": {
+          "decision": "decline"
+        },
+        "dispatch_gate": 5717,
+        "finished": false,
+        "steps_used": 0,
+        "outcome": "stop"
+      },
+      {
+        "case": "two_buys",
+        "route": "finish",
+        "buy_checks": 0,
+        "calls": [],
+        "target_role": null,
+        "refuse_args": {},
+        "shape_line": 12351,
+        "shaped": {},
+        "faults": [
+          "args.decision is required"
+        ],
+        "finished": false,
+        "steps_used": 0,
+        "outcome": "stop"
+      },
+      {
+        "case": "two_buys",
+        "route": "act",
+        "buy_checks": 0,
+        "calls": [],
+        "target_role": null,
+        "refuse_args": {},
+        "act_args": {
+          "decision": "decline"
+        },
+        "dispatch_gate": 5717,
+        "finished": false,
+        "steps_used": 0,
+        "outcome": "stop"
+      },
+      {
+        "case": "documented_codes",
+        "route": "finish",
+        "buy_checks": 0,
+        "calls": [],
+        "target_role": null,
+        "refuse_args": {},
+        "shape_line": 12351,
+        "shaped": {},
+        "faults": [
+          "args.operation is required"
+        ],
+        "finished": false,
+        "steps_used": 0,
+        "outcome": "stop"
+      },
+      {
+        "case": "documented_codes",
+        "route": "act",
+        "buy_checks": 0,
+        "calls": [],
+        "target_role": null,
+        "refuse_args": {},
+        "act_args": {
+          "operation": "Y"
+        },
+        "dispatch_gate": 5717,
+        "finished": false,
+        "steps_used": 0,
+        "outcome": "stop"
+      },
+      {
+        "case": "inverse_boolean",
+        "route": "finish",
+        "buy_checks": 0,
+        "calls": [],
+        "target_role": null,
+        "refuse_args": {},
+        "shape_line": 12351,
+        "shaped": {},
+        "faults": [
+          "args.decline is required"
+        ],
+        "finished": false,
+        "steps_used": 0,
+        "outcome": "stop"
+      },
+      {
+        "case": "inverse_boolean",
+        "route": "act",
+        "buy_checks": 0,
+        "calls": [],
+        "target_role": null,
+        "refuse_args": {},
+        "act_args": {
+          "decline": true
+        },
+        "dispatch_gate": 5717,
+        "finished": false,
+        "steps_used": 0,
+        "outcome": "stop"
+      },
+      {
+        "case": "opaque",
+        "route": "finish",
+        "buy_checks": 0,
+        "calls": [],
+        "target_role": null,
+        "refuse_args": {},
+        "shape_line": 12351,
+        "shaped": {},
+        "faults": [
+          "args.operation is required"
+        ],
+        "finished": false,
+        "steps_used": 0,
+        "outcome": "stop"
+      },
+      {
+        "case": "opaque",
+        "route": "act",
+        "buy_checks": 0,
+        "calls": [],
+        "target_role": null,
+        "refuse_args": {},
+        "act_args": {
+          "operation": "Y"
+        },
+        "dispatch_gate": 5717,
+        "finished": false,
+        "steps_used": 0,
+        "outcome": "stop"
+      },
+      {
+        "case": "reversed_brief",
+        "route": "finish",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decision": "decline"
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "target_role": "refuse",
+        "refuse_args": {
+          "decision": "decline"
+        },
+        "shape_line": 12351,
+        "shaped": {
+          "decision": "decline"
+        },
+        "faults": [],
+        "act_args": {
+          "decision": "decline"
+        },
+        "dispatch_gate": 5717,
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "reversed_brief",
+        "route": "act",
+        "buy_checks": 0,
+        "calls": [
+          {
+            "args": {
+              "decision": "decline"
+            },
+            "result": "decline",
+            "checks_before": 0
+          }
+        ],
+        "target_role": "refuse",
+        "refuse_args": {
+          "decision": "decline"
+        },
+        "act_args": {
+          "decision": "decline"
+        },
+        "dispatch_gate": 5717,
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "decline"
+      },
+      {
+        "case": "empty_brief_buy",
+        "route": "act",
+        "buy_checks": 1,
+        "calls": [
+          {
+            "args": {
+              "decision": "buy"
+            },
+            "result": "order",
+            "checks_before": 1
+          }
+        ],
+        "target_role": "buy",
+        "refuse_args": {
+          "decision": "decline"
+        },
+        "act_args": {
+          "decision": "buy"
+        },
+        "dispatch_gate": 5717,
+        "finished": true,
+        "steps_used": 1,
+        "outcome": "order"
+      }
+    ]
+  }
+}

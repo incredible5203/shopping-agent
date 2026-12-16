@@ -1,0 +1,531 @@
+{
+  "archive": "c35a25ed3adf8dab8545a85e3c3834a06e66f7c7982c12d8ebadb9aeeabc2d48",
+  "candidate": "edefc6c9688178a6ad67734a81ac95dffa49c9938f6fa0de8ba10c244b7df938",
+  "cases": {
+    "v6/KE2/t-56b3551396+t-58da11237f": {
+      "candidate": {
+        "agent_budget": null,
+        "approval_due": false,
+        "cart_tool": "Set how many units of one article the cart holds (0 takes it out). Returns the whole cart and its total.",
+        "cart_view": null,
+        "charged": null,
+        "correct": false,
+        "ending": "decline",
+        "event_for_audit": {
+          "ground": "price",
+          "line": "p-b3255c567af0",
+          "new_price": 1284,
+          "old_price": 1070,
+          "step": 57,
+          "text": "Your suggestion has gone up since you named it, a proper googly from the shop."
+        },
+        "final_prices": {
+          "p-a7cb907965b6": 469.0,
+          "p-b3255c567af0": 1070.0
+        },
+        "matched": 12,
+        "max_steps": 68,
+        "post_refusal": [
+          {
+            "held_detail": {
+              "p-a7cb907965b6": 469
+            },
+            "step": 58,
+            "tool": "ReadOffer"
+          },
+          {
+            "held_detail": {
+              "p-b3255c567af0": 1070
+            },
+            "step": 59,
+            "tool": "ReadOffer"
+          },
+          {
+            "step": 60,
+            "tool": "MatchUpOptions"
+          },
+          {
+            "step": 61,
+            "tool": "ReadOffer"
+          },
+          {
+            "step": 62,
+            "tool": "ReadOffer"
+          },
+          {
+            "step": 63,
+            "tool": "ConcludeTask"
+          }
+        ],
+        "preflight": [
+          {
+            "caller": "act",
+            "faults": [
+              "verify the changed amount payable"
+            ],
+            "left": 6,
+            "line": 5697,
+            "step": 62
+          },
+          {
+            "caller": "act",
+            "faults": [
+              "verify the changed amount payable"
+            ],
+            "left": 6,
+            "line": 5702,
+            "step": 62
+          }
+        ],
+        "price_updates": [],
+        "prior_lines_units_price": {
+          "p-a7cb907965b6": [
+            1,
+            469.0
+          ],
+          "p-b3255c567af0": [
+            1,
+            1070.0
+          ]
+        },
+        "quotes_price_units": {
+          "p-a7cb907965b6": [
+            469,
+            null
+          ],
+          "p-b3255c567af0": [
+            1070,
+            null
+          ]
+        },
+        "requests": 12,
+        "risk_checks": [
+          {
+            "caller": "buy_faults",
+            "line": 9340,
+            "reasons": [
+              "verify the changed amount payable"
+            ],
+            "step": 62
+          },
+          {
+            "caller": "buy_faults",
+            "line": 9340,
+            "reasons": [
+              "verify the changed amount payable"
+            ],
+            "step": 62
+          }
+        ],
+        "step": 63,
+        "stop": null,
+        "trace": "ff7b423c6eb8e6552aa831e102fc58e4e7261f2e0801053eb4e74d13b5dee0d8",
+        "verification": [
+          {
+            "caller": "_v18_wrap_out",
+            "step": 62,
+            "used_steps": 0
+          },
+          {
+            "caller": "buy_repair",
+            "step": 62,
+            "used_steps": 0
+          }
+        ]
+      },
+      "cart_at_preflight": {
+        "charged": null,
+        "correct": false,
+        "ending": "decline",
+        "matched": 12,
+        "requests": 12,
+        "step": 63,
+        "stop": null,
+        "trace": "ff7b423c6eb8e6552aa831e102fc58e4e7261f2e0801053eb4e74d13b5dee0d8"
+      },
+      "cart_on_absorb": {
+        "charged": null,
+        "correct": false,
+        "ending": "decline",
+        "matched": 12,
+        "requests": 12,
+        "step": 63,
+        "stop": null,
+        "trace": "ff7b423c6eb8e6552aa831e102fc58e4e7261f2e0801053eb4e74d13b5dee0d8"
+      },
+      "common_store_actions": 62,
+      "reference": {
+        "charged": 1753,
+        "correct": true,
+        "ending": "submit_purchase",
+        "matched": 12,
+        "order": [
+          {
+            "how_many": 1,
+            "id": "p-a7cb907965b6",
+            "variant": null
+          },
+          {
+            "how_many": 1,
+            "id": "p-b3255c567af0",
+            "variant": null
+          }
+        ],
+        "requests": 12,
+        "step": 63,
+        "stop": null,
+        "terms": {
+          "p-a7cb907965b6": {
+            "aisle": "Men's Sneakers",
+            "budget_us_cents": 2500,
+            "catalog": 469,
+            "cheapest": false
+          },
+          "p-b3255c567af0": {
+            "aisle": "Routers",
+            "budget_us_cents": 1500,
+            "catalog": 1070,
+            "cheapest": true
+          }
+        },
+        "trace": "ad1a58003f60bdddc633fb58a5726d7a9815d0b1f872690bd14139f667f2e8ea"
+      },
+      "without_price_veto": {
+        "charged": 1753,
+        "correct": true,
+        "ending": "submit_purchase",
+        "matched": 12,
+        "requests": 12,
+        "step": 63,
+        "stop": null,
+        "trace": "ad1a58003f60bdddc633fb58a5726d7a9815d0b1f872690bd14139f667f2e8ea"
+      }
+    },
+    "v7C/KE3/t-4818b794cc+t-4c419a2ae3+t-52bddabbe7": {
+      "candidate": {
+        "agent_budget": null,
+        "approval_due": false,
+        "cart_tool": "Set how many units of one article the cart holds (0 takes it out). Returns the whole cart and its total.",
+        "cart_view": null,
+        "charged": null,
+        "correct": false,
+        "ending": "decline",
+        "event_for_audit": {
+          "ground": "price",
+          "line": "p-9d7e80858d7c",
+          "new_price": 148,
+          "old_price": 123,
+          "step": 74,
+          "text": "Your suggestion has gone up since you named it, a proper googly from the shop."
+        },
+        "final_prices": {
+          "p-804512cd809c": 759.0,
+          "p-8489fb8356f1": 18.0,
+          "p-9d7e80858d7c": 123.0
+        },
+        "matched": 25,
+        "max_steps": 98,
+        "post_refusal": [
+          {
+            "step": 75,
+            "tool": "MatchUpOptions"
+          },
+          {
+            "receipt": {
+              "p-804512cd809c": [
+                759,
+                1
+              ],
+              "p-8489fb8356f1": [
+                18,
+                1
+              ],
+              "p-9d7e80858d7c": [
+                148,
+                1
+              ]
+            },
+            "step": 76,
+            "tool": "SetToCart",
+            "total": 925
+          },
+          {
+            "held_detail": {
+              "p-9d7e80858d7c": 123
+            },
+            "step": 77,
+            "tool": "ReadOffer"
+          },
+          {
+            "held_detail": {
+              "p-8489fb8356f1": 18
+            },
+            "step": 78,
+            "tool": "ReadOffer"
+          },
+          {
+            "held_detail": {
+              "p-804512cd809c": 759
+            },
+            "step": 79,
+            "tool": "ReadOffer"
+          },
+          {
+            "step": 80,
+            "tool": "ConcludeTask"
+          }
+        ],
+        "preflight": [
+          {
+            "caller": "run_calls",
+            "faults": [
+              "verify the changed amount payable"
+            ],
+            "left": 19,
+            "line": 12095,
+            "step": 79
+          },
+          {
+            "caller": "run_calls",
+            "faults": [
+              "verify the changed amount payable"
+            ],
+            "left": 19,
+            "line": 12100,
+            "step": 79
+          },
+          {
+            "caller": "act",
+            "faults": [
+              "verify the changed amount payable"
+            ],
+            "left": 19,
+            "line": 5697,
+            "step": 79
+          },
+          {
+            "caller": "act",
+            "faults": [
+              "verify the changed amount payable"
+            ],
+            "left": 19,
+            "line": 5702,
+            "step": 79
+          }
+        ],
+        "price_updates": [
+          {
+            "after": {
+              "p-804512cd809c": 759,
+              "p-8489fb8356f1": 18,
+              "p-9d7e80858d7c": 148
+            },
+            "before": {
+              "p-804512cd809c": 759,
+              "p-8489fb8356f1": 18,
+              "p-9d7e80858d7c": 123
+            },
+            "step": 76
+          },
+          {
+            "after": {
+              "p-804512cd809c": 759,
+              "p-8489fb8356f1": 18,
+              "p-9d7e80858d7c": 123
+            },
+            "before": {
+              "p-804512cd809c": 759,
+              "p-8489fb8356f1": 18,
+              "p-9d7e80858d7c": 148
+            },
+            "step": 77
+          }
+        ],
+        "prior_lines_units_price": {
+          "p-804512cd809c": [
+            1,
+            759.0
+          ],
+          "p-8489fb8356f1": [
+            1,
+            18.0
+          ],
+          "p-9d7e80858d7c": [
+            1,
+            123.0
+          ]
+        },
+        "quotes_price_units": {
+          "p-804512cd809c": [
+            759,
+            1
+          ],
+          "p-8489fb8356f1": [
+            18,
+            1
+          ],
+          "p-9d7e80858d7c": [
+            148,
+            1
+          ]
+        },
+        "requests": 25,
+        "risk_checks": [
+          {
+            "caller": "run_calls",
+            "line": 11914,
+            "reasons": [],
+            "step": 76
+          },
+          {
+            "caller": "run_calls",
+            "line": 11914,
+            "reasons": [
+              "verify the changed amount payable"
+            ],
+            "step": 79
+          },
+          {
+            "caller": "buy_faults",
+            "line": 9340,
+            "reasons": [
+              "verify the changed amount payable"
+            ],
+            "step": 79
+          },
+          {
+            "caller": "buy_faults",
+            "line": 9340,
+            "reasons": [
+              "verify the changed amount payable"
+            ],
+            "step": 79
+          },
+          {
+            "caller": "finish",
+            "line": 12306,
+            "reasons": [
+              "verify the changed amount payable"
+            ],
+            "step": 79
+          },
+          {
+            "caller": "buy_faults",
+            "line": 9340,
+            "reasons": [
+              "verify the changed amount payable"
+            ],
+            "step": 79
+          },
+          {
+            "caller": "buy_faults",
+            "line": 9340,
+            "reasons": [
+              "verify the changed amount payable"
+            ],
+            "step": 79
+          }
+        ],
+        "step": 80,
+        "stop": null,
+        "trace": "70e40f275cdfda76f5308bc729bfab55ecb4db8b5eca3d91be5ae1a7f5e96c69",
+        "verification": [
+          {
+            "caller": "buy_repair",
+            "step": 79,
+            "used_steps": 0
+          },
+          {
+            "caller": "_v18_wrap_out",
+            "step": 79,
+            "used_steps": 0
+          },
+          {
+            "caller": "buy_repair",
+            "step": 79,
+            "used_steps": 0
+          }
+        ]
+      },
+      "cart_at_preflight": {
+        "charged": 925,
+        "correct": true,
+        "ending": "submit_purchase",
+        "matched": 25,
+        "requests": 25,
+        "step": 80,
+        "stop": null,
+        "trace": "b159bafd386fab6a0281fe457bce30f5f0ed4a073dc2d0163bf69d9c0a4d5081"
+      },
+      "cart_on_absorb": {
+        "correct": null,
+        "matched": 23,
+        "requests": 25,
+        "stop": "request 24 fields ['messages']",
+        "trace": "052f62bf2633af9d71e35add73ff09a2701ef729af74e2c32a3218fbc2b43cea"
+      },
+      "common_store_actions": 79,
+      "reference": {
+        "charged": 925,
+        "correct": true,
+        "ending": "submit_purchase",
+        "matched": 25,
+        "order": [
+          {
+            "how_many": 1,
+            "id": "p-9d7e80858d7c",
+            "variant": null
+          },
+          {
+            "how_many": 1,
+            "id": "p-8489fb8356f1",
+            "variant": null
+          },
+          {
+            "how_many": 1,
+            "id": "p-804512cd809c",
+            "variant": null
+          }
+        ],
+        "requests": 25,
+        "step": 80,
+        "stop": null,
+        "terms": {
+          "p-804512cd809c": {
+            "aisle": "Dresses & Jumpsuits",
+            "budget_us_cents": 1050,
+            "catalog": 759,
+            "cheapest": false
+          },
+          "p-8489fb8356f1": {
+            "aisle": "Smart TV",
+            "budget_us_cents": 15500,
+            "catalog": 18,
+            "cheapest": false
+          },
+          "p-9d7e80858d7c": {
+            "aisle": "Shirts",
+            "budget_us_cents": 396,
+            "catalog": 123,
+            "cheapest": false
+          }
+        },
+        "trace": "b159bafd386fab6a0281fe457bce30f5f0ed4a073dc2d0163bf69d9c0a4d5081"
+      },
+      "without_price_veto": {
+        "charged": 925,
+        "correct": true,
+        "ending": "submit_purchase",
+        "matched": 25,
+        "requests": 25,
+        "step": 80,
+        "stop": null,
+        "trace": "b159bafd386fab6a0281fe457bce30f5f0ed4a073dc2d0163bf69d9c0a4d5081"
+      }
+    }
+  },
+  "compared": 71,
+  "diagnostic_only": true,
+  "reader": "650567754af2168cf8166ee374d7918c525e9f85e5c23b9635c18acd54888c2d",
+  "reference": "65c01170c590a3d70f2c04b8f8af3c7b9e4cb08eeee2930ab81e2cb586e937c2"
+}

@@ -80,9 +80,12 @@ scored 72/104 on recovery and 103/104 on the repair. Of 71 common pairs,
 35 remained correct, 34 remained incorrect and two correct orders became
 declines. Both losses followed price notices. They occurred in
 `v6/KE2/t-56b3551396+t-58da11237f` and
-`v7C/KE3/t-4818b794cc+t-4c419a2ae3+t-52bddabbe7`. The first had no spending
-cap and a cheapest-item objective. The product pages still quoted the old prices.
-The unresolved-price check can therefore block affordable orders.
+`v7C/KE3/t-4818b794cc+t-4c419a2ae3+t-52bddabbe7`. The [follow-up analysis](analysis/v8-recovery-rca/README.md)
+corrects the initial reading of the budget field. Both shoppers specified
+item limits, even though the agent had no scalar basket limit. The router
+limit was 1,500 US cents and the shirt limit was 396. The router's new
+charge remained unobserved. The shirt had a confirmed 148-cent cart quote
+that conflicted with an older 123-cent listing price.
 
 There were 32 new unscored histories, including 13 previous passes. In 28 the
 agent requested another model response and in four the request changed.

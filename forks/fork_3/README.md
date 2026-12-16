@@ -66,6 +66,10 @@
   32 event histories became unscored and both protected comparisons lost eight passes.
   The working source and distribution remain on the repair. See the [plan](update-plan-agent-v8-recovery-2026-12-16.md)
   and [review](analysis/v8-recovery-plan/README.md).
+- **[Checkout recovery root causes](analysis/v8-recovery-rca/README.md).**
+  Separate missing prices from receipt conflicts. The replay study identifies 28 extra
+  and four changed requests. Independent controls isolate the protected regression to
+  the classification of shared ending tools. The release hold continues.
 - **Earlier drafts.** The v8 plan supersedes the [checkout proposal](update-plan-duplicate-purchase-2026-12-16.md).
   The [interview draft](update-plan-agent-v7-draft-2026-12-15.md), originally written for v7 and
   deferred to v8, remains a separate study with no version assigned. See
