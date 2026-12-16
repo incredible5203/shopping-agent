@@ -1,0 +1,28 @@
+Recorded KL3 task t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0
+SHA-256 82d06256d5db31485807147eb9c9da1d1a682fd5d31a4d1799a1673ccb8fc61a
+Matched model requests 22 store actions 93
+{"budget": null, "faults": ["item 1 (sweater or cardigan) has 2 lines (p-150ab7d1f288, p-63e6427d5c1c); keep one"], "method": "line_faults", "step": 88}
+{"budget": null, "faults": [], "method": "buy_faults", "step": 92}
+Final action {'name': 'ConcludeTask', 'args': {'KindType': 'commit'}} C0 blocks 0
+Orders [{'lines': [{'id': 'p-150ab7d1f288', 'how_many': 1, 'variant': None}, {'id': 'p-eb4d46dfb609', 'how_many': 1, 'variant': None}, {'id': 'p-97eb98e713a9', 'how_many': 1, 'variant': None}, {'id': 'p-63e6427d5c1c', 'how_many': 1, 'variant': None}], 'via': 'submit_purchase', 'step': 93, 'charged': 13971}] parts ['several lines', 'request_not_met', 'correct']
+Planned items ['sweater or cardigan', 'sweater or cardigan', 'sweatshirt or hoodie', 'mary janes'] budget None
+Requested units by goal [1, 1, 1]
+Sweaters [('p-150ab7d1f288', 3719, 1), ('p-63e6427d5c1c', 8999, 1)] subtotal in cents 12718 limit 10975, excess 1743
+Step 80 {'name': 'SetToCart', 'args': {'BasketLines': [{'ChosenListingId': 'p-150ab7d1f288', 'LineNumber': 1}, {'ChosenListingId': 'p-150ab7d1f288', 'LineNumber': 1}, {'ChosenListingId': 'p-eb4d46dfb609', 'LineNumber': 1}, {'ChosenListingId': 'p-97eb98e713a9', 'LineNumber': 1}]}}
+Step 84 {'name': 'SetToCart', 'args': {'BasketLines': [{'ChosenListingId': 'p-150ab7d1f288', 'LineNumber': 1}, {'ChosenListingId': 'p-63e6427d5c1c', 'LineNumber': 1}, {'ChosenListingId': 'p-eb4d46dfb609', 'LineNumber': 1}, {'ChosenListingId': 'p-97eb98e713a9', 'LineNumber': 1}]}}
+SHA-256 a08512e5ed012e94ac81fba9d846eee48474a2b50d54966916d2698686380913
+Matched model requests 22 store actions 93
+{"budget": null, "faults": ["item 1 (sweater or cardigan) has 2 lines (p-150ab7d1f288, p-63e6427d5c1c); keep one"], "method": "line_faults", "step": 88}
+{"budget": null, "faults": [], "method": "buy_faults", "step": 92}
+Final action {'name': 'ConcludeTask', 'args': {'KindType': 'commit'}} C0 blocks 0
+Orders [{'lines': [{'id': 'p-150ab7d1f288', 'how_many': 1, 'variant': None}, {'id': 'p-eb4d46dfb609', 'how_many': 1, 'variant': None}, {'id': 'p-97eb98e713a9', 'how_many': 1, 'variant': None}, {'id': 'p-63e6427d5c1c', 'how_many': 1, 'variant': None}], 'via': 'submit_purchase', 'step': 93, 'charged': 13971}] parts ['several lines', 'request_not_met', 'correct']
+SHA-256 3f0fe412e1aab1c202aedae098c9be29f094bea8e876b6aa49c5d6e396db8acd
+Matched model requests 22 store actions 93
+{"budget": null, "faults": ["item 1 (sweater or cardigan) has 2 lines (p-150ab7d1f288, p-63e6427d5c1c); keep one"], "method": "line_faults", "step": 88}
+{"budget": null, "faults": ["item 1 (sweater or cardigan) has 2 lines (p-150ab7d1f288, p-63e6427d5c1c); keep one"], "method": "line_faults", "step": 92}
+{"budget": null, "faults": ["item 1 (sweater or cardigan) has 2 lines (p-150ab7d1f288, p-63e6427d5c1c); keep one"], "method": "buy_faults", "step": 92}
+{"budget": null, "faults": ["item 1 (sweater or cardigan) has 2 lines (p-150ab7d1f288, p-63e6427d5c1c); keep one"], "method": "line_faults", "step": 92}
+{"budget": null, "faults": ["item 1 (sweater or cardigan) has 2 lines (p-150ab7d1f288, p-63e6427d5c1c); keep one"], "method": "buy_faults", "step": 92}
+Final action {'name': 'ConcludeTask', 'args': {'KindType': 'no_order'}} C0 blocks 1
+Orders [] parts ['declined']
+Replay reproduced. Frozen v7 B overbought. C declined after 92 matching store actions.

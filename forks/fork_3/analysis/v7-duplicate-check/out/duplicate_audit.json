@@ -1,0 +1,858 @@
+{
+  "artifact": "82d06256d5db31485807147eb9c9da1d1a682fd5d31a4d1799a1673ccb8fc61a",
+  "build": "99f901c7723dcd7f43a7be5c23a94f64cfd9dcce",
+  "exceptions": [
+    {
+      "anomalous_edits": [
+        {
+          "after": {
+            "p-150ab7d1f288": 2,
+            "p-97eb98e713a9": 1,
+            "p-eb4d46dfb609": 1
+          },
+          "before": {
+            "p-150ab7d1f288": 1,
+            "p-97eb98e713a9": 1,
+            "p-eb4d46dfb609": 1
+          },
+          "counts": {
+            "over_after_write": 1,
+            "plus": 1,
+            "raised_held": 1,
+            "whole": 1,
+            "writes": 1
+          },
+          "operations": [
+            {
+              "args": {
+                "article": "p-150ab7d1f288",
+                "count_needed": 1,
+                "verb_type": "plus"
+              },
+              "name": "put_quantity"
+            }
+          ],
+          "raw": {
+            "args": {
+              "BasketLines": [
+                {
+                  "ChosenListingId": "p-150ab7d1f288",
+                  "LineNumber": 2
+                },
+                {
+                  "ChosenListingId": "p-eb4d46dfb609",
+                  "LineNumber": 1
+                },
+                {
+                  "ChosenListingId": "p-97eb98e713a9",
+                  "LineNumber": 1
+                }
+              ]
+            },
+            "name": "SetToCart"
+          },
+          "step": 53
+        },
+        {
+          "after": {
+            "p-150ab7d1f288": 2,
+            "p-97eb98e713a9": 1,
+            "p-eb4d46dfb609": 1
+          },
+          "before": {
+            "p-150ab7d1f288": 1,
+            "p-97eb98e713a9": 1,
+            "p-eb4d46dfb609": 1
+          },
+          "counts": {
+            "over_after_write": 1,
+            "plus": 1,
+            "raised_held": 1,
+            "repeated_payload": 1,
+            "whole": 1,
+            "writes": 1
+          },
+          "operations": [
+            {
+              "args": {
+                "article": "p-150ab7d1f288",
+                "count_needed": 1,
+                "verb_type": "plus"
+              },
+              "name": "put_quantity"
+            }
+          ],
+          "raw": {
+            "args": {
+              "BasketLines": [
+                {
+                  "ChosenListingId": "p-150ab7d1f288",
+                  "LineNumber": 2
+                },
+                {
+                  "ChosenListingId": "p-eb4d46dfb609",
+                  "LineNumber": 1
+                },
+                {
+                  "ChosenListingId": "p-97eb98e713a9",
+                  "LineNumber": 1
+                }
+              ]
+            },
+            "name": "SetToCart"
+          },
+          "step": 75
+        },
+        {
+          "after": {
+            "p-150ab7d1f288": 1,
+            "p-97eb98e713a9": 1,
+            "p-eb4d46dfb609": 1
+          },
+          "before": {
+            "p-150ab7d1f288": 1,
+            "p-97eb98e713a9": 1,
+            "p-eb4d46dfb609": 1
+          },
+          "counts": {
+            "duplicate_id_rows": 1,
+            "no_change": 1,
+            "whole": 1,
+            "writes": 1
+          },
+          "operations": [],
+          "raw": {
+            "args": {
+              "BasketLines": [
+                {
+                  "ChosenListingId": "p-150ab7d1f288",
+                  "LineNumber": 1
+                },
+                {
+                  "ChosenListingId": "p-150ab7d1f288",
+                  "LineNumber": 1
+                },
+                {
+                  "ChosenListingId": "p-eb4d46dfb609",
+                  "LineNumber": 1
+                },
+                {
+                  "ChosenListingId": "p-97eb98e713a9",
+                  "LineNumber": 1
+                }
+              ]
+            },
+            "name": "SetToCart"
+          },
+          "step": 80
+        },
+        {
+          "after": {
+            "p-150ab7d1f288": 1,
+            "p-63e6427d5c1c": 1,
+            "p-97eb98e713a9": 1,
+            "p-eb4d46dfb609": 1
+          },
+          "before": {
+            "p-150ab7d1f288": 1,
+            "p-97eb98e713a9": 1,
+            "p-eb4d46dfb609": 1
+          },
+          "counts": {
+            "over_after_write": 1,
+            "over_budget_after_write": 1,
+            "plus": 1,
+            "several_after_write": 1,
+            "whole": 1,
+            "writes": 1
+          },
+          "operations": [
+            {
+              "args": {
+                "article": "p-63e6427d5c1c",
+                "count_needed": 1,
+                "verb_type": "plus"
+              },
+              "name": "put_quantity"
+            }
+          ],
+          "raw": {
+            "args": {
+              "BasketLines": [
+                {
+                  "ChosenListingId": "p-150ab7d1f288",
+                  "LineNumber": 1
+                },
+                {
+                  "ChosenListingId": "p-63e6427d5c1c",
+                  "LineNumber": 1
+                },
+                {
+                  "ChosenListingId": "p-eb4d46dfb609",
+                  "LineNumber": 1
+                },
+                {
+                  "ChosenListingId": "p-97eb98e713a9",
+                  "LineNumber": 1
+                }
+              ]
+            },
+            "name": "SetToCart"
+          },
+          "step": 84
+        }
+      ],
+      "cell": "KL3",
+      "counts": {
+        "asked": 3,
+        "bought": 4,
+        "declines": 0,
+        "discard": 2,
+        "duplicate_id_rows": 1,
+        "duplicate_id_rows_episodes": 1,
+        "episodes": 1,
+        "extra_after_write": 0,
+        "extra_lines": 0,
+        "goals": 3,
+        "lines": 4,
+        "many_writes": 1,
+        "missing": 0,
+        "no_change": 1,
+        "no_change_episodes": 1,
+        "orders": 1,
+        "over_after_write": 3,
+        "over_after_write_episodes": 1,
+        "over_budget": 1,
+        "over_budget_after_write": 1,
+        "over_cents": 1743,
+        "over_goals": 1,
+        "over_units": 1,
+        "passed": 0,
+        "plus": 6,
+        "raised_held": 2,
+        "raised_held_episodes": 1,
+        "readded_removed_episodes": 0,
+        "repeated_payload": 3,
+        "repeated_payload_episodes": 1,
+        "several": 1,
+        "several_after_write": 1,
+        "under_goals": 0,
+        "whole": 7,
+        "writes": 7
+      },
+      "extra_aisles": {},
+      "final": [
+        {
+          "charged": 13971,
+          "lines": [
+            {
+              "how_many": 1,
+              "id": "p-150ab7d1f288",
+              "variant": null
+            },
+            {
+              "how_many": 1,
+              "id": "p-eb4d46dfb609",
+              "variant": null
+            },
+            {
+              "how_many": 1,
+              "id": "p-97eb98e713a9",
+              "variant": null
+            },
+            {
+              "how_many": 1,
+              "id": "p-63e6427d5c1c",
+              "variant": null
+            }
+          ],
+          "step": 93,
+          "via": "submit_purchase"
+        }
+      ],
+      "goals": [
+        {
+          "aisle": "Women's Sweaters and Cardigans",
+          "budget": 10975,
+          "task": "t-a38af7fbd2",
+          "wanted": 1
+        },
+        {
+          "aisle": "Sweatshirts and Hoodies",
+          "budget": 6550,
+          "task": "t-a9bf915ffc",
+          "wanted": 1
+        },
+        {
+          "aisle": "Mary Janes",
+          "budget": 1300,
+          "task": "t-cfa0144fb0",
+          "wanted": 1
+        }
+      ],
+      "purchased": [
+        {
+          "aisle": "Women's Sweaters and Cardigans",
+          "budget": 10975,
+          "cents": 12718,
+          "lines": {
+            "p-150ab7d1f288": 1,
+            "p-63e6427d5c1c": 1
+          },
+          "over_cents": 1743,
+          "over_units": 1,
+          "task": "t-a38af7fbd2",
+          "units": 2,
+          "wanted": 1
+        },
+        {
+          "aisle": "Sweatshirts and Hoodies",
+          "budget": 6550,
+          "cents": 900,
+          "lines": {
+            "p-eb4d46dfb609": 1
+          },
+          "over_cents": 0,
+          "over_units": 0,
+          "task": "t-a9bf915ffc",
+          "units": 1,
+          "wanted": 1
+        },
+        {
+          "aisle": "Mary Janes",
+          "budget": 1300,
+          "cents": 353,
+          "lines": {
+            "p-97eb98e713a9": 1
+          },
+          "over_cents": 0,
+          "over_units": 0,
+          "task": "t-cfa0144fb0",
+          "units": 1,
+          "wanted": 1
+        }
+      ],
+      "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0",
+      "verdict": "incomplete"
+    }
+  ],
+  "totals": {
+    "A": {
+      "asked": 30,
+      "bought": 28,
+      "declined_nonempty": 0,
+      "declines": 2,
+      "discard": 2,
+      "duplicate_id_rows": 0,
+      "duplicate_id_rows_episodes": 0,
+      "episodes": 30,
+      "extra_after_write": 0,
+      "extra_lines": 0,
+      "goals": 30,
+      "lines": 28,
+      "many_writes": 2,
+      "missing": 0,
+      "no_change": 0,
+      "no_change_episodes": 0,
+      "orders": 28,
+      "over_after_write": 0,
+      "over_after_write_episodes": 0,
+      "over_budget": 0,
+      "over_budget_after_write": 0,
+      "over_cents": 0,
+      "over_goals": 0,
+      "over_units": 0,
+      "passed": 26,
+      "plus": 30,
+      "raised_held_episodes": 0,
+      "readded_removed_episodes": 0,
+      "repeated_payload": 0,
+      "repeated_payload_episodes": 0,
+      "several": 0,
+      "several_after_write": 0,
+      "under_goals": 0,
+      "whole": 0,
+      "writes": 32
+    },
+    "B": {
+      "asked": 30,
+      "bought": 28,
+      "declined_nonempty": 0,
+      "declines": 2,
+      "duplicate_id_rows": 0,
+      "duplicate_id_rows_episodes": 0,
+      "episodes": 30,
+      "extra_after_write": 0,
+      "extra_lines": 0,
+      "goals": 30,
+      "lines": 28,
+      "many_writes": 0,
+      "missing": 0,
+      "no_change": 0,
+      "no_change_episodes": 0,
+      "orders": 28,
+      "over_after_write": 0,
+      "over_after_write_episodes": 0,
+      "over_budget": 0,
+      "over_budget_after_write": 0,
+      "over_cents": 0,
+      "over_goals": 0,
+      "over_units": 0,
+      "passed": 21,
+      "plus": 28,
+      "raised_held_episodes": 0,
+      "readded_removed_episodes": 0,
+      "repeated_payload": 0,
+      "repeated_payload_episodes": 0,
+      "several": 0,
+      "several_after_write": 0,
+      "under_goals": 0,
+      "whole": 0,
+      "writes": 28
+    },
+    "C": {
+      "asked": 30,
+      "bought": 28,
+      "declined_nonempty": 0,
+      "declines": 2,
+      "duplicate_id_rows": 0,
+      "duplicate_id_rows_episodes": 0,
+      "episodes": 30,
+      "extra_after_write": 0,
+      "extra_lines": 0,
+      "goals": 30,
+      "lines": 28,
+      "many_writes": 0,
+      "missing": 0,
+      "no_change": 0,
+      "no_change_episodes": 0,
+      "orders": 28,
+      "over_after_write": 0,
+      "over_after_write_episodes": 0,
+      "over_budget": 0,
+      "over_budget_after_write": 0,
+      "over_cents": 0,
+      "over_goals": 0,
+      "over_units": 0,
+      "passed": 25,
+      "plus": 28,
+      "raised_held_episodes": 0,
+      "readded_removed_episodes": 0,
+      "repeated_payload": 0,
+      "repeated_payload_episodes": 0,
+      "several": 0,
+      "several_after_write": 0,
+      "under_goals": 0,
+      "whole": 0,
+      "writes": 28
+    },
+    "D": {
+      "asked": 30,
+      "bought": 28,
+      "declined_nonempty": 0,
+      "declines": 2,
+      "discard": 1,
+      "duplicate_id_rows": 0,
+      "duplicate_id_rows_episodes": 0,
+      "episodes": 30,
+      "extra_after_write": 0,
+      "extra_lines": 0,
+      "goals": 30,
+      "lines": 28,
+      "many_writes": 1,
+      "missing": 0,
+      "no_change": 0,
+      "no_change_episodes": 0,
+      "orders": 28,
+      "over_after_write": 0,
+      "over_after_write_episodes": 0,
+      "over_budget": 0,
+      "over_budget_after_write": 0,
+      "over_cents": 0,
+      "over_goals": 0,
+      "over_units": 0,
+      "passed": 18,
+      "plus": 29,
+      "raised_held_episodes": 0,
+      "readded_removed_episodes": 0,
+      "repeated_payload": 0,
+      "repeated_payload_episodes": 0,
+      "several": 0,
+      "several_after_write": 0,
+      "under_goals": 0,
+      "whole": 0,
+      "writes": 30
+    },
+    "K": {
+      "asked": 102,
+      "bought": 102,
+      "declines": 0,
+      "discard": 14,
+      "duplicate_id_rows": 0,
+      "duplicate_id_rows_episodes": 0,
+      "episodes": 33,
+      "extra_after_write": 0,
+      "extra_lines": 0,
+      "goals": 102,
+      "lines": 102,
+      "many_writes": 33,
+      "missing": 0,
+      "no_change": 0,
+      "no_change_episodes": 0,
+      "orders": 33,
+      "over_after_write": 0,
+      "over_after_write_episodes": 0,
+      "over_budget": 0,
+      "over_budget_after_write": 0,
+      "over_cents": 0,
+      "over_goals": 0,
+      "over_units": 0,
+      "passed": 16,
+      "plus": 116,
+      "raised_held_episodes": 0,
+      "readded_removed": 5,
+      "readded_removed_episodes": 4,
+      "repeated_payload": 6,
+      "repeated_payload_episodes": 4,
+      "several": 0,
+      "several_after_write": 0,
+      "under_goals": 0,
+      "whole": 0,
+      "writes": 130
+    },
+    "K2": {
+      "asked": 26,
+      "bought": 26,
+      "declines": 0,
+      "discard": 1,
+      "duplicate_id_rows": 0,
+      "duplicate_id_rows_episodes": 0,
+      "episodes": 13,
+      "extra_after_write": 0,
+      "extra_lines": 0,
+      "goals": 26,
+      "lines": 26,
+      "many_writes": 13,
+      "missing": 0,
+      "no_change": 0,
+      "no_change_episodes": 0,
+      "orders": 13,
+      "over_after_write": 0,
+      "over_after_write_episodes": 0,
+      "over_budget": 0,
+      "over_budget_after_write": 0,
+      "over_cents": 0,
+      "over_goals": 0,
+      "over_units": 0,
+      "passed": 9,
+      "plus": 27,
+      "raised_held_episodes": 0,
+      "readded_removed_episodes": 0,
+      "repeated_payload": 0,
+      "repeated_payload_episodes": 0,
+      "several": 0,
+      "several_after_write": 0,
+      "under_goals": 0,
+      "whole": 0,
+      "writes": 28
+    },
+    "K3": {
+      "asked": 27,
+      "bought": 27,
+      "declines": 0,
+      "discard": 3,
+      "duplicate_id_rows": 0,
+      "duplicate_id_rows_episodes": 0,
+      "episodes": 9,
+      "extra_after_write": 0,
+      "extra_lines": 0,
+      "goals": 27,
+      "lines": 27,
+      "many_writes": 9,
+      "missing": 0,
+      "no_change": 0,
+      "no_change_episodes": 0,
+      "orders": 9,
+      "over_after_write": 0,
+      "over_after_write_episodes": 0,
+      "over_budget": 0,
+      "over_budget_after_write": 0,
+      "over_cents": 0,
+      "over_goals": 0,
+      "over_units": 0,
+      "passed": 5,
+      "plus": 30,
+      "raised_held_episodes": 0,
+      "readded_removed": 2,
+      "readded_removed_episodes": 2,
+      "repeated_payload": 2,
+      "repeated_payload_episodes": 2,
+      "several": 0,
+      "several_after_write": 0,
+      "under_goals": 0,
+      "whole": 0,
+      "writes": 33
+    },
+    "K4": {
+      "asked": 24,
+      "bought": 24,
+      "declines": 0,
+      "discard": 5,
+      "duplicate_id_rows": 0,
+      "duplicate_id_rows_episodes": 0,
+      "episodes": 6,
+      "extra_after_write": 0,
+      "extra_lines": 0,
+      "goals": 24,
+      "lines": 24,
+      "many_writes": 6,
+      "missing": 0,
+      "no_change": 0,
+      "no_change_episodes": 0,
+      "orders": 6,
+      "over_after_write": 0,
+      "over_after_write_episodes": 0,
+      "over_budget": 0,
+      "over_budget_after_write": 0,
+      "over_cents": 0,
+      "over_goals": 0,
+      "over_units": 0,
+      "passed": 1,
+      "plus": 29,
+      "raised_held_episodes": 0,
+      "readded_removed": 1,
+      "readded_removed_episodes": 1,
+      "repeated_payload": 1,
+      "repeated_payload_episodes": 1,
+      "several": 0,
+      "several_after_write": 0,
+      "under_goals": 0,
+      "whole": 0,
+      "writes": 34
+    },
+    "K5": {
+      "asked": 25,
+      "bought": 25,
+      "declines": 0,
+      "discard": 5,
+      "duplicate_id_rows": 0,
+      "duplicate_id_rows_episodes": 0,
+      "episodes": 5,
+      "extra_after_write": 0,
+      "extra_lines": 0,
+      "goals": 25,
+      "lines": 25,
+      "many_writes": 5,
+      "missing": 0,
+      "no_change": 0,
+      "no_change_episodes": 0,
+      "orders": 5,
+      "over_after_write": 0,
+      "over_after_write_episodes": 0,
+      "over_budget": 0,
+      "over_budget_after_write": 0,
+      "over_cents": 0,
+      "over_goals": 0,
+      "over_units": 0,
+      "passed": 1,
+      "plus": 30,
+      "raised_held_episodes": 0,
+      "readded_removed": 2,
+      "readded_removed_episodes": 1,
+      "repeated_payload": 3,
+      "repeated_payload_episodes": 1,
+      "several": 0,
+      "several_after_write": 0,
+      "under_goals": 0,
+      "whole": 0,
+      "writes": 35
+    },
+    "KL": {
+      "asked": 64,
+      "bought": 65,
+      "declines": 0,
+      "discard": 7,
+      "duplicate_id_rows": 1,
+      "duplicate_id_rows_episodes": 1,
+      "episodes": 22,
+      "extra_after_write": 0,
+      "extra_lines": 0,
+      "goals": 53,
+      "lines": 54,
+      "many_writes": 6,
+      "missing": 0,
+      "no_change": 1,
+      "no_change_episodes": 1,
+      "orders": 22,
+      "over_after_write": 3,
+      "over_after_write_episodes": 1,
+      "over_budget": 1,
+      "over_budget_after_write": 1,
+      "over_cents": 1743,
+      "over_goals": 1,
+      "over_units": 1,
+      "passed": 12,
+      "plus": 61,
+      "raised_held": 2,
+      "raised_held_episodes": 1,
+      "readded_removed": 2,
+      "readded_removed_episodes": 1,
+      "repeated_payload": 6,
+      "repeated_payload_episodes": 3,
+      "several": 1,
+      "several_after_write": 1,
+      "under_goals": 0,
+      "whole": 38,
+      "writes": 38
+    },
+    "KL2": {
+      "asked": 32,
+      "bought": 32,
+      "declines": 0,
+      "discard": 4,
+      "duplicate_id_rows": 0,
+      "duplicate_id_rows_episodes": 0,
+      "episodes": 13,
+      "extra_after_write": 0,
+      "extra_lines": 0,
+      "goals": 26,
+      "lines": 26,
+      "many_writes": 2,
+      "missing": 0,
+      "no_change": 0,
+      "no_change_episodes": 0,
+      "orders": 13,
+      "over_after_write": 0,
+      "over_after_write_episodes": 0,
+      "over_budget": 0,
+      "over_budget_after_write": 0,
+      "over_cents": 0,
+      "over_goals": 0,
+      "over_units": 0,
+      "passed": 7,
+      "plus": 30,
+      "raised_held_episodes": 0,
+      "readded_removed": 2,
+      "readded_removed_episodes": 1,
+      "repeated_payload": 2,
+      "repeated_payload_episodes": 1,
+      "several": 0,
+      "several_after_write": 0,
+      "under_goals": 0,
+      "whole": 18,
+      "writes": 18
+    },
+    "KL3": {
+      "asked": 32,
+      "bought": 33,
+      "declines": 0,
+      "discard": 3,
+      "duplicate_id_rows": 1,
+      "duplicate_id_rows_episodes": 1,
+      "episodes": 9,
+      "extra_after_write": 0,
+      "extra_lines": 0,
+      "goals": 27,
+      "lines": 28,
+      "many_writes": 4,
+      "missing": 0,
+      "no_change": 1,
+      "no_change_episodes": 1,
+      "orders": 9,
+      "over_after_write": 3,
+      "over_after_write_episodes": 1,
+      "over_budget": 1,
+      "over_budget_after_write": 1,
+      "over_cents": 1743,
+      "over_goals": 1,
+      "over_units": 1,
+      "passed": 5,
+      "plus": 31,
+      "raised_held": 2,
+      "raised_held_episodes": 1,
+      "readded_removed_episodes": 0,
+      "repeated_payload": 4,
+      "repeated_payload_episodes": 2,
+      "several": 1,
+      "several_after_write": 1,
+      "under_goals": 0,
+      "whole": 20,
+      "writes": 20
+    },
+    "baskets": {
+      "asked": 166,
+      "bought": 167,
+      "declines": 0,
+      "discard": 21,
+      "duplicate_id_rows": 1,
+      "duplicate_id_rows_episodes": 1,
+      "episodes": 55,
+      "extra_after_write": 0,
+      "extra_lines": 0,
+      "goals": 155,
+      "lines": 156,
+      "many_writes": 39,
+      "missing": 0,
+      "no_change": 1,
+      "no_change_episodes": 1,
+      "orders": 55,
+      "over_after_write": 3,
+      "over_after_write_episodes": 1,
+      "over_budget": 1,
+      "over_budget_after_write": 1,
+      "over_cents": 1743,
+      "over_goals": 1,
+      "over_units": 1,
+      "passed": 28,
+      "plus": 177,
+      "raised_held": 2,
+      "raised_held_episodes": 1,
+      "readded_removed": 7,
+      "readded_removed_episodes": 5,
+      "repeated_payload": 12,
+      "repeated_payload_episodes": 7,
+      "several": 1,
+      "several_after_write": 1,
+      "under_goals": 0,
+      "whole": 38,
+      "writes": 168
+    },
+    "singles": {
+      "asked": 120,
+      "bought": 112,
+      "declined_nonempty": 0,
+      "declines": 8,
+      "discard": 3,
+      "duplicate_id_rows": 0,
+      "duplicate_id_rows_episodes": 0,
+      "episodes": 120,
+      "extra_after_write": 0,
+      "extra_lines": 0,
+      "goals": 120,
+      "lines": 112,
+      "many_writes": 3,
+      "missing": 0,
+      "no_change": 0,
+      "no_change_episodes": 0,
+      "orders": 112,
+      "over_after_write": 0,
+      "over_after_write_episodes": 0,
+      "over_budget": 0,
+      "over_budget_after_write": 0,
+      "over_cents": 0,
+      "over_goals": 0,
+      "over_units": 0,
+      "passed": 90,
+      "plus": 115,
+      "raised_held_episodes": 0,
+      "readded_removed_episodes": 0,
+      "repeated_payload": 0,
+      "repeated_payload_episodes": 0,
+      "several": 0,
+      "several_after_write": 0,
+      "under_goals": 0,
+      "whole": 0,
+      "writes": 118
+    }
+  }
+}
