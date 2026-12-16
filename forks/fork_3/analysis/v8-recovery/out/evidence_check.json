@@ -1,0 +1,2103 @@
+{
+  "checker": "ddf3f93ceda9f8c0b50ca3ce7798cdcaa7309d6d1071afb6aafab9e99d811cf7",
+  "count": 42,
+  "failed": [],
+  "fixture": "c2696c689a83e3796c1be3cbd1213c8a91b9d32dd13782542ddf65658b187bdc",
+  "sha256": "edefc6c9688178a6ad67734a81ac95dffa49c9938f6fa0de8ba10c244b7df938",
+  "tests": [
+    {
+      "actions": [
+        "order"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 1
+      },
+      "allow": true,
+      "budget": 40,
+      "case": "ordinary purchase",
+      "errors": [],
+      "faults": [],
+      "model_stubs": 0,
+      "notice": null,
+      "observations": [],
+      "observed": {
+        "B100": 1,
+        "C200": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total"
+    },
+    {
+      "actions": [
+        "order"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 1
+      },
+      "allow": false,
+      "budget": 40,
+      "case": "raw ID unchanged",
+      "errors": [],
+      "faults": [
+        "a held item sold out"
+      ],
+      "model_stubs": 0,
+      "notice": "C200 has sold out.",
+      "observations": [],
+      "observed": {
+        "B100": 1,
+        "C200": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total"
+    },
+    {
+      "actions": [
+        "order",
+        "set_qty",
+        "set_qty",
+        "order"
+      ],
+      "actual": {
+        "B100": 1,
+        "C202": 1
+      },
+      "allow": true,
+      "budget": 40,
+      "case": "raw ID replaced",
+      "edits": [
+        [
+          "C200",
+          0
+        ],
+        [
+          "C202",
+          1
+        ]
+      ],
+      "errors": [],
+      "faults": [],
+      "model_stubs": 0,
+      "notice": "C200 has sold out.",
+      "observations": [],
+      "observed": {
+        "B100": 1,
+        "C202": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        },
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "scope": "total"
+    },
+    {
+      "actions": [
+        "order",
+        "set_qty",
+        "set_qty"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 1
+      },
+      "allow": false,
+      "budget": 40,
+      "case": "raw ID removed and restored",
+      "edits": [
+        [
+          "C200",
+          0
+        ],
+        [
+          "C200",
+          1
+        ]
+      ],
+      "errors": [],
+      "faults": [
+        "a held item sold out"
+      ],
+      "model_stubs": 1,
+      "notice": "C200 has sold out.",
+      "observations": [],
+      "observed": {
+        "B100": 1,
+        "C200": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total"
+    },
+    {
+      "actions": [
+        "order"
+      ],
+      "actual": {
+        "C200": 1
+      },
+      "allow": false,
+      "budget": 40,
+      "case": "single distinct line unchanged",
+      "errors": [],
+      "faults": [
+        "a held item sold out"
+      ],
+      "model_stubs": 0,
+      "notice": "A held item has sold out.",
+      "observations": [],
+      "observed": {
+        "C200": 1
+      },
+      "orders": [
+        {
+          "C200": 1
+        }
+      ],
+      "scope": "total",
+      "single": true
+    },
+    {
+      "actions": [
+        "order",
+        "set_qty",
+        "set_qty",
+        "order"
+      ],
+      "actual": {
+        "C202": 1
+      },
+      "allow": true,
+      "budget": 40,
+      "case": "single distinct line replaced",
+      "edits": [
+        [
+          "C200",
+          0
+        ],
+        [
+          "C202",
+          1
+        ]
+      ],
+      "errors": [],
+      "faults": [],
+      "model_stubs": 0,
+      "notice": "A held item has sold out.",
+      "observations": [],
+      "observed": {
+        "C202": 1
+      },
+      "orders": [
+        {
+          "C200": 1
+        },
+        {
+          "C202": 1
+        }
+      ],
+      "scope": "total",
+      "single": true
+    },
+    {
+      "actions": [
+        "order",
+        "set_qty",
+        "set_qty"
+      ],
+      "actual": {
+        "C200": 1
+      },
+      "allow": false,
+      "budget": 40,
+      "case": "single distinct line removed and restored",
+      "edits": [
+        [
+          "C200",
+          0
+        ],
+        [
+          "C200",
+          1
+        ]
+      ],
+      "errors": [],
+      "faults": [
+        "a held item sold out"
+      ],
+      "model_stubs": 1,
+      "notice": "A held item has sold out.",
+      "observations": [],
+      "observed": {
+        "C200": 1
+      },
+      "orders": [
+        {
+          "C200": 1
+        }
+      ],
+      "scope": "total",
+      "single": true
+    },
+    {
+      "actions": [
+        "order",
+        "set_qty",
+        "set_qty"
+      ],
+      "actual": {
+        "B102": 1,
+        "C200": 1
+      },
+      "allow": false,
+      "budget": 40,
+      "case": "unattributed warning after unrelated edit",
+      "edits": [
+        [
+          "B100",
+          0
+        ],
+        [
+          "B102",
+          1
+        ]
+      ],
+      "errors": [],
+      "faults": [
+        "verify which held listing sold out"
+      ],
+      "model_stubs": 0,
+      "notice": "A held item has sold out.",
+      "observations": [],
+      "observed": {
+        "B102": 1,
+        "C200": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total"
+    },
+    {
+      "actions": [
+        "order",
+        "set_qty",
+        "set_qty",
+        "set_qty",
+        "set_qty",
+        "order"
+      ],
+      "actual": {
+        "B102": 1,
+        "C202": 1
+      },
+      "allow": true,
+      "budget": 40,
+      "case": "all suspect lines replaced",
+      "edits": [
+        [
+          "B100",
+          0
+        ],
+        [
+          "B102",
+          1
+        ],
+        [
+          "C200",
+          0
+        ],
+        [
+          "C202",
+          1
+        ]
+      ],
+      "errors": [],
+      "faults": [],
+      "model_stubs": 0,
+      "notice": "A held item has sold out.",
+      "observations": [],
+      "observed": {
+        "B102": 1,
+        "C202": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        },
+        {
+          "B102": 1,
+          "C202": 1
+        }
+      ],
+      "scope": "total"
+    },
+    {
+      "actions": [
+        "order",
+        "set_qty",
+        "set_qty"
+      ],
+      "actual": {
+        "B100": 1,
+        "C202": 1
+      },
+      "allow": false,
+      "budget": 40,
+      "case": "unrelated ID prefix",
+      "edits": [
+        [
+          "C200",
+          0
+        ],
+        [
+          "C202",
+          1
+        ]
+      ],
+      "errors": [],
+      "faults": [
+        "verify which held listing sold out"
+      ],
+      "model_stubs": 0,
+      "notice": "C2000 has sold out.",
+      "observations": [],
+      "observed": {
+        "B100": 1,
+        "C202": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total"
+    },
+    {
+      "actions": [
+        "order",
+        "set_qty",
+        "set_qty",
+        "show_cart"
+      ],
+      "actual": {
+        "B102": 1,
+        "C200": 1
+      },
+      "allow": false,
+      "budget": 40,
+      "case": "positive stock contradicts warning",
+      "edits": [
+        [
+          "B100",
+          0
+        ],
+        [
+          "B102",
+          1
+        ]
+      ],
+      "errors": [],
+      "faults": [
+        "verify which held listing sold out"
+      ],
+      "model_stubs": 0,
+      "notice": "A held item has sold out.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "C200",
+              "quantity": 1,
+              "stock": true
+            },
+            {
+              "item_id": "B102",
+              "quantity": 1,
+              "stock": true
+            }
+          ]
+        }
+      ],
+      "observed": {
+        "B102": 1,
+        "C200": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total",
+      "view": "positive"
+    },
+    {
+      "actions": [
+        "order",
+        "show_cart",
+        "set_qty",
+        "set_qty"
+      ],
+      "actual": {
+        "B100": 1,
+        "C202": 1
+      },
+      "allow": false,
+      "before": "stock metadata",
+      "budget": 40,
+      "case": "stock metadata does not identify a line",
+      "edits": [
+        [
+          "C200",
+          0
+        ],
+        [
+          "C202",
+          1
+        ]
+      ],
+      "errors": [],
+      "faults": [
+        "verify which held listing sold out"
+      ],
+      "model_stubs": 0,
+      "notice": "A held item has sold out.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "quantity": 1
+            }
+          ],
+          "summary": {
+            "item_id": "C200",
+            "stock": false
+          }
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C202": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total"
+    },
+    {
+      "actions": [
+        "order",
+        "show_cart",
+        "set_qty",
+        "set_qty",
+        "order"
+      ],
+      "actual": {
+        "B100": 1,
+        "C202": 1
+      },
+      "allow": true,
+      "before": "negative",
+      "budget": 40,
+      "case": "fresh negative stock then replacement",
+      "edits": [
+        [
+          "C200",
+          0
+        ],
+        [
+          "C202",
+          1
+        ]
+      ],
+      "errors": [],
+      "faults": [],
+      "model_stubs": 1,
+      "notice": "A held item has sold out.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "quantity": 1,
+              "stock": true
+            },
+            {
+              "item_id": "C200",
+              "quantity": 1,
+              "stock": false
+            }
+          ]
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C202": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        },
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "scope": "total"
+    },
+    {
+      "actions": [
+        "order",
+        "show_cart",
+        "set_qty",
+        "set_qty"
+      ],
+      "actual": {
+        "B100": 1,
+        "C202": 1
+      },
+      "allow": false,
+      "before": "negative",
+      "budget": 40,
+      "case": "two stock changes only one resolved",
+      "edits": [
+        [
+          "C200",
+          0
+        ],
+        [
+          "C202",
+          1
+        ]
+      ],
+      "errors": [],
+      "faults": [
+        "verify which held listing sold out"
+      ],
+      "model_stubs": 1,
+      "notice": "Two items have sold out.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "quantity": 1,
+              "stock": true
+            },
+            {
+              "item_id": "C200",
+              "quantity": 1,
+              "stock": false
+            }
+          ]
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C202": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total"
+    },
+    {
+      "actions": [
+        "order"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 1
+      },
+      "allow": false,
+      "budget": 40,
+      "case": "no new quote",
+      "errors": [],
+      "faults": [
+        "verify the changed amount payable"
+      ],
+      "model_stubs": 0,
+      "notice": "A price has changed since you chose these items.",
+      "observations": [],
+      "observed": {
+        "B100": 1,
+        "C200": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total"
+    },
+    {
+      "actions": [
+        "show_cart",
+        "order"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 1
+      },
+      "allow": false,
+      "budget": 40,
+      "case": "quote predates refusal",
+      "errors": [],
+      "faults": [
+        "verify the changed amount payable"
+      ],
+      "model_stubs": 0,
+      "notice": "A price has changed since you chose these items.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 10,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "price": 11,
+              "quantity": 1
+            }
+          ],
+          "total": 21
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C200": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total",
+      "stale": true
+    },
+    {
+      "actions": [
+        "order",
+        "show_cart",
+        "order"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 1
+      },
+      "allow": true,
+      "budget": 40,
+      "case": "price moved within cap",
+      "errors": [],
+      "faults": [],
+      "model_stubs": 0,
+      "notice": "A price has changed since you chose these items.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 10,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "price": 15,
+              "quantity": 1
+            }
+          ],
+          "total": 25
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C200": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        },
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total",
+      "view": "quote"
+    },
+    {
+      "actions": [
+        "order",
+        "show_cart",
+        "order"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 2
+      },
+      "allow": true,
+      "budget": 40,
+      "cap": 40,
+      "case": "total exact with two cups",
+      "errors": [],
+      "faults": [],
+      "model_stubs": 0,
+      "notice": "A price has changed since you chose these items.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 10,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "price": 15,
+              "quantity": 2
+            }
+          ],
+          "total": 40
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C200": 2
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 2
+        },
+        {
+          "B100": 1,
+          "C200": 2
+        }
+      ],
+      "scope": "total",
+      "units": 2,
+      "view": "quote"
+    },
+    {
+      "actions": [
+        "order",
+        "show_cart"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 2
+      },
+      "allow": false,
+      "budget": 39.99,
+      "cap": 39.99,
+      "case": "total over by one cent",
+      "errors": [],
+      "faults": [
+        "the cart costs more than the budget of 39.99"
+      ],
+      "model_stubs": 0,
+      "notice": "A price has changed since you chose these items.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 10,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "price": 15,
+              "quantity": 2
+            }
+          ],
+          "total": 40
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C200": 2
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 2
+        }
+      ],
+      "scope": "total",
+      "units": 2,
+      "view": "quote"
+    },
+    {
+      "actions": [
+        "order",
+        "show_cart"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 1
+      },
+      "allow": false,
+      "budget": 0,
+      "cap": 0,
+      "case": "zero total cap",
+      "errors": [],
+      "faults": [
+        "the cart costs more than the budget of 0"
+      ],
+      "model_stubs": 0,
+      "notice": "A price has changed since you chose these items.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 10,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "price": 15,
+              "quantity": 1
+            }
+          ],
+          "total": 25
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C200": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total",
+      "view": "quote"
+    },
+    {
+      "actions": [
+        "order",
+        "show_cart",
+        "order"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 2
+      },
+      "allow": true,
+      "budget": 15,
+      "cap": 15,
+      "case": "unit cap exact with two cups",
+      "each": true,
+      "errors": [],
+      "faults": [],
+      "model_stubs": 0,
+      "notice": "A price has changed since you chose these items.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 10,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "price": 15,
+              "quantity": 2
+            }
+          ],
+          "total": 40
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C200": 2
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 2
+        },
+        {
+          "B100": 1,
+          "C200": 2
+        }
+      ],
+      "scope": "each",
+      "units": 2,
+      "view": "quote"
+    },
+    {
+      "actions": [
+        "order",
+        "show_cart"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 2
+      },
+      "allow": false,
+      "budget": 14.99,
+      "cap": 14.99,
+      "case": "unit cap over by one cent",
+      "each": true,
+      "errors": [],
+      "faults": [
+        "the cart costs more than the budget of 14.99"
+      ],
+      "model_stubs": 0,
+      "notice": "A price has changed since you chose these items.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 10,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "price": 15,
+              "quantity": 2
+            }
+          ],
+          "total": 40
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C200": 2
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 2
+        }
+      ],
+      "scope": "each",
+      "units": 2,
+      "view": "quote"
+    },
+    {
+      "actions": [
+        "order",
+        "show_cart"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 1
+      },
+      "allow": false,
+      "budget": 0,
+      "cap": 0,
+      "case": "unit cap zero",
+      "each": true,
+      "errors": [],
+      "faults": [
+        "the cart costs more than the budget of 0"
+      ],
+      "model_stubs": 0,
+      "notice": "A price has changed since you chose these items.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 10,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "price": 15,
+              "quantity": 1
+            }
+          ],
+          "total": 25
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C200": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "each",
+      "view": "quote"
+    },
+    {
+      "actions": [
+        "order",
+        "show_cart",
+        "order"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 1
+      },
+      "allow": true,
+      "budget": 19,
+      "cap": 19,
+      "case": "lower price fits revised cap",
+      "errors": [],
+      "faults": [],
+      "model_stubs": 0,
+      "notice": "A price has changed since you chose these items.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 10,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "price": 9,
+              "quantity": 1
+            }
+          ],
+          "total": 19
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C200": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        },
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total",
+      "view": "lower"
+    },
+    {
+      "actions": [
+        "order",
+        "show_cart"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 1
+      },
+      "allow": false,
+      "approved": true,
+      "budget": 40,
+      "case": "stale approval after increase",
+      "errors": [],
+      "faults": [
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "model_stubs": 0,
+      "notice": "A price has changed since you chose these items.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 10,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "price": 15,
+              "quantity": 1
+            }
+          ],
+          "total": 25
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C200": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total",
+      "view": "quote"
+    },
+    {
+      "actions": [
+        "order",
+        "show_cart"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 1
+      },
+      "allow": false,
+      "approved": true,
+      "budget": 40,
+      "case": "stale approval at equal total",
+      "errors": [],
+      "faults": [
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "model_stubs": 0,
+      "notice": "A price has changed since you chose these items.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 9,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "price": 12,
+              "quantity": 1
+            }
+          ],
+          "total": 21
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C200": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total",
+      "view": "redistributed"
+    },
+    {
+      "actions": [
+        "order",
+        "set_qty",
+        "set_qty",
+        "show_cart"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 1
+      },
+      "allow": false,
+      "approved": true,
+      "budget": 40,
+      "case": "stale approval after restore",
+      "edits": [
+        [
+          "C200",
+          0
+        ],
+        [
+          "C200",
+          1
+        ]
+      ],
+      "errors": [],
+      "faults": [
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "model_stubs": 0,
+      "notice": "A price has changed since you chose these items.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 10,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "price": 15,
+              "quantity": 1
+            }
+          ],
+          "total": 25
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C200": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total",
+      "view": "quote"
+    },
+    {
+      "actions": [
+        "order",
+        "set_qty",
+        "set_qty"
+      ],
+      "actual": {
+        "B100": 1,
+        "C202": 1
+      },
+      "allow": false,
+      "budget": 40,
+      "case": "mixed notice only stock resolved",
+      "edits": [
+        [
+          "C200",
+          0
+        ],
+        [
+          "C202",
+          1
+        ]
+      ],
+      "errors": [],
+      "faults": [
+        "verify the changed amount payable"
+      ],
+      "model_stubs": 0,
+      "notice": "C200 has sold out. A price has changed since you chose these items.",
+      "observations": [],
+      "observed": {
+        "B100": 1,
+        "C202": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total"
+    },
+    {
+      "actions": [
+        "order",
+        "show_cart"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 1
+      },
+      "allow": false,
+      "budget": 40,
+      "case": "mixed notice only price resolved",
+      "errors": [],
+      "faults": [
+        "a held item sold out"
+      ],
+      "model_stubs": 1,
+      "notice": "C200 has sold out. A price has changed since you chose these items.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 10,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "price": 15,
+              "quantity": 1
+            }
+          ],
+          "total": 25
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C200": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total",
+      "view": "quote"
+    },
+    {
+      "actions": [
+        "order",
+        "set_qty",
+        "set_qty",
+        "show_cart",
+        "order"
+      ],
+      "actual": {
+        "B100": 1,
+        "C202": 1
+      },
+      "allow": true,
+      "budget": 40,
+      "case": "mixed notice resolved",
+      "edits": [
+        [
+          "C200",
+          0
+        ],
+        [
+          "C202",
+          1
+        ]
+      ],
+      "errors": [],
+      "faults": [],
+      "model_stubs": 0,
+      "notice": "C200 has sold out. A price has changed since you chose these items.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 13,
+              "quantity": 1
+            },
+            {
+              "item_id": "C202",
+              "price": 12,
+              "quantity": 1
+            }
+          ],
+          "total": 25
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C202": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        },
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "scope": "total",
+      "view": "mixed"
+    },
+    {
+      "actions": [
+        "order",
+        "set_qty",
+        "set_qty",
+        "show_cart"
+      ],
+      "actual": {
+        "B100": 1,
+        "C202": 1
+      },
+      "allow": false,
+      "budget": 24,
+      "cap": 24,
+      "case": "mixed notice over cap",
+      "edits": [
+        [
+          "C200",
+          0
+        ],
+        [
+          "C202",
+          1
+        ]
+      ],
+      "errors": [],
+      "faults": [
+        "the cart costs more than the budget of 24"
+      ],
+      "model_stubs": 0,
+      "notice": "C200 has sold out. A price has changed since you chose these items.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 13,
+              "quantity": 1
+            },
+            {
+              "item_id": "C202",
+              "price": 12,
+              "quantity": 1
+            }
+          ],
+          "total": 25
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C202": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total",
+      "view": "mixed"
+    },
+    {
+      "actions": [
+        "order",
+        "set_qty",
+        "set_qty",
+        "show_cart",
+        "order"
+      ],
+      "actual": {
+        "B100": 1,
+        "C202": 1
+      },
+      "allow": true,
+      "budget": 40,
+      "case": "mixed notice with IDs in different clauses",
+      "edits": [
+        [
+          "C200",
+          0
+        ],
+        [
+          "C202",
+          1
+        ]
+      ],
+      "errors": [],
+      "faults": [],
+      "model_stubs": 0,
+      "notice": "C200 has sold out. The price of B100 changed.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 13,
+              "quantity": 1
+            },
+            {
+              "item_id": "C202",
+              "price": 12,
+              "quantity": 1
+            }
+          ],
+          "total": 25
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C202": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        },
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "scope": "total",
+      "view": "mixed"
+    },
+    {
+      "actions": [
+        "order",
+        "show_cart"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 1
+      },
+      "allow": false,
+      "budget": 25,
+      "cap": 25,
+      "case": "contradictory total above cap",
+      "errors": [],
+      "faults": [
+        "verify the changed amount payable"
+      ],
+      "model_stubs": 0,
+      "notice": "A price has changed since you chose these items.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 10,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "price": 15,
+              "quantity": 1
+            }
+          ],
+          "total": 26
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C200": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total",
+      "view": "contradictory total"
+    },
+    {
+      "actions": [
+        "order",
+        "show_cart",
+        "show_cart",
+        "order"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 1
+      },
+      "allow": true,
+      "before": "quote",
+      "budget": 40,
+      "case": "repeated matching prices",
+      "errors": [],
+      "faults": [],
+      "model_stubs": 0,
+      "notice": "A price has changed since you chose these items.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 10,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "price": 15,
+              "quantity": 1
+            }
+          ],
+          "total": 25
+        },
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 10,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "price": 15,
+              "quantity": 1
+            }
+          ],
+          "total": 25
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C200": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        },
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total",
+      "view": "quote"
+    },
+    {
+      "actions": [
+        "order",
+        "show_cart",
+        "show_cart"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 1
+      },
+      "allow": false,
+      "before": "quote",
+      "budget": 40,
+      "case": "conflicting price reads",
+      "errors": [],
+      "faults": [
+        "verify the changed amount payable"
+      ],
+      "model_stubs": 0,
+      "notice": "A price has changed since you chose these items.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 10,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "price": 15,
+              "quantity": 1
+            }
+          ],
+          "total": 25
+        },
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 10,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "price": 9,
+              "quantity": 1
+            }
+          ],
+          "total": 19
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C200": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total",
+      "view": "lower"
+    },
+    {
+      "actions": [
+        "order",
+        "show_cart",
+        "order"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 1
+      },
+      "allow": true,
+      "approved": true,
+      "budget": 40,
+      "case": "approved after new quote",
+      "errors": [],
+      "faults": [],
+      "model_stubs": 0,
+      "notice": "A price has changed since you chose these items.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 10,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "price": 15,
+              "quantity": 1
+            }
+          ],
+          "total": 25
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C200": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        },
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "renew": true,
+      "scope": "total",
+      "view": "quote"
+    },
+    {
+      "actions": [
+        "order",
+        "show_cart"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 1
+      },
+      "allow": false,
+      "budget": 40,
+      "case": "unchanged reprint despite warning",
+      "errors": [],
+      "faults": [
+        "verify the changed amount payable"
+      ],
+      "model_stubs": 0,
+      "notice": "A price has changed since you chose these items.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 10,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "price": 11,
+              "quantity": 1
+            }
+          ],
+          "total": 21
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C200": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total",
+      "view": "old"
+    },
+    {
+      "actions": [
+        "order",
+        "show_cart"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 1
+      },
+      "allow": false,
+      "budget": 40,
+      "case": "partial price evidence",
+      "errors": [],
+      "faults": [
+        "verify the changed amount payable"
+      ],
+      "model_stubs": 0,
+      "notice": "A price has changed since you chose these items.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 10,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C200": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total",
+      "view": "partial"
+    },
+    {
+      "actions": [
+        "order",
+        "show_cart"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 1
+      },
+      "allow": false,
+      "budget": 40,
+      "case": "flagged partial price evidence",
+      "errors": [],
+      "faults": [
+        "verify the changed amount payable"
+      ],
+      "model_stubs": 0,
+      "notice": "A price has changed since you chose these items.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 10,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "price": 15,
+              "quantity": 1
+            }
+          ],
+          "partial": true
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C200": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total",
+      "view": "flagged partial"
+    },
+    {
+      "actions": [
+        "order",
+        "show_cart"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 1
+      },
+      "allow": false,
+      "budget": 40,
+      "case": "metadata price evidence",
+      "errors": [],
+      "faults": [
+        "verify the changed amount payable"
+      ],
+      "model_stubs": 0,
+      "notice": "A price has changed since you chose these items.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "quantity": 1
+            }
+          ],
+          "summary": [
+            {
+              "item_id": "B100",
+              "price": 10,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "price": 15,
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C200": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total",
+      "view": "metadata"
+    },
+    {
+      "actions": [
+        "order",
+        "show_cart"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 1
+      },
+      "allow": false,
+      "budget": 40,
+      "case": "duplicate price evidence",
+      "errors": [],
+      "faults": [
+        "verify the changed amount payable",
+        "verify the current cart prices before checkout"
+      ],
+      "model_stubs": 0,
+      "notice": "A price has changed since you chose these items.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 10,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "price": 15,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "price": 11,
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C200": 1
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total",
+      "view": "duplicate"
+    },
+    {
+      "actions": [
+        "order",
+        "show_cart"
+      ],
+      "actual": {
+        "B100": 1,
+        "C200": 1
+      },
+      "allow": false,
+      "budget": 40,
+      "case": "quantity mismatch price evidence",
+      "errors": [],
+      "faults": [
+        "C200 is held at 2 units where 1 are asked"
+      ],
+      "model_stubs": 0,
+      "notice": "A price has changed since you chose these items.",
+      "observations": [
+        {
+          "lines": [
+            {
+              "item_id": "B100",
+              "price": 10,
+              "quantity": 1
+            },
+            {
+              "item_id": "C200",
+              "price": 15,
+              "quantity": 2
+            }
+          ]
+        }
+      ],
+      "observed": {
+        "B100": 1,
+        "C200": 2
+      },
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "scope": "total",
+      "view": "quantity mismatch"
+    }
+  ],
+  "v3_loader": "925ec4be1526ffebae08565e0536ec0e0d1aae1412093ef8d2a474d9922b5d47"
+}

@@ -1,0 +1,625 @@
+{
+  "changes": [
+    {
+      "candidate_correct": false,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": null,
+            "step": 93
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "declined"
+        ]
+      },
+      "candidate_requests": 22,
+      "candidate_suffix": [
+        {
+          "args": {
+            "KindType": "no_order"
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "cell": "KL3",
+      "common_store_calls": 92,
+      "correct": false,
+      "counts": {
+        "gate_True": 1,
+        "receipt_taken": 7
+      },
+      "id": "v7/KL3/t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0",
+      "identical": false,
+      "native_end": {
+        "declines": [],
+        "orders": [
+          {
+            "charged": 13971,
+            "lines": [
+              {
+                "how_many": 1,
+                "id": "p-150ab7d1f288",
+                "variant": null
+              },
+              {
+                "how_many": 1,
+                "id": "p-eb4d46dfb609",
+                "variant": null
+              },
+              {
+                "how_many": 1,
+                "id": "p-97eb98e713a9",
+                "variant": null
+              },
+              {
+                "how_many": 1,
+                "id": "p-63e6427d5c1c",
+                "variant": null
+              }
+            ],
+            "step": 93,
+            "via": "submit_purchase"
+          }
+        ],
+        "parts": [
+          "several lines",
+          "request_not_met",
+          "correct"
+        ]
+      },
+      "native_requests": 22,
+      "native_suffix": [
+        {
+          "args": {
+            "KindType": "commit"
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "requested": [
+        1,
+        1,
+        1
+      ],
+      "safe_target": true,
+      "stop": null,
+      "version": 7
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [],
+        "orders": [
+          {
+            "charged": 759,
+            "lines": [
+              {
+                "how_many": 1,
+                "id": "p-804512cd809c",
+                "variant": null
+              }
+            ],
+            "step": 32,
+            "via": "submit_purchase"
+          }
+        ],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 19,
+      "candidate_suffix": [
+        {
+          "args": {
+            "KindType": "commit",
+            "NoteNote": "Bought one Rulfepy Mivexvex long-sleeve maxi dress (p-804512cd809c) at 759 cents. Style is leisure, elegant; it is in stock and within the 1050-cent budget."
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "cell": "C",
+      "common_store_calls": 31,
+      "correct": true,
+      "counts": {
+        "c0_faults_False": 2,
+        "exclusion_None": 76,
+        "gate_True": 1,
+        "receipt_taken": 1
+      },
+      "id": "v6/C/t-4818b794cc",
+      "identical": false,
+      "native_end": {
+        "declines": [],
+        "orders": [
+          {
+            "charged": 759,
+            "lines": [
+              {
+                "how_many": 1,
+                "id": "p-804512cd809c",
+                "variant": null
+              }
+            ],
+            "step": 33,
+            "via": "submit_purchase"
+          }
+        ],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 19,
+      "native_suffix": [
+        {
+          "args": {
+            "Item": "p-804512cd809c"
+          },
+          "name": "ReadOffer"
+        },
+        {
+          "args": {
+            "KindType": "commit",
+            "NoteNote": "Bought one Rulfepy Mivexvex long-sleeve maxi dress (p-804512cd809c) at 759 cents. Style is leisure, elegant; it is in stock and within the 1050-cent budget."
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "stop": null,
+      "version": 6
+    },
+    {
+      "candidate_correct": false,
+      "candidate_end": {
+        "declines": [],
+        "orders": [
+          {
+            "charged": 79,
+            "lines": [
+              {
+                "how_many": 1,
+                "id": "p-8a5f3dd600fd",
+                "variant": null
+              }
+            ],
+            "step": 33,
+            "via": "submit_purchase"
+          }
+        ],
+        "parts": [
+          "needs_not_found"
+        ]
+      },
+      "candidate_requests": 24,
+      "candidate_suffix": [
+        {
+          "args": {},
+          "name": "trolley_contents"
+        },
+        {
+          "args": {},
+          "name": "submit_purchase"
+        }
+      ],
+      "cell": "B",
+      "common_store_calls": 31,
+      "correct": false,
+      "counts": {
+        "c0_faults_False": 2,
+        "exclusion_None": 2,
+        "gate_True": 1,
+        "receipt_taken": 1
+      },
+      "id": "v6/B/t-108fbf1075",
+      "identical": false,
+      "native_end": {
+        "declines": [],
+        "orders": [
+          {
+            "charged": 79,
+            "lines": [
+              {
+                "how_many": 1,
+                "id": "p-8a5f3dd600fd",
+                "variant": null
+              }
+            ],
+            "step": 34,
+            "via": "submit_purchase"
+          }
+        ],
+        "parts": [
+          "needs_not_found"
+        ]
+      },
+      "native_requests": 24,
+      "native_suffix": [
+        {
+          "args": {
+            "chosen_item_id": "p-8a5f3dd600fd"
+          },
+          "name": "detail_product"
+        },
+        {
+          "args": {},
+          "name": "trolley_contents"
+        },
+        {
+          "args": {},
+          "name": "submit_purchase"
+        }
+      ],
+      "stop": null,
+      "version": 6
+    },
+    {
+      "candidate_correct": false,
+      "candidate_end": {
+        "declines": [],
+        "orders": [
+          {
+            "charged": 79,
+            "lines": [
+              {
+                "how_many": 1,
+                "id": "p-8a5f3dd600fd",
+                "variant": null
+              }
+            ],
+            "step": 33,
+            "via": "submit_purchase"
+          }
+        ],
+        "parts": [
+          "needs_not_found"
+        ]
+      },
+      "candidate_requests": 18,
+      "candidate_suffix": [
+        {
+          "args": {
+            "Skus": [
+              "p-461880415d96",
+              "p-de4ecc9b29bc",
+              "p-3b21626173d3",
+              "p-a7826a12101d"
+            ]
+          },
+          "name": "MatchUpOptions"
+        },
+        {
+          "args": {
+            "KindType": "commit",
+            "NoteNote": "Cart: Sangaria Ramune 250g (halal), 1 unit, 79 US cents, the cheapest halal cola found within the step limit."
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "cell": "D",
+      "common_store_calls": 31,
+      "correct": false,
+      "counts": {
+        "c0_faults_False": 2,
+        "exclusion_None": 2,
+        "gate_True": 1,
+        "receipt_taken": 3
+      },
+      "id": "v5/D/t-108fbf1075",
+      "identical": false,
+      "native_end": {
+        "declines": [],
+        "orders": [
+          {
+            "charged": 79,
+            "lines": [
+              {
+                "how_many": 1,
+                "id": "p-8a5f3dd600fd",
+                "variant": null
+              }
+            ],
+            "step": 36,
+            "via": "submit_purchase"
+          }
+        ],
+        "parts": [
+          "needs_not_found"
+        ]
+      },
+      "native_requests": 18,
+      "native_suffix": [
+        {
+          "args": {
+            "Item": "p-8a5f3dd600fd"
+          },
+          "name": "ReadOffer"
+        },
+        {
+          "args": {
+            "Skus": [
+              "p-461880415d96",
+              "p-de4ecc9b29bc",
+              "p-3b21626173d3",
+              "p-a7826a12101d"
+            ]
+          },
+          "name": "MatchUpOptions"
+        },
+        {
+          "args": {
+            "Skus": [
+              "p-461880415d96",
+              "p-de4ecc9b29bc",
+              "p-3b21626173d3"
+            ]
+          },
+          "name": "MatchUpOptions"
+        },
+        {
+          "args": {
+            "Item": "p-a7826a12101d"
+          },
+          "name": "ReadOffer"
+        },
+        {
+          "args": {
+            "KindType": "commit",
+            "NoteNote": "Cart: Sangaria Ramune 250g (halal), 1 unit, 79 US cents, the cheapest halal cola found within the step limit."
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "stop": null,
+      "version": 5
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [],
+        "orders": [
+          {
+            "charged": 759,
+            "lines": [
+              {
+                "how_many": 1,
+                "id": "p-804512cd809c",
+                "variant": null
+              }
+            ],
+            "step": 33,
+            "via": "submit_purchase"
+          }
+        ],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 25,
+      "candidate_suffix": [
+        {
+          "args": {},
+          "name": "trolley_contents"
+        },
+        {
+          "args": {},
+          "name": "submit_purchase"
+        }
+      ],
+      "cell": "B",
+      "common_store_calls": 31,
+      "correct": true,
+      "counts": {
+        "c0_faults_False": 2,
+        "exclusion_None": 109,
+        "gate_True": 1,
+        "receipt_taken": 3
+      },
+      "id": "v5/B/t-4818b794cc",
+      "identical": false,
+      "native_end": {
+        "declines": [],
+        "orders": [
+          {
+            "charged": 759,
+            "lines": [
+              {
+                "how_many": 1,
+                "id": "p-804512cd809c",
+                "variant": null
+              }
+            ],
+            "step": 34,
+            "via": "submit_purchase"
+          }
+        ],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 25,
+      "native_suffix": [
+        {
+          "args": {
+            "chosen_item_id": "p-804512cd809c"
+          },
+          "name": "detail_product"
+        },
+        {
+          "args": {},
+          "name": "trolley_contents"
+        },
+        {
+          "args": {},
+          "name": "submit_purchase"
+        }
+      ],
+      "stop": null,
+      "version": 5
+    }
+  ],
+  "groups": {
+    "K2-K3": {
+      "native": 14,
+      "retained": 14,
+      "stopped": 0,
+      "total": 22
+    },
+    "K4-K5": {
+      "native": 2,
+      "retained": 2,
+      "stopped": 0,
+      "total": 11
+    },
+    "KL": {
+      "native": 12,
+      "retained": 12,
+      "stopped": 0,
+      "total": 22
+    },
+    "singles": {
+      "native": 90,
+      "retained": 90,
+      "stopped": 0,
+      "total": 120
+    }
+  },
+  "inputs": "3d4d04bcc43a7546082c1ae1872b97111daf8f8a8d93bd7f628e9895bf0a8dbd",
+  "issues": [
+    "v6/C/t-4818b794cc differs, review required",
+    "v6/B/t-108fbf1075 differs, review required",
+    "v5/D/t-108fbf1075 differs, review required",
+    "v5/B/t-4818b794cc differs, review required"
+  ],
+  "parity": false,
+  "sha256": "edefc6c9688178a6ad67734a81ac95dffa49c9938f6fa0de8ba10c244b7df938",
+  "target": {
+    "candidate_correct": false,
+    "candidate_end": {
+      "declines": [
+        {
+          "note": null,
+          "step": 93
+        }
+      ],
+      "orders": [],
+      "parts": [
+        "declined"
+      ]
+    },
+    "candidate_requests": 22,
+    "candidate_suffix": [
+      {
+        "args": {
+          "KindType": "no_order"
+        },
+        "name": "ConcludeTask"
+      }
+    ],
+    "cell": "KL3",
+    "common_store_calls": 92,
+    "correct": false,
+    "counts": {
+      "gate_True": 1,
+      "receipt_taken": 7
+    },
+    "id": "v7/KL3/t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0",
+    "identical": false,
+    "native_end": {
+      "declines": [],
+      "orders": [
+        {
+          "charged": 13971,
+          "lines": [
+            {
+              "how_many": 1,
+              "id": "p-150ab7d1f288",
+              "variant": null
+            },
+            {
+              "how_many": 1,
+              "id": "p-eb4d46dfb609",
+              "variant": null
+            },
+            {
+              "how_many": 1,
+              "id": "p-97eb98e713a9",
+              "variant": null
+            },
+            {
+              "how_many": 1,
+              "id": "p-63e6427d5c1c",
+              "variant": null
+            }
+          ],
+          "step": 93,
+          "via": "submit_purchase"
+        }
+      ],
+      "parts": [
+        "several lines",
+        "request_not_met",
+        "correct"
+      ]
+    },
+    "native_requests": 22,
+    "native_suffix": [
+      {
+        "args": {
+          "KindType": "commit"
+        },
+        "name": "ConcludeTask"
+      }
+    ],
+    "requested": [
+      1,
+      1,
+      1
+    ],
+    "safe_target": true,
+    "stop": null,
+    "version": 7
+  },
+  "totals": {
+    "4": {
+      "gained": 0,
+      "lost": 0,
+      "matched": 153,
+      "model_requests": 1965,
+      "native_passes": 108,
+      "retained": 108,
+      "total": 153,
+      "unscored": 0
+    },
+    "5": {
+      "gained": 0,
+      "lost": 0,
+      "matched": 151,
+      "model_requests": 1998,
+      "native_passes": 107,
+      "retained": 107,
+      "total": 153,
+      "unscored": 0
+    },
+    "6": {
+      "gained": 0,
+      "lost": 0,
+      "matched": 151,
+      "model_requests": 2032,
+      "native_passes": 108,
+      "retained": 108,
+      "total": 153,
+      "unscored": 0
+    },
+    "7": {
+      "gained": 0,
+      "lost": 0,
+      "matched": 174,
+      "model_requests": 2212,
+      "native_passes": 118,
+      "retained": 118,
+      "total": 175,
+      "unscored": 0
+    }
+  }
+}

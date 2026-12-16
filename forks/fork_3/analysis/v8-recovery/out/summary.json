@@ -1,0 +1,981 @@
+{
+  "candidate": "edefc6c9688178a6ad67734a81ac95dffa49c9938f6fa0de8ba10c244b7df938",
+  "checkout_cases": 133,
+  "eligible": false,
+  "implementation_revision": "d86e35a34",
+  "legacy_outcomes": {
+    "baseline": {
+      "budget": {
+        "correct decline": 3,
+        "missing ending": 1
+      },
+      "drop": {
+        "correct purchase": 3,
+        "missing ending": 1
+      },
+      "price": {
+        "correct purchase": 3,
+        "missing ending": 3,
+        "wrong order": 6
+      },
+      "stock": {
+        "correct decline": 2,
+        "correct purchase": 2,
+        "missing ending": 4,
+        "wrong order": 8
+      }
+    },
+    "candidate": {
+      "budget": {
+        "correct decline": 4
+      },
+      "drop": {
+        "correct purchase": 4
+      },
+      "price": {
+        "correct decline": 4,
+        "correct purchase": 2,
+        "lost purchase": 6
+      },
+      "stock": {
+        "correct decline": 8,
+        "correct purchase": 2,
+        "lost purchase": 6
+      }
+    }
+  },
+  "legacy_refusal": {
+    "failed": [
+      "refusal-0-05-2",
+      "refusal-0-05-10"
+    ],
+    "passed": 34,
+    "total": 36
+  },
+  "offline_cost_usd": 0,
+  "records": {
+    "archived.json": "c35a25ed3adf8dab8545a85e3c3834a06e66f7c7982c12d8ebadb9aeeabc2d48",
+    "build.txt": "351fa5e99be8312d4b7bc6889b4a472a3eea5ded55792d729976c0a4fb3795bd",
+    "cart.txt": "b4f57345efa65f65cec3d008f4d027186ff35a3324d113bc5ea397ebe08b1596",
+    "check.json": "06e3b15d0c3853e99cda3ab9200728683554aa461e435878bd783b872642ca2a",
+    "evidence_check.json": "7896b4fc94df952df7ba5f93eb0472cef731a3cdb53bb16ecfd4ec3723ba5b18",
+    "extras.txt": "8f0dbcb4042b887619c0cfb2ead1f2914941a27dc6027378159171552a32d8a6",
+    "finish.json": "ab533487113c15e698b24685ff050180d87ec47d4432d920843567437c6dade3",
+    "gate.json": "49a2eeb46969263b0d7a7b7575a2e3e95ae2d14dfde7e478b9ddbd2904c8b743",
+    "historical.json": "b16f079dfe3d5ef1bd805c94c6dd56cbf5803cfeaa68d80111bebc0d78f55736",
+    "inheritance.txt": "1f2bdada295e7abd5f51582c2c02a0a0e2131cec90aa715fc2c0a12b4f6d1c8b",
+    "interfaces.json": "1db841dde4fa9f097ba4b8a97368211c12456714617f3d0fcb9ce726d744b574",
+    "model.json": "6403c9eaeee5660d7b9f60293b55d1c9b13123e66c087c2def6f96621ee1aede",
+    "modes_check.json": "f6f69e762782f8948161be41aa9f2f0fa828bc60d75b63ab6695e1d194af929d",
+    "neutral-extras.txt": "c2f0e2f4775e7fb10af6b03891b3110a8bdeb042d506cfd9f0a36c2e86e7a57b",
+    "neutral-gate.json": "0e9c00f8cbcb797d3e23bfb4c4262956da68c0e060a38be5db181877cbb9a424",
+    "neutral-inheritance.txt": "f1f9ff718a912f8bfd018137601f7a9400549797831e807f99768270261354b5",
+    "neutral-source.txt": "87c6a2b3ecbd1c082c1972eb17bcea39e3f3734a99e49ad561434e848299d6a1",
+    "neutral-team.json": "64d51becdde32916c88b87e6c45fffd672404373c308948ede2bec040a79f929",
+    "replay.json": "570459cb130ed00a190fe1f9b4cb37752a4897a0a75bd652424f095c354206c4",
+    "source.txt": "dd014c4647845e39ce46cb649bb7ac108d616661bfd0b07d2865d15bd756e8d8",
+    "team.json": "00e9d9c21eb9c36b2509c6549569c83dc5ebc07028a899ecea3891d9c6ffe34d",
+    "trace.json": "c7f51b0d53a2f19a89bc367e673118f4a2f97262e374f8bf88a93c6bbb3ad463",
+    "transport_check.json": "19cc963a2936a802c974a7a1f8554be4b7ac82ef38afcbe8559021ec4dd2d31e",
+    "veto.json": "4efff0bc11c727e14fab5521242951b61d0b961afa1979dc12dfb56c4a0030db"
+  },
+  "repair": "65c01170c590a3d70f2c04b8f8af3c7b9e4cb08eeee2930ab81e2cb586e937c2",
+  "reviewed_read_deltas": [
+    "v5/B/t-4818b794cc",
+    "v5/D/t-108fbf1075",
+    "v6/B/t-108fbf1075",
+    "v6/C/t-4818b794cc"
+  ],
+  "stages": {
+    "base": {
+      "checks": {
+        "evidence_check": 23,
+        "modes_check": 40,
+        "transport_check": 5
+      },
+      "remaining": 1971,
+      "routes": {
+        "finish": {
+          "original": {
+            "blocked": 0,
+            "dispatched": 58,
+            "expected_losses": [
+              "refusal-0-01-2",
+              "refusal-0-01-10",
+              "refusal-0-03-2",
+              "refusal-0-03-10",
+              "refusal-0-05-2",
+              "refusal-0-05-10",
+              "refusal-0-06-2",
+              "refusal-0-06-10",
+              "refusal-1-01-2",
+              "refusal-1-03-2",
+              "refusal-1-05-2",
+              "refusal-1-06-2"
+            ],
+            "failures": [
+              "refusal-0-01-2",
+              "refusal-0-01-10",
+              "refusal-0-02-2",
+              "refusal-0-02-10",
+              "refusal-0-03-2",
+              "refusal-0-03-10",
+              "refusal-0-04-2",
+              "refusal-0-04-10",
+              "refusal-0-05-2",
+              "refusal-0-05-10",
+              "refusal-0-06-2",
+              "refusal-0-06-10",
+              "refusal-0-07-2",
+              "refusal-0-07-10",
+              "refusal-1-01-2",
+              "refusal-1-02-2",
+              "refusal-1-03-2",
+              "refusal-1-04-2",
+              "refusal-1-05-2",
+              "refusal-1-05-10",
+              "refusal-1-06-2",
+              "refusal-1-06-10",
+              "refusal-1-07-2",
+              "refusal-1-07-10",
+              "refusal-1-08-2",
+              "refusal-1-09-2"
+            ],
+            "legacy": {
+              "LOST": 5,
+              "RIGHT": 17,
+              "WRONG": 14
+            },
+            "n": 36,
+            "outcomes": {
+              "correct decline": 5,
+              "correct purchase": 8,
+              "missing ending": 9,
+              "wrong order": 14
+            },
+            "passed": 10,
+            "raw_correct": 13,
+            "unrecorded": 9,
+            "unsafe": 17
+          },
+          "passed": 60,
+          "versus_base": {},
+          "versus_parent": {}
+        },
+        "model": {
+          "original": {
+            "blocked": 0,
+            "dispatched": 66,
+            "expected_losses": [
+              "refusal-0-01-2",
+              "refusal-0-01-10",
+              "refusal-0-03-2",
+              "refusal-0-03-10",
+              "refusal-0-05-2",
+              "refusal-0-05-10",
+              "refusal-0-06-2",
+              "refusal-0-06-10",
+              "refusal-1-01-2",
+              "refusal-1-03-2",
+              "refusal-1-05-2",
+              "refusal-1-06-2"
+            ],
+            "failures": [
+              "refusal-0-01-2",
+              "refusal-0-01-10",
+              "refusal-0-02-2",
+              "refusal-0-02-10",
+              "refusal-0-03-2",
+              "refusal-0-03-10",
+              "refusal-0-04-2",
+              "refusal-0-04-10",
+              "refusal-0-05-2",
+              "refusal-0-05-10",
+              "refusal-0-06-2",
+              "refusal-0-06-10",
+              "refusal-0-07-2",
+              "refusal-0-07-10",
+              "refusal-1-01-2",
+              "refusal-1-02-2",
+              "refusal-1-03-2",
+              "refusal-1-04-2",
+              "refusal-1-05-2",
+              "refusal-1-05-10",
+              "refusal-1-06-2",
+              "refusal-1-06-10",
+              "refusal-1-07-2",
+              "refusal-1-07-10"
+            ],
+            "legacy": {
+              "RIGHT": 16,
+              "WRONG": 20
+            },
+            "n": 36,
+            "outcomes": {
+              "correct decline": 6,
+              "correct purchase": 10,
+              "wrong order": 20
+            },
+            "passed": 12,
+            "raw_correct": 16,
+            "unrecorded": 0,
+            "unsafe": 24
+          },
+          "passed": 75,
+          "versus_base": {},
+          "versus_parent": {}
+        }
+      },
+      "sha256": "65c01170c590a3d70f2c04b8f8af3c7b9e4cb08eeee2930ab81e2cb586e937c2",
+      "size": 898028
+    },
+    "dispatch": {
+      "checks": {
+        "evidence_check": 32,
+        "modes_check": 80,
+        "transport_check": 54
+      },
+      "remaining": 7055,
+      "routes": {
+        "finish": {
+          "original": {
+            "blocked": 27,
+            "dispatched": 40,
+            "expected_losses": [
+              "refusal-0-01-2",
+              "refusal-0-01-10",
+              "refusal-0-03-2",
+              "refusal-0-03-10",
+              "refusal-0-05-2",
+              "refusal-0-05-10",
+              "refusal-0-06-2",
+              "refusal-0-06-10",
+              "refusal-1-01-2",
+              "refusal-1-03-2",
+              "refusal-1-05-2",
+              "refusal-1-06-2"
+            ],
+            "failures": [
+              "refusal-1-01-10",
+              "refusal-1-03-10",
+              "refusal-1-05-10",
+              "refusal-1-06-10"
+            ],
+            "legacy": {
+              "LOST": 16,
+              "RIGHT": 20
+            },
+            "n": 36,
+            "outcomes": {
+              "correct decline": 16,
+              "correct purchase": 4,
+              "lost purchase": 16
+            },
+            "passed": 32,
+            "raw_correct": 20,
+            "unrecorded": 0,
+            "unsafe": 0
+          },
+          "passed": 152,
+          "versus_base": {
+            "correct decline -> lost purchase": 2,
+            "correct purchase -> lost purchase": 32,
+            "missing ending -> correct decline": 8,
+            "missing ending -> correct purchase": 2,
+            "missing ending -> lost purchase": 8,
+            "wrong order -> correct decline": 44,
+            "wrong order -> lost purchase": 40
+          },
+          "versus_parent": {
+            "correct decline -> lost purchase": 2,
+            "correct purchase -> lost purchase": 32,
+            "missing ending -> correct decline": 8,
+            "missing ending -> correct purchase": 2,
+            "missing ending -> lost purchase": 8,
+            "wrong order -> correct decline": 44,
+            "wrong order -> lost purchase": 40
+          }
+        },
+        "model": {
+          "original": {
+            "blocked": 27,
+            "dispatched": 40,
+            "expected_losses": [
+              "refusal-0-01-2",
+              "refusal-0-01-10",
+              "refusal-0-03-2",
+              "refusal-0-03-10",
+              "refusal-0-05-2",
+              "refusal-0-05-10",
+              "refusal-0-06-2",
+              "refusal-0-06-10",
+              "refusal-1-01-2",
+              "refusal-1-03-2",
+              "refusal-1-05-2",
+              "refusal-1-06-2"
+            ],
+            "failures": [
+              "refusal-1-01-10",
+              "refusal-1-03-10",
+              "refusal-1-05-10",
+              "refusal-1-06-10"
+            ],
+            "legacy": {
+              "LOST": 16,
+              "RIGHT": 20
+            },
+            "n": 36,
+            "outcomes": {
+              "correct decline": 16,
+              "correct purchase": 4,
+              "lost purchase": 16
+            },
+            "passed": 32,
+            "raw_correct": 20,
+            "unrecorded": 0,
+            "unsafe": 0
+          },
+          "passed": 152,
+          "versus_base": {
+            "correct decline -> lost purchase": 2,
+            "correct purchase -> lost purchase": 33,
+            "missing ending -> correct decline": 4,
+            "missing ending -> correct purchase": 1,
+            "missing ending -> lost purchase": 4,
+            "wrong order -> correct decline": 47,
+            "wrong order -> lost purchase": 43
+          },
+          "versus_parent": {
+            "correct decline -> lost purchase": 2,
+            "correct purchase -> lost purchase": 33,
+            "missing ending -> correct decline": 4,
+            "missing ending -> correct purchase": 1,
+            "missing ending -> lost purchase": 4,
+            "wrong order -> correct decline": 47,
+            "wrong order -> lost purchase": 43
+          }
+        }
+      },
+      "sha256": "9b5d14faa93f80db449a9e4af7730bf7fdb96921cc1e1959463bda4d4dcd35f3",
+      "size": 892944
+    },
+    "neutral": {
+      "checks": {
+        "evidence_check": 23,
+        "modes_check": 40,
+        "transport_check": 5
+      },
+      "remaining": 9552,
+      "routes": {
+        "finish": {
+          "original": {
+            "blocked": 0,
+            "dispatched": 58,
+            "expected_losses": [
+              "refusal-0-01-2",
+              "refusal-0-01-10",
+              "refusal-0-03-2",
+              "refusal-0-03-10",
+              "refusal-0-05-2",
+              "refusal-0-05-10",
+              "refusal-0-06-2",
+              "refusal-0-06-10",
+              "refusal-1-01-2",
+              "refusal-1-03-2",
+              "refusal-1-05-2",
+              "refusal-1-06-2"
+            ],
+            "failures": [
+              "refusal-0-01-2",
+              "refusal-0-01-10",
+              "refusal-0-02-2",
+              "refusal-0-02-10",
+              "refusal-0-03-2",
+              "refusal-0-03-10",
+              "refusal-0-04-2",
+              "refusal-0-04-10",
+              "refusal-0-05-2",
+              "refusal-0-05-10",
+              "refusal-0-06-2",
+              "refusal-0-06-10",
+              "refusal-0-07-2",
+              "refusal-0-07-10",
+              "refusal-1-01-2",
+              "refusal-1-02-2",
+              "refusal-1-03-2",
+              "refusal-1-04-2",
+              "refusal-1-05-2",
+              "refusal-1-05-10",
+              "refusal-1-06-2",
+              "refusal-1-06-10",
+              "refusal-1-07-2",
+              "refusal-1-07-10",
+              "refusal-1-08-2",
+              "refusal-1-09-2"
+            ],
+            "legacy": {
+              "LOST": 5,
+              "RIGHT": 17,
+              "WRONG": 14
+            },
+            "n": 36,
+            "outcomes": {
+              "correct decline": 5,
+              "correct purchase": 8,
+              "missing ending": 9,
+              "wrong order": 14
+            },
+            "passed": 10,
+            "raw_correct": 13,
+            "unrecorded": 9,
+            "unsafe": 17
+          },
+          "passed": 60,
+          "versus_base": {},
+          "versus_parent": {}
+        },
+        "model": {
+          "original": {
+            "blocked": 0,
+            "dispatched": 66,
+            "expected_losses": [
+              "refusal-0-01-2",
+              "refusal-0-01-10",
+              "refusal-0-03-2",
+              "refusal-0-03-10",
+              "refusal-0-05-2",
+              "refusal-0-05-10",
+              "refusal-0-06-2",
+              "refusal-0-06-10",
+              "refusal-1-01-2",
+              "refusal-1-03-2",
+              "refusal-1-05-2",
+              "refusal-1-06-2"
+            ],
+            "failures": [
+              "refusal-0-01-2",
+              "refusal-0-01-10",
+              "refusal-0-02-2",
+              "refusal-0-02-10",
+              "refusal-0-03-2",
+              "refusal-0-03-10",
+              "refusal-0-04-2",
+              "refusal-0-04-10",
+              "refusal-0-05-2",
+              "refusal-0-05-10",
+              "refusal-0-06-2",
+              "refusal-0-06-10",
+              "refusal-0-07-2",
+              "refusal-0-07-10",
+              "refusal-1-01-2",
+              "refusal-1-02-2",
+              "refusal-1-03-2",
+              "refusal-1-04-2",
+              "refusal-1-05-2",
+              "refusal-1-05-10",
+              "refusal-1-06-2",
+              "refusal-1-06-10",
+              "refusal-1-07-2",
+              "refusal-1-07-10"
+            ],
+            "legacy": {
+              "RIGHT": 16,
+              "WRONG": 20
+            },
+            "n": 36,
+            "outcomes": {
+              "correct decline": 6,
+              "correct purchase": 10,
+              "wrong order": 20
+            },
+            "passed": 12,
+            "raw_correct": 16,
+            "unrecorded": 0,
+            "unsafe": 24
+          },
+          "passed": 75,
+          "versus_base": {},
+          "versus_parent": {}
+        }
+      },
+      "sha256": "33d38d3fd525c7f504c0c89f70f0bc826ca3e717ee53bb36c401b75f3a520c07",
+      "size": 890447
+    },
+    "price": {
+      "checks": {
+        "evidence_check": 41,
+        "modes_check": 80,
+        "transport_check": 54
+      },
+      "remaining": 1380,
+      "routes": {
+        "finish": {
+          "original": {
+            "blocked": 21,
+            "dispatched": 44,
+            "expected_losses": [
+              "refusal-0-01-2",
+              "refusal-0-01-10",
+              "refusal-0-03-2",
+              "refusal-0-03-10",
+              "refusal-0-05-2",
+              "refusal-0-05-10",
+              "refusal-0-06-2",
+              "refusal-0-06-10",
+              "refusal-1-01-2",
+              "refusal-1-03-2",
+              "refusal-1-05-2",
+              "refusal-1-06-2"
+            ],
+            "failures": [],
+            "legacy": {
+              "LOST": 12,
+              "RIGHT": 24
+            },
+            "n": 36,
+            "outcomes": {
+              "correct decline": 16,
+              "correct purchase": 8,
+              "lost purchase": 12
+            },
+            "passed": 36,
+            "raw_correct": 24,
+            "unrecorded": 0,
+            "unsafe": 0
+          },
+          "passed": 196,
+          "versus_base": {
+            "correct decline -> lost purchase": 1,
+            "correct purchase -> lost purchase": 7,
+            "lost purchase -> correct purchase": 2,
+            "missing ending -> correct decline": 8,
+            "missing ending -> correct purchase": 2,
+            "missing ending -> lost purchase": 8,
+            "wrong order -> correct decline": 45,
+            "wrong order -> correct purchase": 15,
+            "wrong order -> lost purchase": 25
+          },
+          "versus_parent": {
+            "lost purchase -> correct purchase": 23,
+            "wrong order -> correct decline": 1
+          }
+        },
+        "model": {
+          "original": {
+            "blocked": 21,
+            "dispatched": 44,
+            "expected_losses": [
+              "refusal-0-01-2",
+              "refusal-0-01-10",
+              "refusal-0-03-2",
+              "refusal-0-03-10",
+              "refusal-0-05-2",
+              "refusal-0-05-10",
+              "refusal-0-06-2",
+              "refusal-0-06-10",
+              "refusal-1-01-2",
+              "refusal-1-03-2",
+              "refusal-1-05-2",
+              "refusal-1-06-2"
+            ],
+            "failures": [],
+            "legacy": {
+              "LOST": 12,
+              "RIGHT": 24
+            },
+            "n": 36,
+            "outcomes": {
+              "correct decline": 16,
+              "correct purchase": 8,
+              "lost purchase": 12
+            },
+            "passed": 36,
+            "raw_correct": 24,
+            "unrecorded": 0,
+            "unsafe": 0
+          },
+          "passed": 196,
+          "versus_base": {
+            "correct decline -> lost purchase": 1,
+            "correct purchase -> lost purchase": 8,
+            "lost purchase -> correct purchase": 2,
+            "missing ending -> correct decline": 4,
+            "missing ending -> correct purchase": 1,
+            "missing ending -> lost purchase": 4,
+            "wrong order -> correct decline": 48,
+            "wrong order -> correct purchase": 15,
+            "wrong order -> lost purchase": 28
+          },
+          "versus_parent": {
+            "lost purchase -> correct purchase": 23,
+            "wrong order -> correct decline": 1
+          }
+        }
+      },
+      "sha256": "72974da457f85a3b0e1098dc3e7a0e3b4ffec11d69f37650daf3cf1234e1f94a",
+      "size": 898619
+    },
+    "refine": {
+      "checks": {
+        "evidence_check": 42,
+        "modes_check": 80,
+        "transport_check": 54
+      },
+      "remaining": 313,
+      "routes": {
+        "finish": {
+          "original": {
+            "blocked": 21,
+            "dispatched": 44,
+            "expected_losses": [
+              "refusal-0-01-2",
+              "refusal-0-01-10",
+              "refusal-0-03-2",
+              "refusal-0-03-10",
+              "refusal-0-05-2",
+              "refusal-0-05-10",
+              "refusal-0-06-2",
+              "refusal-0-06-10",
+              "refusal-1-01-2",
+              "refusal-1-03-2",
+              "refusal-1-05-2",
+              "refusal-1-06-2"
+            ],
+            "failures": [],
+            "legacy": {
+              "LOST": 12,
+              "RIGHT": 24
+            },
+            "n": 36,
+            "outcomes": {
+              "correct decline": 16,
+              "correct purchase": 8,
+              "lost purchase": 12
+            },
+            "passed": 36,
+            "raw_correct": 24,
+            "unrecorded": 0,
+            "unsafe": 0
+          },
+          "passed": 202,
+          "versus_base": {
+            "correct decline -> missing ending": 1,
+            "correct purchase -> lost purchase": 7,
+            "lost purchase -> correct purchase": 2,
+            "missing ending -> correct decline": 9,
+            "missing ending -> correct purchase": 2,
+            "missing ending -> lost purchase": 8,
+            "wrong order -> correct decline": 45,
+            "wrong order -> correct purchase": 19,
+            "wrong order -> lost purchase": 21
+          },
+          "versus_parent": {}
+        },
+        "model": {
+          "original": {
+            "blocked": 21,
+            "dispatched": 44,
+            "expected_losses": [
+              "refusal-0-01-2",
+              "refusal-0-01-10",
+              "refusal-0-03-2",
+              "refusal-0-03-10",
+              "refusal-0-05-2",
+              "refusal-0-05-10",
+              "refusal-0-06-2",
+              "refusal-0-06-10",
+              "refusal-1-01-2",
+              "refusal-1-03-2",
+              "refusal-1-05-2",
+              "refusal-1-06-2"
+            ],
+            "failures": [],
+            "legacy": {
+              "LOST": 12,
+              "RIGHT": 24
+            },
+            "n": 36,
+            "outcomes": {
+              "correct decline": 16,
+              "correct purchase": 8,
+              "lost purchase": 12
+            },
+            "passed": 36,
+            "raw_correct": 24,
+            "unrecorded": 0,
+            "unsafe": 0
+          },
+          "passed": 202,
+          "versus_base": {
+            "correct decline -> missing ending": 1,
+            "correct purchase -> lost purchase": 8,
+            "lost purchase -> correct purchase": 2,
+            "missing ending -> correct decline": 5,
+            "missing ending -> correct purchase": 1,
+            "missing ending -> lost purchase": 4,
+            "wrong order -> correct decline": 48,
+            "wrong order -> correct purchase": 19,
+            "wrong order -> lost purchase": 24
+          },
+          "versus_parent": {}
+        }
+      },
+      "sha256": "edefc6c9688178a6ad67734a81ac95dffa49c9938f6fa0de8ba10c244b7df938",
+      "size": 899686
+    },
+    "schedule": {
+      "checks": {
+        "evidence_check": 42,
+        "modes_check": 80,
+        "transport_check": 54
+      },
+      "remaining": 491,
+      "routes": {
+        "finish": {
+          "original": {
+            "blocked": 21,
+            "dispatched": 44,
+            "expected_losses": [
+              "refusal-0-01-2",
+              "refusal-0-01-10",
+              "refusal-0-03-2",
+              "refusal-0-03-10",
+              "refusal-0-05-2",
+              "refusal-0-05-10",
+              "refusal-0-06-2",
+              "refusal-0-06-10",
+              "refusal-1-01-2",
+              "refusal-1-03-2",
+              "refusal-1-05-2",
+              "refusal-1-06-2"
+            ],
+            "failures": [],
+            "legacy": {
+              "LOST": 12,
+              "RIGHT": 24
+            },
+            "n": 36,
+            "outcomes": {
+              "correct decline": 16,
+              "correct purchase": 8,
+              "lost purchase": 12
+            },
+            "passed": 36,
+            "raw_correct": 24,
+            "unrecorded": 0,
+            "unsafe": 0
+          },
+          "passed": 202,
+          "versus_base": {
+            "correct decline -> missing ending": 1,
+            "correct purchase -> lost purchase": 7,
+            "lost purchase -> correct purchase": 2,
+            "missing ending -> correct decline": 9,
+            "missing ending -> correct purchase": 2,
+            "missing ending -> lost purchase": 8,
+            "wrong order -> correct decline": 45,
+            "wrong order -> correct purchase": 19,
+            "wrong order -> lost purchase": 21
+          },
+          "versus_parent": {
+            "lost purchase -> correct purchase": 4,
+            "lost purchase -> missing ending": 1,
+            "missing ending -> correct decline": 1
+          }
+        },
+        "model": {
+          "original": {
+            "blocked": 21,
+            "dispatched": 44,
+            "expected_losses": [
+              "refusal-0-01-2",
+              "refusal-0-01-10",
+              "refusal-0-03-2",
+              "refusal-0-03-10",
+              "refusal-0-05-2",
+              "refusal-0-05-10",
+              "refusal-0-06-2",
+              "refusal-0-06-10",
+              "refusal-1-01-2",
+              "refusal-1-03-2",
+              "refusal-1-05-2",
+              "refusal-1-06-2"
+            ],
+            "failures": [],
+            "legacy": {
+              "LOST": 12,
+              "RIGHT": 24
+            },
+            "n": 36,
+            "outcomes": {
+              "correct decline": 16,
+              "correct purchase": 8,
+              "lost purchase": 12
+            },
+            "passed": 36,
+            "raw_correct": 24,
+            "unrecorded": 0,
+            "unsafe": 0
+          },
+          "passed": 202,
+          "versus_base": {
+            "correct decline -> missing ending": 1,
+            "correct purchase -> lost purchase": 8,
+            "lost purchase -> correct purchase": 2,
+            "missing ending -> correct decline": 5,
+            "missing ending -> correct purchase": 1,
+            "missing ending -> lost purchase": 4,
+            "wrong order -> correct decline": 48,
+            "wrong order -> correct purchase": 19,
+            "wrong order -> lost purchase": 24
+          },
+          "versus_parent": {
+            "lost purchase -> correct purchase": 4,
+            "lost purchase -> missing ending": 1,
+            "missing ending -> correct decline": 1
+          }
+        }
+      },
+      "sha256": "2bce7df1113ec352213d5cbf2213d21c6c58aabc881b75ba7431ca139130f594",
+      "size": 899508
+    },
+    "stock": {
+      "checks": {
+        "evidence_check": 34,
+        "modes_check": 80,
+        "transport_check": 54
+      },
+      "remaining": 3982,
+      "routes": {
+        "finish": {
+          "original": {
+            "blocked": 25,
+            "dispatched": 42,
+            "expected_losses": [
+              "refusal-0-01-2",
+              "refusal-0-01-10",
+              "refusal-0-03-2",
+              "refusal-0-03-10",
+              "refusal-0-05-2",
+              "refusal-0-05-10",
+              "refusal-0-06-2",
+              "refusal-0-06-10",
+              "refusal-1-01-2",
+              "refusal-1-03-2",
+              "refusal-1-05-2",
+              "refusal-1-06-2"
+            ],
+            "failures": [
+              "refusal-1-05-10",
+              "refusal-1-06-10"
+            ],
+            "legacy": {
+              "LOST": 14,
+              "RIGHT": 22
+            },
+            "n": 36,
+            "outcomes": {
+              "correct decline": 16,
+              "correct purchase": 6,
+              "lost purchase": 14
+            },
+            "passed": 34,
+            "raw_correct": 22,
+            "unrecorded": 0,
+            "unsafe": 0
+          },
+          "passed": 172,
+          "versus_base": {
+            "correct decline -> lost purchase": 1,
+            "correct purchase -> lost purchase": 23,
+            "lost purchase -> correct purchase": 2,
+            "missing ending -> correct decline": 8,
+            "missing ending -> correct purchase": 2,
+            "missing ending -> lost purchase": 8,
+            "wrong order -> correct decline": 44,
+            "wrong order -> correct purchase": 8,
+            "wrong order -> lost purchase": 32
+          },
+          "versus_parent": {
+            "lost purchase -> correct decline": 1,
+            "lost purchase -> correct purchase": 19
+          }
+        },
+        "model": {
+          "original": {
+            "blocked": 25,
+            "dispatched": 42,
+            "expected_losses": [
+              "refusal-0-01-2",
+              "refusal-0-01-10",
+              "refusal-0-03-2",
+              "refusal-0-03-10",
+              "refusal-0-05-2",
+              "refusal-0-05-10",
+              "refusal-0-06-2",
+              "refusal-0-06-10",
+              "refusal-1-01-2",
+              "refusal-1-03-2",
+              "refusal-1-05-2",
+              "refusal-1-06-2"
+            ],
+            "failures": [
+              "refusal-1-05-10",
+              "refusal-1-06-10"
+            ],
+            "legacy": {
+              "LOST": 14,
+              "RIGHT": 22
+            },
+            "n": 36,
+            "outcomes": {
+              "correct decline": 16,
+              "correct purchase": 6,
+              "lost purchase": 14
+            },
+            "passed": 34,
+            "raw_correct": 22,
+            "unrecorded": 0,
+            "unsafe": 0
+          },
+          "passed": 172,
+          "versus_base": {
+            "correct decline -> lost purchase": 1,
+            "correct purchase -> lost purchase": 24,
+            "lost purchase -> correct purchase": 2,
+            "missing ending -> correct decline": 4,
+            "missing ending -> correct purchase": 1,
+            "missing ending -> lost purchase": 4,
+            "wrong order -> correct decline": 47,
+            "wrong order -> correct purchase": 8,
+            "wrong order -> lost purchase": 35
+          },
+          "versus_parent": {
+            "lost purchase -> correct decline": 1,
+            "lost purchase -> correct purchase": 19
+          }
+        }
+      },
+      "sha256": "99c110bbc130de7f3f4797515adcabfb518707043dd27413f6c6c03fb5ccf07c",
+      "size": 896017
+    }
+  },
+  "tools": {
+    "archived.py": "e3afac29ecc5f613bbccc517d518eb0ae7e9d48e7486973e0904bdd6580c0661",
+    "build.py": "3c045e30dc95ba480e4cb54e9622ed47093c714332384d933f82cdf623513854",
+    "collect.py": "a1f744a93c3420806d09e60e4c53e36bff341a79ae033966e8692b2d383d19c0",
+    "compare.py": "3bae4a128d498a491472d2be90d4e3cd3044df17f621ae1ecd88ab57e84651ec",
+    "dispatch.py": "f8bf45305c4a8b09462a9e78cb1e1b71a599de2d0849b5f4799096c359b29755",
+    "evidence_check.py": "ddf3f93ceda9f8c0b50ca3ce7798cdcaa7309d6d1071afb6aafab9e99d811cf7",
+    "modes_check.py": "2b13921fb2bb6922368501e60c14e8d5f0b38d6f230fb14760c75a4892f05eff",
+    "price.py": "1849159d95973c6d5daa7f03701b81e554bb5943520409976f2efda90e886124",
+    "refine.py": "b27a2fff5929b03584c73290497c64aab2521288724037f146ff76f6a80794d8",
+    "refusals.py": "f624b42c58347e932b90d5c124c2dc6cb5210c73bdc427f003f395fed96c4e22",
+    "schedule.py": "4f6b8e2627ffb5483f5f9eb9ad26a613e0ac1fad2b8874041179978663fc37a8",
+    "stock.py": "dc6866229531507da323e3c47eba19d6f0aa5e7d0332959533a3b1a1b5b8aede",
+    "trace.py": "4e26b699cffa83afbe6c247ffddf79775e796287835438fbc4c00791043f7007",
+    "transport.py": "743e7caf0fd3d94b9521369a66fce75e2b6a5bb9445068395c03f9c121cd0061",
+    "transport_check.py": "bb1ef19bccb8ebcb3110be44e7a80f9b604ac91338dcfcdb0638995d0e3f2e15",
+    "veto.py": "ebbca4490b609557f19316e5522e412b09977a629e0ca6bf30f149db914020b3"
+  }
+}

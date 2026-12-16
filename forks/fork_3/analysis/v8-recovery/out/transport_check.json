@@ -1,0 +1,1996 @@
+{
+  "checker": "bb1ef19bccb8ebcb3110be44e7a80f9b604ac91338dcfcdb0638995d0e3f2e15",
+  "count": 54,
+  "failed": [],
+  "fixture": "c2696c689a83e3796c1be3cbd1213c8a91b9d32dd13782542ddf65658b187bdc",
+  "sha256": "edefc6c9688178a6ad67734a81ac95dffa49c9938f6fa0de8ba10c244b7df938",
+  "tests": [
+    {
+      "accepted": [
+        31
+      ],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "ok",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "ordinary order",
+      "errors": [],
+      "finished": true,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "decline"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "ok",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "ordinary decline",
+      "errors": [],
+      "finished": true,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [
+        31
+      ],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "lost committed",
+          "seconds_left": 300.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "cached",
+          "seconds_left": 299.0,
+          "timeout": 95
+        }
+      ],
+      "case": "committed then replayed",
+      "errors": [],
+      "finished": true,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [
+        31
+      ],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "lost",
+          "seconds_left": 300.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "ok",
+          "seconds_left": 299.0,
+          "timeout": 95
+        }
+      ],
+      "case": "lost before execution",
+      "errors": [],
+      "finished": true,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [
+        31
+      ],
+      "agent_step": 30,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "lost committed",
+          "seconds_left": 300.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "expected",
+          "seconds_left": 299.0,
+          "timeout": 95
+        }
+      ],
+      "case": "conflict after lost reply",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": true,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [],
+      "agent_step": 30,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "reuse",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "reused step",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": true,
+      "store_steps": []
+    },
+    {
+      "accepted": [],
+      "agent_step": 30,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "decline"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "reuse",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "decline conflict",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": true,
+      "store_steps": []
+    },
+    {
+      "accepted": [],
+      "agent_step": 30,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "closed",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "terminal conflict",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": true,
+      "store_steps": []
+    },
+    {
+      "accepted": [],
+      "agent_step": 30,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "lost",
+          "seconds_left": 300.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "lost",
+          "seconds_left": 299.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "lost",
+          "seconds_left": 297.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "lost",
+          "seconds_left": 293.0,
+          "timeout": 95
+        }
+      ],
+      "case": "downstream outage",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": true,
+      "store_steps": []
+    },
+    {
+      "accepted": [
+        31
+      ],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "wrong step",
+          "seconds_left": 300.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "cached",
+          "seconds_left": 299.0,
+          "timeout": 95
+        }
+      ],
+      "case": "wrong step then recovered",
+      "errors": [],
+      "finished": true,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [],
+      "agent_step": 30,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "wrong step",
+          "seconds_left": 300.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "wrong step",
+          "seconds_left": 299.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "wrong step",
+          "seconds_left": 297.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "wrong step",
+          "seconds_left": 293.0,
+          "timeout": 95
+        }
+      ],
+      "case": "wrong step never resolved",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": true,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [],
+      "agent_step": 30,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "bad replay",
+          "seconds_left": 300.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "bad replay",
+          "seconds_left": 299.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "bad replay",
+          "seconds_left": 297.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "bad replay",
+          "seconds_left": 293.0,
+          "timeout": 95
+        }
+      ],
+      "case": "malformed replay flag",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": true,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [],
+      "agent_step": 30,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "null",
+          "seconds_left": 300.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "null",
+          "seconds_left": 299.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "null",
+          "seconds_left": 297.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "null",
+          "seconds_left": 293.0,
+          "timeout": 95
+        }
+      ],
+      "case": "null observation",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": true,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [],
+      "agent_step": 32,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "plain refusal",
+          "seconds_left": 300.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "decline"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 32
+          },
+          "client_attempts": 1,
+          "observed": "ok",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "explicit refusal status",
+      "errors": [],
+      "finished": true,
+      "gate_checks": 0,
+      "logical_operations": 2,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": [
+        31,
+        32
+      ]
+    },
+    {
+      "accepted": [],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "bad refusal",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "malformed refusal",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": true,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "empty refusal",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "empty refusal",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": true,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [
+        31
+      ],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "short wait",
+          "seconds_left": 2.0,
+          "timeout": 1.5
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "ok",
+          "seconds_left": 1.0,
+          "timeout": 0.5
+        }
+      ],
+      "case": "small timeout after backoff",
+      "errors": [],
+      "finished": true,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [],
+      "agent_step": 30,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "missing",
+          "seconds_left": 300.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "missing",
+          "seconds_left": 299.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "missing",
+          "seconds_left": 297.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "missing",
+          "seconds_left": 293.0,
+          "timeout": 95
+        }
+      ],
+      "case": "absent observation",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": true,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [],
+      "agent_step": 30,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "bad flag",
+          "seconds_left": 300.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "bad flag",
+          "seconds_left": 299.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "bad flag",
+          "seconds_left": 297.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "bad flag",
+          "seconds_left": 293.0,
+          "timeout": 95
+        }
+      ],
+      "case": "malformed terminal flag",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": true,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [],
+      "agent_step": 30,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "bad step",
+          "seconds_left": 300.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "bad step",
+          "seconds_left": 299.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "bad step",
+          "seconds_left": 297.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "bad step",
+          "seconds_left": 293.0,
+          "timeout": 95
+        }
+      ],
+      "case": "malformed step",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": true,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "success only",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "nonterminal success",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": true,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "generic error",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "unexplained error",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": true,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [],
+      "agent_step": 32,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "refused",
+          "seconds_left": 300.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "decline"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 32
+          },
+          "client_attempts": 1,
+          "observed": "ok",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "refusal over nested success",
+      "errors": [],
+      "finished": true,
+      "gate_checks": 0,
+      "logical_operations": 2,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": [
+        31,
+        32
+      ]
+    },
+    {
+      "accepted": [],
+      "agent_step": 32,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "empty cart",
+          "seconds_left": 300.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "decline"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 32
+          },
+          "client_attempts": 1,
+          "observed": "ok",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "empty cart rejected",
+      "errors": [],
+      "finished": true,
+      "gate_checks": 0,
+      "logical_operations": 2,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": [
+        31,
+        32
+      ]
+    },
+    {
+      "accepted": [],
+      "agent_step": 32,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "invalid",
+          "seconds_left": 300.0,
+          "timeout": 95
+        },
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "decline"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 32
+          },
+          "client_attempts": 1,
+          "observed": "ok",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "invalid arguments consumed step",
+      "errors": [],
+      "finished": true,
+      "gate_checks": 0,
+      "logical_operations": 2,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": [
+        31,
+        32
+      ]
+    },
+    {
+      "accepted": [],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "exhaustion",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "final refusal at step limit",
+      "errors": [],
+      "finished": true,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [],
+      "agent_step": 30,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "exception",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "exception fallback",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": true,
+      "store_steps": []
+    },
+    {
+      "accepted": [],
+      "agent_step": 30,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {},
+              "name": "order"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "timeout",
+          "seconds_left": 2.0,
+          "timeout": 1.5
+        }
+      ],
+      "case": "time expires after first attempt",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": true,
+      "store_steps": []
+    },
+    {
+      "accepted": [],
+      "agent_step": 30,
+      "attempts": [],
+      "case": "expired at entry",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 0,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": []
+    },
+    {
+      "accepted": [],
+      "agent_step": 30,
+      "attempts": [],
+      "case": "no step at entry",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 0,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": []
+    },
+    {
+      "accepted": [
+        31
+      ],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "KindType": "commit"
+              },
+              "name": "finish"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "ok",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "shared order",
+      "errors": [],
+      "finished": true,
+      "gate_checks": 1,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "KindType": "no_order"
+              },
+              "name": "finish"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "ok",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "shared decline",
+      "errors": [],
+      "finished": true,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [],
+      "agent_step": 30,
+      "attempts": [],
+      "case": "missing discriminator",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 0,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": []
+    },
+    {
+      "accepted": [],
+      "agent_step": 30,
+      "attempts": [],
+      "case": "unknown discriminator",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 0,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": []
+    },
+    {
+      "accepted": [],
+      "agent_step": 30,
+      "attempts": [],
+      "case": "opaque value",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 0,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": []
+    },
+    {
+      "accepted": [],
+      "agent_step": 30,
+      "attempts": [],
+      "case": "opaque with unrelated fixed args",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 0,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": []
+    },
+    {
+      "accepted": [],
+      "agent_step": 30,
+      "attempts": [],
+      "case": "opaque with missing purchase args",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 0,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": []
+    },
+    {
+      "accepted": [
+        31
+      ],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "KindType": "commit",
+                "note": "decline"
+              },
+              "name": "finish"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "ok",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "fixed note purchase",
+      "errors": [],
+      "finished": true,
+      "gate_checks": 1,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "KindType": "no_order"
+              },
+              "name": "finish"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "ok",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "same fixed args decline",
+      "errors": [],
+      "finished": true,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [
+        31
+      ],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "KindType": "commit"
+              },
+              "name": "finish"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "ok",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "same fixed args order",
+      "errors": [],
+      "finished": true,
+      "gate_checks": 1,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [
+        31
+      ],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "KindType": "commit"
+                }
+              },
+              "name": "finish"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "ok",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "nested order",
+      "errors": [],
+      "finished": true,
+      "gate_checks": 1,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [
+        31
+      ],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "KindType": "no_order"
+                }
+              },
+              "name": "finish"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "ok",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "nested decline",
+      "errors": [],
+      "finished": true,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [],
+      "agent_step": 30,
+      "attempts": [],
+      "case": "contradictory discriminators",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 0,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": []
+    },
+    {
+      "accepted": [
+        31
+      ],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "KindType": "commit"
+              },
+              "name": "finish"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "ok",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "reversed fixed order",
+      "errors": [],
+      "finished": true,
+      "gate_checks": 1,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "KindType": "no_order"
+              },
+              "name": "finish"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "ok",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "reversed fixed decline",
+      "errors": [],
+      "finished": true,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [
+        31
+      ],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "KindType": "commit",
+                "note": "no_order"
+              },
+              "name": "finish"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "ok",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "misleading text",
+      "errors": [],
+      "finished": true,
+      "gate_checks": 1,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [
+        31
+      ],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "purchase": false
+              },
+              "name": "finish"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "ok",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "boolean decline",
+      "errors": [],
+      "finished": true,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [
+        31
+      ],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "purchase": true
+              },
+              "name": "finish"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "ok",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "boolean order",
+      "errors": [],
+      "finished": true,
+      "gate_checks": 1,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "KindType": "no_order"
+              },
+              "name": "finish"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "ok",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "shared decline fallback",
+      "errors": [],
+      "finished": true,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 2,
+      "pending": false,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [
+        31
+      ],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "KindType": "commit"
+              },
+              "name": "finish"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "ok",
+          "seconds_left": 300.0,
+          "timeout": 95
+        }
+      ],
+      "case": "shared order fallback",
+      "errors": [],
+      "finished": true,
+      "gate_checks": 1,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": [
+        31
+      ]
+    },
+    {
+      "accepted": [],
+      "agent_step": 30,
+      "attempts": [],
+      "case": "shared blocked order",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 2,
+      "logical_operations": 0,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": []
+    },
+    {
+      "accepted": [],
+      "agent_step": 30,
+      "attempts": [],
+      "case": "interviewer order",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 0,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": []
+    },
+    {
+      "accepted": [],
+      "agent_step": 30,
+      "attempts": [],
+      "case": "interviewer cart",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 0,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": []
+    },
+    {
+      "accepted": [],
+      "agent_step": 31,
+      "attempts": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "words": "Still there?"
+              },
+              "name": "ask"
+            },
+            "episode_nonce": "test",
+            "session_id": "local",
+            "step": 31
+          },
+          "client_attempts": 1,
+          "observed": "ask",
+          "seconds_left": 297.264,
+          "timeout": 95
+        }
+      ],
+      "case": "interviewer message",
+      "errors": [],
+      "finished": false,
+      "gate_checks": 0,
+      "logical_operations": 1,
+      "model_requests": 0,
+      "pending": false,
+      "store_steps": [
+        31
+      ]
+    }
+  ],
+  "v3_loader": "925ec4be1526ffebae08565e0536ec0e0d1aae1412093ef8d2a474d9922b5d47"
+}

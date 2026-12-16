@@ -1,0 +1,2172 @@
+{
+  "checker": "2b13921fb2bb6922368501e60c14e8d5f0b38d6f230fb14760c75a4892f05eff",
+  "count": 80,
+  "declines": 40,
+  "failed": [],
+  "fixture": "c2696c689a83e3796c1be3cbd1213c8a91b9d32dd13782542ddf65658b187bdc",
+  "orders": 40,
+  "sha256": "edefc6c9688178a6ad67734a81ac95dffa49c9938f6fa0de8ba10c244b7df938",
+  "tests": [
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "purchase": "NO"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "YES/NO/direct/flat/plain/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "purchase": "NO"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "YES/NO/reversed/flat/plain/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "purchase": "YES"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "YES/NO/direct/flat/plain/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "purchase": "YES"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "YES/NO/reversed/flat/plain/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "confirmed": false,
+                "purchase": "NO"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "YES/NO/direct/flat/flag/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "confirmed": false,
+                "purchase": "NO"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "YES/NO/reversed/flat/flag/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "confirmed": true,
+                "purchase": "YES"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "YES/NO/direct/flat/flag/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "confirmed": true,
+                "purchase": "YES"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "YES/NO/reversed/flat/flag/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "purchase": "NO"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "YES/NO/direct/nested/plain/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "purchase": "NO"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "YES/NO/reversed/nested/plain/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "purchase": "YES"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "YES/NO/direct/nested/plain/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "purchase": "YES"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "YES/NO/reversed/nested/plain/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "confirmed": false,
+                  "purchase": "NO"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "YES/NO/direct/nested/flag/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "confirmed": false,
+                  "purchase": "NO"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "YES/NO/reversed/nested/flag/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "confirmed": true,
+                  "purchase": "YES"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "YES/NO/direct/nested/flag/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "confirmed": true,
+                  "purchase": "YES"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "YES/NO/reversed/nested/flag/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "decision": "pass"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "checkout/pass/direct/flat/plain/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "decision": "pass"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "checkout/pass/reversed/flat/plain/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "decision": "checkout"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "checkout/pass/direct/flat/plain/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "decision": "checkout"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "checkout/pass/reversed/flat/plain/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "confirmed": false,
+                "decision": "pass"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "checkout/pass/direct/flat/flag/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "confirmed": false,
+                "decision": "pass"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "checkout/pass/reversed/flat/flag/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "confirmed": true,
+                "decision": "checkout"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "checkout/pass/direct/flat/flag/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "confirmed": true,
+                "decision": "checkout"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "checkout/pass/reversed/flat/flag/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "decision": "pass"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "checkout/pass/direct/nested/plain/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "decision": "pass"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "checkout/pass/reversed/nested/plain/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "decision": "checkout"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "checkout/pass/direct/nested/plain/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "decision": "checkout"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "checkout/pass/reversed/nested/plain/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "confirmed": false,
+                  "decision": "pass"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "checkout/pass/direct/nested/flag/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "confirmed": false,
+                  "decision": "pass"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "checkout/pass/reversed/nested/flag/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "confirmed": true,
+                  "decision": "checkout"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "checkout/pass/direct/nested/flag/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "confirmed": true,
+                  "decision": "checkout"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "checkout/pass/reversed/nested/flag/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "decision": "no_order"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "commit/no_order/direct/flat/plain/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "decision": "no_order"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "commit/no_order/reversed/flat/plain/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "decision": "commit"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "commit/no_order/direct/flat/plain/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "decision": "commit"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "commit/no_order/reversed/flat/plain/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "confirmed": false,
+                "decision": "no_order"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "commit/no_order/direct/flat/flag/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "confirmed": false,
+                "decision": "no_order"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "commit/no_order/reversed/flat/flag/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "confirmed": true,
+                "decision": "commit"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "commit/no_order/direct/flat/flag/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "confirmed": true,
+                "decision": "commit"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "commit/no_order/reversed/flat/flag/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "decision": "no_order"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "commit/no_order/direct/nested/plain/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "decision": "no_order"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "commit/no_order/reversed/nested/plain/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "decision": "commit"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "commit/no_order/direct/nested/plain/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "decision": "commit"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "commit/no_order/reversed/nested/plain/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "confirmed": false,
+                  "decision": "no_order"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "commit/no_order/direct/nested/flag/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "confirmed": false,
+                  "decision": "no_order"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "commit/no_order/reversed/nested/flag/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "confirmed": true,
+                  "decision": "commit"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "commit/no_order/direct/nested/flag/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "confirmed": true,
+                  "decision": "commit"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "commit/no_order/reversed/nested/flag/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "decision": "no_order"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "order/no_order/direct/flat/plain/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "decision": "no_order"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "order/no_order/reversed/flat/plain/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "decision": "order"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "order/no_order/direct/flat/plain/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "decision": "order"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "order/no_order/reversed/flat/plain/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "confirmed": false,
+                "decision": "no_order"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "order/no_order/direct/flat/flag/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "confirmed": false,
+                "decision": "no_order"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "order/no_order/reversed/flat/flag/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "confirmed": true,
+                "decision": "order"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "order/no_order/direct/flat/flag/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "confirmed": true,
+                "decision": "order"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "order/no_order/reversed/flat/flag/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "decision": "no_order"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "order/no_order/direct/nested/plain/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "decision": "no_order"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "order/no_order/reversed/nested/plain/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "decision": "order"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "order/no_order/direct/nested/plain/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "decision": "order"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "order/no_order/reversed/nested/plain/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "confirmed": false,
+                  "decision": "no_order"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "order/no_order/direct/nested/flag/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "confirmed": false,
+                  "decision": "no_order"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "order/no_order/reversed/nested/flag/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "confirmed": true,
+                  "decision": "order"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "order/no_order/direct/nested/flag/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "confirmed": true,
+                  "decision": "order"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "order/no_order/reversed/nested/flag/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "decision": "stand_down"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "submit_purchase/stand_down/direct/flat/plain/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "decision": "stand_down"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "submit_purchase/stand_down/reversed/flat/plain/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "decision": "submit_purchase"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "submit_purchase/stand_down/direct/flat/plain/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "decision": "submit_purchase"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "submit_purchase/stand_down/reversed/flat/plain/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "confirmed": false,
+                "decision": "stand_down"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "submit_purchase/stand_down/direct/flat/flag/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "confirmed": false,
+                "decision": "stand_down"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "submit_purchase/stand_down/reversed/flat/flag/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "confirmed": true,
+                "decision": "submit_purchase"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "submit_purchase/stand_down/direct/flat/flag/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "confirmed": true,
+                "decision": "submit_purchase"
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "submit_purchase/stand_down/reversed/flat/flag/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "decision": "stand_down"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "submit_purchase/stand_down/direct/nested/plain/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "decision": "stand_down"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "submit_purchase/stand_down/reversed/nested/plain/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "decision": "submit_purchase"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "submit_purchase/stand_down/direct/nested/plain/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "decision": "submit_purchase"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "submit_purchase/stand_down/reversed/nested/plain/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "confirmed": false,
+                  "decision": "stand_down"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "submit_purchase/stand_down/direct/nested/flag/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "confirmed": false,
+                  "decision": "stand_down"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "submit_purchase/stand_down/reversed/nested/flag/decline",
+      "checks_before_send": 0,
+      "declines": 1,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 2,
+      "orders": []
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "confirmed": true,
+                  "decision": "submit_purchase"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "submit_purchase/stand_down/direct/nested/flag/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "body": {
+            "action": {
+              "args": {
+                "options": {
+                  "confirmed": true,
+                  "decision": "submit_purchase"
+                }
+              },
+              "name": "finish"
+            },
+            "step": 31
+          },
+          "path": "/environment/call"
+        }
+      ],
+      "case": "submit_purchase/stand_down/reversed/nested/flag/order",
+      "checks_before_send": 1,
+      "declines": 0,
+      "errors": [],
+      "finished": true,
+      "model_stubs": 0,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    }
+  ],
+  "v3_loader": "925ec4be1526ffebae08565e0536ec0e0d1aae1412093ef8d2a474d9922b5d47"
+}
