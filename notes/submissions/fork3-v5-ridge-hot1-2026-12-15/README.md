@@ -1,4 +1,7 @@
-# fork_3 v5 on ridge/hot1: accepted and eligible; it races in race 55 (December 15, 2026)
+# fork_3 v5 on ridge/hot1 · Eliminated in race 55
+
+**December 16, 2026.** [me v2 scored 0.2389 in race 55](../../../forks/fork_3/analysis/race55/results-race55.md)
+and was eliminated. The submission and qualifying history follows.
 
 ## The submission (recorded at 11:52 UTC)
 
@@ -14,7 +17,7 @@ Failed: `t-20fcb00ff0` (dining set) twice, `t-3254025544` (cola, pack type) twic
 decline-correct) twice, `t-a9bf915ffc` (sweatshirt, sleeves "not short"), `t-fa3dff6e42`, `t-3553587b35` once each. The
 known weaknesses (the interview's reach and the cart judge), not v5's changes.
 
-**Now.** No local paid run on the account behind the run keys while race 55 runs. After the race: the registered
+**Race 55 plan at submission.** No local paid run on the account behind the run keys while race 55 runs. After the race: the registered
 readout ([`preregistration-race55-v5.md`](../../../forks/fork_3/analysis/race55/preregistration-race55-v5.md)).
 
 ## The check before the upload

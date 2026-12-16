@@ -19,6 +19,9 @@ over; P-D and P-E are next. No version is complete, so there is no version file.
   the most consistent line over races 40-48: mean percentile 0.15, top quarter in 8 of 9 races, top 5% in both shock
   races. `sasu_v8` was rank 8 in race 48 and rank 1 in race 49.
 
+**December 16, 2026.** [v18 was eliminated in race 55](../fork_3/analysis/race55/results-race55.md).
+The [v22 plan](update-plan-agent-v22-2026-12-16.md) starts from frozen v21.
+
 ## Unpublished code: a `sasu_v8` copy (not used)
 
 **Outcome (December 10, 2026).** `sasu_v8` became public at 01:31:23 UTC, and fork_2 now uses the public bytes only.
