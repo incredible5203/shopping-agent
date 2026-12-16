@@ -49,10 +49,11 @@
   [One failed KL3 order](build-log-agent-v7.md#kl-and-a-known-overpurchase) bought two sweaters for one
   request and exceeded that item's budget by 1,743 cents. The [duplicate purchase verification](analysis/v7-duplicate-check/README.md)
   reproduced the failure on the frozen file. Hold the upload. No staging or submission.
-- **[v8 plan](update-plan-agent-v8-2026-12-16.md) · Ready for review.** Preserve requested
-  products and quantities through checkout and repair. [New replay evidence](analysis/v8-prep/review_checkout.json)
-  identifies one duplicate and one correct order without a recognized owner. The [refusal baseline](analysis/v8-prep/refusal_baseline.txt)
-  tracks stock, price and termination risks separately. No v8 build or paid run has started.
+- **[v8 build](build-log-agent-v8.md) · Evaluation in progress.** The user approved the
+  [checkout plan](update-plan-agent-v8-2026-12-16.md) and necessary paid checks.
+  The candidate passed 133 checkout cases and retained 441 replay passes. The known
+  duplicate purchase ended in a safe decline. Stock, price and termination risks remain.
+  Hold release. The v7 files remain frozen.
 - **Earlier drafts.** The v8 plan supersedes the [checkout proposal](update-plan-duplicate-purchase-2026-12-16.md).
   The [interview draft](update-plan-agent-v7-draft-2026-12-15.md), originally written for v7 and
   deferred to v8, remains a separate study with no version assigned. See

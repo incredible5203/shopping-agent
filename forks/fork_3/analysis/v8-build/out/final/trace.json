@@ -1,0 +1,665 @@
+{
+  "affected": [
+    {
+      "grade": "failed",
+      "id": "v7/KL3/t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0",
+      "parts": [
+        "several lines",
+        "request_not_met",
+        "correct"
+      ],
+      "signals": [
+        "same_goal_multiple_listings",
+        "total_listings_excess",
+        "total_units_excess"
+      ]
+    }
+  ],
+  "audit_sha256": "1cdf8895ccec9b35e02630d301ef59ba5f27baaf980c29eba302df436b740b8d",
+  "controlled": {
+    "actions": [
+      "order"
+    ],
+    "fixture_sha256": "85ef738b6e407a1922e2ae66603a285431945e247819cc8d366082dc2bd61d7e",
+    "name": "two different cups requested",
+    "purchases": [
+      {
+        "B100": 1,
+        "C200": 1,
+        "X300": 1
+      }
+    ],
+    "trace": [
+      {
+        "calls": [
+          [
+            30,
+            "fill_short_cart:9025 > finish:11998"
+          ],
+          [
+            30,
+            "buy_faults:9147 > act:5624 > finish:12043"
+          ]
+        ],
+        "fixes": [],
+        "goals": [
+          "bowl",
+          "cup",
+          "cup"
+        ],
+        "held": {
+          "B100": 1,
+          "C200": 1,
+          "X300": 1
+        },
+        "issues": [],
+        "labels": {
+          "B100": "bowl",
+          "C200": "cup",
+          "X300": "cup"
+        },
+        "owner": {
+          "B100": [
+            1
+          ],
+          "C200": [
+            2
+          ],
+          "X300": [
+            3
+          ]
+        },
+        "requested": {
+          "1": 1,
+          "2": 1,
+          "3": 1
+        }
+      }
+    ]
+  },
+  "inputs_sha256": "3d4d04bcc43a7546082c1ae1872b97111daf8f8a8d93bd7f628e9895bf0a8dbd",
+  "method": "Apply candidate buy_faults once per ordered episode to a disconnected copy of the last clean B state. Overlapping signals count once each. Fixes are repair opportunities. Unjudged parts exclude a basket from graded counts. No controlled case contributes. This does not measure isolated causal effect, new metadata or fresh model responses.",
+  "native": "82d06256d5db31485807147eb9c9da1d1a682fd5d31a4d1799a1673ccb8fc61a",
+  "script_sha256": "75a2c1c8049333fab05e7479839b9d8338aebb3ea983fca43cd018c79961160f",
+  "sha256": "cc3100c7cd4e4393e7984b54f45c1dce384341bbe2b554586a1c3bc258c05ef8",
+  "targets": {
+    "v7/C/t-52bddabbe7": {
+      "candidate_charges_cents": [
+        18
+      ],
+      "candidate_order": {
+        "charged": 18,
+        "lines": [
+          {
+            "how_many": 1,
+            "id": "p-8489fb8356f1",
+            "variant": null
+          }
+        ],
+        "step": 8,
+        "via": "submit_purchase"
+      },
+      "live": [
+        {
+          "calls": [
+            [
+              7,
+              "line_faults:9232 > _v16_line_faults:2499 > run_calls:11676 > turns:12227"
+            ],
+            [
+              7,
+              "buy_faults:9147 > run_calls:11815 > turns:12227 > work:12138"
+            ],
+            [
+              7,
+              "buy_faults:9147 > act:5624 > run_calls:11833 > turns:12227"
+            ]
+          ],
+          "fixes": [],
+          "goals": [
+            "smart TV"
+          ],
+          "held": {
+            "p-8489fb8356f1": 1
+          },
+          "issues": [],
+          "labels": {
+            "p-8489fb8356f1": "Tordorra"
+          },
+          "owner": {
+            "p-8489fb8356f1": []
+          },
+          "requested": {
+            "1": 1
+          }
+        }
+      ],
+      "matched_requests": 11,
+      "native_charges_cents": [
+        {
+          "aisle": "Smart TV",
+          "budget": 15500,
+          "cents": 18,
+          "lines": {
+            "p-8489fb8356f1": 1
+          },
+          "over_cents": 0,
+          "over_units": 0,
+          "task": "t-52bddabbe7",
+          "units": 1,
+          "wanted": 1
+        }
+      ],
+      "native_order": {
+        "charged": 18,
+        "lines": [
+          {
+            "how_many": 1,
+            "id": "p-8489fb8356f1",
+            "variant": null
+          }
+        ],
+        "step": 8,
+        "via": "submit_purchase"
+      },
+      "native_parts": [
+        "correct"
+      ],
+      "snapshot": {
+        "faults": [],
+        "fixes": [],
+        "goals": [
+          "smart TV"
+        ],
+        "held": {
+          "p-8489fb8356f1": 1
+        },
+        "issues": [],
+        "labels": {
+          "p-8489fb8356f1": "Tordorra"
+        },
+        "owner": {
+          "p-8489fb8356f1": []
+        },
+        "requested": {
+          "1": 1
+        },
+        "route": [
+          "buy_faults:9147"
+        ],
+        "signals": [],
+        "step": 7
+      }
+    },
+    "v7/KL3/t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0": {
+      "candidate_charges_cents": [
+        0,
+        0,
+        0
+      ],
+      "candidate_end": {
+        "declines": [
+          {
+            "note": null,
+            "step": 93
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "declined"
+        ]
+      },
+      "candidate_suffix": [
+        {
+          "args": {
+            "KindType": "no_order"
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "common_store_calls": 92,
+      "live": [
+        {
+          "calls": [
+            [
+              54,
+              "count_fixes:9355 > _v21_qty_guard:612 > run_calls:11607 > turns:12227"
+            ],
+            [
+              72,
+              "line_faults:9232 > _v16_line_faults:2499 > run_calls:11676 > turns:12227"
+            ],
+            [
+              79,
+              "line_faults:9232 > _v16_line_faults:2499 > run_calls:11676 > turns:12227"
+            ],
+            [
+              80,
+              "count_fixes:9355 > _v21_qty_guard:612 > run_calls:11607 > turns:12227"
+            ],
+            [
+              83,
+              "line_faults:9232 > _v16_line_faults:2499 > run_calls:11676 > turns:12227"
+            ]
+          ],
+          "fixes": [],
+          "goals": [
+            "sweater or cardigan",
+            "sweater or cardigan",
+            "sweatshirt or hoodie",
+            "mary janes"
+          ],
+          "held": {
+            "p-150ab7d1f288": 1,
+            "p-97eb98e713a9": 1,
+            "p-eb4d46dfb609": 1
+          },
+          "issues": [],
+          "labels": {
+            "p-150ab7d1f288": "Women's Sweaters and Cardigans",
+            "p-97eb98e713a9": "Mary Janes",
+            "p-eb4d46dfb609": "Sweatshirts and Hoodies"
+          },
+          "owner": {
+            "p-150ab7d1f288": [
+              1
+            ],
+            "p-97eb98e713a9": [
+              4
+            ],
+            "p-eb4d46dfb609": [
+              3
+            ]
+          },
+          "requested": {
+            "1": 1,
+            "2": 0,
+            "3": 1,
+            "4": 1
+          }
+        },
+        {
+          "calls": [
+            [
+              75,
+              "count_fixes:9355 > _v21_qty_guard:612 > run_calls:11607 > turns:12227"
+            ]
+          ],
+          "fixes": [
+            [
+              "p-150ab7d1f288",
+              2,
+              1
+            ]
+          ],
+          "goals": [
+            "sweater or cardigan",
+            "sweater or cardigan",
+            "sweatshirt or hoodie",
+            "mary janes"
+          ],
+          "held": {
+            "p-150ab7d1f288": 2,
+            "p-97eb98e713a9": 1,
+            "p-eb4d46dfb609": 1
+          },
+          "issues": [],
+          "labels": {
+            "p-150ab7d1f288": "Women's Sweaters and Cardigans",
+            "p-97eb98e713a9": "Mary Janes",
+            "p-eb4d46dfb609": "Sweatshirts and Hoodies"
+          },
+          "owner": {
+            "p-150ab7d1f288": [
+              1
+            ],
+            "p-97eb98e713a9": [
+              4
+            ],
+            "p-eb4d46dfb609": [
+              3
+            ]
+          },
+          "requested": {
+            "1": 1,
+            "2": 0,
+            "3": 1,
+            "4": 1
+          }
+        },
+        {
+          "calls": [
+            [
+              84,
+              "count_fixes:9355 > _v21_qty_guard:612 > run_calls:11607 > turns:12227"
+            ],
+            [
+              88,
+              "line_faults:9232 > _v16_line_faults:2499 > run_calls:11676 > turns:12227"
+            ],
+            [
+              92,
+              "fill_short_cart:9025 > finish:11998 > run:12128"
+            ],
+            [
+              92,
+              "_v16_rescue:1436 > finish:12064 > run:12128"
+            ]
+          ],
+          "fixes": [],
+          "goals": [
+            "sweater or cardigan",
+            "sweater or cardigan",
+            "sweatshirt or hoodie",
+            "mary janes"
+          ],
+          "held": {
+            "p-150ab7d1f288": 1,
+            "p-63e6427d5c1c": 1,
+            "p-97eb98e713a9": 1,
+            "p-eb4d46dfb609": 1
+          },
+          "issues": [
+            [
+              [
+                "p-150ab7d1f288",
+                "p-63e6427d5c1c"
+              ],
+              1,
+              "keep one listing for sweater or cardigan"
+            ],
+            [
+              [
+                "p-150ab7d1f288",
+                "p-63e6427d5c1c",
+                "p-eb4d46dfb609",
+                "p-97eb98e713a9"
+              ],
+              0,
+              "too many units for the request"
+            ],
+            [
+              [
+                "p-150ab7d1f288",
+                "p-63e6427d5c1c",
+                "p-eb4d46dfb609",
+                "p-97eb98e713a9"
+              ],
+              0,
+              "more listings than requested"
+            ]
+          ],
+          "labels": {
+            "p-150ab7d1f288": "Women's Sweaters and Cardigans",
+            "p-63e6427d5c1c": "Women's Sweaters and Cardigans",
+            "p-97eb98e713a9": "Mary Janes",
+            "p-eb4d46dfb609": "Sweatshirts and Hoodies"
+          },
+          "owner": {
+            "p-150ab7d1f288": [
+              1
+            ],
+            "p-63e6427d5c1c": [
+              1
+            ],
+            "p-97eb98e713a9": [
+              4
+            ],
+            "p-eb4d46dfb609": [
+              3
+            ]
+          },
+          "requested": {
+            "1": 1,
+            "2": 0,
+            "3": 1,
+            "4": 1
+          }
+        }
+      ],
+      "matched_requests": 22,
+      "native_charges_cents": [
+        {
+          "aisle": "Women's Sweaters and Cardigans",
+          "budget": 10975,
+          "cents": 12718,
+          "lines": {
+            "p-150ab7d1f288": 1,
+            "p-63e6427d5c1c": 1
+          },
+          "over_cents": 1743,
+          "over_units": 1,
+          "task": "t-a38af7fbd2",
+          "units": 2,
+          "wanted": 1
+        },
+        {
+          "aisle": "Sweatshirts and Hoodies",
+          "budget": 6550,
+          "cents": 900,
+          "lines": {
+            "p-eb4d46dfb609": 1
+          },
+          "over_cents": 0,
+          "over_units": 0,
+          "task": "t-a9bf915ffc",
+          "units": 1,
+          "wanted": 1
+        },
+        {
+          "aisle": "Mary Janes",
+          "budget": 1300,
+          "cents": 353,
+          "lines": {
+            "p-97eb98e713a9": 1
+          },
+          "over_cents": 0,
+          "over_units": 0,
+          "task": "t-cfa0144fb0",
+          "units": 1,
+          "wanted": 1
+        }
+      ],
+      "native_order": {
+        "charged": 13971,
+        "lines": [
+          {
+            "how_many": 1,
+            "id": "p-150ab7d1f288",
+            "variant": null
+          },
+          {
+            "how_many": 1,
+            "id": "p-eb4d46dfb609",
+            "variant": null
+          },
+          {
+            "how_many": 1,
+            "id": "p-97eb98e713a9",
+            "variant": null
+          },
+          {
+            "how_many": 1,
+            "id": "p-63e6427d5c1c",
+            "variant": null
+          }
+        ],
+        "step": 93,
+        "via": "submit_purchase"
+      },
+      "native_parts": [
+        "several lines",
+        "request_not_met",
+        "correct"
+      ],
+      "native_suffix": [
+        {
+          "args": {
+            "KindType": "commit"
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "requested": [
+        1,
+        1,
+        1
+      ],
+      "snapshot": {
+        "faults": [
+          "keep one listing for sweater or cardigan",
+          "too many units for the request",
+          "more listings than requested"
+        ],
+        "fixes": [],
+        "goals": [
+          "sweater or cardigan",
+          "sweater or cardigan",
+          "sweatshirt or hoodie",
+          "mary janes"
+        ],
+        "held": {
+          "p-150ab7d1f288": 1,
+          "p-63e6427d5c1c": 1,
+          "p-97eb98e713a9": 1,
+          "p-eb4d46dfb609": 1
+        },
+        "issues": [
+          [
+            [
+              "p-150ab7d1f288",
+              "p-63e6427d5c1c"
+            ],
+            1,
+            "keep one listing for sweater or cardigan"
+          ],
+          [
+            [
+              "p-150ab7d1f288",
+              "p-63e6427d5c1c",
+              "p-eb4d46dfb609",
+              "p-97eb98e713a9"
+            ],
+            0,
+            "too many units for the request"
+          ],
+          [
+            [
+              "p-150ab7d1f288",
+              "p-63e6427d5c1c",
+              "p-eb4d46dfb609",
+              "p-97eb98e713a9"
+            ],
+            0,
+            "more listings than requested"
+          ]
+        ],
+        "labels": {
+          "p-150ab7d1f288": "Women's Sweaters and Cardigans",
+          "p-63e6427d5c1c": "Women's Sweaters and Cardigans",
+          "p-97eb98e713a9": "Mary Janes",
+          "p-eb4d46dfb609": "Sweatshirts and Hoodies"
+        },
+        "owner": {
+          "p-150ab7d1f288": [
+            1
+          ],
+          "p-63e6427d5c1c": [
+            1
+          ],
+          "p-97eb98e713a9": [
+            4
+          ],
+          "p-eb4d46dfb609": [
+            3
+          ]
+        },
+        "requested": {
+          "1": 1,
+          "2": 0,
+          "3": 1,
+          "4": 1
+        },
+        "route": [
+          "buy_faults:9147"
+        ],
+        "signals": [
+          "same_goal_multiple_listings",
+          "total_listings_excess",
+          "total_units_excess"
+        ],
+        "step": 92
+      }
+    }
+  },
+  "totals": {
+    "correct": 110,
+    "declines": 8,
+    "failed": 47,
+    "orders": 167,
+    "replayed": 175,
+    "unjudged": 10
+  },
+  "vetoes": {
+    "any": {
+      "correct": 0,
+      "failed": 1,
+      "sole_signal": 0,
+      "unjudged": 0
+    },
+    "other_checkout_fault": {
+      "correct": 0,
+      "failed": 0,
+      "sole_signal": 0,
+      "unjudged": 0
+    },
+    "raise_quantity": {
+      "correct": 0,
+      "failed": 0,
+      "sole_signal": 0,
+      "unjudged": 0
+    },
+    "reduce_quantity": {
+      "correct": 0,
+      "failed": 0,
+      "sole_signal": 0,
+      "unjudged": 0
+    },
+    "remove_extra": {
+      "correct": 0,
+      "failed": 0,
+      "sole_signal": 0,
+      "unjudged": 0
+    },
+    "same_goal_multiple_listings": {
+      "correct": 0,
+      "failed": 1,
+      "sole_signal": 0,
+      "unjudged": 0
+    },
+    "total_listings_excess": {
+      "correct": 0,
+      "failed": 1,
+      "sole_signal": 0,
+      "unjudged": 0
+    },
+    "total_units_excess": {
+      "correct": 0,
+      "failed": 1,
+      "sole_signal": 0,
+      "unjudged": 0
+    },
+    "unconfirmed_change": {
+      "correct": 0,
+      "failed": 0,
+      "sole_signal": 0,
+      "unjudged": 0
+    },
+    "unrelated_product": {
+      "correct": 0,
+      "failed": 0,
+      "sole_signal": 0,
+      "unjudged": 0
+    }
+  }
+}

@@ -546,6 +546,21 @@ def _v21_list_cart(obj):
 
 
 def _v21_fix_counts(obj, wrong):
+    if not wrong or obj.finished or obj.__dict__.get('cart_pending'):
+        return []
+    mark = obj.repair_mark()
+    tried = obj.__dict__.setdefault('count_attempts', set())
+    if mark in tried:
+        return []
+    tried.add(mark)
+    obj.v8_repairing = True
+    try:
+        return _change_units(obj, wrong)
+    finally:
+        obj.v8_repairing = False
+
+
+def _change_units(obj, wrong):
     shape = _v21_list_cart(obj) if V21_QTY_LIST else None
     if not shape:
         return obj.fix_counts(wrong)
@@ -561,9 +576,9 @@ def _v21_fix_counts(obj, wrong):
         units = want.get(ident, obj.held_units(ident) or 0)
         if isinstance(units, int) and units > 0:
             lines[ident] = units
-    if set(want) - set(lines):
+    if any(want[i] for i in set(want) - set(lines)):
         return []
-    calls = obj.cart_calls(lines, [])
+    calls = obj.cart_calls(lines, [i for i in want if not want[i]])
     if not calls or len(calls) != 1 or obj.left() < 2:
         return []
     faults: list[str] = []
@@ -1204,7 +1219,7 @@ def _cart_after(cart, spec, rows, sets, args):
         elif isinstance(value, str) and value in rows:
             lines.append((value, loose_count))
     if whole:
-        return ({i: c for i, c in lines if c and c > 0}, [i for i, _ in lines], True, removal)
+        return ({i: c for i, c in dict(lines).items() if c and c > 0}, [i for i, _ in lines], True, removal)
     after = dict(cart)
     for ident, count in lines:
         have = after.get(ident, 0)
@@ -1221,34 +1236,62 @@ def _cart_after(cart, spec, rows, sets, args):
     return (after, [i for i, _ in lines], False, removal)
 
 
-def _receipt_read(seen, known, prices):
+def _receipt_read(seen, known, prices, prior=None):
+    groups = {}
+    row_key = r'(?:cart )?(?:row|line) (?:key|id)'
     flag, lines, failed, listed, stack = (False, {}, set(), False, [(seen, 0, False, '')])
     while stack:
         node, depth, inside, parent = stack.pop()
+        if re.search(RECEIPT_META, _words(parent)) or _words(parent) in ('echo', 'history', 'previous', 'summary'):
+            continue
         if isinstance(node, dict):
-            ids = [v for v in node.values() if isinstance(v, str) and v in known]
+            key = next((k for k in node if re.fullmatch(row_key, _words(k))), None)
+            ids = {v for k, v in node.items() if k != key and isinstance(v, str) and v in known and not re.search(RECEIPT_META, _words(k))}
+            if not ids and key and isinstance(node[key], str) and node[key] in known:
+                ids = {node[key]}
+                key = None
             bad = any((value and re.search(FAIL_KEY, str(key), re.I) or (value is False and re.search(SUCCESS_KEY, _words(key))) for key, value in node.items()))
             if not inside and (bad or list(node.values()) == [False]):
                 return None
             if bad:
                 failed |= set(ids)
-            nums = [(_words(k), c) for k, c in node.items() if isinstance(c, int) and (not isinstance(c, bool)) and (not re.search(RECEIPT_PRICE, _words(k))) and (not re.search(RECEIPT_META, _words(k)))]
-            if len(ids) == 1 and nums and (not re.search(RECEIPT_META, _words(parent))):
-                price = prices.get(ids[0])
+            nums = [(_words(k), c) for k, c in node.items() if k != key and _words(k) not in ("subtotal", "tax", "total price", "line total") and isinstance(c, int) and (not isinstance(c, bool)) and (not re.search(RECEIPT_PRICE, _words(k))) and (not re.search(RECEIPT_META, _words(k)))]
+            if len(ids) > 1 and nums:
+                for ident in ids:
+                    lines.setdefault(ident, []).append(None)
+            if len(ids) == 1 and nums:
+                ident = ids.pop()
+                price = prices.get(ident)
                 keep = [(k, c) for k, c in nums if re.search(RECEIPT_COUNT, k) or not (isinstance(price, (int, float)) and c in (price, round(price * 100)))]
                 if len(keep) > 1:
                     keep = [(k, c) for k, c in keep if re.search(RECEIPT_COUNT, k)]
-                lines.setdefault(ids[0], []).append(keep[0][1] if len(keep) == 1 else None)
+                units = keep[0][1] if len(keep) == 1 and keep[0][1] >= 0 else None
+                label = node.get(key)
+                groups.setdefault((ident, inside), []).append((label, units))
             flag = flag or any((value is True and re.search(SUCCESS_KEY, _words(key)) for key, value in node.items())) or any((not inside and isinstance(v, str) and re.fullmatch('\\s*(?:ok|okay|success|successful|succeeded|added|done|accepted|applied|updated)\\W*', v, re.I) for v in node.values()))
             kids, inner = (list(node.items()), inside)
         elif isinstance(node, list):
-            listed = True
-            kids, inner = ([(parent, v) for v in node], True)
+            listed += 1
+            kids, inner = ([(parent, v) for v in node], listed)
         else:
             continue
         if depth < 4:
             stack += [(v, depth + 1, inner, str(k)) for k, v in kids if isinstance(v, (dict, list))]
-    return (flag, lines, failed, listed)
+    for (ident, frame), rows in groups.items():
+        counts = [n for _, n in rows]
+        units = None
+        if None not in counts:
+            if len(rows) == 1:
+                units = counts[0]
+            elif frame and all(type(k) in (str, int) and k != '' for k, n in rows):
+                if len(dict(rows)) == len(set(rows)):
+                    units = sum(dict(rows).values())
+            elif len(set(counts)) == 1:
+                last = (prior or {}).get(ident)
+                if last in (counts[0], sum(counts)):
+                    units = last
+        lines.setdefault(ident, []).append(units)
+    return (flag, lines, failed, bool(listed))
 
 
 def _receipt(expect, prior, whole, seen, known, prices, view=False):
@@ -1261,22 +1304,22 @@ def _receipt(expect, prior, whole, seen, known, prices, view=False):
     if failed & set(expect):
         return ('refused', {})
     have = [i for i in expect if i in lines]
+    if len(have) < len(expect):
+        if view or isinstance(seen, dict) and any(v and _words(k) in ('partial', 'is partial', 'has more', 'next page', 'next cursor') for k, v in seen.items()):
+            return ('unknown', {})
     if not have:
         if any((expect[i] > 0 for i in expect)):
-            if lines or (view and listed):
-                return ('refused', {})
+            if lines:
+                return ('unknown', {})
             return ('taken', {}) if flag else ('unknown', {})
         return ('taken', {}) if listed or flag else ('unknown', {})
-    if whole and any((expect[i] > 0 and i not in lines for i in expect)):
+    if any((expect[i] > 0 and i not in lines for i in expect)):
         return ('unknown', {})
     stated = {}
     for i, found in lines.items():
-        if i in expect or whole:
-            if None in found or len(set(found)) != 1:
-                return ('unknown', {})
-            stated[i] = found[0]
-        elif view and None not in found and len(set(found)) == 1:
-            stated[i] = found[0]
+        if None in found or len(set(found)) != 1:
+            return ('unknown', {})
+        stated[i] = found[0]
     for i in expect:
         stated.setdefault(i, 0)
     if all((stated.get(i) == prior.get(i, 0) and expect[i] < prior.get(i, 0) for i in expect)):
@@ -1389,6 +1432,8 @@ def _v16_rescue(obj):
         if not V16_STRICT_RESCUE or obj.finished or obj.broke or obj.__dict__.get('v16_rescued'):
             return (False, '')
         if not obj.roles.get('cart') or not obj.roles.get('buy') or obj.roles.get('cart') not in obj.schemas:
+            return (False, '')
+        if obj.__dict__.get('cart_pending') or any(obj.order_check()) or obj.__dict__.get('count_attempts') and obj.__dict__.get('c0_faults'):
             return (False, '')
         plan = _v16_rescue_plan(obj)
         if not plan or len(plan) < len(obj.items):
@@ -5565,13 +5610,23 @@ class Cairn:
         return None
 
     def act(self, name: str, args: dict[str, Any]) -> dict[str, Any] | None:
+        if name == self.roles.get('cart'):
+            self.settle_pending()
+            pend = self.__dict__.get('cart_pending')
+            if pend and not self.cart_sets(name):
+                spec = self.schemas.get(name, {}).get('properties') or {}
+                _, ids, whole, remove = _cart_after({}, spec, self.rows, False, args)
+                if not whole and not remove and set(ids).intersection(pend):
+                    return None
         if self.is_buy(name, args) and (not self.is_refuse(name, args)):
-            if self.__dict__.get('order_hold') is not None and self.__dict__.get('order_hold') == _cart_sig(self):
+            if self.finished or self.__dict__.get('order_hold') == _cart_sig(self):
                 return None
             faults = self.buy_faults()
             if faults:
                 self.buy_repair(faults)
-                faults = [] if self.finished else self.buy_faults()
+                if self.finished or self.__dict__.get('order_hold') == _cart_sig(self):
+                    return None
+                faults = self.buy_faults()
             if faults:
                 self.__dict__['c0_faults'] = faults
                 self.__dict__['c0_blocks'] = int(self.__dict__.get('c0_blocks') or 0) + 1
@@ -5718,12 +5773,15 @@ class Cairn:
         became: dict[int, int] = {}
         for old, item in enumerate(self.items, 1):
             twin = next((m for m in merged if item.shelf.strip() and m.qty == item.qty and _words(m.shelf) == _words(item.shelf) and (not any((_words(a.split(':')[0]) == _words(b.split(':')[0]) and _words(a.partition(':')[2]) != _words(b.partition(':')[2]) for a in m.musts for b in item.musts)))), None)
+            if twin and _words(twin.name) != _words(item.name) and all(_words(g.name) in _words(self.request) for g in (item, twin)):
+                twin = None
             if twin is None:
                 merged.append(item)
                 became[old] = len(merged)
             else:
                 became[old] = merged.index(twin) + 1
                 twin.musts += [m for m in item.musts if m not in twin.musts]
+        self.item_sources = became
         self.items = merged
         if not self.items:
             self.items = [Item('the requested product', '', 1, [])]
@@ -8623,25 +8681,15 @@ class Cairn:
         return "lines by Cairn's record of the cart calls (listing: units): " + _dump(self.cart_lines)
 
     def held_units(self, ident: str) -> int:
-        if self.cart_view is not None and self.cart_seen_at >= self.cart_at:
-            stack: list[Any] = [self.cart_view]
-            while stack:
-                node = stack.pop()
-                if isinstance(node, dict):
-                    if ident in [v.strip() for v in node.values() if isinstance(v, str)]:
-                        counts = [_count(v) for k, v in node.items() if not isinstance(v, str) and _count(v) is not None and (re.search('\\b(?:qty|quantity|count|units?)\\b', _words(k)) or re.search(ITEM_AMOUNT_KEY, _words(k))) and (not re.search(MONEY_KEY, _words(k)))]
-                        if len(counts) == 1:
-                            return counts[0]
-                    stack += [v for v in node.values() if isinstance(v, (dict, list))]
-                elif isinstance(node, list):
-                    stack += node
-        return self.cart_lines.get(ident, 1)
+        self.settle_pending()
+        return self.cart_lines.get(ident, 0)
 
     def cart_ids(self) -> list[str]:
+        self.settle_pending()
+        ids = self.cart_lines
         if self.cart_view is not None and self.cart_seen_at >= self.cart_at:
-            text = _dump(self.cart_view)
-            return [i for i in self.rows if i in text]
-        return list(self.cart_lines)
+            ids = dict.fromkeys((*self.rows, *ids))
+        return [i for i in ids if self.cart_lines.get(i, 0) > 0]
 
     def record_of(self, ident: str) -> str:
         record = self.full.get(ident) or self.rows.get(ident)
@@ -8974,6 +9022,8 @@ class Cairn:
     def fill_short_cart(self) -> bool:
         cart = self.roles.get('cart') or ''
         bound = {n for pair in self.bound for n in pair}
+        if self.order_check()[0]:
+            return False
         for number in self.missing_items():
             item = self.items[number - 1]
             fits = [i for i in self.item_ids(number) if i in self.full and i not in self.cart_lines and self.buyable(i) and self.price_of(i) is not None and self.states_needs(i, number)]
@@ -9002,15 +9052,18 @@ class Cairn:
         after, written, whole, _ = _cart_after(prior, spec, self.rows, self.cart_sets(name), args)
         expect = {i: after.get(i, 0) for i in written}
         if whole:
-            expect.update({i: 0 for i in prior if i not in after})
+            expect.update({i: 0 for i in prior.keys() | self.__dict__.get('cart_pending', {}).keys() if i not in after})
         prices = {i: self.price_of(i) for i in set(expect) | set(prior)}
         short = self.__dict__.setdefault('cart_short', {})
         pend = self.__dict__.setdefault('cart_pending', {})
         verdict, stated = _receipt(expect, prior, whole, seen, self.rows, prices)
-        if verdict == 'taken' and (not stated) and any((i in short for i in expect)):
+        if verdict == 'taken' and not stated and any(i in short or i in pend and not whole and not self.cart_sets(name) for i in expect):
             verdict = 'unknown'
         view = self.roles.get('cart_view')
-        if verdict == 'unknown' and expect and look and view and (view in self.schemas) and (self.left() > self.tail() + 1):
+        refreshed = False
+        read = self.__dict__.get('v8_repairing') and self.__dict__.get('v8_read')
+        if verdict == 'unknown' and expect and look and not read and view in self.schemas and self.left() > self.tail() + 1:
+            refreshed = self.v8_read = True
             faults: list[str] = []
             out = self.act(view, _shape({}, self.schemas.get(view), 'args', faults)) if not faults else None
             if out is not None and _receipt_read(out.get('observation'), self.rows, prices) is not None:
@@ -9020,6 +9073,9 @@ class Cairn:
         tally = self.__dict__.setdefault('receipts', {})
         tally[verdict] = tally.get(verdict, 0) + 1
         if verdict == 'taken':
+            changed = {i: n for i, n in stated.items() if i not in expect and n != prior.get(i, 0)}
+            if changed:
+                self.note_stated(changed, False)
             for i in expect:
                 pend.pop(i, None)
                 if i in stated:
@@ -9038,6 +9094,8 @@ class Cairn:
         if verdict == 'unknown':
             for i, units in expect.items():
                 pend[i] = (self.step, units)
+            if refreshed and hasattr(self, 'repair_mark'):
+                self.__dict__.setdefault('pending_reads', set()).add(self.repair_mark())
         return False
 
     def note_stated(self, stated: dict[str, int], whole: bool) -> None:
@@ -9054,17 +9112,24 @@ class Cairn:
                 self.cart_lines.pop(ident, None)
 
     def settle_pending(self) -> None:
-        pend = self.__dict__.get('cart_pending') or {}
-        if not pend or self.cart_view is None or self.cart_seen_at < self.cart_at or any((self.cart_seen_at <= at for at, _ in pend.values())):
+        at = self.cart_seen_at
+        if self.cart_view is None or at < self.cart_at or at <= self.__dict__.get('view_applied', -2):
             return
-        got = _receipt_read(self.cart_view, self.rows, {})
-        if got is None or not (got[1] or got[3]):
+        self.view_applied = at
+        pend = self.__dict__.setdefault('cart_pending', {})
+        prior = {i: n for i, n in self.cart_lines.items() if i not in pend}
+        prices = {i: self.price_of(i) for i in prior.keys() | pend.keys()}
+        got = _receipt_read(self.cart_view, self.rows, prices, prior)
+        if got is None:
             return
-        shown = _dump(self.cart_view)
-        for ident in list(pend):
-            units = self.held_units(ident) if ident in shown else 0
-            if units and units > 0:
-                self.cart_lines[ident] = units
+        for ident, counts in got[1].items():
+            if ident in got[2] or ident in pend and at <= pend[ident][0]:
+                continue
+            if None in counts or len(set(counts)) != 1:
+                pend.setdefault(ident, (at, None))
+                continue
+            if counts[0]:
+                self.cart_lines[ident] = counts[0]
             else:
                 self.cart_lines.pop(ident, None)
             pend.pop(ident, None)
@@ -9079,10 +9144,9 @@ class Cairn:
         pend = self.__dict__.get('cart_pending') or {}
         if pend:
             out.append('the store did not confirm an earlier cart change (' + ', '.join(sorted(pend)) + ')' + (f": read the cart with {self.roles.get('cart_view')} first" if self.roles.get('cart_view') in self.schemas else ''))
-        try:
-            out += [f'{i} is held at {have} units where {want} are asked' for i, have, want in self.count_fixes()]
-        except Exception:
-            pass
+        issues, fixes = self.order_check()
+        out += [reason for _, _, reason in issues]
+        out += [f'{i} is held at {have} units where {want} are asked' for i, have, want in fixes]
         cat = self.category_key()
         for ident in self.cart_ids():
             if (self.held_units(ident) or 0) <= 0:
@@ -9104,31 +9168,28 @@ class Cairn:
             out.append('the shopper has not approved the order for the cart as it is now')
         return out
 
+    def repair_mark(self):
+        return (_cart_sig(self), tuple(sorted((i, v) for i, (_, v) in (self.__dict__.get('cart_pending') or {}).items())), self.budget, tuple((g.name, g.qty) for g in self.items), tuple(self.needs_now()))
+
     def buy_repair(self, faults: list[str]) -> None:
         cart, view = (self.roles.get('cart') or '', self.roles.get('cart_view'))
         pend = self.__dict__.get('cart_pending') or {}
         if pend and view and view in self.schemas and self.left() > self.tail() + 1:
+            mark = self.repair_mark()
+            seen = self.__dict__.setdefault('pending_reads', set())
+            if mark in seen:
+                return
+            seen.add(mark)
+            self.v8_read = True
             bad: list[str] = []
             out = self.act(view, _shape({}, self.schemas.get(view), 'args', bad)) if not bad else None
             if out is not None and _receipt_read(out.get('observation'), self.rows, {}) is not None:
                 self.cart_view = out.get('observation')
                 self.cart_seen_at = self.step
                 self.settle_pending()
-        elif pend and cart in self.schemas and (self.cart_sets(cart) or _v21_list_cart(self)) and self.left() > self.tail() + 2:
-            calls = self.cart_calls({**{i: self.cart_lines[i] for i in self.cart_ids() if i in self.cart_lines}, **{i: u for i, (_, u) in pend.items() if u > 0}}, [i for i, (_, u) in pend.items() if u <= 0 and i in self.cart_lines])
-            for args in calls or []:
-                bad = []
-                args = _shape(args, self.schemas.get(cart), 'args', bad)
-                reply = self.act(cart, args) if not bad else None
-                if reply is None or self.finished or not self.cart_took(cart, args, reply.get('observation'), False):
-                    break
-                self.note_cart(cart, args)
-        if self.finished:
+        if self.finished or pend:
             return
-        try:
-            wrong = self.count_fixes()
-        except Exception:
-            wrong = []
+        wrong = self.count_fixes()
         if wrong and self.left() > self.tail() + 2:
             _v21_fix_counts(self, wrong)
 
@@ -9168,6 +9229,7 @@ class Cairn:
 
     def line_faults(self) -> list[str]:
         self.adopt_labels()
+        issues, fixes = self.order_check()
         cat_key = self.category_key()
         ids = [i for i in self.cart_ids() if (self.held_units(i) or 0) > 0]
         if not ids or not cat_key:
@@ -9182,18 +9244,18 @@ class Cairn:
             lines = [i for i in ids if n in owner[i]]
             if not lines:
                 faults.append(f'item {n} ({item.name}) has no line in the cart')
-            elif len([i for i in lines if owner[i] == [n]]) > 1:
+            elif any(goal == n and len(ids) > 1 for ids, goal, _ in issues):
                 faults.append(f"item {n} ({item.name}) has {len(lines)} lines ({', '.join(lines)}); keep one")
             for i in lines:
                 have = self.held_units(i)
-                if owner[i] == [n] and have != item.qty:
+                if owner[i] == [n] and have != item.qty and any(f[0] == i for f in fixes):
                     faults.append(f'{i} is held at {have} unit(s); item {n} ({item.name}) wants {item.qty}')
                 fuller = self.fuller_label(n, label[i]) or self.named_label(n, label[i])
                 if fuller:
                     faults.append(f'{i} is from {label[i]}, but the store has the label {fuller}, which names item {n} ({item.name}) in full: take the line from there')
         if len(known) == len(self.items):
             for i in ids:
-                if not owner[i]:
+                if not owner[i] and (any(i in ids for ids, _, _ in issues) or any(row[0] == i and row[2] == 0 for row in fixes)):
                     faults.append(f"{i} ({label[i] or 'unknown kind'}) is not a kind the shopper asked for: take it out")
         for i in ids:
             if self.sold_out(i):
@@ -9209,18 +9271,88 @@ class Cairn:
                     faults.append(f'the total is {total:g}, over the budget of {self.budget:g}')
         return faults
 
-    def count_fixes(self) -> list[tuple[str, int, int]]:
-        cat_key = self.category_key()
-        if not cat_key:
-            return []
-        out = []
-        for ident in self.cart_ids():
-            have = self.held_units(ident) or 0
-            owners = [n for n, item in enumerate(self.items, 1) if self.owns(item, str((self.rows.get(ident) or {}).get(cat_key) or ''))]
-            mine = [i for i in self.cart_ids() if (self.cart_lines.get(i, 1) or 0) > 0 and len(owners) == 1 and self.owns(self.items[owners[0] - 1], str((self.rows.get(i) or {}).get(cat_key) or ''))]
-            if have > 0 and len(owners) == 1 and (len(mine) == 1) and (have != self.items[owners[0] - 1].qty) and (not self.sold_out(ident)):
-                out.append((ident, have, self.items[owners[0] - 1].qty))
-        return out
+    def order_check(self):
+        fixes, issues = [], []
+        held = {i: self.held_units(i) for i in self.cart_ids() if (self.held_units(i) or 0) > 0}
+        if not held or not self.items:
+            return issues, fixes
+        goals = dict(enumerate(self.items, 1))
+        key = self.category_key()
+        labels = {i: str(self.rows.get(i, {}).get(key) or '') for i in held}
+        owner = {}
+        def same(n, m):
+            a, b = goals[n], goals[m]
+            return _words(a.name) == _words(b.name) and not (a.shelf and b.shelf and _words(a.shelf) != _words(b.shelf))
+        for i, label in labels.items():
+            direct = [n for n, g in goals.items() if _words(label) and _words(label) in (_words(g.name), _words(g.shelf))]
+            matches = direct or [n for n, item in goals.items() if self.owns(item, label)]
+            kind = _roots(label)
+            variants = [n for n, g in goals.items() if kind and kind < _roots(g.name) and _words(g.name) in _words(self.request)]
+            if len(variants) > 1:
+                facts = self.full.get(i) or self.rows.get(i) or {}
+                values = _roots(' '.join(str(v) for d in facts.values() if isinstance(d, dict) for v in d.values()))
+                described = [n for n in variants if _roots(goals[n].name) - kind <= values]
+                matches = described if len(described) == 1 else variants
+            if matches:
+                matches = [n for n in goals if n in matches or any(same(n, m) for m in matches)]
+                if len(matches) > 1:
+                    fields = {(_words(k), _words(v)) for d in (self.full.get(i) or self.rows.get(i) or {}).values() if isinstance(d, dict) for k, v in d.items()}
+                    def supports(n):
+                        wants = [(_words(k), _words(v)) for m, need in self.needs_now() if m == n for k, _, v in [need.partition(':')] if v]
+                        return bool(wants) and (all(w in fields for w in wants) or self.states_needs(i, n))
+                    exact = [n for n in matches if supports(n)]
+                    if len(exact) == 1 and all(any(m == n for m, _ in self.needs_now()) for n in matches):
+                        matches = exact
+                    elif all(same(n, matches[0]) and goals[n].musts == goals[matches[0]].musts and goals[n].told == goals[matches[0]].told for n in matches):
+                        matches = matches[:1]
+            owner[i] = matches
+        placed = {n: [i for i in held if owner[i] == [n]] for n in goals}
+        splits = 0
+        requested = {n: g.qty for n, g in goals.items()}
+        for n, item in goals.items():
+            peers = [m for m in goals if same(n, m) and goals[m].musts == item.musts and goals[m].told == item.told]
+            if n != peers[0]:
+                continue
+            merged = list(self.__dict__.get('item_sources', {}).values()).count(n)
+            if len(peers) > 1 or merged > 1:
+                for m in peers[1:]:
+                    requested[m] = 0
+                pattern = r'\b(?:buy|get|order|need|want|and|plus) (two|three|four|five|[1-9]\d?) (?:(?:units?|copies) of (?:the )?same |identical |matching )(?:[a-z]+ ){0,2}' + re.escape(_words(item.name)) + r's?\b'
+                found = re.findall(pattern, _words(self.request))
+                if len(set(found)) == 1 and all(goals[m].qty == 1 for m in peers):
+                    requested[n] = int(found[0]) if found[0].isdigit() else ('two','three','four','five').index(found[0]) + 2
+            lines = placed[n]
+            if len(lines) > 1:
+                if sum(held[i] for i in lines) == requested[n] and sum(q > 1 for q in requested.values()) == 1 and re.search(r'\byou (?:may|can) split [^.;!?]{0,40}across (?:different |multiple )?listings\b', self.request, re.I):
+                    splits += len(lines) - 1
+                    continue
+                issues.append((tuple(lines), n, 'keep one listing for ' + item.name))
+            elif lines:
+                i = lines[0]
+                if held[i] != requested[n] and not self.sold_out(i) and not any(n in m and len(m) > 1 for m in owner.values()):
+                    fixes.append((i, held[i], requested[n]))
+        total = sum(requested.values())
+        excess = sum(held.values()) - total
+        for i, units in held.items():
+            if owner[i]:
+                continue
+            known = {n for n, g in goals.items() if any(_words(r.get(key) or '') == _words(g.shelf or g.name) for r in self.rows.values())}
+            if labels[i] and len(known) == len(goals) and all(placed.values()) and excess > 0 and not any(len(m) > 1 for m in owner.values()):
+                fixes.append((i, units, 0))
+            elif labels[i] and len(known) == len(goals) and len(goals) > 1 and re.search(r'category|aisle|shelf', _words(key)):
+                issues.append(((i,), 0, 'unrelated product ' + i))
+            elif len(goals) == 1 and len(held) == 1 and units != total:
+                fixes.append((i, units, total))
+            elif units > 1 and excess > 0 and len(held) == len(goals) and all(q == 1 for q in requested.values()):
+                fixes.append((i, units, 1))
+        if excess > sum(have - want for _, have, want in fixes):
+            issues.append((tuple(held), 0, 'too many units for the request'))
+        if len(held) > sum(q > 0 for q in requested.values()) + splits and not any(w == 0 for _, _, w in fixes):
+            issues.append((tuple(held), 0, 'more listings than requested'))
+        return issues, [] if issues else fixes
+
+    def count_fixes(self):
+        return self.order_check()[1]
 
     def fix_counts(self, wrong: list[tuple[str, int, int]]) -> list[str]:
         name = self.roles.get('cart') or ''
@@ -9240,7 +9372,7 @@ class Cairn:
                 options = [str(o) for o in props[mode]['enum']]
                 off = next((o for o in options if re.search('remov|delet|drop|clear|take', o, re.I)), options[1])
                 on = next((o for o in options if o != off), options[0])
-                calls += [{target: ident, mode: off, count: have}, {target: ident, mode: on, count: want}]
+                calls.append({target: ident, mode: off if have > want else on, count: abs(have - want)})
             else:
                 return []
         if len(calls) + 3 > self.left():
@@ -11683,7 +11815,9 @@ class Cairn:
                 faults = self.buy_faults()
                 if faults:
                     self.buy_repair(faults)
-                    faults = [] if self.finished else self.buy_faults()
+                    if self.finished:
+                        return out
+                    faults = self.buy_faults()
                 if faults:
                     self.__dict__['c0_blocks'] = int(self.__dict__.get('c0_blocks') or 0) + 1
                     out.append((cid, 'Not run (no step used). Before any purchase: ' + '; '.join(faults[:4]) + '. Fix that, or end without a purchase if it cannot be fixed.\nCart now: ' + self.cart_text()))
@@ -13197,8 +13331,6 @@ class KmAsk:
     def model_room(self) -> float:
         return KM_TASK_SECONDS - KM_TIME_MARGIN - self.clock()
 
-    def cart_mark(self) -> str:
-        return _km_dump(sorted(self.cart_lines.items()))
 
     def tail(self) -> int:
         talk = any((p['when'] == 'order' and p['messages'] > 0 for p in self.process))
@@ -13630,14 +13762,6 @@ class KmAsk:
         pool = matched or list(groups.values())
         return sorted(pool, key=lambda ids: -len(ids))[:max(1, len(self.items))]
 
-    def single_target(self, tool: str | None) -> str | None:
-        schema = self.schemas.get(tool or '') or {}
-        props = schema.get('properties') or {}
-        texts = [k for k, v in props.items() if isinstance(v, dict) and 'string' in _km_kinds(v) and ('enum' not in v)]
-        target = next((k for k in schema.get('required') or [] if k in texts), None) or (texts[0] if len(texts) == 1 else None)
-        if not tool or not target or any((k != target for k in schema.get('required') or [])):
-            return None
-        return target
 
     def price_of(self, ident: str) -> float | None:
         value = (self.rows.get(ident) or {}).get(self.price_key) if self.price_key else None
@@ -13908,16 +14032,6 @@ class KmAsk:
         ranked = [(mean, key) for mean, key, distinct in kept if distinct * 10 >= most * 9]
         return min(ranked)[1] if ranked else None
 
-    def call_mark(self, name: str, args: dict[str, Any]) -> str:
-        props = (self.schemas.get(name) or {}).get('properties') or {}
-        kept: dict[str, Any] = {}
-        for key, value in sorted(args.items()):
-            spec = props.get(key) if isinstance(props.get(key), dict) else {}
-            first = value in (spec.get('minimum'), spec.get('default')) or (value == 1 and key == self.page_args.get(name) and spec.get('minimum') is None and spec.get('default') is None)
-            if isinstance(value, int) and not isinstance(value, bool) and first:
-                continue
-            kept[key] = ' '.join(value.lower().split()) if isinstance(value, str) else value
-        return name + _km_dump(kept)
 
     def note_read(self, name: str, args: dict[str, Any], seen: Any) -> None:
         if name in self.page_tools() or name in {self.roles.get(r) for r in ('ask', 'cart', 'cart_view', 'buy', 'refuse')}:
@@ -13927,12 +14041,6 @@ class KmAsk:
             self.read_calls[self.call_mark(name, args)] = seen
             self.read_args[self.call_mark(name, args)] = (name, dict(args))
 
-    def query_is_new(self, name: str, args: dict[str, Any]) -> bool:
-        mark = _km_dump({k: v for k, v in args.items() if isinstance(v, bool) or not isinstance(v, int)})
-        seen = self.page_queries.setdefault(name, set())
-        fresh = mark not in seen
-        seen.add(mark)
-        return fresh
 
     def widen(self) -> None:
         tool = self.roles.get('compare')
@@ -14602,23 +14710,6 @@ class KmAsk:
                 break
         return out
 
-    def home_label(self, number: int) -> str:
-        cat_key = self.category_key()
-        if not cat_key:
-            return ''
-        item = self.items[number - 1]
-        for pool in (self.full, self.rows):
-            counts: dict[str, int] = {}
-            for record in pool.values():
-                label = str(record.get(cat_key) or '')
-                if label and self.owns(item, label):
-                    counts[_km_words(label)] = counts.get(_km_words(label), 0) + 1
-            for name in (item.shelf, item.name):
-                if _km_words(name) in counts:
-                    return _km_words(name)
-            if counts:
-                return max(counts, key=lambda label: counts[label])
-        return ''
 
     def finish_ask(self, number: int, labels: list[str], shown: bool, batch: list[tuple[int, str, str]], told: list[str]) -> None:
         v16_before = (self.lane_found.get(number, 0), list(self.follow_up)) if V16_PLAN_ALTS else None
@@ -14857,10 +14948,6 @@ class KmAsk:
     def owns(self, item: KM_Item, label: str) -> bool:
         return bool(label) and item in self.items and (self.owner_of(label) == self.items.index(item) + 1 or _km_words(label) == _km_words(item.shelf or ''))
 
-    def records_of_item(self, number: int) -> int:
-        cat_key = self.category_key()
-        item = self.items[number - 1]
-        return sum((1 for record in self.full.values() if cat_key and self.owns(item, str(record.get(cat_key) or '')) and _km_fact_block(record)))
 
     def plan_lanes(self, count: int) -> dict[int, list[str]]:
         self.adopt_labels()
@@ -15211,24 +15298,6 @@ class KmAsk:
                 return False
         return True
 
-    def spoken(self, observation: Any) -> str:
-        if isinstance(observation, str):
-            return observation
-        found: list[str] = []
-
-        def walk(node: Any, depth: int) -> None:
-            if depth > 4:
-                return
-            if isinstance(node, str) and len(node.split()) >= 2:
-                found.append(node)
-            elif isinstance(node, dict):
-                for value in node.values():
-                    walk(value, depth + 1)
-            elif isinstance(node, list):
-                for value in node:
-                    walk(value, depth + 1)
-        walk(observation, 0)
-        return ' '.join(found)[:800] if found else _km_dump(observation)[:400]
 
     def loose_lines(self, observation: Any) -> list[str]:
         lines: list[str] = []
@@ -16087,16 +16156,9 @@ class KmAsk:
             text = text[:KM_OBS_LIMIT] + '...(cut)'
         return text
 
-    def compare_target(self) -> str | None:
-        schema = self.schemas.get(self.roles.get('compare') or '') or {}
-        props = schema.get('properties') or {}
-        target = next((k for k, v in props.items() if isinstance(v, dict) and 'array' in _km_kinds(v)), None)
-        if not target or any((k != target for k in schema.get('required') or [])):
-            return None
-        return target
 
 
-for _name in ('left', 'clock', 'rushed', 'msgs_free', 'page_tools', 'facts_tool', 'compare_facts', 'compare_bare', 'gate_due', 'labels', 'category_key', 'twins', 'records_in', 'note_view', 'note_facts', 'observe', 'needs_now', 'item_ids', 'page_read', 'not_maker_keys', 'sold_out', 'compare_room'):
+for _name in ('left', 'clock', 'rushed', 'msgs_free', 'page_tools', 'facts_tool', 'compare_facts', 'compare_bare', 'gate_due', 'labels', 'category_key', 'twins', 'records_in', 'note_view', 'note_facts', 'observe', 'needs_now', 'item_ids', 'page_read', 'not_maker_keys', 'sold_out', 'compare_room', 'cart_mark', 'single_target', 'call_mark', 'query_is_new', 'home_label', 'records_of_item', 'spoken', 'compare_target'):
     setattr(KmAsk, _name, Cairn.__dict__[_name])
 
 def agent_main(problem_data: dict[str, Any]) -> list[dict[str, Any]]:

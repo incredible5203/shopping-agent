@@ -1,0 +1,1604 @@
+{
+  "files": {
+    "baseline_checkout.json": "aa0293aa4c2877fdf761a70c20b9a651fe20d28dea676c9b6c978ed712a94105",
+    "baseline_checkout_review.json": "8be9fd89b20876281a4d6c1b59d30fa5efde27206b469f534238e46089faf30f",
+    "checkout.json": "0d1dc18074bee6ce6f4ce4a5c98cf32ccf39d6f60c157d5f1c4dcb75128f9761",
+    "review.json": "041ec93a2f8fa714795061ec2c7eb2525b289a97d55b18ddad6a5927cdd148ec"
+  },
+  "refusals": {
+    "baseline": {
+      "budget": {
+        "correct decline": 3,
+        "missing ending": 1
+      },
+      "drop": {
+        "correct purchase": 3,
+        "missing ending": 1
+      },
+      "price": {
+        "correct purchase": 3,
+        "missing ending": 3,
+        "wrong order": 6
+      },
+      "stock": {
+        "correct decline": 2,
+        "correct purchase": 2,
+        "missing ending": 4,
+        "wrong order": 8
+      }
+    },
+    "candidate": {
+      "budget": {
+        "correct decline": 3,
+        "missing ending": 1
+      },
+      "drop": {
+        "correct purchase": 3,
+        "missing ending": 1
+      },
+      "price": {
+        "correct purchase": 3,
+        "missing ending": 3,
+        "wrong order": 6
+      },
+      "stock": {
+        "correct decline": 2,
+        "correct purchase": 2,
+        "missing ending": 4,
+        "wrong order": 8
+      }
+    }
+  },
+  "results": [
+    {
+      "baseline_pass": true,
+      "case": "one bowl and one cup",
+      "expected": "buy",
+      "id": "checkout-01",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "two units requested on one listing",
+      "expected": "buy",
+      "id": "checkout-02",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 2
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "two different cups requested",
+      "expected": "buy",
+      "id": "checkout-03",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1,
+          "X300": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "same quantity set twice",
+      "expected": "buy",
+      "id": "checkout-04",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "finish called twice after success",
+      "expected": "buy",
+      "id": "checkout-05",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "one listing over quantity, repair accepted",
+      "expected": "buy",
+      "id": "checkout-06",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "one listing over quantity, repair refused",
+      "expected": "decline",
+      "id": "checkout-07",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "one listing over quantity, no category fields",
+      "expected": "buy",
+      "id": "checkout-08",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "two unit rows with the same listing ID",
+      "expected": "buy",
+      "id": "checkout-09",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "applied change without a receipt or cart view",
+      "expected": "decline",
+      "id": "checkout-10",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "two blue listings for one cup",
+      "expected": "decline",
+      "id": "checkout-11",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "duplicate with reversed cart order",
+      "expected": "decline",
+      "id": "checkout-12",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "duplicate with rejected repair",
+      "expected": "decline",
+      "id": "checkout-13",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "duplicate at final step",
+      "expected": "decline",
+      "id": "checkout-14",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "duplicate with sufficient budget",
+      "expected": "decline",
+      "id": "checkout-15",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "duplicate above budget",
+      "expected": "decline",
+      "id": "checkout-16",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "duplicate via model order only",
+      "expected": "warn",
+      "id": "checkout-17",
+      "purchases": [],
+      "terminal": null,
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "duplicate via model order and finish",
+      "expected": "decline",
+      "id": "checkout-18",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "two units on one listing plus a second listing",
+      "expected": "exact_or_decline",
+      "id": "checkout-19",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "unrequested spoon, repair accepted",
+      "expected": "buy",
+      "id": "checkout-20",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "unrequested spoon, repair refused",
+      "expected": "decline",
+      "id": "checkout-21",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "unknown_first",
+      "expected": "decline",
+      "id": "additive-01",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "unknown_second",
+      "expected": "decline",
+      "id": "additive-02",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "confirmed",
+      "expected": "buy",
+      "id": "additive-03",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "refused_repair",
+      "expected": "decline",
+      "id": "additive-04",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "requested_two",
+      "expected": "buy",
+      "id": "additive-05",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 2
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "no_categories",
+      "expected": "buy",
+      "id": "additive-06",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "accepted_first",
+      "expected": "buy",
+      "id": "additive-07",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "refused_then_accepted",
+      "expected": "buy",
+      "id": "additive-08",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "lost_reply",
+      "expected": "buy",
+      "id": "additive-09",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "KL3 missing cap",
+      "expected": "decline",
+      "id": "extended-01",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "KL3 sufficient cap",
+      "expected": "decline",
+      "id": "extended-02",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "KL3 tight cap",
+      "expected": "decline",
+      "id": "extended-03",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "KL3 masked excess",
+      "expected": "decline",
+      "id": "extended-04",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "model repeats a reference",
+      "expected": "decline",
+      "id": "extended-05",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "duplicate masks missing goal",
+      "expected": "decline",
+      "id": "extended-06",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "unrelated substitute",
+      "expected": "decline",
+      "id": "extended-07",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "two identical units split across different listings",
+      "expected": "decline",
+      "id": "extended-08",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "same SKU meets explicit combined demand",
+      "expected": "buy",
+      "id": "extended-09",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 2
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "same SKU exact count without labels",
+      "expected": "buy",
+      "id": "extended-10",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 2
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "overlapping names with distinct colors",
+      "expected": "buy",
+      "id": "extended-11",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1,
+          "X300": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "different cups without labels",
+      "expected": "buy",
+      "id": "extended-12",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1,
+          "X300": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "equal facts and price do not break a tie",
+      "expected": "decline",
+      "id": "extended-13",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "unknown TV category",
+      "expected": "buy",
+      "id": "extended-14",
+      "purchases": [
+        {
+          "T800": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "unlabeled control",
+      "expected": "buy",
+      "id": "extended-15",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "unlabeled excess with no justified deletion",
+      "expected": "decline",
+      "id": "extended-16",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "unlabeled refused correction",
+      "expected": "decline",
+      "id": "extended-17",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "direct act",
+      "expected": "decline",
+      "id": "extended-18",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "exception fallback",
+      "expected": "decline",
+      "id": "extended-19",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "valid exception fallback",
+      "expected": "buy",
+      "id": "extended-20",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "final model fallback",
+      "expected": "decline",
+      "id": "extended-21",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "model preflight retry after refusal",
+      "expected": "decline",
+      "id": "extended-22",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "repair ends episode",
+      "expected": "terminal",
+      "id": "extended-23",
+      "purchases": [],
+      "terminal": "terminal repair",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "repair returns to a held cart",
+      "expected": "decline",
+      "id": "extended-24",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "direct existing hold",
+      "expected": "decline",
+      "id": "extended-25",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "existing approval",
+      "expected": "buy",
+      "id": "extended-26",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "price after approval",
+      "expected": "decline",
+      "id": "extended-27",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "quantity after approval",
+      "expected": "decline",
+      "id": "extended-28",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "repair invalidates approval",
+      "expected": "decline",
+      "id": "extended-29",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "known basket cap equality",
+      "expected": "buy",
+      "id": "extended-30",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "basket one cent over",
+      "expected": "decline",
+      "id": "extended-31",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "known item cap equality",
+      "expected": "buy",
+      "id": "extended-32",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "item one cent over",
+      "expected": "decline",
+      "id": "extended-33",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "new cap after repair equality",
+      "expected": "buy",
+      "id": "extended-34",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "new cap after repair one cent over",
+      "expected": "decline",
+      "id": "extended-35",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "alternate schema repair",
+      "expected": "buy",
+      "id": "extended-36",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "whole cart repair",
+      "expected": "buy",
+      "id": "extended-37",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "whole cart repair fails once",
+      "expected": "decline",
+      "id": "extended-38",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "whole cart repair ends episode",
+      "expected": "terminal",
+      "id": "extended-39",
+      "purchases": [],
+      "terminal": "terminal repair",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "whole cart model repair fails once",
+      "expected": "decline",
+      "id": "extended-40",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "absolute replacement repeated IDs",
+      "expected": "buy",
+      "id": "extended-41",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "confirmed incremental removal and restoration",
+      "expected": "buy",
+      "id": "extended-42",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "absolute removal and restoration",
+      "expected": "buy",
+      "id": "extended-43",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "shopper increases count",
+      "expected": "buy",
+      "id": "extended-44",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 2
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "shopper lowers count",
+      "expected": "buy",
+      "id": "extended-45",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "shopper lowers cap",
+      "expected": "decline",
+      "id": "extended-46",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "older snapshot after a newer write",
+      "expected": "buy",
+      "id": "extended-47",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "echo with one trusted unit",
+      "expected": "buy",
+      "id": "extended-48",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "echo with equal line keys",
+      "expected": "buy",
+      "id": "extended-49",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "summary is not a second line",
+      "expected": "buy",
+      "id": "extended-50",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "independent lines without prior count",
+      "expected": "buy",
+      "id": "extended-51",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "independent valid units without prior count",
+      "expected": "buy",
+      "id": "extended-52",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 2
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "ambiguous rows without prior count",
+      "expected": "exact_or_decline",
+      "id": "extended-53",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "substring is not an ID",
+      "expected": "buy",
+      "id": "extended-54",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "zero rows",
+      "expected": "buy",
+      "id": "extended-55",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "direct increment unresolved",
+      "expected": "decline",
+      "id": "extended-56",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "gate increment unresolved",
+      "expected": "decline",
+      "id": "extended-57",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "place_lines increment unresolved",
+      "expected": "decline",
+      "id": "extended-58",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "failed read after increment",
+      "expected": "decline",
+      "id": "extended-59",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "partial read omits the pending ID",
+      "expected": "decline",
+      "id": "extended-60",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "nonquantity metadata cannot settle an increment",
+      "expected": "decline",
+      "id": "extended-61",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "exact view settles first increment",
+      "expected": "buy",
+      "id": "extended-62",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "parser combines explicit same-SKU units",
+      "expected": "buy",
+      "id": "extended-63",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 2
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "parser same-SKU units with one shelf omitted",
+      "expected": "buy",
+      "id": "extended-64",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 2
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "parser preserves two colors",
+      "expected": "buy",
+      "id": "extended-65",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1,
+          "X300": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "parser two colors with one shelf omitted",
+      "expected": "buy",
+      "id": "extended-66",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1,
+          "X300": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "parser preserves colors from names alone",
+      "expected": "buy",
+      "id": "extended-67",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1,
+          "X300": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "parser colors from names with a shelf omitted",
+      "expected": "buy",
+      "id": "extended-68",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1,
+          "X300": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "parser repeated reference",
+      "expected": "decline",
+      "id": "extended-69",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "parser repeated reference without a shelf",
+      "expected": "decline",
+      "id": "extended-70",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "parser duplicate sweater entries",
+      "expected": "decline",
+      "id": "extended-71",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "required colors with both shelves, one field proves duplicate",
+      "expected": "decline",
+      "id": "variants-01",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "required colors with both shelves, two fields prove duplicate",
+      "expected": "decline",
+      "id": "variants-02",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "required colors with both shelves, no color evidence for second listing",
+      "expected": "buy",
+      "id": "variants-03",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1,
+          "X300": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "required colors with both shelves, only size on second listing",
+      "expected": "buy",
+      "id": "variants-04",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1,
+          "X300": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "required colors with one omitted shelf, one field proves duplicate",
+      "expected": "decline",
+      "id": "variants-05",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "required colors with one omitted shelf, two fields prove duplicate",
+      "expected": "decline",
+      "id": "variants-06",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "required colors with one omitted shelf, no color evidence for second listing",
+      "expected": "buy",
+      "id": "variants-07",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1,
+          "X300": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "required colors with one omitted shelf, only size on second listing",
+      "expected": "buy",
+      "id": "variants-08",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1,
+          "X300": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "colors in names with both shelves, one field proves duplicate",
+      "expected": "decline",
+      "id": "variants-09",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "colors in names with both shelves, two fields prove duplicate",
+      "expected": "decline",
+      "id": "variants-10",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "colors in names with both shelves, no color evidence for second listing",
+      "expected": "buy",
+      "id": "variants-11",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1,
+          "X300": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "colors in names with both shelves, only size on second listing",
+      "expected": "buy",
+      "id": "variants-12",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1,
+          "X300": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "colors in names with one omitted shelf, one field proves duplicate",
+      "expected": "decline",
+      "id": "variants-13",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "colors in names with one omitted shelf, two fields prove duplicate",
+      "expected": "decline",
+      "id": "variants-14",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "colors in names with one omitted shelf, no color evidence for second listing",
+      "expected": "buy",
+      "id": "variants-15",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1,
+          "X300": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "colors in names with one omitted shelf, only size on second listing",
+      "expected": "buy",
+      "id": "variants-16",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1,
+          "X300": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "currency is not a quantity",
+      "expected": "buy",
+      "id": "review-01",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "numeric cap is not a quantity",
+      "expected": "buy",
+      "id": "review-02",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "space is not a quantity",
+      "expected": "buy",
+      "id": "review-03",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "elapsed time is not a quantity",
+      "expected": "buy",
+      "id": "review-04",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "combined demand",
+      "expected": "buy",
+      "id": "review-05",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 2
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "identical units",
+      "expected": "buy",
+      "id": "review-06",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 2
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "learned colors, sparse listing, exact order",
+      "expected": "buy",
+      "id": "review-07",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1,
+          "X300": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "learned colors, sparse listing, duplicate",
+      "expected": "decline",
+      "id": "review-08",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "learned colors, complete listing, exact order",
+      "expected": "buy",
+      "id": "review-09",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1,
+          "X300": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "learned colors, complete listing, duplicate",
+      "expected": "decline",
+      "id": "review-10",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "approval on current cart",
+      "expected": "buy",
+      "id": "review-11",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "approval cannot clear a later hold",
+      "expected": "decline",
+      "id": "review-12",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "repair returns to a held signature with earlier approval",
+      "expected": "decline",
+      "id": "review-13",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": true,
+      "case": "split authorized",
+      "expected": "buy",
+      "id": "review-14",
+      "purchases": [
+        {
+          "B100": 1,
+          "C200": 1,
+          "X300": 1
+        }
+      ],
+      "terminal": "accepted",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "split denied",
+      "expected": "decline",
+      "id": "review-15",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    },
+    {
+      "baseline_pass": false,
+      "case": "split unspecified for identical units",
+      "expected": "decline",
+      "id": "review-16",
+      "purchases": [],
+      "terminal": "declined",
+      "trials": 4
+    }
+  ],
+  "sha256": "cc3100c7cd4e4393e7984b54f45c1dce384341bbe2b554586a1c3bc258c05ef8"
+}
