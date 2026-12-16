@@ -60,6 +60,9 @@
 - **[Residual checkout failures](analysis/v8-residuals/README.md).** The 36 refusal
   trials include eight sold-item orders, six over-budget orders and nine missing
   endings. Paired playback separates what the agent saw from the replica's stock label.
+- **[Checkout recovery plan](update-plan-agent-v8-recovery-2026-12-16.md)** and
+  [review](analysis/v8-recovery-plan/README.md). The proposal covers post-refusal
+  stock, payable amounts, approval and remaining actions. No build or new paid run.
 - **Earlier drafts.** The v8 plan supersedes the [checkout proposal](update-plan-duplicate-purchase-2026-12-16.md).
   The [interview draft](update-plan-agent-v7-draft-2026-12-15.md), originally written for v7 and
   deferred to v8, remains a separate study with no version assigned. See

@@ -1,0 +1,251 @@
+{
+  "base": "4de23a3565886f2b45963efbd74c24bc1f89555f",
+  "bytes": 898028,
+  "evidence_revision": "edb41055e",
+  "headroom": 1971,
+  "helper_candidates": [
+    {
+      "body_bytes": 232,
+      "counterpart": "_codes",
+      "dependencies": {
+        "KM_FIT_CODE": "FIT_CODE"
+      },
+      "hypothetical_alias_bytes": 19,
+      "line": 12608,
+      "name": "_km_codes"
+    },
+    {
+      "body_bytes": 1522,
+      "counterpart": "_fit_marks",
+      "dependencies": {
+        "KM_FIT_CODE": "FIT_CODE",
+        "KM_PART_CODE": "PART_CODE",
+        "_km_codes": "_codes",
+        "_km_series_marks": "_series_marks"
+      },
+      "hypothetical_alias_bytes": 27,
+      "line": 12614,
+      "name": "_km_fit_marks"
+    },
+    {
+      "body_bytes": 165,
+      "counterpart": "_block_value",
+      "dependencies": {
+        "_km_plain": "_plain"
+      },
+      "hypothetical_alias_bytes": 31,
+      "line": 12646,
+      "name": "_km_block_value"
+    },
+    {
+      "body_bytes": 411,
+      "counterpart": "_pair",
+      "dependencies": {
+        "KM_FIELD_NAME": "FIELD_NAME",
+        "KM_LIST_BULLET": "LIST_BULLET"
+      },
+      "hypothetical_alias_bytes": 17,
+      "line": 12650,
+      "name": "_km_pair"
+    },
+    {
+      "body_bytes": 1127,
+      "counterpart": "_split_fields",
+      "dependencies": {
+        "KM_FIELD_NAME": "FIELD_NAME",
+        "KM_LIST_BULLET": "LIST_BULLET",
+        "_km_pair": "_pair"
+      },
+      "hypothetical_alias_bytes": 33,
+      "line": 12659,
+      "name": "_km_split_fields"
+    },
+    {
+      "body_bytes": 1888,
+      "counterpart": "_attr_block",
+      "dependencies": {
+        "KM_BLOCK_NAME": "BLOCK_NAME",
+        "KM_BLOCK_VALUE": "BLOCK_VALUE",
+        "KM_LIST_BULLET": "LIST_BULLET",
+        "_km_block_value": "_block_value",
+        "_km_pair": "_pair",
+        "_km_plain": "_plain"
+      },
+      "hypothetical_alias_bytes": 29,
+      "line": 12687,
+      "name": "_km_attr_block"
+    },
+    {
+      "body_bytes": 1055,
+      "counterpart": "_record_text",
+      "dependencies": {
+        "KM_FIELD_MARKS": "FIELD_MARKS",
+        "KM_FIELD_SHARE": "FIELD_SHARE",
+        "KM_ID_FIELD": "ID_FIELD",
+        "KM_PAIR_MARKS": "PAIR_MARKS",
+        "KM_PAIR_SHARE": "PAIR_SHARE",
+        "KM_RECORD_FIELDS": "RECORD_FIELDS",
+        "_km_attr_block": "_attr_block",
+        "_km_plain": "_plain",
+        "_km_split_fields": "_split_fields"
+      },
+      "hypothetical_alias_bytes": 31,
+      "line": 12724,
+      "name": "_km_record_text"
+    },
+    {
+      "body_bytes": 1399,
+      "counterpart": "_pairs_block",
+      "dependencies": {
+        "KM_BLOCK_NAME": "BLOCK_NAME",
+        "KM_BLOCK_VALUE": "BLOCK_VALUE",
+        "KM_PAIR_KEY": "PAIR_KEY",
+        "_km_pair": "_pair",
+        "_km_plain": "_plain"
+      },
+      "hypothetical_alias_bytes": 31,
+      "line": 12801,
+      "name": "_km_pairs_block"
+    }
+  ],
+  "matrix": {
+    "observed": {
+      "correct decline": 5,
+      "correct purchase": 8,
+      "missing ending": 9,
+      "wrong order": 14
+    },
+    "profiles": {
+      "both": {
+        "previously_correct_at_risk": [
+          "refusal-0-05-2"
+        ],
+        "projected_cells": {
+          "page=0, steps=10": {
+            "correct decline": 4,
+            "correct purchase": 5
+          },
+          "page=0, steps=2": {
+            "correct decline": 4,
+            "correct purchase": 1,
+            "lost purchase": 4
+          },
+          "page=1, steps=10": {
+            "correct decline": 4,
+            "correct purchase": 5
+          },
+          "page=1, steps=2": {
+            "correct decline": 4,
+            "correct purchase": 1,
+            "lost purchase": 4
+          }
+        },
+        "projected_total": {
+          "correct decline": 16,
+          "correct purchase": 12,
+          "lost purchase": 8
+        }
+      },
+      "original": {
+        "previously_correct_at_risk": [
+          "refusal-0-05-2",
+          "refusal-0-05-10"
+        ],
+        "projected_cells": {
+          "page=0, steps=10": {
+            "correct decline": 4,
+            "correct purchase": 1,
+            "lost purchase": 4
+          },
+          "page=0, steps=2": {
+            "correct decline": 4,
+            "correct purchase": 1,
+            "lost purchase": 4
+          },
+          "page=1, steps=10": {
+            "correct decline": 4,
+            "correct purchase": 5
+          },
+          "page=1, steps=2": {
+            "correct decline": 4,
+            "correct purchase": 1,
+            "lost purchase": 4
+          }
+        },
+        "projected_total": {
+          "correct decline": 16,
+          "correct purchase": 8,
+          "lost purchase": 12
+        }
+      },
+      "price_only": {
+        "previously_correct_at_risk": [
+          "refusal-0-05-2"
+        ],
+        "projected_cells": {
+          "page=0, steps=10": {
+            "correct decline": 4,
+            "correct purchase": 3,
+            "lost purchase": 2
+          },
+          "page=0, steps=2": {
+            "correct decline": 4,
+            "correct purchase": 1,
+            "lost purchase": 4
+          },
+          "page=1, steps=10": {
+            "correct decline": 4,
+            "correct purchase": 5
+          },
+          "page=1, steps=2": {
+            "correct decline": 4,
+            "correct purchase": 1,
+            "lost purchase": 4
+          }
+        },
+        "projected_total": {
+          "correct decline": 16,
+          "correct purchase": 10,
+          "lost purchase": 10
+        }
+      },
+      "stock_only": {
+        "previously_correct_at_risk": [
+          "refusal-0-05-2",
+          "refusal-0-05-10"
+        ],
+        "projected_cells": {
+          "page=0, steps=10": {
+            "correct decline": 4,
+            "correct purchase": 3,
+            "lost purchase": 2
+          },
+          "page=0, steps=2": {
+            "correct decline": 4,
+            "correct purchase": 1,
+            "lost purchase": 4
+          },
+          "page=1, steps=10": {
+            "correct decline": 4,
+            "correct purchase": 5
+          },
+          "page=1, steps=2": {
+            "correct decline": 4,
+            "correct purchase": 1,
+            "lost purchase": 4
+          }
+        },
+        "projected_total": {
+          "correct decline": 16,
+          "correct purchase": 10,
+          "lost purchase": 10
+        }
+      }
+    }
+  },
+  "projected_headroom": 9552,
+  "projected_savings": 7581,
+  "script_sha256": "ac14ca0fc8ca57229cf400d9183da9cac2f17cde43a3dcf043b1c08348ca6206",
+  "sha256": "65c01170c590a3d70f2c04b8f8af3c7b9e4cb08eeee2930ab81e2cb586e937c2",
+  "status": "Planning arithmetic only. No runtime equivalence or candidate score is claimed."
+}
