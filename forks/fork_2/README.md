@@ -34,9 +34,11 @@ missed product requirements.
 
 **Hold `97b8f55bf` for repairs.** The [preservation review](analysis/v22-plan/cart-evidence-preservation-review.md)
 found an over-limit dispatch, a lost affordable dispatch and missing
-eligible alternatives in local comparisons. The [confirmed plan](update-plan-agent-v22-cart-evidence-2026-12-16.md)
-retains the receipt and cache improvements, scopes price checks to the
-applicable lines and separates review visibility from purchase vetoes.
+eligible alternatives in local comparisons. The [final repair plan](update-plan-agent-v22-cart-evidence-2026-12-16.md)
+covers the first checkout, retries, changing limits, customer approval
+and updated alternatives. The [Codex impact analysis](../../notes/review-fork2-v22-cart-plan-codex-2026-12-16/impact-Codex.md)
+specifies the paired controls and adds the 46 immediate recordings to
+the two earlier reference sets. The next build must pass the offline checks.
 No new paid run, freeze or submission took place.
 
 ## Unpublished code: a `sasu_v8` copy (not used)
