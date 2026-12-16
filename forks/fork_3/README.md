@@ -57,6 +57,9 @@
 - **[v8 checkout repair](build-log-agent-v8-repair.md) · Hold continues.** The working
   candidate passed 30 review cases, 26 new controls and all 133 original checkout cases.
   Archived KL playback still yields 11/22. No additional inference, freeze or submission.
+- **[Residual checkout failures](analysis/v8-residuals/README.md).** The 36 refusal
+  trials include eight sold-item orders, six over-budget orders and nine missing
+  endings. Paired playback separates what the agent saw from the replica's stock label.
 - **Earlier drafts.** The v8 plan supersedes the [checkout proposal](update-plan-duplicate-purchase-2026-12-16.md).
   The [interview draft](update-plan-agent-v7-draft-2026-12-15.md), originally written for v7 and
   deferred to v8, remains a separate study with no version assigned. See

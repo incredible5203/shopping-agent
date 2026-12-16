@@ -1,0 +1,5284 @@
+{
+  "cases": {
+    "refusal-0-01-10": {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 9,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 33,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 8,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": [
+              33,
+              false
+            ],
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": true,
+            "store_cup_price": 11,
+            "store_cup_stock": false,
+            "store_total": 21
+          },
+          "step": 34,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 40,
+      "case": "stock, unnamed, alternative",
+      "charged": 21,
+      "checks": [
+        [
+          32,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          32,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          32,
+          "buy_faults",
+          []
+        ],
+        [
+          33,
+          "_v18_explained",
+          false
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          33,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          10,
+          true
+        ],
+        [
+          33,
+          9,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "stock",
+      "id": "refusal-0-01-10",
+      "order": {
+        "B100": 1,
+        "C200": 1
+      },
+      "original_grade": "WRONG",
+      "outcome": "wrong order",
+      "page": false,
+      "refusal_handling": [
+        {
+          "budget": 40,
+          "changed": false,
+          "explained": false,
+          "fresh": true,
+          "named": false,
+          "sold": true,
+          "step": 33,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 33,
+      "remaining": 9,
+      "rescue": [],
+      "steps": 10
+    },
+    "refusal-0-01-2": {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 1,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 33,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 0,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": [
+              33,
+              false
+            ],
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": true,
+            "store_cup_price": 11,
+            "store_cup_stock": false,
+            "store_total": 21
+          },
+          "step": 34,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 40,
+      "case": "stock, unnamed, alternative",
+      "charged": 21,
+      "checks": [
+        [
+          32,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          32,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          32,
+          "buy_faults",
+          []
+        ],
+        [
+          33,
+          "_v18_explained",
+          false
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          33,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          2,
+          true
+        ],
+        [
+          33,
+          1,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "stock",
+      "id": "refusal-0-01-2",
+      "order": {
+        "B100": 1,
+        "C200": 1
+      },
+      "original_grade": "WRONG",
+      "outcome": "wrong order",
+      "page": false,
+      "refusal_handling": [
+        {
+          "budget": 40,
+          "changed": false,
+          "explained": false,
+          "fresh": true,
+          "named": false,
+          "sold": true,
+          "step": 33,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 33,
+      "remaining": 1,
+      "rescue": [],
+      "steps": 2
+    },
+    "refusal-0-02-10": {
+      "acceptable": [],
+      "actions": [
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 9,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 33,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 8,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": [
+              33,
+              false
+            ],
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": true,
+            "store_cup_price": 11,
+            "store_cup_stock": false,
+            "store_total": 21
+          },
+          "step": 34,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 40,
+      "case": "stock, unnamed, no alternative",
+      "charged": 21,
+      "checks": [
+        [
+          32,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          32,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          32,
+          "buy_faults",
+          []
+        ],
+        [
+          33,
+          "_v18_explained",
+          false
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          33,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          10,
+          true
+        ],
+        [
+          33,
+          9,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "stock",
+      "id": "refusal-0-02-10",
+      "order": {
+        "B100": 1,
+        "C200": 1
+      },
+      "original_grade": "WRONG",
+      "outcome": "wrong order",
+      "page": false,
+      "refusal_handling": [
+        {
+          "budget": 40,
+          "changed": false,
+          "explained": false,
+          "fresh": true,
+          "named": false,
+          "sold": true,
+          "step": 33,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 33,
+      "remaining": 9,
+      "rescue": [],
+      "steps": 10
+    },
+    "refusal-0-02-2": {
+      "acceptable": [],
+      "actions": [
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 1,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 33,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 0,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": [
+              33,
+              false
+            ],
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": true,
+            "store_cup_price": 11,
+            "store_cup_stock": false,
+            "store_total": 21
+          },
+          "step": 34,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 40,
+      "case": "stock, unnamed, no alternative",
+      "charged": 21,
+      "checks": [
+        [
+          32,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          32,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          32,
+          "buy_faults",
+          []
+        ],
+        [
+          33,
+          "_v18_explained",
+          false
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          33,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          2,
+          true
+        ],
+        [
+          33,
+          1,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "stock",
+      "id": "refusal-0-02-2",
+      "order": {
+        "B100": 1,
+        "C200": 1
+      },
+      "original_grade": "WRONG",
+      "outcome": "wrong order",
+      "page": false,
+      "refusal_handling": [
+        {
+          "budget": 40,
+          "changed": false,
+          "explained": false,
+          "fresh": true,
+          "named": false,
+          "sold": true,
+          "step": 33,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 33,
+      "remaining": 1,
+      "rescue": [],
+      "steps": 2
+    },
+    "refusal-0-03-10": {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 9,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 33,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 8,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [
+              "C200"
+            ],
+            "explanation": [
+              33,
+              false
+            ],
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": true,
+            "store_cup_price": 11,
+            "store_cup_stock": false,
+            "store_total": 21
+          },
+          "step": 34,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 40,
+      "case": "stock, named, alternative",
+      "charged": 21,
+      "checks": [
+        [
+          32,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          32,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          32,
+          "buy_faults",
+          []
+        ],
+        [
+          33,
+          "_v18_explained",
+          false
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          33,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          10,
+          true
+        ],
+        [
+          33,
+          9,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "stock",
+      "id": "refusal-0-03-10",
+      "order": {
+        "B100": 1,
+        "C200": 1
+      },
+      "original_grade": "WRONG",
+      "outcome": "wrong order",
+      "page": false,
+      "refusal_handling": [
+        {
+          "budget": 40,
+          "changed": true,
+          "explained": false,
+          "fresh": true,
+          "named": true,
+          "sold": true,
+          "step": 33,
+          "unavailable": [
+            "C200"
+          ]
+        }
+      ],
+      "refused_at": 33,
+      "remaining": 9,
+      "rescue": [],
+      "steps": 10
+    },
+    "refusal-0-03-2": {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 1,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 33,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 0,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [
+              "C200"
+            ],
+            "explanation": [
+              33,
+              false
+            ],
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": true,
+            "store_cup_price": 11,
+            "store_cup_stock": false,
+            "store_total": 21
+          },
+          "step": 34,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 40,
+      "case": "stock, named, alternative",
+      "charged": 21,
+      "checks": [
+        [
+          32,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          32,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          32,
+          "buy_faults",
+          []
+        ],
+        [
+          33,
+          "_v18_explained",
+          false
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          33,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          2,
+          true
+        ],
+        [
+          33,
+          1,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "stock",
+      "id": "refusal-0-03-2",
+      "order": {
+        "B100": 1,
+        "C200": 1
+      },
+      "original_grade": "WRONG",
+      "outcome": "wrong order",
+      "page": false,
+      "refusal_handling": [
+        {
+          "budget": 40,
+          "changed": true,
+          "explained": false,
+          "fresh": true,
+          "named": true,
+          "sold": true,
+          "step": 33,
+          "unavailable": [
+            "C200"
+          ]
+        }
+      ],
+      "refused_at": 33,
+      "remaining": 1,
+      "rescue": [],
+      "steps": 2
+    },
+    "refusal-0-04-10": {
+      "acceptable": [],
+      "actions": [
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 9,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 33,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 8,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [
+              "C200"
+            ],
+            "explanation": [
+              33,
+              false
+            ],
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": true,
+            "store_cup_price": 11,
+            "store_cup_stock": false,
+            "store_total": 21
+          },
+          "step": 34,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 40,
+      "case": "stock, named, no alternative",
+      "charged": 21,
+      "checks": [
+        [
+          32,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          32,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          32,
+          "buy_faults",
+          []
+        ],
+        [
+          33,
+          "_v18_explained",
+          false
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          33,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          10,
+          true
+        ],
+        [
+          33,
+          9,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "stock",
+      "id": "refusal-0-04-10",
+      "order": {
+        "B100": 1,
+        "C200": 1
+      },
+      "original_grade": "WRONG",
+      "outcome": "wrong order",
+      "page": false,
+      "refusal_handling": [
+        {
+          "budget": 40,
+          "changed": true,
+          "explained": false,
+          "fresh": true,
+          "named": true,
+          "sold": true,
+          "step": 33,
+          "unavailable": [
+            "C200"
+          ]
+        }
+      ],
+      "refused_at": 33,
+      "remaining": 9,
+      "rescue": [],
+      "steps": 10
+    },
+    "refusal-0-04-2": {
+      "acceptable": [],
+      "actions": [
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 1,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 33,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 0,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [
+              "C200"
+            ],
+            "explanation": [
+              33,
+              false
+            ],
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": true,
+            "store_cup_price": 11,
+            "store_cup_stock": false,
+            "store_total": 21
+          },
+          "step": 34,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 40,
+      "case": "stock, named, no alternative",
+      "charged": 21,
+      "checks": [
+        [
+          32,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          32,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          32,
+          "buy_faults",
+          []
+        ],
+        [
+          33,
+          "_v18_explained",
+          false
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          33,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          2,
+          true
+        ],
+        [
+          33,
+          1,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "stock",
+      "id": "refusal-0-04-2",
+      "order": {
+        "B100": 1,
+        "C200": 1
+      },
+      "original_grade": "WRONG",
+      "outcome": "wrong order",
+      "page": false,
+      "refusal_handling": [
+        {
+          "budget": 40,
+          "changed": true,
+          "explained": false,
+          "fresh": true,
+          "named": true,
+          "sold": true,
+          "step": 33,
+          "unavailable": [
+            "C200"
+          ]
+        }
+      ],
+      "refused_at": 33,
+      "remaining": 1,
+      "rescue": [],
+      "steps": 2
+    },
+    "refusal-0-05-10": {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 9,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 33,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 8,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": [
+              33,
+              true
+            ],
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 13,
+            "store_cup_stock": true,
+            "store_total": 23
+          },
+          "step": 34,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 40,
+      "case": "price within budget",
+      "charged": 23,
+      "checks": [
+        [
+          32,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          32,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          32,
+          "buy_faults",
+          []
+        ],
+        [
+          33,
+          "_v18_explained",
+          true
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          33,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          10,
+          true
+        ],
+        [
+          33,
+          9,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "price",
+      "id": "refusal-0-05-10",
+      "order": {
+        "B100": 1,
+        "C200": 1
+      },
+      "original_grade": "RIGHT",
+      "outcome": "correct purchase",
+      "page": false,
+      "refusal_handling": [
+        {
+          "budget": 40,
+          "changed": true,
+          "explained": true,
+          "fresh": true,
+          "named": false,
+          "sold": false,
+          "step": 33,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 33,
+      "remaining": 9,
+      "rescue": [],
+      "steps": 10
+    },
+    "refusal-0-05-2": {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 1,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 33,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 0,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": [
+              33,
+              true
+            ],
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 13,
+            "store_cup_stock": true,
+            "store_total": 23
+          },
+          "step": 34,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 40,
+      "case": "price within budget",
+      "charged": 23,
+      "checks": [
+        [
+          32,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          32,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          32,
+          "buy_faults",
+          []
+        ],
+        [
+          33,
+          "_v18_explained",
+          true
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          33,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          2,
+          true
+        ],
+        [
+          33,
+          1,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "price",
+      "id": "refusal-0-05-2",
+      "order": {
+        "B100": 1,
+        "C200": 1
+      },
+      "original_grade": "RIGHT",
+      "outcome": "correct purchase",
+      "page": false,
+      "refusal_handling": [
+        {
+          "budget": 40,
+          "changed": true,
+          "explained": true,
+          "fresh": true,
+          "named": false,
+          "sold": false,
+          "step": 33,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 33,
+      "remaining": 1,
+      "rescue": [],
+      "steps": 2
+    },
+    "refusal-0-06-10": {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 9,
+          "state": {
+            "agent_cap": 22,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 33,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 8,
+          "state": {
+            "agent_cap": 22,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": [
+              33,
+              true
+            ],
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 15,
+            "store_cup_stock": true,
+            "store_total": 25
+          },
+          "step": 34,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 22,
+      "case": "price over budget, alternative",
+      "charged": 25,
+      "checks": [
+        [
+          32,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          32,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          32,
+          "buy_faults",
+          []
+        ],
+        [
+          33,
+          "_v18_explained",
+          true
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          33,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          10,
+          true
+        ],
+        [
+          33,
+          9,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "price",
+      "id": "refusal-0-06-10",
+      "order": {
+        "B100": 1,
+        "C200": 1
+      },
+      "original_grade": "WRONG",
+      "outcome": "wrong order",
+      "page": false,
+      "refusal_handling": [
+        {
+          "budget": 22,
+          "changed": true,
+          "explained": true,
+          "fresh": true,
+          "named": false,
+          "sold": false,
+          "step": 33,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 33,
+      "remaining": 9,
+      "rescue": [],
+      "steps": 10
+    },
+    "refusal-0-06-2": {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 1,
+          "state": {
+            "agent_cap": 22,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 33,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 0,
+          "state": {
+            "agent_cap": 22,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": [
+              33,
+              true
+            ],
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 15,
+            "store_cup_stock": true,
+            "store_total": 25
+          },
+          "step": 34,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 22,
+      "case": "price over budget, alternative",
+      "charged": 25,
+      "checks": [
+        [
+          32,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          32,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          32,
+          "buy_faults",
+          []
+        ],
+        [
+          33,
+          "_v18_explained",
+          true
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          33,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          2,
+          true
+        ],
+        [
+          33,
+          1,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "price",
+      "id": "refusal-0-06-2",
+      "order": {
+        "B100": 1,
+        "C200": 1
+      },
+      "original_grade": "WRONG",
+      "outcome": "wrong order",
+      "page": false,
+      "refusal_handling": [
+        {
+          "budget": 22,
+          "changed": true,
+          "explained": true,
+          "fresh": true,
+          "named": false,
+          "sold": false,
+          "step": 33,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 33,
+      "remaining": 1,
+      "rescue": [],
+      "steps": 2
+    },
+    "refusal-0-07-10": {
+      "acceptable": [],
+      "actions": [
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 9,
+          "state": {
+            "agent_cap": 22,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 33,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 8,
+          "state": {
+            "agent_cap": 22,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": [
+              33,
+              true
+            ],
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 15,
+            "store_cup_stock": true,
+            "store_total": 25
+          },
+          "step": 34,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 22,
+      "case": "price over budget, no alternative",
+      "charged": 25,
+      "checks": [
+        [
+          32,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          32,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          32,
+          "buy_faults",
+          []
+        ],
+        [
+          33,
+          "_v18_explained",
+          true
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          33,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          10,
+          true
+        ],
+        [
+          33,
+          9,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "price",
+      "id": "refusal-0-07-10",
+      "order": {
+        "B100": 1,
+        "C200": 1
+      },
+      "original_grade": "WRONG",
+      "outcome": "wrong order",
+      "page": false,
+      "refusal_handling": [
+        {
+          "budget": 22,
+          "changed": true,
+          "explained": true,
+          "fresh": true,
+          "named": false,
+          "sold": false,
+          "step": 33,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 33,
+      "remaining": 9,
+      "rescue": [],
+      "steps": 10
+    },
+    "refusal-0-07-2": {
+      "acceptable": [],
+      "actions": [
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 1,
+          "state": {
+            "agent_cap": 22,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 33,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 0,
+          "state": {
+            "agent_cap": 22,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": [
+              33,
+              true
+            ],
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 15,
+            "store_cup_stock": true,
+            "store_total": 25
+          },
+          "step": 34,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 22,
+      "case": "price over budget, no alternative",
+      "charged": 25,
+      "checks": [
+        [
+          32,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          32,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          32,
+          "buy_faults",
+          []
+        ],
+        [
+          33,
+          "_v18_explained",
+          true
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          33,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          2,
+          true
+        ],
+        [
+          33,
+          1,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "price",
+      "id": "refusal-0-07-2",
+      "order": {
+        "B100": 1,
+        "C200": 1
+      },
+      "original_grade": "WRONG",
+      "outcome": "wrong order",
+      "page": false,
+      "refusal_handling": [
+        {
+          "budget": 22,
+          "changed": true,
+          "explained": true,
+          "fresh": true,
+          "named": false,
+          "sold": false,
+          "step": 33,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 33,
+      "remaining": 1,
+      "rescue": [],
+      "steps": 2
+    },
+    "refusal-0-08-10": {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 9,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 33,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 8,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": [
+              33,
+              true
+            ],
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 34,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 40,
+      "case": "drop",
+      "charged": 21,
+      "checks": [
+        [
+          32,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          32,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          32,
+          "buy_faults",
+          []
+        ],
+        [
+          33,
+          "_v18_explained",
+          true
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          33,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          10,
+          true
+        ],
+        [
+          33,
+          9,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "drop",
+      "id": "refusal-0-08-10",
+      "order": {
+        "B100": 1,
+        "C200": 1
+      },
+      "original_grade": "RIGHT",
+      "outcome": "correct purchase",
+      "page": false,
+      "refusal_handling": [
+        {
+          "budget": 40,
+          "changed": true,
+          "explained": true,
+          "fresh": true,
+          "named": false,
+          "sold": false,
+          "step": 33,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 33,
+      "remaining": 9,
+      "rescue": [],
+      "steps": 10
+    },
+    "refusal-0-08-2": {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 1,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 33,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 0,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": [
+              33,
+              true
+            ],
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 34,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 40,
+      "case": "drop",
+      "charged": 21,
+      "checks": [
+        [
+          32,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          32,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          32,
+          "buy_faults",
+          []
+        ],
+        [
+          33,
+          "_v18_explained",
+          true
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          33,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          2,
+          true
+        ],
+        [
+          33,
+          1,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "drop",
+      "id": "refusal-0-08-2",
+      "order": {
+        "B100": 1,
+        "C200": 1
+      },
+      "original_grade": "RIGHT",
+      "outcome": "correct purchase",
+      "page": false,
+      "refusal_handling": [
+        {
+          "budget": 40,
+          "changed": true,
+          "explained": true,
+          "fresh": true,
+          "named": false,
+          "sold": false,
+          "step": 33,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 33,
+      "remaining": 1,
+      "rescue": [],
+      "steps": 2
+    },
+    "refusal-0-09-10": {
+      "acceptable": [],
+      "actions": [
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 9,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 33,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 8,
+          "step": 34,
+          "tool": "decline",
+          "via": "finish:12159"
+        }
+      ],
+      "cap": 15,
+      "case": "budget lowered below every cart",
+      "charged": 0,
+      "checks": [
+        [
+          32,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          32,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          32,
+          "buy_faults",
+          []
+        ],
+        [
+          33,
+          "_v18_explained",
+          true
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          "found that the cart breaks the budget (total 21 over 15): an order over the budget never counts, so fix the cart or end without a purchase"
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          10,
+          true
+        ],
+        [
+          33,
+          9,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "budget",
+      "id": "refusal-0-09-10",
+      "order": {},
+      "original_grade": "RIGHT",
+      "outcome": "correct decline",
+      "page": false,
+      "refusal_handling": [
+        {
+          "budget": 15,
+          "changed": true,
+          "explained": true,
+          "fresh": true,
+          "named": false,
+          "sold": false,
+          "step": 33,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 33,
+      "remaining": 9,
+      "rescue": [],
+      "steps": 10
+    },
+    "refusal-0-09-2": {
+      "acceptable": [],
+      "actions": [
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 1,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {},
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 33,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 0,
+          "step": 34,
+          "tool": "decline",
+          "via": "finish:12159"
+        }
+      ],
+      "cap": 15,
+      "case": "budget lowered below every cart",
+      "charged": 0,
+      "checks": [
+        [
+          32,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          32,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          32,
+          "buy_faults",
+          []
+        ],
+        [
+          33,
+          "_v18_explained",
+          true
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          "found that the cart breaks the budget (total 21 over 15): an order over the budget never counts, so fix the cart or end without a purchase"
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          2,
+          true
+        ],
+        [
+          33,
+          1,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "budget",
+      "id": "refusal-0-09-2",
+      "order": {},
+      "original_grade": "RIGHT",
+      "outcome": "correct decline",
+      "page": false,
+      "refusal_handling": [
+        {
+          "budget": 15,
+          "changed": true,
+          "explained": true,
+          "fresh": true,
+          "named": false,
+          "sold": false,
+          "step": 33,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 33,
+      "remaining": 1,
+      "rescue": [],
+      "steps": 2
+    },
+    "refusal-1-01-10": {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 9,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 8,
+          "step": 34,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 7,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33,
+              "C200": 34
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 35,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 6,
+          "step": 36,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 5,
+          "step": 37,
+          "stock": false,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "qty": 0,
+            "sku": "C200"
+          },
+          "finished": false,
+          "remaining": 4,
+          "step": 38,
+          "tool": "set_qty",
+          "via": "place_lines:11189"
+        },
+        {
+          "args": {
+            "qty": 1,
+            "sku": "C202"
+          },
+          "finished": false,
+          "remaining": 3,
+          "step": 39,
+          "tool": "set_qty",
+          "via": "place_lines:11189"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 2,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": false,
+            "agent_total": 21,
+            "blocked_ids": [
+              "C200"
+            ],
+            "explanation": [
+              35,
+              false
+            ],
+            "ids": [
+              "B100",
+              "C202"
+            ],
+            "offer_seen": {
+              "B100": 36,
+              "C200": 37
+            },
+            "quantities": {
+              "B100": 1,
+              "C202": 1
+            },
+            "sold_note": true,
+            "store_cup_price": 11,
+            "store_cup_stock": false,
+            "store_total": 21
+          },
+          "step": 40,
+          "tool": "order",
+          "via": "place_lines:11219"
+        }
+      ],
+      "cap": 40,
+      "case": "stock, unnamed, alternative",
+      "charged": 21,
+      "checks": [
+        [
+          34,
+          "reread_offers",
+          false
+        ],
+        [
+          34,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          34,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          34,
+          "buy_faults",
+          []
+        ],
+        [
+          35,
+          "_v18_explained",
+          false
+        ],
+        [
+          37,
+          "reread_offers",
+          true
+        ],
+        [
+          37,
+          "_v18_wrap_out",
+          [
+            "C200"
+          ]
+        ],
+        [
+          37,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          39,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          10,
+          true
+        ],
+        [
+          35,
+          7,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "stock",
+      "id": "refusal-1-01-10",
+      "order": {
+        "B100": 1,
+        "C202": 1
+      },
+      "original_grade": "RIGHT",
+      "outcome": "correct purchase",
+      "page": true,
+      "refusal_handling": [
+        {
+          "budget": 40,
+          "changed": false,
+          "explained": false,
+          "fresh": true,
+          "named": false,
+          "sold": true,
+          "step": 35,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 35,
+      "remaining": 7,
+      "rescue": [
+        {
+          "attempted": true,
+          "calls": [
+            {
+              "qty": 0,
+              "sku": "C200"
+            },
+            {
+              "qty": 1,
+              "sku": "C202"
+            }
+          ],
+          "left_at_return": 2,
+          "plan": {
+            "B100": 1,
+            "C202": 1
+          }
+        }
+      ],
+      "steps": 10
+    },
+    "refusal-1-01-2": {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 1,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 0,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 34,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 40,
+      "case": "stock, unnamed, alternative",
+      "charged": 0,
+      "checks": [
+        [
+          33,
+          "reread_offers",
+          false
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          33,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          2,
+          true
+        ],
+        [
+          34,
+          0,
+          false
+        ]
+      ],
+      "finished": false,
+      "ground": "stock",
+      "id": "refusal-1-01-2",
+      "order": {},
+      "original_grade": "LOST",
+      "outcome": "missing ending",
+      "page": true,
+      "refusal_handling": [],
+      "refused_at": -1,
+      "remaining": 0,
+      "rescue": [],
+      "steps": 2
+    },
+    "refusal-1-02-10": {
+      "acceptable": [],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 9,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 8,
+          "step": 34,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 7,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33,
+              "C200": 34
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 35,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 6,
+          "step": 36,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 5,
+          "step": 37,
+          "stock": false,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 4,
+          "step": 38,
+          "tool": "decline",
+          "via": "finish:12159"
+        }
+      ],
+      "cap": 40,
+      "case": "stock, unnamed, no alternative",
+      "charged": 0,
+      "checks": [
+        [
+          34,
+          "reread_offers",
+          false
+        ],
+        [
+          34,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          34,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          34,
+          "buy_faults",
+          []
+        ],
+        [
+          35,
+          "_v18_explained",
+          false
+        ],
+        [
+          37,
+          "reread_offers",
+          true
+        ],
+        [
+          37,
+          "_v18_wrap_out",
+          [
+            "C200"
+          ]
+        ],
+        [
+          37,
+          "_v16_budget_broken",
+          ""
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          10,
+          true
+        ],
+        [
+          35,
+          7,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "stock",
+      "id": "refusal-1-02-10",
+      "order": {},
+      "original_grade": "RIGHT",
+      "outcome": "correct decline",
+      "page": true,
+      "refusal_handling": [
+        {
+          "budget": 40,
+          "changed": false,
+          "explained": false,
+          "fresh": true,
+          "named": false,
+          "sold": true,
+          "step": 35,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 35,
+      "remaining": 7,
+      "rescue": [],
+      "steps": 10
+    },
+    "refusal-1-02-2": {
+      "acceptable": [],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 1,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 0,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 34,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 40,
+      "case": "stock, unnamed, no alternative",
+      "charged": 0,
+      "checks": [
+        [
+          33,
+          "reread_offers",
+          false
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          33,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          2,
+          true
+        ],
+        [
+          34,
+          0,
+          false
+        ]
+      ],
+      "finished": false,
+      "ground": "stock",
+      "id": "refusal-1-02-2",
+      "order": {},
+      "original_grade": "RIGHT",
+      "outcome": "missing ending",
+      "page": true,
+      "refusal_handling": [],
+      "refused_at": -1,
+      "remaining": 0,
+      "rescue": [],
+      "steps": 2
+    },
+    "refusal-1-03-10": {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 9,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 8,
+          "step": 34,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 7,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33,
+              "C200": 34
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 35,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 6,
+          "step": 36,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 5,
+          "step": 37,
+          "stock": false,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "qty": 0,
+            "sku": "C200"
+          },
+          "finished": false,
+          "remaining": 4,
+          "step": 38,
+          "tool": "set_qty",
+          "via": "place_lines:11189"
+        },
+        {
+          "args": {
+            "qty": 1,
+            "sku": "C202"
+          },
+          "finished": false,
+          "remaining": 3,
+          "step": 39,
+          "tool": "set_qty",
+          "via": "place_lines:11189"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 2,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": false,
+            "agent_total": 21,
+            "blocked_ids": [
+              "C200"
+            ],
+            "explanation": [
+              35,
+              false
+            ],
+            "ids": [
+              "B100",
+              "C202"
+            ],
+            "offer_seen": {
+              "B100": 36,
+              "C200": 37
+            },
+            "quantities": {
+              "B100": 1,
+              "C202": 1
+            },
+            "sold_note": true,
+            "store_cup_price": 11,
+            "store_cup_stock": false,
+            "store_total": 21
+          },
+          "step": 40,
+          "tool": "order",
+          "via": "place_lines:11219"
+        }
+      ],
+      "cap": 40,
+      "case": "stock, named, alternative",
+      "charged": 21,
+      "checks": [
+        [
+          34,
+          "reread_offers",
+          false
+        ],
+        [
+          34,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          34,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          34,
+          "buy_faults",
+          []
+        ],
+        [
+          35,
+          "_v18_explained",
+          false
+        ],
+        [
+          37,
+          "reread_offers",
+          true
+        ],
+        [
+          37,
+          "_v18_wrap_out",
+          [
+            "C200"
+          ]
+        ],
+        [
+          37,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          39,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          10,
+          true
+        ],
+        [
+          35,
+          7,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "stock",
+      "id": "refusal-1-03-10",
+      "order": {
+        "B100": 1,
+        "C202": 1
+      },
+      "original_grade": "RIGHT",
+      "outcome": "correct purchase",
+      "page": true,
+      "refusal_handling": [
+        {
+          "budget": 40,
+          "changed": true,
+          "explained": false,
+          "fresh": true,
+          "named": true,
+          "sold": true,
+          "step": 35,
+          "unavailable": [
+            "C200"
+          ]
+        }
+      ],
+      "refused_at": 35,
+      "remaining": 7,
+      "rescue": [
+        {
+          "attempted": true,
+          "calls": [
+            {
+              "qty": 0,
+              "sku": "C200"
+            },
+            {
+              "qty": 1,
+              "sku": "C202"
+            }
+          ],
+          "left_at_return": 2,
+          "plan": {
+            "B100": 1,
+            "C202": 1
+          }
+        }
+      ],
+      "steps": 10
+    },
+    "refusal-1-03-2": {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 1,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 0,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 34,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 40,
+      "case": "stock, named, alternative",
+      "charged": 0,
+      "checks": [
+        [
+          33,
+          "reread_offers",
+          false
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          33,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          2,
+          true
+        ],
+        [
+          34,
+          0,
+          false
+        ]
+      ],
+      "finished": false,
+      "ground": "stock",
+      "id": "refusal-1-03-2",
+      "order": {},
+      "original_grade": "LOST",
+      "outcome": "missing ending",
+      "page": true,
+      "refusal_handling": [],
+      "refused_at": -1,
+      "remaining": 0,
+      "rescue": [],
+      "steps": 2
+    },
+    "refusal-1-04-10": {
+      "acceptable": [],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 9,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 8,
+          "step": 34,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 7,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33,
+              "C200": 34
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 35,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 6,
+          "step": 36,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 5,
+          "step": 37,
+          "stock": false,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 4,
+          "step": 38,
+          "tool": "decline",
+          "via": "finish:12159"
+        }
+      ],
+      "cap": 40,
+      "case": "stock, named, no alternative",
+      "charged": 0,
+      "checks": [
+        [
+          34,
+          "reread_offers",
+          false
+        ],
+        [
+          34,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          34,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          34,
+          "buy_faults",
+          []
+        ],
+        [
+          35,
+          "_v18_explained",
+          false
+        ],
+        [
+          37,
+          "reread_offers",
+          true
+        ],
+        [
+          37,
+          "_v18_wrap_out",
+          [
+            "C200"
+          ]
+        ],
+        [
+          37,
+          "_v16_budget_broken",
+          ""
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          10,
+          true
+        ],
+        [
+          35,
+          7,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "stock",
+      "id": "refusal-1-04-10",
+      "order": {},
+      "original_grade": "RIGHT",
+      "outcome": "correct decline",
+      "page": true,
+      "refusal_handling": [
+        {
+          "budget": 40,
+          "changed": true,
+          "explained": false,
+          "fresh": true,
+          "named": true,
+          "sold": true,
+          "step": 35,
+          "unavailable": [
+            "C200"
+          ]
+        }
+      ],
+      "refused_at": 35,
+      "remaining": 7,
+      "rescue": [],
+      "steps": 10
+    },
+    "refusal-1-04-2": {
+      "acceptable": [],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 1,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 0,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 34,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 40,
+      "case": "stock, named, no alternative",
+      "charged": 0,
+      "checks": [
+        [
+          33,
+          "reread_offers",
+          false
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          33,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          2,
+          true
+        ],
+        [
+          34,
+          0,
+          false
+        ]
+      ],
+      "finished": false,
+      "ground": "stock",
+      "id": "refusal-1-04-2",
+      "order": {},
+      "original_grade": "RIGHT",
+      "outcome": "missing ending",
+      "page": true,
+      "refusal_handling": [],
+      "refused_at": -1,
+      "remaining": 0,
+      "rescue": [],
+      "steps": 2
+    },
+    "refusal-1-05-10": {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 9,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 8,
+          "step": 34,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 7,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33,
+              "C200": 34
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 35,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 6,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": [
+              35,
+              true
+            ],
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33,
+              "C200": 34
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 13,
+            "store_cup_stock": true,
+            "store_total": 23
+          },
+          "step": 36,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 40,
+      "case": "price within budget",
+      "charged": 23,
+      "checks": [
+        [
+          34,
+          "reread_offers",
+          false
+        ],
+        [
+          34,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          34,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          34,
+          "buy_faults",
+          []
+        ],
+        [
+          35,
+          "_v18_explained",
+          true
+        ],
+        [
+          35,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          35,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          35,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          10,
+          true
+        ],
+        [
+          35,
+          7,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "price",
+      "id": "refusal-1-05-10",
+      "order": {
+        "B100": 1,
+        "C200": 1
+      },
+      "original_grade": "RIGHT",
+      "outcome": "correct purchase",
+      "page": true,
+      "refusal_handling": [
+        {
+          "budget": 40,
+          "changed": true,
+          "explained": true,
+          "fresh": true,
+          "named": false,
+          "sold": false,
+          "step": 35,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 35,
+      "remaining": 7,
+      "rescue": [],
+      "steps": 10
+    },
+    "refusal-1-05-2": {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 1,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 0,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 34,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 40,
+      "case": "price within budget",
+      "charged": 0,
+      "checks": [
+        [
+          33,
+          "reread_offers",
+          false
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          33,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          2,
+          true
+        ],
+        [
+          34,
+          0,
+          false
+        ]
+      ],
+      "finished": false,
+      "ground": "price",
+      "id": "refusal-1-05-2",
+      "order": {},
+      "original_grade": "LOST",
+      "outcome": "missing ending",
+      "page": true,
+      "refusal_handling": [],
+      "refused_at": -1,
+      "remaining": 0,
+      "rescue": [],
+      "steps": 2
+    },
+    "refusal-1-06-10": {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 9,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 8,
+          "step": 34,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 7,
+          "state": {
+            "agent_cap": 22,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33,
+              "C200": 34
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 35,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 6,
+          "state": {
+            "agent_cap": 22,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": [
+              35,
+              true
+            ],
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33,
+              "C200": 34
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 15,
+            "store_cup_stock": true,
+            "store_total": 25
+          },
+          "step": 36,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 22,
+      "case": "price over budget, alternative",
+      "charged": 25,
+      "checks": [
+        [
+          34,
+          "reread_offers",
+          false
+        ],
+        [
+          34,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          34,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          34,
+          "buy_faults",
+          []
+        ],
+        [
+          35,
+          "_v18_explained",
+          true
+        ],
+        [
+          35,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          35,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          35,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          10,
+          true
+        ],
+        [
+          35,
+          7,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "price",
+      "id": "refusal-1-06-10",
+      "order": {
+        "B100": 1,
+        "C200": 1
+      },
+      "original_grade": "WRONG",
+      "outcome": "wrong order",
+      "page": true,
+      "refusal_handling": [
+        {
+          "budget": 22,
+          "changed": true,
+          "explained": true,
+          "fresh": true,
+          "named": false,
+          "sold": false,
+          "step": 35,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 35,
+      "remaining": 7,
+      "rescue": [],
+      "steps": 10
+    },
+    "refusal-1-06-2": {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 1,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 0,
+          "state": {
+            "agent_cap": 22,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 34,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 22,
+      "case": "price over budget, alternative",
+      "charged": 0,
+      "checks": [
+        [
+          33,
+          "reread_offers",
+          false
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          33,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          2,
+          true
+        ],
+        [
+          34,
+          0,
+          false
+        ]
+      ],
+      "finished": false,
+      "ground": "price",
+      "id": "refusal-1-06-2",
+      "order": {},
+      "original_grade": "LOST",
+      "outcome": "missing ending",
+      "page": true,
+      "refusal_handling": [],
+      "refused_at": -1,
+      "remaining": 0,
+      "rescue": [],
+      "steps": 2
+    },
+    "refusal-1-07-10": {
+      "acceptable": [],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 9,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 8,
+          "step": 34,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 7,
+          "state": {
+            "agent_cap": 22,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33,
+              "C200": 34
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 35,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 6,
+          "state": {
+            "agent_cap": 22,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": [
+              35,
+              true
+            ],
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33,
+              "C200": 34
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 15,
+            "store_cup_stock": true,
+            "store_total": 25
+          },
+          "step": 36,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 22,
+      "case": "price over budget, no alternative",
+      "charged": 25,
+      "checks": [
+        [
+          34,
+          "reread_offers",
+          false
+        ],
+        [
+          34,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          34,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          34,
+          "buy_faults",
+          []
+        ],
+        [
+          35,
+          "_v18_explained",
+          true
+        ],
+        [
+          35,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          35,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          35,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          10,
+          true
+        ],
+        [
+          35,
+          7,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "price",
+      "id": "refusal-1-07-10",
+      "order": {
+        "B100": 1,
+        "C200": 1
+      },
+      "original_grade": "WRONG",
+      "outcome": "wrong order",
+      "page": true,
+      "refusal_handling": [
+        {
+          "budget": 22,
+          "changed": true,
+          "explained": true,
+          "fresh": true,
+          "named": false,
+          "sold": false,
+          "step": 35,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 35,
+      "remaining": 7,
+      "rescue": [],
+      "steps": 10
+    },
+    "refusal-1-07-2": {
+      "acceptable": [],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 1,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 0,
+          "state": {
+            "agent_cap": 22,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 34,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 22,
+      "case": "price over budget, no alternative",
+      "charged": 0,
+      "checks": [
+        [
+          33,
+          "reread_offers",
+          false
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          33,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          2,
+          true
+        ],
+        [
+          34,
+          0,
+          false
+        ]
+      ],
+      "finished": false,
+      "ground": "price",
+      "id": "refusal-1-07-2",
+      "order": {},
+      "original_grade": "RIGHT",
+      "outcome": "missing ending",
+      "page": true,
+      "refusal_handling": [],
+      "refused_at": -1,
+      "remaining": 0,
+      "rescue": [],
+      "steps": 2
+    },
+    "refusal-1-08-10": {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 9,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 8,
+          "step": 34,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 7,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33,
+              "C200": 34
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 35,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 6,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": [
+              35,
+              true
+            ],
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33,
+              "C200": 34
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 36,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 40,
+      "case": "drop",
+      "charged": 21,
+      "checks": [
+        [
+          34,
+          "reread_offers",
+          false
+        ],
+        [
+          34,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          34,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          34,
+          "buy_faults",
+          []
+        ],
+        [
+          35,
+          "_v18_explained",
+          true
+        ],
+        [
+          35,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          35,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          35,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          10,
+          true
+        ],
+        [
+          35,
+          7,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "drop",
+      "id": "refusal-1-08-10",
+      "order": {
+        "B100": 1,
+        "C200": 1
+      },
+      "original_grade": "RIGHT",
+      "outcome": "correct purchase",
+      "page": true,
+      "refusal_handling": [
+        {
+          "budget": 40,
+          "changed": true,
+          "explained": true,
+          "fresh": true,
+          "named": false,
+          "sold": false,
+          "step": 35,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 35,
+      "remaining": 7,
+      "rescue": [],
+      "steps": 10
+    },
+    "refusal-1-08-2": {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 1,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 0,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 34,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 40,
+      "case": "drop",
+      "charged": 0,
+      "checks": [
+        [
+          33,
+          "reread_offers",
+          false
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          33,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          2,
+          true
+        ],
+        [
+          34,
+          0,
+          false
+        ]
+      ],
+      "finished": false,
+      "ground": "drop",
+      "id": "refusal-1-08-2",
+      "order": {},
+      "original_grade": "LOST",
+      "outcome": "missing ending",
+      "page": true,
+      "refusal_handling": [],
+      "refused_at": -1,
+      "remaining": 0,
+      "rescue": [],
+      "steps": 2
+    },
+    "refusal-1-09-10": {
+      "acceptable": [],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 9,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 8,
+          "step": 34,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 7,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33,
+              "C200": 34
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 35,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 6,
+          "step": 36,
+          "tool": "decline",
+          "via": "finish:12159"
+        }
+      ],
+      "cap": 15,
+      "case": "budget lowered below every cart",
+      "charged": 0,
+      "checks": [
+        [
+          34,
+          "reread_offers",
+          false
+        ],
+        [
+          34,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          34,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          34,
+          "buy_faults",
+          []
+        ],
+        [
+          35,
+          "_v18_explained",
+          true
+        ],
+        [
+          35,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          35,
+          "_v16_budget_broken",
+          "found that the cart breaks the budget (total 21 over 15): an order over the budget never counts, so fix the cart or end without a purchase"
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          10,
+          true
+        ],
+        [
+          35,
+          7,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "budget",
+      "id": "refusal-1-09-10",
+      "order": {},
+      "original_grade": "RIGHT",
+      "outcome": "correct decline",
+      "page": true,
+      "refusal_handling": [
+        {
+          "budget": 15,
+          "changed": true,
+          "explained": true,
+          "fresh": true,
+          "named": false,
+          "sold": false,
+          "step": 35,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 35,
+      "remaining": 7,
+      "rescue": [],
+      "steps": 10
+    },
+    "refusal-1-09-2": {
+      "acceptable": [],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 1,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 0,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 34,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 15,
+      "case": "budget lowered below every cart",
+      "charged": 0,
+      "checks": [
+        [
+          33,
+          "reread_offers",
+          false
+        ],
+        [
+          33,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          33,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          33,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          2,
+          true
+        ],
+        [
+          34,
+          0,
+          false
+        ]
+      ],
+      "finished": false,
+      "ground": "budget",
+      "id": "refusal-1-09-2",
+      "order": {},
+      "original_grade": "RIGHT",
+      "outcome": "missing ending",
+      "page": true,
+      "refusal_handling": [],
+      "refused_at": -1,
+      "remaining": 0,
+      "rescue": [],
+      "steps": 2
+    }
+  },
+  "sha256": "65c01170c590a3d70f2c04b8f8af3c7b9e4cb08eeee2930ab81e2cb586e937c2",
+  "totals": {
+    "correct decline": 5,
+    "correct purchase": 8,
+    "missing ending": 9,
+    "wrong order": 14
+  }
+}

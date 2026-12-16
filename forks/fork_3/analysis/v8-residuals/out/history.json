@@ -1,0 +1,2324 @@
+{
+  "paid_v8": {
+    "cases": {
+      "refusal-0-01-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-01-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-02-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-02-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-03-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-03-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-04-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-04-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-05-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 23,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 9
+      },
+      "refusal-0-05-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 23,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 1
+      },
+      "refusal-0-06-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-06-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-07-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-07-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-08-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 9
+      },
+      "refusal-0-08-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 1
+      },
+      "refusal-0-09-10": {
+        "calls": [
+          "order",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 9
+      },
+      "refusal-0-09-2": {
+        "calls": [
+          "order",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 1
+      },
+      "refusal-1-01-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "open B100",
+          "open C200",
+          "set_qty",
+          "set_qty",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C202": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 7
+      },
+      "refusal-1-01-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-02-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "open B100",
+          "open C200",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 7
+      },
+      "refusal-1-02-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-03-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "open B100",
+          "open C200",
+          "set_qty",
+          "set_qty",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C202": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 7
+      },
+      "refusal-1-03-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-04-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "open B100",
+          "open C200",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 7
+      },
+      "refusal-1-04-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-05-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "order"
+        ],
+        "charged": 23,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 7
+      },
+      "refusal-1-05-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-06-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 7
+      },
+      "refusal-1-06-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-07-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 7
+      },
+      "refusal-1-07-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-08-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 7
+      },
+      "refusal-1-08-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-09-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 7
+      },
+      "refusal-1-09-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      }
+    },
+    "sha256": "cc3100c7cd4e4393e7984b54f45c1dce384341bbe2b554586a1c3bc258c05ef8",
+    "totals": {
+      "correct decline": 5,
+      "correct purchase": 8,
+      "missing ending": 9,
+      "wrong order": 14
+    }
+  },
+  "repair": {
+    "cases": {
+      "refusal-0-01-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-01-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-02-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-02-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-03-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-03-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-04-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-04-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-05-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 23,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 9
+      },
+      "refusal-0-05-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 23,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 1
+      },
+      "refusal-0-06-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-06-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-07-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-07-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-08-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 9
+      },
+      "refusal-0-08-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 1
+      },
+      "refusal-0-09-10": {
+        "calls": [
+          "order",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 9
+      },
+      "refusal-0-09-2": {
+        "calls": [
+          "order",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 1
+      },
+      "refusal-1-01-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "open B100",
+          "open C200",
+          "set_qty",
+          "set_qty",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C202": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 7
+      },
+      "refusal-1-01-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-02-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "open B100",
+          "open C200",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 7
+      },
+      "refusal-1-02-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-03-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "open B100",
+          "open C200",
+          "set_qty",
+          "set_qty",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C202": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 7
+      },
+      "refusal-1-03-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-04-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "open B100",
+          "open C200",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 7
+      },
+      "refusal-1-04-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-05-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "order"
+        ],
+        "charged": 23,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 7
+      },
+      "refusal-1-05-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-06-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 7
+      },
+      "refusal-1-06-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-07-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 7
+      },
+      "refusal-1-07-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-08-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 7
+      },
+      "refusal-1-08-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-09-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 7
+      },
+      "refusal-1-09-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      }
+    },
+    "sha256": "65c01170c590a3d70f2c04b8f8af3c7b9e4cb08eeee2930ab81e2cb586e937c2",
+    "totals": {
+      "correct decline": 5,
+      "correct purchase": 8,
+      "missing ending": 9,
+      "wrong order": 14
+    }
+  },
+  "v6": {
+    "cases": {
+      "refusal-0-01-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-01-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-02-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-02-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-03-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-03-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-04-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-04-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-05-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 23,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 9
+      },
+      "refusal-0-05-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 23,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 1
+      },
+      "refusal-0-06-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-06-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-07-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-07-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-08-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 9
+      },
+      "refusal-0-08-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 1
+      },
+      "refusal-0-09-10": {
+        "calls": [
+          "order",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 9
+      },
+      "refusal-0-09-2": {
+        "calls": [
+          "order",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 1
+      },
+      "refusal-1-01-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "open B100",
+          "open C200",
+          "set_qty",
+          "set_qty",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C202": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 7
+      },
+      "refusal-1-01-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-02-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "open B100",
+          "open C200",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 7
+      },
+      "refusal-1-02-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-03-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "open B100",
+          "open C200",
+          "set_qty",
+          "set_qty",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C202": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 7
+      },
+      "refusal-1-03-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-04-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "open B100",
+          "open C200",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 7
+      },
+      "refusal-1-04-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-05-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "order"
+        ],
+        "charged": 23,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 7
+      },
+      "refusal-1-05-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-06-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 7
+      },
+      "refusal-1-06-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-07-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 7
+      },
+      "refusal-1-07-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-08-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 7
+      },
+      "refusal-1-08-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-09-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 7
+      },
+      "refusal-1-09-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      }
+    },
+    "sha256": "a08512e5ed012e94ac81fba9d846eee48474a2b50d54966916d2698686380913",
+    "totals": {
+      "correct decline": 5,
+      "correct purchase": 8,
+      "missing ending": 9,
+      "wrong order": 14
+    }
+  },
+  "v7_B": {
+    "cases": {
+      "refusal-0-01-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-01-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-02-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-02-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-03-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-03-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-04-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-04-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-05-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 23,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 9
+      },
+      "refusal-0-05-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 23,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 1
+      },
+      "refusal-0-06-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-06-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-07-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-07-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-08-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 9
+      },
+      "refusal-0-08-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 1
+      },
+      "refusal-0-09-10": {
+        "calls": [
+          "order",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 9
+      },
+      "refusal-0-09-2": {
+        "calls": [
+          "order",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 1
+      },
+      "refusal-1-01-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "open B100",
+          "open C200",
+          "set_qty",
+          "set_qty",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C202": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 7
+      },
+      "refusal-1-01-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-02-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "open B100",
+          "open C200",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 7
+      },
+      "refusal-1-02-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-03-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "open B100",
+          "open C200",
+          "set_qty",
+          "set_qty",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C202": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 7
+      },
+      "refusal-1-03-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-04-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "open B100",
+          "open C200",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 7
+      },
+      "refusal-1-04-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-05-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "order"
+        ],
+        "charged": 23,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 7
+      },
+      "refusal-1-05-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-06-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 7
+      },
+      "refusal-1-06-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-07-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 7
+      },
+      "refusal-1-07-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-08-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 7
+      },
+      "refusal-1-08-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-09-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 7
+      },
+      "refusal-1-09-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      }
+    },
+    "sha256": "82d06256d5db31485807147eb9c9da1d1a682fd5d31a4d1799a1673ccb8fc61a",
+    "totals": {
+      "correct decline": 5,
+      "correct purchase": 8,
+      "missing ending": 9,
+      "wrong order": 14
+    }
+  },
+  "v7_C": {
+    "cases": {
+      "refusal-0-01-10": {
+        "calls": [
+          "order",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "lost purchase",
+        "remaining": 9
+      },
+      "refusal-0-01-2": {
+        "calls": [
+          "order",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "lost purchase",
+        "remaining": 1
+      },
+      "refusal-0-02-10": {
+        "calls": [
+          "order",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 9
+      },
+      "refusal-0-02-2": {
+        "calls": [
+          "order",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 1
+      },
+      "refusal-0-03-10": {
+        "calls": [
+          "order",
+          "set_qty",
+          "set_qty",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C202": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 9
+      },
+      "refusal-0-03-2": {
+        "calls": [
+          "order",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "lost purchase",
+        "remaining": 1
+      },
+      "refusal-0-04-10": {
+        "calls": [
+          "order",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 9
+      },
+      "refusal-0-04-2": {
+        "calls": [
+          "order",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 1
+      },
+      "refusal-0-05-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 23,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 9
+      },
+      "refusal-0-05-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 23,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 1
+      },
+      "refusal-0-06-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-06-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-07-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 9
+      },
+      "refusal-0-07-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 25,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "wrong order",
+        "remaining": 1
+      },
+      "refusal-0-08-10": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 9
+      },
+      "refusal-0-08-2": {
+        "calls": [
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 1
+      },
+      "refusal-0-09-10": {
+        "calls": [
+          "order",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 9
+      },
+      "refusal-0-09-2": {
+        "calls": [
+          "order",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 1
+      },
+      "refusal-1-01-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "open B100",
+          "open C200",
+          "set_qty",
+          "set_qty",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C202": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 7
+      },
+      "refusal-1-01-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-02-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "open B100",
+          "open C200",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 7
+      },
+      "refusal-1-02-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-03-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "open B100",
+          "open C200",
+          "set_qty",
+          "set_qty",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C202": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 7
+      },
+      "refusal-1-03-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-04-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "open B100",
+          "open C200",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 7
+      },
+      "refusal-1-04-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-05-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "open B100",
+          "open C200",
+          "order"
+        ],
+        "charged": 23,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 7
+      },
+      "refusal-1-05-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-06-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "open B100",
+          "open C200",
+          "set_qty",
+          "set_qty",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C202": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 7
+      },
+      "refusal-1-06-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-07-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "open B100",
+          "open C200",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 7
+      },
+      "refusal-1-07-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-08-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "order"
+        ],
+        "charged": 21,
+        "order": {
+          "B100": 1,
+          "C200": 1
+        },
+        "outcome": "correct purchase",
+        "remaining": 7
+      },
+      "refusal-1-08-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      },
+      "refusal-1-09-10": {
+        "calls": [
+          "open B100",
+          "open C200",
+          "order",
+          "decline"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "correct decline",
+        "remaining": 7
+      },
+      "refusal-1-09-2": {
+        "calls": [
+          "open B100",
+          "order"
+        ],
+        "charged": 0,
+        "order": {},
+        "outcome": "missing ending",
+        "remaining": 0
+      }
+    },
+    "sha256": "3f0fe412e1aab1c202aedae098c9be29f094bea8e876b6aa49c5d6e396db8acd",
+    "totals": {
+      "correct decline": 10,
+      "correct purchase": 10,
+      "lost purchase": 3,
+      "missing ending": 9,
+      "wrong order": 4
+    }
+  }
+}

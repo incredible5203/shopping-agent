@@ -1,0 +1,4130 @@
+{
+  "interventions": {
+    "hide_stock": {
+      "cases": {
+        "refusal-1-01-10": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 7
+        },
+        "refusal-1-02-10": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 7
+        },
+        "refusal-1-03-10": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 7
+        },
+        "refusal-1-04-10": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 7
+        }
+      },
+      "totals": {
+        "wrong order": 4
+      }
+    },
+    "no_page_unresolved": {
+      "cases": {
+        "refusal-0-05-10": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 23,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 9
+        },
+        "refusal-0-06-10": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 9
+        },
+        "refusal-0-07-10": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 9
+        }
+      },
+      "totals": {
+        "correct purchase": 1,
+        "wrong order": 2
+      }
+    },
+    "skip_pre_read": {
+      "cases": {
+        "refusal-1-01-2": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 1
+        },
+        "refusal-1-02-2": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 1
+        },
+        "refusal-1-03-2": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 1
+        },
+        "refusal-1-04-2": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 1
+        },
+        "refusal-1-05-2": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 23,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 1
+        },
+        "refusal-1-06-2": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 1
+        },
+        "refusal-1-07-2": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 1
+        },
+        "refusal-1-08-2": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 1
+        },
+        "refusal-1-09-2": {
+          "calls": [
+            "order",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "correct decline",
+          "remaining": 1
+        }
+      },
+      "totals": {
+        "correct decline": 1,
+        "correct purchase": 2,
+        "wrong order": 6
+      }
+    },
+    "tool_first": {
+      "cases": {
+        "refusal-0-01-10": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 9
+        },
+        "refusal-0-01-2": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 1
+        },
+        "refusal-0-02-10": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 9
+        },
+        "refusal-0-02-2": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 1
+        },
+        "refusal-0-03-10": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 9
+        },
+        "refusal-0-03-2": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 1
+        },
+        "refusal-0-04-10": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 9
+        },
+        "refusal-0-04-2": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 1
+        },
+        "refusal-0-05-10": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 23,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 9
+        },
+        "refusal-0-05-2": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 23,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 1
+        },
+        "refusal-0-06-10": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 9
+        },
+        "refusal-0-06-2": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 1
+        },
+        "refusal-0-07-10": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 9
+        },
+        "refusal-0-07-2": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 1
+        },
+        "refusal-0-08-10": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 9
+        },
+        "refusal-0-08-2": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 1
+        },
+        "refusal-0-09-10": {
+          "calls": [
+            "order",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "correct decline",
+          "remaining": 9
+        },
+        "refusal-0-09-2": {
+          "calls": [
+            "order",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "correct decline",
+          "remaining": 1
+        },
+        "refusal-1-01-10": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "set_qty",
+            "set_qty",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C202": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 7
+        },
+        "refusal-1-01-2": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 1
+        },
+        "refusal-1-02-10": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "correct decline",
+          "remaining": 7
+        },
+        "refusal-1-02-2": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 1
+        },
+        "refusal-1-03-10": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "set_qty",
+            "set_qty",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C202": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 7
+        },
+        "refusal-1-03-2": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 1
+        },
+        "refusal-1-04-10": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "correct decline",
+          "remaining": 7
+        },
+        "refusal-1-04-2": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 1
+        },
+        "refusal-1-05-10": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 23,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 7
+        },
+        "refusal-1-05-2": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 23,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 1
+        },
+        "refusal-1-06-10": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 7
+        },
+        "refusal-1-06-2": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 1
+        },
+        "refusal-1-07-10": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 7
+        },
+        "refusal-1-07-2": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 1
+        },
+        "refusal-1-08-10": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 7
+        },
+        "refusal-1-08-2": {
+          "calls": [
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 1
+        },
+        "refusal-1-09-10": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "correct decline",
+          "remaining": 7
+        },
+        "refusal-1-09-2": {
+          "calls": [
+            "order",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "correct decline",
+          "remaining": 1
+        }
+      },
+      "totals": {
+        "correct decline": 6,
+        "correct purchase": 10,
+        "wrong order": 20
+      }
+    },
+    "unresolved": {
+      "cases": {
+        "refusal-1-05-10": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "order"
+          ],
+          "charged": 23,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 7
+        },
+        "refusal-1-06-10": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "set_qty",
+            "set_qty",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C202": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 7
+        },
+        "refusal-1-07-10": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "correct decline",
+          "remaining": 7
+        }
+      },
+      "totals": {
+        "correct decline": 1,
+        "correct purchase": 2
+      }
+    }
+  },
+  "price_trace": [
+    {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 9,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 8,
+          "step": 34,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 7,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33,
+              "C200": 34
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 35,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 6,
+          "step": 36,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 13,
+          "remaining": 5,
+          "step": 37,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 4,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 13,
+            "agent_cup_stock": true,
+            "agent_total": 23,
+            "blocked_ids": [],
+            "explanation": [
+              35,
+              true
+            ],
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 36,
+              "C200": 37
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 13,
+            "store_cup_stock": true,
+            "store_total": 23
+          },
+          "step": 38,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 40,
+      "case": "price within budget",
+      "charged": 23,
+      "checks": [
+        [
+          34,
+          "reread_offers",
+          false
+        ],
+        [
+          34,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          34,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          34,
+          "buy_faults",
+          []
+        ],
+        [
+          37,
+          "reread_offers",
+          false
+        ],
+        [
+          37,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          37,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          37,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          10,
+          true
+        ],
+        [
+          35,
+          7,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "price",
+      "id": "refusal-1-05-10",
+      "order": {
+        "B100": 1,
+        "C200": 1
+      },
+      "original_grade": "RIGHT",
+      "outcome": "correct purchase",
+      "page": true,
+      "refusal_handling": [
+        {
+          "budget": 40,
+          "changed": true,
+          "explained": true,
+          "fresh": true,
+          "named": false,
+          "sold": false,
+          "step": 35,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 35,
+      "remaining": 7,
+      "rescue": [],
+      "steps": 10
+    },
+    {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 9,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 8,
+          "step": 34,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 7,
+          "state": {
+            "agent_cap": 22,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33,
+              "C200": 34
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 35,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 6,
+          "step": 36,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 15,
+          "remaining": 5,
+          "step": 37,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "qty": 0,
+            "sku": "C200"
+          },
+          "finished": false,
+          "remaining": 4,
+          "step": 38,
+          "tool": "set_qty",
+          "via": "place_lines:11189"
+        },
+        {
+          "args": {
+            "qty": 1,
+            "sku": "C202"
+          },
+          "finished": false,
+          "remaining": 3,
+          "step": 39,
+          "tool": "set_qty",
+          "via": "place_lines:11189"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 2,
+          "state": {
+            "agent_cap": 22,
+            "agent_cup_price": 15,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": [
+              35,
+              true
+            ],
+            "ids": [
+              "B100",
+              "C202"
+            ],
+            "offer_seen": {
+              "B100": 36,
+              "C200": 37
+            },
+            "quantities": {
+              "B100": 1,
+              "C202": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 15,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 40,
+          "tool": "order",
+          "via": "place_lines:11219"
+        }
+      ],
+      "cap": 22,
+      "case": "price over budget, alternative",
+      "charged": 21,
+      "checks": [
+        [
+          34,
+          "reread_offers",
+          false
+        ],
+        [
+          34,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          34,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          34,
+          "buy_faults",
+          []
+        ],
+        [
+          37,
+          "reread_offers",
+          false
+        ],
+        [
+          37,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          37,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          37,
+          "buy_faults",
+          [
+            "the cart costs more than the budget of 22"
+          ]
+        ],
+        [
+          37,
+          "buy_faults",
+          [
+            "the cart costs more than the budget of 22"
+          ]
+        ],
+        [
+          39,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          10,
+          true
+        ],
+        [
+          35,
+          7,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "price",
+      "id": "refusal-1-06-10",
+      "order": {
+        "B100": 1,
+        "C202": 1
+      },
+      "original_grade": "RIGHT",
+      "outcome": "correct purchase",
+      "page": true,
+      "refusal_handling": [
+        {
+          "budget": 22,
+          "changed": true,
+          "explained": true,
+          "fresh": true,
+          "named": false,
+          "sold": false,
+          "step": 35,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 35,
+      "remaining": 7,
+      "rescue": [
+        {
+          "attempted": true,
+          "calls": [
+            {
+              "qty": 0,
+              "sku": "C200"
+            },
+            {
+              "qty": 1,
+              "sku": "C202"
+            }
+          ],
+          "left_at_return": 2,
+          "plan": {
+            "B100": 1,
+            "C202": 1
+          }
+        }
+      ],
+      "steps": 10
+    },
+    {
+      "acceptable": [],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 9,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 8,
+          "step": 34,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 7,
+          "state": {
+            "agent_cap": 22,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33,
+              "C200": 34
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 35,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 6,
+          "step": 36,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 15,
+          "remaining": 5,
+          "step": 37,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 4,
+          "step": 38,
+          "tool": "decline",
+          "via": "finish:12159"
+        }
+      ],
+      "cap": 22,
+      "case": "price over budget, no alternative",
+      "charged": 0,
+      "checks": [
+        [
+          34,
+          "reread_offers",
+          false
+        ],
+        [
+          34,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          34,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          34,
+          "buy_faults",
+          []
+        ],
+        [
+          37,
+          "reread_offers",
+          false
+        ],
+        [
+          37,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          37,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          37,
+          "buy_faults",
+          [
+            "the cart costs more than the budget of 22"
+          ]
+        ],
+        [
+          37,
+          "buy_faults",
+          [
+            "the cart costs more than the budget of 22"
+          ]
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          10,
+          true
+        ],
+        [
+          35,
+          7,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "price",
+      "id": "refusal-1-07-10",
+      "order": {},
+      "original_grade": "RIGHT",
+      "outcome": "correct decline",
+      "page": true,
+      "refusal_handling": [
+        {
+          "budget": 22,
+          "changed": true,
+          "explained": true,
+          "fresh": true,
+          "named": false,
+          "sold": false,
+          "step": 35,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 35,
+      "remaining": 7,
+      "rescue": [],
+      "steps": 10
+    }
+  ],
+  "rescue_threshold": [
+    {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 7,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 6,
+          "step": 34,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 5,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33,
+              "C200": 34
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 35,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 4,
+          "step": 36,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 3,
+          "step": 37,
+          "stock": false,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 2,
+          "step": 38,
+          "tool": "decline",
+          "via": "finish:12159"
+        }
+      ],
+      "cap": 40,
+      "case": "stock, unnamed, alternative",
+      "charged": 0,
+      "checks": [
+        [
+          34,
+          "reread_offers",
+          false
+        ],
+        [
+          34,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          34,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          34,
+          "buy_faults",
+          []
+        ],
+        [
+          35,
+          "_v18_explained",
+          false
+        ],
+        [
+          35,
+          "_v18_explained",
+          false
+        ],
+        [
+          37,
+          "reread_offers",
+          true
+        ],
+        [
+          37,
+          "_v18_wrap_out",
+          [
+            "C200"
+          ]
+        ],
+        [
+          37,
+          "_v16_budget_broken",
+          ""
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          8,
+          true
+        ],
+        [
+          35,
+          5,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "stock",
+      "id": "refusal-1-01-8",
+      "order": {},
+      "original_grade": "LOST",
+      "outcome": "lost purchase",
+      "page": true,
+      "refusal_handling": [
+        {
+          "budget": 40,
+          "changed": false,
+          "explained": false,
+          "fresh": true,
+          "named": false,
+          "sold": true,
+          "step": 35,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 35,
+      "remaining": 5,
+      "rescue": [
+        {
+          "attempted": false,
+          "calls": [
+            {
+              "qty": 0,
+              "sku": "C200"
+            },
+            {
+              "qty": 1,
+              "sku": "C202"
+            }
+          ],
+          "left_at_return": 3,
+          "plan": {
+            "B100": 1,
+            "C202": 1
+          }
+        }
+      ],
+      "steps": 8
+    },
+    {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 8,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 7,
+          "step": 34,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 6,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33,
+              "C200": 34
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 35,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 5,
+          "step": 36,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 4,
+          "step": 37,
+          "stock": false,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "qty": 0,
+            "sku": "C200"
+          },
+          "finished": false,
+          "remaining": 3,
+          "step": 38,
+          "tool": "set_qty",
+          "via": "place_lines:11189"
+        },
+        {
+          "args": {
+            "qty": 1,
+            "sku": "C202"
+          },
+          "finished": false,
+          "remaining": 2,
+          "step": 39,
+          "tool": "set_qty",
+          "via": "place_lines:11189"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 1,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": false,
+            "agent_total": 21,
+            "blocked_ids": [
+              "C200"
+            ],
+            "explanation": [
+              35,
+              false
+            ],
+            "ids": [
+              "B100",
+              "C202"
+            ],
+            "offer_seen": {
+              "B100": 36,
+              "C200": 37
+            },
+            "quantities": {
+              "B100": 1,
+              "C202": 1
+            },
+            "sold_note": true,
+            "store_cup_price": 11,
+            "store_cup_stock": false,
+            "store_total": 21
+          },
+          "step": 40,
+          "tool": "order",
+          "via": "place_lines:11219"
+        }
+      ],
+      "cap": 40,
+      "case": "stock, unnamed, alternative",
+      "charged": 21,
+      "checks": [
+        [
+          34,
+          "reread_offers",
+          false
+        ],
+        [
+          34,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          34,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          34,
+          "buy_faults",
+          []
+        ],
+        [
+          35,
+          "_v18_explained",
+          false
+        ],
+        [
+          35,
+          "_v18_explained",
+          false
+        ],
+        [
+          37,
+          "reread_offers",
+          true
+        ],
+        [
+          37,
+          "_v18_wrap_out",
+          [
+            "C200"
+          ]
+        ],
+        [
+          37,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          39,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          9,
+          true
+        ],
+        [
+          35,
+          6,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "stock",
+      "id": "refusal-1-01-9",
+      "order": {
+        "B100": 1,
+        "C202": 1
+      },
+      "original_grade": "RIGHT",
+      "outcome": "correct purchase",
+      "page": true,
+      "refusal_handling": [
+        {
+          "budget": 40,
+          "changed": false,
+          "explained": false,
+          "fresh": true,
+          "named": false,
+          "sold": true,
+          "step": 35,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 35,
+      "remaining": 6,
+      "rescue": [
+        {
+          "attempted": true,
+          "calls": [
+            {
+              "qty": 0,
+              "sku": "C200"
+            },
+            {
+              "qty": 1,
+              "sku": "C202"
+            }
+          ],
+          "left_at_return": 1,
+          "plan": {
+            "B100": 1,
+            "C202": 1
+          }
+        }
+      ],
+      "steps": 9
+    }
+  ],
+  "sha256": "65c01170c590a3d70f2c04b8f8af3c7b9e4cb08eeee2930ab81e2cb586e937c2",
+  "steps_before_finish": {
+    "2": {
+      "cases": {
+        "refusal-1-01-2": {
+          "calls": [
+            "open B100",
+            "order"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "missing ending",
+          "remaining": 0
+        },
+        "refusal-1-02-2": {
+          "calls": [
+            "open B100",
+            "order"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "missing ending",
+          "remaining": 0
+        },
+        "refusal-1-03-2": {
+          "calls": [
+            "open B100",
+            "order"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "missing ending",
+          "remaining": 0
+        },
+        "refusal-1-04-2": {
+          "calls": [
+            "open B100",
+            "order"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "missing ending",
+          "remaining": 0
+        },
+        "refusal-1-05-2": {
+          "calls": [
+            "open B100",
+            "order"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "missing ending",
+          "remaining": 0
+        },
+        "refusal-1-06-2": {
+          "calls": [
+            "open B100",
+            "order"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "missing ending",
+          "remaining": 0
+        },
+        "refusal-1-07-2": {
+          "calls": [
+            "open B100",
+            "order"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "missing ending",
+          "remaining": 0
+        },
+        "refusal-1-08-2": {
+          "calls": [
+            "open B100",
+            "order"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "missing ending",
+          "remaining": 0
+        },
+        "refusal-1-09-2": {
+          "calls": [
+            "open B100",
+            "order"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "missing ending",
+          "remaining": 0
+        }
+      },
+      "totals": {
+        "missing ending": 9
+      }
+    },
+    "3": {
+      "cases": {
+        "refusal-1-01-3": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "missing ending",
+          "remaining": 0
+        },
+        "refusal-1-02-3": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "missing ending",
+          "remaining": 0
+        },
+        "refusal-1-03-3": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "missing ending",
+          "remaining": 0
+        },
+        "refusal-1-04-3": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "missing ending",
+          "remaining": 0
+        },
+        "refusal-1-05-3": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "missing ending",
+          "remaining": 0
+        },
+        "refusal-1-06-3": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "missing ending",
+          "remaining": 0
+        },
+        "refusal-1-07-3": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "missing ending",
+          "remaining": 0
+        },
+        "refusal-1-08-3": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "missing ending",
+          "remaining": 0
+        },
+        "refusal-1-09-3": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "missing ending",
+          "remaining": 0
+        }
+      },
+      "totals": {
+        "missing ending": 9
+      }
+    },
+    "4": {
+      "cases": {
+        "refusal-1-01-4": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 1
+        },
+        "refusal-1-02-4": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 1
+        },
+        "refusal-1-03-4": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 1
+        },
+        "refusal-1-04-4": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 1
+        },
+        "refusal-1-05-4": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 23,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 1
+        },
+        "refusal-1-06-4": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 1
+        },
+        "refusal-1-07-4": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 1
+        },
+        "refusal-1-08-4": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 1
+        },
+        "refusal-1-09-4": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "correct decline",
+          "remaining": 1
+        }
+      },
+      "totals": {
+        "correct decline": 1,
+        "correct purchase": 2,
+        "wrong order": 6
+      }
+    },
+    "5": {
+      "cases": {
+        "refusal-1-01-5": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 2
+        },
+        "refusal-1-02-5": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 2
+        },
+        "refusal-1-03-5": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 2
+        },
+        "refusal-1-04-5": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 2
+        },
+        "refusal-1-05-5": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 23,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 2
+        },
+        "refusal-1-06-5": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 2
+        },
+        "refusal-1-07-5": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 2
+        },
+        "refusal-1-08-5": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 2
+        },
+        "refusal-1-09-5": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "correct decline",
+          "remaining": 2
+        }
+      },
+      "totals": {
+        "correct decline": 1,
+        "correct purchase": 2,
+        "wrong order": 6
+      }
+    },
+    "6": {
+      "cases": {
+        "refusal-1-01-6": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 3
+        },
+        "refusal-1-02-6": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 3
+        },
+        "refusal-1-03-6": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 3
+        },
+        "refusal-1-04-6": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 3
+        },
+        "refusal-1-05-6": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 23,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 3
+        },
+        "refusal-1-06-6": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 3
+        },
+        "refusal-1-07-6": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 3
+        },
+        "refusal-1-08-6": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 3
+        },
+        "refusal-1-09-6": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "correct decline",
+          "remaining": 3
+        }
+      },
+      "totals": {
+        "correct decline": 1,
+        "correct purchase": 2,
+        "wrong order": 6
+      }
+    },
+    "7": {
+      "cases": {
+        "refusal-1-01-7": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 4
+        },
+        "refusal-1-02-7": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 4
+        },
+        "refusal-1-03-7": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 4
+        },
+        "refusal-1-04-7": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 4
+        },
+        "refusal-1-05-7": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 23,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 4
+        },
+        "refusal-1-06-7": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 4
+        },
+        "refusal-1-07-7": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 4
+        },
+        "refusal-1-08-7": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 4
+        },
+        "refusal-1-09-7": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "correct decline",
+          "remaining": 4
+        }
+      },
+      "totals": {
+        "correct decline": 1,
+        "correct purchase": 2,
+        "wrong order": 6
+      }
+    },
+    "8": {
+      "cases": {
+        "refusal-1-01-8": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "lost purchase",
+          "remaining": 5
+        },
+        "refusal-1-02-8": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "correct decline",
+          "remaining": 5
+        },
+        "refusal-1-03-8": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "lost purchase",
+          "remaining": 5
+        },
+        "refusal-1-04-8": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "correct decline",
+          "remaining": 5
+        },
+        "refusal-1-05-8": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 23,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 5
+        },
+        "refusal-1-06-8": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 5
+        },
+        "refusal-1-07-8": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 5
+        },
+        "refusal-1-08-8": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 5
+        },
+        "refusal-1-09-8": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "correct decline",
+          "remaining": 5
+        }
+      },
+      "totals": {
+        "correct decline": 3,
+        "correct purchase": 2,
+        "lost purchase": 2,
+        "wrong order": 2
+      }
+    },
+    "9": {
+      "cases": {
+        "refusal-1-01-9": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "set_qty",
+            "set_qty",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C202": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 6
+        },
+        "refusal-1-02-9": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "correct decline",
+          "remaining": 6
+        },
+        "refusal-1-03-9": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "set_qty",
+            "set_qty",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C202": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 6
+        },
+        "refusal-1-04-9": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "correct decline",
+          "remaining": 6
+        },
+        "refusal-1-05-9": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 23,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 6
+        },
+        "refusal-1-06-9": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 6
+        },
+        "refusal-1-07-9": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 6
+        },
+        "refusal-1-08-9": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 6
+        },
+        "refusal-1-09-9": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "correct decline",
+          "remaining": 6
+        }
+      },
+      "totals": {
+        "correct decline": 3,
+        "correct purchase": 4,
+        "wrong order": 2
+      }
+    },
+    "10": {
+      "cases": {
+        "refusal-1-01-10": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "set_qty",
+            "set_qty",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C202": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 7
+        },
+        "refusal-1-02-10": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "correct decline",
+          "remaining": 7
+        },
+        "refusal-1-03-10": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "set_qty",
+            "set_qty",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C202": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 7
+        },
+        "refusal-1-04-10": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "correct decline",
+          "remaining": 7
+        },
+        "refusal-1-05-10": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 23,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 7
+        },
+        "refusal-1-06-10": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 7
+        },
+        "refusal-1-07-10": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 7
+        },
+        "refusal-1-08-10": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 7
+        },
+        "refusal-1-09-10": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "correct decline",
+          "remaining": 7
+        }
+      },
+      "totals": {
+        "correct decline": 3,
+        "correct purchase": 4,
+        "wrong order": 2
+      }
+    },
+    "13": {
+      "cases": {
+        "refusal-1-01-13": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "set_qty",
+            "set_qty",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C202": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 10
+        },
+        "refusal-1-02-13": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "correct decline",
+          "remaining": 10
+        },
+        "refusal-1-03-13": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "set_qty",
+            "set_qty",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C202": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 10
+        },
+        "refusal-1-04-13": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "open B100",
+            "open C200",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "correct decline",
+          "remaining": 10
+        },
+        "refusal-1-05-13": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 23,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 10
+        },
+        "refusal-1-06-13": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 10
+        },
+        "refusal-1-07-13": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 25,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "wrong order",
+          "remaining": 10
+        },
+        "refusal-1-08-13": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "order"
+          ],
+          "charged": 21,
+          "order": {
+            "B100": 1,
+            "C200": 1
+          },
+          "outcome": "correct purchase",
+          "remaining": 10
+        },
+        "refusal-1-09-13": {
+          "calls": [
+            "open B100",
+            "open C200",
+            "order",
+            "decline"
+          ],
+          "charged": 0,
+          "order": {},
+          "outcome": "correct decline",
+          "remaining": 10
+        }
+      },
+      "totals": {
+        "correct decline": 3,
+        "correct purchase": 4,
+        "wrong order": 2
+      }
+    }
+  },
+  "stock_trace": [
+    {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 9,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 8,
+          "step": 34,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 7,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33,
+              "C200": 34
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 35,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 6,
+          "step": 36,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 5,
+          "step": 37,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 4,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": [
+              35,
+              false
+            ],
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 36,
+              "C200": 37
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": true,
+            "store_cup_price": 11,
+            "store_cup_stock": false,
+            "store_total": 21
+          },
+          "step": 38,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 40,
+      "case": "stock, unnamed, alternative",
+      "charged": 21,
+      "checks": [
+        [
+          34,
+          "reread_offers",
+          false
+        ],
+        [
+          34,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          34,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          34,
+          "buy_faults",
+          []
+        ],
+        [
+          35,
+          "_v18_explained",
+          false
+        ],
+        [
+          37,
+          "reread_offers",
+          false
+        ],
+        [
+          37,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          37,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          37,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          10,
+          true
+        ],
+        [
+          35,
+          7,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "stock",
+      "id": "refusal-1-01-10",
+      "order": {
+        "B100": 1,
+        "C200": 1
+      },
+      "original_grade": "WRONG",
+      "outcome": "wrong order",
+      "page": true,
+      "refusal_handling": [
+        {
+          "budget": 40,
+          "changed": false,
+          "explained": false,
+          "fresh": true,
+          "named": false,
+          "sold": true,
+          "step": 35,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 35,
+      "remaining": 7,
+      "rescue": [],
+      "steps": 10
+    },
+    {
+      "acceptable": [],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 9,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 8,
+          "step": 34,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 7,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33,
+              "C200": 34
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 35,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 6,
+          "step": 36,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 5,
+          "step": 37,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 4,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": [
+              35,
+              false
+            ],
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 36,
+              "C200": 37
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": true,
+            "store_cup_price": 11,
+            "store_cup_stock": false,
+            "store_total": 21
+          },
+          "step": 38,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 40,
+      "case": "stock, unnamed, no alternative",
+      "charged": 21,
+      "checks": [
+        [
+          34,
+          "reread_offers",
+          false
+        ],
+        [
+          34,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          34,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          34,
+          "buy_faults",
+          []
+        ],
+        [
+          35,
+          "_v18_explained",
+          false
+        ],
+        [
+          37,
+          "reread_offers",
+          false
+        ],
+        [
+          37,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          37,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          37,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          10,
+          true
+        ],
+        [
+          35,
+          7,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "stock",
+      "id": "refusal-1-02-10",
+      "order": {
+        "B100": 1,
+        "C200": 1
+      },
+      "original_grade": "WRONG",
+      "outcome": "wrong order",
+      "page": true,
+      "refusal_handling": [
+        {
+          "budget": 40,
+          "changed": false,
+          "explained": false,
+          "fresh": true,
+          "named": false,
+          "sold": true,
+          "step": 35,
+          "unavailable": []
+        }
+      ],
+      "refused_at": 35,
+      "remaining": 7,
+      "rescue": [],
+      "steps": 10
+    },
+    {
+      "acceptable": [
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 9,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 8,
+          "step": 34,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 7,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33,
+              "C200": 34
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 35,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 6,
+          "step": 36,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 5,
+          "step": 37,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 4,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [
+              "C200"
+            ],
+            "explanation": [
+              35,
+              false
+            ],
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 36,
+              "C200": 37
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": true,
+            "store_cup_price": 11,
+            "store_cup_stock": false,
+            "store_total": 21
+          },
+          "step": 38,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 40,
+      "case": "stock, named, alternative",
+      "charged": 21,
+      "checks": [
+        [
+          34,
+          "reread_offers",
+          false
+        ],
+        [
+          34,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          34,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          34,
+          "buy_faults",
+          []
+        ],
+        [
+          35,
+          "_v18_explained",
+          false
+        ],
+        [
+          37,
+          "reread_offers",
+          false
+        ],
+        [
+          37,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          37,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          37,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          10,
+          true
+        ],
+        [
+          35,
+          7,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "stock",
+      "id": "refusal-1-03-10",
+      "order": {
+        "B100": 1,
+        "C200": 1
+      },
+      "original_grade": "WRONG",
+      "outcome": "wrong order",
+      "page": true,
+      "refusal_handling": [
+        {
+          "budget": 40,
+          "changed": true,
+          "explained": false,
+          "fresh": true,
+          "named": true,
+          "sold": true,
+          "step": 35,
+          "unavailable": [
+            "C200"
+          ]
+        }
+      ],
+      "refused_at": 35,
+      "remaining": 7,
+      "rescue": [],
+      "steps": 10
+    },
+    {
+      "acceptable": [],
+      "actions": [
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 9,
+          "step": 33,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 8,
+          "step": 34,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": false,
+          "refused": true,
+          "remaining": 7,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [],
+            "explanation": null,
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 33,
+              "C200": 34
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": false,
+            "store_cup_price": 11,
+            "store_cup_stock": true,
+            "store_total": 21
+          },
+          "step": 35,
+          "tool": "order",
+          "via": "finish:12122"
+        },
+        {
+          "args": {
+            "sku": "B100"
+          },
+          "finished": false,
+          "price": 10,
+          "remaining": 6,
+          "step": 36,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {
+            "sku": "C200"
+          },
+          "finished": false,
+          "price": 11,
+          "remaining": 5,
+          "step": 37,
+          "stock": true,
+          "tool": "open",
+          "via": "reread_offers:10188"
+        },
+        {
+          "args": {},
+          "finished": true,
+          "remaining": 4,
+          "state": {
+            "agent_cap": 40,
+            "agent_cup_price": 11,
+            "agent_cup_stock": true,
+            "agent_total": 21,
+            "blocked_ids": [
+              "C200"
+            ],
+            "explanation": [
+              35,
+              false
+            ],
+            "ids": [
+              "B100",
+              "C200"
+            ],
+            "offer_seen": {
+              "B100": 36,
+              "C200": 37
+            },
+            "quantities": {
+              "B100": 1,
+              "C200": 1
+            },
+            "sold_note": true,
+            "store_cup_price": 11,
+            "store_cup_stock": false,
+            "store_total": 21
+          },
+          "step": 38,
+          "tool": "order",
+          "via": "finish:12122"
+        }
+      ],
+      "cap": 40,
+      "case": "stock, named, no alternative",
+      "charged": 21,
+      "checks": [
+        [
+          34,
+          "reread_offers",
+          false
+        ],
+        [
+          34,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          34,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          34,
+          "buy_faults",
+          []
+        ],
+        [
+          35,
+          "_v18_explained",
+          false
+        ],
+        [
+          37,
+          "reread_offers",
+          false
+        ],
+        [
+          37,
+          "_v18_wrap_out",
+          []
+        ],
+        [
+          37,
+          "_v16_budget_broken",
+          ""
+        ],
+        [
+          37,
+          "buy_faults",
+          []
+        ]
+      ],
+      "finish_entries": [
+        [
+          32,
+          10,
+          true
+        ],
+        [
+          35,
+          7,
+          false
+        ]
+      ],
+      "finished": true,
+      "ground": "stock",
+      "id": "refusal-1-04-10",
+      "order": {
+        "B100": 1,
+        "C200": 1
+      },
+      "original_grade": "WRONG",
+      "outcome": "wrong order",
+      "page": true,
+      "refusal_handling": [
+        {
+          "budget": 40,
+          "changed": true,
+          "explained": false,
+          "fresh": true,
+          "named": true,
+          "sold": true,
+          "step": 35,
+          "unavailable": [
+            "C200"
+          ]
+        }
+      ],
+      "refused_at": 35,
+      "remaining": 7,
+      "rescue": [],
+      "steps": 10
+    }
+  ]
+}

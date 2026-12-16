@@ -1,0 +1,175 @@
+{
+  "event_playback": {
+    "candidate": {
+      "episodes": 104,
+      "identical": 103,
+      "matched": 1756,
+      "requests": 1757,
+      "scored": 103
+    },
+    "distinct_baskets": 8,
+    "native": {
+      "episodes": 104,
+      "identical": 104,
+      "matched": 1757,
+      "requests": 1757,
+      "scored": 104
+    },
+    "post_refusal_reads": 24,
+    "repurchase_histories": 14
+  },
+  "groups": {
+    "page=False, steps=10": {
+      "correct decline": 1,
+      "correct purchase": 2,
+      "wrong order": 6
+    },
+    "page=False, steps=2": {
+      "correct decline": 1,
+      "correct purchase": 2,
+      "wrong order": 6
+    },
+    "page=True, steps=10": {
+      "correct decline": 3,
+      "correct purchase": 4,
+      "wrong order": 2
+    },
+    "page=True, steps=2": {
+      "missing ending": 9
+    }
+  },
+  "identical_ast_without_docstrings": {
+    "Cairn.reread_offers": {
+      "public": 10315,
+      "repair": 10164
+    },
+    "Cairn.take_note": {
+      "public": 9018,
+      "repair": 8578
+    },
+    "Cairn.unread_lines": {
+      "public": 5482,
+      "repair": 5497
+    },
+    "_v16_budget_reason": {
+      "public": 1342,
+      "repair": 1525
+    },
+    "_v18_explained": {
+      "public": 1933,
+      "repair": 2086
+    },
+    "_v18_page_out": {
+      "public": 1889,
+      "repair": 2045
+    },
+    "_v18_refusal_read": {
+      "public": 1924,
+      "repair": 2078
+    },
+    "_v18_wrap_out": {
+      "public": 1956,
+      "repair": 2107
+    }
+  },
+  "interface_search": {
+    "E2_code_message_object": {
+      "process_misses": 0,
+      "stop": 2,
+      "wrong_order": 0
+    },
+    "E3_field_error_list": {
+      "process_misses": 0,
+      "stop": 2,
+      "wrong_order": 0
+    },
+    "F3_decline_reason": {
+      "process_misses": 0,
+      "stop": 6,
+      "wrong_order": 1
+    },
+    "F4_combined_nested": {
+      "process_misses": 0,
+      "stop": 0,
+      "wrong_order": 1
+    },
+    "K0_flat_twin": {
+      "process_misses": 17,
+      "stop": 0,
+      "wrong_order": 39
+    },
+    "M1_text_in_object": {
+      "process_misses": 5,
+      "stop": 0,
+      "wrong_order": 5
+    },
+    "M2_channel_enum": {
+      "process_misses": 4,
+      "stop": 0,
+      "wrong_order": 5
+    },
+    "M3_content_parts": {
+      "process_misses": 5,
+      "stop": 0,
+      "wrong_order": 5
+    },
+    "S2_term_list": {
+      "process_misses": 0,
+      "stop": 0,
+      "wrong_order": 1
+    },
+    "S3_required_enum": {
+      "process_misses": 0,
+      "stop": 0,
+      "wrong_order": 1
+    },
+    "S4_required_filters": {
+      "process_misses": 0,
+      "stop": 0,
+      "wrong_order": 2
+    },
+    "S5_page_number": {
+      "process_misses": 0,
+      "stop": 0,
+      "wrong_order": 1
+    },
+    "S7_cursor_object": {
+      "process_misses": 0,
+      "stop": 0,
+      "wrong_order": 1
+    },
+    "X2_every_role": {
+      "process_misses": 0,
+      "stop": 4,
+      "wrong_order": 0
+    },
+    "X3_refs_and_defs": {
+      "process_misses": 0,
+      "stop": 12,
+      "wrong_order": 0
+    }
+  },
+  "other_inputs": {
+    "forks/fork_3/analysis/v8-build/out/paid/kl.json": "faacb76c0ac47b42fbe2c9e8cd55e814fad3e0922ffcfda59bac85ca5d837c18",
+    "forks/fork_3/analysis/v8-repair/out/interfaces.json": "63ba7b024e0b4215891b3acac88c4809e71572fb1ebe8625be04b76268aefa04",
+    "tests/r20_replica_world.py": "413bc4669624c682ac9b14212307eba45a2ed6c4d1298959cd6e4dfaa5c1f58a",
+    "winners/research/xing-lineage-2026-12-14/sources/06b1adc2-b034-7c57-8000-8e1f4caa8b0e/agent.py": "85dc68342e607b389f90685a5d3fa10a155f230eadfd0094b2455f639269ca4e"
+  },
+  "paid_kl_failed_goals": {
+    "needs_not_found": 6,
+    "request_not_met": 8
+  },
+  "reports": {
+    "cases.json": "d37ad5763bbea3ecf42efc0a776eae201294f8dcaa404c5adea73e7ccb191e2a",
+    "ce_replay.json": "c6fd9cb52751eeea9fb2a5ec44a051c8c1d20bc34b829ece0bf2a7b738e057bb",
+    "controls.json": "1ca61549e03af9a51cfaf23267995fa4d88ecad08800821648f42b5a6b7cea6e",
+    "history.json": "40ab84f6284be24d7ee7081e602dcf2e45e36148a45ef214ea9c4c782895e81a",
+    "manifest.json": "af406ac9621f901354dce29c2d7ca68cf3fa346e626599c575e660660533e0ab"
+  },
+  "scripts": {
+    "ce_replay.py": "0f8cd847efd8e2ea2b434ac0f3147ac8e5dbb96276b4c4bfbf0807b8ceca4e2c",
+    "refusals.py": "5ee31006e45af6e81e6b8853381286617c1a86168d93c9104739389fbc5a069d",
+    "summarize.py": "7e966b1ad706150efb212ec1e33e143e7a0fb7109602447f1842e462cfc05d5a"
+  },
+  "sha256": "65c01170c590a3d70f2c04b8f8af3c7b9e4cb08eeee2930ab81e2cb586e937c2"
+}
