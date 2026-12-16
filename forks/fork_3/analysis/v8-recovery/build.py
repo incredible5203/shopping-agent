@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 PLAN = runpy.run_path(str(HERE.parent / 'v8-recovery-plan/check_plan.py'))
 ROOT = Path('forks/fork_3')
-STAGES = ['neutral', 'dispatch', 'stock', 'price', 'schedule']
+STAGES = ['neutral', 'dispatch', 'stock', 'price', 'schedule', 'refine']
 
 
 def digest(data):
