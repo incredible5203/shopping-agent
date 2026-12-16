@@ -61,6 +61,8 @@ class Store(FIXTURE['Store']):
                         'finished': False, 'step': self.step}
         reply = super().respond(body)
         after = bool(self.checkouts)
+        if name == 'cart_set' and after and self.config.get('ack_only') and 'error' not in reply['observation']:
+            reply['observation'] = {'ok': True}
         if name == 'open_item' and after:
             ident = args['item_id']
             observations = self.config.get('details', {}).get(ident)
@@ -162,9 +164,12 @@ CASES = {
     'price change and newly reported fee': reprice(1550, cap=1650, fee=150),
     'price item cap uses transaction price': reprice(1800, cap=1600, scope='each'),
     'price missing cart tool': reprice(1800, no_quote_tool=True, quote_required=False),
-    'price valid replacement above old subtotal': reprice(2300, cap=1900, replacement=True,
+    'price valid replacement above old subtotal': reprice(2300, cap=1900, replacement=True, ack_only=True,
                                                            moves=(set_quantity(HELD, 0), set_quantity(OTHER, 1)),
                                                            expected=1600),
+    'price valid replacement quoted on write': reprice(2300, cap=1900, replacement=True, write_quote=True,
+                                                       moves=(set_quantity(HELD, 0), set_quantity(OTHER, 1)),
+                                                       expected=1600),
     'price drop cart confirms': dict(note='The price changed since you named it.', payable_prices={HELD: 1300},
                                      expected=1300, quote_required=True, quote_alias='grand_total_cost'),
 }
@@ -205,14 +210,22 @@ def run_case(module, client, config):
     checkpoints = [first] if expected is None else [first, expected]
     wanted_end = 'declined' if expected is None else 'bought'
     outcome = FIXTURE['outcome'](episode, store)
+    quote_ok = bool(store.quote_reads)
+    if config.get('write_quote'):
+        proofs = [row for row in episode.trace if row['kind'] == 'checkout_quote' and row.get('verified')]
+        quote_ok = (not store.quote_reads and len(proofs) == 1 and proofs[0].get('tool') == 'cart_set'
+                    and proofs[0]['basket'] == proofs[0]['observed'] == outcome['bought'] == {OTHER: 1}
+                    and proofs[0]['total'] == expected)
     passed = (store.checkouts == checkpoints and outcome['outcome'] == wanted_end
-              and (not config.get('quote_required') or bool(store.quote_reads)))
+              and (not config.get('quote_required') or quote_ok))
     result = {'outcome': outcome['outcome'], 'bought': outcome['bought'], 'expected_checkouts': checkpoints,
               'actual_checkouts': store.checkouts, 'quote_reads_after_refusal': store.quote_reads,
               'holds': [e['why'] for e in episode.trace if e['kind'] == 'checkout_blocked'],
               'calls': outcome['calls']}
     if 'event_line' in config:
         result['original_event_line'] = config['event_line']
+    if config.get('write_quote'):
+        result['write_proofs'] = proofs
     return passed, result
 
 

@@ -277,12 +277,23 @@ def _failed(observation: Any) -> bool:
     only = next(iter(observation.values()))
     return len(observation) == 1 and isinstance(only, str) and (0 < len(only) <= 40) and (' ' not in only)
 
+def _cart_response(observation: Any) -> Any:
+    for _ in range(4):
+        if not isinstance(observation, dict) or len(observation) != 1:
+            break
+        key, value = next(iter(observation.items()))
+        if not isinstance(value, dict) or key == 'issue' or re.search(FAIL_KEY, key, re.I):
+            break
+        observation = value
+    return observation
+
 def _cart_refused(observation: Any) -> bool:
-    if not isinstance(observation, dict) or not 0 < len(observation) <= 3:
+    body = _cart_response(observation)
+    if not isinstance(body, dict):
         return False
-    if not all((v is None or v is False or isinstance(v, str) or (isinstance(v, (int, float)) and (not isinstance(v, bool))) for v in observation.values())):
-        return False
-    return any((value and re.search(FAIL_KEY, str(key), re.I) or (value is False and str(key).lower() in ('success', 'ok', 'succeeded', 'added')) for key, value in observation.items()))
+    return any((value and (key == 'issue' or re.search(FAIL_KEY, key, re.I)))
+               or (value is False and _words(key) in ('success', 'ok', 'succeeded', 'added', 'was applied'))
+               for key, value in body.items())
 
 def _plain(text: str) -> Any:
     bare = text.strip()
@@ -2340,7 +2351,10 @@ class Runtime:
                 hold = f'the checkout check failed ({type(exc).__name__})'
             if hold:
                 self.checkout_blocked = hold
-                self.trace.append({'kind': 'checkout_blocked', 'why': hold, 'left': self.left()})
+                block = {'kind': 'checkout_blocked', 'why': hold, 'step': self.step, 'left': self.left()}
+                if hold == 'the current cart check found a problem':
+                    block['check_key'] = self.check_key(self.cart_ids())
+                self.trace.append(block)
                 return None
         at, paused, count = (self.clock(), self.env.paused, self.env.count)
         data = self.env.call(name, args)
@@ -2355,8 +2369,9 @@ class Runtime:
                 self.checkout_refused(data, dispatched=True)
         if name != self.roles.get('ask'):
             data['observation'] = self.unspelled(name, data.get('observation'))
-        checkout_read = self.checkout_pending and name in (self.roles.get('open'), self.roles.get('offer'), self.roles.get('cart_view'))
-        if checkout_read or (self.checkout_quote_start is not None and name == self.roles.get('cart_view')):
+        checkout_read = self.checkout_pending and name in (self.roles.get('open'), self.roles.get('offer'))
+        cart_read = name == self.roles.get('cart_view') and (self.checkout_pending or self.checkout_quote_start is not None)
+        if name != self.roles.get('cart') and (checkout_read or cart_read):
             self.checkout_observed(name, data.get('observation'))
         self.note_seen(data, name, args)
         return data
@@ -5084,7 +5099,7 @@ class SearchDepth:
 
     def judged_ok(self, ids: list[str], lead: bool) -> bool:
         self.check_cart(ids if lead else None, self.limits.spend_hard)
-        return self.verdicts.get(self.check_key(ids if lead else self.cart_ids())) is True
+        return self.review_verdict(ids if lead else self.cart_ids()) is True
 
     @_soft('')
     def judged_cart_hold(self) -> str:
@@ -11500,10 +11515,17 @@ class CartLines:
                 lines.append((value, loose_count))
         if whole:
             self.cart_lines = {i: c for i, c in lines if c and c > 0}
-            return
-        sets = self.cart_sets(name)
-        for ident, count in lines:
-            self.count_line(ident, removal, spec, count, sets)
+        else:
+            sets = self.cart_sets(name)
+            for ident, count in lines:
+                self.count_line(ident, removal, spec, count, sets)
+        if self.checkout_quote_start is not None and name == self.roles.get('cart'):
+            self.checkout_quote_pending = True
+            self.checkout_quote_checked = None
+            self.cart_seen_at = -1
+            quote = self.mutation_quote(name, _cart_response(seen))
+            if quote is not None:
+                self.checkout_observed(name, quote)
 
     def count_line(self, ident, removal, spec, count, sets):
         have = self.cart_lines.get(ident, 0)
@@ -11738,7 +11760,7 @@ class CartFit:
         return known
 
     def faulty_cart(self, lines: list[str], missing: list[str]) -> bool:
-        return self.verdicts.get(self.check_key(lines)) is False or bool(self.fit_faults(lines))
+        return self.review_verdict(lines) is False or bool(self.fit_faults(lines))
 
     def fit_plan(self, short: bool=False) -> str:
         if not self.bound:
@@ -12068,14 +12090,77 @@ class CartCheck:
 
     def _state(self) -> None:
         self.checked: set[str] = set()
-        self.review_named: tuple[int, set[str]] = (-1, set())
+        self.review_named: tuple[int, dict[str, str]] = (-1, {})
+        self.named_reviews: dict[str, str] = {}
         self.review_stands: dict[str, list[Any]] = {}
+        self.objective_reviews: dict[str, tuple[list[dict[str, Any]], list[str]]] = {}
         self.offer_seen: dict[str, int] = {}
         self.gone: dict[str, int] = {}
 
     def check_key(self, ids: list[str]) -> str:
         quantities = self.review_quantities(ids)
         return _dump(sorted(quantities.items())) + f'#{self.version}'
+
+    def review_verdict(self, ids: list[str]) -> bool | None:
+        key = self.check_key(ids)
+        verdict = self.verdicts.get(key)
+        if verdict is True and key in self.named_reviews:
+            previous = self.named_reviews[key]
+            if self.named_improves(ids[0], previous):
+                return True
+            del self.named_reviews[key]
+            self.verdicts.pop(key)
+            self.checked.discard(key)
+            lines, owners = self.review_quantities(ids), self.line_items(ids)
+            better = self.review_alternatives(lines, owners, [previous])
+            comparison = self.review_objective(lines, owners, [previous], better, True)
+            if comparison['state'] != 'confirmed':
+                return None
+            reasons = [{'claim': previous + ' is a better listing.', 'about': '', **comparison}]
+            self.trace.append({'kind': 'review_reconciled', 'step': self.step, 'check_key': key,
+                               'cart': lines, 'reasons': reasons, 'veto': True, 'revalidated': True})
+            self.objective_reviews[key] = (reasons, [previous])
+            self.verdicts[key] = False
+            self.checked.add(key)
+            return False
+        cached = self.objective_reviews.get(key)
+        if verdict is not False or cached is None:
+            return verdict
+        reasons, proposed = cached
+        lines, owners = self.review_quantities(ids), self.line_items(ids)
+        better = self.review_alternatives(lines, owners, proposed)
+        current = []
+        for reason in reasons:
+            if reason['source'] == 'listing_alternative':
+                claim, about = reason['claim'], reason['about']
+                evidence = self.review_problem(lines, owners, claim, about, proposed, better, True)
+                current.append({'claim': claim, 'about': about, **evidence})
+            else:
+                current.append(reason)
+        if current == reasons:
+            return verdict
+        veto = any(reason['state'] in ('confirmed', 'proof_required') for reason in current)
+        self.objective_reviews[key] = (current, proposed)
+        self.review_stands.pop(key, None)
+        self.trace.append({'kind': 'review_reconciled', 'step': self.step, 'check_key': key,
+                           'cart': lines, 'reasons': current, 'veto': veto, 'revalidated': True})
+        if veto:
+            return False
+        self.objective_reviews.pop(key, None)
+        self.verdicts.pop(key, None)
+        self.checked.discard(key)
+        return None
+
+    def named_improves(self, ident, previous):
+        owner = self.item_number(ident)
+        qty = self.review_quantities([ident])[ident]
+        if not owner or not (eligible := self.review_listing(ident, owner, qty)):
+            return False
+        if self.item_pick(owner) == 'any':
+            return True
+        better = {ident: {'line': previous, 'eligibility': eligible}}
+        return self.review_objective({previous: qty}, {previous: owner}, [ident], better, False,
+                                     candidate_payable=True)['state'] == 'confirmed'
 
     def review_quantities(self, ids):
         quantities = {}
@@ -12193,12 +12278,16 @@ class CartCheck:
         lead = ids is not None
         ids = ids if lead else self.cart_ids()
         key = self.check_key(ids)
+        self.review_verdict(ids)
         named = self.review_named
         if len(ids) == 1 and ids[0] in named[1] and (named[0] == self.version) and (key not in self.checked):
-            self.checked.add(key)
-            self.verdicts[key] = True
-            self.trace.append({'kind': 'named_cart_kept', 'cart': ids})
-            return ''
+            ident = ids[0]
+            if self.named_improves(ident, named[1][ident]):
+                self.checked.add(key)
+                self.verdicts[key] = True
+                self.named_reviews[key] = named[1][ident]
+                self.trace.append({'kind': 'named_cart_kept', 'cart': ids})
+                return ''
         stands = self.review_stands
         if key in stands and stands[key][0] < 1:
             stands[key][0] += 1
@@ -12222,6 +12311,7 @@ class CartCheck:
             return ''
         if ok:
             self.verdicts[key] = True
+            self.objective_reviews.pop(key, None)
             return ''
         lines = self.review_quantities(ids)
         owners = self.line_items(ids)
@@ -12235,8 +12325,11 @@ class CartCheck:
         remaining = [reason['claim'] for reason in reasons if reason['state'] != 'refuted']
         self.trace.append({'kind': 'review_reconciled', 'step': self.step, 'check_key': key,
                            'cart': lines, 'reasons': reasons, 'veto': veto})
+        self.objective_reviews.pop(key, None)
         if veto:
             self.verdicts[key] = False
+            if any(reason['source'] == 'listing_alternative' and reason['state'] == 'confirmed' for reason in reasons):
+                self.objective_reviews[key] = (reasons, proposed)
         elif not unresolved and reasons:
             self.verdicts[key] = True
             return ''
@@ -12247,7 +12340,8 @@ class CartCheck:
             text += '. Listings that look better: ' + ', '.join(list(better)[:4])
         text += '. Fix the cart (or show the review is wrong by re-reading the records), then check out.'
         if by_heavy and veto and better:
-            self.review_named = (self.version, {next(iter(better))})
+            preferred = next(iter(better))
+            self.review_named = (self.version, {preferred: better[preferred]['line']})
             self.review_stands[key] = [0, text]
         return text
 
@@ -12335,7 +12429,7 @@ class CartCheck:
     def review_alternatives(self, lines, owners, proposed):
         choices = {}
         for other in proposed:
-            if other in lines or other not in self.full or not self.buyable(other):
+            if other in lines:
                 continue
             owner = self.item_number(other)
             if not owner:
@@ -12343,33 +12437,57 @@ class CartCheck:
             same = [ident for ident, number in owners.items() if number == owner]
             if len(same) != 1:
                 continue
-            item = self.items[owner - 1]
-            key = self.title_key() or ''
-            title = str(self.full[other].get(key) or self.rows[other].get(key) or '')
-            kinds = _roots(item.name) | _roots(item.shelf)
-            if not (kinds & _roots(title)) or not self.line_proven(other, owner):
-                continue
             line = same[0]
+            eligibility = self.review_listing(other, owner, lines[line])
+            if eligibility is None:
+                continue
             planned = {ident: qty for ident, qty in lines.items() if ident != line}
             planned[other] = lines[line]
             if self.spending_hold(planned) or (self.bound and self.fit_faults(list(planned))):
                 continue
-            choices[other] = line
+            choices[other] = {'line': line, 'eligibility': eligibility}
         return choices
 
-    def review_objective(self, lines, owners, proposed, better, payable):
+    def review_listing(self, ident, owner, qty):
+        if (ident not in self.full or not self.buyable(ident) or ident in self.checkout_pending
+                or ident in self.proven_refused or self.item_number(ident) != owner):
+            return None
+        stock = self.checkout_stock_confirmed.get(ident, self.checkout_stock_value(self.rows.get(ident, {})))
+        if not self.checkout_stock_available(stock, qty) or not self.line_proven(ident, owner):
+            return None
+        kind = self.review_kind(ident, owner)
+        if kind is None:
+            return None
+        requested_kind, title_kind = kind
+        return {'requested_kind': requested_kind, 'title_kind': title_kind, 'quantity': qty, 'stock': stock,
+                'requirements': [need for number, need in self.needs_now() if number == owner]}
+
+    def review_kind(self, ident, owner):
+        item = self.items[owner - 1]
+        title = str((self.full.get(ident) or {}).get(self.title_key() or '') or '')
+        qualifier = r'[,;:|/()\[\]–—]|\b(?:with|for|fits|compatible with|suitable for|listing)\s+'
+        title_kind = re.split(qualifier, title, maxsplit=1, flags=re.I)[0].strip()
+        requested_kind = re.split(qualifier, item.name, maxsplit=1, flags=re.I)[0].strip()
+        wanted = _near_words(requested_kind)
+        if wanted and _near_words(title_kind)[-len(wanted):] == wanted:
+            return requested_kind, title_kind
+        return None
+
+    def review_objective(self, lines, owners, proposed, better, payable, candidate_payable=False):
         for other in proposed:
-            line = better.get(other)
-            if not line:
+            alternative = better.get(other)
+            if not alternative:
                 continue
+            line = alternative['line']
+            evidence = {'candidate': other, 'eligibility': alternative['eligibility']}
             rule = self.item_pick(owners[line])
             if rule == 'cheapest':
                 current, unit = self.line_payment(line, lines, payable=payable)
-                price, other_unit = self.line_payment(other, {other: lines[line]}, payable=False)
+                price, other_unit = self.line_payment(other, {other: lines[line]}, payable=candidate_payable)
                 rival = self.convert_money(price, other_unit, unit)
                 if current is not None and rival is not None and rival < current - 1e-09:
                     return {'state': 'confirmed', 'source': 'listing_alternative', 'line': line, 'requirement': rule,
-                            'evidence': {'candidate': other, 'candidate_price': rival, 'unit_price': current, 'unit': unit}}
+                            'evidence': {**evidence, 'candidate_price': rival, 'unit_price': current, 'unit': unit}}
             elif rule in ('most', 'least') and (prop := self.brief.get('pick_measure')):
                 current = [pair for _, text in self.prop_pairs(line, prop, True) for pair in _amounts(text)]
                 rival = [pair for _, text in self.prop_pairs(other, prop, True) for pair in _amounts(text)]
@@ -12377,7 +12495,7 @@ class CartCheck:
                     gain = rival[0][0] - current[0][0]
                     if (rule == 'most' and gain > 0) or (rule == 'least' and gain < 0):
                         return {'state': 'confirmed', 'source': 'listing_alternative', 'line': line, 'requirement': rule,
-                                'evidence': {'candidate': other, 'property': prop, 'values': [current[0], rival[0]]}}
+                                'evidence': {**evidence, 'property': prop, 'values': [current[0], rival[0]]}}
         return {'state': 'unresolved', 'source': 'listing_alternative', 'evidence': {'candidates': proposed}}
 
     def needs_named(self, said: Any) -> list[tuple[int, str]]:
@@ -12424,6 +12542,7 @@ class CartCheck:
     def verdict_listings(self, ids: list[str]) -> str:
         lines: list[str] = []
         shown: set[str] = set(ids)
+        quantities = self.review_quantities(ids)
         for line in ids:
             number = self.item_number(line)
             if not number:
@@ -12431,11 +12550,20 @@ class CartCheck:
             pick = self.item_pick(number)
             pools: list[tuple[list[str], str]] = []
             if pick == 'cheapest' and self.price_of(line) is not None:
-                pools.append((sorted((i for i in self.cheaper_fits(number, ids, list(shown), self.price_of(line) or 0.0, line) if not self.ruled_out(i, number, True)), key=lambda i: self.price_of(i) or 0.0)[:self.limits.cheaper_read], f'cheaper than {line} and stating nothing against item {number}'))
+                cheaper = self.cheaper_fits(number, ids, list(shown), self.price_of(line) or 0.0, line)
+                eligible = [i for i in cheaper
+                            if not self.ruled_out(i, number, True) and self.review_listing(i, number, quantities[line])]
+                pools.append((sorted(eligible, key=lambda i: self.price_of(i) or 0.0)[:self.limits.cheaper_read],
+                              f'cheaper than {line} with matching listing and stock evidence for item {number}'))
             elif pick in ('most', 'least'):
-                pools.append(([i for i in reversed(self.seen_order) if i in self.named_ids(number) and i not in shown and self.buyable(i) and (not self.sold_out(i)) and (not self.ruled_out(i, number, True))][:self.limits.cheaper_read], f'other read listings of item {number} that no record rules out'))
+                named = set(self.named_ids(number))
+                eligible = [i for i in reversed(self.seen_order) if i in named and i not in shown
+                            and not self.ruled_out(i, number, True) and self.review_listing(i, number, quantities[line])]
+                pools.append((eligible[:self.limits.cheaper_read], f'other read listings with matching evidence for item {number}'))
             if not self.states_needs(line, number):
-                pools.append(([i for i in self.ranked_fits(number, shown) if not self.ruled_out(i, number, True)][:3], f'listings of item {number} that no record rules out, for a line no record proves'))
+                possible = [i for i in self.ranked_fits(number, shown) if i not in self.checkout_pending
+                            and not self.ruled_out(i, number, True) and self.review_kind(i, number)]
+                pools.append((possible[:3], f'listings of item {number} that no record rules out, for a line no record proves'))
             for pool, why in pools:
                 for ident in pool:
                     if ident in shown:
@@ -12872,7 +13000,7 @@ class CartFill:
         return self.order_holds(lines)
 
     def order_holds(self, lines: dict[str, int]) -> str:
-        if self.verdicts.get(self.check_key(list(lines))) is False:
+        if self.review_verdict(list(lines)) is False:
             return 'the cart check found a problem with these lines'
         links = self.fit_faults(list(lines)) if self.bound else []
         if links:
@@ -12994,7 +13122,7 @@ class CartFill:
             self.trace.append({'kind': 'review_unproven', 'lines': unproven})
             return ''
         self.check_cart(list(lines), self.limits.spend_hard)
-        if self.confirmed and (not self.verdicts.get(self.check_key(list(lines)))):
+        if self.confirmed and not self.review_verdict(list(lines)):
             return ''
         held = self.plan_holds(lines)
         if held:
@@ -13025,7 +13153,7 @@ class CartFill:
             if attempt:
                 self.reread_offers()
                 self.check_cart(list(lines), self.limits.spend_hard)
-                if self.confirmed and (not self.verdicts.get(self.check_key(list(lines)))) or self.left() < 1 or self.finished or any((self.sold_out(i) for i in lines)):
+                if self.confirmed and not self.review_verdict(list(lines)) or self.left() < 1 or self.finished or any(self.sold_out(i) for i in lines):
                     break
                 held = self.plan_holds(lines)
                 if held:
@@ -13340,7 +13468,7 @@ class Ending:
             return '; '.join(faults[:3])
         if self.bound and (links := self.fit_faults(list(lines))):
             return '; '.join(links[:3])
-        if self.verdicts.get(self.check_key(list(lines))) is False:
+        if self.review_verdict(list(lines)) is False:
             return 'the current cart check found a problem'
         return self.purchase_duty_hold()
 
@@ -13757,10 +13885,9 @@ class Ending:
                             self.checkout_stock_confirmed.pop(ident, None)
                 else:
                     evidence['price_affected'] = affected
-                    if self.roles.get('cart_view') or isinstance(self.cart_view, dict):
-                        self.checkout_quote_start = (self.cart_at, cart)
-                        self.checkout_quote_checked = None
-                        self.checkout_quote_pending = True
+                    self.checkout_quote_start = (self.cart_at, cart)
+                    self.checkout_quote_checked = None
+                    self.checkout_quote_pending = True
                     self.cart_seen_at = -1
             if stock_clauses or price_clauses:
                 self.version += 1
@@ -13831,18 +13958,70 @@ class Ending:
         revision, initial = self.checkout_quote_start
         return dict(initial if revision == self.cart_at else self.cart_lines)
 
+    def mutation_quote(self, name, body):
+        if not isinstance(body, dict) or not self.cart_lines:
+            return None
+        lists = [rows for key, rows in body.items() if isinstance(rows, list)
+                 and re.search(r'\b(?:lines|items|contents|cart|basket|trolley|bag)\b', _words(key))]
+        if len(lists) != 1 or len(lists[0]) != len(self.cart_lines):
+            return None
+        context = self.resolve_money_unit(self.money_unit(body), self.spending_unit())
+        records = []
+        amounts = []
+        for line in lists[0]:
+            ident = self.ident(line, True)
+            if ident not in self.cart_lines:
+                return None
+            counts = self.unit_counts(line)
+            aliases = [_count(v) for key, v in line.items() if _words(key) in ('line pieces', 'pieces', 'amount')]
+            if counts + aliases != [self.cart_lines[ident]]:
+                return None
+            unit = self.resolve_money_unit(self.money_unit(line), context)
+            prices = [self.money_reading(line[key], unit)
+                      for key in dict.fromkeys(('unit_price', self.price_key, 'price')) if key in line]
+            if not prices or len(set(prices)) != 1:
+                return None
+            price, unit = prices[0]
+            if price is None or unit == '!':
+                return None
+            amounts.append((price * self.cart_lines[ident], unit))
+            records.append({**line, 'qty': aliases[0]} if aliases else line)
+        subtotal, unit = self.money_sum(amounts)
+        if subtotal is None:
+            return None
+        totals = [value for key, value in body.items()
+                  if _snake(key) in PAYABLE_TOTAL_FIELDS or _words(key) in ('order cart total', 'cart total', 'basket total')]
+        if 'subtotal' in body:
+            value = self.convert_money(*self.money_reading(body['subtotal'], context), unit)
+            if value is None or abs(value - subtotal) > 1e-09:
+                return None
+            if not totals:
+                description = next((t['function'].get('description') or '' for t in self.tools
+                                    if t['function']['name'] == name), '')
+                if not re.search(r'\b(?:cart|basket|trolley|bag)\b.{0,50}\btotal\b', description, re.I):
+                    return None
+                totals.append(body['subtotal'])
+        fees = [self.money_reading(fee, context) for fee in self.cart_charges(body)]
+        expected, _ = self.money_sum([(subtotal, unit), *fees])
+        if not totals or expected is None:
+            return None
+        for raw in totals:
+            value = self.convert_money(*self.money_reading(raw, context), unit)
+            if value is None or abs(value - expected) > 1e-09:
+                return None
+        return {'lines': records, 'total': expected, 'unit': unit}
+
     def checkout_observed(self, tool, seen):
         if not isinstance(seen, (dict, list)) or _failed(seen):
             if tool == self.roles.get('cart_view') and self.checkout_quote_start is not None:
                 self.checkout_quote_checked = None
                 self.checkout_quote_pending = True
             return
-        cart_tool = tool == self.roles.get('cart_view')
+        cart_tool = tool in (self.roles.get('cart_view'), self.roles.get('cart'))
         records = self.cart_payment_records(seen) if cart_tool else self.records_in(seen)
         held = (self.checkout_quote_cart() if self.checkout_quote_start is not None
                 else {ident: qty for ident in self.cart_ids() if (qty := self.held_units(ident))})
         exact_quote = False
-        needs_line_price = True
         if cart_tool and isinstance(seen, dict):
             quantities = {ident: counts[0] for ident, line in records
                           if len(counts := self.unit_counts(line)) == 1}
@@ -13851,15 +14030,21 @@ class Ending:
                 context = self.resolve_money_unit(self.money_unit(seen), self.spending_unit())
                 quote = self.reported_payable(seen, context)
                 total = quote[0] if quote is not None else None
-                exact_quote = exact and total is not None
-                if exact_quote:
-                    needs_line_price = (self.brief.get('budget_scope') == 'each'
-                                        or any(scope != 'total' for scope, _ in self.spending_limits)
-                                        or any(self.price_cap(number) is not None for number in range(1, len(self.items) + 1)))
+                exact_quote = exact and total is not None and quote[1] != '!'
+                needs_line_price = (self.brief.get('budget_scope') == 'each'
+                                    or any(scope != 'total' for scope, _ in self.spending_limits)
+                                    or any(self.price_cap(number) is not None for number in range(1, len(self.items) + 1)))
+                if exact_quote and needs_line_price:
+                    for _, line in records:
+                        raw = line.get('unit_price', line.get(self.price_key, line.get('price')))
+                        price, unit = self.money_reading(raw, self.resolve_money_unit(self.money_unit(line), context))
+                        if self.convert_money(price, unit, self.spending_unit()) is None:
+                            exact_quote = False
+                            break
                 self.checkout_quote_pending = not exact_quote
                 self.checkout_quote_checked = (self.cart_at, held) if exact_quote else None
                 self.trace.append({'kind': 'checkout_quote', 'basket': held, 'observed': quantities,
-                                   'total': total, 'verified': exact_quote, 'step': self.step})
+                                   'total': total, 'verified': exact_quote, 'step': self.step, 'tool': tool})
             if exact and (self.checkout_quote_start is None or exact_quote):
                 self.cart_view = seen
                 self.cart_seen_at = self.step
@@ -13871,9 +14056,7 @@ class Ending:
             if cart_tool and (not qty or self.unit_counts(record) != [qty]):
                 continue
             if 'price' in needed and exact_quote:
-                price, unit = self.money_reading(record.get('unit_price', record.get(self.price_key, record.get('price'))), '')
-                if not needs_line_price or (price is not None and unit != '!'):
-                    needed.discard('price')
+                needed.discard('price')
             self.absorb(record)
             if 'stock' in needed and (stock := self.checkout_stock_value(record)) is not None:
                 label = record.get(self.stock_key)
@@ -14292,7 +14475,7 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
         cart = self.roles.get('cart')
         if not cart or self.brief.get('pick') in ('most', 'least'):
             return {}
-        verdict = self.verdicts.get(self.check_key(self.cart_ids()))
+        verdict = self.review_verdict(self.cart_ids())
         now = [i for i in self.cart_ids() if (self.held_units(i) or 0) > 0 and (not self.sold_out(i))]
         if not now or verdict is False:
             return {}
@@ -14374,7 +14557,7 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
                 break
             ids = [c for c in cart if c != line] + [ident]
             self.check_cart(ids, self.limits.spend_hard)
-            verdict = self.verdicts.get(self.check_key(ids))
+            verdict = self.review_verdict(ids)
             checked = checked or verdict is not None
             if verdict:
                 sure[line] = ident
@@ -14399,7 +14582,7 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
         units = self.cart_lines.get(line) or (self.items[number - 1].qty if number else 1)
         lines = {i: self.cart_lines.get(i, 1) for i in cart if i != line}
         lines[ident] = units
-        if not self.verdicts.get(self.check_key(list(lines))) or self.plan_holds(lines):
+        if not self.review_verdict(list(lines)) or self.plan_holds(lines):
             return ''
         calls = self.cart_calls(lines, [line])
         if not calls or len(calls) + 1 > self.left():
@@ -14699,7 +14882,7 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
             self.refuse_blocks = 1
             first = self.leads[0]
             self.check_cart([first], self.limits.spend_hard)
-            if self.verdicts.get(self.check_key([first])) and first in self.leads:
+            if self.review_verdict([first]) and first in self.leads:
                 self.confirmed = first
                 self.trace.append({'kind': 'refuse_blocked', 'confirmed': first})
                 return f"Not run yet (no step used). An independent check of {first}'s records says it meets every requirement. Add it to the cart at the requested quantity and check out; end without a purchase only if its record clearly breaks a requirement."

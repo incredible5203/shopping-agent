@@ -232,16 +232,176 @@ def single_controls(module, client):
     ), {'purchased': actual, 'reasons': reasons, 'review': said}
 
 
+def objective_controls(module, client):
+    listing = FIXTURE['LIB']['listing']
+    wool = {'material': 'wool', 'color': 'blue', 'length': '20 inches'}
+    current = dict(listing(COAT, 'Cardigans', 100, wool), title='Blue wool cardigan')
+    rival = dict(listing(OTHER, 'Cardigans', 75, wool), title='Natural wool cardigan with pockets')
+    claim = f'{OTHER} is a cheaper fitting cardigan than {COAT}.'
+    reviewer = {'ok': False, 'problems': [claim], 'about': [''], 'better': [OTHER]}
+    items = [('cardigan', 'Cardigans', 1, ['material: wool'])]
+
+    for label, other, stock_refusal in (
+            ('shared root is insufficient', dict(rival, title='Clasp and trim for a wool cardigan'), False),
+            ('product name modifying an accessory is insufficient', dict(rival, title='Blue wool cardigan buttons'), False),
+            ('new stock refusal overrides stale positive catalog', rival, True),
+            ('type and newer stock evidence combine', dict(rival, title='Blue wool cardigan buttons'), True)):
+        cart = [(OTHER if stock_refusal else COAT, 1)]
+        episode, store, prompts = make_episode(module, client, [current, other], items, cart, reviewer)
+        episode.items[0].pick = episode.brief['pick'] = 'cheapest'
+        if stock_refusal:
+            store.events.append(('stock', OTHER))
+            episode.act(episode.roles['buy'], {})
+            assert episode.checkout_pending.get(OTHER) == {'stock'} and episode.buyable(OTHER)
+            assert episode.run_cart({COAT: 1}, [OTHER], 1)
+        episode.check_cart()
+        actual = checkout(episode, store, 'act')
+        shown = OTHER in prompts[-1]
+        reasons = next(row['reasons'] for row in episode.trace if row['kind'] == 'review_reconciled')
+        yield label, actual and not shown and reasons[0]['state'] == 'unresolved', {'purchased': actual, 'shown': shown, 'reasons': reasons}
+
+    for hard_veto in (False, True):
+        complaint = f'{COAT} has brown color, not blue.'
+        rules = ['material: wool', 'color: blue'] if hard_veto else ['material: wool']
+        held = dict(current, attributes={**wool, 'color': 'brown'}) if hard_veto else current
+        verdict = ({'ok': False, 'problems': [claim, complaint], 'about': ['', 'color: blue'], 'better': [OTHER]}
+                   if hard_veto else reviewer)
+        episode, store, _ = make_episode(module, client, [held, rival], [('cardigan', 'Cardigans', 1, rules)], [(COAT, 1)], verdict)
+        episode.items[0].pick = episode.brief['pick'] = 'cheapest'
+        episode.check_cart()
+        key = episode.check_key([COAT])
+        assert episode.verdicts.get(key) is False
+        assert episode.run_cart({OTHER: 1}, [COAT], 1)
+        store.listings[OTHER]['price'] = 130
+        reply = episode.act(episode.roles['open'], {'item_id': OTHER})
+        episode.observe(episode.roles['open'], reply['observation'])
+        assert episode.run_cart({COAT: 1}, [OTHER], 1) and episode.check_key([COAT]) == key
+        actual = checkout(episode, store, 'act')
+        updated = next((row for row in reversed(episode.trace) if row.get('revalidated')), {})
+        states = [reason['state'] for reason in updated.get('reasons', [])]
+        expected = ['unresolved', 'confirmed'] if hard_veto else ['unresolved']
+        yield ('restored cart retains unrelated hard veto' if hard_veto else 'restored cart releases stale cheaper veto'), (
+            actual is not hard_veto and states == expected and updated.get('check_key') == key
+        ), {'purchased': actual, 'reconciled': updated}
+
+    for updated_price, already_kept in ((90, False), (130, False), (130, True)):
+        remains_cheapest = updated_price < 100
+        episode, store, prompts = make_episode(module, client, [current, rival], items, [(COAT, 1)], reviewer)
+        episode.items[0].pick = episode.brief['pick'] = 'cheapest'
+        reverse_claim = {'ok': False, 'problems': [f'{COAT} is a cheaper fitting cardigan than {OTHER}.'],
+                         'about': [''], 'better': [COAT]}
+
+        def heavy_review(_limit, _lead, prompt):
+            episode.judged_by = module.HEAVY
+            prompts.append(prompt)
+            if OTHER not in episode.cart_ids():
+                return reviewer
+            return {'ok': True} if remains_cheapest else reverse_claim
+
+        episode.judged_check = heavy_review
+        episode.check_cart()
+        initial = next(row for row in episode.trace if row['kind'] == 'review_reconciled')
+        assert initial['veto'] and initial['reasons'][0]['evidence']['candidate'] == OTHER
+        version = episode.version
+        assert episode.run_cart({OTHER: 1}, [COAT], 1)
+        if already_kept:
+            episode.check_cart()
+            assert any(row['kind'] == 'named_cart_kept' for row in episode.trace)
+        store.listings[OTHER]['price'] = updated_price
+        reply = episode.act(episode.roles['open'], {'item_id': OTHER})
+        episode.observe(episode.roles['open'], reply['observation'])
+        assert episode.price_of(OTHER) == updated_price and episode.price_of(COAT) == 100
+        if not already_kept:
+            episode.check_cart()
+        actual = checkout(episode, store, 'act')
+        kept = any(row['kind'] == 'named_cart_kept' for row in episode.trace)
+        label = ('named alternative retains its live price advantage' if remains_cheapest
+                 else 'named alternative loses its live price advantage')
+        ok = actual == remains_cheapest and kept == (already_kept or remains_cheapest)
+        if already_kept:
+            label = 'checkout rechecks a previously approved named alternative'
+            updated = next((row for row in reversed(episode.trace) if row.get('revalidated')), {})
+            ok = ok and updated.get('veto') and updated['reasons'][0]['evidence']['candidate'] == COAT
+        yield label, bool(ok), {
+            'purchased': actual, 'named_cart_kept': kept, 'review_calls': len(prompts),
+            'source_review_version': version, 'current_version': episode.version,
+            'source_price': 100, 'alternative_price': updated_price, 'store_calls': store.calls,
+        }
+
+    longest = dict(rival, attributes={**wool, 'length': '25 inches'})
+    compare = {'ok': False, 'problems': [f'{OTHER} is a better listing with the longest length.'], 'about': [''], 'better': [OTHER]}
+    episode, store, _ = make_episode(module, client, [current, longest], items, [(COAT, 1)], compare)
+    episode.items[0].pick = episode.brief['pick'] = 'most'
+    episode.brief['pick_measure'] = 'length'
+    episode.check_cart()
+    actual = checkout(episode, store, 'act')
+    reason = next(row['reasons'][0] for row in episode.trace if row['kind'] == 'review_reconciled')
+    evidence = reason.get('evidence', {})
+    yield 'eligible measured alternative retains objective veto', (
+        not actual and reason['state'] == 'confirmed' and evidence.get('eligibility', {}).get('stock') is True
+        and evidence.get('property') == 'length'
+    ), {'purchased': actual, 'reason': reason}
+
+
+def paid_objective_control(module, client, checkout_results):
+    task = 't-38edeb49f9'
+    held, sold, accessory = 'p-33e8e52c5d52', 'p-239119046405', 'p-6b10840a20f0'
+    root = checkout_results / 'AE-v22-corrected-s0'
+    filename = f'X0-{task}.json'
+    world = read(root / 'worlds' / filename)
+    trace = read(root / 'events' / filename)
+    brief = next(row['brief'] for row in trace if row['kind'] == 'brief')
+    verdict = next(row['got'] for row in trace if row['kind'] == 'check' and row['cart'] == [held])
+    assert verdict['better'] == [sold, accessory]
+    prior = next(row for row in trace if row['kind'] == 'checkout_refused')
+    assert prior['stock'] == 'definite' and prior['basket'] == {sold: 1}
+    lines = {}
+    for observation in world['canonical_observations'][:28]:
+        for row in records(observation):
+            ident = row.get('id')
+            if ident in (held, sold, accessory) and {'name', 'aisle_name', 'price', 'facts'} <= row.keys():
+                lines[ident] = row
+    assert lines.keys() == {held, sold, accessory}
+    items = [(item['name'], item['shelf'], item['quantity'], item['musts']) for item in brief['items']]
+    ledger = {('total', 'US CENTS'): {'scope': 'total', 'unit': 'US CENTS', 'cap': brief['budget'],
+                                       'strict': False, 'unknown': False, 'channel': 'brief'}}
+    episode, store, prompts = make_episode(module, client, observed_rows(lines), items, [(sold, 1)], verdict,
+                                           ledger=ledger, unit='US cents')
+    episode.items[0].pick = episode.brief['pick'] = 'cheapest'
+    refusal = world['canonical_observations'][23]
+    episode.checkout_refused({'observation': refusal}, dispatched=True)
+    assert episode.checkout_pending.get(sold) == {'stock'} and episode.buyable(sold)
+    store.listings[sold]['in_stock'] = False
+    assert episode.run_cart({held: 1}, [sold], 1)
+    episode.act(episode.roles['cart_view'], {})
+    episode.check_cart()
+    bought = checkout(episode, store, 'act')
+    review = next(row for row in episode.trace if row['kind'] == 'review_reconciled')
+    bought_lines = {ident: qty for ident, qty in (store.ended or ('', {}))[1].items() if qty > 0}
+    actual = bought_lines == {held: 1} and 'checkout 3212' in store.calls
+    shown = [ident for ident in (sold, accessory) if ident in prompts[-1]]
+    yield 'paid AE evidence and recorded adverse response release false hold', (
+        bought and actual and not shown and review.get('veto') is False
+    ), {'rebuilt_review': review, 'store_calls': store.calls, 'shown_alternatives': shown}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('agent', type=Path)
     parser.add_argument('p2_results', type=Path)
+    parser.add_argument('--checkout-results', type=Path, help='completed correction checkout wave containing AE')
     parser.add_argument('--failed-v22', action='store_true')
     args = parser.parse_args()
     if args.failed_v22:
         assert hashlib.sha256(args.agent.read_bytes()).hexdigest() == FAILED_SHA
+        if args.checkout_results:
+            parser.error('the original v22 predates checkout reconciliation, use the correction build for that wave')
     module, client = FIXTURE['load'](str(args.agent))
     results = [*paid_controls(module, client, args.p2_results), *single_controls(module, client)]
+    if not args.failed_v22:
+        results.extend(objective_controls(module, client))
+    if args.checkout_results:
+        results.extend(paid_objective_control(module, client, args.checkout_results))
     for name, ok, detail in results:
         print(f'{"PASS" if ok else "FAIL"} {name} {json.dumps(detail, ensure_ascii=False)}')
     print(f'{sum(ok for _, ok, _ in results)}/{len(results)} controls passed')

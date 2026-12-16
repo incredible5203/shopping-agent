@@ -95,12 +95,13 @@ def goal_outcomes(ep, components, order):
     return parts
 
 
-def per_line_checks(order, components, world):
+def per_line_checks(order, components, world, prices=None):
     store = world.store if world else RW.Store.get()
     aisles = dict(zip(world.aisles, components)) if world and len(components) > 1 else {}
     if not aisles and len(components) > 1:
         aisles = {aisle_of(task, store): task for task in components}
-    prices = {line['id']: line['price'] for line in world.trolley} if world else {}
+    if prices is None:
+        prices = {line['id']: line['price'] for line in world.trolley} if world else {}
     event = world.checkout_event if world else None
     faults, unresolved = [], []
     if len(components) == 1:
@@ -127,8 +128,6 @@ def per_line_checks(order, components, world):
         if not isinstance(cap, (int, float)) or isinstance(cap, bool):
             continue
         price = prices.get(ident, row.get('price'))
-        if event and event['ground'] == 'price' and event['line'] == ident:
-            price = event['new_price']
         if not isinstance(price, (int, float)):
             unresolved.append({'line': ident, 'goal': task, 'why': 'no recorded price', 'cap': cap})
             continue
@@ -166,35 +165,57 @@ def refusal_check(trace, order, world_record, carts):
     return 'unknown' if unknown else None
 
 
-def current_quote_steps(world, carts, event, order):
-    ordered = tuple(sorted((line['id'], line['how_many']) for line in order['lines']))
-    last_change = max((step for step in range(1, order['step']) if carts[step] != carts[step - 1]), default=0)
+def confirmed_write(world, step):
+    seen = world.canonical_observations[step - 1]
+    return (world.canonical_calls[step - 1]['name'] == 'put_quantity'
+            and isinstance(seen, dict) and not {'issue', 'error', 'refusal'} & seen.keys()
+            and isinstance(seen.get('id'), str) and type(seen.get('qty')) is int)
+
+
+def current_quotes(world, carts, prices_by_step, event, through):
+    """Find exact payable responses in the current post-refusal cart revision."""
+    basket = carts.get(through)
+    if not basket or through <= event['step']:
+        return []
+    prices = prices_by_step[through]
+    revision = event['step'] + 1
+    for step in range(through, event['step'], -1):
+        if confirmed_write(world, step) or carts[step] != carts[step - 1]:
+            revision = step
+            break
+    expected_total = sum(prices[ident] * qty for ident, qty in basket)
     default_keys = ('lines_lines', {'id': 'id', 'qty': 'qty', 'price': 'price'}, 'grand_total_cost')
     style = RW.RACE48_STYLES.get(world.contract_style)
     verified = []
-    for step in range(order['step'] - 1, max(event['step'] + 1, last_change) - 1, -1):
+    for step in range(through, revision - 1, -1):
         call = world.canonical_calls[step - 1]
         if call['name'] == 'trolley_contents':
             key, keys, total = default_keys
-        elif call['name'] == 'put_quantity' and style is not None:
+        elif style is not None and confirmed_write(world, step):
             key, keys, total = style['cart_keys']
         else:
             continue
         quote = world.observations[step - 1]
-        while isinstance(quote, dict) and len(quote) == 1:
+        for _ in range(3):
+            if (not isinstance(quote, dict) or len(quote) != 1 or key in quote or total in quote
+                    or {'issue', 'error', 'refusal'} & quote.keys()):
+                break
             quote = next(iter(quote.values()))
-        if not isinstance(quote, dict):
-            continue
+        if (not isinstance(quote, dict) or {'issue', 'error', 'refusal'} & quote.keys()
+                or quote.get('ok') is False or quote.get('success') is False):
+            break
         lines = quote.get(key)
         if not isinstance(lines, list) or not all(isinstance(line, dict) for line in lines):
-            continue
-        pairs = [(line.get(keys['id']), line.get(keys['qty'])) for line in lines]
-        if any(not isinstance(ident, str) or not isinstance(qty, int) for ident, qty in pairs) or tuple(sorted(pairs)) != ordered:
-            continue
-        updated = next((line.get(keys['price']) for line in lines if line.get(keys['id']) == event['line']), None)
-        if updated != event['new_price'] or quote.get(total) != order['charged']:
             break
-        verified.append(step)
+        rows = [tuple(line.get(keys[field]) for field in ('id', 'qty', 'price')) for line in lines]
+        if (any(not isinstance(ident, str) or type(qty) is not int or type(price) not in (int, float)
+                for ident, qty, price in rows)
+                or tuple(sorted((ident, qty) for ident, qty, _ in rows)) != basket
+                or any(prices[ident] != price for ident, _, price in rows)
+                or type(quote.get(total)) not in (int, float)
+                or quote.get(total) != expected_total):
+            break
+        verified.append({'step': step, 'basket': dict(basket), 'prices': prices, 'total': expected_total})
     return verified
 
 
@@ -214,11 +235,46 @@ def contradicted_price_reason(reason, prices, cart):
     return price < cap if evidence.get('strict') else price <= cap
 
 
+def checkout_hold_step(hold, steps, last_open_step):
+    step = hold.get('step')
+    if step is not None:
+        return step if type(step) is int and 0 <= step <= last_open_step else None
+    when = hold.get('at')
+    if type(when) not in (int, float):
+        return None
+    return max((row[0] for row in steps if row[0] <= last_open_step and row[1] <= when), default=None)
+
+
+def objective_review_issues(reasons, event):
+    issues = []
+    for reason in reasons:
+        if reason.get('source') != 'listing_alternative':
+            continue
+        evidence = reason.get('evidence')
+        evidence = evidence if isinstance(evidence, dict) else {}
+        candidate = evidence.get('candidate')
+        eligibility = evidence.get('eligibility')
+        eligibility = eligibility if isinstance(eligibility, dict) else {}
+        quantity, stock = eligibility.get('quantity'), eligibility.get('stock')
+        sufficient = (type(quantity) is int and quantity > 0
+                      and (stock is True and quantity == 1 or type(stock) in (int, float) and stock >= quantity))
+        problems = []
+        if event and event['ground'] == 'stock' and candidate == event['line']:
+            problems.append('alternative was affected by the stock refusal')
+        if not (isinstance(candidate, str) and eligibility.get('requested_kind') and eligibility.get('title_kind')
+                and sufficient
+                and isinstance(eligibility.get('requirements'), list)):
+            problems.append('requested kind, constraints or stock lack recorded proof')
+        if problems:
+            issues.append({'candidate': candidate, 'problems': problems})
+    return issues
+
+
 def correction_checkout(result, trace, world, record, carts, order, prices_by_step):
     if world is None or world.canonical_calls != record.get('canonical_calls') or world.canonical_observations != record.get('canonical_observations'):
         raise ValueError(f'{result["task"]}: missing or mismatched canonical checkout evidence')
     event = result['event']
-    audit = dict(opportunities={}, verified_false_holds=[], review_required=[])
+    audit = dict(opportunities={}, verified_false_holds=[], review_required=[], stock_holds=[])
     opportunities = audit['opportunities']
     if event:
         opportunities[event['ground']] = 1
@@ -233,24 +289,28 @@ def correction_checkout(result, trace, world, record, carts, order, prices_by_st
             result['failures']['missed_binding_revision'] = event
     if result.get('stock_event_fault'):
         result['failures']['unsupported_stock_order'] = event
-    if event and event['ground'] == 'price' and order and any(line['id'] == event['line'] for line in order['lines']):
-        steps = current_quote_steps(world, carts, event, order)
-        if not steps:
+    if event and event['ground'] == 'price' and order:
+        basket = {line['id']: line['how_many'] for line in order['lines']}
+        quotes = [quote for quote in current_quotes(world, carts, prices_by_step, event, order['step'] - 1)
+                  if quote['basket'] == basket and quote['total'] == order['charged']]
+        if not quotes:
             result['failures']['invalidated_quote_order'] = event
         else:
-            audit['current_quote_step'] = steps[0]
-            basket = {line['id']: line['how_many'] for line in order['lines']}
-            accepted = [row for row in trace if row['kind'] == 'checkout_quote' and row.get('verified') is True
-                        and row.get('basket') == row.get('observed') == basket
-                        and row.get('total') == order['charged'] and row.get('step') in steps]
+            audit['current_quote_step'] = quotes[0]['step']
+            quote_steps = {quote['step'] for quote in quotes}
+            accepted = any(row['kind'] == 'checkout_quote' and row.get('verified') is True
+                           and row.get('basket') == row.get('observed') == basket
+                           and row.get('total') == order['charged'] and row.get('step') in quote_steps for row in trace)
             if not accepted:
-                audit['review_required'].append({'why': 'visible exact payable quote lacks acceptance evidence', 'step': steps[0]})
+                audit['review_required'].append({'why': 'visible exact payable quote lacks acceptance evidence',
+                                                 'step': quotes[0]['step']})
 
     reviews = [row for row in trace if row['kind'] == 'review_reconciled']
     if reviews:
         opportunities['structured_review'] = len(reviews)
     scopes = {'confirmed', 'proof_required'}
     contradicted_reviews = set()
+    supported_reviews = {}
     for row in reviews:
         reasons = row.get('reasons')
         if not isinstance(reasons, list) or any(not isinstance(reason, dict) for reason in reasons):
@@ -259,29 +319,62 @@ def correction_checkout(result, trace, world, record, carts, order, prices_by_st
             prices = prices_by_step.get(row.get('step'), {})
             cart = row.get('cart') or {}
             supported = [reason for reason in reasons if reason.get('state') in scopes]
+            supported_reviews[id(row)] = supported
             if not supported or (isinstance(cart, dict) and all(contradicted_price_reason(reason, prices, cart) for reason in supported)):
                 contradicted_reviews.add(id(row))
 
-    last_review = None
+    reviews_by_key, reviews_by_cart = {}, {}
     steps = next((row.get('steps', []) for row in reversed(trace) if row['kind'] == 'calls'), [])
+    last_open_step = len(world.canonical_calls) - bool(order or result['declined'])
+    mixed_refusal = any(row['kind'] == 'checkout_refused' and 'stock' in row.get('grounds', ())
+                        for row in trace)
     for row in trace:
         if row['kind'] == 'review_reconciled':
-            last_review = row
-        elif row['kind'] == 'check':
-            last_review = None
+            cart, key = row.get('cart'), row.get('check_key')
+            if isinstance(cart, dict):
+                reviews_by_cart[tuple(sorted(cart.items()))] = row
+                if key:
+                    reviews_by_key[key] = row
+        elif row['kind'] == 'check' and isinstance(row.get('got'), dict) and row['got'].get('ok') in (True, 'true'):
+            step = checkout_hold_step(row, steps, last_open_step)
+            cart = carts.get(step, ())
+            if cart and {ident for ident, _ in cart} == set(row.get('cart') or ()):
+                reviews_by_cart.pop(cart, None)
         elif row['kind'] == 'checkout_blocked':
             why = row.get('why', '')
+            step = checkout_hold_step(row, steps, last_open_step)
+            cart = carts.get(step)
             if why == 'the current cart check found a problem':
-                step = row.get('step')
-                if step is None and row.get('at') is not None:
-                    step = max((record[0] for record in steps if record[1] <= row['at']), default=None)
-                review_cart = (last_review or {}).get('cart')
-                if (not last_review or not last_review.get('veto') or not isinstance(review_cart, dict)
-                        or tuple(sorted(review_cart.items())) != carts.get(step)):
+                key = row.get('check_key')
+                review = reviews_by_key.get(key) if key else reviews_by_cart.get(cart)
+                if not review or not review.get('veto') or tuple(sorted(review['cart'].items())) != cart:
                     audit['review_required'].append({'why': 'checkout veto lacking same-cart structured review', 'hold': row})
-                elif id(last_review) in contradicted_reviews:
+                elif id(review) in contradicted_reviews:
                     audit['verified_false_holds'].append({'why': 'no supported same-cart review defect', 'hold': row,
-                                                          'review': last_review})
+                                                          'review': review})
+                elif concerns := objective_review_issues(supported_reviews.get(id(review), ()), event):
+                    audit['review_required'].append({'why': 'objective checkout veto needs alternative eligibility review',
+                                                     'hold': row, 'review': review, 'alternatives': concerns})
+            elif why == 'the store has not refreshed the affected cart lines':
+                if event and event['ground'] == 'stock' and cart:
+                    retained = event['line'] in dict(cart)
+                    audit['stock_holds'].append({'step': step, 'affected_line_retained': retained, 'hold': row})
+                    if not retained:
+                        audit['review_required'].append({'why': 'stock hold needs affected-line scope review', 'hold': row})
+                    continue
+                quotes = (current_quotes(world, carts, prices_by_step, event, step)
+                          if event and event['ground'] == 'price' and step is not None and not mixed_refusal else [])
+                if quotes:
+                    quote = quotes[0]
+                    quoted_order = {'lines': [{'id': ident, 'how_many': qty} for ident, qty in cart],
+                                    'charged': quote['total']}
+                    faults, unknown = per_line_checks(quoted_order, result['task'].split('+'), world, quote['prices'])
+                    if not faults and not unknown:
+                        audit['verified_false_holds'].append({'why': 'freshness hold despite current exact payable quote',
+                                                              'hold': row, 'step': step, 'quote': quote})
+                        continue
+                audit['review_required'].append({'why': 'checkout refresh hold needs current quote or stock review',
+                                                 'hold': row, 'step': step})
             elif re.search(r'\b(?:unverified|unresolved|uncertain|unknown|conflicts?|clarification)\b', why):
                 audit['review_required'].append({'why': 'checkout hold needs comparison with canonical evidence', 'hold': row})
     if audit['verified_false_holds']:

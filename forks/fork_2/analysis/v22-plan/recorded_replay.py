@@ -1,4 +1,4 @@
-"""Replay v21 F or G and failed v22 recordings up to a changed model request.
+"""Replay v21 F or G and both paid v22 recordings up to a changed model request.
 
 Run with Python in isolated mode. Pass each recorded run directory with --run.
 Only episodes whose native source reproduces the recording enter a comparison.
@@ -28,7 +28,9 @@ G_SHA = '68b816451ce4161d27cac5efa0591e669c15eb4d371e5bea4b997fc4ad45dd08'
 FAILED_V22_SHA = '485a92163200848e6c7c2253e71c3245e983e34b7a157b5aaa42d2078abc95c0'
 FAILED_V22_BUILD = '5d2577ce5ebd64e27c69894db2d6373f5d6a6d8f'
 FAILED_V22_PATH = 'forks/fork_2/agent.py'
-ARMS = {F_SHA: 'F', G_SHA: 'G', FAILED_V22_SHA: 'failed-v22'}
+CORRECTED_V22_SHA = '14a07e575903c29e8f2b8f59e20b1f986a8b35100e24b5bac437a5046339fdbf'
+CORRECTED_V22_BUILD = 'dd58245f9b2c64b7d0f6b6294d4cd23176d07a40'
+ARMS = {F_SHA: 'F', G_SHA: 'G', FAILED_V22_SHA: 'failed-v22', CORRECTED_V22_SHA: 'corrected-v22'}
 
 
 def sha(path):
@@ -71,6 +73,8 @@ def load_run(directory, load_calls):
         raise ValueError(f'{directory}: unsupported recording artifact {digest}')
     if native == 'failed-v22' and (summary['build'], artifact_path) != (FAILED_V22_BUILD, FAILED_V22_PATH):
         raise ValueError(f'{directory}: wrong failed-v22 build or artifact path')
+    if native == 'corrected-v22' and (summary['build'], artifact_path) != (CORRECTED_V22_BUILD, FAILED_V22_PATH):
+        raise ValueError(f'{directory}: wrong corrected-v22 build or artifact path')
     episodes = [json.loads(line) for line in files['episodes.jsonl'].read_text().splitlines()]
     tasks = [row['task'] for row in episodes]
     if len(set(tasks)) != len(tasks) or any(row['slot'] != 'X0' for row in episodes):
@@ -210,13 +214,14 @@ def main():
     parser.add_argument('--stage-f', type=Path, help='path to the v21 stage F source')
     parser.add_argument('--stage-g', type=Path, default=FORK / 'agent_v21.py')
     parser.add_argument('--failed-v22', type=Path, help='path to the original paid v22 source')
+    parser.add_argument('--corrected-v22', type=Path, help='path to the paid checkout correction source')
     parser.add_argument('--working', type=Path, default=FORK / 'agent.py')
     parser.add_argument('--working-sha256', help='require this exact working source hash')
     parser.add_argument('--reservations', action='store_true',
                         help='estimate one-worker episode reservations through the first changed request')
     arms = parser.add_mutually_exclusive_group()
     arms.add_argument('--native-only', action='store_true')
-    arms.add_argument('--arm', choices=('F', 'G', 'failed-v22', 'working'), action='append')
+    arms.add_argument('--arm', choices=(*ARMS.values(), 'working'), action='append')
     parser.add_argument('--task', action='append')
     parser.add_argument('--seed', type=int, help='for a recording folder without a seed suffix')
     parser.add_argument('--limit', type=int, help='maximum selected episodes per run directory')
@@ -226,7 +231,8 @@ def main():
     args.arm = list(dict.fromkeys(args.arm or ('G', 'working')))
     args.run = [path.resolve() for path in args.run]
     inputs = {'F': (args.stage_f, F_SHA), 'G': (args.stage_g, G_SHA),
-              'failed-v22': (args.failed_v22, FAILED_V22_SHA)}
+              'failed-v22': (args.failed_v22, FAILED_V22_SHA),
+              'corrected-v22': (args.corrected_v22, CORRECTED_V22_SHA)}
     if not args.native_only and 'working' in args.arm:
         inputs['working'] = (args.working, args.working_sha256)
     paths = {arm: path.resolve() for arm, (path, _) in inputs.items() if path is not None}
