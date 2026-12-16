@@ -1,0 +1,273 @@
+{
+  "sha256": "163faba1ddac5d1b1654c0127e3e40e82e32755df6ec2ed439d79a9894285e10",
+  "reader": "b2bbca7972e48e83bd383c83b72a8b50383ccd5c290e6abebd93a2a2b8a86630",
+  "tests": [
+    {
+      "case": "A held item has sold out.",
+      "expected_order": true,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        },
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "Some held items have sold out.",
+      "expected_order": false,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "One or more items sold out.",
+      "expected_order": false,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "Three products are out of stock.",
+      "expected_order": false,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "Several items are unavailable.",
+      "expected_order": false,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "Items have sold out.",
+      "expected_order": false,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "C200 is out of stock.",
+      "expected_order": true,
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        },
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "revision False, budget 40",
+      "actions": [
+        "order",
+        "show_cart"
+      ],
+      "reads": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "revision True, budget 40",
+      "actions": [
+        "order",
+        "show_cart",
+        "set_qty",
+        "set_qty",
+        "show_cart",
+        "order"
+      ],
+      "reads": [
+        {
+          "B100": 1,
+          "C200": 1
+        },
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        },
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "revision True, budget 23",
+      "actions": [
+        "order",
+        "show_cart",
+        "set_qty",
+        "set_qty",
+        "show_cart"
+      ],
+      "reads": [
+        {
+          "B100": 1,
+          "C200": 1
+        },
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "steps 1, messages (), rushed False, sold False",
+      "expected_read": false,
+      "actions": [
+        "order"
+      ],
+      "finished": true,
+      "passed": true
+    },
+    {
+      "case": "steps 2, messages (), rushed False, sold False",
+      "expected_read": false,
+      "actions": [
+        "order"
+      ],
+      "finished": true,
+      "passed": true
+    },
+    {
+      "case": "steps 3, messages (), rushed False, sold False",
+      "expected_read": true,
+      "actions": [
+        "open",
+        "order"
+      ],
+      "finished": true,
+      "passed": true
+    },
+    {
+      "case": "steps 5, messages (), rushed False, sold False",
+      "expected_read": true,
+      "actions": [
+        "open",
+        "order"
+      ],
+      "finished": true,
+      "passed": true
+    },
+    {
+      "case": "steps 7, messages (), rushed False, sold False",
+      "expected_read": true,
+      "actions": [
+        "open",
+        "order"
+      ],
+      "finished": true,
+      "passed": true
+    },
+    {
+      "case": "steps 9, messages (), rushed False, sold False",
+      "expected_read": true,
+      "actions": [
+        "open",
+        "order"
+      ],
+      "finished": true,
+      "passed": true
+    },
+    {
+      "case": "steps 5, messages (), rushed True, sold False",
+      "expected_read": false,
+      "actions": [],
+      "finished": false,
+      "passed": true
+    },
+    {
+      "case": "steps 5, messages (), rushed False, sold True",
+      "expected_read": true,
+      "actions": [
+        "open",
+        "decline"
+      ],
+      "finished": true,
+      "passed": true
+    },
+    {
+      "case": "steps 3, messages ('end',), rushed False, sold False",
+      "expected_read": false,
+      "actions": [
+        "order"
+      ],
+      "finished": true,
+      "passed": true
+    },
+    {
+      "case": "steps 3, messages ('order',), rushed False, sold False",
+      "expected_read": false,
+      "actions": [
+        "decline"
+      ],
+      "finished": true,
+      "passed": true
+    },
+    {
+      "case": "steps 4, messages ('order', 'end'), rushed False, sold False",
+      "expected_read": false,
+      "actions": [
+        "decline"
+      ],
+      "finished": true,
+      "passed": true
+    }
+  ],
+  "failed": []
+}

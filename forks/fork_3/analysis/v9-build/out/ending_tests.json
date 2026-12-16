@@ -1,0 +1,779 @@
+{
+  "sha256": "163faba1ddac5d1b1654c0127e3e40e82e32755df6ec2ed439d79a9894285e10",
+  "checker": "1cddbac7e72cc8405af558a33e134b8b733a0e044e93954c009737b753ebdce5",
+  "public": "3449e8618102121928b9f8c17ca2662e3f602648a68d137f70bd8b2db8f0540b",
+  "fixture": "c2696c689a83e3796c1be3cbd1213c8a91b9d32dd13782542ddf65658b187bdc",
+  "loader": "925ec4be1526ffebae08565e0536ec0e0d1aae1412093ef8d2a474d9922b5d47",
+  "count": 50,
+  "failed": [],
+  "tests": [
+    {
+      "case": "different_buy/finish",
+      "route": "finish",
+      "buy_checks": 0,
+      "calls": [
+        {
+          "args": {
+            "decision": "decline"
+          },
+          "result": "decline",
+          "checks_before": 0
+        }
+      ],
+      "target_role": "refuse",
+      "refuse_args": {
+        "decision": "decline"
+      },
+      "shape_line": 12510,
+      "shaped": {
+        "decision": "decline"
+      },
+      "faults": [],
+      "act_args": {
+        "decision": "decline"
+      },
+      "dispatch_gate": 5718,
+      "finished": true,
+      "steps_used": 1,
+      "outcome": "decline",
+      "errors": []
+    },
+    {
+      "case": "different_buy/act",
+      "route": "act",
+      "buy_checks": 0,
+      "calls": [
+        {
+          "args": {
+            "decision": "decline"
+          },
+          "result": "decline",
+          "checks_before": 0
+        }
+      ],
+      "target_role": "refuse",
+      "refuse_args": {
+        "decision": "decline"
+      },
+      "act_args": {
+        "decision": "decline"
+      },
+      "dispatch_gate": 5718,
+      "finished": true,
+      "steps_used": 1,
+      "outcome": "decline",
+      "errors": []
+    },
+    {
+      "case": "optional/finish",
+      "route": "finish",
+      "buy_checks": 0,
+      "calls": [
+        {
+          "args": {
+            "decision": "decline"
+          },
+          "result": "decline",
+          "checks_before": 0
+        }
+      ],
+      "target_role": "refuse",
+      "refuse_args": {
+        "decision": "decline"
+      },
+      "shape_line": 12510,
+      "shaped": {
+        "decision": "decline"
+      },
+      "faults": [],
+      "act_args": {
+        "decision": "decline"
+      },
+      "dispatch_gate": 5718,
+      "finished": true,
+      "steps_used": 1,
+      "outcome": "decline",
+      "errors": []
+    },
+    {
+      "case": "optional/act",
+      "route": "act",
+      "buy_checks": 0,
+      "calls": [
+        {
+          "args": {
+            "decision": "decline"
+          },
+          "result": "decline",
+          "checks_before": 0
+        }
+      ],
+      "target_role": "refuse",
+      "refuse_args": {
+        "decision": "decline"
+      },
+      "act_args": {
+        "decision": "decline"
+      },
+      "dispatch_gate": 5718,
+      "finished": true,
+      "steps_used": 1,
+      "outcome": "decline",
+      "errors": []
+    },
+    {
+      "case": "two_buys/finish",
+      "route": "finish",
+      "buy_checks": 0,
+      "calls": [
+        {
+          "args": {
+            "decision": "decline"
+          },
+          "result": "decline",
+          "checks_before": 0
+        }
+      ],
+      "target_role": "refuse",
+      "refuse_args": {
+        "decision": "decline"
+      },
+      "shape_line": 12510,
+      "shaped": {
+        "decision": "decline"
+      },
+      "faults": [],
+      "act_args": {
+        "decision": "decline"
+      },
+      "dispatch_gate": 5718,
+      "finished": true,
+      "steps_used": 1,
+      "outcome": "decline",
+      "errors": []
+    },
+    {
+      "case": "two_buys/act",
+      "route": "act",
+      "buy_checks": 0,
+      "calls": [
+        {
+          "args": {
+            "decision": "decline"
+          },
+          "result": "decline",
+          "checks_before": 0
+        }
+      ],
+      "target_role": "refuse",
+      "refuse_args": {
+        "decision": "decline"
+      },
+      "act_args": {
+        "decision": "decline"
+      },
+      "dispatch_gate": 5718,
+      "finished": true,
+      "steps_used": 1,
+      "outcome": "decline",
+      "errors": []
+    },
+    {
+      "case": "documented_codes/finish",
+      "route": "finish",
+      "buy_checks": 0,
+      "calls": [
+        {
+          "args": {
+            "operation": "Y"
+          },
+          "result": "decline",
+          "checks_before": 0
+        }
+      ],
+      "target_role": "refuse",
+      "refuse_args": {
+        "operation": "Y"
+      },
+      "shape_line": 12510,
+      "shaped": {
+        "operation": "Y"
+      },
+      "faults": [],
+      "act_args": {
+        "operation": "Y"
+      },
+      "dispatch_gate": 5718,
+      "finished": true,
+      "steps_used": 1,
+      "outcome": "decline",
+      "errors": []
+    },
+    {
+      "case": "documented_codes/act",
+      "route": "act",
+      "buy_checks": 0,
+      "calls": [
+        {
+          "args": {
+            "operation": "Y"
+          },
+          "result": "decline",
+          "checks_before": 0
+        }
+      ],
+      "target_role": "refuse",
+      "refuse_args": {
+        "operation": "Y"
+      },
+      "act_args": {
+        "operation": "Y"
+      },
+      "dispatch_gate": 5718,
+      "finished": true,
+      "steps_used": 1,
+      "outcome": "decline",
+      "errors": []
+    },
+    {
+      "case": "inverse_boolean/finish",
+      "route": "finish",
+      "buy_checks": 0,
+      "calls": [
+        {
+          "args": {
+            "decline": true
+          },
+          "result": "decline",
+          "checks_before": 0
+        }
+      ],
+      "target_role": "refuse",
+      "refuse_args": {
+        "decline": true
+      },
+      "shape_line": 12510,
+      "shaped": {
+        "decline": true
+      },
+      "faults": [],
+      "act_args": {
+        "decline": true
+      },
+      "dispatch_gate": 5718,
+      "finished": true,
+      "steps_used": 1,
+      "outcome": "decline",
+      "errors": []
+    },
+    {
+      "case": "inverse_boolean/act",
+      "route": "act",
+      "buy_checks": 0,
+      "calls": [
+        {
+          "args": {
+            "decline": true
+          },
+          "result": "decline",
+          "checks_before": 0
+        }
+      ],
+      "target_role": "refuse",
+      "refuse_args": {
+        "decline": true
+      },
+      "act_args": {
+        "decline": true
+      },
+      "dispatch_gate": 5718,
+      "finished": true,
+      "steps_used": 1,
+      "outcome": "decline",
+      "errors": []
+    },
+    {
+      "case": "swapped codes/act",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "action": "Q"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "opaque codes/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "unrelated field/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "contradictory mapping/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "optional explicit decline/act",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "action": "decline"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "no inference by elimination/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "nested swapped True/act",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "choice": {
+                "decline": false,
+                "units": 2
+              }
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "inverse True/act",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "decline": false
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "nested swapped False/act",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "choice": {
+                "decline": true,
+                "units": 0
+              }
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "inverse False/act",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "decline": true
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "swapped codes/finish",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "action": "Q"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "opaque codes/finish",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "unrelated field/finish",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "contradictory mapping/finish",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "optional explicit decline/finish",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "action": "decline"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "no inference by elimination/finish",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "nested swapped True/finish",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "choice": {
+                "decline": false,
+                "units": 2
+              }
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "inverse True/finish",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "decline": false
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "nested swapped False/finish",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "choice": {
+                "decline": true,
+                "units": 0
+              }
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "inverse False/finish",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "decline": true
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "missing optional mode/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "conflicting polarity/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "missing sibling/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "incorrect type/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "coercible sibling/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "undeclared key/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "purchase gate/act",
+      "expected": "veto",
+      "calls": [],
+      "checks": [
+        [
+          "the cart costs more than the budget of 1"
+        ],
+        [
+          "the cart costs more than the budget of 1"
+        ]
+      ],
+      "errors": []
+    },
+    {
+      "case": "pending procedure/act",
+      "expected": "veto",
+      "calls": [],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "two purchases/act",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "action": "order"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "typed numeric mapping/act",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "action": 0
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "unknown buy alternative/finish",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "action": "decline"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "ungrounded numeric/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "no default operation/finish",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "conflicting flags/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "contradictory boolean mapping/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "opaque plus flag/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "unrelated reason/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "untyped ambiguous code/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "explicit YES/act",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "purchase": "YES"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "explicit NO/act",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "purchase": "NO"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    }
+  ]
+}

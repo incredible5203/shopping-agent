@@ -1,0 +1,851 @@
+{
+  "sha256": "163faba1ddac5d1b1654c0127e3e40e82e32755df6ec2ed439d79a9894285e10",
+  "count": 52,
+  "tests": [
+    {
+      "case": "verb message decline/act",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "verb": "no_order",
+              "message": "Unavailable"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "verb message order/act",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "verb": "buy",
+              "message": "Confirmed"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "verb note decline/act",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "verb": "no_order",
+              "note": "Unavailable"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "verb note order/act",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "verb": "buy",
+              "note": "Confirmed"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "verb reason decline/act",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "verb": "no_order",
+              "reason": "Unavailable"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "verb reason order/act",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "verb": "buy",
+              "reason": "Confirmed"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "verb NoteNote decline/act",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "verb": "no_order",
+              "NoteNote": "Unavailable"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "verb NoteNote order/act",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "verb": "buy",
+              "NoteNote": "Confirmed"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "verb commentMessage decline/act",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "verb": "no_order",
+              "commentMessage": "Unavailable"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "verb commentMessage order/act",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "verb": "buy",
+              "commentMessage": "Confirmed"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "competing verb state/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "competing verb action/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "competing verb instruction/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "selection message decline/act",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "selection": "no_order",
+              "message": "Unavailable"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "selection message order/act",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "selection": "buy",
+              "message": "Confirmed"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "selection note decline/act",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "selection": "no_order",
+              "note": "Unavailable"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "selection note order/act",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "selection": "buy",
+              "note": "Confirmed"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "selection reason decline/act",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "selection": "no_order",
+              "reason": "Unavailable"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "selection reason order/act",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "selection": "buy",
+              "reason": "Confirmed"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "selection NoteNote decline/act",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "selection": "no_order",
+              "NoteNote": "Unavailable"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "selection NoteNote order/act",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "selection": "buy",
+              "NoteNote": "Confirmed"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "selection commentMessage decline/act",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "selection": "no_order",
+              "commentMessage": "Unavailable"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "selection commentMessage order/act",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "selection": "buy",
+              "commentMessage": "Confirmed"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "competing selection state/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "competing selection action/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "competing selection instruction/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "verb message decline/finish",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "verb": "no_order",
+              "message": "Unavailable"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "verb message order/finish",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "verb": "buy",
+              "message": "Confirmed"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "verb note decline/finish",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "verb": "no_order",
+              "note": "Unavailable"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "verb note order/finish",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "verb": "buy",
+              "note": "Confirmed"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "verb reason decline/finish",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "verb": "no_order",
+              "reason": "Unavailable"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "verb reason order/finish",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "verb": "buy",
+              "reason": "Confirmed"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "verb NoteNote decline/finish",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "verb": "no_order",
+              "NoteNote": "Unavailable"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "verb NoteNote order/finish",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "verb": "buy",
+              "NoteNote": "Confirmed"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "verb commentMessage decline/finish",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "verb": "no_order",
+              "commentMessage": "Unavailable"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "verb commentMessage order/finish",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "verb": "buy",
+              "commentMessage": "Confirmed"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "competing verb state/finish",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "competing verb action/finish",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "competing verb instruction/finish",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "selection message decline/finish",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "selection": "no_order",
+              "message": "Unavailable"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "selection message order/finish",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "selection": "buy",
+              "message": "Confirmed"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "selection note decline/finish",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "selection": "no_order",
+              "note": "Unavailable"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "selection note order/finish",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "selection": "buy",
+              "note": "Confirmed"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "selection reason decline/finish",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "selection": "no_order",
+              "reason": "Unavailable"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "selection reason order/finish",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "selection": "buy",
+              "reason": "Confirmed"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "selection NoteNote decline/finish",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "selection": "no_order",
+              "NoteNote": "Unavailable"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "selection NoteNote order/finish",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "selection": "buy",
+              "NoteNote": "Confirmed"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "selection commentMessage decline/finish",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "selection": "no_order",
+              "commentMessage": "Unavailable"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "selection commentMessage order/finish",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "selection": "buy",
+              "commentMessage": "Confirmed"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "competing selection state/finish",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "competing selection action/finish",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "competing selection instruction/finish",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    }
+  ],
+  "failed": []
+}

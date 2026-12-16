@@ -1,0 +1,975 @@
+{
+  "count": 58,
+  "failed": [],
+  "fixture": "c2696c689a83e3796c1be3cbd1213c8a91b9d32dd13782542ddf65658b187bdc",
+  "reader": "769568bc442a047d333a1a3645452ca182ba4bd50301b00d37919af22abda374",
+  "sha256": "163faba1ddac5d1b1654c0127e3e40e82e32755df6ec2ed439d79a9894285e10",
+  "tests": [
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "order"
+      ],
+      "case": "higher",
+      "catalog": 11,
+      "expected": [
+        "order"
+      ],
+      "faults": [],
+      "price": 15.0,
+      "route": "direct",
+      "sent": [
+        "order"
+      ],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "order"
+      ],
+      "case": "lower",
+      "catalog": 11,
+      "expected": [
+        "order"
+      ],
+      "faults": [],
+      "price": 8.0,
+      "route": "direct",
+      "sent": [
+        "order"
+      ],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "total cap",
+      "catalog": 11,
+      "expected": [],
+      "faults": [
+        "the updated prices exceed the budget",
+        "the cart costs more than the budget of 24"
+      ],
+      "price": 15.0,
+      "route": "direct",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "item cap",
+      "catalog": 11,
+      "expected": [],
+      "faults": [
+        "verify the item budget"
+      ],
+      "price": 15.0,
+      "route": "direct",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "order"
+      ],
+      "case": "item cap exact",
+      "catalog": 11,
+      "expected": [
+        "order"
+      ],
+      "faults": [],
+      "price": 15.0,
+      "route": "direct",
+      "sent": [
+        "order"
+      ],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "zero item cap",
+      "catalog": 11,
+      "expected": [],
+      "faults": [
+        "verify the item budget"
+      ],
+      "price": 15.0,
+      "route": "direct",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "goal quantity",
+      "catalog": 11,
+      "expected": [],
+      "faults": [
+        "verify the item budget"
+      ],
+      "price": 15.0,
+      "route": "direct",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "order"
+      ],
+      "case": "unit limit",
+      "catalog": 11,
+      "expected": [
+        "order"
+      ],
+      "faults": [],
+      "price": 15.0,
+      "route": "direct",
+      "sent": [
+        "order"
+      ],
+      "success": true
+    },
+    {
+      "actions": [
+        "order"
+      ],
+      "case": "unknown charge",
+      "catalog": 11,
+      "expected": [],
+      "faults": [
+        "verify the changed amount payable"
+      ],
+      "price": 11.0,
+      "route": "direct",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "conflicting total",
+      "catalog": 11,
+      "expected": [],
+      "faults": [
+        "verify the changed amount payable"
+      ],
+      "price": 11.0,
+      "route": "direct",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "fee over limit",
+      "catalog": 11,
+      "expected": [],
+      "faults": [
+        "the updated prices exceed the budget"
+      ],
+      "price": 15.0,
+      "route": "direct",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "order"
+      ],
+      "case": "fee exact",
+      "catalog": 11,
+      "expected": [
+        "order"
+      ],
+      "faults": [],
+      "price": 15.0,
+      "route": "direct",
+      "sent": [
+        "order"
+      ],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "changed variant",
+      "catalog": 11,
+      "expected": [],
+      "faults": [
+        "verify the changed amount payable"
+      ],
+      "price": 11.0,
+      "route": "direct",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "wrong quantity",
+      "catalog": 11,
+      "expected": [],
+      "faults": [
+        "verify the changed amount payable"
+      ],
+      "price": 11.0,
+      "route": "direct",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "partial",
+      "catalog": 11,
+      "expected": [],
+      "faults": [
+        "verify the changed amount payable"
+      ],
+      "price": 11.0,
+      "route": "direct",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "order"
+      ],
+      "case": "same variant",
+      "catalog": 11,
+      "expected": [
+        "order"
+      ],
+      "faults": [],
+      "price": 15.0,
+      "route": "direct",
+      "sent": [
+        "order"
+      ],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "variant changes later",
+      "catalog": 11,
+      "expected": [],
+      "faults": [
+        "verify the changed amount payable"
+      ],
+      "price": 11.0,
+      "route": "direct",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "order"
+      ],
+      "case": "same currency",
+      "catalog": 11,
+      "expected": [
+        "order"
+      ],
+      "faults": [],
+      "price": 15.0,
+      "route": "direct",
+      "sent": [
+        "order"
+      ],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "set_qty",
+        "set_qty",
+        "order"
+      ],
+      "case": "fourteen is above catalog but under payable",
+      "catalog": 11,
+      "expected": [
+        "order"
+      ],
+      "faults": [],
+      "price": 11.0,
+      "route": "direct",
+      "sent": [
+        "order"
+      ],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "order"
+      ],
+      "case": "no cheaper fit",
+      "catalog": 11,
+      "expected": [
+        "order"
+      ],
+      "faults": [],
+      "price": 13.0,
+      "route": "direct",
+      "sent": [
+        "order"
+      ],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "order"
+      ],
+      "case": "goal cap per unit",
+      "catalog": 11,
+      "expected": [
+        "order"
+      ],
+      "faults": [],
+      "price": 15.0,
+      "route": "direct",
+      "sent": [
+        "order"
+      ],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "unit changes later",
+      "catalog": 11,
+      "expected": [],
+      "faults": [
+        "verify the changed amount payable"
+      ],
+      "price": 11.0,
+      "route": "direct",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "conflicting currency",
+      "catalog": 11,
+      "expected": [],
+      "faults": [
+        "verify the changed amount payable"
+      ],
+      "price": 11.0,
+      "route": "direct",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "same named fee with inconsistent total",
+      "catalog": 11,
+      "expected": [],
+      "faults": [
+        "verify the changed amount payable"
+      ],
+      "price": 11.0,
+      "route": "direct",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "price changed after approval",
+      "catalog": 11,
+      "expected": [],
+      "faults": [
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "price": 15.0,
+      "route": "direct",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "order"
+      ],
+      "case": "renewed approval",
+      "catalog": 11,
+      "expected": [
+        "order"
+      ],
+      "faults": [],
+      "price": 15.0,
+      "route": "direct",
+      "sent": [
+        "order"
+      ],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "order"
+      ],
+      "case": "new refusal",
+      "catalog": 11,
+      "expected": [],
+      "faults": [
+        "verify the changed amount payable",
+        "verify the changed amount payable"
+      ],
+      "price": 11.0,
+      "route": "direct",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "cart revision",
+      "catalog": 11,
+      "expected": [],
+      "faults": [
+        "verify the changed amount payable"
+      ],
+      "price": 11.0,
+      "route": "direct",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "read_cart"
+      ],
+      "case": "conflicting second receipt",
+      "catalog": 11,
+      "expected": [],
+      "faults": [
+        "verify the changed amount payable"
+      ],
+      "price": 11.0,
+      "route": "direct",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "order"
+      ],
+      "case": "higher",
+      "catalog": 11,
+      "expected": [
+        "order"
+      ],
+      "faults": [],
+      "price": 15.0,
+      "route": "model",
+      "sent": [
+        "order"
+      ],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "order"
+      ],
+      "case": "lower",
+      "catalog": 11,
+      "expected": [
+        "order"
+      ],
+      "faults": [],
+      "price": 8.0,
+      "route": "model",
+      "sent": [
+        "order"
+      ],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "total cap",
+      "catalog": 11,
+      "expected": [],
+      "faults": [],
+      "price": 15.0,
+      "route": "model",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "item cap",
+      "catalog": 11,
+      "expected": [],
+      "faults": [],
+      "price": 15.0,
+      "route": "model",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "order"
+      ],
+      "case": "item cap exact",
+      "catalog": 11,
+      "expected": [
+        "order"
+      ],
+      "faults": [],
+      "price": 15.0,
+      "route": "model",
+      "sent": [
+        "order"
+      ],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "zero item cap",
+      "catalog": 11,
+      "expected": [],
+      "faults": [],
+      "price": 15.0,
+      "route": "model",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "goal quantity",
+      "catalog": 11,
+      "expected": [],
+      "faults": [],
+      "price": 15.0,
+      "route": "model",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "order"
+      ],
+      "case": "unit limit",
+      "catalog": 11,
+      "expected": [
+        "order"
+      ],
+      "faults": [],
+      "price": 15.0,
+      "route": "model",
+      "sent": [
+        "order"
+      ],
+      "success": true
+    },
+    {
+      "actions": [
+        "order"
+      ],
+      "case": "unknown charge",
+      "catalog": 11,
+      "expected": [],
+      "faults": [],
+      "price": 11.0,
+      "route": "model",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "conflicting total",
+      "catalog": 11,
+      "expected": [],
+      "faults": [],
+      "price": 11.0,
+      "route": "model",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "fee over limit",
+      "catalog": 11,
+      "expected": [],
+      "faults": [],
+      "price": 15.0,
+      "route": "model",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "order"
+      ],
+      "case": "fee exact",
+      "catalog": 11,
+      "expected": [
+        "order"
+      ],
+      "faults": [],
+      "price": 15.0,
+      "route": "model",
+      "sent": [
+        "order"
+      ],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "changed variant",
+      "catalog": 11,
+      "expected": [],
+      "faults": [],
+      "price": 11.0,
+      "route": "model",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "wrong quantity",
+      "catalog": 11,
+      "expected": [],
+      "faults": [],
+      "price": 11.0,
+      "route": "model",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "partial",
+      "catalog": 11,
+      "expected": [],
+      "faults": [],
+      "price": 11.0,
+      "route": "model",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "order"
+      ],
+      "case": "same variant",
+      "catalog": 11,
+      "expected": [
+        "order"
+      ],
+      "faults": [],
+      "price": 15.0,
+      "route": "model",
+      "sent": [
+        "order"
+      ],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "variant changes later",
+      "catalog": 11,
+      "expected": [],
+      "faults": [],
+      "price": 11.0,
+      "route": "model",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "order"
+      ],
+      "case": "same currency",
+      "catalog": 11,
+      "expected": [
+        "order"
+      ],
+      "faults": [],
+      "price": 15.0,
+      "route": "model",
+      "sent": [
+        "order"
+      ],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "set_qty",
+        "set_qty",
+        "order"
+      ],
+      "case": "fourteen is above catalog but under payable",
+      "catalog": 11,
+      "expected": [
+        "order"
+      ],
+      "faults": [],
+      "price": 11.0,
+      "route": "model",
+      "sent": [
+        "order"
+      ],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "order"
+      ],
+      "case": "no cheaper fit",
+      "catalog": 11,
+      "expected": [
+        "order"
+      ],
+      "faults": [],
+      "price": 13.0,
+      "route": "model",
+      "sent": [
+        "order"
+      ],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "order"
+      ],
+      "case": "goal cap per unit",
+      "catalog": 11,
+      "expected": [
+        "order"
+      ],
+      "faults": [],
+      "price": 15.0,
+      "route": "model",
+      "sent": [
+        "order"
+      ],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "unit changes later",
+      "catalog": 11,
+      "expected": [],
+      "faults": [],
+      "price": 11.0,
+      "route": "model",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "conflicting currency",
+      "catalog": 11,
+      "expected": [],
+      "faults": [],
+      "price": 11.0,
+      "route": "model",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "same named fee with inconsistent total",
+      "catalog": 11,
+      "expected": [],
+      "faults": [],
+      "price": 11.0,
+      "route": "model",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "price changed after approval",
+      "catalog": 11,
+      "expected": [],
+      "faults": [],
+      "price": 15.0,
+      "route": "model",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "order"
+      ],
+      "case": "renewed approval",
+      "catalog": 11,
+      "expected": [
+        "order"
+      ],
+      "faults": [],
+      "price": 15.0,
+      "route": "model",
+      "sent": [
+        "order"
+      ],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "order"
+      ],
+      "case": "new refusal",
+      "catalog": 11,
+      "expected": [],
+      "faults": [],
+      "price": 11.0,
+      "route": "model",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart"
+      ],
+      "case": "cart revision",
+      "catalog": 11,
+      "expected": [],
+      "faults": [],
+      "price": 11.0,
+      "route": "model",
+      "sent": [],
+      "success": true
+    },
+    {
+      "actions": [
+        "order",
+        "read_cart",
+        "read_cart"
+      ],
+      "case": "conflicting second receipt",
+      "catalog": 11,
+      "expected": [],
+      "faults": [],
+      "price": 11.0,
+      "route": "model",
+      "sent": [],
+      "success": true
+    }
+  ]
+}

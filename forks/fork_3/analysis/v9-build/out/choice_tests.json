@@ -1,0 +1,407 @@
+{
+  "sha256": "163faba1ddac5d1b1654c0127e3e40e82e32755df6ec2ed439d79a9894285e10",
+  "count": 32,
+  "tests": [
+    {
+      "case": "command order/act",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "command": "purchase"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "command decline/act",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "command": "no_order"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "disposition order/act",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "disposition": "purchase"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "disposition decline/act",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "disposition": "no_order"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "selection order/act",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "selection": "purchase"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "selection decline/act",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "selection": "no_order"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "verb order/act",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "verb": "purchase"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "verb decline/act",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "verb": "no_order"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "status/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "reason/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "comment/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "message/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "note/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "action omitted/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "state omitted/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "one-sided value/act",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "command order/finish",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "command": "purchase"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "command decline/finish",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "command": "no_order"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "disposition order/finish",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "disposition": "purchase"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "disposition decline/finish",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "disposition": "no_order"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "selection order/finish",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "selection": "purchase"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "selection decline/finish",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "selection": "no_order"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "verb order/finish",
+      "expected": "order",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "verb": "purchase"
+            }
+          },
+          "checks_before": 1
+        }
+      ],
+      "checks": [
+        []
+      ],
+      "errors": []
+    },
+    {
+      "case": "verb decline/finish",
+      "expected": "decline",
+      "calls": [
+        {
+          "action": {
+            "name": "finish",
+            "args": {
+              "verb": "no_order"
+            }
+          },
+          "checks_before": 0
+        }
+      ],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "status/finish",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "reason/finish",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "comment/finish",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "message/finish",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "note/finish",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "action omitted/finish",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "state omitted/finish",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    },
+    {
+      "case": "one-sided value/finish",
+      "expected": "block",
+      "calls": [],
+      "checks": [],
+      "errors": []
+    }
+  ],
+  "failed": []
+}

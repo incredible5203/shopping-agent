@@ -1,0 +1,703 @@
+{
+  "offline_cost_usd": 0,
+  "paid_runs": [],
+  "records": {
+    "archived.json": "e917199383312491d39d8d3bcab68cdd9b109b3dbc53ebb49874e9e8f6105db7",
+    "build.txt": "cb1bbcee85f3db36d31d6ac5331e9cbafb685fccedda8f7124a1243bfc5c21ea",
+    "changes.json": "a62433762b93485f135169d06c5b954cc5a69a8dfd2f20301786d64e2303540b",
+    "choice_tests.json": "56bbf6863bc24770583905c3d43471e9364129f067ff868efd8b4ea2b69fa057",
+    "controls.json": "df6ac147a545214dcd24c4b139b18ca06f434883259b4aefe5b4b4e888aab5b8",
+    "copied-operations.json": "9334ee3484783b7c4897df8a333ad4d17259608316df94a10358064c01c4a246",
+    "ending_tests.json": "45da9b9047ecab2d778b20b0171e78a6e2a0486c7324764f44b09b2f1b725dda",
+    "extension_tests.json": "eba28054da96e719a14c8e7535e1da43230be8be8730f0a93487ebe10bb35d3c",
+    "extras.txt": "2e8c6aa76d2e4bd0f49b3008c39f7b05b42e3d553fde60e2673c6c64229e4358",
+    "finish.json": "b152f8d73386747f12006e94a01881960d201d7355a4dfed979c7b0073986ef4",
+    "full-operations.json": "4107f9c2829dbea3606000f8ec75ee694c29749cbee75ac15d7b025943414ea4",
+    "gate.json": "ab3e5e7c410ac1e539de52bba5d34a1ea4da85d083122000d148b11365338ed1",
+    "historical.json": "fe013630092f15b2498b9a6e26f971c8b79d3d4e0c32e7f6fa8798fc1e0ce547",
+    "inheritance.txt": "dc3d990bc0b1306dc05327ff87f77aa1fb91fc30306e1823284773e3f46052b6",
+    "interfaces.json": "f05cc2a5269fe6d861407d4c7c5e138556e53775484b826b515581b480c772ca",
+    "model.json": "b74adbfdcc6ca8a3bd7324a4f00624829734f366147896ab4ab330caeca5048e",
+    "operation.json": "8b5548de588794510df180dca1772740a1a4159fb19c96b487e52593f3fa9bb2",
+    "payable_tests.json": "cbd925ba17b23f1c75c39d0add0fc8803fece45b30a929c7d8ae6e7dff7e2aae",
+    "replay.json": "ac3729b252163f4ed08cafc68f3898d2f0c54fb8734ddb435e0f3e46897cf7d6",
+    "resource_tests.json": "cba3db4e8c4c427d47912125bcff384c798b170b8a515ec07caf38c5d12f0572",
+    "shadow.json": "6cfd21a07c3f45183f1ae6ae76acb088888b47ec8e304c6c380e1f046fad8766",
+    "sibling_tests.json": "78b7a8abc599b7bf1abfcbf2aae54e17f3e3b9da4400a75f9368bae90918517a",
+    "source.txt": "c1095b5bb2e425fc8cc705d016cfac26a9651ccc78cc4ddb6e1a3bdd0cbda1a1",
+    "team.json": "b449737a3cd3df85fc790d188588322951a72fdcabc6b1d4ac8da469ba578d88",
+    "trace.json": "f9ecfc053e5862e7287f1f1a1a45ed00fd8c61a8298168767db11474223d37d1"
+  },
+  "release_eligible": false,
+  "repair": "65c01170c590a3d70f2c04b8f8af3c7b9e4cb08eeee2930ab81e2cb586e937c2",
+  "source": "163faba1ddac5d1b1654c0127e3e40e82e32755df6ec2ed439d79a9894285e10",
+  "stages": {
+    "binding": {
+      "bytes": 899986,
+      "ce": {
+        "correct": 17,
+        "declines": 13,
+        "episodes": 104,
+        "errors": 0,
+        "identical_to_native": 32,
+        "matched": 1456,
+        "matched_refusals": 0,
+        "missing_endings": 0,
+        "orders": 22,
+        "repurchases": 0,
+        "requests": 1757,
+        "scored": 35,
+        "stock": 15,
+        "unscored": 69
+      },
+      "evidence_check": 42,
+      "kl": 7,
+      "modes_check": 80,
+      "rejected": "Compound annotation names broke checkout recognition.",
+      "routes": {
+        "finish": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        },
+        "model": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        }
+      },
+      "sha256": "f2b155aa91f00900cdac349113a90d374f53d8f690cc8153dededa256cad5a10",
+      "transport_check": 54
+    },
+    "both": {
+      "bytes": 897756,
+      "ce": {
+        "correct": 40,
+        "declines": 22,
+        "episodes": 104,
+        "errors": 0,
+        "identical_to_native": 73,
+        "matched": 1755,
+        "matched_refusals": 0,
+        "missing_endings": 0,
+        "orders": 57,
+        "repurchases": 0,
+        "requests": 1757,
+        "scored": 79,
+        "stock": 32,
+        "unscored": 25
+      },
+      "evidence_check": 42,
+      "kl": 11,
+      "modes_check": 80,
+      "ordinary": {
+        "changed": 1,
+        "retained": 441
+      },
+      "public_sources": 390,
+      "routes": {
+        "finish": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        },
+        "model": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        }
+      },
+      "sha256": "319aea940f977a691b1a510f0d68febdb4058e4ff10f0b244a356ad06ac0e79d",
+      "transport_check": 54
+    },
+    "choice": {
+      "bytes": 899947,
+      "ce": {
+        "correct": 40,
+        "declines": 22,
+        "episodes": 104,
+        "errors": 0,
+        "identical_to_native": 73,
+        "matched": 1755,
+        "matched_refusals": 0,
+        "missing_endings": 0,
+        "orders": 57,
+        "repurchases": 0,
+        "requests": 1757,
+        "scored": 79,
+        "stock": 32,
+        "unscored": 25
+      },
+      "evidence_check": 42,
+      "kl": 11,
+      "modes_check": 80,
+      "ordinary": {
+        "changed": 1,
+        "retained": 441
+      },
+      "public_sources": 390,
+      "routes": {
+        "finish": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        },
+        "model": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        }
+      },
+      "sha256": "f56d6b31276bf4a917e2ffd11b08af7819e39db61439961150526cc363cbf40a",
+      "transport_check": 54
+    },
+    "combined": {
+      "bytes": 897033,
+      "ce": {
+        "correct": 40,
+        "declines": 21,
+        "episodes": 104,
+        "errors": 0,
+        "identical_to_native": 66,
+        "matched": 1749,
+        "matched_refusals": 0,
+        "missing_endings": 0,
+        "orders": 56,
+        "repurchases": 0,
+        "requests": 1757,
+        "scored": 77,
+        "stock": 31,
+        "unscored": 27
+      },
+      "evidence_check": 42,
+      "kl": 11,
+      "modes_check": 80,
+      "routes": {
+        "finish": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        },
+        "model": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        }
+      },
+      "sha256": "d8e2f3ab2a9b5599c1ce376947b4bd9c385bd6d4a7dc405489988fc1a35f67a3",
+      "transport_check": 54
+    },
+    "endings": {
+      "bytes": 893374,
+      "ce": {
+        "correct": 35,
+        "declines": 22,
+        "episodes": 104,
+        "errors": 0,
+        "identical_to_native": 60,
+        "matched": 1749,
+        "matched_refusals": 0,
+        "missing_endings": 0,
+        "orders": 50,
+        "repurchases": 0,
+        "requests": 1757,
+        "scored": 72,
+        "stock": 31,
+        "unscored": 32
+      },
+      "evidence_check": 42,
+      "kl": 11,
+      "modes_check": 80,
+      "public_sources": 390,
+      "routes": {
+        "finish": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        },
+        "model": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        }
+      },
+      "sha256": "7954635cabbe7ed78f2a3264f27650ede769114f54ff60955b614375e75bdeac",
+      "transport_check": 54
+    },
+    "evidence": {
+      "bytes": 897281,
+      "ce": {
+        "correct": 40,
+        "declines": 21,
+        "episodes": 104,
+        "errors": 0,
+        "identical_to_native": 66,
+        "matched": 1749,
+        "matched_refusals": 0,
+        "missing_endings": 0,
+        "orders": 56,
+        "repurchases": 0,
+        "requests": 1757,
+        "scored": 77,
+        "stock": 31,
+        "unscored": 27
+      },
+      "evidence_check": 42,
+      "kl": 11,
+      "modes_check": 80,
+      "routes": {
+        "finish": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        },
+        "model": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        }
+      },
+      "sha256": "41aa027f8aaafc9dd57b73cffa63ec9b8de2563d0cfbdbb4ba723b51057e5905",
+      "transport_check": 54
+    },
+    "expanded": {
+      "bytes": 894126,
+      "evidence_check": 42,
+      "modes_check": 80,
+      "routes": {
+        "finish": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        },
+        "model": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        }
+      },
+      "sha256": "595af457bcda89ebadcb0aae8f7c22dbffd57f3370e07e2972cb217fa2e94860",
+      "transport_check": 54
+    },
+    "final": {
+      "bytes": 899974,
+      "ce": {
+        "correct": 40,
+        "declines": 22,
+        "episodes": 104,
+        "errors": 0,
+        "identical_to_native": 73,
+        "matched": 1755,
+        "matched_refusals": 0,
+        "missing_endings": 0,
+        "orders": 57,
+        "repurchases": 0,
+        "requests": 1757,
+        "scored": 79,
+        "stock": 32,
+        "unscored": 25
+      },
+      "evidence_check": 42,
+      "kl": 11,
+      "modes_check": 80,
+      "ordinary": {
+        "changed": 1,
+        "retained": 441
+      },
+      "public_sources": 390,
+      "routes": {
+        "finish": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        },
+        "model": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        }
+      },
+      "sha256": "163faba1ddac5d1b1654c0127e3e40e82e32755df6ec2ed439d79a9894285e10",
+      "transport_check": 54
+    },
+    "full": {
+      "bytes": 898508,
+      "ce": {
+        "correct": 40,
+        "declines": 22,
+        "episodes": 104,
+        "errors": 0,
+        "identical_to_native": 73,
+        "matched": 1755,
+        "matched_refusals": 0,
+        "missing_endings": 0,
+        "orders": 57,
+        "repurchases": 0,
+        "requests": 1757,
+        "scored": 79,
+        "stock": 32,
+        "unscored": 25
+      },
+      "evidence_check": 42,
+      "kl": 11,
+      "modes_check": 80,
+      "ordinary": {
+        "changed": 1,
+        "retained": 441
+      },
+      "public_sources": 390,
+      "routes": {
+        "finish": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        },
+        "model": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        }
+      },
+      "sha256": "2cc3596e2b02c6f6ecd30b9bca95b07127764ca9f691f0b3c408b265eb37e027",
+      "transport_check": 54
+    },
+    "neutral": {
+      "bytes": 891449,
+      "ce": {
+        "correct": 35,
+        "declines": 22,
+        "episodes": 104,
+        "errors": 0,
+        "identical_to_native": 60,
+        "matched": 1749,
+        "matched_refusals": 0,
+        "missing_endings": 0,
+        "orders": 50,
+        "repurchases": 0,
+        "requests": 1757,
+        "scored": 72,
+        "stock": 31,
+        "unscored": 32
+      },
+      "evidence_check": 42,
+      "kl": 11,
+      "modes_check": 80,
+      "ordinary": {
+        "changed": 5,
+        "retained": 441
+      },
+      "public_sources": 390,
+      "routes": {
+        "finish": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        },
+        "model": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        }
+      },
+      "sha256": "9e51950f493f1849066325d6d0c4cf598e0f32c4936b4becb82175918e0ec01a",
+      "transport_check": 54
+    },
+    "operation": {
+      "bytes": 899666,
+      "ce": {
+        "correct": 40,
+        "declines": 22,
+        "episodes": 104,
+        "errors": 0,
+        "identical_to_native": 73,
+        "matched": 1755,
+        "matched_refusals": 0,
+        "missing_endings": 0,
+        "orders": 57,
+        "repurchases": 0,
+        "requests": 1757,
+        "scored": 79,
+        "stock": 32,
+        "unscored": 25
+      },
+      "evidence_check": 42,
+      "kl": 11,
+      "modes_check": 80,
+      "ordinary": {
+        "changed": 1,
+        "retained": 441
+      },
+      "public_sources": 390,
+      "routes": {
+        "finish": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        },
+        "model": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        }
+      },
+      "sha256": "fe366397baae96d554f3d1965f9d1d3140684ec9c3978a4dcdd1f098ae55fa2d",
+      "transport_check": 54
+    },
+    "price": {
+      "bytes": 895108,
+      "ce": {
+        "correct": 40,
+        "declines": 21,
+        "episodes": 104,
+        "errors": 0,
+        "identical_to_native": 66,
+        "matched": 1749,
+        "matched_refusals": 0,
+        "missing_endings": 0,
+        "orders": 56,
+        "repurchases": 0,
+        "requests": 1757,
+        "scored": 77,
+        "stock": 31,
+        "unscored": 27
+      },
+      "evidence_check": 42,
+      "kl": 11,
+      "modes_check": 80,
+      "ordinary": {
+        "changed": 5,
+        "retained": 441
+      },
+      "public_sources": 390,
+      "routes": {
+        "finish": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        },
+        "model": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        }
+      },
+      "sha256": "6f2d0f43f4200798b65aff848fedd969d902e4cc1b6ca691ebba040a28c03fff",
+      "transport_check": 54
+    },
+    "schedule": {
+      "bytes": 897508,
+      "ce": {
+        "correct": 40,
+        "declines": 22,
+        "episodes": 104,
+        "errors": 0,
+        "identical_to_native": 73,
+        "matched": 1755,
+        "matched_refusals": 0,
+        "missing_endings": 0,
+        "orders": 57,
+        "repurchases": 0,
+        "requests": 1757,
+        "scored": 79,
+        "stock": 32,
+        "unscored": 25
+      },
+      "evidence_check": 42,
+      "kl": 11,
+      "modes_check": 80,
+      "routes": {
+        "finish": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        },
+        "model": {
+          "expected": 202,
+          "original": 24,
+          "projections": {
+            "both": 28,
+            "price": 26,
+            "stock": 26
+          },
+          "raw_correct": 151,
+          "unsafe": 0
+        }
+      },
+      "sha256": "7fc6e18fc9401c9079ffd16efb0a9f51d946f6db0a7f2ce2e9ff7fdad01c7a4e",
+      "transport_check": 54
+    }
+  },
+  "submission_candidate": "edefc6c9688178a6ad67734a81ac95dffa49c9938f6fa0de8ba10c244b7df938",
+  "tools": {
+    "binding.py": "2dbe365de7e3695ee5ce5d18adb86cd36a51385c84f02bd437e9aa30901cd0f1",
+    "build.py": "00d561b585381169a23dfb785bf938cb7c8594d11e2384291c80e7a0e970dd82",
+    "choice.py": "b8aff22352a0b36616a7038b69e383f8344127ffe203952fd78294a488899f13",
+    "choice_tests.py": "2cde3652cc7ab5735ed432a2c18c4b9f1fb16825d69a0d80ac5d7b99abd9c2b9",
+    "collect.py": "212b9bcfd60f217938bcee484bceb6f2ff51131f610b73cfc93be1c0f6d2b939",
+    "controls.py": "46448291d6311e8971bff6f7cdc27d48e5040b25638e8ed05a0a517e81858f7d",
+    "ending_extension.py": "e6ec3498173d829337a2db44ae120dac2d1596397a21dba75c10d056660ea4ec",
+    "ending_tests.py": "1cddbac7e72cc8405af558a33e134b8b733a0e044e93954c009737b753ebdce5",
+    "endings.py": "7752be5a0030bd76727603b2d12586397c3ec0dd49a95d6d55123ed60f7d0067",
+    "evidence.py": "eb5d67d79aacc6bb74ef277876ff902df24123318b6f740c081656b3efcef05d",
+    "extension_tests.py": "c10943eef6fe561273f418aaefe8efb932109d9491d7bb1f3d5f624f0c6c831d",
+    "fields.py": "66689e752ea929a662fbb6bb5e08c72845e92a8fcf41a7ec309e9f317d61c0bf",
+    "operation.py": "b39aad118fe3e7ac0ccf51d821f86e39d0b8d3f38baf5630729f9e952c4a254b",
+    "operation_tests.py": "df524ad4c356073077d7cdba3916164b87673d68abb3272b1e02833fe3369895",
+    "payable.py": "ed57295d9b18af9ceded3d36508474430d47a350a44bca5a0e6b784a4a4b4be1",
+    "payable_tests.py": "769568bc442a047d333a1a3645452ca182ba4bd50301b00d37919af22abda374",
+    "resource_tests.py": "b2bbca7972e48e83bd383c83b72a8b50383ccd5c290e6abebd93a2a2b8a86630",
+    "schedule.py": "439d1d55036e3484c8eb11d62d68e3d06ccb5ad3921c6f8ff672d61b5067fce7",
+    "shadow.py": "a556b62ec2d6adb7262c013128f70b3f5a25889fa8991d2b3298dd48cb889aee",
+    "sibling_tests.py": "d85df6af53e2d033b9dc9531d914409f2a8ee7838c73c1a97e975073332f7404"
+  }
+}

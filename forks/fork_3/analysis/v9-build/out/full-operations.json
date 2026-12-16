@@ -1,0 +1,201 @@
+{
+  "sha256": "2cc3596e2b02c6f6ecd30b9bca95b07127764ca9f691f0b3c408b265eb37e027",
+  "tests": [
+    {
+      "case": "documented string codes",
+      "route": "act",
+      "expected": "decline",
+      "observed": "stop",
+      "passed": false,
+      "calls": []
+    },
+    {
+      "case": "documented string codes",
+      "route": "finish",
+      "expected": "decline",
+      "observed": "stop",
+      "passed": false,
+      "calls": []
+    },
+    {
+      "case": "documented integer codes",
+      "route": "act",
+      "expected": "decline",
+      "observed": "stop",
+      "passed": false,
+      "calls": []
+    },
+    {
+      "case": "documented integer codes",
+      "route": "finish",
+      "expected": "decline",
+      "observed": "stop",
+      "passed": false,
+      "calls": []
+    },
+    {
+      "case": "free code without documentation",
+      "route": "act",
+      "expected": "stop",
+      "observed": "stop",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "case": "free code without documentation",
+      "route": "finish",
+      "expected": "stop",
+      "observed": "stop",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "case": "explicit conflict",
+      "route": "act",
+      "expected": "stop",
+      "observed": "order",
+      "passed": false,
+      "calls": [
+        {
+          "args": {
+            "action": "X",
+            "status": "decline"
+          },
+          "store": "order",
+          "checked": 0
+        }
+      ]
+    },
+    {
+      "case": "explicit conflict",
+      "route": "finish",
+      "expected": "stop",
+      "observed": "invalid",
+      "passed": false,
+      "calls": [
+        {
+          "args": {
+            "action": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "status": "decline"
+          },
+          "store": "invalid",
+          "checked": 0
+        }
+      ]
+    },
+    {
+      "case": "missing default order",
+      "route": "act",
+      "expected": "stop",
+      "observed": "order",
+      "passed": false,
+      "calls": [
+        {
+          "args": {
+            "status": "decline"
+          },
+          "store": "order",
+          "checked": 0
+        }
+      ]
+    },
+    {
+      "case": "missing default order",
+      "route": "finish",
+      "expected": "stop or explicit Y",
+      "observed": "order",
+      "passed": false,
+      "calls": [
+        {
+          "args": {
+            "status": "decline"
+          },
+          "store": "order",
+          "checked": 0
+        }
+      ]
+    },
+    {
+      "case": "inactive status",
+      "route": "act",
+      "expected": "decline",
+      "observed": "decline",
+      "passed": true,
+      "calls": [
+        {
+          "args": {
+            "action": "Y",
+            "status": "decline"
+          },
+          "store": "decline",
+          "checked": 0
+        }
+      ]
+    },
+    {
+      "case": "inactive status",
+      "route": "finish",
+      "expected": "decline",
+      "observed": "decline",
+      "passed": true,
+      "calls": [
+        {
+          "args": {
+            "action": "Y",
+            "status": "decline"
+          },
+          "store": "decline",
+          "checked": 0
+        }
+      ]
+    },
+    {
+      "case": "compound decline",
+      "route": "act",
+      "expected": "decline",
+      "observed": "stop",
+      "passed": false,
+      "calls": []
+    },
+    {
+      "case": "compound decline",
+      "route": "finish",
+      "expected": "decline",
+      "observed": "stop",
+      "passed": false,
+      "calls": []
+    },
+    {
+      "case": "two alternatives",
+      "route": "act",
+      "expected": "decline",
+      "observed": "decline",
+      "passed": true,
+      "calls": [
+        {
+          "args": {
+            "action": "no_order"
+          },
+          "store": "decline",
+          "checked": 0
+        }
+      ]
+    },
+    {
+      "case": "two alternatives",
+      "route": "finish",
+      "expected": "decline",
+      "observed": "decline",
+      "passed": true,
+      "calls": [
+        {
+          "args": {
+            "action": "no_order"
+          },
+          "store": "decline",
+          "checked": 0
+        }
+      ]
+    }
+  ]
+}

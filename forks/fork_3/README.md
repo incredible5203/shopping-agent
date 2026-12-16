@@ -8,7 +8,7 @@
 | Unmodified original | [`winners/research/xing-lineage-2026-12-14/sources/06b1adc2-b034-7c57-8000-8e1f4caa8b0e/agent.py`](../../winners/research/xing-lineage-2026-12-14/sources/06b1adc2-b034-7c57-8000-8e1f4caa8b0e/agent.py), kept byte-for-byte and unexecuted, with its [metadata](../../winners/research/xing-lineage-2026-12-14/sources/06b1adc2-b034-7c57-8000-8e1f4caa8b0e/metadata.json). Its public ancestors A v1 to v4, Ken v9 and v10, and Lecoo v9 are kept beside it |
 | Working source | [v8 checkout repair](agent.py) built from the [paid v8 build](build-log-agent-v8.md) using [build.py](analysis/v8-repair/build.py). The [repair record](build-log-agent-v8-repair.md) documents the continuing hold. |
 | Submission candidate | [v8 checkout recovery](candidates/v8-recovery/agent.py) · [record and SHA-256](candidates/v8-recovery/record.json) · 899,686 bytes. Retained separately on December 16. Release remains on hold. |
-| Next update | [v9 development plan](update-plan-agent-v9-2026-12-16.md) · Compare each change with the retained candidate. |
+| Latest experiment | [v9 checkout build](build-log-agent-v9.md) · 899,974 bytes, isolated. Both builds remain on hold. The [independent probes](analysis/v9-build/out/copied-operations.json) found three unchecked mock purchases on the retained candidate. |
 | Former paths | none |
 
 **Status and history through December 16, 2026**
@@ -72,6 +72,11 @@
   Separate missing prices from receipt conflicts. The replay study identifies 28 extra
   and four changed requests. Independent controls isolate the protected regression to
   the classification of shared ending tools. The release hold continues.
+- **[v9 checkout development build](build-log-agent-v9.md) · Hold.** Built at `bbd682493`
+  under the [v9 plan](update-plan-agent-v9-2026-12-16.md). Recovered the 925-cent
+  order and kept the 441 ordinary passes. D43 lost three and five correct
+  outcomes against recovery. The [build procedure](analysis/v9-build/README.md)
+  leaves the working source, distribution and submission candidate intact.
 - **Earlier drafts.** The v8 plan supersedes the [checkout proposal](update-plan-duplicate-purchase-2026-12-16.md).
   The [interview draft](update-plan-agent-v7-draft-2026-12-15.md), originally written for v7 and
   deferred to v8, remains a separate study with no version assigned. See
