@@ -27,6 +27,21 @@ to order the 1,500 line under the shopper's 1,200 ceiling. The P build
 declined those four purchases. The original expectations remain recorded
 in their original fixtures.
 
+## R′ · Refresh after checkout refusals
+
+The [refresh controls](checks/v22_refusal_store.py) were committed at
+`458ab19b8` before R′. The working build passed all eight. Frozen v21 passed
+none of the refresh requirements. Frozen v18 predates the `starved` test
+entrypoint, so the comparisons through that fixture are unavailable for it.
+
+The working build refreshed a cheaper original line and bought a 1,700
+replacement within a 2,000 cap after the original 1,500 line rose to 2,300.
+It also repaired compound stock and budget refusals in both clause orders.
+An unavailable tool or an unusable reply left the original line pending.
+An uncertain stock report did not exclude a line confirmed available by
+the listing tool. The versioned P suite stayed at 32/32 and the historical
+suite retained the four explained differences above.
+
 ## Model outage probe
 
 The [offline probe](analysis/v22-plan/outage_probe.py) reproduced a skipped
