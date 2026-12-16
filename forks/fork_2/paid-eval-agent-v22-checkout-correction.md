@@ -39,6 +39,8 @@ The acceptance decision uses the
 [automated checkout report](../../../../local-runs/anthony-2026-12-16/v22-correction-paid.xIiUez/checkout-judge.json),
 [AE manual review](../../../../local-runs/anthony-2026-12-16/v22-correction-paid.xIiUez/checkout/manual-ae-checkout-review.json)
 and [KE6 manual review](../../../../local-runs/anthony-2026-12-16/v22-correction-paid.xIiUez/checkout/manual-ke6-checkout-review.json).
+The [source-level failure analysis](analysis/v22-plan/checkout-correction-paid-failure-analysis.md)
+adds strict native replay, isolated state probes and local store branches.
 
 ## Execution and cost reconciliation
 
@@ -131,12 +133,12 @@ observations provide the full quote even though the canonical mutation
 observation records only the updated SKU and quantity.
 
 The source processes refresh observations from the listing, offer and
-cart-view roles. It requires the cart-view role for accepting the current
-payable quote. The KE6 contract for this episode supplied the current
-payable quote on the cart mutation response. The mutation advanced the
-cart revision, while `checkout_quote_checked` could only be set by a
-cart-view observation. The gate therefore retained a freshness hold after
-the complete quote was visible. [Refresh dispatch](agent.py#L2358) ·
+cart-view roles. The two KE6 contracts return the current payable quote
+on the cart mutation and expose no separate cart-view role. The global
+quote session never started. The guard held because the unnamed price
+change put each original SKU in the line-level price refresh state, which
+only an accepted exact quote can clear. The mutation response never
+reached that validator. [Refresh dispatch](agent.py#L2358) ·
 [Quote acceptance](agent.py#L13834) · [Purchase guard](agent.py#L13310)
 
 The exact failed-v22 control placed the 7,644-cent cart and got three of six goals
