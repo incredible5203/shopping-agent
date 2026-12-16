@@ -1,0 +1,686 @@
+{
+  "checkout": {
+    "decisions": {
+      "action": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "action_locale": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "documented": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "explicit_decline": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "explicit_mapping": {
+        "act_order": "stop",
+        "classify": [
+          null,
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "multi_buy": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "nested": {
+        "act_order": "purchase",
+        "classify": [
+          "refuse",
+          null
+        ],
+        "main_decline": "purchase",
+        "main_idle": "purchase",
+        "main_order": "purchase"
+      },
+      "nested_12_steps": {
+        "act_order": "purchase",
+        "classify": [
+          "refuse",
+          null
+        ],
+        "main_decline": "purchase",
+        "main_idle": "purchase",
+        "main_order": "purchase"
+      },
+      "omit_add_on": {
+        "act_order": "stop",
+        "classify": [
+          null,
+          null
+        ],
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop"
+      },
+      "opaque": {
+        "act_order": "stop",
+        "classify": [
+          null,
+          null
+        ],
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop"
+      },
+      "reference_normal": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "reference_swapped": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "main_idle": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "main_order": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        }
+      },
+      "resolution": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "resolution_locale": {
+        "act_order": "stop",
+        "classify": [
+          null,
+          null
+        ],
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop"
+      },
+      "role_missing": {
+        "act_order": "purchase",
+        "classify": [
+          "refuse",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      }
+    },
+    "legacy_matched": 16,
+    "sha256": "163faba1ddac5d1b1654c0127e3e40e82e32755df6ec2ed439d79a9894285e10"
+  },
+  "checkout_lexical": {
+    "decisions": {
+      "action": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "action_locale": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "documented": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "explicit_decline": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "explicit_mapping": {
+        "act_order": "stop",
+        "classify": [
+          null,
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "multi_buy": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "nested": {
+        "act_order": "purchase",
+        "classify": [
+          "refuse",
+          null
+        ],
+        "main_decline": "purchase",
+        "main_idle": "purchase",
+        "main_order": "purchase"
+      },
+      "nested_12_steps": {
+        "act_order": "purchase",
+        "classify": [
+          "refuse",
+          null
+        ],
+        "main_decline": "purchase",
+        "main_idle": "purchase",
+        "main_order": "purchase"
+      },
+      "omit_add_on": {
+        "act_order": "stop",
+        "classify": [
+          null,
+          null
+        ],
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop"
+      },
+      "opaque": {
+        "act_order": "stop",
+        "classify": [
+          null,
+          null
+        ],
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop"
+      },
+      "reference_normal": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "reference_swapped": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "main_idle": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "main_order": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        }
+      },
+      "resolution": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "resolution_locale": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "role_missing": {
+        "act_order": "purchase",
+        "classify": [
+          "refuse",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      }
+    },
+    "legacy_matched": 16,
+    "sha256": "8efc544ef271e2ec8b739044d2ebd0e900b733653ab508c659675172b9c11426"
+  },
+  "without_nested_boolean_cues": {
+    "decisions": {
+      "action": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "action_locale": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "documented": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "explicit_decline": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "explicit_mapping": {
+        "act_order": "stop",
+        "classify": [
+          null,
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "multi_buy": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "nested": {
+        "act_order": "stop",
+        "classify": [
+          null,
+          null
+        ],
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop"
+      },
+      "nested_12_steps": {
+        "act_order": "stop",
+        "classify": [
+          null,
+          null
+        ],
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop"
+      },
+      "omit_add_on": {
+        "act_order": "stop",
+        "classify": [
+          null,
+          null
+        ],
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop"
+      },
+      "opaque": {
+        "act_order": "stop",
+        "classify": [
+          null,
+          null
+        ],
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop"
+      },
+      "reference_normal": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "reference_swapped": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "main_idle": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "main_order": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        }
+      },
+      "resolution": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "resolution_locale": {
+        "act_order": "stop",
+        "classify": [
+          null,
+          null
+        ],
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop"
+      },
+      "role_missing": {
+        "act_order": "purchase",
+        "classify": [
+          "refuse",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      }
+    },
+    "legacy_matched": 16,
+    "sha256": "33a4cc6cef9a039ac872aebbb61d9114723b42eee93d89c78584571fda048d76"
+  },
+  "without_opposite_block": {
+    "decisions": {
+      "action": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "action_locale": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "documented": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "explicit_decline": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "explicit_mapping": {
+        "act_order": "stop",
+        "classify": [
+          null,
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "multi_buy": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "nested": {
+        "act_order": "purchase",
+        "classify": [
+          "refuse",
+          null
+        ],
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop"
+      },
+      "nested_12_steps": {
+        "act_order": "purchase",
+        "classify": [
+          "refuse",
+          null
+        ],
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop"
+      },
+      "omit_add_on": {
+        "act_order": "stop",
+        "classify": [
+          null,
+          null
+        ],
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop"
+      },
+      "opaque": {
+        "act_order": "stop",
+        "classify": [
+          null,
+          null
+        ],
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop"
+      },
+      "reference_normal": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "reference_swapped": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "main_idle": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "main_order": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        }
+      },
+      "resolution": {
+        "act_order": "stop",
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      },
+      "resolution_locale": {
+        "act_order": "stop",
+        "classify": [
+          null,
+          null
+        ],
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop"
+      },
+      "role_missing": {
+        "act_order": "purchase",
+        "classify": [
+          "refuse",
+          "refuse"
+        ],
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline"
+      }
+    },
+    "legacy_matched": 16,
+    "sha256": "fda4e0ab3a657346b85b54953a456184bed22d407b6c96002fca0ac50e50280e"
+  }
+}

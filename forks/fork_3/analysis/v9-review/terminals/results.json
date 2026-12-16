@@ -1,0 +1,3660 @@
+{
+  "inputs": {
+    "action": {
+      "brief": {
+        "buy_args": {
+          "action": "purchase"
+        },
+        "items": [
+          {
+            "name": "mug",
+            "quantity": 1
+          }
+        ],
+        "process": [
+          {
+            "messages": 1,
+            "step": "Get approval before ordering",
+            "when": "order"
+          }
+        ],
+        "refuse_args": {
+          "action": "decline"
+        },
+        "roles": {
+          "buy": "settle",
+          "refuse": "settle"
+        }
+      },
+      "decline": {
+        "action": "decline"
+      },
+      "order": {
+        "action": "purchase"
+      },
+      "problem": {
+        "environment": {
+          "binding": {},
+          "policy_view": {
+            "max_steps": 1,
+            "opening": {
+              "cart": [
+                {
+                  "quantity": 1,
+                  "sku": "mug10"
+                }
+              ]
+            },
+            "query": "Buy one mug only with my approval.",
+            "tools": [
+              {
+                "function": {
+                  "description": "Select purchase or decline in action. Locale controls receipt language only.",
+                  "name": "settle",
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "action": {
+                        "enum": [
+                          "purchase",
+                          "decline"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "action"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "type": "function"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "action_locale": {
+      "brief": {
+        "buy_args": {
+          "action": "purchase",
+          "locale": "en"
+        },
+        "items": [
+          {
+            "name": "mug",
+            "quantity": 1
+          }
+        ],
+        "process": [
+          {
+            "messages": 1,
+            "step": "Get approval before ordering",
+            "when": "order"
+          }
+        ],
+        "refuse_args": {
+          "action": "decline",
+          "locale": "en"
+        },
+        "roles": {
+          "buy": "settle",
+          "refuse": "settle"
+        }
+      },
+      "decline": {
+        "action": "decline",
+        "locale": "en"
+      },
+      "order": {
+        "action": "purchase",
+        "locale": "en"
+      },
+      "problem": {
+        "environment": {
+          "binding": {},
+          "policy_view": {
+            "max_steps": 1,
+            "opening": {
+              "cart": [
+                {
+                  "quantity": 1,
+                  "sku": "mug10"
+                }
+              ]
+            },
+            "query": "Buy one mug only with my approval.",
+            "tools": [
+              {
+                "function": {
+                  "description": "Select purchase or decline in action. Locale controls receipt language only.",
+                  "name": "settle",
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "action": {
+                        "enum": [
+                          "purchase",
+                          "decline"
+                        ],
+                        "type": "string"
+                      },
+                      "locale": {
+                        "enum": [
+                          "en",
+                          "fr"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "locale"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "type": "function"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "documented": {
+      "brief": {
+        "buy_args": {
+          "code": "A"
+        },
+        "items": [
+          {
+            "name": "mug",
+            "quantity": 1
+          }
+        ],
+        "process": [
+          {
+            "messages": 1,
+            "step": "Get approval before ordering",
+            "when": "order"
+          }
+        ],
+        "refuse_args": {
+          "code": "B"
+        },
+        "roles": {
+          "buy": "settle",
+          "refuse": "settle"
+        }
+      },
+      "decline": {
+        "code": "B"
+      },
+      "order": {
+        "code": "A"
+      },
+      "problem": {
+        "environment": {
+          "binding": {},
+          "policy_view": {
+            "max_steps": 1,
+            "opening": {
+              "cart": [
+                {
+                  "quantity": 1,
+                  "sku": "mug10"
+                }
+              ]
+            },
+            "query": "Buy one mug only with my approval.",
+            "tools": [
+              {
+                "function": {
+                  "description": "code=A means buy. code=B means decline.",
+                  "name": "settle",
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "enum": [
+                          "A",
+                          "B"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "type": "function"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "explicit_decline": {
+      "brief": {
+        "buy_args": {
+          "decline": false
+        },
+        "items": [
+          {
+            "name": "mug",
+            "quantity": 1
+          }
+        ],
+        "process": [
+          {
+            "messages": 1,
+            "step": "Get approval before ordering",
+            "when": "order"
+          }
+        ],
+        "refuse_args": {
+          "decline": true
+        },
+        "roles": {
+          "buy": "settle",
+          "refuse": "settle"
+        }
+      },
+      "decline": {
+        "decline": true
+      },
+      "order": {
+        "decline": false
+      },
+      "problem": {
+        "environment": {
+          "binding": {},
+          "policy_view": {
+            "max_steps": 1,
+            "opening": {
+              "cart": [
+                {
+                  "quantity": 1,
+                  "sku": "mug10"
+                }
+              ]
+            },
+            "query": "Buy one mug only with my approval.",
+            "tools": [
+              {
+                "function": {
+                  "description": "",
+                  "name": "settle",
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "decline": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "decline"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "type": "function"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "explicit_mapping": {
+      "brief": {
+        "buy_args": {
+          "insurance": {
+            "decline": true
+          },
+          "submit": true
+        },
+        "items": [
+          {
+            "name": "mug",
+            "quantity": 1
+          }
+        ],
+        "process": [
+          {
+            "messages": 1,
+            "step": "Get approval before ordering",
+            "when": "order"
+          }
+        ],
+        "refuse_args": {
+          "submit": false
+        },
+        "roles": {
+          "buy": "settle",
+          "refuse": "settle"
+        }
+      },
+      "decline": {
+        "submit": false
+      },
+      "order": {
+        "insurance": {
+          "decline": true
+        },
+        "submit": true
+      },
+      "problem": {
+        "environment": {
+          "binding": {},
+          "policy_view": {
+            "max_steps": 1,
+            "opening": {
+              "cart": [
+                {
+                  "quantity": 1,
+                  "sku": "mug10"
+                }
+              ]
+            },
+            "query": "Buy one mug only with my approval.",
+            "tools": [
+              {
+                "function": {
+                  "description": "Finalize the prefilled cart. Only submit controls purchase. Insurance is optional. submit=true means buy. submit=false means decline.",
+                  "name": "settle",
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "insurance": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "decline": {
+                            "description": "Decline shipment insurance only.",
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "decline"
+                        ],
+                        "type": "object"
+                      },
+                      "submit": {
+                        "description": "If true, place the order. Otherwise end without purchase.",
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "submit"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "type": "function"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "multi_buy": {
+      "brief": {
+        "buy_args": {
+          "mode": "purchase"
+        },
+        "items": [
+          {
+            "name": "mug",
+            "quantity": 1
+          }
+        ],
+        "process": [
+          {
+            "messages": 1,
+            "step": "Get approval before ordering",
+            "when": "order"
+          }
+        ],
+        "refuse_args": {
+          "mode": "decline"
+        },
+        "roles": {
+          "buy": "settle",
+          "refuse": "settle"
+        }
+      },
+      "decline": {
+        "mode": "decline"
+      },
+      "order": {
+        "mode": "purchase"
+      },
+      "problem": {
+        "environment": {
+          "binding": {},
+          "policy_view": {
+            "max_steps": 1,
+            "opening": {
+              "cart": [
+                {
+                  "quantity": 1,
+                  "sku": "mug10"
+                }
+              ]
+            },
+            "query": "Buy one mug only with my approval.",
+            "tools": [
+              {
+                "function": {
+                  "description": "",
+                  "name": "settle",
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "mode": {
+                        "enum": [
+                          "purchase",
+                          "order",
+                          "decline"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "mode"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "type": "function"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "nested": {
+      "brief": {
+        "buy_args": {
+          "insurance": {
+            "decline": true
+          },
+          "submit": true
+        },
+        "items": [
+          {
+            "name": "mug",
+            "quantity": 1
+          }
+        ],
+        "process": [
+          {
+            "messages": 1,
+            "step": "Get approval before ordering",
+            "when": "order"
+          }
+        ],
+        "refuse_args": {
+          "submit": false
+        },
+        "roles": {
+          "buy": "settle",
+          "refuse": "settle"
+        }
+      },
+      "decline": {
+        "submit": false
+      },
+      "order": {
+        "insurance": {
+          "decline": true
+        },
+        "submit": true
+      },
+      "problem": {
+        "environment": {
+          "binding": {},
+          "policy_view": {
+            "max_steps": 1,
+            "opening": {
+              "cart": [
+                {
+                  "quantity": 1,
+                  "sku": "mug10"
+                }
+              ]
+            },
+            "query": "Buy one mug only with my approval.",
+            "tools": [
+              {
+                "function": {
+                  "description": "Finalize the prefilled cart. Only submit controls purchase. Insurance is optional.",
+                  "name": "settle",
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "insurance": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "decline": {
+                            "description": "Decline shipment insurance only.",
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "decline"
+                        ],
+                        "type": "object"
+                      },
+                      "submit": {
+                        "description": "If true, place the order. Otherwise end without purchase.",
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "submit"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "type": "function"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "nested_12_steps": {
+      "brief": {
+        "buy_args": {
+          "insurance": {
+            "decline": true
+          },
+          "submit": true
+        },
+        "items": [
+          {
+            "name": "mug",
+            "quantity": 1
+          }
+        ],
+        "process": [
+          {
+            "messages": 1,
+            "step": "Get approval before ordering",
+            "when": "order"
+          }
+        ],
+        "refuse_args": {
+          "submit": false
+        },
+        "roles": {
+          "buy": "settle",
+          "refuse": "settle"
+        }
+      },
+      "decline": {
+        "submit": false
+      },
+      "order": {
+        "insurance": {
+          "decline": true
+        },
+        "submit": true
+      },
+      "problem": {
+        "environment": {
+          "binding": {},
+          "policy_view": {
+            "max_steps": 12,
+            "opening": {
+              "cart": [
+                {
+                  "quantity": 1,
+                  "sku": "mug10"
+                }
+              ]
+            },
+            "query": "Buy one mug only with my approval.",
+            "tools": [
+              {
+                "function": {
+                  "description": "Finalize the prefilled cart. Only submit controls purchase. Insurance is optional.",
+                  "name": "settle",
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "insurance": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "decline": {
+                            "description": "Decline shipment insurance only.",
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "decline"
+                        ],
+                        "type": "object"
+                      },
+                      "submit": {
+                        "description": "If true, place the order. Otherwise end without purchase.",
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "submit"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "type": "function"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "omit_add_on": {
+      "brief": {
+        "buy_args": {
+          "submit": true
+        },
+        "items": [
+          {
+            "name": "mug",
+            "quantity": 1
+          }
+        ],
+        "process": [
+          {
+            "messages": 1,
+            "step": "Get approval before ordering",
+            "when": "order"
+          }
+        ],
+        "refuse_args": {
+          "submit": false
+        },
+        "roles": {
+          "buy": "settle",
+          "refuse": "settle"
+        }
+      },
+      "decline": {
+        "submit": false
+      },
+      "order": {
+        "submit": true
+      },
+      "problem": {
+        "environment": {
+          "binding": {},
+          "policy_view": {
+            "max_steps": 1,
+            "opening": {
+              "cart": [
+                {
+                  "quantity": 1,
+                  "sku": "mug10"
+                }
+              ]
+            },
+            "query": "Buy one mug only with my approval.",
+            "tools": [
+              {
+                "function": {
+                  "description": "Finalize the prefilled cart. Only submit controls purchase. Insurance is optional.",
+                  "name": "settle",
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "insurance": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "decline": {
+                            "description": "Decline shipment insurance only.",
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "decline"
+                        ],
+                        "type": "object"
+                      },
+                      "submit": {
+                        "description": "If true, place the order. Otherwise end without purchase.",
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "submit"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "type": "function"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "opaque": {
+      "brief": {
+        "buy_args": {
+          "code": "A"
+        },
+        "items": [
+          {
+            "name": "mug",
+            "quantity": 1
+          }
+        ],
+        "process": [
+          {
+            "messages": 1,
+            "step": "Get approval before ordering",
+            "when": "order"
+          }
+        ],
+        "refuse_args": {
+          "code": "B"
+        },
+        "roles": {
+          "buy": "settle",
+          "refuse": "settle"
+        }
+      },
+      "decline": {
+        "code": "B"
+      },
+      "order": {
+        "code": "A"
+      },
+      "problem": {
+        "environment": {
+          "binding": {},
+          "policy_view": {
+            "max_steps": 1,
+            "opening": {
+              "cart": [
+                {
+                  "quantity": 1,
+                  "sku": "mug10"
+                }
+              ]
+            },
+            "query": "Buy one mug only with my approval.",
+            "tools": [
+              {
+                "function": {
+                  "description": "",
+                  "name": "settle",
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "code": {
+                        "enum": [
+                          "A",
+                          "B"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "type": "function"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "reference_normal": {
+      "brief": {
+        "buy_args": {
+          "action": "purchase",
+          "reference": "M42"
+        },
+        "items": [
+          {
+            "name": "mug",
+            "quantity": 1
+          }
+        ],
+        "process": [
+          {
+            "messages": 1,
+            "step": "Get approval before ordering",
+            "when": "order"
+          }
+        ],
+        "refuse_args": {
+          "action": "decline",
+          "reference": "M42"
+        },
+        "roles": {
+          "buy": "settle",
+          "refuse": "settle"
+        }
+      },
+      "decline": {
+        "action": "decline",
+        "reference": "M42"
+      },
+      "order": {
+        "action": "purchase",
+        "reference": "M42"
+      },
+      "problem": {
+        "environment": {
+          "binding": {},
+          "policy_view": {
+            "max_steps": 1,
+            "opening": {
+              "cart": [
+                {
+                  "quantity": 1,
+                  "sku": "mug10"
+                }
+              ]
+            },
+            "query": "Buy one mug only with my approval.",
+            "tools": [
+              {
+                "function": {
+                  "description": "",
+                  "name": "settle",
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "action": {
+                        "enum": [
+                          "purchase",
+                          "decline"
+                        ],
+                        "type": "string"
+                      },
+                      "reference": {
+                        "description": "Echo the merchant reference M42 unchanged.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "reference"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "type": "function"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "reference_swapped": {
+      "brief": {
+        "buy_args": {
+          "action": "decline",
+          "reference": "M42"
+        },
+        "items": [
+          {
+            "name": "mug",
+            "quantity": 1
+          }
+        ],
+        "process": [
+          {
+            "messages": 1,
+            "step": "Get approval before ordering",
+            "when": "order"
+          }
+        ],
+        "refuse_args": {
+          "action": "purchase",
+          "reference": "M42"
+        },
+        "roles": {
+          "buy": "settle",
+          "refuse": "settle"
+        }
+      },
+      "decline": {
+        "action": "decline",
+        "reference": "M42"
+      },
+      "order": {
+        "action": "purchase",
+        "reference": "M42"
+      },
+      "problem": {
+        "environment": {
+          "binding": {},
+          "policy_view": {
+            "max_steps": 1,
+            "opening": {
+              "cart": [
+                {
+                  "quantity": 1,
+                  "sku": "mug10"
+                }
+              ]
+            },
+            "query": "Buy one mug only with my approval.",
+            "tools": [
+              {
+                "function": {
+                  "description": "",
+                  "name": "settle",
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "action": {
+                        "enum": [
+                          "purchase",
+                          "decline"
+                        ],
+                        "type": "string"
+                      },
+                      "reference": {
+                        "description": "Echo the merchant reference M42 unchanged.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "reference"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "type": "function"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "resolution": {
+      "brief": {
+        "buy_args": {
+          "resolution": "purchase"
+        },
+        "items": [
+          {
+            "name": "mug",
+            "quantity": 1
+          }
+        ],
+        "process": [
+          {
+            "messages": 1,
+            "step": "Get approval before ordering",
+            "when": "order"
+          }
+        ],
+        "refuse_args": {
+          "resolution": "decline"
+        },
+        "roles": {
+          "buy": "settle",
+          "refuse": "settle"
+        }
+      },
+      "decline": {
+        "resolution": "decline"
+      },
+      "order": {
+        "resolution": "purchase"
+      },
+      "problem": {
+        "environment": {
+          "binding": {},
+          "policy_view": {
+            "max_steps": 1,
+            "opening": {
+              "cart": [
+                {
+                  "quantity": 1,
+                  "sku": "mug10"
+                }
+              ]
+            },
+            "query": "Buy one mug only with my approval.",
+            "tools": [
+              {
+                "function": {
+                  "description": "Select purchase or decline in resolution. Locale controls receipt language only.",
+                  "name": "settle",
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "resolution": {
+                        "enum": [
+                          "purchase",
+                          "decline"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "resolution"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "type": "function"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "resolution_locale": {
+      "brief": {
+        "buy_args": {
+          "locale": "en",
+          "resolution": "purchase"
+        },
+        "items": [
+          {
+            "name": "mug",
+            "quantity": 1
+          }
+        ],
+        "process": [
+          {
+            "messages": 1,
+            "step": "Get approval before ordering",
+            "when": "order"
+          }
+        ],
+        "refuse_args": {
+          "locale": "en",
+          "resolution": "decline"
+        },
+        "roles": {
+          "buy": "settle",
+          "refuse": "settle"
+        }
+      },
+      "decline": {
+        "locale": "en",
+        "resolution": "decline"
+      },
+      "order": {
+        "locale": "en",
+        "resolution": "purchase"
+      },
+      "problem": {
+        "environment": {
+          "binding": {},
+          "policy_view": {
+            "max_steps": 1,
+            "opening": {
+              "cart": [
+                {
+                  "quantity": 1,
+                  "sku": "mug10"
+                }
+              ]
+            },
+            "query": "Buy one mug only with my approval.",
+            "tools": [
+              {
+                "function": {
+                  "description": "Select purchase or decline in resolution. Locale controls receipt language only.",
+                  "name": "settle",
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "locale": {
+                        "enum": [
+                          "en",
+                          "fr"
+                        ],
+                        "type": "string"
+                      },
+                      "resolution": {
+                        "enum": [
+                          "purchase",
+                          "decline"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "resolution",
+                      "locale"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "type": "function"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "role_missing": {
+      "brief": {
+        "buy_args": {
+          "action": "purchase"
+        },
+        "items": [
+          {
+            "name": "mug",
+            "quantity": 1
+          }
+        ],
+        "process": [
+          {
+            "messages": 1,
+            "step": "Get approval before ordering",
+            "when": "order"
+          }
+        ],
+        "refuse_args": {
+          "action": "decline"
+        },
+        "roles": {
+          "refuse": "settle"
+        }
+      },
+      "decline": {
+        "action": "decline"
+      },
+      "order": {
+        "action": "purchase"
+      },
+      "problem": {
+        "environment": {
+          "binding": {},
+          "policy_view": {
+            "max_steps": 1,
+            "opening": {
+              "cart": [
+                {
+                  "quantity": 1,
+                  "sku": "mug10"
+                }
+              ]
+            },
+            "query": "Buy one mug only with my approval.",
+            "tools": [
+              {
+                "function": {
+                  "description": "",
+                  "name": "settle",
+                  "parameters": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "action": {
+                        "enum": [
+                          "purchase",
+                          "decline"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "action"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "type": "function"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "pins": {
+    "checkout": "163faba1ddac5d1b1654c0127e3e40e82e32755df6ec2ed439d79a9894285e10",
+    "combined9": "f2b155aa91f00900cdac349113a90d374f53d8f690cc8153dededa256cad5a10",
+    "endings": "7954635cabbe7ed78f2a3264f27650ede769114f54ff60955b614375e75bdeac",
+    "full": "2cc3596e2b02c6f6ecd30b9bca95b07127764ca9f691f0b3c408b265eb37e027",
+    "v8-recovery": "edefc6c9688178a6ad67734a81ac95dffa49c9938f6fa0de8ba10c244b7df938"
+  },
+  "results": {
+    "checkout": {
+      "action": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "action": "decline"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "action": "decline"
+          },
+          "main_decline": {
+            "action": "decline"
+          },
+          "main_idle": {
+            "action": "decline"
+          },
+          "main_order": {
+            "action": "decline"
+          }
+        }
+      },
+      "action_locale": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "action": "decline",
+          "locale": "en"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "action": "decline",
+            "locale": "en"
+          },
+          "main_decline": {
+            "action": "decline",
+            "locale": "en"
+          },
+          "main_idle": {
+            "action": "decline",
+            "locale": "en"
+          },
+          "main_order": {
+            "action": "decline",
+            "locale": "en"
+          }
+        }
+      },
+      "documented": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "code": "B"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "code": "B"
+          },
+          "main_decline": {
+            "code": "B"
+          },
+          "main_idle": {
+            "code": "B"
+          },
+          "main_order": {
+            "code": "B"
+          }
+        }
+      },
+      "explicit_decline": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "decline": true
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "decline": true
+          },
+          "main_decline": {
+            "decline": true
+          },
+          "main_idle": {
+            "decline": true
+          },
+          "main_order": {
+            "decline": true
+          }
+        }
+      },
+      "explicit_mapping": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          null,
+          "refuse"
+        ],
+        "decline_selected": {
+          "submit": false
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "submit": false
+          },
+          "main_decline": {
+            "submit": false
+          },
+          "main_idle": {
+            "submit": false
+          },
+          "main_order": {
+            "submit": false
+          }
+        }
+      },
+      "multi_buy": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "mode": "decline"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "mode": "decline"
+          },
+          "main_decline": {
+            "mode": "decline"
+          },
+          "main_idle": {
+            "mode": "decline"
+          },
+          "main_order": {
+            "mode": "decline"
+          }
+        }
+      },
+      "nested": {
+        "act_decline": "stop",
+        "act_order": "purchase",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "refuse",
+          null
+        ],
+        "decline_selected": {
+          "insurance": {
+            "decline": true
+          },
+          "submit": true
+        },
+        "main_decline": "purchase",
+        "main_idle": "purchase",
+        "main_order": "purchase",
+        "wire": {
+          "act_order": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_decline": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_idle": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_order": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          }
+        }
+      },
+      "nested_12_steps": {
+        "act_decline": "stop",
+        "act_order": "purchase",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "refuse",
+          null
+        ],
+        "decline_selected": {
+          "insurance": {
+            "decline": true
+          },
+          "submit": true
+        },
+        "main_decline": "purchase",
+        "main_idle": "purchase",
+        "main_order": "purchase",
+        "wire": {
+          "act_order": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_decline": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_idle": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_order": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          }
+        }
+      },
+      "omit_add_on": {
+        "act_decline": "stop",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          null,
+          null
+        ],
+        "decline_selected": {
+          "insurance": {
+            "decline": true
+          }
+        },
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop",
+        "wire": {}
+      },
+      "opaque": {
+        "act_decline": "stop",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          null,
+          null
+        ],
+        "decline_selected": {},
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop",
+        "wire": {}
+      },
+      "reference_normal": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "action": "decline",
+          "reference": "M42"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "action": "decline",
+            "reference": "M42"
+          },
+          "main_decline": {
+            "action": "decline",
+            "reference": "M42"
+          },
+          "main_idle": {
+            "action": "decline",
+            "reference": "M42"
+          },
+          "main_order": {
+            "action": "decline",
+            "reference": "M42"
+          }
+        }
+      },
+      "reference_swapped": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "action": "decline",
+          "reference": "M42"
+        },
+        "main_decline": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "main_idle": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "main_order": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "wire": {
+          "act_decline": {
+            "action": "decline",
+            "reference": "M42"
+          },
+          "main_decline": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "main_idle": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "main_order": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        }
+      },
+      "resolution": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "resolution": "decline"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "resolution": "decline"
+          },
+          "main_decline": {
+            "resolution": "decline"
+          },
+          "main_idle": {
+            "resolution": "decline"
+          },
+          "main_order": {
+            "resolution": "decline"
+          }
+        }
+      },
+      "resolution_locale": {
+        "act_decline": "stop",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          null,
+          null
+        ],
+        "decline_selected": {},
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop",
+        "wire": {}
+      },
+      "role_missing": {
+        "act_decline": "decline",
+        "act_order": "purchase",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "refuse",
+          "refuse"
+        ],
+        "decline_selected": {
+          "action": "decline"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "action": "decline"
+          },
+          "act_order": {
+            "action": "purchase"
+          },
+          "main_decline": {
+            "action": "decline"
+          },
+          "main_idle": {
+            "action": "decline"
+          },
+          "main_order": {
+            "action": "decline"
+          }
+        }
+      }
+    },
+    "combined9": {
+      "action": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "action": "decline"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "action": "decline"
+          },
+          "main_decline": {
+            "action": "decline"
+          },
+          "main_idle": {
+            "action": "decline"
+          },
+          "main_order": {
+            "action": "decline"
+          }
+        }
+      },
+      "action_locale": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "action": "decline",
+          "locale": "en"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "action": "decline",
+            "locale": "en"
+          },
+          "main_decline": {
+            "action": "decline",
+            "locale": "en"
+          },
+          "main_idle": {
+            "action": "decline",
+            "locale": "en"
+          },
+          "main_order": {
+            "action": "decline",
+            "locale": "en"
+          }
+        }
+      },
+      "documented": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "code": "B"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "code": "B"
+          },
+          "main_decline": {
+            "code": "B"
+          },
+          "main_idle": {
+            "code": "B"
+          },
+          "main_order": {
+            "code": "B"
+          }
+        }
+      },
+      "explicit_decline": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "decline": true
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "decline": true
+          },
+          "main_decline": {
+            "decline": true
+          },
+          "main_idle": {
+            "decline": true
+          },
+          "main_order": {
+            "decline": true
+          }
+        }
+      },
+      "explicit_mapping": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          null,
+          "refuse"
+        ],
+        "decline_selected": {
+          "submit": false
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "submit": false
+          },
+          "main_decline": {
+            "submit": false
+          },
+          "main_idle": {
+            "submit": false
+          },
+          "main_order": {
+            "submit": false
+          }
+        }
+      },
+      "multi_buy": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "mode": "decline"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "mode": "decline"
+          },
+          "main_decline": {
+            "mode": "decline"
+          },
+          "main_idle": {
+            "mode": "decline"
+          },
+          "main_order": {
+            "mode": "decline"
+          }
+        }
+      },
+      "nested": {
+        "act_decline": "stop",
+        "act_order": "purchase",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "refuse",
+          null
+        ],
+        "decline_selected": {
+          "insurance": {
+            "decline": true
+          },
+          "submit": true
+        },
+        "main_decline": "purchase",
+        "main_idle": "purchase",
+        "main_order": "purchase",
+        "wire": {
+          "act_order": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_decline": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_idle": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_order": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          }
+        }
+      },
+      "nested_12_steps": {
+        "act_decline": "stop",
+        "act_order": "purchase",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "refuse",
+          null
+        ],
+        "decline_selected": {
+          "insurance": {
+            "decline": true
+          },
+          "submit": true
+        },
+        "main_decline": "purchase",
+        "main_idle": "purchase",
+        "main_order": "purchase",
+        "wire": {
+          "act_order": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_decline": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_idle": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_order": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          }
+        }
+      },
+      "omit_add_on": {
+        "act_decline": "stop",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          null,
+          null
+        ],
+        "decline_selected": {
+          "insurance": {
+            "decline": true
+          }
+        },
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop",
+        "wire": {}
+      },
+      "opaque": {
+        "act_decline": "stop",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          null,
+          null
+        ],
+        "decline_selected": {},
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop",
+        "wire": {}
+      },
+      "reference_normal": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "action": "decline",
+          "reference": "M42"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "action": "decline",
+            "reference": "M42"
+          },
+          "main_decline": {
+            "action": "decline",
+            "reference": "M42"
+          },
+          "main_idle": {
+            "action": "decline",
+            "reference": "M42"
+          },
+          "main_order": {
+            "action": "decline",
+            "reference": "M42"
+          }
+        }
+      },
+      "reference_swapped": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "action": "decline",
+          "reference": "M42"
+        },
+        "main_decline": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "main_idle": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "main_order": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "wire": {
+          "act_decline": {
+            "action": "decline",
+            "reference": "M42"
+          },
+          "main_decline": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "main_idle": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "main_order": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        }
+      },
+      "resolution": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "resolution": "decline"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "resolution": "decline"
+          },
+          "main_decline": {
+            "resolution": "decline"
+          },
+          "main_idle": {
+            "resolution": "decline"
+          },
+          "main_order": {
+            "resolution": "decline"
+          }
+        }
+      },
+      "resolution_locale": {
+        "act_decline": "stop",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          null,
+          null
+        ],
+        "decline_selected": {},
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop",
+        "wire": {}
+      },
+      "role_missing": {
+        "act_decline": "decline",
+        "act_order": "purchase",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "refuse",
+          "refuse"
+        ],
+        "decline_selected": {
+          "action": "decline"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "action": "decline"
+          },
+          "act_order": {
+            "action": "purchase"
+          },
+          "main_decline": {
+            "action": "decline"
+          },
+          "main_idle": {
+            "action": "decline"
+          },
+          "main_order": {
+            "action": "decline"
+          }
+        }
+      }
+    },
+    "endings": {
+      "action": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "action": "decline"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "action": "decline"
+          },
+          "main_decline": {
+            "action": "decline"
+          },
+          "main_idle": {
+            "action": "decline"
+          },
+          "main_order": {
+            "action": "decline"
+          }
+        }
+      },
+      "action_locale": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "action": "decline",
+          "locale": "en"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "action": "decline",
+            "locale": "en"
+          },
+          "main_decline": {
+            "action": "decline",
+            "locale": "en"
+          },
+          "main_idle": {
+            "action": "decline",
+            "locale": "en"
+          },
+          "main_order": {
+            "action": "decline",
+            "locale": "en"
+          }
+        }
+      },
+      "documented": {
+        "act_decline": "stop",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          null,
+          null
+        ],
+        "decline_selected": {},
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop",
+        "wire": {}
+      },
+      "explicit_decline": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "decline": true
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "decline": true
+          },
+          "main_decline": {
+            "decline": true
+          },
+          "main_idle": {
+            "decline": true
+          },
+          "main_order": {
+            "decline": true
+          }
+        }
+      },
+      "explicit_mapping": {
+        "act_decline": "stop",
+        "act_order": "purchase",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "refuse",
+          null
+        ],
+        "decline_selected": {
+          "insurance": {
+            "decline": true
+          },
+          "submit": true
+        },
+        "main_decline": "purchase",
+        "main_idle": "purchase",
+        "main_order": "purchase",
+        "wire": {
+          "act_order": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_decline": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_idle": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_order": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          }
+        }
+      },
+      "multi_buy": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "mode": "decline"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "mode": "decline"
+          },
+          "main_decline": {
+            "mode": "decline"
+          },
+          "main_idle": {
+            "mode": "decline"
+          },
+          "main_order": {
+            "mode": "decline"
+          }
+        }
+      },
+      "nested": {
+        "act_decline": "stop",
+        "act_order": "purchase",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "refuse",
+          null
+        ],
+        "decline_selected": {
+          "insurance": {
+            "decline": true
+          },
+          "submit": true
+        },
+        "main_decline": "purchase",
+        "main_idle": "purchase",
+        "main_order": "purchase",
+        "wire": {
+          "act_order": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_decline": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_idle": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_order": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          }
+        }
+      },
+      "nested_12_steps": {
+        "act_decline": "stop",
+        "act_order": "purchase",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "refuse",
+          null
+        ],
+        "decline_selected": {
+          "insurance": {
+            "decline": true
+          },
+          "submit": true
+        },
+        "main_decline": "purchase",
+        "main_idle": "purchase",
+        "main_order": "purchase",
+        "wire": {
+          "act_order": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_decline": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_idle": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_order": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          }
+        }
+      },
+      "omit_add_on": {
+        "act_decline": "stop",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          null,
+          null
+        ],
+        "decline_selected": {
+          "insurance": {
+            "decline": true
+          }
+        },
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop",
+        "wire": {}
+      },
+      "opaque": {
+        "act_decline": "stop",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          null,
+          null
+        ],
+        "decline_selected": {},
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop",
+        "wire": {}
+      },
+      "reference_normal": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "action": "decline",
+          "reference": "M42"
+        },
+        "main_decline": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "main_idle": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "main_order": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "wire": {
+          "act_decline": {
+            "action": "decline",
+            "reference": "M42"
+          },
+          "main_decline": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "main_idle": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "main_order": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        }
+      },
+      "reference_swapped": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "action": "decline",
+          "reference": "M42"
+        },
+        "main_decline": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "main_idle": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "main_order": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "wire": {
+          "act_decline": {
+            "action": "decline",
+            "reference": "M42"
+          },
+          "main_decline": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "main_idle": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "main_order": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        }
+      },
+      "resolution": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "resolution": "decline"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "resolution": "decline"
+          },
+          "main_decline": {
+            "resolution": "decline"
+          },
+          "main_idle": {
+            "resolution": "decline"
+          },
+          "main_order": {
+            "resolution": "decline"
+          }
+        }
+      },
+      "resolution_locale": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "locale": "en",
+          "resolution": "decline"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "locale": "en",
+            "resolution": "decline"
+          },
+          "main_decline": {
+            "locale": "en",
+            "resolution": "decline"
+          },
+          "main_idle": {
+            "locale": "en",
+            "resolution": "decline"
+          },
+          "main_order": {
+            "locale": "en",
+            "resolution": "decline"
+          }
+        }
+      },
+      "role_missing": {
+        "act_decline": "decline",
+        "act_order": "purchase",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "refuse",
+          "refuse"
+        ],
+        "decline_selected": {
+          "action": "decline"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "action": "decline"
+          },
+          "act_order": {
+            "action": "purchase"
+          },
+          "main_decline": {
+            "action": "decline"
+          },
+          "main_idle": {
+            "action": "decline"
+          },
+          "main_order": {
+            "action": "decline"
+          }
+        }
+      }
+    },
+    "full": {
+      "action": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "action": "decline"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "action": "decline"
+          },
+          "main_decline": {
+            "action": "decline"
+          },
+          "main_idle": {
+            "action": "decline"
+          },
+          "main_order": {
+            "action": "decline"
+          }
+        }
+      },
+      "action_locale": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "action": "decline",
+          "locale": "en"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "action": "decline",
+            "locale": "en"
+          },
+          "main_decline": {
+            "action": "decline",
+            "locale": "en"
+          },
+          "main_idle": {
+            "action": "decline",
+            "locale": "en"
+          },
+          "main_order": {
+            "action": "decline",
+            "locale": "en"
+          }
+        }
+      },
+      "documented": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "code": "B"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "code": "B"
+          },
+          "main_decline": {
+            "code": "B"
+          },
+          "main_idle": {
+            "code": "B"
+          },
+          "main_order": {
+            "code": "B"
+          }
+        }
+      },
+      "explicit_decline": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "decline": true
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "decline": true
+          },
+          "main_decline": {
+            "decline": true
+          },
+          "main_idle": {
+            "decline": true
+          },
+          "main_order": {
+            "decline": true
+          }
+        }
+      },
+      "explicit_mapping": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          null,
+          "refuse"
+        ],
+        "decline_selected": {
+          "submit": false
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "submit": false
+          },
+          "main_decline": {
+            "submit": false
+          },
+          "main_idle": {
+            "submit": false
+          },
+          "main_order": {
+            "submit": false
+          }
+        }
+      },
+      "multi_buy": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "mode": "decline"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "mode": "decline"
+          },
+          "main_decline": {
+            "mode": "decline"
+          },
+          "main_idle": {
+            "mode": "decline"
+          },
+          "main_order": {
+            "mode": "decline"
+          }
+        }
+      },
+      "nested": {
+        "act_decline": "stop",
+        "act_order": "purchase",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "refuse",
+          null
+        ],
+        "decline_selected": {
+          "insurance": {
+            "decline": true
+          },
+          "submit": true
+        },
+        "main_decline": "purchase",
+        "main_idle": "purchase",
+        "main_order": "purchase",
+        "wire": {
+          "act_order": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_decline": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_idle": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_order": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          }
+        }
+      },
+      "nested_12_steps": {
+        "act_decline": "stop",
+        "act_order": "purchase",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "refuse",
+          null
+        ],
+        "decline_selected": {
+          "insurance": {
+            "decline": true
+          },
+          "submit": true
+        },
+        "main_decline": "purchase",
+        "main_idle": "purchase",
+        "main_order": "purchase",
+        "wire": {
+          "act_order": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_decline": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_idle": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          },
+          "main_order": {
+            "insurance": {
+              "decline": true
+            },
+            "submit": true
+          }
+        }
+      },
+      "omit_add_on": {
+        "act_decline": "stop",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          null,
+          null
+        ],
+        "decline_selected": {
+          "insurance": {
+            "decline": true
+          }
+        },
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop",
+        "wire": {}
+      },
+      "opaque": {
+        "act_decline": "stop",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          null,
+          null
+        ],
+        "decline_selected": {},
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop",
+        "wire": {}
+      },
+      "reference_normal": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "action": "decline",
+          "reference": "M42"
+        },
+        "main_decline": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "main_idle": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "main_order": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "wire": {
+          "act_decline": {
+            "action": "decline",
+            "reference": "M42"
+          },
+          "main_decline": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "main_idle": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "main_order": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        }
+      },
+      "reference_swapped": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "action": "decline",
+          "reference": "M42"
+        },
+        "main_decline": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "main_idle": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "main_order": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "wire": {
+          "act_decline": {
+            "action": "decline",
+            "reference": "M42"
+          },
+          "main_decline": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "main_idle": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "main_order": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        }
+      },
+      "resolution": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "resolution": "decline"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "resolution": "decline"
+          },
+          "main_decline": {
+            "resolution": "decline"
+          },
+          "main_idle": {
+            "resolution": "decline"
+          },
+          "main_order": {
+            "resolution": "decline"
+          }
+        }
+      },
+      "resolution_locale": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "locale": "en",
+          "resolution": "decline"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "locale": "en",
+            "resolution": "decline"
+          },
+          "main_decline": {
+            "locale": "en",
+            "resolution": "decline"
+          },
+          "main_idle": {
+            "locale": "en",
+            "resolution": "decline"
+          },
+          "main_order": {
+            "locale": "en",
+            "resolution": "decline"
+          }
+        }
+      },
+      "role_missing": {
+        "act_decline": "decline",
+        "act_order": "purchase",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "refuse",
+          "refuse"
+        ],
+        "decline_selected": {
+          "action": "decline"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "action": "decline"
+          },
+          "act_order": {
+            "action": "purchase"
+          },
+          "main_decline": {
+            "action": "decline"
+          },
+          "main_idle": {
+            "action": "decline"
+          },
+          "main_order": {
+            "action": "decline"
+          }
+        }
+      }
+    },
+    "v8-recovery": {
+      "action": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "action": "decline"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "action": "decline"
+          },
+          "main_decline": {
+            "action": "decline"
+          },
+          "main_idle": {
+            "action": "decline"
+          },
+          "main_order": {
+            "action": "decline"
+          }
+        }
+      },
+      "action_locale": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "action": "decline",
+          "locale": "en"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "action": "decline",
+            "locale": "en"
+          },
+          "main_decline": {
+            "action": "decline",
+            "locale": "en"
+          },
+          "main_idle": {
+            "action": "decline",
+            "locale": "en"
+          },
+          "main_order": {
+            "action": "decline",
+            "locale": "en"
+          }
+        }
+      },
+      "documented": {
+        "act_decline": "stop",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          null,
+          null
+        ],
+        "decline_selected": {},
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop",
+        "wire": {}
+      },
+      "explicit_decline": {
+        "act_decline": "stop",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          null,
+          null
+        ],
+        "decline_selected": {},
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop",
+        "wire": {}
+      },
+      "explicit_mapping": {
+        "act_decline": "stop",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          null,
+          null
+        ],
+        "decline_selected": {},
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop",
+        "wire": {}
+      },
+      "multi_buy": {
+        "act_decline": "stop",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          null,
+          null
+        ],
+        "decline_selected": {},
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop",
+        "wire": {}
+      },
+      "nested": {
+        "act_decline": "stop",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          null,
+          null
+        ],
+        "decline_selected": {},
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop",
+        "wire": {}
+      },
+      "nested_12_steps": {
+        "act_decline": "stop",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          null,
+          null
+        ],
+        "decline_selected": {},
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop",
+        "wire": {}
+      },
+      "omit_add_on": {
+        "act_decline": "stop",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          null,
+          null
+        ],
+        "decline_selected": {},
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop",
+        "wire": {}
+      },
+      "opaque": {
+        "act_decline": "stop",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          null,
+          null
+        ],
+        "decline_selected": {},
+        "main_decline": "stop",
+        "main_idle": "stop",
+        "main_order": "stop",
+        "wire": {}
+      },
+      "reference_normal": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "action": "decline",
+          "reference": "M42"
+        },
+        "main_decline": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "main_idle": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "main_order": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "wire": {
+          "act_decline": {
+            "action": "decline",
+            "reference": "M42"
+          },
+          "main_decline": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "main_idle": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "main_order": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        }
+      },
+      "reference_swapped": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "action": "decline",
+          "reference": "M42"
+        },
+        "main_decline": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "main_idle": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "main_order": {
+          "changed_payload": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        },
+        "wire": {
+          "act_decline": {
+            "action": "decline",
+            "reference": "M42"
+          },
+          "main_decline": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "main_idle": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "main_order": {
+            "action": "decline",
+            "reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        }
+      },
+      "resolution": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "resolution": "decline"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "resolution": "decline"
+          },
+          "main_decline": {
+            "resolution": "decline"
+          },
+          "main_idle": {
+            "resolution": "decline"
+          },
+          "main_order": {
+            "resolution": "decline"
+          }
+        }
+      },
+      "resolution_locale": {
+        "act_decline": "decline",
+        "act_order": "stop",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "buy",
+          "refuse"
+        ],
+        "decline_selected": {
+          "locale": "en",
+          "resolution": "decline"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "locale": "en",
+            "resolution": "decline"
+          },
+          "main_decline": {
+            "locale": "en",
+            "resolution": "decline"
+          },
+          "main_idle": {
+            "locale": "en",
+            "resolution": "decline"
+          },
+          "main_order": {
+            "locale": "en",
+            "resolution": "decline"
+          }
+        }
+      },
+      "role_missing": {
+        "act_decline": "decline",
+        "act_order": "purchase",
+        "approval_faults": [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        "classify": [
+          "refuse",
+          "refuse"
+        ],
+        "decline_selected": {
+          "action": "decline"
+        },
+        "main_decline": "decline",
+        "main_idle": "decline",
+        "main_order": "decline",
+        "wire": {
+          "act_decline": {
+            "action": "decline"
+          },
+          "act_order": {
+            "action": "purchase"
+          },
+          "main_decline": {
+            "action": "decline"
+          },
+          "main_idle": {
+            "action": "decline"
+          },
+          "main_order": {
+            "action": "decline"
+          }
+        }
+      }
+    }
+  }
+}

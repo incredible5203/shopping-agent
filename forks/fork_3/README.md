@@ -9,6 +9,7 @@
 | Working source | [v8 checkout repair](agent.py) built from the [paid v8 build](build-log-agent-v8.md) using [build.py](analysis/v8-repair/build.py). The [repair record](build-log-agent-v8-repair.md) documents the continuing hold. |
 | Submission candidate | [v8 checkout recovery](candidates/v8-recovery/agent.py) · [record and SHA-256](candidates/v8-recovery/record.json) · 899,686 bytes. Retained separately on December 16. Release remains on hold. |
 | Latest experiment | [v9 checkout build](build-log-agent-v9.md) · 899,974 bytes, isolated. Both builds remain on hold. The [independent probes](analysis/v9-build/out/copied-operations.json) found three unchecked mock purchases on the retained candidate. |
+| Independent v9 review | [Findings and reproductions](analysis/v9-review/README.md) · An unapproved mock order, first-order spending gaps and the source of 14 additional stops per interface script were confirmed. Both builds remain on hold. |
 | Former paths | none |
 
 **Status and history through December 16, 2026**
