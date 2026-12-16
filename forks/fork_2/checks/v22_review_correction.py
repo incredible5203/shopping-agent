@@ -194,6 +194,7 @@ def single_controls(module, client):
             [('cardigan', 'Cardigans', 1, ['color: blue', cap])], [(COAT, 1)], verdict, ledger=explicit)
         if better:
             episode.items[0].pick = 'cheapest'
+            episode.brief['pick'] = 'cheapest'
         said = episode.check_cart()
         actual = checkout(episode, store, 'act')
         isolated = price_problem not in said if row['price'] <= 150 else True

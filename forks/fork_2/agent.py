@@ -12029,7 +12029,16 @@ class CartCheck:
         self.gone: dict[str, int] = {}
 
     def check_key(self, ids: list[str]) -> str:
-        return '|'.join(sorted(ids)) + f'#{self.version}'
+        quantities = self.review_quantities(ids)
+        return _dump(sorted(quantities.items())) + f'#{self.version}'
+
+    def review_quantities(self, ids):
+        quantities = {}
+        for ident in ids:
+            held = self.held_units(ident)
+            owner = self.item_number(ident) if not held else 0
+            quantities[ident] = held or (self.items[owner - 1].qty if owner else 1)
+        return quantities
 
     def rule_points(self, ids: list[str]) -> list[str]:
         points: list[str] = []
@@ -12091,7 +12100,7 @@ class CartCheck:
         for need in item.musts + item.told:
             prop, _, value = need.partition(':')
             wanted = tokens(value)
-            if need in item.dropped or need in pointed or (not prop.strip()) or (not wanted):
+            if need in item.dropped or need in pointed or (not prop.strip()) or _words(prop) == 'price' or (not wanted):
                 continue
             named = {k: v for k, v in block.items() if _names(_spelled(prop), _spelled(k)) or _names(_stem(prop), _stem(k))}
             limit = bool(re.search(POINT_LIMIT, value, re.I) and re.search('\\d', value))
@@ -12166,66 +12175,175 @@ class CartCheck:
                 self.trace.append({'kind': 'check_unread', 'ok': _clip(got.get('ok'), 40)})
             self.checked.discard(key)
             return ''
-        self.verdicts[key] = ok
         if ok:
-            return ''
-        problems = [str(p) for p in _items(got.get('problems'))][:5]
-        kept = self.check_overruled(ids, problems, got.get('about'), got.get('better'))
-        if problems and (not kept):
             self.verdicts[key] = True
             return ''
-        problems = kept
-        self.leads = [i for i in self.leads if i not in ids]
-        better = [str(b) for b in _items(got.get('better')) if str(b) in self.rows and (not self.sold_out(str(b)))][:4]
-        text = 'A careful review says this cart is not right yet: ' + '; '.join(problems or ['see the requirements'])
+        lines = self.review_quantities(ids)
+        owners = self.line_items(ids)
+        problems = [p for p in _items(got.get('problems')) if isinstance(p, str) and p.strip()]
+        about = got.get('about')
+        proposed = [str(i) for i in _items(got.get('better'))]
+        better = self.review_alternatives(lines, owners, proposed)
+        reasons = self.check_overruled(lines, owners, problems, about, proposed, better, not lead)
+        veto = any(reason['state'] in ('confirmed', 'proof_required') for reason in reasons)
+        unresolved = [reason['claim'] for reason in reasons if reason['state'] == 'unresolved']
+        remaining = [reason['claim'] for reason in reasons if reason['state'] != 'refuted']
+        self.trace.append({'kind': 'review_reconciled', 'step': self.step, 'check_key': key,
+                           'cart': lines, 'reasons': reasons, 'veto': veto})
+        if veto:
+            self.verdicts[key] = False
+        elif not unresolved and reasons:
+            self.verdicts[key] = True
+            return ''
+        if veto:
+            self.leads = [i for i in self.leads if i not in ids]
+        text = 'A careful review says this cart is not right yet: ' + '; '.join(remaining[:5] or ['see the requirements'])
         if better:
-            text += '. Listings that look better: ' + ', '.join(better)
+            text += '. Listings that look better: ' + ', '.join(list(better)[:4])
         text += '. Fix the cart (or show the review is wrong by re-reading the records), then check out.'
-        if by_heavy and better:
-            self.review_named = (self.version, set(better[:1]))
+        if by_heavy and veto and better:
+            self.review_named = (self.version, {next(iter(better))})
             self.review_stands[key] = [0, text]
         return text
 
-    def check_overruled(self, ids: list[str], problems: list[str], about: Any, better: Any) -> list[str]:
-        if not problems or not isinstance(about, list) or len(about) != len(problems) or _items(better) or self.overrule_barred(ids):
-            return problems
-        kept, dropped = ([], [])
-        others = [i for i in self.rows if i not in ids]
-        for problem, said in zip(problems, about):
-            owners = sorted({n for n, _ in self.needs_named(said)}) if not any((i in problem for i in others)) else []
-            need = self.needs_named(said)[0][1] if owners else ''
-            owned = self.line_items(ids)
-            lines = {n: [i for i in ids if owned.get(i) == n] for n in owners}
-            if owners and all(lines.values()) and all((self.need_holds(i, need, True) for n in owners for i in lines[n])):
-                dropped.append(problem)
-            else:
-                kept.append(problem)
+    def check_overruled(self, lines, owners, problems, about, proposed, better, payable):
+        aligned = about if isinstance(about, list) and len(about) == len(problems) else [None] * len(problems)
+        reasons = []
+        for problem, said in zip(problems, aligned):
+            evidence = self.review_problem(lines, owners, problem, said, proposed, better, payable)
+            reasons.append({'claim': problem, 'about': said, **evidence})
+        dropped = [reason['claim'] for reason in reasons if reason['state'] == 'refuted']
         if dropped:
-            self.trace.append({'kind': 'check_overruled', 'dropped': _clip(dropped, 200), 'kept': len(kept)})
-        return kept
+            self.trace.append({'kind': 'check_overruled', 'dropped': _clip(dropped, 200), 'kept': len(reasons) - len(dropped)})
+        return reasons
+
+    def review_problem(self, lines, owners, problem, said, proposed, better, payable):
+        named = [ident for ident in self.rows if ident and ident in problem
+                 and re.search(r'(?<![\w-])' + re.escape(ident) + r'(?![\w-])', problem)]
+        elsewhere = [ident for ident in named if ident not in lines]
+        needs = self.needs_named(said)
+        comparison = re.search(r'\b(?:cheaper|cheapest|lowest[\s-]+priced|better listing|more fitting)\b', problem, re.I)
+        if (elsewhere or proposed) and (comparison or (elsewhere and not needs
+                and re.search(r'\b(?:highest|lowest|higher|lower|most|least)\b', problem, re.I))):
+            return self.review_objective(lines, owners, elsewhere or proposed, better, payable)
+        if elsewhere:
+            return {'state': 'unresolved', 'source': 'other_listing'}
+        if re.search(r'(?:^total\b|\b(?:cart total|order total|payable total|delivery fee|shipping fee|subtotal|charged total)\b)', problem, re.I):
+            hold = self.spending_hold(lines, payable=payable)
+            state = 'confirmed' if 'exceeds' in hold else 'proof_required' if hold else 'unresolved'
+            return {'state': state, 'source': 'payable_guard', 'evidence': {'hold': hold}}
+        if re.search(r'\b(?:sold out|out of stock|no stock)\b', problem, re.I):
+            sold = next((ident for ident in (named or lines) if self.sold_out(ident)), '')
+            return {'state': 'confirmed', 'source': 'stock', 'line': sold} if sold else {
+                'state': 'unresolved', 'source': 'stock'}
+        if not needs:
+            text = ' ' + _bare_need(problem) + ' '
+            needs = [(owner, need) for owner, need in self.needs_now() if ' ' + _bare_need(need) + ' ' in text]
+        targets = [(ident, owner, need) for owner, need in needs for ident in (named or lines) if owners.get(ident) == owner]
+        if not targets:
+            return {'state': 'unresolved', 'source': 'unbound'}
+        evidence = [self.review_requirement(ident, owner, need, lines, payable) for ident, owner, need in targets]
+        first = next(mark for state in ('confirmed', 'proof_required', 'unresolved', 'refuted')
+                     for mark in evidence if mark['state'] == state)
+        return first if len(evidence) == 1 else {**first, 'evidence_by_line': evidence}
+
+    def review_requirement(self, ident, owner, need, lines, payable):
+        prop, _, value = need.partition(':')
+        if _words(prop) == 'price':
+            return self.review_price(ident, owner, need, lines, payable)
+        known = self.prop_pairs(ident, prop, True)
+        state = 'refuted' if self.need_holds(ident, need, True) else 'unresolved'
+        if state == 'unresolved' and known and not self.need_holds(ident, need):
+            state = 'confirmed'
+        if state == 'unresolved' and not known and not self.described(owner, need):
+            record = self.full.get(ident) or {}
+            if self.title_value(ident, _fact_block(record) or {}, owner, need):
+                state = 'refuted'
+            elif need in self.items[owner - 1].musts or need in self.items[owner - 1].told:
+                state = 'proof_required'
+        return {'state': state, 'source': 'listing_attributes', 'line': ident, 'requirement': need,
+                'evidence': {'properties': dict(known)}}
+
+    def review_price(self, ident, owner, need, lines, payable):
+        cap = self.price_limit(need)
+        strict = bool(re.match(r'\s*(?:less than|under|below)\b', need.partition(':')[2], re.I))
+        amount, unit = self.line_payment(ident, lines, payable=payable)
+        explicit = re.search(r'\d\s*([A-Za-z][A-Za-z -]*)\s*$', need)
+        required = self.money_unit(explicit[1] if explicit else self.brief.get('budget_unit') or self.initial_spending_unit)
+        scope = f'item {owner}'
+        revised = [entry for (key, currency), entry in self.spending_limits.items()
+                   if key == scope and self.convert_money(1, currency, required) is not None
+                   and entry.get('channel', 'brief') != 'brief' and not entry['unknown']]
+        if cap is not None and len(revised) == 1:
+            entry = revised[0]
+            cap = self.convert_money(entry['cap'], entry['unit'], required) / self.items[owner - 1].qty
+            strict = entry['strict']
+        comparable = self.convert_money(amount, unit, required)
+        state = 'unresolved' if cap is None else 'proof_required'
+        if cap is not None and comparable is not None:
+            exceeded = comparable >= cap if strict else comparable > cap + 1e-09
+            state = 'confirmed' if exceeded else 'refuted'
+        return {'state': state, 'source': 'checkout_price', 'line': ident, 'requirement': need,
+                'evidence': {'scope': scope, 'unit_price': amount, 'unit': unit, 'quantity': lines[ident],
+                             'cap': cap, 'cap_unit': required, 'strict': strict, 'comparable_price': comparable}}
+
+    def review_alternatives(self, lines, owners, proposed):
+        choices = {}
+        for other in proposed:
+            if other in lines or other not in self.full or not self.buyable(other):
+                continue
+            owner = self.item_number(other)
+            if not owner:
+                continue
+            same = [ident for ident, number in owners.items() if number == owner]
+            if len(same) != 1:
+                continue
+            item = self.items[owner - 1]
+            key = self.title_key() or ''
+            title = str(self.full[other].get(key) or self.rows[other].get(key) or '')
+            kinds = _roots(item.name) | _roots(item.shelf)
+            if not (kinds & _roots(title)) or not self.line_proven(other, owner):
+                continue
+            line = same[0]
+            planned = {ident: qty for ident, qty in lines.items() if ident != line}
+            planned[other] = lines[line]
+            if self.spending_hold(planned) or (self.bound and self.fit_faults(list(planned))):
+                continue
+            choices[other] = line
+        return choices
+
+    def review_objective(self, lines, owners, proposed, better, payable):
+        for other in proposed:
+            line = better.get(other)
+            if not line:
+                continue
+            rule = self.item_pick(owners[line])
+            if rule == 'cheapest':
+                current, unit = self.line_payment(line, lines, payable=payable)
+                price, other_unit = self.line_payment(other, {other: lines[line]}, payable=False)
+                rival = self.convert_money(price, other_unit, unit)
+                if current is not None and rival is not None and rival < current - 1e-09:
+                    return {'state': 'confirmed', 'source': 'listing_alternative', 'line': line, 'requirement': rule,
+                            'evidence': {'candidate': other, 'candidate_price': rival, 'unit_price': current, 'unit': unit}}
+            elif rule in ('most', 'least') and (prop := self.brief.get('pick_measure')):
+                current = [pair for _, text in self.prop_pairs(line, prop, True) for pair in _amounts(text)]
+                rival = [pair for _, text in self.prop_pairs(other, prop, True) for pair in _amounts(text)]
+                if len(current) == len(rival) == 1 and current[0][1] == rival[0][1]:
+                    gain = rival[0][0] - current[0][0]
+                    if (rule == 'most' and gain > 0) or (rule == 'least' and gain < 0):
+                        return {'state': 'confirmed', 'source': 'listing_alternative', 'line': line, 'requirement': rule,
+                                'evidence': {'candidate': other, 'property': prop, 'values': [current[0], rival[0]]}}
+        return {'state': 'unresolved', 'source': 'listing_alternative', 'evidence': {'candidates': proposed}}
 
     def needs_named(self, said: Any) -> list[tuple[int, str]]:
         if not isinstance(said, str):
             return []
-        text = _bare_need(re.sub('^\\s*item\\s*#?\\d+\\s*[:,.-]\\s*', '', said, flags=re.I))
+        prefix = re.match(r'\s*item\s*#?(\d+)(?:\s*\([^)]*\))?\s*[:,.-]\s*', said, re.I)
+        text = _bare_need(said[prefix.end():] if prefix else said)
         if not text:
             return []
-        return [(owner, need) for owner, need in self.needs_now() if _bare_need(need) == text]
-
-    def overrule_barred(self, ids: list[str]) -> bool:
-        each = self.brief.get('budget_scope') == 'each'
-        for i in ids:
-            n = self.item_number(i)
-            if not n or self.sold_out(i) or self.held_units(i) != self.items[n - 1].qty:
-                return True
-            cap = self.price_cap(n)
-            price = self.price_of(i)
-            if cap is not None and (price is None or price > cap + 1e-09):
-                return True
-            if each and isinstance(self.budget, (int, float)) and (price is None or price * self.items[n - 1].qty > self.budget + 1e-09):
-                return True
-        total = self.cart_total()
-        return isinstance(self.budget, (int, float)) and (not each) and (total is None or total > self.budget + 1e-09)
+        return [(owner, need) for owner, need in self.needs_now()
+                if _bare_need(need) == text and (not prefix or owner == int(prefix[1]))]
 
     def check_prompt(self, lead, ids):
         prompt = (CHECK.replace(CHECK_FIT, CHECK_FIT_UNREAD) if self.bound else CHECK) + '\n\nREQUEST:\n' + self.request + '\n\nREQUIREMENTS IN FORCE:\n' + self.ledger()
@@ -12238,6 +12356,17 @@ class CartCheck:
         else:
             prompt += '\n\nCART:\n' + self.cart_text()
         prompt += "\n\nRECORDS OF THE CART'S LISTINGS:\n" + '\n'.join((f'{i}: ' + ('SOLD OUT (the store says it can no longer be bought). ' if self.sold_out(i) else '') + self.record_of(i) for i in ids))
+        lines = self.review_quantities(ids)
+        owners = self.line_items(ids)
+        needs = [(owner, need) for owner, need in self.needs_now() if _words(need.partition(':')[0]) == 'price']
+        prices = {ident: {'unit_price': amount, 'unit': unit, 'quantity': qty}
+                  for ident, qty in lines.items() for amount, unit in [self.line_payment(ident, lines, payable=not lead)]}
+        price_checks = [self.review_price(ident, owner, need, lines, not lead)
+                        for owner, need in needs for ident in ids if owners.get(ident) == owner]
+        prompt += ('\n\nPAYMENT EVIDENCE FROM STORE TOOLS (use these prices and checks for monetary '
+                   'requirements; no listing attribute named price is required):\n'
+                   + _dump({'lines': prices, 'limits': price_checks,
+                            'spending_hold': self.spending_hold(lines, payable=not lead)}))
         points = self.check_points(ids)
         if points:
             prompt += '\n\nPOINTS TO SETTLE:\n' + CHECK_POINTS + '\n' + '\n'.join(('- ' + point for point in points))
