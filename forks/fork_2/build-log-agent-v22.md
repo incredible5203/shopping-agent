@@ -117,6 +117,8 @@ The build produces 825,976 strict UTF-8 bytes at SHA-256
 The [build report](analysis/v22-plan/build-gate-485a9216.json) passes the
 size, static and similarity checks. `dist/agent.py` holds the same working
 bytes. The frozen v18 and v21 files retain their original SHA-256 values.
+The team comparison on those same working bytes found zero shared functions
+and zero shared prompt paragraphs beyond public inheritance.
 The final targeted runs passed 41 checkout cases, 10 refresh cases and 83
 basket cases. The 10 approval cases agree in isolated and full runs. The
 original v21 fixture retains the four explained expectation differences.
@@ -127,6 +129,13 @@ The new dispatch holds that unchanged basket and ends explicitly. The
 v19 spend-guard observations in the control remain separate from that
 checkout expectation. Existing historical choose-stage misses are still
 visible in `process_steps.py` and `purchase_validation.py`.
+
+The 50 existing fork checks returned the same process exit statuses as
+frozen v21. Forty-seven exited successfully and the same three returned
+nonzero on both sources. Subcase counts changed in four scripts. The two
+decreases are the older over-limit and identical-basket retry expectations
+explained above. `purchase_validation.py` increased from 2/7 to 4/7 and
+`review_v10_cases.py` increased from 12/25 to 13/25.
 
 The repository-wide private suite did not pass. Collection from the root
 picked up archived tests that require absent evidence inputs. A run scoped
