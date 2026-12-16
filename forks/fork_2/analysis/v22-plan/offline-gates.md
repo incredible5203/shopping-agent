@@ -31,3 +31,23 @@ The Q test arm is separate from the working agent until the P1 pair set and
 adoption criteria in the revised plan are satisfied. Controlled fixtures can
 demonstrate behavior. A measured benefit requires that paired result. Paid
 phases, freeze and submission each require their own authorization.
+
+## Baseline observations
+
+On frozen v21 the unchanged v21 suite passed 42 of 42. The first 32 v22
+checkout cases passed 12. Several v18 cases fail because their v21 fixture
+calls use interfaces that v18 predates, including `starved` and
+`checkout_refused`. The small-basket comparisons pass on frozen v21, while
+v18 differs on distinctness, cost ties and some recorded limits. The
+large-basket cases are skipped on the frozen agents to avoid running the
+unbounded enumeration.
+
+Run the separate outage probe with `python3 -I -B
+forks/fork_2/analysis/v22-plan/outage_probe.py forks/fork_2/agent_v21.py` from
+the repository root. In both arms the shopper answered once and the model
+returned six scripted 503 responses with inference spend below the search
+trigger. `code_pass()` made zero calls. The original finishing path declined.
+The comparison used one search before finishing, retained the checkout
+reserve and bought the eligible 1,500 line. This synthetic witness shows the
+effect of the spend predicate in this case. It does not measure typical
+recovery or change the search policy.
