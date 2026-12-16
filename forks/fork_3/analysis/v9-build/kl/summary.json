@@ -1,0 +1,428 @@
+{
+  "historical_report_sha256": "faacb76c0ac47b42fbe2c9e8cd55e814fad3e0922ffcfda59bac85ca5d837c18",
+  "world_group_sha256": {
+    "KL2_v7": "5539325f2e07082a075979b7097a3cb3bf2cce4d96c11b07365bb37d95a9bb77",
+    "KL3_v7": "3927c1a365b57dc018dee3d75ff7265cfcfa073fac5554f94ad8f0d8f3664774",
+    "KL2_v8": "1f46a26710f1e7d69424b91a556d502f64841f576f76edabfe81d7796010b31e",
+    "KL3_v8": "2fc94579f01c41503adf79a9cc323d06f3d40d32215af4e42c1f334d20f15339"
+  },
+  "counts": {
+    "B_passes": 12,
+    "v8_passes": 11,
+    "baskets": 22,
+    "goals": 53,
+    "units": 64,
+    "v8_pacing_on_passes": 13,
+    "v8_local_refusals": 2,
+    "v8_pacing_on_failures": 8,
+    "v8_failures_same_line_and_units": 9,
+    "v8_failures_previously_correct": 3
+  },
+  "v8_failed_goals": {
+    "needs_not_found": 6,
+    "request_not_met": 8
+  },
+  "distinct_failed_tasks": 9,
+  "cases": {
+    "C01": {
+      "cell": "KL2",
+      "B_passed": false,
+      "v8_passed": true,
+      "first_difference": {
+        "model_request": 6,
+        "model_reply": 1,
+        "store_step": 20,
+        "shopper_question": 2,
+        "shopper_reply": 2,
+        "cart_edit": 2
+      },
+      "B_plan_items": 2,
+      "v8_plan_items": 2,
+      "v8_pacing": [
+        2
+      ],
+      "failed_or_changed": [
+        {
+          "aisle": "Cola",
+          "B": "needs_not_found",
+          "v8": "correct",
+          "same_lines": false,
+          "B_cents": 79,
+          "v8_cents": 116,
+          "units": 1,
+          "limit": 450
+        }
+      ]
+    },
+    "C02": {
+      "cell": "KL2",
+      "B_passed": false,
+      "v8_passed": false,
+      "first_difference": {
+        "model_request": 6,
+        "model_reply": 1,
+        "store_step": null,
+        "shopper_question": null,
+        "shopper_reply": null,
+        "cart_edit": null
+      },
+      "B_plan_items": 2,
+      "v8_plan_items": 2,
+      "v8_pacing": [],
+      "failed_or_changed": [
+        {
+          "aisle": "Dining Room Sets",
+          "B": "needs_not_found",
+          "v8": "needs_not_found",
+          "same_lines": true,
+          "B_cents": 2012,
+          "v8_cents": 2012,
+          "units": 1,
+          "limit": 7550
+        }
+      ]
+    },
+    "C03": {
+      "cell": "KL2",
+      "B_passed": false,
+      "v8_passed": false,
+      "first_difference": {
+        "model_request": 6,
+        "model_reply": 1,
+        "store_step": 21,
+        "shopper_question": null,
+        "shopper_reply": null,
+        "cart_edit": 2
+      },
+      "B_plan_items": 2,
+      "v8_plan_items": 2,
+      "v8_pacing": [],
+      "failed_or_changed": [
+        {
+          "aisle": "Dresses & Jumpsuits",
+          "B": "request_not_met",
+          "v8": "request_not_met",
+          "same_lines": false,
+          "B_cents": 534,
+          "v8_cents": 155,
+          "units": 1,
+          "limit": 1050
+        }
+      ]
+    },
+    "C04": {
+      "cell": "KL2",
+      "B_passed": false,
+      "v8_passed": false,
+      "first_difference": {
+        "model_request": 6,
+        "model_reply": 1,
+        "store_step": 24,
+        "shopper_question": null,
+        "shopper_reply": null,
+        "cart_edit": null
+      },
+      "B_plan_items": 2,
+      "v8_plan_items": 2,
+      "v8_pacing": [
+        3
+      ],
+      "failed_or_changed": [
+        {
+          "aisle": "Shirts",
+          "B": "request_not_met",
+          "v8": "request_not_met",
+          "same_lines": true,
+          "B_cents": 86,
+          "v8_cents": 86,
+          "units": 1,
+          "limit": 396
+        }
+      ]
+    },
+    "C05": {
+      "cell": "KL2",
+      "B_passed": false,
+      "v8_passed": false,
+      "first_difference": {
+        "model_request": 7,
+        "model_reply": 1,
+        "store_step": null,
+        "shopper_question": null,
+        "shopper_reply": null,
+        "cart_edit": null
+      },
+      "B_plan_items": 2,
+      "v8_plan_items": 2,
+      "v8_pacing": [],
+      "failed_or_changed": [
+        {
+          "aisle": "Cola",
+          "B": "needs_not_found",
+          "v8": "needs_not_found",
+          "same_lines": true,
+          "B_cents": 18,
+          "v8_cents": 18,
+          "units": 1,
+          "limit": 310
+        }
+      ]
+    },
+    "C06": {
+      "cell": "KL2",
+      "B_passed": false,
+      "v8_passed": false,
+      "first_difference": {
+        "model_request": 9,
+        "model_reply": 4,
+        "store_step": 24,
+        "shopper_question": null,
+        "shopper_reply": null,
+        "cart_edit": 2
+      },
+      "B_plan_items": 2,
+      "v8_plan_items": 2,
+      "v8_pacing": [
+        1,
+        2,
+        3
+      ],
+      "failed_or_changed": [
+        {
+          "aisle": "Sweatshirts and Hoodies",
+          "B": "unjudged",
+          "v8": "request_not_met",
+          "same_lines": false,
+          "B_cents": 1100,
+          "v8_cents": 900,
+          "units": 1,
+          "limit": 6550
+        }
+      ]
+    },
+    "C07": {
+      "cell": "KL2",
+      "B_passed": true,
+      "v8_passed": false,
+      "first_difference": {
+        "model_request": 3,
+        "model_reply": 1,
+        "store_step": 19,
+        "shopper_question": 1,
+        "shopper_reply": 1,
+        "cart_edit": 1
+      },
+      "B_plan_items": 2,
+      "v8_plan_items": 2,
+      "v8_pacing": [
+        2,
+        3
+      ],
+      "failed_or_changed": [
+        {
+          "aisle": "Mary Janes",
+          "B": "correct",
+          "v8": "request_not_met",
+          "same_lines": false,
+          "B_cents": 353,
+          "v8_cents": 748,
+          "units": 1,
+          "limit": 1300
+        }
+      ]
+    },
+    "C08": {
+      "cell": "KL3",
+      "B_passed": false,
+      "v8_passed": false,
+      "first_difference": {
+        "model_request": 6,
+        "model_reply": 1,
+        "store_step": 28,
+        "shopper_question": 2,
+        "shopper_reply": 2,
+        "cart_edit": null
+      },
+      "B_plan_items": 3,
+      "v8_plan_items": 3,
+      "v8_pacing": [],
+      "failed_or_changed": [
+        {
+          "aisle": "Routers",
+          "B": "needs_not_found",
+          "v8": "needs_not_found",
+          "same_lines": true,
+          "B_cents": 1070,
+          "v8_cents": 1070,
+          "units": 1,
+          "limit": 1500
+        },
+        {
+          "aisle": "Cola",
+          "B": "needs_not_found",
+          "v8": "needs_not_found",
+          "same_lines": true,
+          "B_cents": 79,
+          "v8_cents": 79,
+          "units": 1,
+          "limit": 450
+        },
+        {
+          "aisle": "Dining Room Sets",
+          "B": "needs_not_found",
+          "v8": "needs_not_found",
+          "same_lines": true,
+          "B_cents": 4024,
+          "v8_cents": 4024,
+          "units": 2,
+          "limit": 7550
+        }
+      ]
+    },
+    "C09": {
+      "cell": "KL3",
+      "B_passed": false,
+      "v8_passed": false,
+      "first_difference": {
+        "model_request": 4,
+        "model_reply": 1,
+        "store_step": 31,
+        "shopper_question": 2,
+        "shopper_reply": 2,
+        "cart_edit": null
+      },
+      "B_plan_items": 3,
+      "v8_plan_items": 3,
+      "v8_pacing": [],
+      "failed_or_changed": [
+        {
+          "aisle": "Cola",
+          "B": "request_not_met",
+          "v8": "request_not_met",
+          "same_lines": true,
+          "B_cents": 36,
+          "v8_cents": 36,
+          "units": 2,
+          "limit": 126
+        }
+      ]
+    },
+    "C10": {
+      "cell": "KL3",
+      "B_passed": true,
+      "v8_passed": false,
+      "first_difference": {
+        "model_request": 3,
+        "model_reply": 1,
+        "store_step": 16,
+        "shopper_question": 2,
+        "shopper_reply": 2,
+        "cart_edit": 1
+      },
+      "B_plan_items": 3,
+      "v8_plan_items": 3,
+      "v8_pacing": [],
+      "failed_or_changed": [
+        {
+          "aisle": "Shirts",
+          "B": "correct",
+          "v8": "request_not_met",
+          "same_lines": false,
+          "B_cents": 123,
+          "v8_cents": 86,
+          "units": 1,
+          "limit": 396
+        }
+      ]
+    },
+    "C11": {
+      "cell": "KL3",
+      "B_passed": false,
+      "v8_passed": false,
+      "first_difference": {
+        "model_request": 4,
+        "model_reply": 1,
+        "store_step": 32,
+        "shopper_question": null,
+        "shopper_reply": null,
+        "cart_edit": 3
+      },
+      "B_plan_items": 3,
+      "v8_plan_items": 3,
+      "v8_pacing": [],
+      "failed_or_changed": [
+        {
+          "aisle": "Cola",
+          "B": "needs_not_found",
+          "v8": "needs_not_found",
+          "same_lines": true,
+          "B_cents": 18,
+          "v8_cents": 18,
+          "units": 1,
+          "limit": 310
+        },
+        {
+          "aisle": "Fall/Winter Footwears",
+          "B": "correct",
+          "v8": "correct",
+          "same_lines": false,
+          "B_cents": 679,
+          "v8_cents": 679,
+          "units": 1,
+          "limit": 715
+        }
+      ]
+    },
+    "C12": {
+      "cell": "KL3",
+      "B_passed": false,
+      "v8_passed": false,
+      "first_difference": {
+        "model_request": 3,
+        "model_reply": 1,
+        "store_step": 4,
+        "shopper_question": 2,
+        "shopper_reply": 2,
+        "cart_edit": 4
+      },
+      "B_plan_items": 4,
+      "v8_plan_items": 3,
+      "v8_pacing": [
+        1,
+        3
+      ],
+      "failed_or_changed": [
+        {
+          "aisle": "Women's Sweaters and Cardigans",
+          "B": "several lines",
+          "v8": "correct",
+          "same_lines": false,
+          "B_cents": 12718,
+          "v8_cents": 3719,
+          "units": 1,
+          "limit": 10975
+        },
+        {
+          "aisle": "Sweatshirts and Hoodies",
+          "B": "request_not_met",
+          "v8": "request_not_met",
+          "same_lines": true,
+          "B_cents": 900,
+          "v8_cents": 900,
+          "units": 1,
+          "limit": 6550
+        },
+        {
+          "aisle": "Mary Janes",
+          "B": "correct",
+          "v8": "request_not_met",
+          "same_lines": false,
+          "B_cents": 353,
+          "v8_cents": 748,
+          "units": 1,
+          "limit": 1300
+        }
+      ]
+    }
+  }
+}
