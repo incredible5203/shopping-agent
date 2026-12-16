@@ -7,6 +7,8 @@
 | Release observation | <ul><li>Submitted 2026-12-10 17:06:51 UTC.</li><li>Raced 49, 71 and 42 passes of 180 in races 51-53, and won race 53.</li><li>`released_at` and `code_available_at` are 2026-12-14 01:18:06 UTC, the moment race 53 completed.</li><li>Downloaded 2026-12-14 03:29:21 UTC through the public artifact API, by Wesley's session.</li></ul> |
 | Unmodified original | [`winners/research/xing-lineage-2026-12-14/sources/06b1adc2-b034-7c57-8000-8e1f4caa8b0e/agent.py`](../../winners/research/xing-lineage-2026-12-14/sources/06b1adc2-b034-7c57-8000-8e1f4caa8b0e/agent.py), kept byte-for-byte and unexecuted, with its [metadata](../../winners/research/xing-lineage-2026-12-14/sources/06b1adc2-b034-7c57-8000-8e1f4caa8b0e/metadata.json). Its public ancestors A v1 to v4, Ken v9 and v10, and Lecoo v9 are kept beside it |
 | Working source | [v8 checkout repair](agent.py) built from the [paid v8 build](build-log-agent-v8.md) using [build.py](analysis/v8-repair/build.py). The [repair record](build-log-agent-v8-repair.md) documents the continuing hold. |
+| Submission candidate | [v8 checkout recovery](candidates/v8-recovery/agent.py) · [record and SHA-256](candidates/v8-recovery/record.json) · 899,686 bytes. Retained separately on December 16. Release remains on hold. |
+| Next update | [v9 development plan](update-plan-agent-v9-2026-12-16.md) · Compare each change with the retained candidate. |
 | Former paths | none |
 
 **Status and history through December 16, 2026**
@@ -60,7 +62,7 @@
 - **[Residual checkout failures](analysis/v8-residuals/README.md).** The 36 refusal
   trials include eight sold-item orders, six over-budget orders and nine missing
   endings. Paired playback separates what the agent saw from the replica's stock label.
-- **[v8 checkout recovery](build-log-agent-v8-recovery.md) · Isolated candidate on hold.**
+- **[v8 checkout recovery](build-log-agent-v8-recovery.md) · Submission candidate. Release on hold.**
   The [implementation](analysis/v8-recovery/README.md) passed 202 controlled cases per route
   and preserved 441 ordinary replay passes. Two prior checkout-event successes became declines,
   32 event histories became unscored and both protected comparisons lost eight passes.
