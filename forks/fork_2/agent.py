@@ -2488,7 +2488,7 @@ class Request:
         if isinstance(budget, (int, float)) and (not isinstance(budget, bool)) and (budget > 0):
             self.budget = budget
         self.record_spending(self.request, 'brief')
-        units = {unit for _, unit in self.spending_limits if unit}
+        units = {entry['unit'] for entry in self.spending_limits.values() if entry['unit'] and not entry['unknown']}
         if len(units) == 1:
             self.initial_spending_unit = next(iter(units))
         scoped = [scope for scope, _ in self.spending_limits]
@@ -2503,9 +2503,41 @@ class Request:
 
     def money_unit(self, value):
         if isinstance(value, dict):
-            return self.money_unit(next((value[key] for key in ('currency', 'currency_code', 'unit') if key in value), ''))
-        text = str(value or '').strip().upper()
-        return {'€': 'EUR', '£': 'GBP', '₹': 'INR', '₱': 'PHP'}.get(text, text)
+            currency = self.money_unit(value.get('currency') or value.get('currency_code'))
+            unit = self.money_unit(value.get('unit'))
+            if not currency or not unit or currency == unit:
+                return unit or currency
+            if currency == 'USD' and unit in ('CENTS', 'US CENTS'):
+                return 'US CENTS'
+            return '!'
+        text = ' '.join(str(value or '').upper().replace('.', '').replace('-', ' ').split())
+        aliases = {'€': 'EUR', '£': 'GBP', '₹': 'INR', '₱': 'PHP', 'CENT': 'CENTS',
+                   'US CENT': 'US CENTS', 'USD CENT': 'US CENTS', 'USD CENTS': 'US CENTS',
+                   'US DOLLAR': 'USD', 'US DOLLARS': 'USD'}
+        return aliases.get(text, text)
+
+    def spending_unit(self):
+        return self.initial_spending_unit or self.money_unit(self.brief.get('budget_unit'))
+
+    def resolve_money_unit(self, unit, context):
+        if unit == 'CENTS' and context == 'US CENTS':
+            return context
+        if unit == '$' and context in ('USD', 'US CENTS', 'AUD', 'CAD', 'NZD', 'SGD', 'HKD', 'MXN'):
+            return 'USD' if context == 'US CENTS' else context
+        return unit or context
+
+    def convert_money(self, amount, actual_unit, required_unit):
+        if amount is None or '!' in (actual_unit, required_unit):
+            return None
+        actual_unit = self.resolve_money_unit(actual_unit, required_unit) if actual_unit else ''
+        required_unit = self.resolve_money_unit(required_unit, actual_unit) if required_unit else ''
+        if not required_unit or actual_unit == required_unit:
+            return amount
+        if (actual_unit, required_unit) == ('USD', 'US CENTS'):
+            return amount * 100
+        if (actual_unit, required_unit) == ('US CENTS', 'USD'):
+            return amount / 100
+        return None
 
     def spending_item(self, label):
         wanted = _spelled(label)
@@ -2529,62 +2561,76 @@ class Request:
                 if clause.strip():
                     yield title, clause.strip()
 
+    def spending_scope(self, title, clause, cap, channel):
+        each = bool(re.search(r'\beach\b|\bper[ -](?:item|unit)\b', clause, re.I))
+        scope = 'each' if each else 'total'
+        item = re.search(r'\b(?:budget|cap|ceiling|limit)\s+for\s+(?:the |a |an )?(.+?)\s+(?:is|will be|has been)\b', clause, re.I)
+        overall = re.search(r'\b(?:overall|combined|whole (?:order|basket|cart)|all (?:of the )?(?:items|things|products)|entire (?:order|basket|cart))\b', clause, re.I)
+        label = item[1] if item else title if not overall else ''
+        if label:
+            owner = self.spending_item(label)
+            return ('item each ' if each else 'item ') + str(owner) if owner else 'unknown'
+        if cap is not None and channel == 'brief' and not overall and not re.search(r'\b(?:in total|(?:total|payable) (?:budget|limit|cap|price|amount))\b', clause, re.I):
+            item_caps = [(number, wanted.budget) for number, wanted in enumerate(self.items, 1)
+                         if isinstance(wanted.budget, (int, float)) and not isinstance(wanted.budget, bool)]
+            matching = [number for number, value in item_caps if abs(value - cap) <= 1e-09]
+            if len({value for _, value in item_caps}) > 1 and len(matching) == 1:
+                return ('item each ' if each else 'item ') + str(matching[0])
+        return scope
+
     def record_spending(self, text, channel):
         amount = r'(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|zero)\b'
-        unit = r'(?:[$€£¥₹₱]|US[ -]cents|USD|EUR|GBP|JPY|INR|PHP|AUD|CAD|NZD|CNY|CHF|SGD|HKD|KRW|SEK|NOK|DKK|MXN|BRL|ZAR)'
+        unit = r'(?:[$€£¥₹₱]|(?:US[ -]|USD[ -])?cents?|USD|EUR|GBP|JPY|INR|PHP|AUD|CAD|NZD|CNY|CHF|SGD|HKD|KRW|SEK|NOK|DKK|MXN|BRL|ZAR)'
         figure = rf'(?:(?P<prefix>{unit})\s*)?(?P<amount>{amount})(?:\s*(?P<suffix>{unit})(?![a-z]))?'
         bound = r'at most|no more than|up to|less than|under|below|not exceed(?:ing)?'
         wallet = r'(?:max(?:imum)?\s+)?(?:(?:total|payable|overall|per.item|per.unit)\s+)*(?:budget|spending limit|spend limit|limit|cap|ceiling|maximum)'
-        absolute = rf'(?:\b(?:my|our|the)\s+(?:(?:new|current|revised|updated|maximum)\s+)*{wallet}(?:\s+for [^,.!?;:]{{1,70}}?)?\s+(?:is(?:\s+now)?|will be|has (?:gone|come|been (?:raised|cut)) to)|\b(?:please\s+)?(?:spend|pay|keep (?:it|the total))\s+|\b(?:i|we)\s+(?:can|could|will)\s+(?:only\s+)?(?:spend|pay|afford)\s+|\b(?:for|only if[^.!?;]{{0,35}}?)\s+)'
-        base_unit = self.money_unit(self.brief.get('budget_unit')) or self.initial_spending_unit
+        absolute = rf'(?:\b(?:my|our|the)\s+(?:(?:new|current|revised|updated|maximum)\s+)*{wallet}(?:\s+for [^,.!?;:]{{1,70}}?)?\s+(?:is(?:\s+now)?|will be|has (?:gone|come|been (?:raised|cut)) to)|(?:^|[:,]\s*|\bplease\s+)(?:spend|pay|keep (?:it|the total))\s+|\b(?:i|we)\s+(?:can|could|will)\s+(?:only\s+)?(?:spend|pay|afford)\s+|\bonly if[^.!?;]{{0,35}}?\s+)'
+        postposed = rf"\b(?:that(?:'s| is)|it(?:'s| is)|make it|set it (?:at|to))\s+{figure}\s*,?\s*(?:and\s+)?(?P<bound>not (?:a|one|another) (?:penny|cent|dollar) (?:more|over))\b"
+        revision = rf'\b(?:my|our|the)\s+(?:new|revised|updated)\s+{wallet}(?:\s+for [^,.!?;:]{{1,70}}?)?\s+(?:is|will be|has)\b|^\s*(?:please\s+)?(?:raise|increase|reduce|lower|cut)\s+(?:my|our|the)\s+{wallet}\b'
+        base_unit = self.spending_unit()
         if not hasattr(self, 'spending_limits'):
             self.spending_limits, self.spending_history = {}, []
         changed = False
         for title, clause in self.spending_clauses(text):
-            match = re.search(rf'{absolute}\s*(?P<bound>{bound})?\s*(?:either\s+)?{figure}', clause, re.I)
+            match = re.search(rf'{absolute}\s*(?P<bound>{bound})?\s*(?:the amount of\s+)?(?:either\s+)?{figure}', clause, re.I)
             if not match and channel == 'brief' and self.budget is not None:
                 match = re.search(rf'\b(?P<bound>{bound})\s+{figure}', clause, re.I)
+            if not match:
+                match = re.search(postposed, clause, re.I)
             delta = None
             if not match:
                 delta = re.search(rf'\b(?P<direction>raise|increase|reduce|lower|cut)\s+(?:my|our|the)\s+{wallet}\s+by\s+{figure}', clause, re.I)
                 match = delta
-            if not match:
+            if not match and (channel == 'brief' or not re.search(revision, clause, re.I)):
                 continue
-            tail = clause[match.end():]
+            tail = clause[match.end():] if match else ''
             if re.match(r'\s*(?:mm|cm|m|km|inches?|kg|g|lb|gb|tb|litres?|liters?|watts?|volts?|seconds?|minutes?|hours?|days?|units?|%)\b', tail, re.I):
                 continue
-            value = match['amount'].lower()
-            cap = 0.0 if value == 'zero' else float(value.replace(',', ''))
-            if not 0 <= cap < float('inf'):
+            value = match['amount'].lower() if match else ''
+            cap = (0.0 if value == 'zero' else float(value.replace(',', ''))) if value else None
+            if cap is not None and not 0 <= cap < float('inf'):
                 continue
-            each = bool(re.search(r'\beach\b|\bper[ -](?:item|unit)\b', clause, re.I))
-            scope = 'each' if each else 'total'
-            item = re.search(r'\b(?:budget|cap|ceiling|limit)\s+for\s+(?:the |a |an )?(.+?)\s+(?:is|will be|has been)\b', clause, re.I)
-            overall = re.search(r'\b(?:overall|combined|whole (?:order|basket|cart)|all (?:of the )?(?:items|things|products)|entire (?:order|basket|cart))\b', clause, re.I)
-            label = item[1] if item else title if not overall else ''
-            if label:
-                owner = self.spending_item(label)
-                scope = ('item each ' if each else 'item ') + str(owner) if owner else 'unknown'
-            elif channel == 'brief' and not overall and not re.search(r'\b(?:in total|(?:total|payable) (?:budget|limit|cap|price|amount))\b', clause, re.I):
-                item_caps = [(number, wanted.budget) for number, wanted in enumerate(self.items, 1)
-                             if isinstance(wanted.budget, (int, float)) and not isinstance(wanted.budget, bool)]
-                matching = [number for number, value in item_caps if abs(value - cap) <= 1e-09]
-                if len({value for _, value in item_caps}) > 1 and len(matching) == 1:
-                    scope = ('item each ' if each else 'item ') + str(matching[0])
-            prefixes = {self.money_unit(match[key]) for key in ('prefix', 'suffix') if match[key]}
-            key_unit = next(iter(prefixes)) if len(prefixes) == 1 else base_unit
-            if key_unit == '$' and base_unit in ('USD', 'AUD', 'CAD', 'NZD', 'SGD', 'HKD', 'MXN'):
-                key_unit = base_unit
-            strict = bool(not delta and (match['bound'] or '').lower() in ('less than', 'under', 'below'))
+            scope = self.spending_scope(title, clause, cap, channel)
+            denominations = {self.resolve_money_unit(self.money_unit(match[key]), base_unit)
+                             for key in ('prefix', 'suffix') if match and match[key]}
+            key_unit = next(iter(denominations)) if len(denominations) == 1 else base_unit
+            strict = bool(match and not delta and (match['bound'] or '').lower() in ('less than', 'under', 'below'))
             key = (scope, key_unit)
-            prior = self.spending_limits.get(key)
-            unknown = len(prefixes) > 1 or scope == 'unknown'
+            prior_key = key
+            if key not in self.spending_limits and key_unit:
+                matching = [k for k in self.spending_limits if k[0] == scope and k[1]
+                            and self.convert_money(1, k[1], key_unit) is not None]
+                if len(matching) == 1:
+                    prior_key = matching[0]
+            prior = self.spending_limits.get(prior_key)
+            unknown = cap is None or len(denominations) > 1 or scope == 'unknown'
             trailing_delta = re.match(r'\s+(more|less)\b(?!\s+than\b)', tail, re.I)
             if delta or trailing_delta:
                 increase = (delta['direction'].lower() in ('raise', 'increase') if delta else
                             trailing_delta[1].lower() == 'more')
-                if prior is not None and not prior['unknown'] and not prior['ambiguous']:
-                    cap = prior['cap'] + (cap if increase else -cap)
+                prior_cap = self.convert_money(prior['cap'], prior['unit'], key_unit) if prior and not prior['unknown'] and not prior['ambiguous'] else None
+                if prior_cap is not None:
+                    cap = prior_cap + (cap if increase else -cap)
                     strict = prior['strict']
                     unknown |= cap < 0
                 elif not self.spending_limits and key_unit == base_unit and scope == ('each' if self.brief.get('budget_scope') == 'each' else 'total') and isinstance(self.budget, (int, float)) and not isinstance(self.budget, bool):
@@ -2592,10 +2638,17 @@ class Request:
                     unknown |= cap < 0
                 else:
                     unknown = True
-            alternative = re.match(r'\s+or\s+(?:(?:' + unit + r')\s*)?(' + amount + ')', tail, re.I)
+            alternative = re.match(rf'\s+or\s+{figure}', tail, re.I)
             if alternative:
-                other = 0.0 if alternative[1].lower() == 'zero' else float(alternative[1].replace(',', ''))
-                cap = min(cap, other)
+                other = 0.0 if alternative['amount'].lower() == 'zero' else float(alternative['amount'].replace(',', ''))
+                alternatives = {self.resolve_money_unit(self.money_unit(alternative[k]), key_unit)
+                                for k in ('prefix', 'suffix') if alternative[k]}
+                other_unit = next(iter(alternatives)) if alternatives else key_unit
+                other = self.convert_money(other, other_unit, key_unit)
+                if len(alternatives) > 1 or other is None or not 0 <= other < float('inf'):
+                    unknown = True
+                else:
+                    cap = min(cap, other)
             if prior and prior['step'] == self.step and prior['text'] == clause:
                 continue
             entry = {'scope': scope, 'unit': key_unit, 'cap': cap, 'strict': strict,
@@ -2604,15 +2657,18 @@ class Request:
                      'revision': len(self.spending_history) + 1}
             if prior and unknown:
                 entry['previous'] = prior
+            if prior_key != key:
+                del self.spending_limits[prior_key]
             self.spending_limits[key] = entry
             self.spending_history.append(entry)
             self.trace.append({'kind': 'spending_limit', **entry})
             changed = True
             legacy_scope = 'each' if self.brief.get('budget_scope') == 'each' else 'total'
-            if scope == legacy_scope and key_unit == base_unit and not unknown and not alternative:
-                self.budget = cap
+            legacy_cap = self.convert_money(cap, key_unit, base_unit)
+            if scope == legacy_scope and legacy_cap is not None and not unknown and not alternative:
+                self.budget = legacy_cap
                 if scope == 'total' and channel != 'brief':
-                    self.stated_limit = cap
+                    self.stated_limit = legacy_cap
         if changed and channel != 'brief':
             self.version += 1
         return changed
