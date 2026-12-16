@@ -1,0 +1,25 @@
+candidate root /work/_tensor/oro/local-runs/anthony-2026-12-16/f3v7/f3v7-j5 (arm f3v7); baseline root /work/_tensor/oro/local-runs/anthony-2026-12-15/f3v6-j5 (arm f3v6); ceiling $0.048856
+
+== The race measure: baseline 93 + 15 = 108; candidate one-item 94 of 120, complete baskets 15 of 33, together 109 of 153
+   BAR: all 153 distinct cases present -> PASS {'A': 30, 'B': 30, 'C': 30, 'D': 30, 'K2': 13, 'K3': 9, 'K4': 6, 'K5': 5}
+   BAR: at least 102 of 153 -> PASS (109)
+
+== Per group, paired with the baseline by task (gains, losses, unjudged)
+   one-item: gains 9, losses 8, candidate unjudged 3 -> ok
+   K2-K3: gains 1, losses 3, candidate unjudged 0 -> ok
+   K4-K5: gains 2, losses 0, candidate unjudged 0 -> ok
+   BAR: no group collapse -> PASS
+   BAR: every lost K2-K5 basket traced -> HOLD until each is traced: 3
+      lost basket K2 t-0040fbe66b+t-108fbf1075: baseline parts ['correct', 'correct'], candidate parts ['correct', 'needs_not_found']
+      lost basket K2 t-2f74bb051d+t-3254025544: baseline parts ['correct', 'correct'], candidate parts ['correct', 'request_not_met']
+      lost basket K2 t-4c419a2ae3+t-52bddabbe7: baseline parts ['correct', 'correct'], candidate parts ['request_not_met', 'correct']
+
+== Binding bars
+   errors, hangs: none
+   episodes over 300 s: none
+   episodes above the ceiling (cell, task, cost, excess, last call bill, verdict): [('K2', 't-38edeb49f9+t-4818b794cc', 0.050509, 0.001653, 0.022039, 'estimate replay needed'), ('K5', 't-b47de9595e+t-b834e3e526+t-cf', 0.052655, 0.003799, 0.024259, 'estimate replay needed')]
+   orders after a refused cart write (trace by hand if any): none
+   ordered episodes whose gate gave a hold (trace by hand if any): none
+
+== Reported: opportunities
+   cart writes (canonical): 247; several-line writes: 0 (several-line receipts: covered offline only); gate prompts: 0

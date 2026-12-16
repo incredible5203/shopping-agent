@@ -1,0 +1,7 @@
+f3v7 KL2: episodes 13; complete 7; goals 20; units_wrong 0; several_parts 0; extra 0; declined 0; ordered 13; several_writes 19; single_writes 0; canonical_writes 32; refused 0; order_after_refusal 0; bought 32; asked 32; cost $0.4123
+f3v7 KL3: episodes 9; complete 4; goals 20; units_wrong 0; several_parts 0; extra 0; declined 0; ordered 9; several_writes 13; single_writes 0; canonical_writes 31; refused 0; order_after_refusal 0; bought 32; asked 32; cost $0.3275
+f3v6 KL2: episodes 13; complete 5; goals 17; units_wrong 0; several_parts 0; extra 0; declined 1; ordered 12; several_writes 16; single_writes 0; canonical_writes 30; refused 0; order_after_refusal 0; bought 29; asked 29; cost $0.4527
+f3v6 KL3: episodes 9; complete 3; goals 19; units_wrong 0; several_parts 0; extra 0; declined 0; ordered 9; several_writes 13; single_writes 0; canonical_writes 35; refused 0; order_after_refusal 0; bought 32; asked 32; cost $0.3322
+   KL1 counts: PASS (v7 {'KL2': 13, 'KL3': 9}, v6 {'KL2': 13, 'KL3': 9})
+   KL2 orders after a refused write (trace by hand): none
+   KL3 complete baskets: v7 11, v6 8 -> PASS; v6-complete baskets v7 lost (trace each): ['KL2 t-cfa0144fb0+t-dea5de2a48']

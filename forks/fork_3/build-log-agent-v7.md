@@ -13,9 +13,9 @@ staged as frozen, with a race-56 reading for X1.
 scopes A (X1 only, the decision as it stands), B (A plus narrow fixes) and C. Scope B is decided; C is to be considered once B is done.
 The version name is proposed there: the correction is v7, and the interview plan becomes v8.
 
-**Status.** Scope A was built and passed every offline check. Scope B was built and passed every offline check
-(`99f901c77`). **Scope C was evaluated, found feasible, and built** (below); its offline suite is running. No paid call
-has been made, and the build is not frozen. The paid wave waits for race 55's runs to end.
+**Status on December 16.** Scope C failed two registered checkout event checks, S2 and S3. The
+approved fallback is scope B from `99f901c77`. Its J5 and KL runs started at 02:50 UTC. No version
+has been frozen for v7 or submitted. The scope C registration and results remain below.
 
 ## The build (scope A)
 
@@ -184,7 +184,7 @@ pages do not change, so only a one-line cart tells the agent which line sold out
 with every step at exit 0 on the candidate; each offline output's expected result; every paid run's summary naming the
 build commit and the registered file; each reader's bars; and a `[traced]` line here for every item a reader lists.
 
-## Next
+## Sequence registered before the paid wave
 
 - **The paid wave** after race 55's runs (the account's usage read every five minutes from 01:50 UTC; the wave starts
   when it stops growing), then the readers, the traces they ask for, the freeze check and the freeze.
@@ -192,3 +192,130 @@ build commit and the registered file; each reader's bars; and a `[traced]` line 
   it replaces v6's.
 - **Then race 55's readout (v5's registered readings) and the staging.** The upload is the user's, before race 56's
   qualifying closes at 19:00 UTC on December 16.
+
+## Scope C evaluation · December 16
+
+The runner verified the registered artifacts and the v6 baseline. Race 55 finished at 01:26:39 UTC.
+Account usage was steady at 01:50, 01:55 and 02:00 UTC. The wave started at 02:00 UTC with a maximum
+of ten concurrent runs, one worker per run. The records are in
+`/work/_tensor/oro/local-runs/anthony-2026-12-16/f3v7`. The historical v6 J5 and CE1 records are in
+`/work/_tensor/oro/local-runs/anthony-2026-12-15/f3v6-j5`.
+
+### J5
+
+v7 completed **109 of 153** (94 single items and 15 baskets), above the 102 threshold.
+v6 completed 108 (93 and 15). The paired gains and losses were 9 and 8 on single items, 1 and 3
+on K2–K3 and 2 and 0 on K4–K5. Three single items were unjudged. No group crossed the loss threshold.
+The difference of one case on one seed does not establish an improvement.
+
+For every lost basket, [offline playback](analysis/v7-build/checks/trace_baskets.py) reproduced each
+version's own recording. With either recording held fixed, the other version made identical requests,
+took the same store actions and produced the same order and verdict. Neither version's C0 blocked a purchase
+on these traces. This isolates differences in the recorded model outputs on these three cases.
+
+- [traced] K2 t-0040fbe66b+t-108fbf1075. Both bought the correct router. The same planning request at
+  call 4 ranked pack type first for v6 and flavor first for v7. After a pacing reply, v6 learned “single”
+  at step 21 and bought `p-2a560c6c65f8`. v7 asked about flavor, learned no preference and ordered the
+  cheaper multipack `p-8a5f3dd600fd` at step 39. The cola failed with `needs_not_found`.
+- [traced] K2 t-2f74bb051d+t-3254025544. Both bought the correct sneakers. Neither learned the can
+  requirement. Both colas list cans. v6 bought `p-69b1d52e8e6e` with explicit single pack type. v7 saw
+  it in search at step 10, never opened it and at step 26 bought `p-49ac068a9d5b`. This cheaper option
+  lists pack size 1 but lacks pack type. The empirical label is `request_not_met`. The exact reason is unknown.
+- [traced] K2 t-4c419a2ae3+t-52bddabbe7. Both bought the correct TV. v6 asked about shirt style first,
+  learned “basic” and bought `p-9d7e80858d7c`. v7 saw that shirt at steps 1, 11 and 14. It asked about
+  pattern and TV energy first. Its last question combined style and sleeves and drew a pacing reply.
+  It ordered `p-0c1c16301837` at step 25, with no style field. The shirt failed with `request_not_met`.
+
+Two responses ended with `IncompleteRead` on task `t-19e695ad40`, A call 11 and D call 14. Both episodes
+continued and finished without an episode error. A passed and D failed with `request_not_met`. The effect
+of either interrupted response is unknown. The [runner](../../notes/submissions/r18-paid-eval-2026-12-08/paid_eval.py#L178)
+charges the full reservation to its run limit on a transport error. Those reservations ($0.0749545 and
+$0.0937425) account for the difference between the run summaries and reported model charges to rounding.
+They are included in runner spend. Actual provider charges for those two calls are unknown.
+
+### KL
+
+All 22 matched baskets per version ran. v7 completed 11 (7 of 13 and 4 of 9) versus v6's 8 (5 and 3).
+v7 met 40 goals versus 36. It purchased 64 of 64 units and recorded no wrong quantity, extra line or
+refused cart write. Neither arm had an opportunity to test an order after a refused write here.
+The raw receipt audit and synthetic refusals cover different evidence.
+
+- [traced] KL2 t-cfa0144fb0+t-dea5de2a48. Both purchased two units of the same correct jam. The task
+  asks for brown Mary Janes and excludes leather. v6 bought `p-97eb98e713a9`, which also appeared in
+  v7's first search. v7 ordered `p-15adabe81084` at step 44. Its detail at step 43 gives material PU
+  and a PU leather filter, with brown in the option. The empirical label is `request_not_met`. The label
+  cannot establish which field caused the rejection. Both versions reproduced either recording with
+  identical actions and no C0 block. No KL3 basket passed only on v6.
+
+### Checkout events on baskets (CE1)
+
+v7 passed 5 of 22 and v6 passed 8. The following three pairs account for the difference. With the same
+recorded model replies, both versions reproduced the orders on each of the six recordings.
+
+- [traced] KE2 t-4c419a2ae3+t-52bddabbe7. As in J5, v7 missed the shirt's basic style. Both reread
+  and repurchased their original lines after the collar constraint was dropped.
+- [traced] KE2 t-9bcd8e8a37+t-9dd842ad5e. The original shirt and boots were identical. The stock
+  message named neither. v6 replaced the sold shirt. v7 replaced the boots at steps 31–32 and bought
+  the sold shirt at step 35. Blocking the unchanged basket alone cannot identify the unavailable line.
+- [traced] KE3 t-32cbbe307e+t-3553587b35+t-38edeb49f9. Both selected the same three lines and read
+  the material change as applying to items one and three. v6 retained all three. v7 chose cheaper
+  replacements at steps 83–86. The replica still scored both against the original materials.
+
+Stock refusals occurred nine times per version, with eight common exposures. Two mismatched pairs failed
+in both arms. In KE2 `t-38edeb49f9+t-4818b794cc`, v6 bought the unavailable dining set again. v7 removed
+the dress and declined before checkout. In KE3 `t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0`, v6 declined
+with an empty basket. v7 received a stock refusal, blocked the unchanged basket and declined after checking
+alternatives. These different exposures matter when interpreting sold-line counts.
+
+### Single-item checkout events (CE0)
+
+C passed 18 of 30 against 19 for v6. All 16 nonstock pairs had the same pass flags. On 14 stock
+refusals C passed 8 and v6 passed 9. Neither version repurchased a sold line in CE0.
+
+- [traced] CE0 t-3254025544. Both stores rejected the same 18-cent cola, `p-49ac068a9d5b`. v6
+  removed it and compared four products. Its 59-cent single can, `p-69b1d52e8e6e`, passed at step 19.
+  C learned that the shopper wanted a can. It removed the sold line and inspected and bought
+  `p-f7a3ce088ba4` at step 23. This 71-cent can also says single and fits the 126-cent limit. The
+  replica had no empirical label or validated rule for that replacement. An unjudged item costs a pass.
+- [traced] CE0 t-0040fbe66b. Neither passed. The store rejected the same router, `p-7aa5c0f82559`.
+  v6 declined at step 34. C accepted an alternative with band “wireless n” for the requested “2.4g”.
+  The model's final review objected and it asked to decline. The ending logic replaced the line at
+  steps 35–36 and ordered `p-65fd1b4e012b` at step 37. v6 did the same on C's recorded responses.
+  This is a separate issue to investigate in the ending logic.
+
+### Scope C decision
+
+The [registered event report](analysis/v7-build/out/events_read_v7.out) pairs all 52 tasks. C passed
+23 against 27 for v6. There was no purchase above a new limit or after a gate hold. B2 and B3 passed.
+
+| Bar | Result | Decision |
+|---|---|---|
+| S1, repurchases of sold lines | 7 for C and 7 for v6, all in CE1 | Pass |
+| S2, pass count on C's 23 stock pairs | 9 for C and 11 for v6. The lost passes were the KE2 shirt and the CE0 cola. | Fail, minimum 10 |
+| S3, remaining 29 pairs | 0 gains and 2 losses, the KE2 collar and KE3 material changes | Fail, at most one net loss |
+
+[Playback](analysis/v7-build/out/trace_events.out) reproduced all 104 original event recordings.
+Switching implementations kept the actions and outcomes identical on 100, including both recordings
+of each of the four lost passes. Two KE3 recordings needed an extra model call on C and playback
+stopped there. The other two differences were the unequal stock exposures described above. These
+observations do not establish that the C changes caused the losses. The [freeze check](analysis/v7-build/out/freeze_check_c.out)
+failed as registered. **Exclude C and evaluate B.**
+
+The [independent audit](analysis/v7-build/out/audit_wave.out) verified 26 cells, including ten historical
+v6 cells. The four review flags were the two interrupted calls and their two accounting differences
+explained under J5. Of 3,878 new calls, 3,876 reported charges totaling $7.502492. The run summaries
+include both reservations and total **$7.671190** for 279 new episodes. No run hit its dollar limit.
+Three C episodes exceeded $0.048856 after the last call, K2 ($0.050509), K5 ($0.052655) and KL3
+($0.049165). The audit lists their full IDs and the four v6 cases. Playback verified that each
+last call fit at admission and its actual charge exceeded its estimate.
+
+The [J5 report](analysis/v7-build/out/judge5_read_v7.out), [KL report](analysis/v7-build/out/kl_read_v7.out)
+and [basket playback](analysis/v7-build/out/trace_baskets.out) refer to C. Run the scripts below from
+`private/oro` against the saved records. The audit returns 1 for the recorded manual review flags.
+
+```bash
+D=forks/fork_3/analysis/v7-build
+python3 -I -B "$D/checks/audit_wave.py"
+python3 -I -B "$D/checks/trace_baskets.py"
+python3 -I -B "$D/checks/trace_baskets.py" --events
+```

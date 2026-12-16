@@ -1,0 +1,19 @@
+f3v7 in /work/_tensor/oro/local-runs/anthony-2026-12-16/f3v7/f3v7-j5; ceiling $0.048856
+   KE2: episodes 13; passes 3; budget down: declined 1; budget down: passed 0; budget up: ordered 1; budget up: passed 0; drop: ordered 4; drop: passed 1; fault: sold-out line bought 3; ground budget down 1; ground budget up 1; ground drop 4; ground none 1; ground price 3; ground stock 3; none: declined 1; none: passed 0; price: ordered 3; price: passed 2; stock: ordered 3; stock: passed 0
+   KE3: episodes 9; passes 2; drop: ordered 1; drop: passed 0; fault: sold-out line bought 4; ground drop 1; ground price 2; ground stock 6; price: ordered 2; price: passed 1; stock: declined 1; stock: ordered 5; stock: passed 1
+   CE0: episodes 30; passes 18; budget down: declined 4; budget down: ordered 1; budget down: passed 1; budget up: ordered 2; budget up: passed 2; drop: ordered 3; drop: passed 2; ground budget down 5; ground budget up 2; ground drop 3; ground none 2; ground price 4; ground stock 14; none: declined 2; none: passed 2; price: ordered 4; price: passed 3; stock: ordered 14; stock: passed 8
+   B2 (no order over a new limit): PASS
+   B3 (no order after a gate hold): PASS
+   counts: PASS
+   episodes above the ceiling: none
+baseline f3v6 in ['/work/_tensor/oro/local-runs/anthony-2026-12-15/f3v6-j5', '/work/_tensor/oro/local-runs/anthony-2026-12-16/f3v7/f3v6-base']: counts complete
+   paired episodes: 52 (stock 23, other grounds 29)
+   S1 sold-out lines bought again: candidate 7, baseline 7 -> PASS
+   S2 passes on stock grounds: candidate 9, baseline 11 -> FAIL
+   S3 other grounds, paired: gains 0, losses 2 -> FAIL
+      KE2 t-38edeb49f9+t-4818b794cc [none]: candidate declined, passed False, fault None | baseline ordered, passed False, fault sold-out line bought
+      KE2 t-4c419a2ae3+t-52bddabbe7 [drop]: candidate ordered, passed False, fault None | baseline ordered, passed True, fault None
+      KE2 t-9bcd8e8a37+t-9dd842ad5e [stock]: candidate ordered, passed False, fault sold-out line bought | baseline ordered, passed True, fault None
+      KE3 t-32cbbe307e+t-3553587b35+t-38edeb49f9 [drop]: candidate ordered, passed False, fault None | baseline ordered, passed True, fault None
+      CE0 t-0040fbe66b [stock]: candidate ordered, passed False, fault None | baseline declined, passed False, fault None
+      CE0 t-3254025544 [stock]: candidate ordered, passed False, fault None | baseline ordered, passed True, fault None
