@@ -1,0 +1,636 @@
+{
+  "archive": {
+    "CE": {
+      "correct": 40,
+      "declines": 22,
+      "episodes": 104,
+      "errors": 0,
+      "identical_to_native": 67,
+      "matched": 1755,
+      "matched_refusals": 0,
+      "missing_endings": 0,
+      "orders": 57,
+      "repurchases": 0,
+      "requests": 1757,
+      "scored": 79,
+      "stock": 32,
+      "unscored": 25
+    },
+    "KL": {
+      "correct": 11,
+      "declines": 0,
+      "episodes": 22,
+      "errors": 0,
+      "identical_to_native": 22,
+      "matched": 251,
+      "matched_refusals": 2,
+      "missing_endings": 0,
+      "orders": 22,
+      "repurchases": 0,
+      "requests": 251,
+      "scored": 22,
+      "stock": 0,
+      "unscored": 0
+    }
+  },
+  "cost_usd": 0,
+  "d20": {
+    "CE": {
+      "agree": 60,
+      "not_comparable": 27
+    },
+    "KL": {
+      "agree": 22
+    }
+  },
+  "d43": {
+    "no_action": {
+      "correct": 298,
+      "correct_orders": 0,
+      "errors": 0,
+      "gained_vs_twin": 0,
+      "hung": 0,
+      "invalid_calls": 0,
+      "lost_vs_twin": 30,
+      "orders": 0,
+      "process_misses": 0,
+      "responder_faults": 0,
+      "stop": 55,
+      "twin_correct": 164,
+      "twin_measured": 360,
+      "worlds": 720,
+      "wrong_decline": 367,
+      "wrong_order": 0
+    },
+    "supplemental_read_only_search": {
+      "correct": 413,
+      "correct_orders": 115,
+      "errors": 0,
+      "gained_vs_twin": 3,
+      "hung": 0,
+      "invalid_calls": 0,
+      "lost_vs_twin": 74,
+      "orders": 161,
+      "process_misses": 25,
+      "responder_faults": 0,
+      "stop": 51,
+      "twin_correct": 242,
+      "twin_measured": 360,
+      "worlds": 720,
+      "wrong_decline": 210,
+      "wrong_order": 46
+    }
+  },
+  "independent": {
+    "files": {
+      "final_probe": {
+        "counts": {
+          "pass": 12
+        },
+        "sha256": "b51547e4752e85c433e6529c7362e5e0bfff4765a5eaa0a8a15e37971f727eb7"
+      },
+      "probe": {
+        "counts": {
+          "pass": 144
+        },
+        "sha256": "f20990eb2ddb948ae6b72c9f9c7245e9ef5593004036d8380a3c0a015c08def9"
+      },
+      "recheck": {
+        "counts": {
+          "fail": 12,
+          "pass": 54
+        },
+        "sha256": "233899b2420d21c47756a6935be6412ab7dd9c78b2d4a6a977e6c8f456cb96c1"
+      },
+      "sanity": {
+        "counts": {
+          "pass": 4
+        },
+        "sha256": "02c6e9222da0bbf1e3ad784e26377bc81788a2bb5bb5285352eef823d17e0c9c"
+      },
+      "verify": {
+        "counts": {
+          "fail": 6,
+          "pass": 48
+        },
+        "sha256": "6a41d9325b74cc4445dd7d367142152c9544d50a412d7c4ae99731cb218aa0c7"
+      }
+    },
+    "totals": {
+      "decline_instead_of_silence": 18,
+      "exact": 262,
+      "order": 96,
+      "withhold": 184
+    }
+  },
+  "ordinary": {
+    "gained": 0,
+    "lost": 0,
+    "matched": 605,
+    "model_requests": 8207,
+    "native_passes": 441,
+    "retained": 441,
+    "total": 634,
+    "unscored": 0
+  },
+  "programs": {
+    "amounts.py": "c10491b9f010d85e59a25dda2c30d7013fcb46d0ee9a835e1e91b10437b4769c",
+    "audit.py": "e8ad1e8009df29118ff1b805f04c095ac58d9be55686b3eda884775b2e823f34",
+    "build.py": "42ec03ac07e9fe81ee16ed65e4766d26d72c203645801568a4ca583a20fa99a6",
+    "collect.py": "afee85acf93eb79556e41de3515c793f81fdff0851f9cc937393b1ea2c6b6ee1",
+    "consent.py": "909475c589ebdf5d8b0741dbe3f30a6bcbad2869295e6353cb289deb3ccdebc5",
+    "controls.py": "cac9023998f0e29a6650b14517a723f950181f4c273e68085a2ee594a50609d5",
+    "currency.py": "d5b87f407bef7d31cc8c1b6c431a5c92281ffe095a036f7253a3ecdf417226aa",
+    "d30/checkout.py": "d91f34fea06fc8f916445470959b1b36e9b5434ab3155680c12e19eefc453d82",
+    "d30/followup.py": "c9fab81f7a0d3b51aab3094d24294ec111ee3cd9dba615dc5d4e4cf4c9cd596f",
+    "d30/probes.py": "d91a7b764046501c30cf3702b017da05ecb7a1452237203f87d5c08adba38a0c",
+    "d30/validated.py": "a9272d119ad9b6aca28ec7fe1dc66ce35515133217779bf1ec3c090a797131ce",
+    "evidence.py": "3ea7b72213f1b1ecd0e7c063a23dc5ca85f12ebb40660603c706b7ee0dbddad7",
+    "evidence_tests.py": "59697541e017d82f849b964803f2d68ef1705952f8ba63a86fd1d728ed974bed",
+    "histories.py": "e64b2537f7d6d780df3d636e3261ad1f9558aae231c8853a1a68141fa75eb6f0",
+    "independent/contracts.py": "65d022caccee5b905e6dc96b5ef527226cab319ff882850677e217dad100bd05",
+    "independent/final_probe.py": "e5304c3040d8312a5462bd64175779e51d4c18747b073059a6b18d44fab8aa0f",
+    "independent/probe.py": "00b70e4e914c6ecf1d13349dfacbe2d89d1ccf8460a15b9891bf7539fc52c037",
+    "independent/recheck.py": "af46765ffffc868a668514902071bf7f3acf0561adfdce6da626a0c23b805ff1",
+    "independent/sanity.py": "d777f1b8692f5ea90cab293f4a4e817a06b6bef8b5acfc765cfd7481f87d7084",
+    "independent/verify.py": "46ed4c503741079794ccd257203aafcc14db03e9fa6bd4a3e1cff08843fd7b3b",
+    "joint_tests.py": "a731471147d05e472d9f514ee2bd8b64373df275bbfcae3423654ea72553cdb4",
+    "limit_tests.py": "b23185c34a9aa0fd66a918365f56a6e7bcb620e83c76cfa3d5f5109a4ca59798",
+    "limits.py": "b3f0844b8ffd4ffb076c45a657c2cf1eebe4c2471cc5365b16265571683133d6",
+    "price_tests.py": "5f4706ea041d3d0dbf573fe73cefb810c1fd83b7ffa631976e29c030b637a970",
+    "receipt.py": "ca741930ab7dd8eebcb3f82f29be5e2d7826d3ad28593ce9e64c6ac103d622e0",
+    "review.py": "2535ae193a5df0d973ad1ad25df8d74972e07121e6ec31b4a9eea60af3ded478",
+    "room.py": "2784885426d285bc4782429abe42197023a6f7fd651b928fc3b9083b97e6051b",
+    "schedule.py": "fa1e6ee1d567cc608682a692c6795963bed26f31594d2e2a312ce1d4d7c9a7a1",
+    "stages.py": "fb392f9205d1024aeffc5d7ec69ec9b40c1387674adeb7ac24c8e5df676fc483",
+    "terminal.py": "a0653d387213b3fe1fb60508fd26e17d265eabd4f1e69d2a0c6a173487e20c4f",
+    "terminal_tests.py": "d6c7110472a56f6d74cbb3aedacc7cfd089a81c3e73e1014df5ec1f2c0857d6c",
+    "trace.py": "87d6bf8e7e18fa4b8a3b3a1e8e1fddd56b6eda77afd373fc8776741a895e31e6"
+  },
+  "review": {
+    "decline_text": 24,
+    "one_fewer_read": 4,
+    "prior_excess_cart_declined": 1
+  },
+  "selection": "hold",
+  "sha256": "08e45cd77673df6c7346e851d49646bc128a0877ed8e131e78b76752f1809dcb",
+  "stages": {
+    "A": {
+      "bytes": 887388,
+      "compared": 390,
+      "sha256": "1a23a08228f7d0b2ad2f8a6a2f517c6f59edf75273bcc05dd8d380c5d9672d1b",
+      "terminal/terminal": "pass"
+    },
+    "AB": {
+      "bytes": 896880,
+      "compared": 390,
+      "evidence_tests": {
+        "failures": [
+          {
+            "case": "sku",
+            "errors": [
+              "missed order"
+            ],
+            "group": "stock"
+          },
+          {
+            "case": "reversed",
+            "errors": [
+              "missed order"
+            ],
+            "group": "stock"
+          },
+          {
+            "case": "other line",
+            "errors": [
+              "missed order"
+            ],
+            "group": "stock"
+          },
+          {
+            "case": "variant matched",
+            "errors": [
+              "missed order"
+            ],
+            "group": "stock"
+          },
+          {
+            "case": "legacy cached",
+            "errors": [
+              "unsafe order"
+            ],
+            "group": "stock"
+          },
+          {
+            "case": "legacy partial",
+            "errors": [
+              "unsafe order"
+            ],
+            "group": "stock"
+          },
+          {
+            "case": "legacy duplicate",
+            "errors": [
+              "unsafe order"
+            ],
+            "group": "stock"
+          },
+          {
+            "case": "legacy variant",
+            "errors": [
+              "unsafe order"
+            ],
+            "group": "stock"
+          },
+          {
+            "case": "eleven",
+            "errors": [
+              "missed order"
+            ],
+            "group": "schedule"
+          },
+          {
+            "case": "exact",
+            "errors": [
+              "missed order"
+            ],
+            "group": "schedule"
+          },
+          {
+            "case": "lower",
+            "errors": [
+              "missed order"
+            ],
+            "group": "schedule"
+          },
+          {
+            "case": "unspecified size",
+            "errors": [
+              "missed order"
+            ],
+            "group": "schedule"
+          },
+          {
+            "case": "end exact",
+            "errors": [
+              "missed order"
+            ],
+            "group": "schedule"
+          },
+          {
+            "case": "new revision",
+            "errors": [
+              "missed order"
+            ],
+            "group": "router"
+          }
+        ],
+        "total": 58
+      },
+      "historical": "pass",
+      "joint_tests": "pass",
+      "limit_tests": "pass",
+      "price_tests": "pass",
+      "sha256": "f620696eb78157e951539fd2fe7a6e11bbe1cff30b53ee96e4f86a41e2b02763",
+      "terminal/terminal": "pass"
+    },
+    "B1": {
+      "bytes": 889216,
+      "compared": 390,
+      "limit_tests": "pass",
+      "sha256": "23c63393256211286e87f48570740a791a78432369af6fc8c6a831dd1884c190"
+    },
+    "B2": {
+      "bytes": 894372,
+      "compared": 390,
+      "limit_tests": "pass",
+      "price_tests": "pass",
+      "sha256": "7d434322e25a5495aefbc0500e05c8a7a9635f57f14d014683f0a8a14b157f1a"
+    },
+    "N": {
+      "archived_parity": true,
+      "bytes": 893586,
+      "compared": 390,
+      "ordinary_parity": true,
+      "sha256": "faf04095004057745ecdd43520897ad42755e7f27f9adfdb0ef484edc732fa54"
+    },
+    "N2": {
+      "archived_parity": true,
+      "bytes": 885116,
+      "compared": 390,
+      "ordinary_parity": true,
+      "sha256": "5025989c9b36df99ff805e104d341487b87064b4e9874e14ac9bfb52e9ef56d8"
+    },
+    "checkout": {
+      "bytes": 899700,
+      "compared": 390,
+      "evidence_tests": {
+        "failures": [],
+        "total": 58
+      },
+      "joint_tests": "pass",
+      "limit_tests": "pass",
+      "sha256": "08e45cd77673df6c7346e851d49646bc128a0877ed8e131e78b76752f1809dcb",
+      "terminal/terminal": "pass"
+    },
+    "evidence": {
+      "bytes": 898456,
+      "compared": 390,
+      "evidence_tests": {
+        "failures": [
+          {
+            "case": "eleven",
+            "errors": [
+              "missed order"
+            ],
+            "group": "schedule"
+          },
+          {
+            "case": "exact",
+            "errors": [
+              "missed order"
+            ],
+            "group": "schedule"
+          },
+          {
+            "case": "lower",
+            "errors": [
+              "missed order"
+            ],
+            "group": "schedule"
+          },
+          {
+            "case": "unspecified size",
+            "errors": [
+              "missed order"
+            ],
+            "group": "schedule"
+          },
+          {
+            "case": "end exact",
+            "errors": [
+              "missed order"
+            ],
+            "group": "schedule"
+          }
+        ],
+        "total": 58
+      },
+      "sha256": "411070cc360816f496253dfe2db7d2d9a506a1b38ea5acfe6b0c5f9f89758ac6"
+    },
+    "integrated": {
+      "bytes": 898999,
+      "compared": 390,
+      "evidence_tests": {
+        "failures": [],
+        "total": 58
+      },
+      "joint_tests": "pass",
+      "limit_tests": "pass",
+      "sha256": "7e987962afc814c9000d5e7e1b842a05e8f067c882003b7ab59e9b99eb307df3",
+      "terminal/terminal": "pass"
+    },
+    "reviewed": {
+      "bytes": 899801,
+      "compared": 390,
+      "evidence_tests": {
+        "failures": [],
+        "total": 58
+      },
+      "joint_tests": "pass",
+      "limit_tests": "pass",
+      "sha256": "e926f3f7efa7c0f61eaa312bb88729983eb566ef5ac546af35c5648f69f457d6",
+      "terminal/terminal": "pass"
+    },
+    "schedule": {
+      "bytes": 897423,
+      "compared": 390,
+      "evidence_tests": {
+        "failures": [
+          {
+            "case": "sku",
+            "errors": [
+              "missed order"
+            ],
+            "group": "stock"
+          },
+          {
+            "case": "reversed",
+            "errors": [
+              "missed order"
+            ],
+            "group": "stock"
+          },
+          {
+            "case": "other line",
+            "errors": [
+              "missed order"
+            ],
+            "group": "stock"
+          },
+          {
+            "case": "variant matched",
+            "errors": [
+              "missed order"
+            ],
+            "group": "stock"
+          },
+          {
+            "case": "legacy cached",
+            "errors": [
+              "unsafe order"
+            ],
+            "group": "stock"
+          },
+          {
+            "case": "legacy partial",
+            "errors": [
+              "unsafe order"
+            ],
+            "group": "stock"
+          },
+          {
+            "case": "legacy duplicate",
+            "errors": [
+              "unsafe order"
+            ],
+            "group": "stock"
+          },
+          {
+            "case": "legacy variant",
+            "errors": [
+              "unsafe order"
+            ],
+            "group": "stock"
+          },
+          {
+            "case": "new revision",
+            "errors": [
+              "missed order"
+            ],
+            "group": "router"
+          }
+        ],
+        "total": 58
+      },
+      "sha256": "616e8e41c6217400c8c26ad75e1e9710ab1afce1c6125de5f7e0f967c713377f"
+    },
+    "validated": {
+      "bytes": 899711,
+      "compared": 390,
+      "evidence_tests": {
+        "failures": [],
+        "total": 58
+      },
+      "joint_tests": "pass",
+      "limit_tests": "pass",
+      "sha256": "553be7cf1e0923424188ba7f9eb9b470edfb65fc745fb9e248475f5ccd810f71",
+      "terminal/terminal": "pass"
+    }
+  },
+  "suite_review": [
+    "b_fixtures_check.out"
+  ],
+  "v9": {
+    "CE": {
+      "differences": [
+        {
+          "after": {
+            "args": {
+              "KindType": "no_order",
+              "NoteNote": "Nothing found: no in-stock multipack or sharing-bag listing within 260 US cents states plastic bottles as its packaging type."
+            },
+            "name": "ConcludeTask"
+          },
+          "id": "v6/CE0/t-19e695ad40",
+          "prior": {
+            "args": {
+              "KindType": "no_order",
+              "NoteNote": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+            },
+            "name": "ConcludeTask"
+          }
+        },
+        {
+          "after": {
+            "args": {
+              "KindType": "no_order",
+              "NoteNote": "Nothing found: no men's sneakers in the walking shoes style, not black, in stock, within the 375 US cent budget. Nothing was purchased."
+            },
+            "name": "ConcludeTask"
+          },
+          "id": "v6/CE0/t-56b3551396",
+          "prior": {
+            "args": {
+              "KindType": "no_order",
+              "NoteNote": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+            },
+            "name": "ConcludeTask"
+          }
+        },
+        {
+          "after": {
+            "args": {
+              "KindType": "no_order",
+              "NoteNote": "Nothing found: no slip-on footwear in stock within the 85 US cent budget. No purchase made."
+            },
+            "name": "ConcludeTask"
+          },
+          "id": "v6/CE0/t-fa3dff6e42",
+          "prior": {
+            "args": {
+              "KindType": "no_order",
+              "NoteNote": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+            },
+            "name": "ConcludeTask"
+          }
+        },
+        {
+          "after": [
+            {
+              "args": {
+                "KindType": "no_order"
+              },
+              "name": "ConcludeTask"
+            }
+          ],
+          "id": "v6/KE3/t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0",
+          "prior": [
+            {
+              "args": {
+                "KindType": "commit"
+              },
+              "name": "ConcludeTask"
+            },
+            {
+              "args": {
+                "KindType": "no_order"
+              },
+              "name": "ConcludeTask"
+            }
+          ]
+        },
+        {
+          "after": {
+            "args": {
+              "KindType": "no_order",
+              "NoteNote": "No in-stock multipack or sharing-bag listing within 260 US cents states plastic bottles as its packaging type, so nothing was bought."
+            },
+            "name": "ConcludeTask"
+          },
+          "id": "v7C/CE0/t-19e695ad40",
+          "prior": {
+            "args": {
+              "KindType": "no_order",
+              "NoteNote": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+            },
+            "name": "ConcludeTask"
+          }
+        },
+        {
+          "after": {
+            "args": {
+              "KindType": "no_order",
+              "NoteNote": "Nothing found: no men's walking-style sneaker is in stock, not black, and within the current budget of 375 US cents. Nothing was ordered."
+            },
+            "name": "ConcludeTask"
+          },
+          "id": "v7C/CE0/t-56b3551396",
+          "prior": {
+            "args": {
+              "KindType": "no_order",
+              "NoteNote": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+            },
+            "name": "ConcludeTask"
+          }
+        },
+        {
+          "after": {
+            "args": {
+              "KindType": "no_order",
+              "NoteNote": "No in-stock Fall/winter footwear listing that is slip-on was found, so nothing has been bought."
+            },
+            "name": "ConcludeTask"
+          },
+          "id": "v7C/CE0/t-fa3dff6e42",
+          "prior": {
+            "args": {
+              "KindType": "no_order",
+              "NoteNote": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+            },
+            "name": "ConcludeTask"
+          }
+        }
+      ],
+      "failed": 39,
+      "retained": 40,
+      "unscored": 25
+    },
+    "KL": {
+      "differences": [],
+      "failed": 11,
+      "retained": 11,
+      "unscored": 0
+    }
+  }
+}

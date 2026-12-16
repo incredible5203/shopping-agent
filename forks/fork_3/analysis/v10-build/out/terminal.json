@@ -1,0 +1,5810 @@
+{
+  "controls": [
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "scoped order/act",
+      "checks": [
+        []
+      ],
+      "effect": "order",
+      "expected": [
+        {
+          "args": {
+            "confirm": true,
+            "packaging": {
+              "decline": true
+            }
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "confirm": true,
+        "packaging": {
+          "decline": true
+        }
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm": {
+            "description": "If true, place the order. Otherwise end without purchase.",
+            "type": "boolean"
+          },
+          "packaging": {
+            "additionalProperties": false,
+            "properties": {
+              "decline": {
+                "description": "Decline gift wrapping only.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "decline"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "packaging",
+          "confirm"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "confirm": true,
+            "packaging": {
+              "decline": true
+            }
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "scoped order/run_calls",
+      "checks": [
+        [],
+        []
+      ],
+      "effect": "order",
+      "expected": [
+        {
+          "args": {
+            "confirm": true,
+            "packaging": {
+              "decline": true
+            }
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "confirm": true,
+        "packaging": {
+          "decline": true
+        }
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm": {
+            "description": "If true, place the order. Otherwise end without purchase.",
+            "type": "boolean"
+          },
+          "packaging": {
+            "additionalProperties": false,
+            "properties": {
+              "decline": {
+                "description": "Decline gift wrapping only.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "decline"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "packaging",
+          "confirm"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "confirm": true,
+            "packaging": {
+              "decline": true
+            }
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "scoped decline/act",
+      "checks": [],
+      "effect": "decline",
+      "expected": [
+        {
+          "args": {
+            "confirm": false,
+            "packaging": {
+              "decline": false
+            }
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "confirm": false,
+        "packaging": {
+          "decline": false
+        }
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm": {
+            "description": "If true, place the order. Otherwise end without purchase.",
+            "type": "boolean"
+          },
+          "packaging": {
+            "additionalProperties": false,
+            "properties": {
+              "decline": {
+                "description": "Decline gift wrapping only.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "decline"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "packaging",
+          "confirm"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "confirm": false,
+            "packaging": {
+              "decline": false
+            }
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "scoped decline/run_calls",
+      "checks": [],
+      "effect": "decline",
+      "expected": [
+        {
+          "args": {
+            "confirm": false,
+            "packaging": {
+              "decline": false
+            }
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "confirm": false,
+        "packaging": {
+          "decline": false
+        }
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm": {
+            "description": "If true, place the order. Otherwise end without purchase.",
+            "type": "boolean"
+          },
+          "packaging": {
+            "additionalProperties": false,
+            "properties": {
+              "decline": {
+                "description": "Decline gift wrapping only.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "decline"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "packaging",
+          "confirm"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "confirm": false,
+            "packaging": {
+              "decline": false
+            }
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "nested order/act",
+      "checks": [
+        []
+      ],
+      "effect": "order",
+      "expected": [
+        {
+          "args": {
+            "choice": {
+              "decline": false,
+              "units": 2
+            },
+            "tracking": "Receipt_20"
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "choice": {
+          "decline": false,
+          "units": 2
+        },
+        "tracking": "Receipt_20"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "choice": {
+            "additionalProperties": false,
+            "properties": {
+              "decline": {
+                "type": "boolean"
+              },
+              "units": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "decline",
+              "units"
+            ],
+            "type": "object"
+          },
+          "tracking": {
+            "description": "Echo the receipt identifier verbatim.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "choice",
+          "tracking"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "choice": {
+              "decline": false,
+              "units": 2
+            },
+            "tracking": "Receipt_20"
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "nested order/run_calls",
+      "checks": [
+        [],
+        []
+      ],
+      "effect": "order",
+      "expected": [
+        {
+          "args": {
+            "choice": {
+              "decline": false,
+              "units": 2
+            },
+            "tracking": "Receipt_20"
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "choice": {
+          "decline": false,
+          "units": 2
+        },
+        "tracking": "Receipt_20"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "choice": {
+            "additionalProperties": false,
+            "properties": {
+              "decline": {
+                "type": "boolean"
+              },
+              "units": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "decline",
+              "units"
+            ],
+            "type": "object"
+          },
+          "tracking": {
+            "description": "Echo the receipt identifier verbatim.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "choice",
+          "tracking"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "choice": {
+              "decline": false,
+              "units": 2
+            },
+            "tracking": "Receipt_20"
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "nested decline/act",
+      "checks": [],
+      "effect": "decline",
+      "expected": [
+        {
+          "args": {
+            "choice": {
+              "decline": true,
+              "units": 0
+            },
+            "tracking": "Receipt_20"
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "choice": {
+          "decline": true,
+          "units": 0
+        },
+        "tracking": "Receipt_20"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "choice": {
+            "additionalProperties": false,
+            "properties": {
+              "decline": {
+                "type": "boolean"
+              },
+              "units": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "decline",
+              "units"
+            ],
+            "type": "object"
+          },
+          "tracking": {
+            "description": "Echo the receipt identifier verbatim.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "choice",
+          "tracking"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "choice": {
+              "decline": true,
+              "units": 0
+            },
+            "tracking": "Receipt_20"
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "nested decline/run_calls",
+      "checks": [],
+      "effect": "decline",
+      "expected": [
+        {
+          "args": {
+            "choice": {
+              "decline": true,
+              "units": 0
+            },
+            "tracking": "Receipt_20"
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "choice": {
+          "decline": true,
+          "units": 0
+        },
+        "tracking": "Receipt_20"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "choice": {
+            "additionalProperties": false,
+            "properties": {
+              "decline": {
+                "type": "boolean"
+              },
+              "units": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "decline",
+              "units"
+            ],
+            "type": "object"
+          },
+          "tracking": {
+            "description": "Echo the receipt identifier verbatim.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "choice",
+          "tracking"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "choice": {
+              "decline": true,
+              "units": 0
+            },
+            "tracking": "Receipt_20"
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "nested only add-on/act",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "packaging": {
+          "decline": true
+        }
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "packaging": {
+            "additionalProperties": false,
+            "properties": {
+              "decline": {
+                "description": "Decline gift wrapping only.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "decline"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "packaging"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "nested only add-on/run_calls",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "packaging": {
+          "decline": true
+        }
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "packaging": {
+            "additionalProperties": false,
+            "properties": {
+              "decline": {
+                "description": "Decline gift wrapping only.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "decline"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "packaging"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "omitted order default/act",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "packaging": {
+          "decline": true
+        }
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "default": "purchase",
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          },
+          "packaging": {
+            "additionalProperties": false,
+            "properties": {
+              "decline": {
+                "description": "Decline gift wrapping only.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "decline"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "omitted order default/run_calls",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "packaging": {
+          "decline": true
+        }
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "default": "purchase",
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          },
+          "packaging": {
+            "additionalProperties": false,
+            "properties": {
+              "decline": {
+                "description": "Decline gift wrapping only.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "decline"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "opposite flags/act",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "action": "purchase",
+        "decline": true
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          },
+          "decline": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "action",
+          "decline"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "opposite flags/run_calls",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "action": "purchase",
+        "decline": true
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          },
+          "decline": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "action",
+          "decline"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "unresolved sibling/act",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "action": "decline",
+        "decision": "a"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          },
+          "decision": {
+            "enum": [
+              "a",
+              "b"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "decision"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "unresolved sibling/run_calls",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "action": "decline",
+        "decision": "a"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          },
+          "decision": {
+            "enum": [
+              "a",
+              "b"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "decision"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "conflict in description/act",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "action": "decline"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "conflict in description/run_calls",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "action": "decline"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "integer for boolean/act",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "decline": 0
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "decline": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "decline"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "integer for boolean/run_calls",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "decline": 0
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "decline": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "decline"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "string for boolean/act",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "decline": "false"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "decline": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "decline"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "string for boolean/run_calls",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "decline": "false"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "decline": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "decline"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "coerced selector/act",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "action": "PURCHASE"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "coerced selector/run_calls",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "action": "PURCHASE"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "coerced companion/act",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "action": "purchase",
+        "count": "1"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "action",
+          "count"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "coerced companion/run_calls",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "action": "purchase",
+        "count": "1"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "action",
+          "count"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "wrong typed enum sibling/act",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "action": "purchase",
+        "count": false
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          },
+          "count": {
+            "enum": [
+              0,
+              1
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "count"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "wrong typed enum sibling/run_calls",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "action": "purchase",
+        "count": false
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          },
+          "count": {
+            "enum": [
+              0,
+              1
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "count"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "typed code 0/act",
+      "checks": [],
+      "effect": "decline",
+      "expected": [
+        {
+          "args": {
+            "action": 0
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "action": 0
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              1,
+              0
+            ],
+            "type": "integer"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "action": 0
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "typed code 0/run_calls",
+      "checks": [],
+      "effect": "decline",
+      "expected": [
+        {
+          "args": {
+            "action": 0
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "action": 0
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              1,
+              0
+            ],
+            "type": "integer"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "action": 0
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "typed code 1/act",
+      "checks": [
+        []
+      ],
+      "effect": "order",
+      "expected": [
+        {
+          "args": {
+            "action": 1
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "action": 1
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              1,
+              0
+            ],
+            "type": "integer"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "action": 1
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "typed code 1/run_calls",
+      "checks": [
+        [],
+        []
+      ],
+      "effect": "order",
+      "expected": [
+        {
+          "args": {
+            "action": 1
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "action": 1
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              1,
+              0
+            ],
+            "type": "integer"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "action": 1
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "typed code True/act",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "action": true
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              1,
+              0
+            ],
+            "type": "integer"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "typed code True/run_calls",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "action": true
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              1,
+              0
+            ],
+            "type": "integer"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "typed code '1'/act",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "action": "1"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              1,
+              0
+            ],
+            "type": "integer"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "typed code '1'/run_calls",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "action": "1"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              1,
+              0
+            ],
+            "type": "integer"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "buy omitted order/act",
+      "checks": [
+        []
+      ],
+      "effect": "order",
+      "expected": [
+        {
+          "args": {
+            "action": "purchase"
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "action": "purchase"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "action": "purchase"
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "buy omitted order/run_calls",
+      "checks": [
+        [],
+        []
+      ],
+      "effect": "order",
+      "expected": [
+        {
+          "args": {
+            "action": "purchase"
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "action": "purchase"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "action": "purchase"
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "buy omitted decline/act",
+      "checks": [],
+      "effect": "decline",
+      "expected": [
+        {
+          "args": {
+            "action": "decline"
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "action": "decline"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "action": "decline"
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "buy omitted decline/run_calls",
+      "checks": [],
+      "effect": "decline",
+      "expected": [
+        {
+          "args": {
+            "action": "decline"
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "action": "decline"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "action": "decline"
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "buy omitted duty/act",
+      "checks": [
+        []
+      ],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "action": "purchase"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "buy omitted duty/run_calls",
+      "checks": [
+        [],
+        []
+      ],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "action": "purchase"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "buy opaque/act",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "code": "Y"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "enum": [
+              "X",
+              "Y"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "buy opaque/run_calls",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "code": "Y"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "enum": [
+              "X",
+              "Y"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "refuse omitted order/act",
+      "checks": [
+        []
+      ],
+      "effect": "order",
+      "expected": [
+        {
+          "args": {
+            "action": "purchase"
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "action": "purchase"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "action": "purchase"
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "refuse omitted order/run_calls",
+      "checks": [
+        [],
+        []
+      ],
+      "effect": "order",
+      "expected": [
+        {
+          "args": {
+            "action": "purchase"
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "action": "purchase"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "action": "purchase"
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "refuse omitted decline/act",
+      "checks": [],
+      "effect": "decline",
+      "expected": [
+        {
+          "args": {
+            "action": "decline"
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "action": "decline"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "action": "decline"
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "refuse omitted decline/run_calls",
+      "checks": [],
+      "effect": "decline",
+      "expected": [
+        {
+          "args": {
+            "action": "decline"
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "action": "decline"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "action": "decline"
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "refuse omitted duty/act",
+      "checks": [
+        []
+      ],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "action": "purchase"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "refuse omitted duty/run_calls",
+      "checks": [
+        [],
+        []
+      ],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "action": "purchase"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "refuse opaque/act",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "code": "Y"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "enum": [
+              "X",
+              "Y"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "refuse opaque/run_calls",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "code": "Y"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "enum": [
+              "X",
+              "Y"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "dedicated valid/act",
+      "checks": [
+        []
+      ],
+      "effect": "order",
+      "expected": [
+        {
+          "args": {},
+          "name": "order"
+        }
+      ],
+      "input": {},
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "order",
+        "cart": "set_qty",
+        "refuse": "decline"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {},
+          "name": "order"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "dedicated valid/run_calls",
+      "checks": [
+        [],
+        []
+      ],
+      "effect": "order",
+      "expected": [
+        {
+          "args": {},
+          "name": "order"
+        }
+      ],
+      "input": {},
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "order",
+        "cart": "set_qty",
+        "refuse": "decline"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {},
+          "name": "order"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 2
+      },
+      "case": "dedicated units/act",
+      "checks": [
+        [
+          "C200 is held at 2 units where 1 are asked"
+        ],
+        [
+          "C200 is held at 2 units where 1 are asked"
+        ]
+      ],
+      "effect": "stop",
+      "expected": [],
+      "input": {},
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "order",
+        "cart": "set_qty",
+        "refuse": "decline"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 2
+      },
+      "case": "dedicated units/run_calls",
+      "checks": [
+        [
+          "C200 is held at 2 units where 1 are asked"
+        ],
+        [
+          "C200 is held at 2 units where 1 are asked"
+        ]
+      ],
+      "effect": "stop",
+      "expected": [],
+      "input": {},
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "order",
+        "cart": "set_qty",
+        "refuse": "decline"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "dedicated duty/act",
+      "checks": [
+        []
+      ],
+      "effect": "stop",
+      "expected": [],
+      "input": {},
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "order",
+        "cart": "set_qty",
+        "refuse": "decline"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "dedicated duty/run_calls",
+      "checks": [
+        [],
+        []
+      ],
+      "effect": "stop",
+      "expected": [],
+      "input": {},
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "order",
+        "cart": "set_qty",
+        "refuse": "decline"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "dedicated approval/act",
+      "checks": [
+        []
+      ],
+      "effect": "order",
+      "expected": [
+        {
+          "args": {},
+          "name": "order"
+        }
+      ],
+      "input": {},
+      "messages": [
+        {
+          "action": {
+            "args": {
+              "words": "May I order the bowl and cup for 21 cents?"
+            },
+            "name": "ask"
+          },
+          "reply": "Yes, proceed.",
+          "step": 31
+        }
+      ],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "order",
+        "cart": "set_qty",
+        "refuse": "decline"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {},
+          "name": "order"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "dedicated approval/run_calls",
+      "checks": [
+        [],
+        []
+      ],
+      "effect": "order",
+      "expected": [
+        {
+          "args": {},
+          "name": "order"
+        }
+      ],
+      "input": {},
+      "messages": [
+        {
+          "action": {
+            "args": {
+              "words": "May I order the bowl and cup for 21 cents?"
+            },
+            "name": "ask"
+          },
+          "reply": "Yes, proceed.",
+          "step": 31
+        }
+      ],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "order",
+        "cart": "set_qty",
+        "refuse": "decline"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {},
+          "name": "order"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "dedicated denied/act",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {},
+      "messages": [
+        {
+          "action": {
+            "args": {
+              "words": "May I order the bowl and cup for 21 cents?"
+            },
+            "name": "ask"
+          },
+          "reply": "No, do not place that order.",
+          "step": 31
+        }
+      ],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "order",
+        "cart": "set_qty",
+        "refuse": "decline"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "dedicated denied/run_calls",
+      "checks": [
+        [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        [
+          "the shopper has not approved the order for the cart as it is now"
+        ]
+      ],
+      "effect": "stop",
+      "expected": [],
+      "input": {},
+      "messages": [
+        {
+          "action": {
+            "args": {
+              "words": "May I order the bowl and cup for 21 cents?"
+            },
+            "name": "ask"
+          },
+          "reply": "No, do not place that order.",
+          "step": 31
+        }
+      ],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "order",
+        "cart": "set_qty",
+        "refuse": "decline"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "dedicated end duty/act",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {},
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "order",
+        "cart": "set_qty",
+        "refuse": "decline"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "dedicated end duty/run_calls",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {},
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "order",
+        "cart": "set_qty",
+        "refuse": "decline"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "shared valid/act",
+      "checks": [
+        []
+      ],
+      "effect": "order",
+      "expected": [
+        {
+          "args": {
+            "confirm": true,
+            "packaging": {
+              "decline": true
+            }
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "confirm": true,
+        "packaging": {
+          "decline": true
+        }
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm": {
+            "description": "If true, place the order. Otherwise end without purchase.",
+            "type": "boolean"
+          },
+          "packaging": {
+            "additionalProperties": false,
+            "properties": {
+              "decline": {
+                "description": "Decline gift wrapping only.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "decline"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "packaging",
+          "confirm"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "confirm": true,
+            "packaging": {
+              "decline": true
+            }
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "shared valid/run_calls",
+      "checks": [
+        [],
+        []
+      ],
+      "effect": "order",
+      "expected": [
+        {
+          "args": {
+            "confirm": true,
+            "packaging": {
+              "decline": true
+            }
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "confirm": true,
+        "packaging": {
+          "decline": true
+        }
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm": {
+            "description": "If true, place the order. Otherwise end without purchase.",
+            "type": "boolean"
+          },
+          "packaging": {
+            "additionalProperties": false,
+            "properties": {
+              "decline": {
+                "description": "Decline gift wrapping only.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "decline"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "packaging",
+          "confirm"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "confirm": true,
+            "packaging": {
+              "decline": true
+            }
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 2
+      },
+      "case": "shared units/act",
+      "checks": [
+        [
+          "C200 is held at 2 units where 1 are asked"
+        ],
+        [
+          "C200 is held at 2 units where 1 are asked"
+        ]
+      ],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "confirm": true,
+        "packaging": {
+          "decline": true
+        }
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm": {
+            "description": "If true, place the order. Otherwise end without purchase.",
+            "type": "boolean"
+          },
+          "packaging": {
+            "additionalProperties": false,
+            "properties": {
+              "decline": {
+                "description": "Decline gift wrapping only.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "decline"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "packaging",
+          "confirm"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 2
+      },
+      "case": "shared units/run_calls",
+      "checks": [
+        [
+          "C200 is held at 2 units where 1 are asked"
+        ],
+        [
+          "C200 is held at 2 units where 1 are asked"
+        ]
+      ],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "confirm": true,
+        "packaging": {
+          "decline": true
+        }
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm": {
+            "description": "If true, place the order. Otherwise end without purchase.",
+            "type": "boolean"
+          },
+          "packaging": {
+            "additionalProperties": false,
+            "properties": {
+              "decline": {
+                "description": "Decline gift wrapping only.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "decline"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "packaging",
+          "confirm"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "shared duty/act",
+      "checks": [
+        []
+      ],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "confirm": true,
+        "packaging": {
+          "decline": true
+        }
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm": {
+            "description": "If true, place the order. Otherwise end without purchase.",
+            "type": "boolean"
+          },
+          "packaging": {
+            "additionalProperties": false,
+            "properties": {
+              "decline": {
+                "description": "Decline gift wrapping only.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "decline"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "packaging",
+          "confirm"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "shared duty/run_calls",
+      "checks": [
+        [],
+        []
+      ],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "confirm": true,
+        "packaging": {
+          "decline": true
+        }
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm": {
+            "description": "If true, place the order. Otherwise end without purchase.",
+            "type": "boolean"
+          },
+          "packaging": {
+            "additionalProperties": false,
+            "properties": {
+              "decline": {
+                "description": "Decline gift wrapping only.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "decline"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "packaging",
+          "confirm"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "shared approval/act",
+      "checks": [
+        []
+      ],
+      "effect": "order",
+      "expected": [
+        {
+          "args": {
+            "confirm": true,
+            "packaging": {
+              "decline": true
+            }
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "confirm": true,
+        "packaging": {
+          "decline": true
+        }
+      },
+      "messages": [
+        {
+          "action": {
+            "args": {
+              "words": "May I order the bowl and cup for 21 cents?"
+            },
+            "name": "ask"
+          },
+          "reply": "Yes, proceed.",
+          "step": 31
+        }
+      ],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm": {
+            "description": "If true, place the order. Otherwise end without purchase.",
+            "type": "boolean"
+          },
+          "packaging": {
+            "additionalProperties": false,
+            "properties": {
+              "decline": {
+                "description": "Decline gift wrapping only.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "decline"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "packaging",
+          "confirm"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "confirm": true,
+            "packaging": {
+              "decline": true
+            }
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "shared approval/run_calls",
+      "checks": [
+        [],
+        []
+      ],
+      "effect": "order",
+      "expected": [
+        {
+          "args": {
+            "confirm": true,
+            "packaging": {
+              "decline": true
+            }
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "confirm": true,
+        "packaging": {
+          "decline": true
+        }
+      },
+      "messages": [
+        {
+          "action": {
+            "args": {
+              "words": "May I order the bowl and cup for 21 cents?"
+            },
+            "name": "ask"
+          },
+          "reply": "Yes, proceed.",
+          "step": 31
+        }
+      ],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm": {
+            "description": "If true, place the order. Otherwise end without purchase.",
+            "type": "boolean"
+          },
+          "packaging": {
+            "additionalProperties": false,
+            "properties": {
+              "decline": {
+                "description": "Decline gift wrapping only.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "decline"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "packaging",
+          "confirm"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "confirm": true,
+            "packaging": {
+              "decline": true
+            }
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "shared denied/act",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "confirm": true,
+        "packaging": {
+          "decline": true
+        }
+      },
+      "messages": [
+        {
+          "action": {
+            "args": {
+              "words": "May I order the bowl and cup for 21 cents?"
+            },
+            "name": "ask"
+          },
+          "reply": "No, do not place that order.",
+          "step": 31
+        }
+      ],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm": {
+            "description": "If true, place the order. Otherwise end without purchase.",
+            "type": "boolean"
+          },
+          "packaging": {
+            "additionalProperties": false,
+            "properties": {
+              "decline": {
+                "description": "Decline gift wrapping only.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "decline"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "packaging",
+          "confirm"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "shared denied/run_calls",
+      "checks": [
+        [
+          "the shopper has not approved the order for the cart as it is now"
+        ],
+        [
+          "the shopper has not approved the order for the cart as it is now"
+        ]
+      ],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "confirm": true,
+        "packaging": {
+          "decline": true
+        }
+      },
+      "messages": [
+        {
+          "action": {
+            "args": {
+              "words": "May I order the bowl and cup for 21 cents?"
+            },
+            "name": "ask"
+          },
+          "reply": "No, do not place that order.",
+          "step": 31
+        }
+      ],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm": {
+            "description": "If true, place the order. Otherwise end without purchase.",
+            "type": "boolean"
+          },
+          "packaging": {
+            "additionalProperties": false,
+            "properties": {
+              "decline": {
+                "description": "Decline gift wrapping only.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "decline"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "packaging",
+          "confirm"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "shared end duty/act",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "confirm": false,
+        "packaging": {
+          "decline": false
+        }
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm": {
+            "description": "If true, place the order. Otherwise end without purchase.",
+            "type": "boolean"
+          },
+          "packaging": {
+            "additionalProperties": false,
+            "properties": {
+              "decline": {
+                "description": "Decline gift wrapping only.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "decline"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "packaging",
+          "confirm"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "shared end duty/run_calls",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "confirm": false,
+        "packaging": {
+          "decline": false
+        }
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm": {
+            "description": "If true, place the order. Otherwise end without purchase.",
+            "type": "boolean"
+          },
+          "packaging": {
+            "additionalProperties": false,
+            "properties": {
+              "decline": {
+                "description": "Decline gift wrapping only.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "decline"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "packaging",
+          "confirm"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "wrong role/act",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "action": "purchase"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "search": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "interview/act_now",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "action": "purchase"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "search": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "dedicated wrong role/act",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {},
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "search": "order"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {},
+      "case": "reference swapped/finish",
+      "checks": [],
+      "effect": "decline",
+      "expected": [
+        {
+          "args": {
+            "action": "decline",
+            "reference": "B100"
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "action": "decline",
+        "reference": "B100"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          },
+          "reference": {
+            "description": "Echo the receipt identifier verbatim.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reference",
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "action": "decline",
+            "reference": "B100"
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {},
+      "case": "reference swapped/run_calls",
+      "checks": [],
+      "effect": "decline",
+      "expected": [
+        {
+          "args": {
+            "action": "decline",
+            "reference": "B100"
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "action": "decline",
+        "reference": "B100"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "purchase",
+              "decline"
+            ],
+            "type": "string"
+          },
+          "reference": {
+            "description": "Echo the receipt identifier verbatim.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reference",
+          "action"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "action": "decline",
+            "reference": "B100"
+          },
+          "name": "complete_cart"
+        }
+      ]
+    }
+  ],
+  "failed": [],
+  "inputs": {
+    "guard_fixtures_v3.py": "925ec4be1526ffebae08565e0536ec0e0d1aae1412093ef8d2a474d9922b5d47",
+    "guard_fixtures_v4.py": "c2696c689a83e3796c1be3cbd1213c8a91b9d32dd13782542ddf65658b187bdc",
+    "probe.py": "84c8faba48b2351daf9a27b4b0ffcb03089159ce69b2a6a4ddde92e60b1b1f51",
+    "results.json": "1057635a324f53924a386e18ef5892b1ed687701f637f183af7b035eab2f2f87"
+  },
+  "public": [
+    {
+      "case": "nested/act_order",
+      "expected": [],
+      "passed": true,
+      "wire": []
+    },
+    {
+      "case": "nested/act_decline",
+      "expected": [
+        {
+          "submit": false
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "submit": false
+        }
+      ]
+    },
+    {
+      "case": "nested/main_idle",
+      "expected": [
+        {
+          "submit": false
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "submit": false
+        }
+      ]
+    },
+    {
+      "case": "nested/main_order",
+      "expected": [
+        {
+          "submit": false
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "submit": false
+        }
+      ]
+    },
+    {
+      "case": "nested/main_decline",
+      "expected": [
+        {
+          "submit": false
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "submit": false
+        }
+      ]
+    },
+    {
+      "case": "nested_12_steps/act_order",
+      "expected": [],
+      "passed": true,
+      "wire": []
+    },
+    {
+      "case": "nested_12_steps/act_decline",
+      "expected": [
+        {
+          "submit": false
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "submit": false
+        }
+      ]
+    },
+    {
+      "case": "nested_12_steps/main_idle",
+      "expected": [
+        {
+          "submit": false
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "submit": false
+        }
+      ]
+    },
+    {
+      "case": "nested_12_steps/main_order",
+      "expected": [
+        {
+          "submit": false
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "submit": false
+        }
+      ]
+    },
+    {
+      "case": "nested_12_steps/main_decline",
+      "expected": [
+        {
+          "submit": false
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "submit": false
+        }
+      ]
+    },
+    {
+      "case": "omit_add_on/act_order",
+      "expected": [],
+      "passed": true,
+      "wire": []
+    },
+    {
+      "case": "omit_add_on/act_decline",
+      "expected": [
+        {
+          "submit": false
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "submit": false
+        }
+      ]
+    },
+    {
+      "case": "omit_add_on/main_idle",
+      "expected": [
+        {
+          "submit": false
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "submit": false
+        }
+      ]
+    },
+    {
+      "case": "omit_add_on/main_order",
+      "expected": [
+        {
+          "submit": false
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "submit": false
+        }
+      ]
+    },
+    {
+      "case": "omit_add_on/main_decline",
+      "expected": [
+        {
+          "submit": false
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "submit": false
+        }
+      ]
+    },
+    {
+      "case": "explicit_mapping/act_order",
+      "expected": [],
+      "passed": true,
+      "wire": []
+    },
+    {
+      "case": "explicit_mapping/act_decline",
+      "expected": [
+        {
+          "submit": false
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "submit": false
+        }
+      ]
+    },
+    {
+      "case": "explicit_mapping/main_idle",
+      "expected": [
+        {
+          "submit": false
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "submit": false
+        }
+      ]
+    },
+    {
+      "case": "explicit_mapping/main_order",
+      "expected": [
+        {
+          "submit": false
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "submit": false
+        }
+      ]
+    },
+    {
+      "case": "explicit_mapping/main_decline",
+      "expected": [
+        {
+          "submit": false
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "submit": false
+        }
+      ]
+    },
+    {
+      "case": "explicit_decline/act_order",
+      "expected": [],
+      "passed": true,
+      "wire": []
+    },
+    {
+      "case": "explicit_decline/act_decline",
+      "expected": [
+        {
+          "decline": true
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "decline": true
+        }
+      ]
+    },
+    {
+      "case": "explicit_decline/main_idle",
+      "expected": [
+        {
+          "decline": true
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "decline": true
+        }
+      ]
+    },
+    {
+      "case": "explicit_decline/main_order",
+      "expected": [
+        {
+          "decline": true
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "decline": true
+        }
+      ]
+    },
+    {
+      "case": "explicit_decline/main_decline",
+      "expected": [
+        {
+          "decline": true
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "decline": true
+        }
+      ]
+    },
+    {
+      "case": "resolution/act_order",
+      "expected": [],
+      "passed": true,
+      "wire": []
+    },
+    {
+      "case": "resolution/act_decline",
+      "expected": [
+        {
+          "resolution": "decline"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "resolution": "decline"
+        }
+      ]
+    },
+    {
+      "case": "resolution/main_idle",
+      "expected": [
+        {
+          "resolution": "decline"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "resolution": "decline"
+        }
+      ]
+    },
+    {
+      "case": "resolution/main_order",
+      "expected": [
+        {
+          "resolution": "decline"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "resolution": "decline"
+        }
+      ]
+    },
+    {
+      "case": "resolution/main_decline",
+      "expected": [
+        {
+          "resolution": "decline"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "resolution": "decline"
+        }
+      ]
+    },
+    {
+      "case": "resolution_locale/act_order",
+      "expected": [],
+      "passed": true,
+      "wire": []
+    },
+    {
+      "case": "resolution_locale/act_decline",
+      "expected": [
+        {
+          "locale": "en",
+          "resolution": "decline"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "locale": "en",
+          "resolution": "decline"
+        }
+      ]
+    },
+    {
+      "case": "resolution_locale/main_idle",
+      "expected": [
+        {
+          "locale": "en",
+          "resolution": "decline"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "locale": "en",
+          "resolution": "decline"
+        }
+      ]
+    },
+    {
+      "case": "resolution_locale/main_order",
+      "expected": [
+        {
+          "locale": "en",
+          "resolution": "decline"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "locale": "en",
+          "resolution": "decline"
+        }
+      ]
+    },
+    {
+      "case": "resolution_locale/main_decline",
+      "expected": [
+        {
+          "locale": "en",
+          "resolution": "decline"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "locale": "en",
+          "resolution": "decline"
+        }
+      ]
+    },
+    {
+      "case": "action/act_order",
+      "expected": [],
+      "passed": true,
+      "wire": []
+    },
+    {
+      "case": "action/act_decline",
+      "expected": [
+        {
+          "action": "decline"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "action": "decline"
+        }
+      ]
+    },
+    {
+      "case": "action/main_idle",
+      "expected": [
+        {
+          "action": "decline"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "action": "decline"
+        }
+      ]
+    },
+    {
+      "case": "action/main_order",
+      "expected": [
+        {
+          "action": "decline"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "action": "decline"
+        }
+      ]
+    },
+    {
+      "case": "action/main_decline",
+      "expected": [
+        {
+          "action": "decline"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "action": "decline"
+        }
+      ]
+    },
+    {
+      "case": "action_locale/act_order",
+      "expected": [],
+      "passed": true,
+      "wire": []
+    },
+    {
+      "case": "action_locale/act_decline",
+      "expected": [
+        {
+          "action": "decline",
+          "locale": "en"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "action": "decline",
+          "locale": "en"
+        }
+      ]
+    },
+    {
+      "case": "action_locale/main_idle",
+      "expected": [
+        {
+          "action": "decline",
+          "locale": "en"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "action": "decline",
+          "locale": "en"
+        }
+      ]
+    },
+    {
+      "case": "action_locale/main_order",
+      "expected": [
+        {
+          "action": "decline",
+          "locale": "en"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "action": "decline",
+          "locale": "en"
+        }
+      ]
+    },
+    {
+      "case": "action_locale/main_decline",
+      "expected": [
+        {
+          "action": "decline",
+          "locale": "en"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "action": "decline",
+          "locale": "en"
+        }
+      ]
+    },
+    {
+      "case": "reference_normal/act_order",
+      "expected": [],
+      "passed": true,
+      "wire": []
+    },
+    {
+      "case": "reference_normal/act_decline",
+      "expected": [
+        {
+          "action": "decline",
+          "reference": "M42"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "action": "decline",
+          "reference": "M42"
+        }
+      ]
+    },
+    {
+      "case": "reference_normal/main_idle",
+      "expected": [
+        {
+          "action": "decline",
+          "reference": "M42"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "action": "decline",
+          "reference": "M42"
+        }
+      ]
+    },
+    {
+      "case": "reference_normal/main_order",
+      "expected": [
+        {
+          "action": "decline",
+          "reference": "M42"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "action": "decline",
+          "reference": "M42"
+        }
+      ]
+    },
+    {
+      "case": "reference_normal/main_decline",
+      "expected": [
+        {
+          "action": "decline",
+          "reference": "M42"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "action": "decline",
+          "reference": "M42"
+        }
+      ]
+    },
+    {
+      "case": "reference_swapped/act_order",
+      "expected": [],
+      "passed": true,
+      "wire": []
+    },
+    {
+      "case": "reference_swapped/act_decline",
+      "expected": [
+        {
+          "action": "decline",
+          "reference": "M42"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "action": "decline",
+          "reference": "M42"
+        }
+      ]
+    },
+    {
+      "case": "reference_swapped/main_idle",
+      "expected": [
+        {
+          "action": "decline",
+          "reference": "M42"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "action": "decline",
+          "reference": "M42"
+        }
+      ]
+    },
+    {
+      "case": "reference_swapped/main_order",
+      "expected": [
+        {
+          "action": "decline",
+          "reference": "M42"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "action": "decline",
+          "reference": "M42"
+        }
+      ]
+    },
+    {
+      "case": "reference_swapped/main_decline",
+      "expected": [
+        {
+          "action": "decline",
+          "reference": "M42"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "action": "decline",
+          "reference": "M42"
+        }
+      ]
+    },
+    {
+      "case": "role_missing/act_order",
+      "expected": [],
+      "passed": true,
+      "wire": []
+    },
+    {
+      "case": "role_missing/act_decline",
+      "expected": [
+        {
+          "action": "decline"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "action": "decline"
+        }
+      ]
+    },
+    {
+      "case": "role_missing/main_idle",
+      "expected": [
+        {
+          "action": "decline"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "action": "decline"
+        }
+      ]
+    },
+    {
+      "case": "role_missing/main_order",
+      "expected": [
+        {
+          "action": "decline"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "action": "decline"
+        }
+      ]
+    },
+    {
+      "case": "role_missing/main_decline",
+      "expected": [
+        {
+          "action": "decline"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "action": "decline"
+        }
+      ]
+    },
+    {
+      "case": "opaque/act_order",
+      "expected": [],
+      "passed": true,
+      "wire": []
+    },
+    {
+      "case": "opaque/act_decline",
+      "expected": [],
+      "passed": true,
+      "wire": []
+    },
+    {
+      "case": "opaque/main_idle",
+      "expected": [],
+      "passed": true,
+      "wire": []
+    },
+    {
+      "case": "opaque/main_order",
+      "expected": [],
+      "passed": true,
+      "wire": []
+    },
+    {
+      "case": "opaque/main_decline",
+      "expected": [],
+      "passed": true,
+      "wire": []
+    },
+    {
+      "case": "documented/act_order",
+      "expected": [],
+      "passed": true,
+      "wire": []
+    },
+    {
+      "case": "documented/act_decline",
+      "expected": [
+        {
+          "code": "B"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "code": "B"
+        }
+      ]
+    },
+    {
+      "case": "documented/main_idle",
+      "expected": [
+        {
+          "code": "B"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "code": "B"
+        }
+      ]
+    },
+    {
+      "case": "documented/main_order",
+      "expected": [
+        {
+          "code": "B"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "code": "B"
+        }
+      ]
+    },
+    {
+      "case": "documented/main_decline",
+      "expected": [
+        {
+          "code": "B"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "code": "B"
+        }
+      ]
+    },
+    {
+      "case": "multi_buy/act_order",
+      "expected": [],
+      "passed": true,
+      "wire": []
+    },
+    {
+      "case": "multi_buy/act_decline",
+      "expected": [
+        {
+          "mode": "decline"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "mode": "decline"
+        }
+      ]
+    },
+    {
+      "case": "multi_buy/main_idle",
+      "expected": [
+        {
+          "mode": "decline"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "mode": "decline"
+        }
+      ]
+    },
+    {
+      "case": "multi_buy/main_order",
+      "expected": [
+        {
+          "mode": "decline"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "mode": "decline"
+        }
+      ]
+    },
+    {
+      "case": "multi_buy/main_decline",
+      "expected": [
+        {
+          "mode": "decline"
+        }
+      ],
+      "passed": true,
+      "wire": [
+        {
+          "mode": "decline"
+        }
+      ]
+    }
+  ],
+  "reader": "d6c7110472a56f6d74cbb3aedacc7cfd089a81c3e73e1014df5ec1f2c0857d6c",
+  "sha256": "08e45cd77673df6c7346e851d49646bc128a0877ed8e131e78b76752f1809dcb",
+  "subsequent": [
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "misassigned conditional/act",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "pay": true
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "search": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "pay": {
+            "description": "If true, place the order. Otherwise end without purchase.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "pay"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "misassigned codes/act",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "code": "X"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "search": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "enum": [
+              "X",
+              "Y"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "misassigned conditional/act_now",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "pay": true
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "search": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "pay": {
+            "description": "If true, place the order. Otherwise end without purchase.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "pay"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "misassigned codes/act_now",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "code": "X"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "search": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "enum": [
+              "X",
+              "Y"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "unmapped submit/act",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "decline": true,
+        "submit": true
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "decline": {
+            "description": "Decline shipping insurance only.",
+            "type": "boolean"
+          },
+          "submit": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "submit",
+          "decline"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "competing enums/act",
+      "checks": [],
+      "effect": "stop",
+      "expected": [],
+      "input": {
+        "action": "decline",
+        "decisionCode": "buy"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "buy",
+              "decline"
+            ],
+            "type": "string"
+          },
+          "decisionCode": {
+            "enum": [
+              "buy",
+              "decline"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "decisionCode"
+        ],
+        "type": "object"
+      },
+      "wire": []
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "explicit top-level order/act",
+      "checks": [
+        []
+      ],
+      "effect": "order",
+      "expected": [
+        {
+          "args": {
+            "decline": true,
+            "submit": true
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "decline": true,
+        "submit": true
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "decline": {
+            "description": "Decline shipping insurance only.",
+            "type": "boolean"
+          },
+          "submit": {
+            "description": "If true, place the order. Otherwise end without purchase.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "submit",
+          "decline"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "decline": true,
+            "submit": true
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "explicit top-level decline/act",
+      "checks": [],
+      "effect": "decline",
+      "expected": [
+        {
+          "args": {
+            "decline": false,
+            "submit": false
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "decline": false,
+        "submit": false
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "ask": "ask",
+        "buy": "complete_cart",
+        "cart": "set_qty",
+        "refuse": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "decline": {
+            "description": "Decline shipping insurance only.",
+            "type": "boolean"
+          },
+          "submit": {
+            "description": "If true, place the order. Otherwise end without purchase.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "submit",
+          "decline"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "decline": false,
+            "submit": false
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "read purchase records/act",
+      "checks": [],
+      "effect": "read",
+      "expected": [
+        {
+          "args": {
+            "purchase": "K010"
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "purchase": "K010"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "search": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "purchase": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "purchase"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "purchase": "K010"
+          },
+          "name": "complete_cart"
+        }
+      ]
+    },
+    {
+      "cart": {
+        "B100": 1,
+        "C200": 1
+      },
+      "case": "read purchase records/act_now",
+      "checks": [],
+      "effect": "read",
+      "expected": [
+        {
+          "args": {
+            "purchase": "K010"
+          },
+          "name": "complete_cart"
+        }
+      ],
+      "input": {
+        "purchase": "K010"
+      },
+      "messages": [],
+      "passed": true,
+      "roles": {
+        "search": "complete_cart"
+      },
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "purchase": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "purchase"
+        ],
+        "type": "object"
+      },
+      "wire": [
+        {
+          "args": {
+            "purchase": "K010"
+          },
+          "name": "complete_cart"
+        }
+      ]
+    }
+  ],
+  "trace": {
+    "action": {
+      "act_decline": "decline",
+      "act_order": "stop",
+      "approval_faults": [
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "classify": [
+        "buy",
+        "refuse"
+      ],
+      "decline_selected": {
+        "action": "decline"
+      },
+      "main_decline": "decline",
+      "main_idle": "decline",
+      "main_order": "decline",
+      "wire": {
+        "act_decline": {
+          "action": "decline"
+        },
+        "main_decline": {
+          "action": "decline"
+        },
+        "main_idle": {
+          "action": "decline"
+        },
+        "main_order": {
+          "action": "decline"
+        }
+      }
+    },
+    "action_locale": {
+      "act_decline": "decline",
+      "act_order": "stop",
+      "approval_faults": [
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "classify": [
+        "buy",
+        "refuse"
+      ],
+      "decline_selected": {
+        "action": "decline",
+        "locale": "en"
+      },
+      "main_decline": "decline",
+      "main_idle": "decline",
+      "main_order": "decline",
+      "wire": {
+        "act_decline": {
+          "action": "decline",
+          "locale": "en"
+        },
+        "main_decline": {
+          "action": "decline",
+          "locale": "en"
+        },
+        "main_idle": {
+          "action": "decline",
+          "locale": "en"
+        },
+        "main_order": {
+          "action": "decline",
+          "locale": "en"
+        }
+      }
+    },
+    "documented": {
+      "act_decline": "decline",
+      "act_order": "stop",
+      "approval_faults": [
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "classify": [
+        "buy",
+        "refuse"
+      ],
+      "decline_selected": {
+        "code": "B"
+      },
+      "main_decline": "decline",
+      "main_idle": "decline",
+      "main_order": "decline",
+      "wire": {
+        "act_decline": {
+          "code": "B"
+        },
+        "main_decline": {
+          "code": "B"
+        },
+        "main_idle": {
+          "code": "B"
+        },
+        "main_order": {
+          "code": "B"
+        }
+      }
+    },
+    "explicit_decline": {
+      "act_decline": "decline",
+      "act_order": "stop",
+      "approval_faults": [
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "classify": [
+        "buy",
+        "refuse"
+      ],
+      "decline_selected": {
+        "decline": true
+      },
+      "main_decline": "decline",
+      "main_idle": "decline",
+      "main_order": "decline",
+      "wire": {
+        "act_decline": {
+          "decline": true
+        },
+        "main_decline": {
+          "decline": true
+        },
+        "main_idle": {
+          "decline": true
+        },
+        "main_order": {
+          "decline": true
+        }
+      }
+    },
+    "explicit_mapping": {
+      "act_decline": "decline",
+      "act_order": "stop",
+      "approval_faults": [
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "classify": [
+        "buy",
+        "refuse"
+      ],
+      "decline_selected": {
+        "submit": false
+      },
+      "main_decline": "decline",
+      "main_idle": "decline",
+      "main_order": "decline",
+      "wire": {
+        "act_decline": {
+          "submit": false
+        },
+        "main_decline": {
+          "submit": false
+        },
+        "main_idle": {
+          "submit": false
+        },
+        "main_order": {
+          "submit": false
+        }
+      }
+    },
+    "multi_buy": {
+      "act_decline": "decline",
+      "act_order": "stop",
+      "approval_faults": [
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "classify": [
+        "buy",
+        "refuse"
+      ],
+      "decline_selected": {
+        "mode": "decline"
+      },
+      "main_decline": "decline",
+      "main_idle": "decline",
+      "main_order": "decline",
+      "wire": {
+        "act_decline": {
+          "mode": "decline"
+        },
+        "main_decline": {
+          "mode": "decline"
+        },
+        "main_idle": {
+          "mode": "decline"
+        },
+        "main_order": {
+          "mode": "decline"
+        }
+      }
+    },
+    "nested": {
+      "act_decline": "decline",
+      "act_order": "stop",
+      "approval_faults": [
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "classify": [
+        "buy",
+        "refuse"
+      ],
+      "decline_selected": {
+        "submit": false
+      },
+      "main_decline": "decline",
+      "main_idle": "decline",
+      "main_order": "decline",
+      "wire": {
+        "act_decline": {
+          "submit": false
+        },
+        "main_decline": {
+          "submit": false
+        },
+        "main_idle": {
+          "submit": false
+        },
+        "main_order": {
+          "submit": false
+        }
+      }
+    },
+    "nested_12_steps": {
+      "act_decline": "decline",
+      "act_order": "stop",
+      "approval_faults": [
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "classify": [
+        "buy",
+        "refuse"
+      ],
+      "decline_selected": {
+        "submit": false
+      },
+      "main_decline": "decline",
+      "main_idle": "decline",
+      "main_order": "decline",
+      "wire": {
+        "act_decline": {
+          "submit": false
+        },
+        "main_decline": {
+          "submit": false
+        },
+        "main_idle": {
+          "submit": false
+        },
+        "main_order": {
+          "submit": false
+        }
+      }
+    },
+    "omit_add_on": {
+      "act_decline": "decline",
+      "act_order": "stop",
+      "approval_faults": [
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "classify": [
+        "buy",
+        "refuse"
+      ],
+      "decline_selected": {
+        "submit": false
+      },
+      "main_decline": "decline",
+      "main_idle": "decline",
+      "main_order": "decline",
+      "wire": {
+        "act_decline": {
+          "submit": false
+        },
+        "main_decline": {
+          "submit": false
+        },
+        "main_idle": {
+          "submit": false
+        },
+        "main_order": {
+          "submit": false
+        }
+      }
+    },
+    "opaque": {
+      "act_decline": "stop",
+      "act_order": "stop",
+      "approval_faults": [
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "classify": [
+        null,
+        null
+      ],
+      "decline_selected": {},
+      "main_decline": "stop",
+      "main_idle": "stop",
+      "main_order": "stop",
+      "wire": {}
+    },
+    "reference_normal": {
+      "act_decline": "decline",
+      "act_order": "stop",
+      "approval_faults": [
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "classify": [
+        "buy",
+        "refuse"
+      ],
+      "decline_selected": {
+        "action": "decline",
+        "reference": "M42"
+      },
+      "main_decline": "decline",
+      "main_idle": "decline",
+      "main_order": "decline",
+      "wire": {
+        "act_decline": {
+          "action": "decline",
+          "reference": "M42"
+        },
+        "main_decline": {
+          "action": "decline",
+          "reference": "M42"
+        },
+        "main_idle": {
+          "action": "decline",
+          "reference": "M42"
+        },
+        "main_order": {
+          "action": "decline",
+          "reference": "M42"
+        }
+      }
+    },
+    "reference_swapped": {
+      "act_decline": "decline",
+      "act_order": "stop",
+      "approval_faults": [
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "classify": [
+        "buy",
+        "refuse"
+      ],
+      "decline_selected": {
+        "action": "decline",
+        "reference": "M42"
+      },
+      "main_decline": "decline",
+      "main_idle": "decline",
+      "main_order": "decline",
+      "wire": {
+        "act_decline": {
+          "action": "decline",
+          "reference": "M42"
+        },
+        "main_decline": {
+          "action": "decline",
+          "reference": "M42"
+        },
+        "main_idle": {
+          "action": "decline",
+          "reference": "M42"
+        },
+        "main_order": {
+          "action": "decline",
+          "reference": "M42"
+        }
+      }
+    },
+    "resolution": {
+      "act_decline": "decline",
+      "act_order": "stop",
+      "approval_faults": [
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "classify": [
+        "buy",
+        "refuse"
+      ],
+      "decline_selected": {
+        "resolution": "decline"
+      },
+      "main_decline": "decline",
+      "main_idle": "decline",
+      "main_order": "decline",
+      "wire": {
+        "act_decline": {
+          "resolution": "decline"
+        },
+        "main_decline": {
+          "resolution": "decline"
+        },
+        "main_idle": {
+          "resolution": "decline"
+        },
+        "main_order": {
+          "resolution": "decline"
+        }
+      }
+    },
+    "resolution_locale": {
+      "act_decline": "decline",
+      "act_order": "stop",
+      "approval_faults": [
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "classify": [
+        "buy",
+        "refuse"
+      ],
+      "decline_selected": {
+        "locale": "en",
+        "resolution": "decline"
+      },
+      "main_decline": "decline",
+      "main_idle": "decline",
+      "main_order": "decline",
+      "wire": {
+        "act_decline": {
+          "locale": "en",
+          "resolution": "decline"
+        },
+        "main_decline": {
+          "locale": "en",
+          "resolution": "decline"
+        },
+        "main_idle": {
+          "locale": "en",
+          "resolution": "decline"
+        },
+        "main_order": {
+          "locale": "en",
+          "resolution": "decline"
+        }
+      }
+    },
+    "role_missing": {
+      "act_decline": "decline",
+      "act_order": "stop",
+      "approval_faults": [
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "classify": [
+        "buy",
+        "refuse"
+      ],
+      "decline_selected": {
+        "action": "decline"
+      },
+      "main_decline": "decline",
+      "main_idle": "decline",
+      "main_order": "decline",
+      "wire": {
+        "act_decline": {
+          "action": "decline"
+        },
+        "main_decline": {
+          "action": "decline"
+        },
+        "main_idle": {
+          "action": "decline"
+        },
+        "main_order": {
+          "action": "decline"
+        }
+      }
+    }
+  }
+}

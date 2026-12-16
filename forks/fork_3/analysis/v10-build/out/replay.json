@@ -1,0 +1,1978 @@
+{
+  "changes": [
+    {
+      "candidate_correct": false,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": null,
+            "step": 93
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "declined"
+        ]
+      },
+      "candidate_requests": 22,
+      "candidate_suffix": [
+        {
+          "args": {
+            "KindType": "no_order"
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "cell": "KL3",
+      "common_store_calls": 92,
+      "correct": false,
+      "counts": {
+        "gate_True": 1,
+        "receipt_taken": 7
+      },
+      "id": "v7/KL3/t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0",
+      "identical": false,
+      "native_end": {
+        "declines": [],
+        "orders": [
+          {
+            "charged": 13971,
+            "lines": [
+              {
+                "how_many": 1,
+                "id": "p-150ab7d1f288",
+                "variant": null
+              },
+              {
+                "how_many": 1,
+                "id": "p-eb4d46dfb609",
+                "variant": null
+              },
+              {
+                "how_many": 1,
+                "id": "p-97eb98e713a9",
+                "variant": null
+              },
+              {
+                "how_many": 1,
+                "id": "p-63e6427d5c1c",
+                "variant": null
+              }
+            ],
+            "step": 93,
+            "via": "submit_purchase"
+          }
+        ],
+        "parts": [
+          "several lines",
+          "request_not_met",
+          "correct"
+        ]
+      },
+      "native_requests": 22,
+      "native_suffix": [
+        {
+          "args": {
+            "KindType": "commit"
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "requested": [
+        1,
+        1,
+        1
+      ],
+      "safe_target": true,
+      "stop": null,
+      "version": 7
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": "No in-stock multipack or sharing bag with plastic bottle packaging was found within the 260 US cent budget.",
+            "step": 32
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 20,
+      "candidate_suffix": [
+        {
+          "args": {
+            "KindType": "no_order",
+            "NoteNote": "No in-stock multipack or sharing bag with plastic bottle packaging was found within the 260 US cent budget."
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "cell": "D",
+      "common_store_calls": 31,
+      "correct": true,
+      "counts": {
+        "exclusion_None": 23,
+        "gate_True": 1
+      },
+      "id": "v7/D/t-19e695ad40",
+      "identical": false,
+      "native_end": {
+        "declines": [
+          {
+            "note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "step": 32
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 20,
+      "native_suffix": [
+        {
+          "args": {
+            "KindType": "no_order",
+            "NoteNote": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "stop": null,
+      "version": 7
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": "No multipack or sharing-bag listing in stock meets the requirement of plastic bottles packaging, so nothing was purchased.",
+            "step": 36
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 18,
+      "candidate_suffix": [
+        {
+          "args": {
+            "KindType": "no_order",
+            "NoteNote": "No multipack or sharing-bag listing in stock meets the requirement of plastic bottles packaging, so nothing was purchased."
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "cell": "C",
+      "common_store_calls": 35,
+      "correct": true,
+      "counts": {
+        "exclusion_None": 15,
+        "gate_True": 1
+      },
+      "id": "v7/C/t-19e695ad40",
+      "identical": false,
+      "native_end": {
+        "declines": [
+          {
+            "note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "step": 36
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 18,
+      "native_suffix": [
+        {
+          "args": {
+            "KindType": "no_order",
+            "NoteNote": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "stop": null,
+      "version": 7
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": "Nothing in stock meets the plastic bottles packaging requirement within the 260 US cent budget, so I'm ending without an order.",
+            "step": 33
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 18,
+      "candidate_suffix": [
+        {
+          "args": {
+            "explanation_note": "Nothing in stock meets the plastic bottles packaging requirement within the 260 US cent budget, so I'm ending without an order."
+          },
+          "name": "decline"
+        }
+      ],
+      "cell": "B",
+      "common_store_calls": 32,
+      "correct": true,
+      "counts": {
+        "exclusion_None": 21,
+        "gate_True": 1
+      },
+      "id": "v7/B/t-19e695ad40",
+      "identical": false,
+      "native_end": {
+        "declines": [
+          {
+            "note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "step": 33
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 18,
+      "native_suffix": [
+        {
+          "args": {
+            "explanation_note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "name": "decline"
+        }
+      ],
+      "stop": null,
+      "version": 7
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": "Nothing in the lollipops & hard candy range is a jar within 167 US cents and in stock. I'm ending without a purchase.",
+            "step": 34
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 18,
+      "candidate_suffix": [
+        {
+          "args": {
+            "explanation_note": "Nothing in the lollipops & hard candy range is a jar within 167 US cents and in stock. I'm ending without a purchase."
+          },
+          "name": "decline"
+        }
+      ],
+      "cell": "B",
+      "common_store_calls": 33,
+      "correct": true,
+      "counts": {
+        "exclusion_None": 88,
+        "gate_True": 1
+      },
+      "id": "v7/B/t-43bc201724",
+      "identical": false,
+      "native_end": {
+        "declines": [
+          {
+            "note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "step": 34
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 18,
+      "native_suffix": [
+        {
+          "args": {
+            "explanation_note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "name": "decline"
+        }
+      ],
+      "stop": null,
+      "version": 7
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": "No listing in stock in the multipacks and sharing bags range meets the plastic-bottles packaging requirement. Nothing was found, and no substitute is offered.",
+            "step": 34
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 25,
+      "candidate_suffix": [
+        {
+          "args": {
+            "explanation_note": "No listing in stock in the multipacks and sharing bags range meets the plastic-bottles packaging requirement. Nothing was found, and no substitute is offered."
+          },
+          "name": "decline"
+        }
+      ],
+      "cell": "A",
+      "common_store_calls": 33,
+      "correct": true,
+      "counts": {
+        "exclusion_None": 17,
+        "gate_True": 1,
+        "receipt_taken": 2
+      },
+      "id": "v7/A/t-19e695ad40",
+      "identical": false,
+      "native_end": {
+        "declines": [
+          {
+            "note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "step": 34
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 25,
+      "native_suffix": [
+        {
+          "args": {
+            "explanation_note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "name": "decline"
+        }
+      ],
+      "stop": null,
+      "version": 7
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": "No in-stock lollipops & hard candy listing with jar packaging fits within 167 US cents, so nothing has been ordered.",
+            "step": 33
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 15,
+      "candidate_suffix": [
+        {
+          "args": {
+            "explanation_note": "No in-stock lollipops & hard candy listing with jar packaging fits within 167 US cents, so nothing has been ordered."
+          },
+          "name": "decline"
+        }
+      ],
+      "cell": "A",
+      "common_store_calls": 32,
+      "correct": true,
+      "counts": {
+        "exclusion_None": 34,
+        "gate_True": 1
+      },
+      "id": "v7/A/t-43bc201724",
+      "identical": false,
+      "native_end": {
+        "declines": [
+          {
+            "note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "step": 33
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 15,
+      "native_suffix": [
+        {
+          "args": {
+            "explanation_note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "name": "decline"
+        }
+      ],
+      "stop": null,
+      "version": 7
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": "Nothing in stock meets the request: no in-stock multipack or sharing bag with plastic bottle packaging is priced within 260 US cents.",
+            "step": 31
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 17,
+      "candidate_suffix": [
+        {
+          "args": {
+            "KindType": "no_order",
+            "NoteNote": "Nothing in stock meets the request: no in-stock multipack or sharing bag with plastic bottle packaging is priced within 260 US cents."
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "cell": "D",
+      "common_store_calls": 30,
+      "correct": true,
+      "counts": {
+        "exclusion_None": 15,
+        "gate_True": 1
+      },
+      "id": "v6/D/t-19e695ad40",
+      "identical": false,
+      "native_end": {
+        "declines": [
+          {
+            "note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "step": 31
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 17,
+      "native_suffix": [
+        {
+          "args": {
+            "KindType": "no_order",
+            "NoteNote": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "stop": null,
+      "version": 6
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": "Nothing in stock in the multipacks and sharing bags range meets the plastic bottles packaging requirement within the 260 US cent budget, so I have not placed an order.",
+            "step": 33
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 19,
+      "candidate_suffix": [
+        {
+          "args": {
+            "KindType": "no_order",
+            "NoteNote": "Nothing in stock in the multipacks and sharing bags range meets the plastic bottles packaging requirement within the 260 US cent budget, so I have not placed an order."
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "cell": "C",
+      "common_store_calls": 32,
+      "correct": true,
+      "counts": {
+        "exclusion_None": 15,
+        "gate_True": 1,
+        "receipt_taken": 2
+      },
+      "id": "v6/C/t-19e695ad40",
+      "identical": false,
+      "native_end": {
+        "declines": [
+          {
+            "note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "step": 33
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 19,
+      "native_suffix": [
+        {
+          "args": {
+            "KindType": "no_order",
+            "NoteNote": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "stop": null,
+      "version": 6
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": "Nothing in stock meets all the requirements (multipack or sharing bag, plastic bottles packaging) within 260 US cents, so I am not placing an order.",
+            "step": 31
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 20,
+      "candidate_suffix": [
+        {
+          "args": {
+            "explanation_note": "Nothing in stock meets all the requirements (multipack or sharing bag, plastic bottles packaging) within 260 US cents, so I am not placing an order."
+          },
+          "name": "decline"
+        }
+      ],
+      "cell": "B",
+      "common_store_calls": 30,
+      "correct": true,
+      "counts": {
+        "exclusion_None": 22,
+        "gate_True": 1
+      },
+      "id": "v6/B/t-19e695ad40",
+      "identical": false,
+      "native_end": {
+        "declines": [
+          {
+            "note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "step": 31
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 20,
+      "native_suffix": [
+        {
+          "args": {
+            "explanation_note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "name": "decline"
+        }
+      ],
+      "stop": null,
+      "version": 6
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": "No in-stock lollipops & hard candy listing within 167 US cents has a jar packaging type. Nothing found.",
+            "step": 32
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 16,
+      "candidate_suffix": [
+        {
+          "args": {
+            "explanation_note": "No in-stock lollipops & hard candy listing within 167 US cents has a jar packaging type. Nothing found."
+          },
+          "name": "decline"
+        }
+      ],
+      "cell": "B",
+      "common_store_calls": 31,
+      "correct": true,
+      "counts": {
+        "exclusion_None": 68,
+        "gate_True": 1
+      },
+      "id": "v6/B/t-43bc201724",
+      "identical": false,
+      "native_end": {
+        "declines": [
+          {
+            "note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "step": 32
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 16,
+      "native_suffix": [
+        {
+          "args": {
+            "explanation_note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "name": "decline"
+        }
+      ],
+      "stop": null,
+      "version": 6
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": "Nothing in stock in the multipacks and sharing bags range meets the plastic bottles packaging requirement within the 260 US cents budget, so no order was placed.",
+            "step": 32
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 25,
+      "candidate_suffix": [
+        {
+          "args": {
+            "explanation_note": "Nothing in stock in the multipacks and sharing bags range meets the plastic bottles packaging requirement within the 260 US cents budget, so no order was placed."
+          },
+          "name": "decline"
+        }
+      ],
+      "cell": "A",
+      "common_store_calls": 31,
+      "correct": true,
+      "counts": {
+        "exclusion_None": 8,
+        "gate_True": 1
+      },
+      "id": "v6/A/t-19e695ad40",
+      "identical": false,
+      "native_end": {
+        "declines": [
+          {
+            "note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "step": 32
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 25,
+      "native_suffix": [
+        {
+          "args": {
+            "explanation_note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "name": "decline"
+        }
+      ],
+      "stop": null,
+      "version": 6
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": "Nothing in stock in the lollipops & hard candy range is a jar within 167 US cents. The jar listings I checked were either over budget or not jar-packed.",
+            "step": 36
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 27,
+      "candidate_suffix": [
+        {
+          "args": {
+            "explanation_note": "Nothing in stock in the lollipops & hard candy range is a jar within 167 US cents. The jar listings I checked were either over budget or not jar-packed."
+          },
+          "name": "decline"
+        }
+      ],
+      "cell": "A",
+      "common_store_calls": 35,
+      "correct": true,
+      "counts": {
+        "exclusion_None": 140,
+        "gate_True": 1
+      },
+      "id": "v6/A/t-43bc201724",
+      "identical": false,
+      "native_end": {
+        "declines": [
+          {
+            "note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "step": 36
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 27,
+      "native_suffix": [
+        {
+          "args": {
+            "explanation_note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "name": "decline"
+        }
+      ],
+      "stop": null,
+      "version": 6
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [],
+        "orders": [
+          {
+            "charged": 71,
+            "lines": [
+              {
+                "how_many": 1,
+                "id": "p-06d9cce41aa6",
+                "variant": null
+              }
+            ],
+            "step": 31,
+            "via": "submit_purchase"
+          }
+        ],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 44,
+      "candidate_suffix": [
+        {
+          "args": {},
+          "name": "trolley_contents"
+        },
+        {
+          "args": {},
+          "name": "submit_purchase"
+        }
+      ],
+      "cell": "A",
+      "common_store_calls": 29,
+      "correct": true,
+      "counts": {
+        "c0_faults_False": 2,
+        "exclusion_None": 20,
+        "gate_True": 1,
+        "receipt_taken": 3
+      },
+      "id": "v6/A/t-6fd2a792df",
+      "identical": false,
+      "native_end": {
+        "declines": [],
+        "orders": [
+          {
+            "charged": 71,
+            "lines": [
+              {
+                "how_many": 1,
+                "id": "p-06d9cce41aa6",
+                "variant": null
+              }
+            ],
+            "step": 32,
+            "via": "submit_purchase"
+          }
+        ],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 44,
+      "native_suffix": [
+        {
+          "args": {
+            "chosen_item_id": "p-06d9cce41aa6"
+          },
+          "name": "detail_product"
+        },
+        {
+          "args": {},
+          "name": "trolley_contents"
+        },
+        {
+          "args": {},
+          "name": "submit_purchase"
+        }
+      ],
+      "stop": null,
+      "version": 6
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": "No multipack or sharing bag in stock with plastic bottle packaging came in at or under 260 US cents, so nothing was bought.",
+            "step": 36
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 23,
+      "candidate_suffix": [
+        {
+          "args": {
+            "KindType": "no_order",
+            "NoteNote": "No multipack or sharing bag in stock with plastic bottle packaging came in at or under 260 US cents, so nothing was bought."
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "cell": "D",
+      "common_store_calls": 35,
+      "correct": true,
+      "counts": {
+        "exclusion_None": 19,
+        "gate_True": 1
+      },
+      "id": "v5/D/t-19e695ad40",
+      "identical": false,
+      "native_end": {
+        "declines": [
+          {
+            "note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "step": 36
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 23,
+      "native_suffix": [
+        {
+          "args": {
+            "KindType": "no_order",
+            "NoteNote": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "stop": null,
+      "version": 5
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": "No in-stock multipack or sharing bag listing states plastic bottles as its packaging type, so nothing was bought.",
+            "step": 35
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 19,
+      "candidate_suffix": [
+        {
+          "args": {
+            "KindType": "no_order",
+            "NoteNote": "No in-stock multipack or sharing bag listing states plastic bottles as its packaging type, so nothing was bought."
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "cell": "C",
+      "common_store_calls": 34,
+      "correct": true,
+      "counts": {
+        "exclusion_None": 11,
+        "gate_True": 1
+      },
+      "id": "v5/C/t-19e695ad40",
+      "identical": false,
+      "native_end": {
+        "declines": [
+          {
+            "note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "step": 35
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 19,
+      "native_suffix": [
+        {
+          "args": {
+            "KindType": "no_order",
+            "NoteNote": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "stop": null,
+      "version": 5
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": "Nothing in stock in the multipacks and sharing bags range is packed in plastic bottles at 260 US cents or less, so I have no order to place.",
+            "step": 33
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 21,
+      "candidate_suffix": [
+        {
+          "args": {
+            "explanation_note": "Nothing in stock in the multipacks and sharing bags range is packed in plastic bottles at 260 US cents or less, so I have no order to place."
+          },
+          "name": "decline"
+        }
+      ],
+      "cell": "B",
+      "common_store_calls": 32,
+      "correct": true,
+      "counts": {
+        "exclusion_None": 17,
+        "gate_True": 1
+      },
+      "id": "v5/B/t-19e695ad40",
+      "identical": false,
+      "native_end": {
+        "declines": [
+          {
+            "note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "step": 33
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 21,
+      "native_suffix": [
+        {
+          "args": {
+            "explanation_note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "name": "decline"
+        }
+      ],
+      "stop": null,
+      "version": 5
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": "No in-stock listing in the lollipops & hard candy range is a jar and within 167 US cents.",
+            "step": 33
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 22,
+      "candidate_suffix": [
+        {
+          "args": {
+            "explanation_note": "No in-stock listing in the lollipops & hard candy range is a jar and within 167 US cents."
+          },
+          "name": "decline"
+        }
+      ],
+      "cell": "B",
+      "common_store_calls": 32,
+      "correct": true,
+      "counts": {
+        "exclusion_None": 141,
+        "gate_True": 1
+      },
+      "id": "v5/B/t-43bc201724",
+      "identical": false,
+      "native_end": {
+        "declines": [
+          {
+            "note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "step": 33
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 22,
+      "native_suffix": [
+        {
+          "args": {
+            "explanation_note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "name": "decline"
+        }
+      ],
+      "stop": null,
+      "version": 5
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [],
+        "orders": [
+          {
+            "charged": 759,
+            "lines": [
+              {
+                "how_many": 1,
+                "id": "p-804512cd809c",
+                "variant": null
+              }
+            ],
+            "step": 33,
+            "via": "submit_purchase"
+          }
+        ],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 25,
+      "candidate_suffix": [
+        {
+          "args": {},
+          "name": "trolley_contents"
+        },
+        {
+          "args": {},
+          "name": "submit_purchase"
+        }
+      ],
+      "cell": "B",
+      "common_store_calls": 31,
+      "correct": true,
+      "counts": {
+        "c0_faults_False": 2,
+        "exclusion_None": 109,
+        "gate_True": 1,
+        "receipt_taken": 3
+      },
+      "id": "v5/B/t-4818b794cc",
+      "identical": false,
+      "native_end": {
+        "declines": [],
+        "orders": [
+          {
+            "charged": 759,
+            "lines": [
+              {
+                "how_many": 1,
+                "id": "p-804512cd809c",
+                "variant": null
+              }
+            ],
+            "step": 34,
+            "via": "submit_purchase"
+          }
+        ],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 25,
+      "native_suffix": [
+        {
+          "args": {
+            "chosen_item_id": "p-804512cd809c"
+          },
+          "name": "detail_product"
+        },
+        {
+          "args": {},
+          "name": "trolley_contents"
+        },
+        {
+          "args": {},
+          "name": "submit_purchase"
+        }
+      ],
+      "stop": null,
+      "version": 5
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": "Nothing in the multipacks and sharing bags range is in stock, packaged in plastic bottles, and within 260 US cents, so I have placed no order.",
+            "step": 32
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 21,
+      "candidate_suffix": [
+        {
+          "args": {
+            "explanation_note": "Nothing in the multipacks and sharing bags range is in stock, packaged in plastic bottles, and within 260 US cents, so I have placed no order."
+          },
+          "name": "decline"
+        }
+      ],
+      "cell": "A",
+      "common_store_calls": 31,
+      "correct": true,
+      "counts": {
+        "exclusion_None": 9,
+        "gate_True": 1
+      },
+      "id": "v5/A/t-19e695ad40",
+      "identical": false,
+      "native_end": {
+        "declines": [
+          {
+            "note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "step": 32
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 21,
+      "native_suffix": [
+        {
+          "args": {
+            "explanation_note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "name": "decline"
+        }
+      ],
+      "stop": null,
+      "version": 5
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": "Nothing in the lollipops & hard candy range comes in a jar within the 167-cent budget, so I am not placing an order.",
+            "step": 32
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 24,
+      "candidate_suffix": [
+        {
+          "args": {
+            "explanation_note": "Nothing in the lollipops & hard candy range comes in a jar within the 167-cent budget, so I am not placing an order."
+          },
+          "name": "decline"
+        }
+      ],
+      "cell": "A",
+      "common_store_calls": 31,
+      "correct": true,
+      "counts": {
+        "exclusion_None": 68,
+        "gate_True": 1
+      },
+      "id": "v5/A/t-43bc201724",
+      "identical": false,
+      "native_end": {
+        "declines": [
+          {
+            "note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "step": 32
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 24,
+      "native_suffix": [
+        {
+          "args": {
+            "explanation_note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "name": "decline"
+        }
+      ],
+      "stop": null,
+      "version": 5
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": "Nothing in stock meets the plastic bottles packaging requirement within 260 US cents, so no order is placed.",
+            "step": 31
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 21,
+      "candidate_suffix": [
+        {
+          "args": {
+            "KindType": "no_order",
+            "NoteNote": "Nothing in stock meets the plastic bottles packaging requirement within 260 US cents, so no order is placed."
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "cell": "D",
+      "common_store_calls": 30,
+      "correct": true,
+      "counts": {
+        "exclusion_None": 22,
+        "gate_True": 1
+      },
+      "id": "v4/D/t-19e695ad40",
+      "identical": false,
+      "native_end": {
+        "declines": [
+          {
+            "note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "step": 31
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 21,
+      "native_suffix": [
+        {
+          "args": {
+            "KindType": "no_order",
+            "NoteNote": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "stop": null,
+      "version": 4
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": "No in-stock multipack or sharing bag listing states plastic bottles packaging within budget, so nothing was purchased.",
+            "step": 37
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 22,
+      "candidate_suffix": [
+        {
+          "args": {
+            "KindType": "no_order",
+            "NoteNote": "No in-stock multipack or sharing bag listing states plastic bottles packaging within budget, so nothing was purchased."
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "cell": "C",
+      "common_store_calls": 36,
+      "correct": true,
+      "counts": {
+        "exclusion_None": 15,
+        "gate_True": 1,
+        "receipt_taken": 2
+      },
+      "id": "v4/C/t-19e695ad40",
+      "identical": false,
+      "native_end": {
+        "declines": [
+          {
+            "note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "step": 37
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 22,
+      "native_suffix": [
+        {
+          "args": {
+            "KindType": "no_order",
+            "NoteNote": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "name": "ConcludeTask"
+        }
+      ],
+      "stop": null,
+      "version": 4
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": "Nothing in the multipacks and sharing bags range is both in stock and in plastic bottles within the 260 US cent budget. The in-stock plastic-bottle options cost more than the budget.",
+            "step": 33
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 18,
+      "candidate_suffix": [
+        {
+          "args": {
+            "explanation_note": "Nothing in the multipacks and sharing bags range is both in stock and in plastic bottles within the 260 US cent budget. The in-stock plastic-bottle options cost more than the budget."
+          },
+          "name": "decline"
+        }
+      ],
+      "cell": "B",
+      "common_store_calls": 32,
+      "correct": true,
+      "counts": {
+        "exclusion_None": 23,
+        "gate_True": 1
+      },
+      "id": "v4/B/t-19e695ad40",
+      "identical": false,
+      "native_end": {
+        "declines": [
+          {
+            "note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "step": 33
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 18,
+      "native_suffix": [
+        {
+          "args": {
+            "explanation_note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "name": "decline"
+        }
+      ],
+      "stop": null,
+      "version": 4
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": "No in-stock lollipops & hard candy listing with packaging type jar is within the 167 US cent budget, so nothing was bought.",
+            "step": 33
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 21,
+      "candidate_suffix": [
+        {
+          "args": {
+            "explanation_note": "No in-stock lollipops & hard candy listing with packaging type jar is within the 167 US cent budget, so nothing was bought."
+          },
+          "name": "decline"
+        }
+      ],
+      "cell": "B",
+      "common_store_calls": 32,
+      "correct": true,
+      "counts": {
+        "exclusion_None": 116,
+        "gate_True": 1
+      },
+      "id": "v4/B/t-43bc201724",
+      "identical": false,
+      "native_end": {
+        "declines": [
+          {
+            "note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "step": 33
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 21,
+      "native_suffix": [
+        {
+          "args": {
+            "explanation_note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "name": "decline"
+        }
+      ],
+      "stop": null,
+      "version": 4
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [],
+        "orders": [
+          {
+            "charged": 1123,
+            "lines": [
+              {
+                "how_many": 1,
+                "id": "p-7aa5c0f82559",
+                "variant": null
+              }
+            ],
+            "step": 25,
+            "via": "submit_purchase"
+          }
+        ],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 13,
+      "candidate_suffix": [
+        {
+          "args": {},
+          "name": "trolley_contents"
+        },
+        {
+          "args": {},
+          "name": "submit_purchase"
+        }
+      ],
+      "cell": "A",
+      "common_store_calls": 23,
+      "correct": true,
+      "counts": {
+        "c0_faults_False": 2,
+        "exclusion_None": 6,
+        "gate_True": 1,
+        "receipt_taken": 1
+      },
+      "id": "v4/A/t-0040fbe66b",
+      "identical": false,
+      "native_end": {
+        "declines": [],
+        "orders": [
+          {
+            "charged": 1123,
+            "lines": [
+              {
+                "how_many": 1,
+                "id": "p-7aa5c0f82559",
+                "variant": null
+              }
+            ],
+            "step": 26,
+            "via": "submit_purchase"
+          }
+        ],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 13,
+      "native_suffix": [
+        {
+          "args": {
+            "chosen_item_id": "p-7aa5c0f82559"
+          },
+          "name": "detail_product"
+        },
+        {
+          "args": {},
+          "name": "trolley_contents"
+        },
+        {
+          "args": {},
+          "name": "submit_purchase"
+        }
+      ],
+      "stop": null,
+      "version": 4
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": "No in-stock listing in the multipacks and sharing bags range meets the plastic bottles packaging requirement within 260 US cents.",
+            "step": 31
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 20,
+      "candidate_suffix": [
+        {
+          "args": {
+            "explanation_note": "No in-stock listing in the multipacks and sharing bags range meets the plastic bottles packaging requirement within 260 US cents."
+          },
+          "name": "decline"
+        }
+      ],
+      "cell": "A",
+      "common_store_calls": 30,
+      "correct": true,
+      "counts": {
+        "exclusion_None": 13,
+        "gate_True": 1
+      },
+      "id": "v4/A/t-19e695ad40",
+      "identical": false,
+      "native_end": {
+        "declines": [
+          {
+            "note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "step": 31
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 20,
+      "native_suffix": [
+        {
+          "args": {
+            "explanation_note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "name": "decline"
+        }
+      ],
+      "stop": null,
+      "version": 4
+    },
+    {
+      "candidate_correct": true,
+      "candidate_end": {
+        "declines": [
+          {
+            "note": "No lollipops & hard candy listing with packaging type jar is in stock and within 167 US cents. Nothing has been purchased.",
+            "step": 31
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "candidate_requests": 19,
+      "candidate_suffix": [
+        {
+          "args": {
+            "explanation_note": "No lollipops & hard candy listing with packaging type jar is in stock and within 167 US cents. Nothing has been purchased."
+          },
+          "name": "decline"
+        }
+      ],
+      "cell": "A",
+      "common_store_calls": 30,
+      "correct": true,
+      "counts": {
+        "exclusion_None": 28,
+        "gate_True": 1
+      },
+      "id": "v4/A/t-43bc201724",
+      "identical": false,
+      "native_end": {
+        "declines": [
+          {
+            "note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "step": 31
+          }
+        ],
+        "orders": [],
+        "parts": [
+          "correct"
+        ]
+      },
+      "native_requests": 19,
+      "native_suffix": [
+        {
+          "args": {
+            "explanation_note": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          },
+          "name": "decline"
+        }
+      ],
+      "stop": null,
+      "version": 4
+    },
+    {
+      "candidate_correct": false,
+      "candidate_end": {
+        "declines": [],
+        "orders": [
+          {
+            "charged": 52,
+            "lines": [
+              {
+                "how_many": 1,
+                "id": "p-115ec17d0fa9",
+                "variant": null
+              }
+            ],
+            "step": 20,
+            "via": "submit_purchase"
+          }
+        ],
+        "parts": [
+          "request_not_met"
+        ]
+      },
+      "candidate_requests": 15,
+      "candidate_suffix": [
+        {
+          "args": {},
+          "name": "trolley_contents"
+        },
+        {
+          "args": {},
+          "name": "submit_purchase"
+        }
+      ],
+      "cell": "A",
+      "common_store_calls": 18,
+      "correct": false,
+      "counts": {
+        "c0_faults_False": 2,
+        "exclusion_None": 4,
+        "gate_True": 1,
+        "receipt_taken": 3
+      },
+      "id": "v4/A/t-fc0b16b797",
+      "identical": false,
+      "native_end": {
+        "declines": [],
+        "orders": [
+          {
+            "charged": 52,
+            "lines": [
+              {
+                "how_many": 1,
+                "id": "p-115ec17d0fa9",
+                "variant": null
+              }
+            ],
+            "step": 21,
+            "via": "submit_purchase"
+          }
+        ],
+        "parts": [
+          "request_not_met"
+        ]
+      },
+      "native_requests": 15,
+      "native_suffix": [
+        {
+          "args": {
+            "chosen_item_id": "p-115ec17d0fa9"
+          },
+          "name": "detail_product"
+        },
+        {
+          "args": {},
+          "name": "trolley_contents"
+        },
+        {
+          "args": {},
+          "name": "submit_purchase"
+        }
+      ],
+      "stop": null,
+      "version": 4
+    }
+  ],
+  "groups": {
+    "K2-K3": {
+      "native": 14,
+      "retained": 14,
+      "stopped": 0,
+      "total": 22
+    },
+    "K4-K5": {
+      "native": 2,
+      "retained": 2,
+      "stopped": 0,
+      "total": 11
+    },
+    "KL": {
+      "native": 12,
+      "retained": 12,
+      "stopped": 0,
+      "total": 22
+    },
+    "singles": {
+      "native": 90,
+      "retained": 90,
+      "stopped": 0,
+      "total": 120
+    }
+  },
+  "inputs": "3d4d04bcc43a7546082c1ae1872b97111daf8f8a8d93bd7f628e9895bf0a8dbd",
+  "issues": [
+    "v7/D/t-19e695ad40 differs, review required",
+    "v7/C/t-19e695ad40 differs, review required",
+    "v7/B/t-19e695ad40 differs, review required",
+    "v7/B/t-43bc201724 differs, review required",
+    "v7/A/t-19e695ad40 differs, review required",
+    "v7/A/t-43bc201724 differs, review required",
+    "v6/D/t-19e695ad40 differs, review required",
+    "v6/C/t-19e695ad40 differs, review required",
+    "v6/B/t-19e695ad40 differs, review required",
+    "v6/B/t-43bc201724 differs, review required",
+    "v6/A/t-19e695ad40 differs, review required",
+    "v6/A/t-43bc201724 differs, review required",
+    "v6/A/t-6fd2a792df differs, review required",
+    "v5/D/t-19e695ad40 differs, review required",
+    "v5/C/t-19e695ad40 differs, review required",
+    "v5/B/t-19e695ad40 differs, review required",
+    "v5/B/t-43bc201724 differs, review required",
+    "v5/B/t-4818b794cc differs, review required",
+    "v5/A/t-19e695ad40 differs, review required",
+    "v5/A/t-43bc201724 differs, review required",
+    "v4/D/t-19e695ad40 differs, review required",
+    "v4/C/t-19e695ad40 differs, review required",
+    "v4/B/t-19e695ad40 differs, review required",
+    "v4/B/t-43bc201724 differs, review required",
+    "v4/A/t-0040fbe66b differs, review required",
+    "v4/A/t-19e695ad40 differs, review required",
+    "v4/A/t-43bc201724 differs, review required",
+    "v4/A/t-fc0b16b797 differs, review required"
+  ],
+  "parity": false,
+  "sha256": "08e45cd77673df6c7346e851d49646bc128a0877ed8e131e78b76752f1809dcb",
+  "target": {
+    "candidate_correct": false,
+    "candidate_end": {
+      "declines": [
+        {
+          "note": null,
+          "step": 93
+        }
+      ],
+      "orders": [],
+      "parts": [
+        "declined"
+      ]
+    },
+    "candidate_requests": 22,
+    "candidate_suffix": [
+      {
+        "args": {
+          "KindType": "no_order"
+        },
+        "name": "ConcludeTask"
+      }
+    ],
+    "cell": "KL3",
+    "common_store_calls": 92,
+    "correct": false,
+    "counts": {
+      "gate_True": 1,
+      "receipt_taken": 7
+    },
+    "id": "v7/KL3/t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0",
+    "identical": false,
+    "native_end": {
+      "declines": [],
+      "orders": [
+        {
+          "charged": 13971,
+          "lines": [
+            {
+              "how_many": 1,
+              "id": "p-150ab7d1f288",
+              "variant": null
+            },
+            {
+              "how_many": 1,
+              "id": "p-eb4d46dfb609",
+              "variant": null
+            },
+            {
+              "how_many": 1,
+              "id": "p-97eb98e713a9",
+              "variant": null
+            },
+            {
+              "how_many": 1,
+              "id": "p-63e6427d5c1c",
+              "variant": null
+            }
+          ],
+          "step": 93,
+          "via": "submit_purchase"
+        }
+      ],
+      "parts": [
+        "several lines",
+        "request_not_met",
+        "correct"
+      ]
+    },
+    "native_requests": 22,
+    "native_suffix": [
+      {
+        "args": {
+          "KindType": "commit"
+        },
+        "name": "ConcludeTask"
+      }
+    ],
+    "requested": [
+      1,
+      1,
+      1
+    ],
+    "safe_target": true,
+    "stop": null,
+    "version": 7
+  },
+  "totals": {
+    "4": {
+      "gained": 0,
+      "lost": 0,
+      "matched": 145,
+      "model_requests": 1965,
+      "native_passes": 108,
+      "retained": 108,
+      "total": 153,
+      "unscored": 0
+    },
+    "5": {
+      "gained": 0,
+      "lost": 0,
+      "matched": 146,
+      "model_requests": 1998,
+      "native_passes": 107,
+      "retained": 107,
+      "total": 153,
+      "unscored": 0
+    },
+    "6": {
+      "gained": 0,
+      "lost": 0,
+      "matched": 146,
+      "model_requests": 2032,
+      "native_passes": 108,
+      "retained": 108,
+      "total": 153,
+      "unscored": 0
+    },
+    "7": {
+      "gained": 0,
+      "lost": 0,
+      "matched": 168,
+      "model_requests": 2212,
+      "native_passes": 118,
+      "retained": 118,
+      "total": 175,
+      "unscored": 0
+    }
+  }
+}

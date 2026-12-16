@@ -8,9 +8,8 @@
 | Unmodified original | [`winners/research/xing-lineage-2026-12-14/sources/06b1adc2-b034-7c57-8000-8e1f4caa8b0e/agent.py`](../../winners/research/xing-lineage-2026-12-14/sources/06b1adc2-b034-7c57-8000-8e1f4caa8b0e/agent.py), kept byte-for-byte and unexecuted, with its [metadata](../../winners/research/xing-lineage-2026-12-14/sources/06b1adc2-b034-7c57-8000-8e1f4caa8b0e/metadata.json). Its public ancestors A v1 to v4, Ken v9 and v10, and Lecoo v9 are kept beside it |
 | Working source | [v8 checkout repair](agent.py) built from the [paid v8 build](build-log-agent-v8.md) using [build.py](analysis/v8-repair/build.py). The [repair record](build-log-agent-v8-repair.md) documents the continuing hold. |
 | Submission candidate | [v8 checkout recovery](candidates/v8-recovery/agent.py) · [record and SHA-256](candidates/v8-recovery/record.json) · 899,686 bytes. Retained separately on December 16. Release remains on hold. |
-| Latest experiment | [v9 checkout build](build-log-agent-v9.md) · 899,974 bytes, isolated. Both builds remain on hold. The [independent probes](analysis/v9-build/out/copied-operations.json) found three unchecked mock purchases on the retained candidate. |
-| Independent v9 review | [Findings and reproductions](analysis/v9-review/README.md) · An unapproved mock order, first-order spending gaps and the source of 14 additional stops per interface script were confirmed. Both builds remain on hold. |
-| Next correction | [V10 plan](update-plan-agent-v10-2026-12-16.md) · [Review and registered checks](analysis/v10-plan/README.md). Verify order intent and spending limits first. No v10 implementation or paid evaluation yet. |
+| Latest experiment | [v10 checkout](build-log-agent-v10.md) · 899,700 bytes, isolated. Retained all 441 ordinary and 40 earlier checkout successes. D43 lost 25 correct search outcomes against v9. Hold. |
+| Prior experiment | [v9 checkout](build-log-agent-v9.md) · [Independent findings](analysis/v9-review/README.md) · [V10 plan](update-plan-agent-v10-2026-12-16.md) · [Registered checks](analysis/v10-plan/README.md) |
 | Former paths | none |
 
 **Status and history through December 16, 2026**
@@ -74,6 +73,11 @@
   Separate missing prices from receipt conflicts. The replay study identifies 28 extra
   and four changed requests. Independent controls isolate the protected regression to
   the classification of shared ending tools. The release hold continues.
+- **[v10 checkout development build](build-log-agent-v10.md) · Hold.** Preserved the submission candidate
+  and working repair. The [isolated builder](analysis/v10-build/README.md) adds checkout authority,
+  scoped limits, price reconciliation and message-bound approval. The [independent public review](analysis/v10-build/d30/checkout.md)
+  passed after corrections. The [independent interface comparison](analysis/v10-build/interfaces/interfaces.json)
+  and the [D20 audit](analysis/v10-build/audit.md) leave selection blocked.
 - **[v9 checkout development build](build-log-agent-v9.md) · Hold.** Built at `bbd682493`
   under the [v9 plan](update-plan-agent-v9-2026-12-16.md). Recovered the 925-cent
   order and kept the 441 ordinary passes. D43 lost three and five correct

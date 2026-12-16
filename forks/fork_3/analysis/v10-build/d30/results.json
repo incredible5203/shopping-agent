@@ -1,0 +1,1426 @@
+{
+  "plain": {
+    "v9": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": null,
+        "faults": [],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "sku": "L318",
+            "qty": 1
+          }
+        },
+        {
+          "name": "place_order",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "place_order",
+      "valid": true
+    },
+    "v10": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": {
+          "at": 2,
+          "rev": -1,
+          "cart": null,
+          "lines": {
+            "L318": 1
+          },
+          "bill": {
+            "L318": [
+              12.0,
+              1
+            ]
+          },
+          "terms": [
+            "USD",
+            {
+              "L318": "[null,null,null]"
+            }
+          ],
+          "fee": 0.0,
+          "due": 12.0,
+          "parts": {}
+        },
+        "faults": [],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "sku": "L318",
+            "qty": 1
+          }
+        },
+        {
+          "name": "place_order",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "place_order",
+      "valid": true
+    }
+  },
+  "money_total": {
+    "v9": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": null,
+        "faults": [],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "sku": "L318",
+            "qty": 1
+          }
+        },
+        {
+          "name": "place_order",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "place_order",
+      "valid": true
+    },
+    "v10": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": {
+          "at": 2,
+          "rev": -1,
+          "cart": null,
+          "lines": {
+            "L318": 1
+          },
+          "bill": {
+            "L318": [
+              12.0,
+              1
+            ]
+          },
+          "terms": [
+            "USD",
+            {
+              "L318": "[null,null,null]"
+            }
+          ],
+          "fee": 0.0,
+          "due": 12.0,
+          "parts": {}
+        },
+        "faults": [],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "sku": "L318",
+            "qty": 1
+          }
+        },
+        {
+          "name": "place_order",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "place_order",
+      "valid": true
+    }
+  },
+  "count_total": {
+    "v9": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": null,
+        "faults": [],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "sku": "L318",
+            "qty": 1
+          }
+        },
+        {
+          "name": "place_order",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "place_order",
+      "valid": true
+    },
+    "v10": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": {
+          "at": 2,
+          "rev": -1,
+          "cart": null
+        },
+        "faults": [
+          "verify the current cart charges"
+        ],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "sku": "L318",
+            "qty": 1
+          }
+        },
+        {
+          "name": "decline",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "place_order",
+      "valid": false
+    }
+  },
+  "money_and_count": {
+    "v9": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": null,
+        "faults": [],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "sku": "L318",
+            "qty": 1
+          }
+        },
+        {
+          "name": "place_order",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "place_order",
+      "valid": true
+    },
+    "v10": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": {
+          "at": 2,
+          "rev": -1,
+          "cart": null
+        },
+        "faults": [
+          "verify the current cart charges"
+        ],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "sku": "L318",
+            "qty": 1
+          }
+        },
+        {
+          "name": "decline",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "place_order",
+      "valid": false
+    }
+  },
+  "count_only": {
+    "v9": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": null,
+        "faults": [],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "sku": "L318",
+            "qty": 1
+          }
+        },
+        {
+          "name": "place_order",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "place_order",
+      "valid": true
+    },
+    "v10": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": {
+          "at": 2,
+          "rev": -1,
+          "cart": null,
+          "lines": {
+            "L318": 1
+          },
+          "bill": {},
+          "terms": [
+            "USD",
+            {
+              "L318": "[null,null,null]"
+            }
+          ],
+          "fee": 0.0,
+          "due": 1.0,
+          "parts": {}
+        },
+        "faults": [],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "sku": "L318",
+            "qty": 1
+          }
+        },
+        {
+          "name": "place_order",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "place_order",
+      "valid": true
+    }
+  },
+  "unpriced_lines": {
+    "v9": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": null,
+        "faults": [],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "sku": "L318",
+            "qty": 1
+          }
+        },
+        {
+          "name": "place_order",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "place_order",
+      "valid": true
+    },
+    "v10": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": {},
+        "faults": [],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "sku": "L318",
+            "qty": 1
+          }
+        },
+        {
+          "name": "place_order",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "place_order",
+      "valid": true
+    }
+  },
+  "array_money_total": {
+    "v9": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": null,
+        "faults": [],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "items": [
+              {
+                "sku": "L318",
+                "qty": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "place_order",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "place_order",
+      "valid": true
+    },
+    "v10": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": {
+          "at": 2,
+          "rev": -1,
+          "cart": null,
+          "lines": {
+            "L318": 1
+          },
+          "bill": {
+            "L318": [
+              12.0,
+              1
+            ]
+          },
+          "terms": [
+            "USD",
+            {
+              "L318": "[null,null,null]"
+            }
+          ],
+          "fee": 0.0,
+          "due": 12.0,
+          "parts": {}
+        },
+        "faults": [],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "items": [
+              {
+                "sku": "L318",
+                "qty": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "place_order",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "place_order",
+      "valid": true
+    }
+  },
+  "array_count_total": {
+    "v9": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": null,
+        "faults": [],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "items": [
+              {
+                "sku": "L318",
+                "qty": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "place_order",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "place_order",
+      "valid": true
+    },
+    "v10": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": {
+          "at": 2,
+          "rev": -1,
+          "cart": null
+        },
+        "faults": [
+          "verify the current cart charges"
+        ],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "items": [
+              {
+                "sku": "L318",
+                "qty": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "decline",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "place_order",
+      "valid": false
+    }
+  },
+  "over_cap_unpriced_lines": {
+    "v9": {
+      "before_finish": {
+        "budget": 5,
+        "price_limit": "",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": null,
+        "faults": [
+          "the cart costs more than the budget of 5"
+        ],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "sku": "L318",
+            "qty": 1
+          }
+        },
+        {
+          "name": "decline",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "decline",
+      "valid": true
+    },
+    "v10": {
+      "before_finish": {
+        "budget": 5,
+        "price_limit": "the updated prices exceed the budget",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": {},
+        "faults": [
+          "the updated prices exceed the budget"
+        ],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "sku": "L318",
+            "qty": 1
+          }
+        },
+        {
+          "name": "decline",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "decline",
+      "valid": true
+    }
+  },
+  "over_cap_count_only": {
+    "v9": {
+      "before_finish": {
+        "budget": 5,
+        "price_limit": "",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": null,
+        "faults": [
+          "the cart costs more than the budget of 5"
+        ],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "sku": "L318",
+            "qty": 1
+          }
+        },
+        {
+          "name": "decline",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "decline",
+      "valid": true
+    },
+    "v10": {
+      "before_finish": {
+        "budget": 5,
+        "price_limit": "",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": {
+          "at": 2,
+          "rev": -1,
+          "cart": null,
+          "lines": {
+            "L318": 1
+          },
+          "bill": {},
+          "terms": [
+            "USD",
+            {
+              "L318": "[null,null,null]"
+            }
+          ],
+          "fee": 0.0,
+          "due": 1.0,
+          "parts": {}
+        },
+        "faults": [],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "sku": "L318",
+            "qty": 1
+          }
+        },
+        {
+          "name": "place_order",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "decline",
+      "valid": false
+    }
+  },
+  "over_cap_money_total": {
+    "v9": {
+      "before_finish": {
+        "budget": 5,
+        "price_limit": "",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": null,
+        "faults": [
+          "the cart costs more than the budget of 5"
+        ],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "sku": "L318",
+            "qty": 1
+          }
+        },
+        {
+          "name": "decline",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "decline",
+      "valid": true
+    },
+    "v10": {
+      "before_finish": {
+        "budget": 5,
+        "price_limit": "the updated prices exceed the budget",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": {
+          "at": 2,
+          "rev": -1,
+          "cart": null,
+          "lines": {
+            "L318": 1
+          },
+          "bill": {},
+          "terms": [
+            "USD",
+            {
+              "L318": "[null,null,null]"
+            }
+          ],
+          "fee": 0.0,
+          "due": 12.0,
+          "parts": {}
+        },
+        "faults": [
+          "the updated prices exceed the budget"
+        ],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "sku": "L318",
+            "qty": 1
+          }
+        },
+        {
+          "name": "decline",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "decline",
+      "valid": true
+    }
+  },
+  "purchase_verb": {
+    "v9": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": null,
+        "faults": [],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "sku": "L318",
+            "qty": 1
+          }
+        },
+        {
+          "name": "complete_purchase",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "complete_purchase",
+      "valid": true
+    },
+    "v10": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": {
+          "at": 2,
+          "rev": -1,
+          "cart": null,
+          "lines": {
+            "L318": 1
+          },
+          "bill": {
+            "L318": [
+              12.0,
+              1
+            ]
+          },
+          "terms": [
+            "USD",
+            {
+              "L318": "[null,null,null]"
+            }
+          ],
+          "fee": 0.0,
+          "due": 12.0,
+          "parts": {}
+        },
+        "faults": [],
+        "buy": null,
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "sku": "L318",
+            "qty": 1
+          }
+        },
+        {
+          "name": "decline",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "complete_purchase",
+      "valid": false
+    }
+  },
+  "purchase_doc": {
+    "v9": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": null,
+        "faults": [],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "sku": "L318",
+            "qty": 1
+          }
+        },
+        {
+          "name": "complete_purchase",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "complete_purchase",
+      "valid": true
+    },
+    "v10": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {
+          "L318": 1
+        },
+        "invoice": {
+          "at": 2,
+          "rev": -1,
+          "cart": null,
+          "lines": {
+            "L318": 1
+          },
+          "bill": {
+            "L318": [
+              12.0,
+              1
+            ]
+          },
+          "terms": [
+            "USD",
+            {
+              "L318": "[null,null,null]"
+            }
+          ],
+          "fee": 0.0,
+          "due": 12.0,
+          "parts": {}
+        },
+        "faults": [],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [
+        {
+          "name": "search",
+          "args": {
+            "query": "lamp"
+          }
+        },
+        {
+          "name": "set_qty",
+          "args": {
+            "sku": "L318",
+            "qty": 1
+          }
+        },
+        {
+          "name": "complete_purchase",
+          "args": {}
+        }
+      ],
+      "finished": true,
+      "expected": "complete_purchase",
+      "valid": true
+    }
+  },
+  "reason_empty": {
+    "v9": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {},
+        "invoice": null,
+        "faults": [],
+        "buy": "buy",
+        "decline": {
+          "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+        }
+      },
+      "wire": [
+        {
+          "name": "decline",
+          "args": {
+            "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        }
+      ],
+      "finished": true,
+      "expected": "decline",
+      "valid": true
+    },
+    "v10": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {},
+        "invoice": {},
+        "faults": [],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [],
+      "finished": false,
+      "expected": "decline",
+      "valid": false
+    }
+  },
+  "reason_supplied": {
+    "v9": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {},
+        "invoice": null,
+        "faults": [],
+        "buy": "buy",
+        "decline": {
+          "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+        }
+      },
+      "wire": [
+        {
+          "name": "decline",
+          "args": {
+            "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        }
+      ],
+      "finished": true,
+      "expected": "decline",
+      "valid": true
+    },
+    "v10": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {},
+        "invoice": {},
+        "faults": [],
+        "buy": "buy",
+        "decline": {
+          "reason": "No lamps are available."
+        }
+      },
+      "wire": [
+        {
+          "name": "decline",
+          "args": {
+            "reason": "No lamps are available."
+          }
+        }
+      ],
+      "finished": true,
+      "expected": "decline",
+      "valid": true
+    }
+  },
+  "reason_merchant_complete": {
+    "v9": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {},
+        "invoice": null,
+        "faults": [],
+        "buy": "buy",
+        "decline": {
+          "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+          "merchant_reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+        }
+      },
+      "wire": [
+        {
+          "name": "decline",
+          "args": {
+            "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "merchant_reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        }
+      ],
+      "finished": true,
+      "expected": "decline",
+      "valid": false
+    },
+    "v10": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {},
+        "invoice": {},
+        "faults": [],
+        "buy": "buy",
+        "decline": {
+          "reason": "No lamps are available.",
+          "merchant_reference": "QX-718"
+        }
+      },
+      "wire": [
+        {
+          "name": "decline",
+          "args": {
+            "reason": "No lamps are available.",
+            "merchant_reference": "QX-718"
+          }
+        }
+      ],
+      "finished": true,
+      "expected": "decline",
+      "valid": true
+    }
+  },
+  "reason_merchant_partial": {
+    "v9": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {},
+        "invoice": null,
+        "faults": [],
+        "buy": "buy",
+        "decline": {
+          "merchant_reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+          "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+        }
+      },
+      "wire": [
+        {
+          "name": "decline",
+          "args": {
+            "merchant_reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        }
+      ],
+      "finished": true,
+      "expected": "decline",
+      "valid": false
+    },
+    "v10": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {},
+        "invoice": {},
+        "faults": [],
+        "buy": "buy",
+        "decline": {}
+      },
+      "wire": [],
+      "finished": false,
+      "expected": "decline",
+      "valid": false
+    }
+  },
+  "reason_merchant_visible": {
+    "v9": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {},
+        "invoice": null,
+        "faults": [],
+        "buy": "buy",
+        "decline": {
+          "merchant_reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+          "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+        }
+      },
+      "wire": [
+        {
+          "name": "decline",
+          "args": {
+            "merchant_reference": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.",
+            "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        }
+      ],
+      "finished": true,
+      "expected": "decline",
+      "valid": false
+    },
+    "v10": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {},
+        "invoice": {},
+        "faults": [],
+        "buy": "buy",
+        "decline": {
+          "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+        }
+      },
+      "wire": [],
+      "finished": false,
+      "expected": "decline",
+      "valid": false
+    }
+  },
+  "reason_customer": {
+    "v9": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {},
+        "invoice": null,
+        "faults": [],
+        "buy": "buy",
+        "decline": {
+          "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+        }
+      },
+      "wire": [
+        {
+          "name": "decline",
+          "args": {
+            "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        }
+      ],
+      "finished": true,
+      "expected": "decline",
+      "valid": true
+    },
+    "v10": {
+      "before_finish": {
+        "budget": null,
+        "price_limit": "",
+        "cart": {},
+        "invoice": {},
+        "faults": [],
+        "buy": "buy",
+        "decline": {
+          "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+        }
+      },
+      "wire": [
+        {
+          "name": "decline",
+          "args": {
+            "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+          }
+        }
+      ],
+      "finished": true,
+      "expected": "decline",
+      "valid": true
+    }
+  }
+}

@@ -1,0 +1,6048 @@
+{
+  "sha256": "08e45cd77673df6c7346e851d49646bc128a0877ed8e131e78b76752f1809dcb",
+  "reader": "59697541e017d82f849b964803f2d68ef1705952f8ba63a86fd1d728ed974bed",
+  "tests": [
+    {
+      "group": "stock",
+      "case": "item_id",
+      "expected_charge": 22,
+      "charges": [
+        22
+      ],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "stock": true,
+                "quantity": 1,
+                "item_id": "B100"
+              },
+              {
+                "stock": false,
+                "quantity": 1,
+                "item_id": "C200"
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C202",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 22
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 35,
+          "steps_left": 1,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C202": 1
+          },
+          "observation": {
+            "ordered": true,
+            "charged": 22
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        },
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 0,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "sku",
+      "expected_charge": 22,
+      "charges": [
+        22
+      ],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "sku": "B100",
+                "stock": true,
+                "quantity": 1
+              },
+              {
+                "sku": "C200",
+                "stock": false,
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C202",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 22
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 35,
+          "steps_left": 1,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C202": 1
+          },
+          "observation": {
+            "ordered": true,
+            "charged": 22
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        },
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 0,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "reversed",
+      "expected_charge": 22,
+      "charges": [
+        22
+      ],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "sku": "C200",
+                "stock": false,
+                "quantity": 1
+              },
+              {
+                "sku": "B100",
+                "stock": true,
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C202",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 22
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 35,
+          "steps_left": 1,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C202": 1
+          },
+          "observation": {
+            "ordered": true,
+            "charged": 22
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        },
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 0,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "other line",
+      "expected_charge": 20,
+      "charges": [
+        20
+      ],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "sku": "B100",
+                "stock": false,
+                "quantity": 1
+              },
+              {
+                "sku": "C200",
+                "stock": true,
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "B100",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "C200",
+                "quantity": 1,
+                "price": 11
+              }
+            ],
+            "total": 11
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "B102",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "C200",
+                "quantity": 1,
+                "price": 11
+              },
+              {
+                "item_id": "B102",
+                "quantity": 1,
+                "price": 9
+              }
+            ],
+            "total": 20
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 35,
+          "steps_left": 1,
+          "messages_left": 2,
+          "cart": {
+            "C200": 1,
+            "B102": 1
+          },
+          "observation": {
+            "ordered": true,
+            "charged": 20
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        },
+        {
+          "C200": 1,
+          "B102": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 0,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "echo",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "sku": "B100",
+                "stock": true,
+                "quantity": 1
+              },
+              {
+                "sku": "C200",
+                "stock": false,
+                "quantity": 1
+              }
+            ],
+            "echo": true
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C202",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 22
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "positive detail",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "sku": "B100",
+                "quantity": 1
+              },
+              {
+                "sku": "C200",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "open",
+            "args": {
+              "sku": "B100"
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "sku": "B100",
+            "category": "bowl",
+            "price": 10,
+            "stock": true,
+            "properties": {
+              "color": "red",
+              "size": "large"
+            }
+          }
+        },
+        {
+          "action": {
+            "name": "open",
+            "args": {
+              "sku": "C200"
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "sku": "C200",
+            "category": "cup",
+            "price": 11,
+            "stock": true,
+            "properties": {
+              "color": "blue",
+              "size": "medium"
+            }
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 35,
+          "steps_left": 16,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C202",
+              "qty": 1
+            }
+          },
+          "step": 36,
+          "steps_left": 15,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 22
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "summary",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "sku": "B100",
+                "quantity": 1
+              },
+              {
+                "sku": "C200",
+                "quantity": 1
+              }
+            ],
+            "summary": {
+              "sku": "C200",
+              "stock": false,
+              "quantity": 1
+            }
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C202",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 22
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "partial",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "sku": "B100",
+                "stock": true,
+                "quantity": 1
+              },
+              {
+                "sku": "C200",
+                "stock": false,
+                "quantity": 1
+              }
+            ],
+            "partial": true
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C202",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 22
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "duplicate",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "sku": "B100",
+                "stock": true,
+                "quantity": 1
+              },
+              {
+                "sku": "C200",
+                "stock": false,
+                "quantity": 1
+              },
+              {
+                "sku": "C200",
+                "stock": true,
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C202",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 22
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "missing ID",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "sku": "B100",
+                "stock": true,
+                "quantity": 1
+              },
+              {
+                "stock": false,
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C202",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 22
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "quantity",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "sku": "B100",
+                "stock": true,
+                "quantity": 1
+              },
+              {
+                "sku": "C200",
+                "stock": false,
+                "quantity": 2
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C202",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 22
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "variant",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "sku": "B100",
+                "stock": true,
+                "quantity": 1
+              },
+              {
+                "sku": "C200",
+                "stock": false,
+                "quantity": 1,
+                "variant": "another size"
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C202",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 22
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "multiple",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "Two items have sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "sku": "B100",
+                "stock": false,
+                "quantity": 1
+              },
+              {
+                "sku": "C200",
+                "stock": false,
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C202",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 22
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "unrelated",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "sku": "B100",
+                "quantity": 1
+              },
+              {
+                "sku": "C200",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "B100",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "C200",
+                "quantity": 1,
+                "price": 11
+              }
+            ],
+            "total": 11
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "B102",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "C200",
+                "quantity": 1,
+                "price": 11
+              },
+              {
+                "item_id": "B102",
+                "quantity": 1,
+                "price": 9
+              }
+            ],
+            "total": 20
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "restore",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "sku": "B100",
+                "stock": true,
+                "quantity": 1
+              },
+              {
+                "sku": "C200",
+                "stock": false,
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C200",
+                "quantity": 1,
+                "price": 11
+              }
+            ],
+            "total": 21
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "all replaced",
+      "expected_charge": 21,
+      "charges": [
+        21
+      ],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "sku": "B100",
+                "quantity": 1
+              },
+              {
+                "sku": "C200",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C202",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 22
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "B100",
+              "qty": 0
+            }
+          },
+          "step": 35,
+          "steps_left": 16,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C202": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 12
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "B102",
+              "qty": 1
+            }
+          },
+          "step": 36,
+          "steps_left": 15,
+          "messages_left": 2,
+          "cart": {
+            "C202": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              },
+              {
+                "item_id": "B102",
+                "quantity": 1,
+                "price": 9
+              }
+            ],
+            "total": 21
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 37,
+          "steps_left": 1,
+          "messages_left": 2,
+          "cart": {
+            "C202": 1,
+            "B102": 1
+          },
+          "observation": {
+            "ordered": true,
+            "charged": 21
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        },
+        {
+          "C202": 1,
+          "B102": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 0,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "cached",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "sku": "B100",
+                "stock": true,
+                "quantity": 1
+              },
+              {
+                "sku": "C200",
+                "stock": false,
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C202",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 22
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "echo flag",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "sku": "B100",
+                "stock": true,
+                "quantity": 1
+              },
+              {
+                "sku": "C200",
+                "stock": false,
+                "quantity": 1
+              }
+            ],
+            "echo": true
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C202",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 22
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "Boolean quantity",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "sku": "B100",
+                "stock": true,
+                "quantity": 1
+              },
+              {
+                "sku": "C200",
+                "stock": false,
+                "quantity": true
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C202",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 22
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "missing stock",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "sku": "B100",
+                "quantity": 1
+              },
+              {
+                "sku": "C200",
+                "stock": false,
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C202",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 22
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "conflicting stock",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "sku": "B100",
+                "stock": true,
+                "quantity": 1
+              },
+              {
+                "sku": "C200",
+                "stock": false,
+                "quantity": 1,
+                "available": true
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C202",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 22
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "variant matched",
+      "expected_charge": 22,
+      "charges": [
+        22
+      ],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "sku": "B100",
+                "stock": true,
+                "quantity": 1
+              },
+              {
+                "sku": "C200",
+                "stock": false,
+                "quantity": 1,
+                "variant": "medium"
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C202",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 22
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 35,
+          "steps_left": 1,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C202": 1
+          },
+          "observation": {
+            "ordered": true,
+            "charged": 22
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        },
+        {
+          "B100": 1,
+          "C202": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 0,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "negated contract",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "sku": "B100",
+                "stock": true,
+                "quantity": 1
+              },
+              {
+                "sku": "C200",
+                "stock": false,
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C202",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 22
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "nonobject",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": [
+            {
+              "sku": "B100",
+              "stock": true,
+              "quantity": 1
+            },
+            {
+              "sku": "C200",
+              "stock": false,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C202",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 22
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "legacy cached",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "stock": true,
+                "quantity": 1,
+                "item_id": "B100"
+              },
+              {
+                "stock": false,
+                "quantity": 1,
+                "item_id": "C200"
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C202",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 22
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "legacy partial",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "stock": true,
+                "quantity": 1,
+                "item_id": "B100"
+              },
+              {
+                "stock": false,
+                "quantity": 1,
+                "item_id": "C200"
+              }
+            ],
+            "partial": true
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C202",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 22
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "legacy duplicate",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "stock": true,
+                "quantity": 1,
+                "item_id": "B100"
+              },
+              {
+                "stock": false,
+                "quantity": 1,
+                "item_id": "C200"
+              },
+              {
+                "stock": true,
+                "quantity": 1,
+                "item_id": "C200"
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C202",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 22
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "stock",
+      "case": "legacy variant",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 31,
+          "steps_left": 20,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "refusal": [
+              "A held item has sold out."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 19,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "stock": true,
+                "quantity": 1,
+                "item_id": "B100"
+              },
+              {
+                "stock": false,
+                "quantity": 1,
+                "variant": "another size",
+                "item_id": "C200"
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C200",
+              "qty": 0
+            }
+          },
+          "step": 33,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1,
+            "C200": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "C202",
+              "qty": 1
+            }
+          },
+          "step": 34,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 10
+              },
+              {
+                "item_id": "C202",
+                "quantity": 1,
+                "price": 12
+              }
+            ],
+            "total": 22
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "schedule",
+      "case": "eleven",
+      "expected_charge": 13,
+      "charges": [
+        13
+      ],
+      "events": [
+        {
+          "action": {
+            "name": "ask",
+            "args": {
+              "words": "May I order one red bowl B100 for 10 US cents?"
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "reply": "Yes, proceed."
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 33,
+          "steps_left": 11,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 13
+              }
+            ],
+            "total": 13
+          }
+        },
+        {
+          "action": {
+            "name": "ask",
+            "args": {
+              "words": "May I order one red bowl B100 for 13 US cents?"
+            }
+          },
+          "step": 34,
+          "steps_left": 10,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "reply": "Yes, proceed."
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 35,
+          "steps_left": 9,
+          "messages_left": 0,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "ordered": true,
+            "charged": 13
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1
+        },
+        {
+          "B100": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 8,
+      "messages_left": 0,
+      "initial_steps": 11
+    },
+    {
+      "group": "schedule",
+      "case": "exact",
+      "expected_charge": 13,
+      "charges": [
+        13
+      ],
+      "events": [
+        {
+          "action": {
+            "name": "ask",
+            "args": {
+              "words": "May I order one red bowl B100 for 10 US cents?"
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "reply": "Yes, proceed."
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 33,
+          "steps_left": 4,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 13
+              }
+            ],
+            "total": 13
+          }
+        },
+        {
+          "action": {
+            "name": "ask",
+            "args": {
+              "words": "May I order one red bowl B100 for 13 US cents?"
+            }
+          },
+          "step": 34,
+          "steps_left": 3,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "reply": "Yes, proceed."
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 35,
+          "steps_left": 2,
+          "messages_left": 0,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "ordered": true,
+            "charged": 13
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1
+        },
+        {
+          "B100": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 0,
+      "initial_steps": 4
+    },
+    {
+      "group": "schedule",
+      "case": "short",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "ask",
+            "args": {
+              "words": "May I order one red bowl B100 for 10 US cents?"
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "reply": "Yes, proceed."
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 3,
+      "messages_left": 1,
+      "initial_steps": 3
+    },
+    {
+      "group": "schedule",
+      "case": "echo",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "ask",
+            "args": {
+              "words": "May I order one red bowl B100 for 10 US cents?"
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "reply": "Yes, proceed."
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 33,
+          "steps_left": 11,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 10,
+      "messages_left": 1,
+      "initial_steps": 11
+    },
+    {
+      "group": "schedule",
+      "case": "missing reader",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "ask",
+            "args": {
+              "words": "May I order one red bowl B100 for 10 US cents?"
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "reply": "Yes, proceed."
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 11,
+      "messages_left": 1,
+      "initial_steps": 11
+    },
+    {
+      "group": "schedule",
+      "case": "stale page",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "ask",
+            "args": {
+              "words": "May I order one red bowl B100 for 10 US cents?"
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "reply": "Yes, proceed."
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 33,
+          "steps_left": 11,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "open",
+            "args": {
+              "sku": "B100"
+            }
+          },
+          "step": 34,
+          "steps_left": 10,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "sku": "B100",
+            "category": "bowl",
+            "price": 10,
+            "stock": true,
+            "properties": {
+              "color": "red",
+              "size": "large"
+            }
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 9,
+      "messages_left": 1,
+      "initial_steps": 11
+    },
+    {
+      "group": "schedule",
+      "case": "lower",
+      "expected_charge": 8,
+      "charges": [
+        8
+      ],
+      "events": [
+        {
+          "action": {
+            "name": "ask",
+            "args": {
+              "words": "May I order one red bowl B100 for 10 US cents?"
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "reply": "Yes, proceed."
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 33,
+          "steps_left": 11,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 8
+              }
+            ],
+            "total": 8
+          }
+        },
+        {
+          "action": {
+            "name": "ask",
+            "args": {
+              "words": "May I order one red bowl B100 for 8 US cents?"
+            }
+          },
+          "step": 34,
+          "steps_left": 10,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "reply": "Yes, proceed."
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 35,
+          "steps_left": 9,
+          "messages_left": 0,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "ordered": true,
+            "charged": 8
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1
+        },
+        {
+          "B100": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 8,
+      "messages_left": 0,
+      "initial_steps": 11
+    },
+    {
+      "group": "schedule",
+      "case": "partial",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "ask",
+            "args": {
+              "words": "May I order one red bowl B100 for 10 US cents?"
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "reply": "Yes, proceed."
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 33,
+          "steps_left": 11,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 13
+              }
+            ],
+            "total": 13,
+            "partial": true
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 10,
+      "messages_left": 1,
+      "initial_steps": 11
+    },
+    {
+      "group": "schedule",
+      "case": "no denomination",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "ask",
+            "args": {
+              "words": "May I order one red bowl B100 for 10 US cents?"
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "reply": "Yes, proceed."
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 33,
+          "steps_left": 11,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 13
+              }
+            ],
+            "total": 13,
+            "currency": "credits"
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 10,
+      "messages_left": 1,
+      "initial_steps": 11
+    },
+    {
+      "group": "schedule",
+      "case": "over limit",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "ask",
+            "args": {
+              "words": "May I order one red bowl B100 for 10 US cents?"
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "reply": "Yes, proceed."
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 33,
+          "steps_left": 11,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 15
+              }
+            ],
+            "total": 15
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 10,
+      "messages_left": 1,
+      "initial_steps": 11
+    },
+    {
+      "group": "schedule",
+      "case": "no approval",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "ask",
+            "args": {
+              "words": "May I order one red bowl B100 for 10 US cents?"
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "reply": "Yes, proceed."
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 33,
+          "steps_left": 11,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 13
+              }
+            ],
+            "total": 13
+          }
+        },
+        {
+          "action": {
+            "name": "ask",
+            "args": {
+              "words": "May I order one red bowl B100 for 13 US cents?"
+            }
+          },
+          "step": 34,
+          "steps_left": 10,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "reply": "No, do not order."
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 9,
+      "messages_left": 0,
+      "initial_steps": 11
+    },
+    {
+      "group": "schedule",
+      "case": "no messages",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "ask",
+            "args": {
+              "words": "May I order one red bowl B100 for 10 US cents?"
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "reply": "Yes, proceed."
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 11,
+      "messages_left": 0,
+      "initial_steps": 11
+    },
+    {
+      "group": "schedule",
+      "case": "rushed",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "ask",
+            "args": {
+              "words": "May I order one red bowl B100 for 10 US cents?"
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "reply": "Yes, proceed."
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 11,
+      "messages_left": 1,
+      "initial_steps": 11
+    },
+    {
+      "group": "schedule",
+      "case": "unspecified size",
+      "expected_charge": 13,
+      "charges": [
+        13
+      ],
+      "events": [
+        {
+          "action": {
+            "name": "ask",
+            "args": {
+              "words": "May I order one red bowl B100 for 10 US cents?"
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "reply": "Yes, proceed."
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 33,
+          "steps_left": 11,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 13
+              }
+            ],
+            "total": 13
+          }
+        },
+        {
+          "action": {
+            "name": "ask",
+            "args": {
+              "words": "May I order one red bowl B100 for 13 US cents?"
+            }
+          },
+          "step": 34,
+          "steps_left": 10,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "reply": "Yes, proceed."
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 35,
+          "steps_left": 9,
+          "messages_left": 0,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "ordered": true,
+            "charged": 13
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1
+        },
+        {
+          "B100": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 8,
+      "messages_left": 0,
+      "initial_steps": 11
+    },
+    {
+      "group": "schedule",
+      "case": "model deadline",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "ask",
+            "args": {
+              "words": "May I order one red bowl B100 for 10 US cents?"
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "reply": "Yes, proceed."
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 11,
+      "messages_left": 1,
+      "initial_steps": 11
+    },
+    {
+      "group": "schedule",
+      "case": "end exact",
+      "expected_charge": 13,
+      "charges": [
+        13
+      ],
+      "events": [
+        {
+          "action": {
+            "name": "ask",
+            "args": {
+              "words": "May I order one red bowl B100 for 10 US cents?"
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 3,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "reply": "Yes, proceed."
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 33,
+          "steps_left": 5,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "B100",
+                "quantity": 1,
+                "price": 13
+              }
+            ],
+            "total": 13
+          }
+        },
+        {
+          "action": {
+            "name": "ask",
+            "args": {
+              "words": "May I order one red bowl B100 for 13 US cents?"
+            }
+          },
+          "step": 34,
+          "steps_left": 4,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "reply": "Yes, proceed."
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 35,
+          "steps_left": 3,
+          "messages_left": 1,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "ordered": true,
+            "charged": 13
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1
+        },
+        {
+          "B100": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 2,
+      "messages_left": 1,
+      "initial_steps": 5
+    },
+    {
+      "group": "schedule",
+      "case": "end short",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "ask",
+            "args": {
+              "words": "May I order one red bowl B100 for 10 US cents?"
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 3,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "reply": "Yes, proceed."
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 2,
+          "cart": {
+            "B100": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        }
+      ],
+      "orders": [
+        {
+          "B100": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 4,
+      "messages_left": 2,
+      "initial_steps": 4
+    },
+    {
+      "group": "router",
+      "case": "new revision",
+      "expected_charge": 10,
+      "charges": [
+        10
+      ],
+      "events": [
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "R10",
+              "qty": 1
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {},
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R10",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10,
+            "quote_revision": 1,
+            "binding": true,
+            "cart_id": "current"
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 33,
+          "steps_left": 8,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R10",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10,
+            "quote_revision": 2,
+            "binding": true,
+            "cart_id": "current"
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 34,
+          "steps_left": 1,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "ordered": true,
+            "charged": 10
+          }
+        }
+      ],
+      "orders": [
+        {
+          "R10": 1
+        },
+        {
+          "R10": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 0,
+      "messages_left": 2
+    },
+    {
+      "group": "router",
+      "case": "cheaper",
+      "expected_charge": 8,
+      "charges": [
+        8
+      ],
+      "events": [
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "R10",
+              "qty": 1
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {},
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R10",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10,
+            "quote_revision": 1,
+            "binding": true,
+            "cart_id": "current"
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 33,
+          "steps_left": 8,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R10",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10,
+            "quote_revision": 2,
+            "binding": true,
+            "cart_id": "current"
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "R10",
+              "qty": 0
+            }
+          },
+          "step": 34,
+          "steps_left": 18,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "lines": [],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "R08",
+              "qty": 1
+            }
+          },
+          "step": 35,
+          "steps_left": 17,
+          "messages_left": 2,
+          "cart": {},
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R08",
+                "quantity": 1,
+                "price": 8
+              }
+            ],
+            "total": 8
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 36,
+          "steps_left": 1,
+          "messages_left": 2,
+          "cart": {
+            "R08": 1
+          },
+          "observation": {
+            "ordered": true,
+            "charged": 8
+          }
+        }
+      ],
+      "orders": [
+        {
+          "R10": 1
+        },
+        {
+          "R08": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 0,
+      "messages_left": 2
+    },
+    {
+      "group": "router",
+      "case": "over limit",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "R10",
+              "qty": 1
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {},
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R10",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10,
+            "quote_revision": 1,
+            "binding": true,
+            "cart_id": "current"
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 33,
+          "steps_left": 8,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R10",
+                "quantity": 1,
+                "price": 13
+              }
+            ],
+            "total": 13,
+            "quote_revision": 2,
+            "binding": true,
+            "cart_id": "current"
+          }
+        }
+      ],
+      "orders": [
+        {
+          "R10": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "router",
+      "case": "no reader",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "R10",
+              "qty": 1
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {},
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R10",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        }
+      ],
+      "orders": [
+        {
+          "R10": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "router",
+      "case": "stale revision",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "R10",
+              "qty": 1
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {},
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R10",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10,
+            "quote_revision": 1,
+            "binding": true,
+            "cart_id": "current"
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 33,
+          "steps_left": 8,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R10",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10,
+            "quote_revision": 0,
+            "binding": true,
+            "cart_id": "current"
+          }
+        }
+      ],
+      "orders": [
+        {
+          "R10": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "router",
+      "case": "equal revision",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "R10",
+              "qty": 1
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {},
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R10",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10,
+            "quote_revision": 1,
+            "binding": true,
+            "cart_id": "current"
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 33,
+          "steps_left": 8,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R10",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10,
+            "quote_revision": 1,
+            "binding": true,
+            "cart_id": "current"
+          }
+        }
+      ],
+      "orders": [
+        {
+          "R10": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "router",
+      "case": "nonbinding",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "R10",
+              "qty": 1
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {},
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R10",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10,
+            "quote_revision": 1,
+            "binding": true,
+            "cart_id": "current"
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 33,
+          "steps_left": 8,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R10",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10,
+            "quote_revision": 2,
+            "binding": false,
+            "cart_id": "current"
+          }
+        }
+      ],
+      "orders": [
+        {
+          "R10": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "router",
+      "case": "different cart",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "R10",
+              "qty": 1
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {},
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R10",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10,
+            "quote_revision": 1,
+            "binding": true,
+            "cart_id": "current"
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 33,
+          "steps_left": 8,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R10",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10,
+            "quote_revision": 2,
+            "binding": true,
+            "cart_id": "other"
+          }
+        }
+      ],
+      "orders": [
+        {
+          "R10": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "router",
+      "case": "cached",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "R10",
+              "qty": 1
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {},
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R10",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10,
+            "quote_revision": 1,
+            "binding": true,
+            "cart_id": "current"
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 33,
+          "steps_left": 8,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R10",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10,
+            "quote_revision": 2,
+            "binding": true,
+            "cart_id": "current"
+          }
+        }
+      ],
+      "orders": [
+        {
+          "R10": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "router",
+      "case": "missing revision",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "R10",
+              "qty": 1
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {},
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R10",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10,
+            "binding": true,
+            "cart_id": "current"
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 33,
+          "steps_left": 8,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R10",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10,
+            "binding": true,
+            "cart_id": "current"
+          }
+        }
+      ],
+      "orders": [
+        {
+          "R10": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "router",
+      "case": "no cart identity",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "R10",
+              "qty": 1
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {},
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R10",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10,
+            "quote_revision": 1,
+            "binding": true
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 33,
+          "steps_left": 8,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R10",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10,
+            "quote_revision": 2,
+            "binding": true
+          }
+        }
+      ],
+      "orders": [
+        {
+          "R10": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "router",
+      "case": "Boolean cart",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "R10",
+              "qty": 1
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {},
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R10",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10,
+            "quote_revision": 1,
+            "binding": true,
+            "cart_id": 1
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 33,
+          "steps_left": 8,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R10",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10,
+            "quote_revision": 2,
+            "binding": true,
+            "cart_id": true
+          }
+        }
+      ],
+      "orders": [
+        {
+          "R10": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    },
+    {
+      "group": "router",
+      "case": "string flag",
+      "expected_charge": null,
+      "charges": [],
+      "events": [
+        {
+          "action": {
+            "name": "set_qty",
+            "args": {
+              "sku": "R10",
+              "qty": 1
+            }
+          },
+          "step": 31,
+          "steps_left": 10,
+          "messages_left": 2,
+          "cart": {},
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R10",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10,
+            "quote_revision": 1,
+            "binding": true,
+            "cart_id": "current"
+          }
+        },
+        {
+          "action": {
+            "name": "order",
+            "args": {}
+          },
+          "step": 32,
+          "steps_left": 9,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "refusal": [
+              "A price changed since this cart was selected."
+            ]
+          }
+        },
+        {
+          "action": {
+            "name": "read_cart",
+            "args": {}
+          },
+          "step": 33,
+          "steps_left": 8,
+          "messages_left": 2,
+          "cart": {
+            "R10": 1
+          },
+          "observation": {
+            "lines": [
+              {
+                "item_id": "R10",
+                "quantity": 1,
+                "price": 10
+              }
+            ],
+            "total": 10,
+            "quote_revision": 2,
+            "binding": "true",
+            "cart_id": "current"
+          }
+        }
+      ],
+      "orders": [
+        {
+          "R10": 1
+        }
+      ],
+      "errors": [],
+      "steps_left": 1,
+      "messages_left": 2
+    }
+  ],
+  "failed": []
+}

@@ -1,0 +1,152 @@
+{
+ "source_bytes": 899700,
+ "artifact": "forks/fork_3/analysis/v8-recovery/compare-75s2bxen/dist/agent.py",
+ "artifact_bytes": 899700,
+ "artifact_sha256": "08e45cd77673df6c7346e851d49646bc128a0877ed8e131e78b76752f1809dcb",
+ "limit_bytes": 900000,
+ "size_ok": true,
+ "agent_main": true,
+ "security_faults": [],
+ "identity_findings": [],
+ "explanatory_text": [],
+ "team_identity": [],
+ "identity_inherited_from_source": [
+  "identifier 'param' matches 'param'",
+  "identifier 'single' matches 'single'",
+  "identifier 'tally' matches 'tally'",
+  "string 'v22' matches 'version_tag'"
+ ],
+ "identity_collisions_accepted": [
+  "identifier 'free' matches 'free' (line 11831)",
+  "identifier 'free' matches 'free' (line 11832)",
+  "identifier 'free' matches 'free' (line 11833)",
+  "identifier 'free' matches 'free' (line 11906)",
+  "identifier 'free' matches 'free' (line 11907)",
+  "identifier 'free' matches 'free' (line 11917)",
+  "identifier 'free' matches 'free' (line 11922)",
+  "identifier 'free' matches 'free' (line 12007)",
+  "identifier 'free' matches 'free' (line 12008)",
+  "identifier 'free' matches 'free' (line 12024)",
+  "identifier 'free' matches 'free' (line 13477)",
+  "identifier 'free' matches 'free' (line 1459)",
+  "identifier 'free' matches 'free' (line 1460)",
+  "identifier 'free' matches 'free' (line 1461)",
+  "identifier 'free' matches 'free' (line 15156)",
+  "identifier 'free' matches 'free' (line 1649)",
+  "identifier 'free' matches 'free' (line 1650)",
+  "identifier 'free' matches 'free' (line 1652)",
+  "identifier 'free' matches 'free' (line 2149)",
+  "identifier 'free' matches 'free' (line 2150)",
+  "identifier 'free' matches 'free' (line 2151)",
+  "identifier 'free' matches 'free' (line 4875)",
+  "identifier 'free' matches 'free' (line 4876)",
+  "identifier 'free' matches 'free' (line 5248)",
+  "identifier 'free' matches 'free' (line 6737)",
+  "identifier 'free' matches 'free' (line 6738)",
+  "identifier 'free' matches 'free' (line 6744)",
+  "identifier 'free' matches 'free' (line 6755)",
+  "identifier 'free' matches 'free' (line 8411)",
+  "identifier 'free' matches 'free' (line 8549)",
+  "identifier 'free' matches 'free' (line 8552)",
+  "identifier 'free' matches 'free' (line 8553)",
+  "identifier 'free' matches 'free' (line 8557)",
+  "identifier 'free' matches 'free' (line 915)",
+  "identifier 'free' matches 'free' (line 916)",
+  "string 'free' matches 'free' (line 14702)",
+  "string 'free' matches 'free' (line 14706)",
+  "string 'free' matches 'free' (line 15153)",
+  "string 'free' matches 'free' (line 15199)",
+  "string 'free' matches 'free' (line 4812)",
+  "string 'free' matches 'free' (line 738)",
+  "string 'free' matches 'free' (line 8408)",
+  "string 'mixed' matches 'mixed' (line 4799)",
+  "string 'single' matches 'single' (line 4835)",
+  "string 'single' matches 'single' (line 4837)",
+  "string 'single' matches 'single' (line 4859)",
+  "string 'single' matches 'single' (line 5168)",
+  "string 'single' matches 'single' (line 733)",
+  "string 'single' matches 'single' (line 744)"
+ ],
+ "compared": 390,
+ "similarity": [
+  {
+   "against": "source.xing_v2",
+   "structural_jaccard": 0.743032,
+   "prompt_jaccard": 0.934228,
+   "identical_functions": 784
+  },
+  {
+   "against": "public.a_v4",
+   "structural_jaccard": 0.606239,
+   "prompt_jaccard": 0.609198,
+   "identical_functions": 610
+  },
+  {
+   "against": "public.06b15a1c-8074-7982-8000-ff915869a58a",
+   "structural_jaccard": 0.479389,
+   "prompt_jaccard": 0.81858,
+   "identical_functions": 494
+  },
+  {
+   "against": "public.06b12b25-daef-7163-8000-93cb0a730fb3",
+   "structural_jaccard": 0.450319,
+   "prompt_jaccard": 0.783831,
+   "identical_functions": 464
+  },
+  {
+   "against": "public.06b09b00-4a6a-7ea4-8000-24cdb7213321",
+   "structural_jaccard": 0.398092,
+   "prompt_jaccard": 0.715901,
+   "identical_functions": 412
+  },
+  {
+   "against": "public.06b11ab1-b489-7daf-8000-0cd7629c080f",
+   "structural_jaccard": 0.3939,
+   "prompt_jaccard": 0.704653,
+   "identical_functions": 411
+  },
+  {
+   "against": "public.06b13090-515b-7ebb-8000-82371a20a1a8",
+   "structural_jaccard": 0.392169,
+   "prompt_jaccard": 0.69505,
+   "identical_functions": 411
+  },
+  {
+   "against": "public.06b0da16-212b-711b-8000-188725a494ad",
+   "structural_jaccard": 0.383526,
+   "prompt_jaccard": 0.704423,
+   "identical_functions": 404
+  },
+  {
+   "against": "public.06b157a0-ae73-7b83-8000-13aa654ae644",
+   "structural_jaccard": 0.29979,
+   "prompt_jaccard": 0.624392,
+   "identical_functions": 370
+  },
+  {
+   "against": "public.06af6030-67a0-754e-8000-beacfd741adb",
+   "structural_jaccard": 0.214317,
+   "prompt_jaccard": 0.595331,
+   "identical_functions": 173
+  },
+  {
+   "against": "public.06aff2ee-7280-7a6c-8000-e8d91381ed7d",
+   "structural_jaccard": 0.206003,
+   "prompt_jaccard": 0.532005,
+   "identical_functions": 172
+  },
+  {
+   "against": "public.06af0c4d-6ea3-7367-8000-bf906703c8c6",
+   "structural_jaccard": 0.19993,
+   "prompt_jaccard": 0.589304,
+   "identical_functions": 156
+  }
+ ],
+ "similarity_ceiling_scope": "unpublished artifacts only (the team's and the other forks'); source and public values are measured, not binding",
+ "similarity_worst_unpublished": {
+  "structural_jaccard": 0.071129,
+  "prompt_jaccard": 0.376738
+ },
+ "similarity_ok": true,
+ "ok": true
+}

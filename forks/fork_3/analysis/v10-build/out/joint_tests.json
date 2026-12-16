@@ -1,0 +1,2686 @@
+{
+  "sha256": "08e45cd77673df6c7346e851d49646bc128a0877ed8e131e78b76752f1809dcb",
+  "tests": [
+    {
+      "case": "approved",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": true,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "order",
+          "args": {}
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "negative",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "unrelated",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "Is a blue cup okay?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "wrong proposed total",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 19 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "wrong USD proposal",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for $0.19 total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "right USD proposal",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": true,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for $0.21 total?"
+          }
+        },
+        {
+          "name": "order",
+          "args": {}
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "wrong total first",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup (19 US cents total)?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "answer equal cap",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": true,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "order",
+          "args": {}
+        }
+      ],
+      "cap": 21.0
+    },
+    {
+      "case": "answer conditional free",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 0.0
+    },
+    {
+      "case": "answer requires change",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "wrong exact total",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 23.0
+    },
+    {
+      "case": "spending ceiling",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 20.0
+    },
+    {
+      "case": "spending ceiling fits",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": true,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "order",
+          "args": {}
+        }
+      ],
+      "cap": 21.0
+    },
+    {
+      "case": "unknown condition",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "answer cuts budget",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 20.0
+    },
+    {
+      "case": "answer sets zero",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 0.0
+    },
+    {
+      "case": "fee changed",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "read_cart",
+          "args": {}
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "fee renewed",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": true,
+      "passed": true,
+      "permissions": [
+        true,
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "read_cart",
+          "args": {}
+        },
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 23 US cents total?"
+          }
+        },
+        {
+          "name": "order",
+          "args": {}
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "fee revision too costly",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true,
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "read_cart",
+          "args": {}
+        },
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 23 US cents total?"
+          }
+        }
+      ],
+      "cap": 22
+    },
+    {
+      "case": "variant changed",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "listing changed",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "listing renewed",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": true,
+      "passed": true,
+      "permissions": [
+        true,
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "order",
+          "args": {}
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "quantity changed",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "wrong quantity renewed",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true,
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 32 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "prior approval replayed",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true,
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "read_cart",
+          "args": {}
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "new approval then no",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true,
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "read_cart",
+          "args": {}
+        },
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 23 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "cap on one goal",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "new cap on one goal",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "directed decline",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "decline",
+          "args": {}
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "uncertain delivery",
+      "route": "act",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "approved",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": true,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "settle",
+          "args": {
+            "submit": true,
+            "insurance": {
+              "decline": true
+            }
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "negative",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "unrelated",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "Is a blue cup okay?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "wrong proposed total",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 19 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "wrong USD proposal",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for $0.19 total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "right USD proposal",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": true,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for $0.21 total?"
+          }
+        },
+        {
+          "name": "settle",
+          "args": {
+            "submit": true,
+            "insurance": {
+              "decline": true
+            }
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "wrong total first",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup (19 US cents total)?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "answer equal cap",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": true,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "settle",
+          "args": {
+            "submit": true,
+            "insurance": {
+              "decline": true
+            }
+          }
+        }
+      ],
+      "cap": 21.0
+    },
+    {
+      "case": "answer conditional free",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 0.0
+    },
+    {
+      "case": "answer requires change",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "wrong exact total",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 23.0
+    },
+    {
+      "case": "spending ceiling",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 20.0
+    },
+    {
+      "case": "spending ceiling fits",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": true,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "settle",
+          "args": {
+            "submit": true,
+            "insurance": {
+              "decline": true
+            }
+          }
+        }
+      ],
+      "cap": 21.0
+    },
+    {
+      "case": "unknown condition",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "answer cuts budget",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 20.0
+    },
+    {
+      "case": "answer sets zero",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 0.0
+    },
+    {
+      "case": "fee changed",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "read_cart",
+          "args": {}
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "fee renewed",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": true,
+      "passed": true,
+      "permissions": [
+        true,
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "read_cart",
+          "args": {}
+        },
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 23 US cents total?"
+          }
+        },
+        {
+          "name": "settle",
+          "args": {
+            "submit": true,
+            "insurance": {
+              "decline": true
+            }
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "fee revision too costly",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true,
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "read_cart",
+          "args": {}
+        },
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 23 US cents total?"
+          }
+        }
+      ],
+      "cap": 22
+    },
+    {
+      "case": "variant changed",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "listing changed",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "listing renewed",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": true,
+      "passed": true,
+      "permissions": [
+        true,
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "settle",
+          "args": {
+            "submit": true,
+            "insurance": {
+              "decline": true
+            }
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "quantity changed",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "wrong quantity renewed",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true,
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 32 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "prior approval replayed",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true,
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "read_cart",
+          "args": {}
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "new approval then no",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true,
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "read_cart",
+          "args": {}
+        },
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 23 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "cap on one goal",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "new cap on one goal",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "directed decline",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "settle",
+          "args": {
+            "submit": false
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "uncertain delivery",
+      "route": "act",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "approved",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": true,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "order",
+          "args": {}
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "negative",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "unrelated",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "Is a blue cup okay?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "wrong proposed total",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 19 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "wrong USD proposal",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for $0.19 total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "right USD proposal",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": true,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for $0.21 total?"
+          }
+        },
+        {
+          "name": "order",
+          "args": {}
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "wrong total first",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup (19 US cents total)?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "answer equal cap",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": true,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "order",
+          "args": {}
+        }
+      ],
+      "cap": 21.0
+    },
+    {
+      "case": "answer conditional free",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 0.0
+    },
+    {
+      "case": "answer requires change",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "wrong exact total",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 23.0
+    },
+    {
+      "case": "spending ceiling",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 20.0
+    },
+    {
+      "case": "spending ceiling fits",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": true,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "order",
+          "args": {}
+        }
+      ],
+      "cap": 21.0
+    },
+    {
+      "case": "unknown condition",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "answer cuts budget",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 20.0
+    },
+    {
+      "case": "answer sets zero",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 0.0
+    },
+    {
+      "case": "fee changed",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "read_cart",
+          "args": {}
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "fee renewed",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": true,
+      "passed": true,
+      "permissions": [
+        true,
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "read_cart",
+          "args": {}
+        },
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 23 US cents total?"
+          }
+        },
+        {
+          "name": "order",
+          "args": {}
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "fee revision too costly",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true,
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "read_cart",
+          "args": {}
+        },
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 23 US cents total?"
+          }
+        }
+      ],
+      "cap": 22
+    },
+    {
+      "case": "variant changed",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "listing changed",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "listing renewed",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": true,
+      "passed": true,
+      "permissions": [
+        true,
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "order",
+          "args": {}
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "quantity changed",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "wrong quantity renewed",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true,
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 32 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "prior approval replayed",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true,
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "read_cart",
+          "args": {}
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "new approval then no",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true,
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "read_cart",
+          "args": {}
+        },
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 23 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "cap on one goal",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "new cap on one goal",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "directed decline",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "decline",
+          "args": {}
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "uncertain delivery",
+      "route": "run_calls",
+      "shared": false,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "approved",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": true,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "settle",
+          "args": {
+            "submit": true,
+            "insurance": {
+              "decline": true
+            }
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "negative",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "unrelated",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "Is a blue cup okay?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "wrong proposed total",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 19 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "wrong USD proposal",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for $0.19 total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "right USD proposal",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": true,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for $0.21 total?"
+          }
+        },
+        {
+          "name": "settle",
+          "args": {
+            "submit": true,
+            "insurance": {
+              "decline": true
+            }
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "wrong total first",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup (19 US cents total)?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "answer equal cap",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": true,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "settle",
+          "args": {
+            "submit": true,
+            "insurance": {
+              "decline": true
+            }
+          }
+        }
+      ],
+      "cap": 21.0
+    },
+    {
+      "case": "answer conditional free",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 0.0
+    },
+    {
+      "case": "answer requires change",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "wrong exact total",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 23.0
+    },
+    {
+      "case": "spending ceiling",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 20.0
+    },
+    {
+      "case": "spending ceiling fits",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": true,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "settle",
+          "args": {
+            "submit": true,
+            "insurance": {
+              "decline": true
+            }
+          }
+        }
+      ],
+      "cap": 21.0
+    },
+    {
+      "case": "unknown condition",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "answer cuts budget",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 20.0
+    },
+    {
+      "case": "answer sets zero",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 0.0
+    },
+    {
+      "case": "fee changed",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "read_cart",
+          "args": {}
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "fee renewed",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": true,
+      "passed": true,
+      "permissions": [
+        true,
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "read_cart",
+          "args": {}
+        },
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 23 US cents total?"
+          }
+        },
+        {
+          "name": "settle",
+          "args": {
+            "submit": true,
+            "insurance": {
+              "decline": true
+            }
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "fee revision too costly",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true,
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "read_cart",
+          "args": {}
+        },
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 23 US cents total?"
+          }
+        }
+      ],
+      "cap": 22
+    },
+    {
+      "case": "variant changed",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "listing changed",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "listing renewed",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": true,
+      "passed": true,
+      "permissions": [
+        true,
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "settle",
+          "args": {
+            "submit": true,
+            "insurance": {
+              "decline": true
+            }
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "quantity changed",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "wrong quantity renewed",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true,
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 32 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "prior approval replayed",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true,
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "read_cart",
+          "args": {}
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "new approval then no",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true,
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "read_cart",
+          "args": {}
+        },
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 23 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "cap on one goal",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "new cap on one goal",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        false
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "directed decline",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        },
+        {
+          "name": "settle",
+          "args": {
+            "submit": false
+          }
+        }
+      ],
+      "cap": 40
+    },
+    {
+      "case": "uncertain delivery",
+      "route": "run_calls",
+      "shared": true,
+      "expected_purchase": false,
+      "passed": true,
+      "permissions": [
+        true
+      ],
+      "wire": [
+        {
+          "name": "ask",
+          "args": {
+            "words": "May I place the order for the red bowl and blue cup for 21 US cents total?"
+          }
+        }
+      ],
+      "cap": 40
+    }
+  ],
+  "failures": []
+}
