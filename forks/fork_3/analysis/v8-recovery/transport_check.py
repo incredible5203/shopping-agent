@@ -39,6 +39,7 @@ CASES = {
     'nonterminal success': ('success only',) * 4,
     'unexplained error': ('generic error',) * 4,
     'refusal over nested success': ('refused', 'ok'),
+    'empty cart rejected': ('empty cart', 'ok'),
     'invalid arguments consumed step': ('invalid', 'ok'),
     'final refusal at step limit': ('exhaustion',),
     'exception fallback': ('exception',) * 4,
@@ -132,6 +133,8 @@ class Script:
             data.update(finished=False)
         elif token == 'generic error':
             data.update(finished=False, observation={'error': 'internal error'})
+        elif token == 'empty cart':
+            data.update(finished=False, observation={'issue': 'nothing selected'})
         elif token == 'invalid':
             data.update(finished=False, observation={'error': 'invalid_arguments', 'detail': '$: invalid field'})
         elif token == 'ask':
@@ -193,7 +196,7 @@ def delivery(f, label, script):
             m.Cairn = original
     else:
         s.act(operation, {})
-    if script and script[0] in ('refused', 'plain refusal', 'invalid'):
+    if script and script[0] in ('refused', 'plain refusal', 'invalid', 'empty cart'):
         s.act('decline', {})
     count = len(log.calls)
     if label not in ('expired at entry', 'no step at entry'):
@@ -221,7 +224,7 @@ def delivery(f, label, script):
     check(all(0 < r['timeout'] <= r['seconds_left'] and r['client_attempts'] == 1 for r in log.calls),
           'unbounded inner retry or timeout exceeds deadline')
     for i, row in enumerate(log.calls):
-        next_action = i == 1 and script and script[0] in ('refused', 'plain refusal', 'invalid')
+        next_action = i == 1 and script and script[0] in ('refused', 'plain refusal', 'invalid', 'empty cart')
         body = dict(s.binding, step=32 if next_action else 31,
                     action=dict(name='decline' if next_action else operation, args={}))
         check(row['body'] == body, 'envelope or step changed')

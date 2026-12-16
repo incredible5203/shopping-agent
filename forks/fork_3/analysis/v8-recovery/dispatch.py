@@ -44,7 +44,10 @@ def patch(src):
             data = _store_call(self, _env, name, args)
             if data is not None:
                 if ordering and not self.finished:
-                    self.record_refusal(data['observation'])''')
+                    if data['observation'] == {'issue': 'nothing selected'}:
+                        self.order_hold = _cart_sig(self)
+                    elif 'error' not in data['observation'] or data['observation'].get('refusal'):
+                        self.record_refusal(data['observation'])''')
     edit('if self.left() >= 2 and self.unread_lines() and', 'if self.left() >= 9 and not self.incidents and self.unread_lines() and')
     edit('                    reread = self.reread_offers()', "                    reread = self.reread_offers() if self.left() >= 9 and not self.incidents else ''")
     return src

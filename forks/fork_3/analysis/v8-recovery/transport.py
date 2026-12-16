@@ -49,7 +49,7 @@ def patch(src: str) -> str:
                 break
             reasons = seen.get('refusal')
             refused = isinstance(reasons, list) and reasons and all(isinstance(r, str) and r.strip() for r in reasons)
-            rejected = seen.get('error') in ('invalid_arguments', 'unknown_tool', 'tool_budget_exceeded')
+            rejected = seen == {'issue': 'nothing selected'} or seen.get('error') in ('invalid_arguments', 'unknown_tool', 'tool_budget_exceeded')
             if not (refused or rejected or seen.get('status') == 'refused'):
                 break
         obj.delivery = None
@@ -68,7 +68,7 @@ class Cairn:''')
         before = body[body.index('        payload = dict(self.binding)'):body.index("                if name != self.roles.get('ask'):")]
         if client == '_env':
             leading = before[before.index('        rest = '):before.index('        for _ in range(4):')]
-            condition = "name not in (self.roles.get('buy'), self.roles.get('refuse')) or self.is_buy(name, args) or self.is_refuse(name, args)"
+            condition = "name not in (self.roles.get('buy'), self.roles.get('refuse')) or self.ending(name, args)"
         else:
             leading = '        self.pace()\n'
             condition = "name not in (self.roles.get('buy'), self.roles.get('refuse'), self.roles.get('cart'))"
@@ -83,26 +83,33 @@ class Cairn:''')
     # A model's reversed fixed arguments must not turn a purchase into a decline.
     start = src.index('    def is_buy(self, name:')
     end = src.index('    def offered(', start)
-    swap(src[start:end], '''    def ending_args(self, role):
+    swap(src[start:end], '''    def ending_args(self, role, mode_only=False):
+        fixed = dict(self.brief.get(role + '_args') or {})
         name = self.roles.get('buy')
         if not name or name != self.roles.get('refuse'):
-            return dict(self.brief.get(role + '_args') or {})
+            return fixed
 
         def modes(schema):
+            props = schema.get('properties') or {}
             out = {}
-            for key, prop in schema.get('properties', {}).items():
+            for key, prop in props.items():
                 if not isinstance(prop, dict):
                     continue
-                yes = [x for x in prop.get('enum', []) if _words(x) in ('buy', 'purchase', 'checkout', 'place order', 'order', 'commit')]
-                no = [x for x in prop.get('enum', []) if _words(x) in ('decline', 'no order', 'end without buying', 'refuse', 'cancel', 'no purchase')]
+                purchase = _words(key) in ('buy', 'purchase', 'checkout', 'check out', 'place order', 'submit order')
+                yes = [x for x in prop.get('enum', []) if _words(x) in ('buy', 'purchase', 'checkout', 'check out', 'place order', 'submit order', 'submit purchase', 'order', 'commit') or purchase and _words(x) == 'yes']
+                no = [x for x in prop.get('enum', []) if _words(x) in ('decline', 'no order', 'end without buying', 'refuse', 'cancel', 'no purchase', 'no buy', 'stand down', 'pass') or purchase and _words(x) == 'no']
                 if len(yes) == len(no) == 1:
                     out[key] = (yes if role == 'buy' else no)[0]
-                elif prop.get('type') == 'boolean' and _words(key) in ('buy', 'purchase', 'checkout', 'place order'):
+                elif prop.get('type') == 'boolean' and purchase:
                     out[key] = role == 'buy'
                 elif nested := modes(prop):
                     out[key] = nested
             return out
 
+        if not mode_only:
+            for args in (fixed, self.brief.get('refuse_args' if role == 'buy' else 'buy_args')):
+                if args and self.ending(name, args) == role:
+                    return dict(args)
         return modes(self.schemas.get(name, {}))
 
     def ending(self, name, args):
@@ -112,7 +119,7 @@ class Cairn:''')
         def matches(fixed, actual):
             return isinstance(actual, dict) and all(k in actual and (matches(v, actual[k]) if isinstance(v, dict)
                    else type(v) is type(actual[k]) and v == actual[k]) for k, v in fixed.items())
-        roles = [role for role in ('buy', 'refuse') if (fixed := self.ending_args(role)) and matches(fixed, args)]
+        roles = [role for role in ('buy', 'refuse') if (fixed := self.ending_args(role, True)) and matches(fixed, args)]
         return roles[0] if len(roles) == 1 else None
 
     def is_buy(self, name, args):
