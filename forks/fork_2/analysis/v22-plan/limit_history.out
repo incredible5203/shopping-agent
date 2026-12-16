@@ -1,0 +1,13 @@
+forks/fork_2/agent_v21.py sha256=68b816451ce4161d27cac5efa0591e669c15eb4d371e5bea4b997fc4ad45dd08
+Synthetic cases. Original total budget 2000. One line held at 1500.
+Reader state only, no checkout. Each named case starts fresh.
+dimension | The shelf must be at least 1200 mm wide. | ground=limit, stated_limit=1200.0, over_stated_limit=True
+relaxation | My new budget is 1200 in total. | ground=limit, stated_limit=1200.0, over_stated_limit=True
+relaxation | My new budget is now 1600 in total. | ground=budget up, stated_limit=1200.0, over_stated_limit=True
+within new cap | My new budget is 1600 in total. | ground=budget up, stated_limit=None, over_stated_limit=False
+old and new | My new budget is 1200 in total. The previous limit was 2000. | ground=budget up, stated_limit=None, over_stated_limit=False
+Store outcomes. The first checkout states a new total limit of 1200. The store accepts retries.
+forced ending, replacement 1200 | stated_limit=1200.0, holds=0, bought, paid=1200 | ['checkout 1500 refused (budget)', 'p-c00009=1', 'p-c00001=0', 'checkout 1200']
+forced ending, replacement 1300 | stated_limit=1200.0, holds=0, declined, paid=0 | ['checkout 1500 refused (budget)', 'end_without_buying']
+loop with 2 actions | stated_limit=1200.0, holds=0, bought, paid=1500 | ['checkout 1500 refused (budget)', 'checkout 1500']
+loop with 35 actions | stated_limit=1200.0, holds=2, bought, paid=1500 | ['open_item', 'cart_show', 'checkout 1500 refused (budget)', 'open_item', 'checkout 1500']

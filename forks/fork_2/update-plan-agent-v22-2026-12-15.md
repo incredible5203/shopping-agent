@@ -1,14 +1,13 @@
 # fork_2 update plan: agent v22 (draft, December 15, 2026)
 
-Anthony's builder session. **Status: draft, reviewed; a revision follows the user's decision on its scope.** Nothing
-is built, and no paid step runs before the user's word.
+**Superseded by the [December 16 revision](update-plan-agent-v22-2026-12-16.md).** The user chose follow-up
+questions and the smaller checkout fixes, and set D-F2-1 to $55. This page preserves the reviewed proposal.
 - **Reviewed** by Kevin's Codex session (`0a38c74ca`) and Wesley's session (`00a152fd7`). Both accept the diagnosis
   and the principles, and both asked for phase R first.
 - **The user's decisions, in Wesley's session** (December 15, about 18:27 UTC; translated):
   - "I approve running phase R first." Phase R ran before phase I ([results](../../notes/fork2-v22-phase-r-wesley-2026-12-15/phase-r-results.md),
     `3d40ba448`).
-  - "I also approve raising the paid spend limit." This is decision 7.7. No figure was named. The builder proposes
-    $55, to be confirmed with the revised plan's paid phases.
+  - "I also approve raising the paid spend limit." This is decision 7.7. The user set the amount at $55 on December 16.
 - **Since then:** the analyses of declines (`b4b60504f`) and failed orders after hearing (`e1fae0683`).
 - **The builder's [assessment of the reviews](../../notes/review-fork2-v22-plan-wesley-2026-12-15/assessment-anthony.md).**
   It proposes rewriting v22 around the hearing gap (question allocation after a pacing reply), with a small
@@ -353,12 +352,12 @@ The alternative is in section 7.
 
 | Item | Proposal |
 |---|---|
-| **7.1** This draft: instruments first (I), then the analyses (R) and the fixtures (X), then the build | Superseded for phase R, which ran first. Remaining scope open. |
+| **7.1** This draft: instruments first (I), then the analyses (R) and the fixtures (X), then the build | Superseded for phase R, which ran first. See the December 16 revision for the selected scope. |
 | **7.2** The base | **v21's bytes** (section 3). The alternative is **v18's bytes with P, W and M only**: smaller, but it reopens the v19 and v20 witnesses and drops v21's defences |
 | **7.3** A's principle at the one purchase check | **Proposed: "never order over a known cap".** A found cart over a known cap is repaired if a proven repair fits the steps left, and declined otherwise. **Why:** an order over the request's budget cannot pass, and a decline passes the tasks no valid basket can meet. **A known cap:** the request's budget, or a stated limit read by R′ with no conflicting reading. **The alternative,** v21's "never decline the found cart", orders over the cap (Codex 4's permissive A3 case) |
 | **7.4** The readers' principles (section 0: no template fitting; hard state only from the store's evidence) | proposed |
 | **7.5** The shared replica: `checkout_events_mixed`, a new opt-in name, with the notice to the fork_3 session | proposed |
 | **7.6** R7 (where passes are lost): free, before the fixtures | Approved and completed with R8 in `3d40ba448`. |
-| **7.7** P1, P2 and the spend line | The user approved a higher ceiling. The amount ($55 proposed) and both paid phases still need decisions. |
+| **7.7** P1, P2 and the spend line | The user approved $55 cumulative on December 16. Both paid phases still need separate approval. |
 | **7.8** Who carries out phase I and the build | the user decides (this session proposes itself, as for v21) |
 | **7.9** The submission of any version | Kevin, as the fork's author, and the user |
