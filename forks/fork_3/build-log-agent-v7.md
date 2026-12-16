@@ -419,3 +419,23 @@ The [final gate](dist/gate-v7.json) completed 390 comparisons and passed. We ver
 SHA-256 is `82d06256d5db31485807147eb9c9da1d1a682fd5d31a4d1799a1673ccb8fc61a`.
 The scope B verifier gave the same result before and after the freeze. This is a local version record.
 An upload remains on hold.
+
+### Frozen artifact checks
+
+The [source comparison](analysis/v7-build/out/scope-b/source_similarity_v7.out) against XING v2 found
+769 reachable functions, 38 with changed logic and 20 added. All 58 substantive changes were reachable.
+The reachable structural Jaccard was 0.8897.
+
+The [raw team check](analysis/v7-build/out/scope-b/team_check_v7.json) compared 56 versions without a
+row error. It returns `ok: false` because it counts inherited code and prompts. Its maximum structural
+Jaccard was 0.079076. Under the [public inheritance check](analysis/v7-build/out/scope-b/team_overlap_public.out),
+no shared normalized function or long prompt paragraph remained outside the public archive. The
+[additional check](analysis/v7-build/out/scope-b/team_overlap_extra.out) found the same for the working
+forks and the separate fork_2 preparation file. Binding check 2 passed.
+
+The [recorded ridge history](analysis/v7-build/out/scope-b/ridge_metrics_b.json) uses the hashes in
+the [local checker](analysis/v7-build/checks/ridge_metrics_b.py). Across the two M0 and two X0 versions
+on the other hotkeys, reachable structural Jaccard ranged from 0.0085 to 0.0110. The prompt Jaccard,
+identical normalized function count and shared long prompt count were zero for all four.
+This is a historical comparison. No live wallet inventory, registration, provider, cooldown or
+`can_submit` check is claimed. The existing line is `me` on `ridge/hot1`. The user controls the upload.
