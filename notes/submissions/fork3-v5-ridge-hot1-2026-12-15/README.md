@@ -1,7 +1,12 @@
 # fork_3 v5 on ridge/hot1 · Eliminated in race 55
 
 **December 16, 2026.** [me v2 scored 0.2389 in race 55](../../../forks/fork_3/analysis/race55/results-race55.md)
-and was eliminated. The submission and qualifying history follows.
+and was eliminated. The [race 55 readout](../../../forks/fork_3/analysis/race55/readout-race55-v5.md)
+records 43/180 passes, two below the substitute control. No validator budget stop, order after a
+refused write or standing refusal was observed. R13a had no multi-line opportunity. V5 declined 14
+of 28 inferred long tasks and passed 4 of 14 runs with a checkout refusal. No race stop rule fired.
+
+The submission and qualifying history follows.
 
 ## The submission (recorded at 11:52 UTC)
 

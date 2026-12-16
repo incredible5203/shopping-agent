@@ -20,6 +20,9 @@ over; P-D and P-E are next. No version is complete, so there is no version file.
   races. `sasu_v8` was rank 8 in race 48 and rank 1 in race 49.
 
 **December 16, 2026.** [v18 was eliminated in race 55](../fork_3/analysis/race55/results-race55.md).
+The [public readout](../fork_3/analysis/race55/readout-race55-v5.md) confirms 42 passes in 180 runs,
+zero validator budget stops and zero orders after a refused cart write. Its three-agent dialogue
+sample has a different denominator from the v22 planning evidence.
 The [v22 plan](update-plan-agent-v22-2026-12-16.md) starts from frozen v21.
 
 ## Unpublished code: a `sasu_v8` copy (not used)

@@ -1,0 +1,42 @@
+Race 55 scope B SHA-256 82d06256d5db31485807147eb9c9da1d1a682fd5d31a4d1799a1673ccb8fc61a
+me v2 is fork_3 v5. Scope B classifications are inferred offline.
+R16 excluded truncated sasu_v8 order d934ef9c-7fdc-4e9d-96af-52d340c5e534 (201 steps, 200 visible). No checkout visible. Keep R13 on the observed portion.
+All selected agents 3 checkout runs 441 with refusal list 38 total refused calls 38 first call refused 38 other non-accepted checkout replies 2
+Grounds by message {'budget down': 13, 'other': 14, 'stock': 6, 'drop': 1, 'budget up': 5}
+R16 first refusal per run. Per-ground rows overlap on compound refusals. Ordered includes failures.
+Fields are runs, retry, accepted, changed cart at acceptance, ordered, passed.
+ALL checkout runs 441 refusal outcomes 38 35 35 14 35 15
+  budget down 13 13 13 1 13 6
+  budget up 5 2 2 1 2 0
+  drop 1 1 1 0 1 0
+  other 14 14 14 7 14 3
+  stock 6 6 6 6 6 6
+   explicit unavailable lines in later observations, runs 0 repurchased, runs 0
+  exact combinations {'budget down': 12, 'other': 13, 'stock': 6, 'drop': 1, 'budget up': 5, 'budget down + other': 1}
+me checkout runs 138 refusal outcomes 14 14 14 5 14 4
+  budget down 5 5 5 0 5 2
+  budget up 1 1 1 1 1 0
+  drop 1 1 1 0 1 0
+  other 5 5 5 2 5 0
+  stock 2 2 2 2 2 2
+   explicit unavailable lines in later observations, runs 0 repurchased, runs 0
+  exact combinations {'budget down': 5, 'other': 5, 'stock': 2, 'drop': 1, 'budget up': 1}
+train checkout runs 146 refusal outcomes 10 8 8 4 8 5
+  budget down 3 3 3 0 3 2
+  budget up 2 0 0 0 0 0
+  other 3 3 3 2 3 1
+  stock 2 2 2 2 2 2
+   explicit unavailable lines in later observations, runs 0 repurchased, runs 0
+  exact combinations {'budget down': 3, 'stock': 2, 'other': 3, 'budget up': 2}
+sasu_v8 checkout runs 157 refusal outcomes 14 13 13 5 13 6
+  budget down 5 5 5 1 5 2
+  budget up 2 1 1 0 1 0
+  other 6 6 6 3 6 2
+  stock 2 2 2 2 2 2
+   explicit unavailable lines in later observations, runs 0 repurchased, runs 0
+  exact combinations {'budget down': 4, 'stock': 2, 'other': 5, 'budget up': 2, 'budget down + other': 1}
+R13a me triggered runs 0 held declines 0 triggering writes 0 scope B verdicts {} uncovered 0 (no opportunity)
+R13a train triggered runs 0 held declines 0 triggering writes 0 scope B verdicts {} uncovered 0 (no opportunity)
+R13a sasu_v8 triggered runs 0 held declines 0 triggering writes 0 scope B verdicts {} uncovered 0 (no opportunity)
+Words are classified by the registered R3 reader. Verify distinct messages in messages.tsv, including ambiguous calls and compound events.
+Requests are hidden, so compliance with a request budget cannot be inferred. No reread gives no stock evidence.

@@ -1,0 +1,233 @@
+{
+ "derived": {
+  "ItemRead": "open",
+  "ListingsSeek": "search",
+  "ListingsWeigh": "compare",
+  "RangeBrowse": "search",
+  "SelectionStash": "cart",
+  "browse_range": "search",
+  "buyNow": "buy",
+  "checkout_selection": "buy",
+  "inspectDetails": "open",
+  "lineUpOptions": "compare",
+  "message_user": "ask",
+  "myItemsSummary": "cart_view",
+  "open_offer": "open",
+  "query_items": "search",
+  "sayUser": "ask",
+  "seekListings": "search",
+  "setSelection": "cart",
+  "stand_down": "refuse",
+  "stash_selection": "cart",
+  "technicalData": "open",
+  "weigh_options": "compare"
+ },
+ "derived_mode": {
+  "Close": [
+   "Kind",
+   {
+    "no_order": "refuse",
+    "order": "buy"
+   }
+  ]
+ },
+ "edits": {
+  "SelectionStash": [
+   [
+    "ChosenId",
+    "Pieces",
+    "LineDo",
+    {
+     "add": "add",
+     "minus": "take"
+    }
+   ],
+   {
+    "add": "sum",
+    "take": "units"
+   }
+  ]
+ },
+ "relabel": {
+  "ItemsBag": "cart_view",
+  "SelectionStash": "cart",
+  "myItemsSummary": "cart_view",
+  "stash_selection": "open"
+ },
+ "success_added": [],
+ "views": {
+  "ItemsBag": [
+   [
+    "current_selection"
+   ],
+   "item_units"
+  ]
+ },
+ "worlds": {
+  "w-3efe9e38bcbd": {
+   "edit": "SelectionStash",
+   "engine_roles": {
+    "Close": "buy",
+    "ItemRead": "open",
+    "ItemsBag": "cart_view",
+    "ListingsSeek": "search",
+    "ListingsWeigh": "compare",
+    "RangeBrowse": "search",
+    "SelectionStash": "cart",
+    "UserAsk": "ask"
+   },
+   "meaning": {
+    "add": "sum",
+    "take": "units"
+   },
+   "share": 1.0,
+   "status": "validated",
+   "trials": [
+    [
+     1.0,
+     202,
+     [
+      "ItemsBag",
+      "item_units"
+     ],
+     "SelectionStash",
+     {
+      "add": "sum",
+      "take": "units"
+     }
+    ],
+    [
+     1.0,
+     202,
+     [
+      "ItemsBag",
+      "item_units"
+     ],
+     "SelectionStash",
+     {
+      "add": "sum",
+      "take": "line"
+     }
+    ],
+    [
+     1.0,
+     202,
+     [
+      "ItemsBag",
+      "item_units"
+     ],
+     "engine",
+     null
+    ],
+    [
+     0.995,
+     202,
+     [
+      "ItemsBag",
+      "item_units"
+     ],
+     "SelectionStash",
+     {
+      "add": "set",
+      "take": "units"
+     }
+    ],
+    [
+     0.995,
+     202,
+     [
+      "ItemsBag",
+      "item_units"
+     ],
+     "SelectionStash",
+     {
+      "add": "set",
+      "take": "line"
+     }
+    ],
+    [
+     0.0522,
+     4080,
+     [
+      "ListingsSeek",
+      "fee"
+     ],
+     "SelectionStash",
+     {
+      "add": "sum",
+      "take": "units"
+     }
+    ]
+   ],
+   "view": "ItemsBag",
+   "view_count": "item_units",
+   "views": 202,
+   "whole_tools": []
+  },
+  "w-5b4ef211636c": {
+   "edit": null,
+   "engine_roles": {
+    "browse_range": "search",
+    "checkout_selection": "buy",
+    "message_user": "ask",
+    "open_offer": "open",
+    "query_items": "search",
+    "stand_down": "refuse",
+    "stash_selection": "cart",
+    "weigh_options": "compare"
+   },
+   "meaning": null,
+   "share": null,
+   "status": "unchecked",
+   "trials": [],
+   "view": null,
+   "view_count": null,
+   "views": 0,
+   "whole_tools": []
+  },
+  "w-c93b483198fd": {
+   "edit": "engine",
+   "engine_roles": {
+    "buyNow": "buy",
+    "inspectDetails": "open",
+    "lineUpOptions": "compare",
+    "myItemsSummary": "cart_view",
+    "passOrder": "refuse",
+    "sayUser": "ask",
+    "seekListings": "search",
+    "setSelection": "cart",
+    "technicalData": "open",
+    "usageNow": null
+   },
+   "meaning": null,
+   "share": 1.0,
+   "status": "validated",
+   "trials": [
+    [
+     1.0,
+     156,
+     [
+      "myItemsSummary",
+      "qty_held"
+     ],
+     "engine",
+     null
+    ],
+    [
+     0.0321,
+     156,
+     [
+      "myItemsSummary",
+      "list_price"
+     ],
+     "engine",
+     null
+    ]
+   ],
+   "view": "myItemsSummary",
+   "view_count": "qty_held",
+   "views": 156,
+   "whole_tools": []
+  }
+ }
+}

@@ -16,6 +16,6 @@ qualifying state `ELIGIBLE`. The elimination field and the next race list determ
 XING v2 was on the early qualifier list but absent from the final roster. Use the weaker substitute
 comparison in the [registration](preregistration-race55-v5.md), with `sasu_v8` and the harvested median.
 
-At 01:40 UTC both validator records for `me` reported `detail_released: false`. Scores alone cannot
-establish whether a validator stopped an episode or a purchase followed a rejected cart write.
-Keep staging on hold pending the registered checks.
+At 01:40 UTC both validator records for `me` reported `detail_released: false`. The later
+[full readout](readout-race55-v5.md) covers 540 public results. No race 55 stop rule fired.
+The [scope B overpurchase](../../build-log-agent-v7.md#kl-and-a-known-overpurchase) remains open.
