@@ -175,6 +175,12 @@ The search found the right line about as often for `train` as for the others.
 > - **For v18,** then, "about 11 to 13 passes in five races" is mostly the five races' history. What is still within
 >   reach is the hearing gap, and the orders that fail after hearing (8 of 28 heard runs in race 54, against 3 of 23
 >   and 16 of 123).
+>
+> **Correction, December 16** (the [failed-orders record](../fork2-failed-orders-after-hearing-wesley-2026-12-16/failed-orders-after-hearing.md), sections 1 and 5;
+> added by the builder session, which finished that record on the user's instruction). The orders that fail after
+> hearing are not a v18-specific gap. Paired on the same tasks, the source would have passed 1.0 of those eight and the
+> best five 1.4. They are mostly tasks every agent fails, and their process misses follow pacing replies, whose deferred
+> properties the whole field drops. What is within reach for v18 is the hearing gap.
 
 **What the gaps are worth** (INFERRED, rough, races 50-54; the arithmetic from the counts above):
 - **All held-back requirements heard.**

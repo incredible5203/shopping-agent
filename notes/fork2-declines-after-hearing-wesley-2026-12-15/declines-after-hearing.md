@@ -63,6 +63,15 @@ states) and the pipeline's needs files (each task's items, and the item each lis
      runs in race 54, against 4 of 15 and 13 of 71.
    - **Phase R's section 4 overstates the decline part for v18.** A dated correction is added there.
 
+   > **Correction, December 16** (the [failed-orders record](../fork2-failed-orders-after-hearing-wesley-2026-12-16/failed-orders-after-hearing.md), sections 1 and 5; added by the builder session, which finished that
+   > record on the user's instruction). "8 of 28, against 3 of 23 and 16 of 123" compares different tasks, because which
+   > runs hear a requirement differs by agent.
+   > - **Paired on the same tasks,** the source would have passed 1.0 of `train`'s eight failed orders and the best five
+   >   1.4, and `train` none of the source's three.
+   > - **The eight are mostly tasks every agent fails.** Four are on two tasks where 2 of 92 runs passed.
+   > - **No v18-specific defect lies behind them.** The five process misses follow pacing replies, whose deferred
+   >   properties the whole field drops, a candidate for question allocation (G).
+
 ## 1. Where the declines after hearing fall (MEASURED)
 
 [`d1_shape.py`](scripts/d1_shape.py), [out](out/d1_shape.out), section "by race". Runs that heard a held-back
@@ -80,6 +89,15 @@ requirement, on tasks with a passing order; "failed otherwise" are orders the gr
 - **The excess over the source is in races 51 and 53** (+4 each), and there it is the early stops.
 - **In race 54 the decline rates are level:** 21%, 22% and 21%. `train`'s heard runs fail more by ordering instead:
   8 of 28 (29%: 5 process misses, 3 orders judged `request_not_met`), against 3 of 23 and 16 of 123 (13% each).
+
+  > **Correction, December 16** (the [failed-orders record](../fork2-failed-orders-after-hearing-wesley-2026-12-16/failed-orders-after-hearing.md), sections 1 and 5; added by the builder session, which finished that
+  > record on the user's instruction). "8 of 28, against 3 of 23 and 16 of 123" compares different tasks, because which
+  > runs hear a requirement differs by agent.
+  > - **Paired on the same tasks,** the source would have passed 1.0 of `train`'s eight failed orders and the best five
+  >   1.4, and `train` none of the source's three.
+  > - **The eight are mostly tasks every agent fails.** Four are on two tasks where 2 of 92 runs passed.
+  > - **No v18-specific defect lies behind them.** The five process misses follow pacing replies, whose deferred
+  >   properties the whole field drops, a candidate for question allocation (G).
 - **Phase R's measure, by race** ([`d6_phase_r_by_race.py`](scripts/d6_phase_r_by_race.py),
   [out](out/d6_phase_r_by_race.out)): declines after hearing with a passing line seen anywhere in the run. For
   `train` / the source / the best five an agent, races 50-54 give 2 / 3 / 1.8, 8 / 4 / 4.8, 0 / 0 / 1.2,
@@ -226,6 +244,15 @@ decline. v19-v21 carry the starved state (F), and v21 the cached-prefix estimate
 1. **For v18, declining after hearing is not where heard runs fall behind.** In race 54 `train` declines after hearing
    about as often as the others. Its heard runs fall behind in orders that fail: process misses, and orders judged
    `request_not_met`.
+
+   > **Correction, December 16** (the [failed-orders record](../fork2-failed-orders-after-hearing-wesley-2026-12-16/failed-orders-after-hearing.md), sections 1 and 5; added by the builder session, which finished that
+   > record on the user's instruction). "8 of 28, against 3 of 23 and 16 of 123" compares different tasks, because which
+   > runs hear a requirement differs by agent.
+   > - **Paired on the same tasks,** the source would have passed 1.0 of `train`'s eight failed orders and the best five
+   >   1.4, and `train` none of the source's three.
+   > - **The eight are mostly tasks every agent fails.** Four are on two tasks where 2 of 92 runs passed.
+   > - **No v18-specific defect lies behind them.** The five process misses follow pacing replies, whose deferred
+   >   properties the whole field drops, a candidate for question allocation (G).
 2. **The excess in phase R's section 4 belongs to older versions.** Section 4 sized the decline gap at "about 9 to 10
    runs, about 4 to 5 passes" over races 50-54.
    - **Where it lies.** Most of it is the early stops of races 51 (v8) and 53 (v17).

@@ -1,0 +1,48 @@
+=== t-9dc0b865b9: the other runs' questions
+   train 5DZsey: passed True, None
+        6 asks: What graphics memory or system memory would you like for the desktop?
+          reply: Everything else can flex, but system memory needs to hit at most 1 gb.
+        7 asks: What operating system or storage would you like for the desktop?
+          reply: I've no opinion there, I'm just happy with anything.
+        8 asks: What graphic card series, display size or weight would you like for the desktop?
+          reply: Everything else can flex, but graphic card series needs to hit amd radeon r7.
+   train 5E2LP6: passed False, process_requirement_missed
+        4 asks: What operating system or graphic card series would you like for the desktop?
+          reply: Hit me with just the opening topic first, and we'll move to the next after.
+        5 asks: What operating system would you like for the desktop?
+          reply: I've no opinion there, I'm just happy with anything.
+        6 asks: What graphic card series would you like for the desktop?
+          reply: Everything else can flex, but graphic card series needs to hit amd radeon r7.
+   sasu_v8 5E2LP6: passed False, process_requirement_missed
+        5 asks: What system memory or storage would you like for the desktop?
+          reply: I'll only consider options where system memory comes out as at most 1 gb, no exceptions.
+        6 asks: What graphics memory or graphic card series would you like for the desktop?
+          reply: Hit me with just the opening topic first, and we'll move to the next after.
+        7 asks: What graphics memory would you like for the desktop?
+          reply: I've no opinion there, I'm just happy with anything.
+   sasu_v8 5DZsey: passed True, None
+        5 asks: What graphics memory or graphic card series would you like for the desktop?
+          reply: I've decided, and graphic card series simply has to come with amd radeon r7 for me.
+        6 asks: What system memory or operating system would you like for the desktop?
+          reply: Hit me with just the opening topic first, and we'll move to the next after.
+        7 asks: What system memory would you like for the desktop?
+          reply: I'll only consider options where system memory comes out as at most 1 gb, no exceptions.
+=== t-077611ada1: RAM queries and the pages reached
+   train 5DZsey (passed False): "DDR5 RAM sticks" 8 page(s); "16 gb DDR5" 1 page(s)
+   train 5E2LP6 (passed False): "DDR5 RAM sticks" 8 page(s); "16 gb DDR5" 1 page(s)
+   sasu_v8 5E2LP6 (passed False): "DDR5 RAM sticks" 8 page(s); "16 gb DDR5" 1 page(s)
+   sasu_v8 5DZsey (passed True): "DDR5 RAM" 8 page(s); "DDR5" 1 page(s); "16 gb DDR5" 1 page(s)
+   p-0386fcb3a214 (its own page): price 2809; capacity 32gb; memory-type ddr5; form-factor sodimm; speed None; warranty-period 1 year; warranty-type international seller warranty
+   p-0426aa472e85 (its own page): price 2677; capacity 32 gb; memory-type ddr5; form-factor sodimm; speed 5600 mhz; warranty-period 2 years; warranty-type international manufacturer warranty
+=== t-2233597b60: train's last calls, from its "plug type us speaker" search on
+   train 5E2LP6: 36 steps, placed_order
+      step  29 search {"CostLimit": 745, "Kind": "home soundbars, speakers & subwoofers", "SearchWay":, listings in the reply 0
+      step  30 search {"CostLimit": 745, "FirstAt": 9, "Kind": "home soundbars, speakers & subwoofers", listings in the reply 9
+      step  31 search {"CostLimit": 745, "Kind": "home soundbars, speakers & subwoofers", "SearchWay":, listings in the reply 0
+      step  32 search {"FirstAt": 9, "Kind": "home soundbars, speakers & subwoofers", "SearchWay": "se, listings in the reply 9
+      step  33 compare {"Codes": ["p-01d2cf7cccde", "p-0379f0d40f5b"]}
+      step  34 compare {"Codes": ["p-0588af78cb16", "p-70c9ff50c7b8"]}
+      step  35 cart {"BasketLines": [{"ProductCode": "p-0588af78cb16", "Units": 1}]}
+      step  36 buy {}
+=== t-0754c1a2ff: the ordered phone's display size
+   p-072ca7454b87: ble battery; battery_capacity=1000 - 1999 mah; display_size_inch=2.8; display_size_mobile=2.8; form factor=flip; input_volta | y type=removable battery; battery_capacity=1000 - 1999 mah; display_size_inch=2.8; display_size_mobile=2.8; form factor=flip; i | y; battery_capacity=1000 - 1999 mah; display_size_inch=2.8; display_size_mobile=2.8; form factor=flip; input_voltage=24v; model
