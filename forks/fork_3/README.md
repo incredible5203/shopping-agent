@@ -9,7 +9,7 @@
 | Working source | `forks/fork_3/agent.py`. It is built from the original by [`make_f0.py`](analysis/v0-build/make_f0.py) and [`make_f1.py`](analysis/v0-build/make_f1.py), and gated with `python3 -I -B forks/fork_1/build_fork.py --line fork_3` |
 | Former paths | none |
 
-**Status (2026-12-15, about 02:35 UTC).**
+**Status and history through December 16, 2026**
 - **v0** is frozen as [`agent_v0.py`](agent_v0.py) ([record](agent_v0.json), [build log](build-log-agent-v0.md)) and
   races in race 54 as `me` on `ridge`/`hot1`.
   - Wesley's [v0 review](../../notes/xing-v2-vs-fork2-wesley-2026-12-14/fork3-v0-review.md) found that its plan call
@@ -49,10 +49,14 @@
   [One failed KL3 order](build-log-agent-v7.md#kl-and-a-known-overpurchase) bought two sweaters for one
   request and exceeded that item's budget by 1,743 cents. The [duplicate purchase verification](analysis/v7-duplicate-check/README.md)
   reproduced the failure on the frozen file. Hold the upload. No staging or submission.
-- **[Proposed checkout correction after v7](update-plan-duplicate-purchase-2026-12-16.md).**
-  Verify quantities and ownership before every purchase. The proposal would give this fix priority
-  for v8 and keep the interview draft separate. Scheduling and paid runs remain open.
-- **Interview plan (deferred to v8, originally drafted as v7).** [update-plan-agent-v7-draft-2026-12-15.md](update-plan-agent-v7-draft-2026-12-15.md): the interview first (which property to ask; then how to spread the three messages), each tested offline on recorded plans and race replies before any build; long baskets measured before any change; R4 last. Completed after race 55's readout, race 56's, and any v6 review.
+- **[v8 plan](update-plan-agent-v8-2026-12-16.md) · Ready for review.** Preserve requested
+  products and quantities through checkout and repair. [New replay evidence](analysis/v8-prep/review_checkout.json)
+  identifies one duplicate and one correct order without a recognized owner. The [refusal baseline](analysis/v8-prep/refusal_baseline.txt)
+  tracks stock, price and termination risks separately. No v8 build or paid run has started.
+- **Earlier drafts.** The v8 plan supersedes the [checkout proposal](update-plan-duplicate-purchase-2026-12-16.md).
+  The [interview draft](update-plan-agent-v7-draft-2026-12-15.md), originally written for v7 and
+  deferred to v8, remains a separate study with no version assigned. See
+  [section 7](update-plan-agent-v8-2026-12-16.md#7-disposition-of-the-interview-draft).
 - **Plan of v6:** [update-plan-agent-v6-2026-12-15.md](update-plan-agent-v6-2026-12-15.md): C1 (the receipt check on the agent's own model of a write, read by value), C2 (approval from the shopper's answer), C3 (exclusions accepted only when nothing is shared), O1 (C on more seeds, optional). Reviewed by Kevin and Wesley ([assessment](../../notes/fork-diagnostics-2026-12-15/assessment-anthony-fork_3-v6-plan-reviews.md)) and revised: C0 (one final check before any purchase) added, and C1-C3, the race check, the judges and the order of work corrected. Approved by the user on December 15 with J5, CE1 and O1.
 - **Plan of v5:** [update-plan-agent-v5-2026-12-15.md](update-plan-agent-v5-2026-12-15.md), completed after Kevin's and Wesley's reviews of v4 ([assessment](../../notes/fork-diagnostics-2026-12-15/assessment-anthony-fork_3-v4-reviews.md)): B′, A1′ and A2′ for the reviews' confirmed defects; R4 and C (JC2) each through its judge. For the user's approval.
 - **v0's race 54:** eliminated with a race score of 0.1775, against XING v2's 0.2286 (public status API). Its

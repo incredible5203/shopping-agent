@@ -1,0 +1,109 @@
+{
+  "artifact": "82d06256d5db31485807147eb9c9da1d1a682fd5d31a4d1799a1673ccb8fc61a",
+  "observations": [
+    {
+      "bought": 1,
+      "cell": "C",
+      "effective": 1,
+      "flags": [
+        "unassigned"
+      ],
+      "goals": 1,
+      "items": [
+        "smart TV"
+      ],
+      "labels": {
+        "p-8489fb8356f1": "Tordorra"
+      },
+      "owners": {
+        "p-8489fb8356f1": []
+      },
+      "planned_units": 1,
+      "raw": 1,
+      "result": [
+        "correct"
+      ],
+      "task": "t-52bddabbe7",
+      "wanted": 1
+    },
+    {
+      "bought": 4,
+      "cell": "KL3",
+      "effective": 4,
+      "flags": [
+        "collision",
+        "duplicate_warning",
+        "raw_count_mismatch",
+        "effective_count_mismatch",
+        "plan_units_mismatch",
+        "ordered_excess",
+        "several_lines"
+      ],
+      "goals": 3,
+      "items": [
+        "sweater or cardigan",
+        "sweater or cardigan",
+        "sweatshirt or hoodie",
+        "mary janes"
+      ],
+      "labels": {
+        "p-150ab7d1f288": "Women's Sweaters and Cardigans",
+        "p-63e6427d5c1c": "Women's Sweaters and Cardigans",
+        "p-97eb98e713a9": "Mary Janes",
+        "p-eb4d46dfb609": "Sweatshirts and Hoodies"
+      },
+      "owners": {
+        "p-150ab7d1f288": [
+          1
+        ],
+        "p-63e6427d5c1c": [
+          1
+        ],
+        "p-97eb98e713a9": [
+          4
+        ],
+        "p-eb4d46dfb609": [
+          3
+        ]
+      },
+      "planned_units": 4,
+      "raw": 4,
+      "result": [
+        "several lines",
+        "request_not_met",
+        "correct"
+      ],
+      "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0",
+      "wanted": 3
+    }
+  ],
+  "totals": {
+    "K": {
+      "all_parts_correct": 16,
+      "calls": 413,
+      "matched": 33,
+      "orders": 33
+    },
+    "KL": {
+      "all_parts_correct": 12,
+      "calls": 253,
+      "collision": 1,
+      "duplicate_warning": 1,
+      "effective_count_mismatch": 1,
+      "matched": 22,
+      "ordered_excess": 1,
+      "orders": 22,
+      "plan_units_mismatch": 1,
+      "raw_count_mismatch": 1,
+      "several_lines": 1
+    },
+    "singles": {
+      "all_parts_correct": 90,
+      "calls": 1546,
+      "declines": 8,
+      "matched": 120,
+      "orders": 112,
+      "unassigned": 1
+    }
+  }
+}
