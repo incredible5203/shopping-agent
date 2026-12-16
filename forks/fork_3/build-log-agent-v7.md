@@ -410,3 +410,12 @@ python3 -I -B "$D/checks/trace_baskets.py" --scope-b
 python3 -I -B "$D/checks/compare_kl.py"
 python3 -I -B "$D/checks/check_scope_b.py" "$B"
 ```
+
+## Freeze · December 16, 03:23 UTC
+
+[Version 7](agent_v7.py) is scope B. The [version record](agent_v7.json) names `c9422c400`.
+The [final gate](dist/gate-v7.json) completed 390 comparisons and passed. We verified the
+895,199 bytes against the original B source, the staged evaluation files and the independent rebuild.
+SHA-256 is `82d06256d5db31485807147eb9c9da1d1a682fd5d31a4d1799a1673ccb8fc61a`.
+The scope B verifier gave the same result before and after the freeze. This is a local version record.
+An upload remains on hold.
