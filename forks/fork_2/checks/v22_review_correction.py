@@ -209,6 +209,28 @@ def single_controls(module, client):
     actual = checkout(episode, store, 'act')
     yield 'current cart after replacement clears old review', bool(previous) and actual, {'previous': previous, 'purchased': actual}
 
+    # Follow-up holdout 3290bd4c discarded the numeric cap when the brief said cents.
+    cap = 'price: at most 900 US cents'
+    complaints = [f'{COAT} lacks a price attribute.', f'{COAT} is brown and not navy.']
+    verdict = {'ok': False, 'problems': complaints, 'about': [cap, 'color: navy'], 'better': []}
+    ledger = {('item 1', 'US CENTS'): {'scope': 'item 1', 'unit': 'US CENTS', 'cap': 900,
+                                       'strict': False, 'unknown': False, 'channel': 'brief'}}
+    episode, store, _ = make_episode(module, client, [dict(brown, item_id=COAT, price=800)],
+        [('cardigan', 'Cardigans', 1, ['color: navy', cap])], [(COAT, 1)], verdict, ledger=ledger, unit='cents')
+    quote = episode.act(episode.roles['cart_view'], {})['observation']
+    episode.cart_view = {**quote, 'payable_total': {'amount': 8, 'currency': 'USD'}}
+    episode.cart_seen_at = episode.step
+    said = episode.check_cart()
+    actual = checkout(episode, store, 'act')
+    trace = next((entry for entry in episode.trace if entry['kind'] == 'review_reconciled'), {})
+    reasons = trace.get('reasons', [])
+    statuses = [entry['state'] for entry in reasons]
+    evidence = reasons[0]['evidence'] if reasons else {}
+    matched = statuses == ['refuted', 'confirmed'] and evidence.get('cap') == 900 and evidence.get('comparable_price') == 800
+    yield 'explicit cent cap clears price claim and retains wrong color', (
+        matched and trace.get('veto') is True and not actual and complaints[0] not in said and complaints[1] in said
+    ), {'purchased': actual, 'reasons': reasons, 'review': said}
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

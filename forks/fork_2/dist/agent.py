@@ -2585,20 +2585,29 @@ class Request:
         unit = r'(?:[$€£¥₹₱]|(?:US[ -]|USD[ -])?cents?|USD|EUR|GBP|JPY|INR|PHP|AUD|CAD|NZD|CNY|CHF|SGD|HKD|KRW|SEK|NOK|DKK|MXN|BRL|ZAR)'
         figure = rf'(?:(?P<prefix>{unit})\s*)?(?P<amount>{amount})(?:\s*(?P<suffix>{unit})(?![a-z]))?'
         bound = r'at most|no more than|up to|less than|under|below|not exceed(?:ing)?'
-        wallet = r'(?:max(?:imum)?\s+)?(?:(?:total|payable|overall|per.item|per.unit)\s+)*(?:budget|spending limit|spend limit|limit|cap|ceiling|maximum)'
-        absolute = rf'(?:\b(?:my|our|the)\s+(?:(?:new|current|revised|updated|maximum)\s+)*{wallet}(?:\s+for [^,.!?;:]{{1,70}}?)?\s+(?:is(?:\s+now)?|will be|has (?:(?:gone|come)(?: up| down)?|been (?:raised|cut)) to)|(?:^|[:,]\s*|\bplease\s+)(?:spend|pay|keep (?:it|the total))\s+|\b(?:i|we)\s+(?:can|could|will)\s+(?:only\s+)?(?:spend|pay|afford)\s+|\bonly if[^.!?;]{{0,35}}?\s+)'
+        wallet = r'(?:max(?:imum)?\s+)?(?:(?:total|payable|checkout|overall|per.item|per.unit)\s+)*(?:budget|spending limit|spend limit|limit|cap|ceiling|maximum)'
+        temporal = r'(?:\s+(?:from (?:here|now|this point) on|going forward))?'
+        absolute = rf'(?:\b(?:my|our|the)\s+(?:(?:new|current|revised|updated|maximum)\s+)*{wallet}(?:\s+for [^,.!?;:]{{1,70}}?)?{temporal}\s+(?:is(?:\s+now)?|will be|has (?:(?:gone|come)(?: up| down)?|been (?:raised|cut)) to)|(?:^|[:,]\s*|\bplease\s+)(?:spend|pay|keep (?:it|the total))\s+|\b(?:i|we)\s+(?:can|could|will)\s+(?:only\s+)?(?:spend|pay|afford)\s+|\bonly if[^.!?;]{{0,35}}?\s+)'
         postposed = rf"\b(?:that(?:'s| is)|it(?:'s| is)|make it|set it (?:at|to))\s+{figure}\s*,?\s*(?:and\s+)?(?P<bound>not (?:a|one|another) (?:penny|cent|dollar) (?:more|over))\b"
-        revision = rf'\b(?:my|our|the)\s+(?:new|revised|updated)\s+{wallet}(?:\s+for [^,.!?;:]{{1,70}}?)?\s+(?:is|will be|has)\b|^\s*(?:please\s+)?(?:raise|increase|reduce|lower|cut)\s+(?:my|our|the)\s+{wallet}\b'
+        order_clause = r'\b(?:the|my|our)\s+(?:order|basket|cart|total|amount due)\s+(?:must|has to|may only)\s+'
+        order_amount = r'(?:come to|cost|be|total)\s+'
+        order_cap = rf'{order_clause}(?:{order_amount})?(?P<bound>{bound})\s+{figure}'
+        order_cap_suffix = rf'{order_clause}{order_amount}{figure}\s+(?P<bound>or less|or below|at most)\b'
+        revision = rf'\b(?:my|our|the)\s+(?:(?:new|revised|updated)\s+{wallet}|{wallet}\s+(?:from (?:here|now|this point) on|going forward))(?:\s+for [^,.!?;:]{{1,70}}?)?\s+(?:is|will be|has)\b|^\s*(?:please\s+)?(?:raise|increase|reduce|lower|cut)\s+(?:my|our|the)\s+{wallet}\b'
         base_unit = self.spending_unit()
         if not hasattr(self, 'spending_limits'):
             self.spending_limits, self.spending_history = {}, []
         changed = False
         for title, clause in self.spending_clauses(text):
             match = re.search(rf'{absolute}\s*(?P<bound>{bound})?\s*(?:the amount of\s+)?(?:either\s+)?{figure}', clause, re.I)
+            bare = False
             if not match and channel == 'brief' and self.budget is not None:
                 match = re.search(rf'\b(?P<bound>{bound})\s+{figure}', clause, re.I)
+                bare = bool(match)
             if not match:
                 match = re.search(postposed, clause, re.I)
+            if not match:
+                match = re.search(order_cap, clause, re.I) or re.search(order_cap_suffix, clause, re.I)
             delta = None
             if not match:
                 delta = re.search(rf'\b(?P<direction>raise|increase|reduce|lower|cut)\s+(?:my|our|the)\s+{wallet}\s+by\s+{figure}', clause, re.I)
@@ -2606,15 +2615,17 @@ class Request:
             if not match and (channel == 'brief' or not re.search(revision, clause, re.I)):
                 continue
             tail = clause[match.end():] if match else ''
-            if re.match(r'\s*(?:mm|cm|m|km|inches?|kg|g|lb|gb|tb|litres?|liters?|watts?|volts?|seconds?|minutes?|hours?|days?|units?|%)\b', tail, re.I):
+            percentage = re.match(r'\s*(?:%|percent\b|per cent\b)', tail, re.I)
+            if (bare and percentage) or re.match(r'\s*(?:mm|cm|m|km|inches?|kg|g|lb|gb|tb|litres?|liters?|watts?|volts?|seconds?|minutes?|hours?|days?|units?)\b', tail, re.I):
                 continue
-            value = match['amount'].lower() if match else ''
-            cap = (0.0 if value == 'zero' else float(value.replace(',', ''))) if value else None
+            groups = match.groupdict() if match else {}
+            value = groups.get('amount', '').lower()
+            cap = (0.0 if value == 'zero' else float(value.replace(',', ''))) if value and not percentage else None
             if cap is not None and not 0 <= cap < float('inf'):
                 continue
             scope = self.spending_scope(title, clause, cap, channel)
-            denominations = {self.resolve_money_unit(self.money_unit(match[key]), base_unit)
-                             for key in ('prefix', 'suffix') if match and match[key]}
+            denominations = {self.resolve_money_unit(self.money_unit(groups[key]), base_unit)
+                             for key in ('prefix', 'suffix') if groups.get(key)}
             key_unit = next(iter(denominations)) if len(denominations) == 1 else base_unit
             strict = bool(match and not delta and (match['bound'] or '').lower() in ('less than', 'under', 'below'))
             key = (scope, key_unit)
@@ -2627,7 +2638,7 @@ class Request:
             prior = self.spending_limits.get(prior_key)
             unknown = cap is None or len(denominations) > 1 or scope == 'unknown'
             trailing_delta = re.match(r'\s+(more|less)\b(?!\s+than\b)', tail, re.I)
-            if delta or trailing_delta:
+            if cap is not None and (delta or trailing_delta):
                 increase = (delta['direction'].lower() in ('raise', 'increase') if delta else
                             trailing_delta[1].lower() == 'more')
                 prior_cap = self.convert_money(prior['cap'], prior['unit'], key_unit) if prior and not prior['unknown'] and not prior['ambiguous'] else None
@@ -2767,13 +2778,27 @@ class Request:
             old = self.cart_view if isinstance(self.cart_view, dict) else {}
             return (None if self.cart_charges(old) else subtotal), unit
         context = self.resolve_money_unit(self.money_unit(view), unit)
-        for key in PAYABLE_TOTAL_FIELDS:
-            if key in view:
-                return self.money_reading(view[key], context)
+        quote = self.reported_payable(view, context)
+        if quote is not None:
+            return quote
         fees = self.cart_charges(view)
         if fees:
             return self.money_sum([(subtotal, unit), *(self.money_reading(fee, context) for fee in fees)])
         return subtotal, unit
+
+    def reported_payable(self, view, context):
+        fields = [key for key in PAYABLE_TOTAL_FIELDS if key != 'total' and key in view]
+        if not fields:
+            return self.money_reading(view['total'], context) if 'total' in view else None
+        amount, unit = self.money_reading(view[fields[0]], context)
+        if amount is None or unit == '!':
+            return None, unit
+        for field in fields[1:]:
+            other, other_unit = self.money_reading(view[field], context)
+            comparable = self.convert_money(other, other_unit, unit) if bool(other_unit) == bool(unit) else None
+            if comparable is None or abs(comparable - amount) > 1e-09:
+                return None, unit
+        return amount, unit
 
     def cart_charges(self, view):
         return [value for key, value in view.items()
@@ -12285,11 +12310,11 @@ class CartCheck:
                 'evidence': {'properties': dict(known)}}
 
     def review_price(self, ident, owner, need, lines, payable):
-        cap = self.price_limit(need)
-        strict = bool(re.match(r'\s*(?:less than|under|below)\b', need.partition(':')[2], re.I))
+        comparison = re.fullmatch(r'\s*(at most|up to|no more than|less than|under|below)\s+(.+?)\s*',
+                                  need.partition(':')[2], re.I)
+        cap, required = self.money_reading(comparison[2], self.spending_unit()) if comparison else (None, '')
+        strict = bool(comparison and comparison[1].lower() in ('less than', 'under', 'below'))
         amount, unit = self.line_payment(ident, lines, payable=payable)
-        explicit = re.search(r'\d\s*([A-Za-z][A-Za-z -]*)\s*$', need)
-        required = self.money_unit(explicit[1] if explicit else self.brief.get('budget_unit') or self.initial_spending_unit)
         scope = f'item {owner}'
         revised = [entry for (key, currency), entry in self.spending_limits.items()
                    if key == scope and self.convert_money(1, currency, required) is not None
@@ -13693,8 +13718,9 @@ class Ending:
         stock_clauses = [clause for clause in clauses if re.search(
             r'none left|sold out|out of stock|bought the last|the last of|taken the final|zero left|run dry|nothing left|'
             r'unavailable|unobtainable|disappeared|grabbed the lot|vanished|snapped up|all out|'
+            r'\b(?:inventory|stock|supply)\s+(?:is|was|has been)\s+(?:exhausted|depleted)\b|'
             r'\b(?:pick|listing|item|product|suggestion|stock)\s+(?:is|has)\s+(?:now\s+)?gone\b(?!\s+(?:up|down)\b)', clause, re.I)
-            and not re.search(r'\b(?:not|never)\s+(?:actually\s+)?(?:sold out|out of stock|unavailable)\b', clause, re.I)]
+            and not re.search(r'\b(?:not|never)\s+(?:actually\s+)?(?:sold out|out of stock|unavailable|exhausted|depleted)\b', clause, re.I)]
         if price_clauses:
             grounds.add('price')
         if stock_clauses:
@@ -13822,8 +13848,9 @@ class Ending:
                           if len(counts := self.unit_counts(line)) == 1}
             exact = bool(held and len(records) == len(held) and quantities == held)
             if self.checkout_quote_start is not None:
-                total = next((self.money_reading(seen[key], self.money_unit(seen))[0]
-                              for key in PAYABLE_TOTAL_FIELDS if key in seen), None)
+                context = self.resolve_money_unit(self.money_unit(seen), self.spending_unit())
+                quote = self.reported_payable(seen, context)
+                total = quote[0] if quote is not None else None
                 exact_quote = exact and total is not None
                 if exact_quote:
                     needs_line_price = (self.brief.get('budget_scope') == 'each'
