@@ -78,12 +78,16 @@ class Store(FIXTURE['Store']):
             current = reply['observation']
             if after and self.config.get('bad_quote_quantity'):
                 current['lines'][0]['quantity'] += 1
+            if after and self.config.get('missing_line_prices'):
+                for line in current['lines']:
+                    line.pop('price', None)
             alias = self.config.get('quote_alias')
             if alias:
-                rows = [{'id': line['item_id'], 'qty': line['quantity'], 'price': line['price']}
+                rows = [{'id': line['item_id'], 'qty': line['quantity'], **({'price': line['price']} if 'price' in line else {})}
                         for line in current['lines']]
                 if alias == 'amount_due_cost':
-                    records = [{'pid': row['id'], 'count': row['qty'], 'price': row['price']} for row in rows]
+                    records = [{'pid': row['id'], 'count': row['qty'], **({'price': row['price']} if 'price' in row else {})}
+                               for row in rows]
                     current = {alias: current['total'], 'selection_items': records}
                 else:
                     current = {alias: current['total'], 'lines_lines': rows}
@@ -124,6 +128,8 @@ CASES = {
     'KE6 s2 stock t-3254025544 basket': stock(KE6_STOCK, KE6_SECOND, prices=KE6_SECOND_PRICES,
                                                event_line='p-239119046405'),
     'stock tentative listing confirms': stock('The item may have gone out of stock.', expected=1500),
+    'stock definite listing gone': stock('That pick is gone, so we will need a new one.'),
+    'stock negation and affordable new cap': stock('The pick is not sold out. My new total budget is 1600.', expected=1500),
     'stock definite field absent': stock(AE_STOCK, details={HELD: [None]}),
     'stock definite confirmed unavailable': stock(AE_STOCK, details={HELD: [False]}),
     'stock definite observed restock': stock(AE_STOCK, qty=2, details={HELD: [False, 2]},
@@ -147,6 +153,9 @@ CASES = {
     'price 1500 catalog 1800 payable 1600 cap': reprice(1800, cap=1600, quote_alias='grand_total_cost'),
     'price current grand_total_cost alias': reprice(1800, cap=1900, expected=1800, quote_alias='grand_total_cost'),
     'price current amount_due_cost alias': reprice(1800, cap=1900, expected=1800, quote_alias='amount_due_cost'),
+    'price total alone covers exact cart': reprice(1800, cap=1900, expected=1800, missing_line_prices=True),
+    'price line cap needs current line price': reprice(1800, cap=1600, scope='each', missing_line_prices=True),
+    'budget increase is not a repricing': dict(note='My total budget has gone up to 1600.', expected=1500),
     'price quantity mismatch': reprice(1800, bad_quote_quantity=True),
     'price current quote for two': reprice(1800, qty=2, cap=3700, expected=3600),
     'price quote without payable total': reprice(1800, missing_quote_total=True),
