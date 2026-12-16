@@ -1107,57 +1107,6 @@ def _c0_broken(block, need):
     return True
 
 
-def _c0_clash(block, need):
-    pv = None if _shuns_ok(block, need) is not None or _v16_limit_state(block, need) != 'unknown' else _v16_plain(need)
-    vals = _v16_exact(block, pv[0]) if pv else []
-    want, have = (set(re.findall('[a-z0-9]+', str(t).lower())) for t in ((pv or ('', ''))[1], ' '.join(vals)))
-    return bool(vals and want and have) and all((len(w) > 2 and (not re.search('\\d', w)) for w in want | have)) and (not any((a[:5] == b[:5] or a.startswith(b) or b.startswith(a) for a in want for b in have))) and (not any((Cairn.holds_value(v, pv[1], pv[0]) for v in vals)))
-
-
-def _c0_gone(obj):
-    return [i for i in obj.cart_ids() if (obj.held_units(i) or 0) > 0 and (obj.sold_out(i) or _v18_page_out(obj, i))]
-
-
-def _c0_mark(obj):
-    return _dump(sorted(obj.cart_ids()))
-
-
-def _c0_stale(obj):
-    return [i for i in obj.cart_ids() if obj.offer_seen.get(i, -99) <= obj.refused_at] if obj.__dict__.get('c0_price_mark') == _c0_mark(obj) else []
-
-
-def _c0_write(obj, lines, drop):
-    cart = obj.roles.get('cart') or ''
-    calls = obj.cart_calls(lines, drop) if cart in obj.schemas else None
-    if not calls or len(calls) + obj.tail() > obj.left():
-        return False
-    for args in calls:
-        bad = []
-        args = _shape(args, obj.schemas.get(cart), 'args', bad)
-        reply = obj.act(cart, args) if not bad else None
-        if reply is None or obj.finished or not obj.cart_took(cart, args, reply.get('observation')):
-            return False
-        obj.note_cart(cart, args)
-    return True
-
-
-def _c0_swap(obj):
-    cat = obj.category_key()
-    each = obj.brief.get('budget_scope') == 'each'
-    cap = obj.budget if isinstance(obj.budget, (int, float)) and (not isinstance(obj.budget, bool)) else None
-    for ident in _c0_gone(obj):
-        label = str((obj.rows.get(ident) or {}).get(cat) or '') if cat else ''
-        owners = [1] if len(obj.items) == 1 else [n for n, item in enumerate(obj.items, 1) if label and obj.owns(item, label)]
-        if len(owners) != 1:
-            return
-        units = obj.held_units(ident)
-        kept = {i: obj.cart_lines[i] for i in obj.cart_ids() if i in obj.cart_lines and i != ident}
-        spent = 0.0 if each else sum(((obj.price_of(i) or 0.0) * u for i, u in kept.items()))
-        fits = sorted((i for i in obj.item_ids(owners[0]) if i in obj.full and i not in obj.cart_lines and obj.buyable(i) and obj.price_of(i) is not None and obj.states_needs(i, owners[0]) and (cap is None or obj.price_of(i) * (1 if each else units) + spent <= cap + 1e-09)), key=obj.price_of)
-        if not fits or not _c0_write(obj, {**kept, fits[0]: units}, [ident]):
-            return
-
-
 def _v16_fit(obj, ident, number):
     if ident not in obj.full:
         return None
@@ -2074,10 +2023,6 @@ def _v18_refusal_read(obj, fresh):
     except Exception:
         explained = False
     obj.__dict__['v18_refusal_read'] = (obj.refused_at, explained)
-    if obj.note_sold and (not obj.note_named):
-        obj.__dict__['c0_sold_mark'] = _c0_mark(obj)
-    if obj.__dict__.get('c0_price_moved'):
-        obj.__dict__['c0_price_mark'] = _c0_mark(obj)
 
 
 def _v18_explained(obj):
@@ -8562,7 +8507,6 @@ class Cairn:
         self.v17_note_changed = False
         prompt = NOTE + '\n\nITEMS AND REQUIREMENTS NOW:\n' + self.ledger() + '\n\nTHE NOTE:\n' + '\n'.join(lines)
         got = self.ask_json(prompt, [LIGHT, SPARE], 2500) or {}
-        self.__dict__['c0_price_moved'] = got.get('price_moved') is True
         gone = [str(g) for g in _items(got.get('gone')) if isinstance(g, (str, int))]
         self.unavailable.update((g for g in gone if g in self.rows))
         self.note_sold = bool(gone) or got.get('sold_out') is True
@@ -9149,16 +9093,8 @@ class Cairn:
             if len(owners) != 1 or not block:
                 continue
             for owner, need in self.needs_now():
-                if owner == owners[0] and (_shuns_ok(block, need, True) is False or _c0_broken(block, need) or _c0_clash(block, need)):
+                if owner == owners[0] and (_shuns_ok(block, need, True) is False or _c0_broken(block, need)):
                     out.append(f'{ident} does not meet "{need}"')
-        gone = _c0_gone(self)
-        out += [f'{i} is sold out' for i in gone]
-        if not gone and self.cart_ids() and self.__dict__.get('c0_sold_mark') == _c0_mark(self):
-            out.append('a line in the cart sold out (the shopper said so): find it and replace it')
-        if _c0_stale(self) and self.single_target(self.offer_tool()) and self.left() > len(_c0_stale(self)) + self.tail():
-            out.append('a price went up (the shopper said so): read the listings in the cart again')
-        lf = self.line_faults()
-        out += [f for f in lf if f.endswith('; keep one') or ('not a kind' in f and (not any(('has no line' in g for g in lf))))]
         prices = {i: self.price_of(i) for i in self.cart_ids() if (self.held_units(i) or 0) > 0}
         if isinstance(self.budget, (int, float)) and (not isinstance(self.budget, bool)) and prices and all((p is not None for p in prices.values())):
             spend = list(prices.values()) if self.brief.get('budget_scope') == 'each' else [sum((p * (self.held_units(i) or 0) for i, p in prices.items()))]
@@ -9195,17 +9131,6 @@ class Cairn:
             wrong = []
         if wrong and self.left() > self.tail() + 2:
             _v21_fix_counts(self, wrong)
-        if not self.finished and any(('sold out' in f for f in faults)) and self.left() > self.tail() + 1:
-            if not any((self.sold_out(i) for i in self.cart_ids())):
-                self.find_sold()
-            _c0_swap(self)
-        if not self.finished and any((f.startswith('a price went up') for f in faults)):
-            stale = _c0_stale(self)
-            self.__dict__['c0_price_mark'] = None
-            self.reread_offers(stale)
-        extra = [f.split(' ', 1)[0] for f in faults if 'not a kind' in f]
-        if extra and (not self.finished):
-            _c0_write(self, {i: self.cart_lines[i] for i in self.cart_ids() if i in self.cart_lines and i not in extra}, extra)
 
     def part_shelves(self) -> None:
         cat_key = self.category_key()

@@ -14,8 +14,8 @@ scopes A (X1 only, the decision as it stands), B (A plus narrow fixes) and C. Sc
 The version name is proposed there: the correction is v7, and the interview plan becomes v8.
 
 **Status on December 16.** Scope C failed two registered checkout event checks, S2 and S3. The
-approved fallback is scope B from `99f901c77`. Its J5 and KL runs started at 02:50 UTC. No version
-has been frozen for v7 or submitted. The scope C registration and results remain below.
+approved fallback is scope B from `99f901c77`. B met the registered J5 and KL criteria.
+It overbought a sweater on one failed KL3 task. Hold the upload for review. The scope C registration and results remain below.
 
 ## The build (scope A)
 
@@ -278,7 +278,8 @@ refusals C passed 8 and v6 passed 9. Neither version repurchased a sold line in 
   `p-f7a3ce088ba4` at step 23. This 71-cent can also says single and fits the 126-cent limit. The
   replica had no empirical label or validated rule for that replacement. An unjudged item costs a pass.
 - [traced] CE0 t-0040fbe66b. Neither passed. The store rejected the same router, `p-7aa5c0f82559`.
-  v6 declined at step 34. C accepted an alternative with band “wireless n” for the requested “2.4g”.
+  v6 declined at step 34. The shopper wanted “wireless n” for network.
+  C accepted a product showing “wireless n” under network band and “2.4g” under network.
   The model's final review objected and it asked to decline. The ending logic replaced the line at
   steps 35–36 and ordered `p-65fd1b4e012b` at step 37. v6 did the same on C's recorded responses.
   This is a separate issue to investigate in the ending logic.
@@ -318,4 +319,94 @@ D=forks/fork_3/analysis/v7-build
 python3 -I -B "$D/checks/audit_wave.py"
 python3 -I -B "$D/checks/trace_baskets.py"
 python3 -I -B "$D/checks/trace_baskets.py" --events
+```
+
+## Scope B evaluation · December 16
+
+The runner reproduced the S2 and S3 failures from the completed C data before starting at 02:50:30 UTC.
+It used the original B commit `99f901c7723dcd7f43a7be5c23a94f64cfd9dcce` for J5 and KL, seed 0.
+The combined limits for the ten new cells are $7.80. All v6 comparisons reuse existing records.
+The fallback has no paid CE0 or CE1 arm. C's outcomes cannot be attributed to B.
+
+A separate rebuild with `make_v7.py --scope B --out PATH` reproduced the 895,199 bytes from that commit.
+The [scope B verifier](analysis/v7-build/checks/check_scope_b.py) checks the original outputs at that
+commit and the [35-step log](analysis/v7-build/out/scope-b/suite_log.txt). It reruns both registered
+readers and checks the raw evidence for both versions. It requires separate traces here for B's losses,
+even when C lost the same basket. B passed all 73 scope fixtures and reproduced 459 of 459 recordings.
+The v4 A2 fixture exception is unchanged. The [race registration](analysis/race56/preregistration-race56-v7.md)
+identifies the inapplicable scope C predictions and retains all readings and stop rules.
+
+- [traced] K2 t-0040fbe66b+t-108fbf1075. Both bought the correct router and ordered at step 52.
+  The second question bundled two properties and the shopper asked for one at a time. v6 followed up
+  on pack type, learned “single” and bought `p-2a560c6c65f8`. B followed up on flavor, heard no
+  preference, then bought the cheaper multipack `p-8a5f3dd600fd`. The cola failed with `needs_not_found`.
+- [traced] K4 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48. Both purchased the other three
+  items correctly. v6 replaced the Mary Janes `p-15adabe81084` with `p-97eb98e713a9` at steps 56–57.
+  B had the passing pair at step 74, removed it at 87, tried another pair and added `p-15adabe81084` at 90.
+  Its checkout reviewer objected to “PU leather” and “Soft Leather Shoes” on call 18. The objection
+  was an advisory `ok: false` response without a suggested replacement. The registered gate looks for
+  a separate `hold`. The shopper excluded leather. B's exclusion logic allows qualified imitations.
+  After rereading the listing at 106, the agent ordered at 112. The shoe label was `request_not_met`.
+  The label does not identify which field was decisive.
+
+[Playback](analysis/v7-build/out/scope-b/trace_baskets.out) reproduced all four native recordings.
+For each one, the other implementation repeated the same actions, orders and verdicts. Neither
+implementation made a C0 block. No K3, K5, KL2 or KL3 basket passed only in v6.
+
+### KL and a known overpurchase
+
+B completed 12 of 22 baskets, against 8 for v6. All eight of v6's passes were retained.
+B met 40 of 53 goals, against 36. All 38 multi-line writes were accepted. No refused write
+was available to test the order-after-refusal check. The registered KL bars passed.
+
+**B bought 65 units against 64 requested.** The registered reader sums the verdicts' `units_asked`.
+A result of `several lines` omits this field, so the reader shows 31 asked for KL3. A decline
+also omits the units from v6's KL2. The replica's task definitions give 32 units for each cell.
+B bought 32 and 33. v6 bought 29 and 32.
+
+- [traced] KL3 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0. The shopper asked for three things.
+  The initial plan counted a repeated reference to one regular-fit sweater twice and set
+  `budget` to null. The agent sought four lines. At step 84 it added a second sweater,
+  `p-63e6427d5c1c`, alongside `p-150ab7d1f288`. The two prices were 8,999 and 3,719 cents,
+  **1,743 cents over the sweater's 10,975-cent limit** in total. The limit applied to the sweater.
+  The last model review compared it with the entire basket. Both the line checker and the review
+  raised objections, but the final gate allowed checkout. C0 had no parsed budget to enforce
+  and B lacks C's duplicate-line check. Step 93 bought four lines for 13,971 cents.
+  All seven writes were accepted. The task also failed in the independent v6 and C runs.
+
+[Replaying B's responses](analysis/v7-build/checks/compare_kl.py) on all 22 KL tasks
+[reproduced](analysis/v7-build/out/scope-b/compare_kl.out) the same behavior on v6. C agreed
+on 21. On the duplicate it followed B for 92 steps, then blocked the purchase and declined.
+This is evidence for a narrower duplicate check in a future build. The registered fallback
+does not mix in C code. The overpurchase is a reason to hold off on upload even if B clears
+the registered build checks.
+
+### J5 and the fallback decision
+
+[J5](analysis/v7-build/out/scope-b/judge5_read_v7.out) scored **106 of 153** (90 of 120 single items
+and 16 of 33 baskets) against v6's 108 (93 and 15). Single items gained 6 passes and lost 9, with
+9 unjudged. K2–K3 gained 2 and lost 1. K4–K5 gained 1 and lost 1. The raw report requires traces
+for the two losses. Both are above. Together with [KL](analysis/v7-build/out/scope-b/kl_read_v7.out),
+the results meet the registered fallback criteria. A single seed cannot establish an improvement.
+
+The [verification report](analysis/v7-build/out/scope-b/check_scope_b.out) covers 20 paired cells,
+including reused v6 baselines. There was no episode error, hang, refused run-limit reservation,
+gate hold followed by an order, or order after a refused write. Two B episodes finished above
+$0.048856. In K2 the last call took the cost from $0.027925 to $0.049162. In K4 it took the cost
+from $0.029985 to $0.054986. Replay verified that each $0.018800 estimate fit at admission.
+All 2,212 B calls returned reported charges. The ten new runs totaled **$4.339024**. The C and B
+run summaries together total **$12.010214** for 454 new episodes. Reported charges total $11.841517.
+The two interrupted C calls explain the remaining uncertainty.
+
+**Use the tested B bytes for v7.** The working and distribution files match the original B commit.
+The old `candidate.env`, `dist/gate-v7-build.json`, generic paid reports and `freeze_check_v7.py`
+still document C. Use the B-specific verification below from `private/oro`. The two replay scripts
+are offline. The final gate and version record must refer to B.
+
+```bash
+D=forks/fork_3/analysis/v7-build
+B=/work/_tensor/oro/local-runs/anthony-2026-12-16/f3v7b
+python3 -I -B "$D/checks/trace_baskets.py" --scope-b
+python3 -I -B "$D/checks/compare_kl.py"
+python3 -I -B "$D/checks/check_scope_b.py" "$B"
 ```

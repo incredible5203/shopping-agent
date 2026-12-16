@@ -1,5 +1,13 @@
 # Race readout for fork_3 v7: definitions and readings, registered before the upload
 
+**Fallback addendum, December 16, before any v7 upload.** The [registered checkout evaluation](../../build-log-agent-v7.md#scope-c-decision)
+excluded scope C on S2 and S3. Only scope B (`99f901c77`, SHA-256
+`82d06256d5db31485807147eb9c9da1d1a682fd5d31a4d1799a1673ccb8fc61a`) can proceed, subject to J5,
+KL and the remaining checks. The original registration follows unchanged. Its scope C predictions do
+not apply to B. Keep R1–R19 and the stop rules, including the stock and price observations. When
+inferring R19 use only faults implemented in B. Mark the C-only checks and R2/R3 marks unavailable.
+If B fails, no v7 result is implied by this registration.
+
 **Registered.** December 15, 2026, by Anthony's builder session, before v7 is frozen or uploaded and before any race
 result of it exists. It applies to the first race v7 runs in: race 56 if it qualifies before race 56's qualifying
 closes, otherwise the next. It replaces the v6 registration ([`preregistration-race56-v6.md`](preregistration-race56-v6.md)),

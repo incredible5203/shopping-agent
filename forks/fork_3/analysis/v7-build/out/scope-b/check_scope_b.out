@@ -1,0 +1,35 @@
+B archive 99f901c7723dcd7f43a7be5c23a94f64cfd9dcce, 895199 bytes, SHA-256 82d06256d5db31485807147eb9c9da1d1a682fd5d31a4d1799a1673ccb8fc61a. All 35 suite steps exited zero.
+Known v4 A2 fixture unchanged. Scope B passed 73/73. Playback reproduced 459/459 recordings.
+f3v6 A verified 30, passed 26, spend=0.567003, raw single=30 multi=0, canonical writes=30, refused/unknown=0, gates=0, over_ceiling=0
+f3v7 A verified 30, passed 26, spend=0.543522, raw single=32 multi=0, canonical writes=32, refused/unknown=0, gates=0, over_ceiling=0
+f3v6 B verified 30, passed 21, spend=0.589636, raw single=34 multi=0, canonical writes=34, refused/unknown=0, gates=0, over_ceiling=0
+f3v7 B verified 30, passed 21, spend=0.579082, raw single=28 multi=0, canonical writes=28, refused/unknown=0, gates=0, over_ceiling=0
+f3v6 C verified 30, passed 24, spend=0.595257, raw single=30 multi=0, canonical writes=30, refused/unknown=0, gates=0, over_ceiling=0
+f3v7 C verified 30, passed 25, spend=0.587148, raw single=28 multi=0, canonical writes=28, refused/unknown=0, gates=0, over_ceiling=0
+f3v6 D verified 30, passed 22, spend=0.634490, raw single=32 multi=0, canonical writes=32, refused/unknown=0, gates=0, over_ceiling=0
+f3v7 D verified 30, passed 18, spend=0.627251, raw single=30 multi=0, canonical writes=30, refused/unknown=0, gates=0, over_ceiling=0
+f3v6 K2 verified 13, passed 9, spend=0.419406, raw single=32 multi=0, canonical writes=32, refused/unknown=0, gates=0, over_ceiling=0
+  COST f3v7 K2 t-38edeb49f9+t-4818b794cc actual=0.04916178 ceiling=0.04885556 last=judge prior=0.02792518 admitted_estimate=0.01880000 bill=0.02123660 prior+estimate=0.04672518
+f3v7 K2 verified 13, passed 9, spend=0.448369, raw single=28 multi=0, canonical writes=28, refused/unknown=0, gates=0, over_ceiling=1
+f3v6 K3 verified 9, passed 4, spend=0.356319, raw single=27 multi=0, canonical writes=27, refused/unknown=0, gates=0, over_ceiling=0
+f3v7 K3 verified 9, passed 5, spend=0.360393, raw single=33 multi=0, canonical writes=33, refused/unknown=0, gates=0, over_ceiling=0
+  COST f3v6 K4 t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc actual=0.05179880 ceiling=0.04885556 last=judge prior=0.02836620 admitted_estimate=0.01880000 bill=0.02343260 prior+estimate=0.04716620
+f3v6 K4 verified 6, passed 1, spend=0.217019, raw single=30 multi=0, canonical writes=30, refused/unknown=0, gates=0, over_ceiling=1
+  COST f3v7 K4 t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc actual=0.05498567 ceiling=0.04885556 last=judge prior=0.02998507 admitted_estimate=0.01880000 bill=0.02500060 prior+estimate=0.04878507
+f3v7 K4 verified 6, passed 1, spend=0.219588, raw single=34 multi=0, canonical writes=34, refused/unknown=0, gates=0, over_ceiling=1
+f3v6 K5 verified 5, passed 1, spend=0.203627, raw single=33 multi=0, canonical writes=33, refused/unknown=0, gates=0, over_ceiling=0
+f3v7 K5 verified 5, passed 1, spend=0.216122, raw single=35 multi=0, canonical writes=35, refused/unknown=0, gates=0, over_ceiling=0
+  COST f3v6 KL2 t-32cbbe307e+t-3553587b35 actual=0.05077635 ceiling=0.04885556 last=loop prior=0.04433677 admitted_estimate=0.00246987 bill=0.00643958 prior+estimate=0.04680664
+  COST f3v6 KL2 t-38edeb49f9+t-4818b794cc actual=0.05453221 ceiling=0.04885556 last=judge prior=0.02835761 admitted_estimate=0.01880000 bill=0.02617460 prior+estimate=0.04715761
+f3v6 KL2 verified 13, passed 5, spend=0.452728, raw single=0 multi=17, canonical writes=30, refused/unknown=0, gates=0, over_ceiling=2, units bought=29 asked including missing and declined=32
+f3v7 KL2 verified 13, passed 7, spend=0.409589, raw single=0 multi=18, canonical writes=34, refused/unknown=0, gates=0, over_ceiling=0, units bought=32 asked including missing and declined=32
+f3v6 KL3 verified 9, passed 3, spend=0.332152, raw single=0 multi=13, canonical writes=35, refused/unknown=0, gates=0, over_ceiling=0, units bought=32 asked including missing and declined=32
+f3v7 KL3 verified 9, passed 5, spend=0.347960, raw single=0 multi=20, canonical writes=34, refused/unknown=0, gates=0, over_ceiling=0, units bought=33 asked including missing and declined=32
+20 verified cells. B paid-run total USD 4.339024, excluding reused v6 baselines.
+BAR: all 153 distinct cases present -> PASS {'A': 30, 'B': 30, 'C': 30, 'D': 30, 'K2': 13, 'K3': 9, 'K4': 6, 'K5': 5}
+BAR: at least 102 of 153 -> PASS (106)
+BAR: no group collapse -> PASS
+BAR: every lost K2-K5 basket traced -> HOLD until each is traced: 2
+episodes above the ceiling (cell, task, cost, excess, last call bill, verdict): [('K2', 't-38edeb49f9+t-4818b794cc', 0.049162, 0.000306, 0.021237, 'estimate replay needed'), ('K4', 't-9bcd8e8a37+t-9dd842ad5e+t-a3', 0.054986, 0.00613, 0.025001, 'estimate replay needed')]
+KL3 complete baskets: v7 12, v6 8 -> PASS; v6-complete baskets v7 lost (trace each): none
+PASS scope B. J5 and KL passed, 2 lost baskets traced. No freeze or upload performed.

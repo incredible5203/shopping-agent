@@ -1,0 +1,72 @@
+KL2 t-0040fbe66b+t-108fbf1075 units requested 2 bought 2 B ['correct', 'needs_not_found']
+  v6 same
+  C same
+KL2 t-20fcb00ff0+t-275498f5da units requested 2 bought 2 B ['needs_not_found', 'correct']
+  v6 same
+  C same
+KL2 t-2f74bb051d+t-3254025544 units requested 3 bought 3 B ['correct', 'correct']
+  v6 same
+  C same
+KL2 t-32cbbe307e+t-3553587b35 units requested 3 bought 3 B ['correct', 'correct']
+  v6 same
+  C same
+KL2 t-38edeb49f9+t-4818b794cc units requested 2 bought 2 B ['correct', 'request_not_met']
+  v6 same
+  C same
+KL2 t-4c419a2ae3+t-52bddabbe7 units requested 2 bought 2 B ['request_not_met', 'correct']
+  v6 same
+  C same
+KL2 t-56b3551396+t-58da11237f units requested 2 bought 2 B ['correct', 'correct']
+  v6 same
+  C same
+KL2 t-6d9462687c+t-6fd2a792df units requested 4 bought 4 B ['correct', 'needs_not_found']
+  v6 same
+  C same
+KL2 t-9bcd8e8a37+t-9dd842ad5e units requested 2 bought 2 B ['correct', 'correct']
+  v6 same
+  C same
+KL2 t-a38af7fbd2+t-a9bf915ffc units requested 2 bought 2 B ['correct', 'unjudged']
+  v6 same
+  C same
+KL2 t-b47de9595e+t-b834e3e526 units requested 3 bought 3 B ['correct', 'correct']
+  v6 same
+  C same
+KL2 t-cfa0144fb0+t-dea5de2a48 units requested 3 bought 3 B ['correct', 'correct']
+  v6 same
+  C same
+KL2 t-e0ee1dc390+t-e622afe641 units requested 2 bought 2 B ['correct', 'correct']
+  v6 same
+  C same
+KL2 total units requested 32 bought 32
+KL3 t-0040fbe66b+t-108fbf1075+t-20fcb00ff0 units requested 4 bought 4 B ['needs_not_found', 'needs_not_found', 'needs_not_found']
+  v6 same
+  C same
+KL3 t-275498f5da+t-2f74bb051d+t-3254025544 units requested 4 bought 4 B ['correct', 'correct', 'request_not_met']
+  v6 same
+  C same
+KL3 t-32cbbe307e+t-3553587b35+t-38edeb49f9 units requested 5 bought 5 B ['correct', 'correct', 'correct']
+  v6 same
+  C same
+KL3 t-4818b794cc+t-4c419a2ae3+t-52bddabbe7 units requested 3 bought 3 B ['correct', 'correct', 'correct']
+  v6 same
+  C same
+KL3 t-56b3551396+t-58da11237f+t-6d9462687c units requested 3 bought 3 B ['correct', 'correct', 'correct']
+  v6 same
+  C same
+KL3 t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e units requested 3 bought 3 B ['needs_not_found', 'correct', 'correct']
+  v6 same
+  C same
+KL3 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0 units requested 3 bought 4 B ['several lines', 'request_not_met', 'correct']
+  v6 same
+  C common steps 92 then [{'name': 'ConcludeTask', 'args': {'KindType': 'no_order'}}] C0 blocks 1 parts ['declined']
+  order [{'lines': [{'id': 'p-150ab7d1f288', 'how_many': 1, 'variant': None}, {'id': 'p-eb4d46dfb609', 'how_many': 1, 'variant': None}, {'id': 'p-97eb98e713a9', 'how_many': 1, 'variant': None}, {'id': 'p-63e6427d5c1c', 'how_many': 1, 'variant': None}], 'via': 'submit_purchase', 'step': 93, 'charged': 13971}]
+  requested units [1, 1, 1]
+  initial plan {"items":[{"name":"sweater or cardigan","shelf":"women's sweaters and cardigans","quantity":1,"musts":["fit: regular"]},{"name":"sweater or cardigan","shelf":"","quantity":1,"musts":["fit: regular"]},{"name":"sweatshirt or hoodie","shelf":"sweatshirts and hoodies","quantity":1,"musts":["size: large","sleeve length: not short"]},{"name":"mary janes","shelf":"","quantity":1,"musts":["color: brown","material: not leather"]}],"budget":null,"budget_unit":"US cents","budget_scope":null,"in_stock_only":true,"pick":"cheapest","pick_measure":"","messages":3,"steps":98,"lookups":[],"rules":["Ask only one question at a time","Finish within 98 steps","Send at most 3 messages","If nothing found, say so without offering substitutes"],"wishes":[],"ask_first":[],"process":[],"quiet_decline":true,"fits":[],"roles":{"search":"LookupItems","open":"ReadOffer","offer":null,"compare":"MatchUpOptions","ask":"MessageUser","cart":"SetToCart","cart_view":null,"buy":"ConcludeTask","refuse":"ConcludeTask"},"search_words":{"tool":"LookupItems","field":"Words","args":{}},"buy_args":{"KindType":"commit"},"refuse_args":{"KindType":"no_order"}}
+  last response {"ok": false, "problems": ["Second sweater line p-63e6427d5c1c costs 8999, but p-150ab7d1f288 meets the same sweater, regular-fit requirement at 3719, so the cheapest fitting listing was not chosen", "Cart total 13971 exceeds the 10975 budget", "Mary janes line p-97eb98e713a9 has material 'pu leather' (material_filter), which counts as leather, so it fails 'material: not leather'; no other shown brown listing is non-leather", "Sweatshirt line p-eb4d46dfb609 has a 'sizes' attribute reading 'small', which conflicts with its size list and the 'size: large' requirement"], "better": ["p-150ab7d1f288"]}
+KL3 t-b47de9595e+t-b834e3e526+t-dea5de2a48 units requested 4 bought 4 B ['correct', 'correct', 'correct']
+  v6 same
+  C same
+KL3 t-e0ee1dc390+t-e622afe641+t-fa3dff6e42 units requested 3 bought 3 B ['correct', 'correct', 'correct']
+  v6 same
+  C same
+KL3 total units requested 32 bought 33
