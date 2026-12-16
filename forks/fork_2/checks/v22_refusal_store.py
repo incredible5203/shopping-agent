@@ -42,6 +42,11 @@ class Store(FS['Store']):
         result = super().respond(body)
         if self.refusal and name in ('open_item', 'cart_show'):
             self.queries.append((name, args.get('item_id')))
+            if name == 'cart_show' and self.refresh == 'cart_alias':
+                cart = result['observation']
+                result['observation'] = {'grand_total_cost': cart['total'],
+                                         'lines_lines': [{'id': line['item_id'], 'qty': line['quantity'],
+                                                          'price': line['price']} for line in cart['lines']]}
             if name == 'open_item' and args.get('item_id') == HELD:
                 if self.refresh == 'partial':
                     result['observation'] = {'item_id': HELD, 'title': 'Listing detail unavailable'}
@@ -62,6 +67,10 @@ CASES = {
     'R7': (dict(note='My new total budget is 1200. That listing is out of stock.', new_stock=False, alternative=1000),
            {'bought': {OTHER: 1}, 'read': True}),
     'R8': (dict(note='The price changed since you named it.', refresh='fails'), {'bought': {}, 'read': True}),
+    'R9': (dict(note='The price changed since you named it.', refresh='missing', alternative=1700),
+           {'bought': {OTHER: 1}, 'read': False}),
+    'R10': (dict(note='The price changed since you named it.', refresh='cart_alias', new_price=1300),
+            {'bought': {HELD: 1}, 'read': True}),
 }
 
 
@@ -70,9 +79,9 @@ def check(agent, store_args, expected):
     store = Store(**store_args)
     ep = FS['episode'](module, client, store, [('cardigan', 'Cardigans', 1, ['color: blue'])],
                        budget=2000, steps=36, cart=[(HELD, 1)])
-    if store.refresh != 'full':
+    if store.refresh not in ('full', 'cart_alias'):
         ep.roles.pop('cart_view', None)
-    if store.refresh == 'missing':
+    if store.refresh in ('missing', 'cart_alias'):
         ep.roles.pop('open', None)
         ep.roles.pop('offer', None)
     request = 'Buy one blue cardigan for at most 2000 in total.'

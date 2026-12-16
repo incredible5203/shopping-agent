@@ -140,7 +140,12 @@ def replay_run(args, directory, helper, source_hashes):
             continue
 
         configure_world(helper, disk_world)
-        native_result, native_calls = helper['run'](native, copy.deepcopy(rows), expected)
+        try:
+            native_result, native_calls = helper['run'](native, copy.deepcopy(rows), expected)
+        except Exception as exc:
+            counts['native_error'] += 1
+            emit(kind='native_error', error=type(exc).__name__, detail=str(exc)[:300], **context)
+            continue
         action_difference = first_action_difference(disk_world['calls'], native_calls)
         if not native_result.get('same') or action_difference is not None:
             counts['native_mismatch'] += 1
@@ -152,7 +157,12 @@ def replay_run(args, directory, helper, source_hashes):
         emit(kind='native_equal', model_calls=native_result['matched_calls'], actions=len(native_calls), **context)
 
         for arm in targets:
-            result, candidate_calls = helper['run'](arm, copy.deepcopy(rows), expected)
+            try:
+                result, candidate_calls = helper['run'](arm, copy.deepcopy(rows), expected)
+            except Exception as exc:
+                counts[f'{arm}:error'] += 1
+                emit(kind='comparison', arm=arm, status='error', error=type(exc).__name__, detail=str(exc)[:300], **context)
+                continue
             difference = first_action_difference(native_calls, candidate_calls)
             if result.get('first_change') is not None:
                 verdict = 'stopped_on_model_request'
@@ -213,7 +223,8 @@ def main():
     if any(sha(path) != sources[arm] for arm, path in paths.items()):
         raise ValueError('a source changed during replay')
     emit(kind='summary', counts=dict(total))
-    return int(bool(total['native_mismatch'] or not total['native_equal']))
+    return int(bool(total['native_mismatch'] or total['native_error'] or not total['native_equal']
+                    or any(count for key, count in total.items() if key.endswith(':error'))))
 
 
 if __name__ == '__main__':

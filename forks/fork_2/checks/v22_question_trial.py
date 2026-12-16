@@ -15,9 +15,10 @@ OPEN = 'What color, material or fit would you like for the cardigan?'
 
 
 class Shopper(FS['Store']):
-    def __init__(self, rows, first_reply):
+    def __init__(self, rows, first_reply, competing):
         super().__init__(rows)
         self.first_reply = first_reply
+        self.competing = competing
         self.transcript = []
 
     def respond(self, body):
@@ -27,7 +28,7 @@ class Shopper(FS['Store']):
             if not self.transcript:
                 reply = self.first_reply
             elif question == 'What material would you like for the cardigan?':
-                reply = 'Wool, please.'
+                reply = PREF if self.competing else 'Wool, please.'
             elif question == 'What material would you like for the hoodie?':
                 reply = 'Cotton, please.'
             else:
@@ -44,13 +45,16 @@ def scenario(agent, count, reserve, mode, *, truncation=False, interruption=Fals
     alt = 'p-c00101'
     held = 'p-c00102'
     hoodie = 'p-h00100'
+    competing = mode == 'competing'
     rows = [LIB['listing'](held, 'Cardigans', 100, {'color': 'blue', 'material': 'cotton', 'fit': 'loose'}),
             LIB['listing'](alt, 'Cardigans', 120, {'color': 'blue', 'material': 'wool', 'fit': 'regular'}),
-            LIB['listing'](hoodie, 'Hoodies', 110, {'material': 'cotton', 'closure': 'zip'})]
-    reply = {'pace': PACE, 'unpaced': PREF, 'confused': 'I did not understand those words.',
+            LIB['listing'](hoodie, 'Hoodies', 110, {'material': 'fleece' if competing else 'cotton', 'closure': 'zip'})]
+    if competing:
+        rows.append(LIB['listing']('p-h00101', 'Hoodies', 130, {'material': 'cotton', 'closure': 'zip'}))
+    reply = {'pace': PACE, 'competing': PACE, 'unpaced': PREF, 'confused': 'I did not understand those words.',
              'silent': '', 'failed': {'error': 'message delivery failed'},
              'partial': 'Wool, please. ' + PACE}[mode]
-    store = Shopper(rows, reply)
+    store = Shopper(rows, reply, competing)
     items = [('cardigan', 'Cardigans', 1, []), ('hoodie', 'Hoodies', 1, [])]
     ep = FS['episode'](module, client, store, items, budget=300, steps=50,
                        cart=[(held, 1), (hoodie, 1)])
@@ -102,6 +106,7 @@ def suite(agent, trial):
     cases = [(count, reserve, 'pace', False, False) for count in range(1, 5) for reserve in (0, 1)]
     cases.extend((4, 0, mode, False, False) for mode in ('unpaced', 'confused', 'silent', 'failed', 'partial'))
     cases.extend([(4, 0, 'pace', True, False), (4, 0, 'pace', False, True)])
+    cases.append((3, 0, 'competing', False, False))
     for case in cases:
         count, reserve, mode, truncation, interruption = case
         try:
@@ -119,8 +124,16 @@ def suite(agent, trial):
             ok &= len(questions) >= 3 and questions[1][0] == questions[2][0] == 1
             ok &= len(questions) >= 3 and 'color' in questions[1][1] and 'material' in questions[2][1]
             ok &= any(event['item'] == 1 and event['label'] == 'material' for event in followups)
-            ok &= result['told'] == ['item 1: material: wool']
+            expected = ['item 1: material: wool']
+            if truncation:
+                expected.append('item 2: material: cotton')
+                ok &= len(questions) == 4 and questions[-1][0] == 2
+            ok &= result['told'] == expected
             ok &= result['checkout']['bought'].get('p-c00101') == 1
+        elif mode == 'competing':
+            ok &= len(questions) == 3 and questions[-1][0] == (1 if trial else 2)
+            ok &= result['checkout']['bought'].get('p-h00100' if trial else 'p-h00101') == 1
+            ok &= result['told'] == ([] if trial else ['item 2: material: cotton'])
         elif mode != 'pace' or free < 3:
             ok &= not followups
             if trial:

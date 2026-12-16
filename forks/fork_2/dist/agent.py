@@ -2330,13 +2330,32 @@ class Runtime:
         return None
 
     def act(self, name: str, args: dict[str, Any]) -> dict[str, Any] | None:
+        self.checkout_blocked = ''
+        decision = self.ending_action(name, args)
+        if decision in ('purchase', 'unknown'):
+            try:
+                hold = self.purchase_hold() if decision == 'purchase' else 'the shared ending arguments are ambiguous'
+            except Exception as exc:
+                hold = f'the checkout check failed ({type(exc).__name__})'
+            if hold:
+                self.checkout_blocked = hold
+                self.trace.append({'kind': 'checkout_blocked', 'why': hold, 'left': self.left()})
+                return None
         at, paused, count = (self.clock(), self.env.paused, self.env.count)
         data = self.env.call(name, args)
         self.step_rows.append([self.env.step, round(at, 1), self.where(), name, round(self.clock() - at, 2), round(self.env.paused - paused, 2), self.env.count - count])
         if data is None:
             return None
+        if decision == 'purchase':
+            self.buys += 1
+            if not data.get('finished') and not self.finished:
+                self.refused_at = self.step
+                self.refused_cart = {ident: qty for ident in self.cart_ids() if (qty := self.held_units(ident))}
+                self.checkout_refused(data, dispatched=True)
         if name != self.roles.get('ask'):
             data['observation'] = self.unspelled(name, data.get('observation'))
+        if (self.checkout_pending or self.checkout_quote_pending) and name in (self.roles.get('open'), self.roles.get('offer'), self.roles.get('cart_view')):
+            self.checkout_observed(name, data.get('observation'))
         self.note_seen(data, name, args)
         return data
 
@@ -2401,6 +2420,9 @@ class Request:
         self.roles: dict[str, str] = {}
         self.items: list[Item] = []
         self.budget: Any = None
+        self.spending_limits: dict[tuple[str, str], dict[str, Any]] = {}
+        self.spending_history: list[dict[str, Any]] = []
+        self.initial_spending_unit = ''
         self.msg_limit = 0
         self.msg_used = 0
         self.process: list[dict[str, Any]] = []
@@ -2465,12 +2487,209 @@ class Request:
             budget = float(budget)
         if isinstance(budget, (int, float)) and (not isinstance(budget, bool)) and (budget > 0):
             self.budget = budget
+        self.record_spending(self.request, 'brief')
+        units = {unit for _, unit in self.spending_limits if unit}
+        if len(units) == 1:
+            self.initial_spending_unit = next(iter(units))
+        scoped = [scope for scope, _ in self.spending_limits]
+        if scoped and all(scope.startswith('item ') for scope in scoped):
+            self.budget = None
         for item in self.items:
             twice = [m for m in item.musts if self.budget is not None and self.price_limit(m) == self.budget]
             if twice:
                 item.musts = [m for m in item.musts if m not in twice]
                 self.trace.append({'kind': 'price_is_budget', 'item': item.name, 'musts': twice})
         self.item_limits(brief)
+
+    def money_unit(self, value):
+        if isinstance(value, dict):
+            return self.money_unit(next((value[key] for key in ('currency', 'currency_code', 'unit') if key in value), ''))
+        text = str(value or '').strip().upper()
+        return {'€': 'EUR', '£': 'GBP', '₹': 'INR', '₱': 'PHP'}.get(text, text)
+
+    def spending_item(self, label):
+        wanted = _spelled(label)
+        if not wanted:
+            return None
+        matches = []
+        for number, item in enumerate(self.items, 1):
+            names = [_spelled(name) for name in (item.name, item.shelf) if name]
+            weight = 2 if wanted in names else 1 if any(wanted <= name for name in names) else 0
+            if weight:
+                matches.append((weight, number))
+        best = max((weight for weight, _ in matches), default=0)
+        owners = [number for weight, number in matches if weight == best]
+        return owners[0] if len(owners) == 1 else None
+
+    def spending_clauses(self, text):
+        sections = re.split(r'\bfor (?:the|my|our)\s+([^:\n.!?;]{1,60})\s*:', str(text), flags=re.I)
+        for index in range(0, len(sections), 2):
+            title = sections[index - 1].strip() if index else ''
+            for clause in re.split(r'[!?;\n]+|\.(?!\d)|,\s*(?=(?:and\s+)?(?:my|our|the|please)\b)', sections[index], flags=re.I):
+                if clause.strip():
+                    yield title, clause.strip()
+
+    def record_spending(self, text, channel):
+        amount = r'(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|zero)\b'
+        unit = r'(?:[$€£¥₹₱]|US[ -]cents|USD|EUR|GBP|JPY|INR|PHP|AUD|CAD|NZD|CNY|CHF|SGD|HKD|KRW|SEK|NOK|DKK|MXN|BRL|ZAR)'
+        figure = rf'(?:(?P<prefix>{unit})\s*)?(?P<amount>{amount})(?:\s*(?P<suffix>{unit})(?![a-z]))?'
+        bound = r'at most|no more than|up to|less than|under|below|not exceed(?:ing)?'
+        wallet = r'(?:max(?:imum)?\s+)?(?:(?:total|payable|overall|per.item|per.unit)\s+)*(?:budget|spending limit|spend limit|limit|cap|ceiling|maximum)'
+        absolute = rf'(?:\b(?:my|our|the)\s+(?:(?:new|current|revised|updated|maximum)\s+)*{wallet}(?:\s+for [^,.!?;:]{{1,70}}?)?\s+(?:is(?:\s+now)?|will be|has (?:gone|come|been (?:raised|cut)) to)|\b(?:please\s+)?(?:spend|pay|keep (?:it|the total))\s+|\b(?:i|we)\s+(?:can|could|will)\s+(?:only\s+)?(?:spend|pay|afford)\s+|\b(?:for|only if[^.!?;]{{0,35}}?)\s+)'
+        base_unit = self.money_unit(self.brief.get('budget_unit')) or self.initial_spending_unit
+        if not hasattr(self, 'spending_limits'):
+            self.spending_limits, self.spending_history = {}, []
+        changed = False
+        for title, clause in self.spending_clauses(text):
+            match = re.search(rf'{absolute}\s*(?P<bound>{bound})?\s*(?:either\s+)?{figure}', clause, re.I)
+            if not match and channel == 'brief' and self.budget is not None:
+                match = re.search(rf'\b(?P<bound>{bound})\s+{figure}', clause, re.I)
+            delta = None
+            if not match:
+                delta = re.search(rf'\b(?P<direction>raise|increase|reduce|lower|cut)\s+(?:my|our|the)\s+{wallet}\s+by\s+{figure}', clause, re.I)
+                match = delta
+            if not match:
+                continue
+            tail = clause[match.end():]
+            if re.match(r'\s*(?:mm|cm|m|km|inches?|kg|g|lb|gb|tb|litres?|liters?|watts?|volts?|seconds?|minutes?|hours?|days?|units?|%)\b', tail, re.I):
+                continue
+            value = match['amount'].lower()
+            cap = 0.0 if value == 'zero' else float(value.replace(',', ''))
+            if not 0 <= cap < float('inf'):
+                continue
+            each = bool(re.search(r'\beach\b|\bper[ -](?:item|unit)\b', clause, re.I))
+            scope = 'each' if each else 'total'
+            item = re.search(r'\b(?:budget|cap|ceiling|limit)\s+for\s+(?:the |a |an )?(.+?)\s+(?:is|will be|has been)\b', clause, re.I)
+            overall = re.search(r'\b(?:overall|combined|whole (?:order|basket|cart)|all (?:of the )?(?:items|things|products)|entire (?:order|basket|cart))\b', clause, re.I)
+            label = item[1] if item else title if not overall else ''
+            if label:
+                owner = self.spending_item(label)
+                scope = ('item each ' if each else 'item ') + str(owner) if owner else 'unknown'
+            elif channel == 'brief' and not overall and not re.search(r'\b(?:in total|(?:total|payable) (?:budget|limit|cap|price|amount))\b', clause, re.I):
+                item_caps = [(number, wanted.budget) for number, wanted in enumerate(self.items, 1)
+                             if isinstance(wanted.budget, (int, float)) and not isinstance(wanted.budget, bool)]
+                matching = [number for number, value in item_caps if abs(value - cap) <= 1e-09]
+                if len({value for _, value in item_caps}) > 1 and len(matching) == 1:
+                    scope = ('item each ' if each else 'item ') + str(matching[0])
+            prefixes = {self.money_unit(match[key]) for key in ('prefix', 'suffix') if match[key]}
+            key_unit = next(iter(prefixes)) if len(prefixes) == 1 else base_unit
+            if key_unit == '$' and base_unit in ('USD', 'AUD', 'CAD', 'NZD', 'SGD', 'HKD', 'MXN'):
+                key_unit = base_unit
+            strict = bool(not delta and (match['bound'] or '').lower() in ('less than', 'under', 'below'))
+            key = (scope, key_unit)
+            prior = self.spending_limits.get(key)
+            unknown = len(prefixes) > 1 or scope == 'unknown'
+            trailing_delta = re.match(r'\s+(more|less)\b(?!\s+than\b)', tail, re.I)
+            if delta or trailing_delta:
+                increase = (delta['direction'].lower() in ('raise', 'increase') if delta else
+                            trailing_delta[1].lower() == 'more')
+                if prior is not None and not prior['unknown'] and not prior['ambiguous']:
+                    cap = prior['cap'] + (cap if increase else -cap)
+                    strict = prior['strict']
+                    unknown |= cap < 0
+                elif not self.spending_limits and key_unit == base_unit and scope == ('each' if self.brief.get('budget_scope') == 'each' else 'total') and isinstance(self.budget, (int, float)) and not isinstance(self.budget, bool):
+                    cap = self.budget + (cap if increase else -cap)
+                    unknown |= cap < 0
+                else:
+                    unknown = True
+            alternative = re.match(r'\s+or\s+(?:(?:' + unit + r')\s*)?(' + amount + ')', tail, re.I)
+            if alternative:
+                other = 0.0 if alternative[1].lower() == 'zero' else float(alternative[1].replace(',', ''))
+                cap = min(cap, other)
+            if prior and prior['step'] == self.step and prior['text'] == clause:
+                continue
+            entry = {'scope': scope, 'unit': key_unit, 'cap': cap, 'strict': strict,
+                     'unknown': unknown, 'ambiguous': bool(alternative), 'issuer': 'shopper',
+                     'channel': channel, 'step': self.step, 'text': clause, 'section': title,
+                     'revision': len(self.spending_history) + 1}
+            if prior and unknown:
+                entry['previous'] = prior
+            self.spending_limits[key] = entry
+            self.spending_history.append(entry)
+            self.trace.append({'kind': 'spending_limit', **entry})
+            changed = True
+            legacy_scope = 'each' if self.brief.get('budget_scope') == 'each' else 'total'
+            if scope == legacy_scope and key_unit == base_unit and not unknown and not alternative:
+                self.budget = cap
+                if scope == 'total' and channel != 'brief':
+                    self.stated_limit = cap
+        if changed and channel != 'brief':
+            self.version += 1
+        return changed
+
+    def line_money_unit(self, ident):
+        row = self.rows.get(ident) or {}
+        price = row.get(self.price_key)
+        declared = self.money_unit(price) if isinstance(price, dict) else ''
+        if isinstance(price, str):
+            parts = re.fullmatch(r'\s*([^\d\s]+)?\s*\d[\d,.]*\s*([^\d\s]+)?\s*', price)
+            declared = self.money_unit((parts[1] or parts[2]) if parts else '')
+        return (declared or self.money_unit(row.get('currency') or row.get('currency_code'))
+                or self.money_unit(self.brief.get('budget_unit')) or self.initial_spending_unit)
+
+    def payable_amount(self, lines):
+        prices = {ident: self.price_of(ident) for ident in lines}
+        units = {self.line_money_unit(ident) for ident in lines}
+        unit = next(iter(units)) if len(units) == 1 else ''
+        subtotal = (sum(prices[ident] * qty for ident, qty in lines.items())
+                    if lines and all(price is not None for price in prices.values()) and len(units) == 1 else None)
+        view = self.cart_view if isinstance(self.cart_view, dict) else {}
+        fees = self.cart_charges(view)
+        if self.cart_seen_at < self.cart_at:
+            return (None if fees else subtotal), unit
+        for key in ('payable_total', 'grand_total_cost', 'grand_total', 'total_due', 'total'):
+            if key in view:
+                declared = self.money_unit(view[key]) if isinstance(view[key], dict) else ''
+                return self.price_figure(view[key]), declared or self.money_unit(view) or unit
+        if fees:
+            amounts = [self.price_figure(fee) for fee in fees]
+            return (subtotal + sum(amounts) if subtotal is not None and None not in amounts else None), unit
+        return subtotal, unit
+
+    def cart_charges(self, view):
+        return [value for key, value in view.items()
+                if re.fullmatch(r'(?:delivery|shipping|service|handling)[ _]?(?:fee|cost|charge)|tax|fees|mandatory[ _]?charges?', key, re.I)]
+
+    def spending_hold(self, lines, payable=False):
+        limits = list(self.spending_limits.values())
+        scope = 'each' if self.brief.get('budget_scope') == 'each' else 'total'
+        unit = self.money_unit(self.brief.get('budget_unit')) or self.initial_spending_unit
+        if (scope, unit) not in self.spending_limits and isinstance(self.budget, (int, float)) and not isinstance(self.budget, bool):
+            limits.append({'scope': scope, 'unit': unit, 'cap': self.budget, 'strict': False, 'unknown': False})
+        if not limits:
+            return ''
+        owners = self.line_items(list(lines)) if any(entry['scope'].startswith('item ') for entry in limits) else {}
+        for entry in limits:
+            scope, required_unit = entry['scope'], entry['unit']
+            if entry['unknown']:
+                return 'the current spending limit needs clarification'
+            if scope == 'total':
+                if payable:
+                    amounts = [self.payable_amount(lines)]
+                else:
+                    prices = [self.price_of(ident) for ident in lines]
+                    units = {self.line_money_unit(ident) for ident in lines}
+                    amounts = [(sum(p * q for p, q in zip(prices, lines.values())), next(iter(units)))
+                               if None not in prices and len(units) == 1 else (None, '')]
+            elif scope == 'each':
+                amounts = [(self.price_of(ident), self.line_money_unit(ident)) for ident in lines]
+            else:
+                number = int(scope.split()[-1])
+                ids = [ident for ident in lines if owners.get(ident) == number]
+                if scope.startswith('item each '):
+                    amounts = [(self.price_of(ident), self.line_money_unit(ident)) for ident in ids] or [(None, '')]
+                else:
+                    prices = [self.price_of(ident) for ident in ids]
+                    units = {self.line_money_unit(ident) for ident in ids}
+                    amounts = [(sum(p * lines[ident] for p, ident in zip(prices, ids)), next(iter(units)))
+                               if None not in prices and len(units) == 1 else (None, '')]
+            cap = entry['cap']
+            for value, actual_unit in amounts:
+                if value is None or (required_unit and required_unit != actual_unit):
+                    return 'the payable amount or its monetary unit is unverified'
+                if value > cap + 1e-09 or (entry['strict'] and value >= cap):
+                    return f'the {scope} amount {value:g} exceeds the shopper limit {cap:g}'
+        return ''
 
     def item_limits(self, brief):
         own = [item for item in self.items if item.budget]
@@ -3974,16 +4193,15 @@ class CatalogNotes:
     @_part
     def take_note(self, lines: list[str]) -> str:
         self.heard.update(lines)
+        spend_changed = self.record_spending('\n'.join(lines), 'store note')
         prompt = NOTE + '\n\nITEMS AND REQUIREMENTS NOW:\n' + self.ledger() + '\n\nTHE NOTE:\n' + '\n'.join(lines)
         got = self.ask('note', prompt) or {}
-        gone = self.mark_gone(got, lines)
+        gone = [] if self.refused_at == self.step else self.mark_gone(got, lines)
         if got.get('kind') not in (None, 'change'):
             return ''
         changed = []
-        budget = got.get('budget')
-        if isinstance(budget, (int, float)) and (not isinstance(budget, bool)) and (budget > 0) and (budget != self.budget):
-            self.budget = budget
-            changed.append(f'budget now {budget}')
+        if spend_changed:
+            changed.append('spending instructions changed')
         drops = self.change_needs(got, lines, changed)
         if gone:
             changed.append('unavailable: ' + ', '.join(gone))
@@ -8327,6 +8545,22 @@ class Interview:
         answer = reply.get('observation')
         self.reply_failed = isinstance(answer, dict) and bool(answer.get('error'))
         words = self.spoken(answer)
+        asking = (re.search(APPROVAL_ASK, text, re.I) and re.search(APPROVAL_OF, text, re.I)
+                  or text.startswith('Before I place the order') and text.endswith('Is that all right?'))
+        approval = self.approval_context() if asking and self.order_approval_steps() else None
+        if not self.reply_failed:
+            self.record_spending(words, 'shopper reply')
+        if approval is not None and not self.reply_failed and answer is not None:
+            held = self.reply_holds(words)
+            if held:
+                self.refused_baskets[self.basket_sig()] = held[:300]
+                self.checkout_permission = None
+            else:
+                spoken_reply = answer.get('reply', words) if isinstance(answer, dict) else words
+                spoken_reply = spoken_reply if isinstance(spoken_reply, str) else words
+                affirmative = bool(re.match(r"\s*(?:yes\b|i approve\b|go ahead\b|please (?:buy|order|place the order|proceed)\b)", spoken_reply, re.I)
+                                   and not re.search(r"\b(?:but|if|unless|provided|as long as|assuming|once|not yet|however)\b", spoken_reply, re.I))
+                self.checkout_permission = (approval, affirmative and approval == self.approval_context())
         sent.append((number, text, words))
         self.done_log.append(f'step {self.step}: message to the shopper {text!r} -> reply {words[:300]!r} (cart then: {self.cart_mark()})')
         self.done_steps.append(self.step)
@@ -8363,8 +8597,6 @@ class Interview:
                 loose = [m for m in item.musts if m not in item.dropped and _same_property(m.split(':')[0], str(entry['property']).split(':')[0])]
                 item.dropped.extend(loose)
                 told.extend((f'dropped {m}' for m in loose))
-        if isinstance(heard.get('budget'), (int, float)) and (not isinstance(heard.get('budget'), bool)) and (heard['budget'] > 0):
-            self.budget = heard['budget']
 
     @_part
     def hear(self, sent: list[tuple[int, str, str]], models: tuple[str, ...]=(HEAVY, LIGHT), sizes: list[int] | None=None) -> dict[str, Any]:
@@ -10525,11 +10757,8 @@ class CartGate:
 
     def cart_total(self) -> float | None:
         self.know_prices()
-        lines = [i for i in self.cart_ids() if (self.held_units(i) or 0) > 0]
-        prices = [self.price_of(i) for i in lines]
-        if not lines or any((price is None for price in prices)):
-            return None
-        return float(sum(((p or 0.0) * (self.held_units(i) or 0) for i, p in zip(lines, prices))))
+        lines = {ident: qty for ident in self.cart_ids() if (qty := self.held_units(ident))}
+        return self.payable_amount(lines)[0]
 
     def total_done(self, steps: list[dict[str, Any]]) -> bool:
         total = self.cart_total()
@@ -10549,7 +10778,7 @@ class CartGate:
             return ''
         again = self.total_told is not None
         batch = self.send([(1, '', text)], 1)
-        if not batch:
+        if not batch or self.reply_failed:
             return ''
         self.gate_msgs += 1
         self.total_told = (self.cart_mark(), total)
@@ -10562,6 +10791,43 @@ class CartGate:
 
     def refusal_stands(self) -> str:
         return self.refused_baskets.get(self.basket_sig(), '') if self.refused_baskets else ''
+
+    def approval_context(self):
+        lines = {ident: qty for ident in self.cart_ids() if (qty := self.held_units(ident))}
+        return self.cart_mark(), self.payable_amount(lines), tuple(sorted((owner, str(need)) for owner, need in self.needs_now()))
+
+    def order_approval_steps(self):
+        events = bool(self.notes) or self.refused_at >= 0
+        return [step for step in self.process if step['when'] == 'order'
+                and step['messages'] > 0 and step.get('reply', True)
+                and (events or not step.get('conditional'))]
+
+    def purchase_duty_hold(self):
+        order = [step for step in self.process if step['when'] == 'order'
+                 and (not step.get('conditional') or self.notes or self.refused_at >= 0)]
+        if not order:
+            return ''
+        if self.total_steps(order) and self.total_told != (self.cart_mark(), self.cart_total()):
+            return 'the shopper has not been told the current total'
+        approval = self.order_approval_steps()
+        if approval:
+            text = self.request + ' ' + ' '.join(step['step'] for step in approval)
+            explicit = re.search(r"\b(?:if|until|unless|after)\s+i\s+(?:explicitly\s+)?(?:say|answer|reply)\s+['\"]?yes\b|\b(?:explicit|affirmative)\s+(?:consent|permission|approval|confirmation)\b", text, re.I)
+            context = self.approval_context()
+            permission = getattr(self, 'checkout_permission', None)
+            current = bool(permission and permission[0][:2] == context[:2])
+            if current and permission[0][2] != context[2]:
+                additions = set(context[2]) - set(permission[0][2])
+                owners = self.line_items()
+                current = not explicit and all(any(number == owner and self.need_holds(ident, need, True)
+                                                   for ident, number in owners.items())
+                                               for owner, need in additions)
+            if not current or (explicit and (not permission[1] or context[1][0] is None)):
+                return 'the current checkout has no required shopper consent' if explicit else 'the current basket has not been presented for approval'
+        other = [step for step in order if step not in approval and step not in self.total_steps(order)]
+        if other and self.gate_due('order'):
+            return 'the remaining checkout duties have not been completed'
+        return ''
 
     def gate(self, stage: str) -> tuple[bool, str]:
         steps = [p for p in self.process if p['when'] == stage]
@@ -12046,9 +12312,6 @@ class CartCheck:
         ids = [i for i in self.cart_ids() if i not in self.gone]
         if any((self.sold_out(i) for i in ids)):
             return ''
-        if len(ids) == 1:
-            self.unavailable.add(ids[0])
-            return ''
         return self.reread_offers() if ids else ''
 
     @_part
@@ -12092,7 +12355,9 @@ class CartFill:
         self.refused_at = -1
         self.refused_cart: dict[str, int] = {}
         self.refused_orders: set[tuple] = set()
-        self.refused_total = float('inf')
+        self.checkout_pending: dict[str, set[str]] = {}
+        self.checkout_reads: set[tuple[str, str]] = set()
+        self.checkout_quote_pending = False
         self.again_at = -1
         self.built: list[str] = []
         self.dropped: set[str] = set()
@@ -12490,9 +12755,6 @@ class CartFill:
             self.trace.append({'kind': 'completed', 'lines': lines, 'drop': drop, 'reply': _clip(reply, 200)})
             if reply is None:
                 break
-            self.buys += 1
-            if not reply.get('finished'):
-                self.refused_at = self.step
             self.observe(buy, reply.get('observation'))
             replies.append(self.show(reply.get('observation')))
             if self.finished or reply.get('finished'):
@@ -12740,16 +13002,52 @@ class Ending:
         return found
 
     def is_buy(self, name: str, args: dict[str, Any]) -> bool:
-        if name != self.roles.get('buy'):
-            return False
-        fixed = self.brief.get('buy_args') if isinstance(self.brief.get('buy_args'), dict) else {}
-        return all((args.get(k) == v for k, v in fixed.items()))
+        return self.ending_action(name, args) == 'purchase'
 
     def is_refuse(self, name: str, args: dict[str, Any]) -> bool:
-        if name != self.roles.get('refuse'):
-            return False
-        fixed = self.brief.get('refuse_args') if isinstance(self.brief.get('refuse_args'), dict) else {}
-        return all((args.get(k) == v for k, v in fixed.items()))
+        return self.ending_action(name, args) == 'decline'
+
+    def ending_action(self, name, args):
+        buy, refuse = self.roles.get('buy'), self.roles.get('refuse')
+        if not name or name not in (buy, refuse):
+            return ''
+        if buy != refuse:
+            return 'purchase' if name == buy else 'decline'
+        buy_args = self.brief.get('buy_args') or {}
+        refuse_args = self.quiet(name, self.brief.get('refuse_args') or {})
+        missing = object()
+        different = {key for key in buy_args.keys() | refuse_args.keys()
+                     if buy_args.get(key, missing) != refuse_args.get(key, missing)}
+        purchase = bool(different) and all(args.get(key, missing) == buy_args.get(key, missing) for key in different)
+        decline = bool(different) and all(args.get(key, missing) == refuse_args.get(key, missing) for key in different)
+        return 'purchase' if purchase else 'decline' if decline else 'unknown'
+
+    def purchase_hold(self):
+        if self.finished or self.left() <= 0:
+            return 'the store episode has no remaining action'
+        if self.refusal_stands():
+            return 'the shopper still refuses the current basket'
+        lines = {ident: qty for ident in self.cart_ids() if (qty := self.held_units(ident))}
+        if not lines:
+            return 'there is no current basket'
+        if self.checkout_quote_pending or any(ident in self.checkout_pending for ident in lines):
+            self.refresh_checkout()
+            lines = {ident: qty for ident in self.cart_ids() if (qty := self.held_units(ident))}
+            if not lines or self.checkout_quote_pending or any(ident in self.checkout_pending for ident in lines):
+                return 'the store has not refreshed the affected cart lines'
+        if tuple(sorted(lines.items())) in self.refused_orders:
+            return 'the store refused this basket and the reason is unresolved'
+        reason = self.spending_hold(lines, payable=True)
+        if reason:
+            return reason
+        faults = self.line_faults(False)
+        if faults:
+            return '; '.join(faults[:3])
+        if self.bound and (links := self.fit_faults(list(lines))):
+            return '; '.join(links[:3])
+        if self.verdicts.get(self.check_key(list(lines))) is False:
+            return 'the current cart check found a problem'
+        return self.purchase_duty_hold()
 
     def quiet(self, name: str, args: dict[str, Any]) -> dict[str, Any]:
         schema = self.schemas.get(name) or {}
@@ -12871,6 +13169,8 @@ class Ending:
         if self.finished or self.broke or self.left() <= 0:
             return ''
         buy, refuse = (self.roles.get('buy'), self.roles.get('refuse'))
+        if self.checkout_pending or self.checkout_quote_pending:
+            self.refresh_checkout()
         fresh, holding = self.cart_holding()
         whole = self.whole_cart(holding)
         if self.finished or self.left() <= 0:
@@ -12892,7 +13192,9 @@ class Ending:
                 if broken:
                     return self.decline_now(refuse)
             if self.over_stated_limit():
-                self.trace.append({'kind': 'stated_limit_holds', 'limit': self.stated_limit})
+                self.trace.append({'kind': 'stated_limit_holds', 'limit': getattr(self, 'stated_limit', self.budget)})
+                if self.order_proven('finish limit'):
+                    return ''
                 return self.decline_now(refuse)
         if whole and buy and (holding or (self.cart_touched and (not fresh) and (self.left() >= self.limits.blind_buy_steps))):
             faults: list[str] = []
@@ -12920,17 +13222,10 @@ class Ending:
                 if self.finished or self.left() <= 0:
                     return ''
                 if reply is not None and again:
-                    self.buys += 1
-                    self.refused_at = self.step
                     self.observe(buy, reply.get('observation'))
-                    if not self.finished and (not reply.get('finished')):
-                        self.checkout_refused(reply)
                     return 'the checkout was refused: ' + self.show(reply.get('observation'))
                 if reply is not None:
-                    self.buys += 1
                     self.observe(buy, reply.get('observation'))
-                    if not self.finished and (not reply.get('finished')):
-                        self.checkout_refused(reply)
                     if self.finished or self.left() <= 0:
                         return ''
         if self.order_proven('finish'):
@@ -12965,11 +13260,8 @@ class Ending:
         return 1 + (self.limits.gate_steps - 1 if any((p['when'] == 'order' for p in self.process)) else 0)
 
     def over_stated_limit(self) -> bool:
-        limit = getattr(self, 'stated_limit', None)
-        if limit is None:
-            return False
-        total = sum(((self.price_of(i) or 0.0) * (self.held_units(i) or 0) for i in self.cart_ids()))
-        return total > limit + 1e-09
+        lines = {ident: qty for ident in self.cart_ids() if (qty := self.held_units(ident))}
+        return bool(self.spending_history and lines and self.spending_hold(lines, payable=True))
 
     def basket_refused(self) -> bool:
         held = {i: self.held_units(i) or 0 for i in self.cart_ids() if (self.held_units(i) or 0) > 0}
@@ -13021,7 +13313,7 @@ class Ending:
         out = []
         for i in self.named_ids(number):
             price = self.price_of(i)
-            if i not in self.full or price is None or (not self.buyable(i)) or self.sold_out(i) or (i in self.proven_refused):
+            if i not in self.full or price is None or (not self.buyable(i)) or self.sold_out(i) or i in self.proven_refused or i in self.checkout_pending:
                 continue
             if cap is not None and price > cap + 1e-09:
                 continue
@@ -13109,67 +13401,206 @@ class Ending:
                     return f'{line} states nothing for "{need}". Aura searched for "{value}"; no listing read states it yet:\n' + seen + '\nSwap to a listing that states it if one fits; otherwise check out as the cart stands.'
         return ''
 
-    def checkout_refused(self, reply) -> None:
+    def checkout_refused(self, reply, dispatched=False) -> None:
         cart = {i: self.held_units(i) or 0 for i in self.cart_ids() if (self.held_units(i) or 0) > 0}
         if not cart or not isinstance(reply, dict):
             return
         text = self.spoken(reply.get('observation'))
-        total = sum(((self.price_of(i) or 0.0) * q for i, q in cart.items()))
-        ground = 'other'
-        if re.search('gone up|crept up|marked higher|dearer|more expensive|pricier|asks more money|costs different money|marked differently|(?:amount|money|price|sticker|dollar|cost|charge)\\b.{0,40}\\b(?:altered|not the same|moved|tweaked|changed|risen|rose|jumped|climbed|went up)', text, re.I):
-            ground = 'price'
-        elif re.search('none left|no more|sold out|out of stock|\\bgone\\b|bought the last|the last of|taken the final|zero left|run dry|nothing left|unavailable|unobtainable|disappeared|grabbed the lot|\\bbare\\b|vanished|snapped up|all out', text, re.I):
-            ground = 'stock'
-            if len(cart) == 1:
-                self.gone[next(iter(cart))] = self.step
-        elif re.search('good news|topped up|more room|refund|bonus|spend more|up to the amount', text, re.I):
-            ground = 'budget up'
-        elif re.search("no need to worry|let (?:it )?go|\\baside\\b|no longer|don'?t trouble|loosen|off the (?:list|checklist)|widen the net|further afield", text, re.I):
-            ground = 'drop'
-        elif re.search('limit|budget|spend|afford|price|cost|charge|\\bover\\b|\\d{2,}', text, re.I):
-            ground = 'price'
-            figures = [float(f.replace(',', '')) for f in re.findall('\\d[\\d,]*(?:\\.\\d+)?', text)]
-            figures = [f for f in figures if f >= 10]
-            if figures and max(figures) >= total - 1e-09:
-                ground = 'budget up'
-            elif figures and max(figures) >= 0.2 * total:
-                ground = 'limit'
-                self.stated_limit = min(getattr(self, 'stated_limit', None) or float('inf'), max(figures))
-        if ground in ('price', 'limit'):
-            self.refused_total = min(self.refused_total, total)
-        if ground in ('stock', 'price', 'limit', 'other'):
+        limit_changed = self.record_spending(text, 'checkout refusal')
+        grounds = set()
+        if re.search('gone up|crept up|marked higher|dearer|more expensive|pricier|asks more money|costs different money|marked differently|(?:amount|money|price|sticker|dollar|cost|charge)\\b.{0,40}\\b(?:altered|not the same|moved|tweaked|changed|risen|rose|jumped|climbed|went up|fell|dropped|went down|come down)', text, re.I):
+            grounds.add('price')
+        if re.search('none left|sold out|out of stock|bought the last|the last of|taken the final|zero left|run dry|nothing left|unavailable|unobtainable|disappeared|grabbed the lot|vanished|snapped up|all out', text, re.I):
+            grounds.add('stock')
+        if re.search("no need to worry|let (?:it )?go|\\baside\\b|don'?t trouble|loosen|off the (?:list|checklist)|widen the net|further afield", text, re.I):
+            grounds.add('drop')
+        if limit_changed:
+            grounds.add('limit' if self.spending_hold(cart, payable=True) else 'budget up')
+        observations = grounds & {'price', 'stock'}
+        if dispatched and observations:
+            named = [ident for ident in cart if re.search(r'(?<![\w-])' + re.escape(ident) + r'(?![\w-])', text)]
+            for ident in named or cart:
+                self.checkout_pending.setdefault(ident, set()).update(observations)
+            self.checkout_reads.clear()
+            if 'price' in observations:
+                self.checkout_quote_pending = isinstance(self.cart_view, dict) and bool(self.cart_charges(self.cart_view))
+                self.cart_seen_at = -1
+        if dispatched and not grounds:
             self.refused_orders.add(tuple(sorted(cart.items())))
-        self.trace.append({'kind': 'checkout_refused', 'ground': ground, 'basket': cart, 'text': text[:160]})
+        ordered = sorted(grounds or {'other'})
+        self.trace.append({'kind': 'checkout_refused', 'ground': ordered[0], 'grounds': ordered, 'basket': cart, 'text': text[:160]})
+
+    def checkout_observed(self, tool, seen):
+        if not isinstance(seen, (dict, list)) or _failed(seen):
+            return
+        cart_tool = tool == self.roles.get('cart_view')
+        records = self.records_in(seen)
+        for ident, record in records:
+            needed = self.checkout_pending.get(ident)
+            if not needed:
+                continue
+            qty = self.held_units(ident)
+            if cart_tool and (not qty or self.unit_counts(record) != [qty]):
+                continue
+            price = self.price_figure(record.get(self.price_key))
+            if 'price' in needed and price is not None and 0 <= price < float('inf'):
+                needed.discard('price')
+            stock = record.get(self.stock_key) if self.stock_key else None
+            if isinstance(stock, str):
+                if re.fullmatch(STOCK_OUT, stock.strip(), re.I):
+                    stock = False
+                elif re.fullmatch(r'in stock|available', stock.strip(), re.I):
+                    stock = True
+            if 'stock' in needed and isinstance(stock, (int, float)):
+                needed.discard('stock')
+                if stock is False or (not isinstance(stock, bool) and qty and stock < qty):
+                    self.unavailable.add(ident)
+                else:
+                    self.unavailable.discard(ident)
+            if not needed:
+                del self.checkout_pending[ident]
+            self.absorb(record)
+            self.trace.append({'kind': 'checkout_refresh', 'id': ident, 'tool': tool, 'remaining': sorted(needed)})
+        if cart_tool and isinstance(seen, dict):
+            quantities = {ident: counts[0] for ident, line in records
+                          if len(counts := self.unit_counts(line)) == 1}
+            held = {ident: qty for ident in self.cart_ids() if (qty := self.held_units(ident))}
+            if held and len(records) == len(held) and quantities == held:
+                self.cart_view = seen
+                self.cart_seen_at = self.step
+                if self.payable_amount(held)[0] is not None:
+                    self.checkout_quote_pending = False
+
+    def refresh_checkout(self):
+        ids = [ident for ident in self.cart_ids() if ident in self.checkout_pending]
+        for tool in dict.fromkeys((self.roles.get('offer'), self.roles.get('open'), self.roles.get('cart_view'))):
+            if not tool:
+                continue
+            target = self.single_target(tool)
+            if tool != self.roles.get('cart_view') and not target:
+                continue
+            for ident in ids if target else ['']:
+                if self.finished or self.left() <= self.tail() or self.rushed():
+                    return
+                if (tool, ident) in self.checkout_reads or (ident and ident not in self.checkout_pending):
+                    continue
+                faults = []
+                args = _shape({target: ident} if target else {}, self.schemas.get(tool), 'args', faults)
+                self.checkout_reads.add((tool, ident))
+                reply = self.act(tool, args) if not faults else None
+                self.trace.append({'kind': 'checkout_refresh_attempt', 'id': ident, 'tool': tool,
+                                   'result': 'unavailable' if reply is None else 'read'})
+            if not self.checkout_quote_pending and not any(ident in self.checkout_pending for ident in ids):
+                return
 
     def proven_basket(self) -> dict[str, int] | None:
         each = self.brief.get('budget_scope') == 'each'
         capped = isinstance(self.budget, (int, float)) and (not isinstance(self.budget, bool))
+        started = time.monotonic()
+        finish_at = started + self.limits.task_seconds - self.clock() - 0.1
+        deadline = min(started + 0.9, finish_at)
+        expanded = 0
+
+        def bounded(reason):
+            self.trace.append({'kind': 'proven_basket_bound', 'reason': reason, 'expanded': expanded})
+
+        def timeout():
+            return time.monotonic() >= deadline
+
+        if len(self.items) * 4096 > 64 * 1024 * 1024:
+            return bounded('memory')
+        if not self.items:
+            return None
         owned = self.line_items()
         width = 5 if len(self.items) <= 6 else 3
-        full = [self.proven_candidates(number, 0.0) for number in range(1, len(self.items) + 1)]
-        if not full or not all(full):
-            return None
+        held = []
+        pools = []
+        prices = {}
+        for number, item in enumerate(self.items, 1):
+            if timeout():
+                return bounded('reserve' if deadline == finish_at else 'time')
+            pool = self.proven_candidates(number, 0.0)
+            if not pool:
+                return None
+            current = next((listing for listing in pool if owned.get(listing) == number), pool[0])
+            held.append(current)
+            options = pool[:width]
+            if current not in options:
+                options = [*options, current]
+            for listing in options:
+                if listing not in prices:
+                    prices[listing] = self.price_of(listing) or 0.0
+            pools.append(sorted(((listing, prices[listing] * item.qty) for listing in options),
+                                key=lambda option: (option[1], option[0])))
+
+        def allowed(combo):
+            picks = {}
+            for listing, item in zip(combo, self.items):
+                picks[listing] = picks.get(listing, 0) + item.qty
+            spent = sum(prices[listing] * quantity for listing, quantity in picks.items())
+            if capped and (not each) and spent > self.budget + 1e-09:
+                return None
+            if tuple(sorted(picks.items())) in self.refused_orders:
+                return None
+            if getattr(self, 'stated_limit', None) is not None and spent > self.stated_limit + 1e-09:
+                return None
+            if self.spending_limits and self.spending_hold(picks):
+                return None
+            return picks
+
         apart = bool(re.search('\\b(?:different|another|other|separate|distinct)\\b', self.request or '', re.I))
-        held = tuple((next((i for i in pool if owned.get(i) == number), pool[0]) for number, pool in enumerate(full, 1)))
-        pools = [pool[:width] + ([h] if h not in pool[:width] else []) for pool, h in zip(full, held)]
-        combos = sorted(itertools.product(*pools), key=lambda c: (sum(((self.price_of(i) or 0.0) * item.qty for i, item in zip(c, self.items))), c))
+        cheapest = [pool[0][1] for pool in pools]
         for shared in (False, True):
             if shared and apart:
                 break
-            for combo in [held] + combos:
-                if not shared and len(set(combo)) < len(combo):
+            if timeout():
+                return bounded('reserve' if deadline == finish_at else 'time')
+            if shared or len(set(held)) == len(held):
+                picks = allowed(held)
+                if picks is not None:
+                    return picks
+            if self.left() <= self.tail():
+                return bounded('reserve')
+
+            best_key = None
+            best = None
+            combo = []
+            costs = cheapest.copy()
+            next_choices = [0]
+            while next_choices:
+                if timeout():
+                    return bounded('reserve' if deadline == finish_at else 'time')
+                depth = len(next_choices) - 1
+                if depth < len(combo):
+                    combo.pop()
+                    costs[depth] = cheapest[depth]
+                index = next_choices[depth]
+                if index == len(pools[depth]):
+                    next_choices.pop()
                     continue
-                picks: dict[str, int] = {}
-                for i, item in zip(combo, self.items):
-                    picks[i] = picks.get(i, 0) + item.qty
-                spent = sum(((self.price_of(i) or 0.0) * q for i, q in picks.items()))
-                if capped and (not each) and spent > self.budget + 1e-09:
+                if expanded == 50_000:
+                    return bounded('nodes')
+                expanded += 1
+                next_choices[depth] += 1
+                listing, cost = pools[depth][index]
+                if not shared and listing in combo:
                     continue
-                if tuple(sorted(picks.items())) in self.refused_orders or spent >= self.refused_total - 1e-09:
+                combo.append(listing)
+                costs[depth] = cost
+                estimate = sum(costs)
+                if best_key is not None and estimate > best_key[0] + max(1.0, abs(estimate), abs(best_key[0])) * 1e-12:
                     continue
-                if getattr(self, 'stated_limit', None) is not None and spent > self.stated_limit + 1e-09:
+                if depth + 1 < len(pools):
+                    next_choices.append(0)
                     continue
-                return picks
+                key = (estimate, tuple(combo))
+                if best_key is None or key < best_key:
+                    picks = allowed(combo)
+                    if picks is not None:
+                        best_key = key
+                        best = picks
+            if best is not None:
+                return best
         return None
 
     def cart_basket(self, picks: dict[str, int], why: str) -> bool | None:
@@ -13233,10 +13664,7 @@ class Ending:
             return False
         reply = self.act(buy, args)
         if reply is not None:
-            self.buys += 1
             self.observe(buy, reply.get('observation'))
-            if not self.finished and (not reply.get('finished')):
-                self.checkout_refused(reply)
         return self.finished
 
     def decline_now(self, refuse):
@@ -13582,9 +14010,6 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
         reply = self.act(buy, args)
         if reply is None:
             return ''
-        self.buys += 1
-        if not reply.get('finished'):
-            self.refused_at = self.step
         self.observe(buy, reply.get('observation'))
         return '\n[Aura] The requirements changed at the checkout: Aura put ' + ident + ' in place of ' + line + ' (an independent check of the cart with it says it meets every requirement now in force; ' + '; '.join(done) + ') and checked out. Store reply: ' + self.show(reply.get('observation'))
 
@@ -13876,6 +14301,8 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
             self.env.foresee(self.views_ahead(calls, index, name, args))
         reply = self.act(name, args)
         if reply is None:
+            if self.checkout_blocked:
+                return 'The checkout was held without using a step: ' + self.checkout_blocked
             return 'The call failed (network or server). You may try again.'
         observation = reply.get('observation')
         if many and isinstance(args.get(many), list) and (len(args[many]) > 1):
@@ -13939,12 +14366,6 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
         if name == self.roles.get('cart_view'):
             self.cart_view = observation
             self.cart_seen_at = self.step
-        if self.is_buy(name, args):
-            self.buys += 1
-            if not reply.get('finished'):
-                self.refused_at = self.step
-                self.refused_cart = {i: self.held_units(i) or 0 for i in self.cart_ids() if (self.held_units(i) or 0) > 0}
-                self.checkout_refused(reply)
         text = self.show(observation) + paged + trimmed
         probe = self.take_probe()
         if probe:

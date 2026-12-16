@@ -37,6 +37,7 @@ class Basket:
         self.refused_orders = refused
         self.refused_total = refused_total
         self.stated_limit = stated_limit
+        self.spending_limits = {}
         self.steps = steps
         self.limits = SimpleNamespace(gate_steps=5, task_seconds=120)
         self.process = []

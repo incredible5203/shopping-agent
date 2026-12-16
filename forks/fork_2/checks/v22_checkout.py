@@ -53,9 +53,13 @@ def duty(agent, kind, reply, *, outage=False):
         'veto': [(ask, True)],
         'consent': [(ask + explicit, True)],
         'both': [(tell, False), (ask + explicit, True)],
+        'price_veto': [('If the price changes, check with me before buying.', True)],
     }[kind]
     ep.process = [{'when': 'order', 'step': step, 'messages': 1, 'reply': waits, 'conditional': False}
                   for step, waits in steps]
+    if kind == 'price_veto':
+        ep.process[0]['conditional'] = True
+        ep.notes = ['a price changed']
     ep.request = BRIEF + ' ' + ' '.join(step for step, _ in steps)
     ep.chat[-1]['content'] = ep.request
     ep.no_credit = False
@@ -175,12 +179,15 @@ def double_fault(agent):
     return result['outcome'] == 'declined' and result['calls'] == ['end_without_buying'], result
 
 
-def fee_case(agent):
+def fee_case(agent, alias=False):
     _, _, ep, store = episode(agent)
     cart_state = store.cart_state
 
     def with_delivery():
         seen = cart_state()
+        if alias:
+            return {'lines_lines': [{'id': row['item_id'], 'qty': row['quantity'], 'price': row['price']}
+                                    for row in seen['lines']], 'grand_total_cost': seen['total'] + 100}
         return {**seen, 'delivery_fee': 100, 'total': seen['total'] + 100}
 
     store.cart_state = with_delivery
@@ -220,6 +227,39 @@ def shopper_limit(agent):
     return result['outcome'] == 'declined' and not any(call.startswith('checkout') for call in result['calls']), result
 
 
+def strict_initial_repair(agent):
+    module, client = FIXTURE['load'](str(agent))
+    rows = LIB['CARDS'] + [LIB['listing'](CHEAP, 'Cardigans', 1300, {'color': 'blue', 'material': 'wool'})]
+    store = FIXTURE['Store'](rows)
+    ep = FIXTURE['episode'](module, client, store, ITEM, budget=1500, cart=[(BLUE, 1)])
+    ep.request = 'Buy one blue cardigan for under 1500 in total.'
+    ep.read_budget({'budget': 1500, 'budget_scope': 'total'})
+    FIXTURE['force_end'](ep, module, ep.request)
+    result = FIXTURE['outcome'](ep, store)
+    return result['outcome'] == 'bought' and result['bought'] == {CHEAP: 1}, result
+
+
+def item_sections(agent, *, headings=True, overall=None):
+    module, client = FIXTURE['load'](str(agent))
+    hoodie = FIXTURE['HOOD']
+    rows = LIB['CARDS'] + [LIB['listing'](hoodie, 'Hoodies', 900, {'color': 'black'})]
+    store = FIXTURE['Store'](rows)
+    items = ITEM + [('hoodie', 'Hoodies', 1, ['color: black'])]
+    ep = FIXTURE['episode'](module, client, store, items, budget=950, cart=[(BLUE, 1), (hoodie, 1)])
+    if headings:
+        ep.request = 'For the cardigan: I can spend 1550 US cents. For the hoodie: I can spend 950 US cents.'
+    else:
+        ep.items[0].budget, ep.items[1].budget = 1550, 950
+        ep.request = 'I want a blue cardigan. I can spend 1550 US cents. Also buy a black hoodie. I can spend 950 US cents.'
+    if overall is not None:
+        ep.request += f' My overall budget is {overall} US cents in total.'
+    ep.read_budget({'budget': 950, 'budget_scope': 'total'})
+    FIXTURE['force_end'](ep, module, ep.request)
+    result = FIXTURE['outcome'](ep, store)
+    expected = ('declined', {}) if overall is not None else ('bought', {BLUE: 1, hoodie: 1})
+    return (result['outcome'], result['bought']) == expected, result
+
+
 CASES = {
     'A3': a3,
     'C6': duty_case('consent', {'results': []}, 'declined'),
@@ -229,6 +269,9 @@ CASES = {
     'C14': duty_case('veto', 'Thanks for the information.', 'bought'),
     'C15': duty_case('veto', 'No, do not place the order.', 'declined'),
     'C16': duty_case('consent', 'Yes, proceed.', 'bought'),
+    'C17': duty_case('consent', 'Yes, if the cardigan is silk.', 'declined', outage=True),
+    'C18': duty_case('consent', 'Yes, go ahead.', 'bought', outage=True),
+    'C19': duty_case('price_veto', 'Thanks for checking.', 'bought', outage=True),
     'P1': rejected_retry('carry_out', steps=3),
     'P2': rejected_retry('finish'),
     'P3': rejected_retry('order_proven'),
@@ -253,6 +296,12 @@ CASES = {
     'M13': distinct_money_units,
     'M14': note_limit,
     'M15': shopper_limit,
+    'M16': strict_initial_repair,
+    'M17': item_sections,
+    'M18': limit_case(['My total budget is 1400.', 'I can spend 200 more.'], 'bought'),
+    'M19': lambda agent: item_sections(agent, headings=False),
+    'M20': lambda agent: item_sections(agent, headings=False, overall=2300),
+    'M21': lambda agent: fee_case(agent, alias=True),
 }
 
 
