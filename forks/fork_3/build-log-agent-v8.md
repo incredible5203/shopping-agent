@@ -4,6 +4,11 @@
 under the [v8 plan](update-plan-agent-v8-2026-12-16.md). Release remains on hold. The
 working build is [agent.py](agent.py). The [frozen v7 B pair](agent_v7.json) is untouched.
 
+**Decision after KL** — Hold the candidate at [build 24dbb11bd](#paid-kl-results-and-decision).
+The new run bought the exact number of units for every goal. It passed 11 of 22 baskets
+against a minimum of 12. The harness also refused two model attempts. Total spend was
+$0.785624. J5 and CE remain unrun.
+
 ## What changed
 
 The earlier controller could warn that two listings represented one goal and still purchase
@@ -120,3 +125,91 @@ The preflight provider listing included all three configured models. Posted inpu
 prices per million tokens were $0.10 and $0.50 for Haiku and Luna and $2 and $10 for Sonnet.
 The provider budget check covered the full $10.80 cap. No wallet action, version freeze or
 submission is part of this evaluation.
+
+## Paid KL results and decision
+
+The [registered run](analysis/v8-build/out/paid/plan.json) used build
+`24dbb11bd6dc8a48a3a9aee8c2e3c2d0e3d0e31d`. The [diagnostic record](analysis/v8-build/out/paid/kl.json)
+lists all 53 goals, requested and ordered counts, prices in cents, comparison IDs,
+input hashes, admission evidence and every lost basket. These results describe the
+recorded run. The strict phase check rejected it.
+
+| Cell | v7 B | v8 | Required | Admitted calls | Charged | Cap |
+|---|---:|---:|---:|---:|---:|---:|
+| KL2 | 7/13 | 7/13 | | 141 | $0.453840 | $0.80 |
+| KL3 | 5/9 | 4/9 | | 108 | $0.331784 | $0.60 |
+| KL | 12/22 | 11/22 | 12/22 | 249 | $0.785624 | $1.40 |
+
+All 22 episodes ended in one accepted order each, with no error or hang. All 53 goals
+received exactly their requested quantities, totaling 64 units. No goal had two listings,
+a price above its labeled limit or a missing unit. There were no unrelated listings by
+the replica's aisle assignment. The item verdicts were 39 correct, eight unmet requests,
+six needs not found and zero unjudged. A correct quantity alone does not satisfy a goal.
+
+The [checkout audit](analysis/v8-build/paid_decisions.py) reconstructed the cart at all
+22 outgoing order calls. The agent's cart matched the raw and canonical ledgers. The
+28 whole-cart writes produced 57 canonical edits. There were zero unresolved writes,
+refused checkouts, orders through a hold or stale approvals. No case required approval
+or produced a gate stop. None of the 94 demand checks found a conflict or proposed a
+repair. These runs give no independent evidence for a new veto, approval or retry path.
+
+### Why the phase stopped
+
+1. **Performance.** The candidate was one basket below the registered minimum. One seed
+   and different model responses limit attribution. Keep the score and threshold as recorded.
+2. **Harness budget.** KL3 refused attempts 13 and 14 on
+   `t-b47de9595e+t-b834e3e526+t-dea5de2a48`. These identical Haiku requests followed
+   12 admitted calls. The basket eventually passed on both versions. All 18 admitted
+   requests for that episode returned successfully. The two local refusals incurred no
+   provider charges. They affected neither lost basket directly.
+
+   I selected three workers per KL cell. B used one. The harness reserves the estimated
+   upper cost of each in-flight call against a shared cell limit. Either refused request
+   required $0.100405. Even combined with the entire eventual KL3 spend of $0.331784,
+   this fits the $0.60 cap. Concurrent reservations account for the refusal. The exact
+   in-flight amounts were not logged. Keep one worker per cell in any separately approved
+   comparison with B. No repeat run was made.
+
+   The [original runner](analysis/v8-build/paid.py) stopped on the nonzero refusal count.
+   The [strict reader](analysis/v8-build/paid_read.py) independently rejected KL3.
+   [Post-run diagnostics](analysis/v8-build/kl_hold.py) leave both checks intact. They
+   separately audit admitted responses and preserve both refused requests in playback.
+   Counts, cell limits and thresholds remain unchanged.
+
+3. **Episode cost review.** KL2 `t-0040fbe66b+t-108fbf1075` was the only episode above
+   the agent's $0.04885556 estimate ceiling. Replay verified that $0.02991735 prior spend
+   plus the $0.01880000 judge estimate fit at $0.04871735. The actual final call cost
+   $0.01923500, bringing the episode to $0.04915235. The admission decision followed the
+   rule. This is separate from the KL3 harness refusals.
+
+### Paired diagnosis
+
+[Playback](analysis/v8-build/paid_trace.py) first reproduced v8 and then ran frozen B
+against the same recorded inputs. Both agents matched all 251 request attempts, including
+the two local refusals. The harness reports those refusals to the agent as network errors.
+Playback used that same local result with zero elapsed time for each refusal. The other
+249 calls used their recorded responses and elapsed times. Both agents produced the same
+store actions, orders and verdicts on all 22 histories, with no unscored pair. This
+includes the gain and both losses. The comparison shows no lost pass caused by a checkout
+change on these recordings. It cannot establish future equivalence.
+
+The following comparisons use the separate historical B and fresh v8 runs. In both losses
+the first generated reply differed on a matching request. The first different model
+request was call three. The observations explain which item changed. The empirical
+labels do not identify a unique cause of rejection.
+
+| Basket | Observed change |
+|---|---|
+| KL2 `t-0040fbe66b+t-108fbf1075` gained | A follow-up question identified a single cola. A $1.16 single replaced the $0.79 multipack. |
+| KL2 `t-cfa0144fb0+t-dea5de2a48` lost | First different store action at step 19. A $7.48 pair of Mary Janes replaced the passing $3.53 pair. The model flagged a possible leather conflict. Both listings mention PU leather. The two jam units still passed. |
+| KL3 `t-4818b794cc+t-4c419a2ae3+t-52bddabbe7` lost | First different store action at step 16. B asked about style and learned “basic.” The new run asked about pattern and received no preference. The new $0.86 shirt lacked the style field of the passing $1.23 shirt. Dress and TV were unchanged. |
+| KL3 `t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0` failed in both runs | B bought sweaters totaling $127.18 against $109.75. The fresh run selected one $37.19 sweater from the start. The $89.99 second sweater never entered its cart. The sweatshirt and shoes failed. Only replay on the old history demonstrates the actual block. |
+
+### Disposition
+
+Stop after KL. J5, its D37 protocol validation and CE0/CE1 remain pending. No further
+paid call was made. D20, complete D43 checkout coverage, stock and price recovery,
+termination and the outcome of a lost checkout response remain open. No qualifying
+race score or combined validator and agent cost can be inferred. No v8 freeze,
+staging, submission or wallet action occurred. The [reproduction notes](analysis/v8-build/README.md)
+describe the offline checks and the two expected refusal statuses.

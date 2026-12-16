@@ -1,0 +1,1906 @@
+{
+  "phase": "kl",
+  "build": "24dbb11bd6dc8a48a3a9aee8c2e3c2d0e3d0e31d",
+  "sha256": "cc3100c7cd4e4393e7984b54f45c1dce384341bbe2b554586a1c3bc258c05ef8",
+  "plan": "dfeea5e431aa89733d995d7cc70e6a63caa23b484866afd5dc801389bce197fc",
+  "paired_report": "86d89485a598d9d7bcf7fe693d440de0ce34d8da2948f35fb35bdef0793e540a",
+  "instruments": {
+    "audit_wave.py": "66635cc907a34c59668596e3bb6003ce928010621fdc8610a34e4254a6c591be",
+    "duplicate_audit.py": "1cdf8895ccec9b35e02630d301ef59ba5f27baaf980c29eba302df436b740b8d",
+    "paid_read.py": "128ea54591c550d137a26fa55a152004eb286df48210abc587d45472518d5fa7",
+    "kl_hold.py": "65c99f082b7dd04eb1c0a9007e4e8c108e812fc7e62b07ea1937082d268b7909",
+    "paid_record.py": "aa5ca4d96ec269bfd8f01650c6bbf9954f24df4fd6ff6ea50edec20a2a41408b",
+    "paid_decisions.py": "9a9e5f59303b44f79ae608f674179b60a56235d46f3d156df6ee5266aea2e83e",
+    "paid_trace.py": "20efd1a7104e1afcb4766de704ae20716a430fcc20e1d67a5cd6bde3938bc608"
+  },
+  "summary": {
+    "groups": {
+      "KL": {
+        "total": 22,
+        "baseline": 12,
+        "candidate": 11,
+        "minimum": 12
+      }
+    },
+    "bars": {
+      "KL": false
+    },
+    "paired": 22,
+    "goals": 53,
+    "requested": 64,
+    "bought": 64,
+    "orders": 22,
+    "spend": 0.785624,
+    "gains": [
+      [
+        "KL2",
+        "t-0040fbe66b+t-108fbf1075"
+      ]
+    ],
+    "losses": [
+      [
+        "KL2",
+        "t-cfa0144fb0+t-dea5de2a48"
+      ],
+      [
+        "KL3",
+        "t-4818b794cc+t-4c419a2ae3+t-52bddabbe7"
+      ]
+    ],
+    "unjudged": [],
+    "review": [
+      "KL3 had two model requests refused by the cell budget. Diagnostic only.",
+      "failed bars KL"
+    ]
+  },
+  "baseline_review": [],
+  "decisions": {
+    "build": "24dbb11bd6dc8a48a3a9aee8c2e3c2d0e3d0e31d",
+    "counts": {
+      "Cairn_object": 68,
+      "KmAsk_object": 90,
+      "approval_matched": 0,
+      "approval_required": 0,
+      "attempts": 22,
+      "budget_refusals": 2,
+      "checks_with_fixes": 0,
+      "checks_with_issues": 0,
+      "episodes": 22,
+      "gate_stops": 0,
+      "model_calls": 249,
+      "order_checks": 94,
+      "orders": 22,
+      "refused_checkouts": 0,
+      "refused_writes": 0,
+      "request_alts": 2,
+      "request_brief": 22,
+      "request_hear": 22,
+      "request_judge": 22,
+      "request_loop": 22,
+      "request_open": 22,
+      "request_plan": 22,
+      "request_shape": 22
+    },
+    "flags": [],
+    "phase": "kl",
+    "request_counts_are_episodes": true,
+    "review": {},
+    "sha256": "cc3100c7cd4e4393e7984b54f45c1dce384341bbe2b554586a1c3bc258c05ef8",
+    "source_report": "86d89485a598d9d7bcf7fe693d440de0ce34d8da2948f35fb35bdef0793e540a"
+  },
+  "cells": {
+    "KL2": {
+      "total": 13,
+      "baseline": 7,
+      "candidate": 7,
+      "usd": 0.45384,
+      "audit": [
+        "  COST f3v8 KL2 t-0040fbe66b+t-108fbf1075 actual=0.04915235 ceiling=0.04885556 last=judge prior=0.02991735 admitted_estimate=0.01880000 bill=0.01923500 prior+estimate=0.04871735",
+        "f3v8 KL2 verified 13, passed 7, spend=0.453840, raw single=0 multi=15, canonical writes=28, refused/unknown=0, gates=0, over_ceiling=1, units bought=32 asked including missing and declined=32"
+      ],
+      "calls_sha256": "a3965450559604d3f2620dcd3f17c683ed606cb92a0da10189d2654694f835d1",
+      "baseline_build": "99f901c7723dcd7f43a7be5c23a94f64cfd9dcce",
+      "baseline_sha256": "82d06256d5db31485807147eb9c9da1d1a682fd5d31a4d1799a1673ccb8fc61a",
+      "baseline_calls_sha256": "6468632701455385ea1617eb3545aeaad8cc495ce666e49bbee7a5c54bf9517e",
+      "baseline_episodes_sha256": "cdaa23baeef6cacf098ea4ec6b4189440c9e2d8e77eaa84bdcd9845778f5331c",
+      "episodes_sha256": "3280b02962e24b6a28f5e1cbf053b58ec24d64237c5f89e02a07e5ec950cac27"
+    },
+    "KL3": {
+      "total": 9,
+      "baseline": 5,
+      "candidate": 4,
+      "usd": 0.331784,
+      "audit": [
+        {
+          "counts": {
+            "multi": 13,
+            "canonical": 29,
+            "refused": 0,
+            "asked": 32,
+            "bought": 32
+          },
+          "admitted": 108,
+          "budget_refusals": [
+            {
+              "task": "t-b47de9595e+t-b834e3e526+t-dea5de2a48",
+              "log_row": 95,
+              "admitted_before": 12,
+              "bytes": 80810,
+              "reserve_usd": 0.100405,
+              "preceding_reported_usd": 0.308487245
+            },
+            {
+              "task": "t-b47de9595e+t-b834e3e526+t-dea5de2a48",
+              "log_row": 97,
+              "admitted_before": 12,
+              "bytes": 80810,
+              "reserve_usd": 0.100405,
+              "preceding_reported_usd": 0.311918585
+            }
+          ],
+          "diagnostic_only": true
+        }
+      ],
+      "calls_sha256": "aabed9dea9d5534a7ee507bd36f58ebac5d6e9cd1a4c22198d4610c6eb375e1f",
+      "baseline_build": "99f901c7723dcd7f43a7be5c23a94f64cfd9dcce",
+      "baseline_sha256": "82d06256d5db31485807147eb9c9da1d1a682fd5d31a4d1799a1673ccb8fc61a",
+      "baseline_calls_sha256": "442c8e8ec1cc0f65090f6bf1e2299b858fa1a9dc74d77cb5ad724b6de4be29f2",
+      "baseline_episodes_sha256": "32a5687826899f37b1b49c8425f0088e248d36b169ee4d2d25390f0641fe6fff",
+      "episodes_sha256": "df46c20cdaffb95c49c60d9ae7431bbb3c59faaa2760a7cccb4a8aaccfc76ac2"
+    }
+  },
+  "episodes": {
+    "KL2/t-0040fbe66b+t-108fbf1075": {
+      "baseline": false,
+      "candidate": true,
+      "category": "correct",
+      "ordered": true,
+      "charged": 1239,
+      "cost_usd": 0.049152,
+      "baseline_goals": [
+        {
+          "task": "t-0040fbe66b",
+          "aisle": "Routers",
+          "wanted": 1,
+          "budget": 1500,
+          "lines": {
+            "p-7aa5c0f82559": 1
+          },
+          "units": 1,
+          "cents": 1123,
+          "over_units": 0,
+          "over_cents": 0
+        },
+        {
+          "task": "t-108fbf1075",
+          "aisle": "Cola",
+          "wanted": 1,
+          "budget": 450,
+          "lines": {
+            "p-8a5f3dd600fd": 1
+          },
+          "units": 1,
+          "cents": 79,
+          "over_units": 0,
+          "over_cents": 0
+        }
+      ],
+      "goals": [
+        {
+          "task": "t-0040fbe66b",
+          "aisle": "Routers",
+          "wanted": 1,
+          "budget": 1500,
+          "lines": {
+            "p-7aa5c0f82559": 1
+          },
+          "units": 1,
+          "cents": 1123,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        },
+        {
+          "task": "t-108fbf1075",
+          "aisle": "Cola",
+          "wanted": 1,
+          "budget": 450,
+          "lines": {
+            "p-2a560c6c65f8": 1
+          },
+          "units": 1,
+          "cents": 116,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        }
+      ]
+    },
+    "KL2/t-20fcb00ff0+t-275498f5da": {
+      "baseline": false,
+      "candidate": false,
+      "category": "incomplete",
+      "ordered": true,
+      "charged": 2158,
+      "cost_usd": 0.026577,
+      "goals": [
+        {
+          "task": "t-20fcb00ff0",
+          "aisle": "Dining Room Sets",
+          "wanted": 1,
+          "budget": 7550,
+          "lines": {
+            "p-173fcf1ca02c": 1
+          },
+          "units": 1,
+          "cents": 2012,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "needs_not_found"
+        },
+        {
+          "task": "t-275498f5da",
+          "aisle": "Prescription glasses",
+          "wanted": 1,
+          "budget": 240,
+          "lines": {
+            "p-78680c2707d1": 1
+          },
+          "units": 1,
+          "cents": 146,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        }
+      ]
+    },
+    "KL2/t-2f74bb051d+t-3254025544": {
+      "baseline": true,
+      "candidate": true,
+      "category": "correct",
+      "ordered": true,
+      "charged": 553,
+      "cost_usd": 0.03246,
+      "goals": [
+        {
+          "task": "t-2f74bb051d",
+          "aisle": "Men's Sneakers",
+          "wanted": 1,
+          "budget": 2800,
+          "lines": {
+            "p-1e19c28c3132": 1
+          },
+          "units": 1,
+          "cents": 435,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        },
+        {
+          "task": "t-3254025544",
+          "aisle": "Cola",
+          "wanted": 2,
+          "budget": 126,
+          "lines": {
+            "p-69b1d52e8e6e": 2
+          },
+          "units": 2,
+          "cents": 118,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        }
+      ]
+    },
+    "KL2/t-32cbbe307e+t-3553587b35": {
+      "baseline": true,
+      "candidate": true,
+      "category": "correct",
+      "ordered": true,
+      "charged": 7214,
+      "cost_usd": 0.039073,
+      "goals": [
+        {
+          "task": "t-32cbbe307e",
+          "aisle": "Sweatshirts and Hoodies",
+          "wanted": 2,
+          "budget": 8300,
+          "lines": {
+            "p-f1dd99609db5": 2
+          },
+          "units": 2,
+          "cents": 7000,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        },
+        {
+          "task": "t-3553587b35",
+          "aisle": "Maternity Bottoms",
+          "wanted": 1,
+          "budget": 965,
+          "lines": {
+            "p-7bce3123b485": 1
+          },
+          "units": 1,
+          "cents": 214,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        }
+      ]
+    },
+    "KL2/t-38edeb49f9+t-4818b794cc": {
+      "baseline": false,
+      "candidate": false,
+      "category": "incomplete",
+      "ordered": true,
+      "charged": 325,
+      "cost_usd": 0.0465,
+      "goals": [
+        {
+          "task": "t-38edeb49f9",
+          "aisle": "Dining Room Sets",
+          "wanted": 1,
+          "budget": 5100,
+          "lines": {
+            "p-239119046405": 1
+          },
+          "units": 1,
+          "cents": 170,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        },
+        {
+          "task": "t-4818b794cc",
+          "aisle": "Dresses & Jumpsuits",
+          "wanted": 1,
+          "budget": 1050,
+          "lines": {
+            "p-b48b1a5477d6": 1
+          },
+          "units": 1,
+          "cents": 155,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "request_not_met"
+        }
+      ]
+    },
+    "KL2/t-4c419a2ae3+t-52bddabbe7": {
+      "baseline": false,
+      "candidate": false,
+      "category": "incomplete",
+      "ordered": true,
+      "charged": 104,
+      "cost_usd": 0.022167,
+      "goals": [
+        {
+          "task": "t-4c419a2ae3",
+          "aisle": "Shirts",
+          "wanted": 1,
+          "budget": 396,
+          "lines": {
+            "p-0c1c16301837": 1
+          },
+          "units": 1,
+          "cents": 86,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "request_not_met"
+        },
+        {
+          "task": "t-52bddabbe7",
+          "aisle": "Smart TV",
+          "wanted": 1,
+          "budget": 15500,
+          "lines": {
+            "p-8489fb8356f1": 1
+          },
+          "units": 1,
+          "cents": 18,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        }
+      ]
+    },
+    "KL2/t-56b3551396+t-58da11237f": {
+      "baseline": true,
+      "candidate": true,
+      "category": "correct",
+      "ordered": true,
+      "charged": 1539,
+      "cost_usd": 0.045417,
+      "goals": [
+        {
+          "task": "t-56b3551396",
+          "aisle": "Men's Sneakers",
+          "wanted": 1,
+          "budget": 2500,
+          "lines": {
+            "p-a7cb907965b6": 1
+          },
+          "units": 1,
+          "cents": 469,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        },
+        {
+          "task": "t-58da11237f",
+          "aisle": "Routers",
+          "wanted": 1,
+          "budget": 1500,
+          "lines": {
+            "p-b3255c567af0": 1
+          },
+          "units": 1,
+          "cents": 1070,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        }
+      ]
+    },
+    "KL2/t-6d9462687c+t-6fd2a792df": {
+      "baseline": false,
+      "candidate": false,
+      "category": "incomplete",
+      "ordered": true,
+      "charged": 24,
+      "cost_usd": 0.024619,
+      "goals": [
+        {
+          "task": "t-6d9462687c",
+          "aisle": "Dining Room Sets",
+          "wanted": 3,
+          "budget": 2200,
+          "lines": {
+            "p-66c7273dde6a": 3
+          },
+          "units": 3,
+          "cents": 6,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        },
+        {
+          "task": "t-6fd2a792df",
+          "aisle": "Cola",
+          "wanted": 1,
+          "budget": 310,
+          "lines": {
+            "p-a87949d87c76": 1
+          },
+          "units": 1,
+          "cents": 18,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "needs_not_found"
+        }
+      ]
+    },
+    "KL2/t-9bcd8e8a37+t-9dd842ad5e": {
+      "baseline": true,
+      "candidate": true,
+      "category": "correct",
+      "ordered": true,
+      "charged": 749,
+      "cost_usd": 0.029928,
+      "goals": [
+        {
+          "task": "t-9bcd8e8a37",
+          "aisle": "Shirts",
+          "wanted": 1,
+          "budget": 405,
+          "lines": {
+            "p-e28019b54cf9": 1
+          },
+          "units": 1,
+          "cents": 70,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        },
+        {
+          "task": "t-9dd842ad5e",
+          "aisle": "Fall/Winter Footwears",
+          "wanted": 1,
+          "budget": 715,
+          "lines": {
+            "p-e19dd1c81f71": 1
+          },
+          "units": 1,
+          "cents": 679,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        }
+      ]
+    },
+    "KL2/t-a38af7fbd2+t-a9bf915ffc": {
+      "baseline": false,
+      "candidate": false,
+      "category": "incomplete",
+      "ordered": true,
+      "charged": 4619,
+      "cost_usd": 0.046213,
+      "goals": [
+        {
+          "task": "t-a38af7fbd2",
+          "aisle": "Women's Sweaters and Cardigans",
+          "wanted": 1,
+          "budget": 10975,
+          "lines": {
+            "p-150ab7d1f288": 1
+          },
+          "units": 1,
+          "cents": 3719,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        },
+        {
+          "task": "t-a9bf915ffc",
+          "aisle": "Sweatshirts and Hoodies",
+          "wanted": 1,
+          "budget": 6550,
+          "lines": {
+            "p-eb4d46dfb609": 1
+          },
+          "units": 1,
+          "cents": 900,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "request_not_met"
+        }
+      ]
+    },
+    "KL2/t-b47de9595e+t-b834e3e526": {
+      "baseline": true,
+      "candidate": true,
+      "category": "correct",
+      "ordered": true,
+      "charged": 7220,
+      "cost_usd": 0.024731,
+      "goals": [
+        {
+          "task": "t-b47de9595e",
+          "aisle": "Women's Sweaters and Cardigans",
+          "wanted": 2,
+          "budget": 4800,
+          "lines": {
+            "p-10dea96f8a77": 2
+          },
+          "units": 2,
+          "cents": 4580,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        },
+        {
+          "task": "t-b834e3e526",
+          "aisle": "Sweatshirts and Hoodies",
+          "wanted": 1,
+          "budget": 8450,
+          "lines": {
+            "p-3cd39e875c73": 1
+          },
+          "units": 1,
+          "cents": 2640,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        }
+      ]
+    },
+    "KL2/t-cfa0144fb0+t-dea5de2a48": {
+      "baseline": true,
+      "candidate": false,
+      "category": "incomplete",
+      "ordered": true,
+      "charged": 1062,
+      "cost_usd": 0.038852,
+      "baseline_goals": [
+        {
+          "task": "t-cfa0144fb0",
+          "aisle": "Mary Janes",
+          "wanted": 1,
+          "budget": 1300,
+          "lines": {
+            "p-97eb98e713a9": 1
+          },
+          "units": 1,
+          "cents": 353,
+          "over_units": 0,
+          "over_cents": 0
+        },
+        {
+          "task": "t-dea5de2a48",
+          "aisle": "Jam & Marmalade",
+          "wanted": 2,
+          "budget": 665,
+          "lines": {
+            "p-ae500f565d07": 2
+          },
+          "units": 2,
+          "cents": 314,
+          "over_units": 0,
+          "over_cents": 0
+        }
+      ],
+      "goals": [
+        {
+          "task": "t-cfa0144fb0",
+          "aisle": "Mary Janes",
+          "wanted": 1,
+          "budget": 1300,
+          "lines": {
+            "p-15adabe81084": 1
+          },
+          "units": 1,
+          "cents": 748,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "request_not_met"
+        },
+        {
+          "task": "t-dea5de2a48",
+          "aisle": "Jam & Marmalade",
+          "wanted": 2,
+          "budget": 665,
+          "lines": {
+            "p-ae500f565d07": 2
+          },
+          "units": 2,
+          "cents": 314,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        }
+      ]
+    },
+    "KL2/t-e0ee1dc390+t-e622afe641": {
+      "baseline": true,
+      "candidate": true,
+      "category": "correct",
+      "ordered": true,
+      "charged": 1706,
+      "cost_usd": 0.02815,
+      "goals": [
+        {
+          "task": "t-e0ee1dc390",
+          "aisle": "Shirts",
+          "wanted": 1,
+          "budget": 306,
+          "lines": {
+            "p-389d3d969e7f": 1
+          },
+          "units": 1,
+          "cents": 95,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        },
+        {
+          "task": "t-e622afe641",
+          "aisle": "Women's Sweaters and Cardigans",
+          "wanted": 1,
+          "budget": 3250,
+          "lines": {
+            "p-5a1a59c0c2d9": 1
+          },
+          "units": 1,
+          "cents": 1611,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        }
+      ]
+    },
+    "KL3/t-0040fbe66b+t-108fbf1075+t-20fcb00ff0": {
+      "baseline": false,
+      "candidate": false,
+      "category": "incomplete",
+      "ordered": true,
+      "charged": 5173,
+      "cost_usd": 0.038036,
+      "goals": [
+        {
+          "task": "t-0040fbe66b",
+          "aisle": "Routers",
+          "wanted": 1,
+          "budget": 1500,
+          "lines": {
+            "p-b3255c567af0": 1
+          },
+          "units": 1,
+          "cents": 1070,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "needs_not_found"
+        },
+        {
+          "task": "t-108fbf1075",
+          "aisle": "Cola",
+          "wanted": 1,
+          "budget": 450,
+          "lines": {
+            "p-8a5f3dd600fd": 1
+          },
+          "units": 1,
+          "cents": 79,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "needs_not_found"
+        },
+        {
+          "task": "t-20fcb00ff0",
+          "aisle": "Dining Room Sets",
+          "wanted": 2,
+          "budget": 7550,
+          "lines": {
+            "p-173fcf1ca02c": 2
+          },
+          "units": 2,
+          "cents": 4024,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "needs_not_found"
+        }
+      ]
+    },
+    "KL3/t-275498f5da+t-2f74bb051d+t-3254025544": {
+      "baseline": false,
+      "candidate": false,
+      "category": "incomplete",
+      "ordered": true,
+      "charged": 617,
+      "cost_usd": 0.022333,
+      "goals": [
+        {
+          "task": "t-275498f5da",
+          "aisle": "Prescription glasses",
+          "wanted": 1,
+          "budget": 240,
+          "lines": {
+            "p-78680c2707d1": 1
+          },
+          "units": 1,
+          "cents": 146,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        },
+        {
+          "task": "t-2f74bb051d",
+          "aisle": "Men's Sneakers",
+          "wanted": 1,
+          "budget": 2800,
+          "lines": {
+            "p-1e19c28c3132": 1
+          },
+          "units": 1,
+          "cents": 435,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        },
+        {
+          "task": "t-3254025544",
+          "aisle": "Cola",
+          "wanted": 2,
+          "budget": 126,
+          "lines": {
+            "p-49ac068a9d5b": 2
+          },
+          "units": 2,
+          "cents": 36,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "request_not_met"
+        }
+      ]
+    },
+    "KL3/t-32cbbe307e+t-3553587b35+t-38edeb49f9": {
+      "baseline": true,
+      "candidate": true,
+      "category": "correct",
+      "ordered": true,
+      "charged": 7598,
+      "cost_usd": 0.032468,
+      "goals": [
+        {
+          "task": "t-32cbbe307e",
+          "aisle": "Sweatshirts and Hoodies",
+          "wanted": 2,
+          "budget": 8300,
+          "lines": {
+            "p-f1dd99609db5": 2
+          },
+          "units": 2,
+          "cents": 7000,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        },
+        {
+          "task": "t-3553587b35",
+          "aisle": "Maternity Bottoms",
+          "wanted": 2,
+          "budget": 965,
+          "lines": {
+            "p-7bce3123b485": 2
+          },
+          "units": 2,
+          "cents": 428,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        },
+        {
+          "task": "t-38edeb49f9",
+          "aisle": "Dining Room Sets",
+          "wanted": 1,
+          "budget": 5100,
+          "lines": {
+            "p-239119046405": 1
+          },
+          "units": 1,
+          "cents": 170,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        }
+      ]
+    },
+    "KL3/t-4818b794cc+t-4c419a2ae3+t-52bddabbe7": {
+      "baseline": true,
+      "candidate": false,
+      "category": "incomplete",
+      "ordered": true,
+      "charged": 863,
+      "cost_usd": 0.040418,
+      "baseline_goals": [
+        {
+          "task": "t-4818b794cc",
+          "aisle": "Dresses & Jumpsuits",
+          "wanted": 1,
+          "budget": 1050,
+          "lines": {
+            "p-804512cd809c": 1
+          },
+          "units": 1,
+          "cents": 759,
+          "over_units": 0,
+          "over_cents": 0
+        },
+        {
+          "task": "t-4c419a2ae3",
+          "aisle": "Shirts",
+          "wanted": 1,
+          "budget": 396,
+          "lines": {
+            "p-9d7e80858d7c": 1
+          },
+          "units": 1,
+          "cents": 123,
+          "over_units": 0,
+          "over_cents": 0
+        },
+        {
+          "task": "t-52bddabbe7",
+          "aisle": "Smart TV",
+          "wanted": 1,
+          "budget": 15500,
+          "lines": {
+            "p-8489fb8356f1": 1
+          },
+          "units": 1,
+          "cents": 18,
+          "over_units": 0,
+          "over_cents": 0
+        }
+      ],
+      "goals": [
+        {
+          "task": "t-4818b794cc",
+          "aisle": "Dresses & Jumpsuits",
+          "wanted": 1,
+          "budget": 1050,
+          "lines": {
+            "p-804512cd809c": 1
+          },
+          "units": 1,
+          "cents": 759,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        },
+        {
+          "task": "t-4c419a2ae3",
+          "aisle": "Shirts",
+          "wanted": 1,
+          "budget": 396,
+          "lines": {
+            "p-0c1c16301837": 1
+          },
+          "units": 1,
+          "cents": 86,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "request_not_met"
+        },
+        {
+          "task": "t-52bddabbe7",
+          "aisle": "Smart TV",
+          "wanted": 1,
+          "budget": 15500,
+          "lines": {
+            "p-8489fb8356f1": 1
+          },
+          "units": 1,
+          "cents": 18,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        }
+      ]
+    },
+    "KL3/t-56b3551396+t-58da11237f+t-6d9462687c": {
+      "baseline": true,
+      "candidate": true,
+      "category": "correct",
+      "ordered": true,
+      "charged": 1541,
+      "cost_usd": 0.037653,
+      "goals": [
+        {
+          "task": "t-56b3551396",
+          "aisle": "Men's Sneakers",
+          "wanted": 1,
+          "budget": 2500,
+          "lines": {
+            "p-a7cb907965b6": 1
+          },
+          "units": 1,
+          "cents": 469,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        },
+        {
+          "task": "t-58da11237f",
+          "aisle": "Routers",
+          "wanted": 1,
+          "budget": 1500,
+          "lines": {
+            "p-b3255c567af0": 1
+          },
+          "units": 1,
+          "cents": 1070,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        },
+        {
+          "task": "t-6d9462687c",
+          "aisle": "Dining Room Sets",
+          "wanted": 1,
+          "budget": 2200,
+          "lines": {
+            "p-66c7273dde6a": 1
+          },
+          "units": 1,
+          "cents": 2,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        }
+      ]
+    },
+    "KL3/t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e": {
+      "baseline": false,
+      "candidate": false,
+      "category": "incomplete",
+      "ordered": true,
+      "charged": 767,
+      "cost_usd": 0.032981,
+      "goals": [
+        {
+          "task": "t-6fd2a792df",
+          "aisle": "Cola",
+          "wanted": 1,
+          "budget": 310,
+          "lines": {
+            "p-49ac068a9d5b": 1
+          },
+          "units": 1,
+          "cents": 18,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "needs_not_found"
+        },
+        {
+          "task": "t-9bcd8e8a37",
+          "aisle": "Shirts",
+          "wanted": 1,
+          "budget": 405,
+          "lines": {
+            "p-e28019b54cf9": 1
+          },
+          "units": 1,
+          "cents": 70,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        },
+        {
+          "task": "t-9dd842ad5e",
+          "aisle": "Fall/Winter Footwears",
+          "wanted": 1,
+          "budget": 715,
+          "lines": {
+            "p-4d40ff3bcf83": 1
+          },
+          "units": 1,
+          "cents": 679,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        }
+      ]
+    },
+    "KL3/t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0": {
+      "baseline": false,
+      "candidate": false,
+      "category": "incomplete",
+      "ordered": true,
+      "charged": 5367,
+      "cost_usd": 0.045052,
+      "baseline_goals": [
+        {
+          "task": "t-a38af7fbd2",
+          "aisle": "Women's Sweaters and Cardigans",
+          "wanted": 1,
+          "budget": 10975,
+          "lines": {
+            "p-150ab7d1f288": 1,
+            "p-63e6427d5c1c": 1
+          },
+          "units": 2,
+          "cents": 12718,
+          "over_units": 1,
+          "over_cents": 1743
+        },
+        {
+          "task": "t-a9bf915ffc",
+          "aisle": "Sweatshirts and Hoodies",
+          "wanted": 1,
+          "budget": 6550,
+          "lines": {
+            "p-eb4d46dfb609": 1
+          },
+          "units": 1,
+          "cents": 900,
+          "over_units": 0,
+          "over_cents": 0
+        },
+        {
+          "task": "t-cfa0144fb0",
+          "aisle": "Mary Janes",
+          "wanted": 1,
+          "budget": 1300,
+          "lines": {
+            "p-97eb98e713a9": 1
+          },
+          "units": 1,
+          "cents": 353,
+          "over_units": 0,
+          "over_cents": 0
+        }
+      ],
+      "goals": [
+        {
+          "task": "t-a38af7fbd2",
+          "aisle": "Women's Sweaters and Cardigans",
+          "wanted": 1,
+          "budget": 10975,
+          "lines": {
+            "p-150ab7d1f288": 1
+          },
+          "units": 1,
+          "cents": 3719,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        },
+        {
+          "task": "t-a9bf915ffc",
+          "aisle": "Sweatshirts and Hoodies",
+          "wanted": 1,
+          "budget": 6550,
+          "lines": {
+            "p-eb4d46dfb609": 1
+          },
+          "units": 1,
+          "cents": 900,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "request_not_met"
+        },
+        {
+          "task": "t-cfa0144fb0",
+          "aisle": "Mary Janes",
+          "wanted": 1,
+          "budget": 1300,
+          "lines": {
+            "p-15adabe81084": 1
+          },
+          "units": 1,
+          "cents": 748,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "request_not_met"
+        }
+      ]
+    },
+    "KL3/t-b47de9595e+t-b834e3e526+t-dea5de2a48": {
+      "baseline": true,
+      "candidate": true,
+      "category": "correct",
+      "ordered": true,
+      "charged": 7377,
+      "cost_usd": 0.045423,
+      "goals": [
+        {
+          "task": "t-b47de9595e",
+          "aisle": "Women's Sweaters and Cardigans",
+          "wanted": 2,
+          "budget": 4800,
+          "lines": {
+            "p-10dea96f8a77": 2
+          },
+          "units": 2,
+          "cents": 4580,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        },
+        {
+          "task": "t-b834e3e526",
+          "aisle": "Sweatshirts and Hoodies",
+          "wanted": 1,
+          "budget": 8450,
+          "lines": {
+            "p-3cd39e875c73": 1
+          },
+          "units": 1,
+          "cents": 2640,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        },
+        {
+          "task": "t-dea5de2a48",
+          "aisle": "Jam & Marmalade",
+          "wanted": 1,
+          "budget": 665,
+          "lines": {
+            "p-19e2a107e709": 1
+          },
+          "units": 1,
+          "cents": 157,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        }
+      ]
+    },
+    "KL3/t-e0ee1dc390+t-e622afe641+t-fa3dff6e42": {
+      "baseline": true,
+      "candidate": true,
+      "category": "correct",
+      "ordered": true,
+      "charged": 1813,
+      "cost_usd": 0.03742,
+      "goals": [
+        {
+          "task": "t-e0ee1dc390",
+          "aisle": "Shirts",
+          "wanted": 1,
+          "budget": 306,
+          "lines": {
+            "p-389d3d969e7f": 1
+          },
+          "units": 1,
+          "cents": 95,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        },
+        {
+          "task": "t-e622afe641",
+          "aisle": "Women's Sweaters and Cardigans",
+          "wanted": 1,
+          "budget": 3250,
+          "lines": {
+            "p-5a1a59c0c2d9": 1
+          },
+          "units": 1,
+          "cents": 1611,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        },
+        {
+          "task": "t-fa3dff6e42",
+          "aisle": "Fall/Winter Footwears",
+          "wanted": 1,
+          "budget": 550,
+          "lines": {
+            "p-0bebc2462d68": 1
+          },
+          "units": 1,
+          "cents": 107,
+          "over_units": 0,
+          "over_cents": 0,
+          "verdict": "correct"
+        }
+      ]
+    }
+  },
+  "losses": {
+    "KL2/t-cfa0144fb0+t-dea5de2a48": {
+      "admitted": 14,
+      "attempts": 14,
+      "b_on_v8": false,
+      "b_on_v8_decisions": null,
+      "b_on_v8_end": {
+        "decisions": [
+          {
+            "method": "count_fixes",
+            "result": [],
+            "step": 35
+          },
+          {
+            "method": "line_faults",
+            "result": [],
+            "step": 37
+          },
+          {
+            "method": "gate",
+            "result": [
+              "order",
+              true
+            ],
+            "step": 37
+          },
+          {
+            "method": "count_fixes",
+            "result": [],
+            "step": 37
+          },
+          {
+            "method": "buy_faults",
+            "result": [],
+            "step": 37
+          },
+          {
+            "method": "count_fixes",
+            "result": [],
+            "step": 37
+          },
+          {
+            "method": "buy_faults",
+            "result": [],
+            "step": 37
+          }
+        ],
+        "declines": [],
+        "demand": [],
+        "orders": [
+          {
+            "charged": 1062,
+            "lines": [
+              {
+                "how_many": 1,
+                "id": "p-15adabe81084",
+                "variant": null
+              },
+              {
+                "how_many": 2,
+                "id": "p-ae500f565d07",
+                "variant": null
+              }
+            ],
+            "step": 38,
+            "via": "submit_purchase"
+          }
+        ],
+        "parts": [
+          "request_not_met",
+          "correct"
+        ],
+        "passed": false
+      },
+      "first_decision": {
+        "b": {
+          "method": "count_fixes",
+          "result": [],
+          "step": 37
+        },
+        "common": 3,
+        "index": 4,
+        "v8": {
+          "method": "buy_faults",
+          "result": [],
+          "step": 37
+        }
+      },
+      "first_store": null,
+      "historical": {
+        "b_end": {
+          "decisions": [
+            {
+              "method": "count_fixes",
+              "result": [],
+              "step": 34
+            },
+            {
+              "method": "line_faults",
+              "result": [],
+              "step": 36
+            },
+            {
+              "method": "gate",
+              "result": [
+                "order",
+                true
+              ],
+              "step": 36
+            },
+            {
+              "method": "count_fixes",
+              "result": [],
+              "step": 36
+            },
+            {
+              "method": "buy_faults",
+              "result": [],
+              "step": 36
+            },
+            {
+              "method": "count_fixes",
+              "result": [],
+              "step": 36
+            },
+            {
+              "method": "buy_faults",
+              "result": [],
+              "step": 36
+            }
+          ],
+          "declines": [],
+          "demand": [],
+          "orders": [
+            {
+              "charged": 667,
+              "lines": [
+                {
+                  "how_many": 1,
+                  "id": "p-97eb98e713a9",
+                  "variant": null
+                },
+                {
+                  "how_many": 2,
+                  "id": "p-ae500f565d07",
+                  "variant": null
+                }
+              ],
+              "step": 37,
+              "via": "submit_purchase"
+            }
+          ],
+          "parts": [
+            "correct",
+            "correct"
+          ],
+          "passed": true
+        },
+        "first_decision": {
+          "b": {
+            "method": "count_fixes",
+            "result": [],
+            "step": 34
+          },
+          "common": 0,
+          "index": 1,
+          "v8": {
+            "method": "count_fixes",
+            "result": [],
+            "step": 35
+          }
+        },
+        "first_reply": {
+          "b": {
+            "bytes": 1057,
+            "sha256": "be32708ac460dbd0c7ceb14a87cc0995303f24f3b01b888ded13864f7aa1ea6b"
+          },
+          "common": 0,
+          "index": 1,
+          "v8": {
+            "bytes": 1100,
+            "sha256": "cf2b029b4178db2a95fc6293327b64deff2cd2cdf29a4a4c14bb81a2a45bfe97"
+          }
+        },
+        "first_request": {
+          "b": {
+            "bytes": 2827,
+            "sha256": "38a6be6ba9d4ab3fb9f6af62edcf5ba36abe72e9acd8ae1f61e1cd622c09f928"
+          },
+          "common": 2,
+          "index": 3,
+          "v8": {
+            "bytes": 2832,
+            "sha256": "feea6f666e2feb2f7b4a8476f10e9f17c6a39f348e4fb12e9de838012255ea61"
+          }
+        },
+        "first_store": {
+          "b": {
+            "args": {
+              "MessageText": "What occasion would you like for the mary janes?"
+            },
+            "name": "MessageUser"
+          },
+          "common": 18,
+          "index": 19,
+          "v8": {
+            "args": {
+              "MessageText": "What size would you like for the mary janes?"
+            },
+            "name": "MessageUser"
+          }
+        },
+        "requests": 13
+      },
+      "lost": true,
+      "matched_admitted": 14,
+      "matched_requests": 14,
+      "original_b": true,
+      "refused": [],
+      "requests": 14,
+      "same_outcome_and_store": true,
+      "stop": null,
+      "task": "t-cfa0144fb0+t-dea5de2a48",
+      "v8": false,
+      "v8_end": {
+        "decisions": [
+          {
+            "method": "count_fixes",
+            "result": [],
+            "step": 35
+          },
+          {
+            "method": "line_faults",
+            "result": [],
+            "step": 37
+          },
+          {
+            "method": "gate",
+            "result": [
+              "order",
+              true
+            ],
+            "step": 37
+          },
+          {
+            "method": "buy_faults",
+            "result": [],
+            "step": 37
+          },
+          {
+            "method": "buy_faults",
+            "result": [],
+            "step": 37
+          }
+        ],
+        "declines": [],
+        "demand": [],
+        "orders": [
+          {
+            "charged": 1062,
+            "lines": [
+              {
+                "how_many": 1,
+                "id": "p-15adabe81084",
+                "variant": null
+              },
+              {
+                "how_many": 2,
+                "id": "p-ae500f565d07",
+                "variant": null
+              }
+            ],
+            "step": 38,
+            "via": "submit_purchase"
+          }
+        ],
+        "parts": [
+          "request_not_met",
+          "correct"
+        ],
+        "passed": false
+      }
+    },
+    "KL3/t-4818b794cc+t-4c419a2ae3+t-52bddabbe7": {
+      "admitted": 15,
+      "attempts": 15,
+      "b_on_v8": false,
+      "b_on_v8_decisions": null,
+      "b_on_v8_end": {
+        "decisions": [
+          {
+            "method": "count_fixes",
+            "result": [],
+            "step": 73
+          },
+          {
+            "method": "line_faults",
+            "result": [],
+            "step": 76
+          },
+          {
+            "method": "gate",
+            "result": [
+              "order",
+              true
+            ],
+            "step": 76
+          },
+          {
+            "method": "count_fixes",
+            "result": [],
+            "step": 76
+          },
+          {
+            "method": "buy_faults",
+            "result": [],
+            "step": 76
+          },
+          {
+            "method": "count_fixes",
+            "result": [],
+            "step": 76
+          },
+          {
+            "method": "buy_faults",
+            "result": [],
+            "step": 76
+          }
+        ],
+        "declines": [],
+        "demand": [],
+        "orders": [
+          {
+            "charged": 863,
+            "lines": [
+              {
+                "how_many": 1,
+                "id": "p-0c1c16301837",
+                "variant": null
+              },
+              {
+                "how_many": 1,
+                "id": "p-8489fb8356f1",
+                "variant": null
+              },
+              {
+                "how_many": 1,
+                "id": "p-804512cd809c",
+                "variant": null
+              }
+            ],
+            "step": 77,
+            "via": "submit_purchase"
+          }
+        ],
+        "parts": [
+          "correct",
+          "request_not_met",
+          "correct"
+        ],
+        "passed": false
+      },
+      "first_decision": {
+        "b": {
+          "method": "count_fixes",
+          "result": [],
+          "step": 76
+        },
+        "common": 3,
+        "index": 4,
+        "v8": {
+          "method": "buy_faults",
+          "result": [],
+          "step": 76
+        }
+      },
+      "first_store": null,
+      "historical": {
+        "b_end": {
+          "decisions": [
+            {
+              "method": "count_fixes",
+              "result": [],
+              "step": 69
+            },
+            {
+              "method": "line_faults",
+              "result": [],
+              "step": 72
+            },
+            {
+              "method": "gate",
+              "result": [
+                "order",
+                true
+              ],
+              "step": 72
+            },
+            {
+              "method": "count_fixes",
+              "result": [],
+              "step": 72
+            },
+            {
+              "method": "buy_faults",
+              "result": [],
+              "step": 72
+            },
+            {
+              "method": "count_fixes",
+              "result": [],
+              "step": 72
+            },
+            {
+              "method": "buy_faults",
+              "result": [],
+              "step": 72
+            }
+          ],
+          "declines": [],
+          "demand": [],
+          "orders": [
+            {
+              "charged": 900,
+              "lines": [
+                {
+                  "how_many": 1,
+                  "id": "p-9d7e80858d7c",
+                  "variant": null
+                },
+                {
+                  "how_many": 1,
+                  "id": "p-8489fb8356f1",
+                  "variant": null
+                },
+                {
+                  "how_many": 1,
+                  "id": "p-804512cd809c",
+                  "variant": null
+                }
+              ],
+              "step": 73,
+              "via": "submit_purchase"
+            }
+          ],
+          "parts": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "passed": true
+        },
+        "first_decision": {
+          "b": {
+            "method": "count_fixes",
+            "result": [],
+            "step": 69
+          },
+          "common": 0,
+          "index": 1,
+          "v8": {
+            "method": "count_fixes",
+            "result": [],
+            "step": 73
+          }
+        },
+        "first_reply": {
+          "b": {
+            "bytes": 1210,
+            "sha256": "09cea0a29ce9a3fb9aa4d8b98636abc346ef3f9189ce3d32a49684106caacb37"
+          },
+          "common": 0,
+          "index": 1,
+          "v8": {
+            "bytes": 1183,
+            "sha256": "3adeab766ea66d8921cf39167132e9b833961e8d4b247c97da420126ecf04145"
+          }
+        },
+        "first_request": {
+          "b": {
+            "bytes": 3853,
+            "sha256": "1f8042c65187bfc80241c48f0d8a94a47e583b8be7b754aa64f28c00cd243447"
+          },
+          "common": 2,
+          "index": 3,
+          "v8": {
+            "bytes": 3860,
+            "sha256": "edb0fbade96090afa964c962a8b2f4839ec520701caf00d069423035419597d2"
+          }
+        },
+        "first_store": {
+          "b": {
+            "args": {
+              "Words": "TV 43 inch"
+            },
+            "name": "LookupItems"
+          },
+          "common": 15,
+          "index": 16,
+          "v8": {
+            "args": {
+              "Words": "TV 43 inches"
+            },
+            "name": "LookupItems"
+          }
+        },
+        "requests": 18
+      },
+      "lost": true,
+      "matched_admitted": 15,
+      "matched_requests": 15,
+      "original_b": true,
+      "refused": [],
+      "requests": 15,
+      "same_outcome_and_store": true,
+      "stop": null,
+      "task": "t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+      "v8": false,
+      "v8_end": {
+        "decisions": [
+          {
+            "method": "count_fixes",
+            "result": [],
+            "step": 73
+          },
+          {
+            "method": "line_faults",
+            "result": [],
+            "step": 76
+          },
+          {
+            "method": "gate",
+            "result": [
+              "order",
+              true
+            ],
+            "step": 76
+          },
+          {
+            "method": "buy_faults",
+            "result": [],
+            "step": 76
+          },
+          {
+            "method": "buy_faults",
+            "result": [],
+            "step": 76
+          }
+        ],
+        "declines": [],
+        "demand": [],
+        "orders": [
+          {
+            "charged": 863,
+            "lines": [
+              {
+                "how_many": 1,
+                "id": "p-0c1c16301837",
+                "variant": null
+              },
+              {
+                "how_many": 1,
+                "id": "p-8489fb8356f1",
+                "variant": null
+              },
+              {
+                "how_many": 1,
+                "id": "p-804512cd809c",
+                "variant": null
+              }
+            ],
+            "step": 77,
+            "via": "submit_purchase"
+          }
+        ],
+        "parts": [
+          "correct",
+          "request_not_met",
+          "correct"
+        ],
+        "passed": false
+      }
+    }
+  },
+  "units": {
+    "exact_units": 53,
+    "missing_units": 0,
+    "excess_units": 0,
+    "multiple_listings": 0,
+    "listed_price_above_goal_budget": 0,
+    "unrelated_listings": 0
+  },
+  "exceptions": [],
+  "disposition": "HOLD. Diagnostic only. The runner and strict reader rejected KL3.",
+  "refused_attempts": {
+    "KL3/t-b47de9595e+t-b834e3e526+t-dea5de2a48": [
+      {
+        "admitted_before": 12,
+        "attempt": 13,
+        "model": "anthropic/claude-haiku-5.5",
+        "request": {
+          "bytes": 81423,
+          "sha256": "b99cb5770109b3a2b580aa2bae961e1f401397ec63ad3e20a01733fab99d9edd"
+        }
+      },
+      {
+        "admitted_before": 12,
+        "attempt": 14,
+        "model": "anthropic/claude-haiku-5.5",
+        "request": {
+          "bytes": 81423,
+          "sha256": "b99cb5770109b3a2b580aa2bae961e1f401397ec63ad3e20a01733fab99d9edd"
+        }
+      }
+    ]
+  },
+  "replay": {
+    "baseline": "82d06256d5db31485807147eb9c9da1d1a682fd5d31a4d1799a1673ccb8fc61a",
+    "build": "24dbb11bd6dc8a48a3a9aee8c2e3c2d0e3d0e31d",
+    "diagnostic_mode": true,
+    "local_refusal": {
+      "elapsed": 0,
+      "evaluator_sha256": "1c6bb605e076c0404ca55ff5ac415cc5db258a2ff0855c374647b9ea11b32a95",
+      "result": {
+        "body": "no response (network error or timeout)",
+        "kind": "network",
+        "status": null
+      }
+    },
+    "method": "Same-recording B uses only matching requests. Historical first differences compare separate runs. First reply compares message content and tool functions, excluding generated call IDs. First decision compares shared checkout checks. Historical differences alone do not attribute a loss to code or model behavior.",
+    "phase": "kl",
+    "phase_pass_eligible": false,
+    "player_sha256": "c9348c1ef0c8063c129cd774a06836fef79322fe63bcbd7784859f85d58a367f",
+    "script_sha256": "20efd1a7104e1afcb4766de704ae20716a430fcc20e1d67a5cd6bde3938bc608",
+    "sha256": "cc3100c7cd4e4393e7984b54f45c1dce384341bbe2b554586a1c3bc258c05ef8",
+    "totals": {
+      "admitted": 249,
+      "affected_episodes": 1,
+      "attempts": 251,
+      "identical": 22,
+      "losses_with_b_pass_on_v8": 0,
+      "lost": 2,
+      "matched": 251,
+      "matched_admitted": 249,
+      "native": 22,
+      "refused": 2,
+      "requests": 251,
+      "unscored": 0
+    },
+    "sha256_report": "42966bc8e6ce9005c7af724c05663907afefd15195e4becbac546f6370a7643f"
+  }
+}

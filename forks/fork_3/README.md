@@ -6,7 +6,7 @@
 | Source bytes | 954,481 bytes, SHA-256 `85dc68342e607b389f90685a5d3fa10a155f230eadfd0094b2455f639269ca4e`. No comments; 213 docstrings of one truncated line each |
 | Release observation | <ul><li>Submitted 2026-12-10 17:06:51 UTC.</li><li>Raced 49, 71 and 42 passes of 180 in races 51-53, and won race 53.</li><li>`released_at` and `code_available_at` are 2026-12-14 01:18:06 UTC, the moment race 53 completed.</li><li>Downloaded 2026-12-14 03:29:21 UTC through the public artifact API, by Wesley's session.</li></ul> |
 | Unmodified original | [`winners/research/xing-lineage-2026-12-14/sources/06b1adc2-b034-7c57-8000-8e1f4caa8b0e/agent.py`](../../winners/research/xing-lineage-2026-12-14/sources/06b1adc2-b034-7c57-8000-8e1f4caa8b0e/agent.py), kept byte-for-byte and unexecuted, with its [metadata](../../winners/research/xing-lineage-2026-12-14/sources/06b1adc2-b034-7c57-8000-8e1f4caa8b0e/metadata.json). Its public ancestors A v1 to v4, Ken v9 and v10, and Lecoo v9 are kept beside it |
-| Working source | `forks/fork_3/agent.py`. It is built from the original by [`make_f0.py`](analysis/v0-build/make_f0.py) and [`make_f1.py`](analysis/v0-build/make_f1.py), and gated with `python3 -I -B forks/fork_1/build_fork.py --line fork_3` |
+| Working source | [v8 candidate](agent.py) built from [frozen v7 B](agent_v7.py) with [make_v8.py](analysis/v8-build/make_v8.py). The [build log](build-log-agent-v8.md) records the source checks and the KL hold. |
 | Former paths | none |
 
 **Status and history through December 16, 2026**
@@ -49,11 +49,11 @@
   [One failed KL3 order](build-log-agent-v7.md#kl-and-a-known-overpurchase) bought two sweaters for one
   request and exceeded that item's budget by 1,743 cents. The [duplicate purchase verification](analysis/v7-duplicate-check/README.md)
   reproduced the failure on the frozen file. Hold the upload. No staging or submission.
-- **[v8 build](build-log-agent-v8.md) · Evaluation in progress.** The user approved the
-  [checkout plan](update-plan-agent-v8-2026-12-16.md) and necessary paid checks.
-  The candidate passed 133 checkout cases and retained 441 replay passes. The known
-  duplicate purchase ended in a safe decline. Stock, price and termination risks remain.
-  Hold release. The v7 files remain frozen.
+- **[v8 build](build-log-agent-v8.md) · Hold after KL.** The [checkout changes](update-plan-agent-v8-2026-12-16.md)
+  passed 133 offline cases and retained 441 replay passes. The old duplicate ended in a safe
+  decline. [Paid KL](build-log-agent-v8.md#paid-kl-results-and-decision) matched all 53 quantities
+  but finished 11/22 against a minimum of 12. Two model attempts were refused by the harness
+  budget. Cost was $0.785624. J5 and CE did not start. No v8 freeze or upload.
 - **Earlier drafts.** The v8 plan supersedes the [checkout proposal](update-plan-duplicate-purchase-2026-12-16.md).
   The [interview draft](update-plan-agent-v7-draft-2026-12-15.md), originally written for v7 and
   deferred to v8, remains a separate study with no version assigned. See
