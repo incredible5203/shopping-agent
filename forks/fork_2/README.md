@@ -24,6 +24,13 @@ The [public readout](../fork_3/analysis/race55/readout-race55-v5.md) confirms 42
 zero validator budget stops and zero orders after a refused cart write. Its three-agent dialogue
 sample has a different denominator from the v22 planning evidence.
 The [v22 plan](update-plan-agent-v22-2026-12-16.md) starts from frozen v21.
+The [paid checkout analysis](analysis/v22-plan/checkout-correction-paid-failure-analysis.md)
+led to the [cart evidence plan](update-plan-agent-v22-cart-evidence-2026-12-16.md)
+and [development build at `97b8f55bf`](build-log-agent-v22-cart-evidence.md).
+The agent now verifies current quotes on cart writes and rechecks the
+eligibility and advantage of recommended replacements. All four recorded
+cart controls dispatched at their verified totals. Both baskets still
+missed product requirements. The candidate remains unfrozen.
 
 ## Unpublished code: a `sasu_v8` copy (not used)
 
