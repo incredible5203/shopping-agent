@@ -1,0 +1,418 @@
+{
+  "schema": 1,
+  "plan": "forks/fork_2/update-plan-agent-v22-checkout-correction-2026-12-16.md",
+  "failed_v22": {
+    "build": "5d2577ce5ebd64e27c69894db2d6373f5d6a6d8f",
+    "path": "forks/fork_2/agent.py",
+    "sha256": "485a92163200848e6c7c2253e71c3245e983e34b7a157b5aaa42d2078abc95c0",
+    "bytes": 825976
+  },
+  "frozen_g": {
+    "path": "forks/fork_2/agent.py",
+    "sha256": "68b816451ce4161d27cac5efa0591e669c15eb4d371e5bea4b997fc4ad45dd08"
+  },
+  "archive_fingerprint": "SHA-256 of sorted relative file names and file SHA-256 hex, each filename TAB digest LF. Files: plan.json, summary.json, calls.jsonl, episodes.jsonl, events/*.json, worlds/*.json.",
+  "worker_count": 1,
+  "run_count": 19,
+  "episode_count": 130,
+  "paired_g_episode_count": 78,
+  "task_sets": {
+    "single": [
+      "t-0040fbe66b",
+      "t-108fbf1075",
+      "t-19e695ad40",
+      "t-20fcb00ff0",
+      "t-275498f5da",
+      "t-2f74bb051d",
+      "t-3254025544",
+      "t-32cbbe307e",
+      "t-3553587b35",
+      "t-38edeb49f9",
+      "t-43bc201724",
+      "t-4818b794cc",
+      "t-4c419a2ae3",
+      "t-52bddabbe7",
+      "t-56b3551396",
+      "t-58da11237f",
+      "t-6d9462687c",
+      "t-6fd2a792df",
+      "t-9bcd8e8a37",
+      "t-9dd842ad5e",
+      "t-a38af7fbd2",
+      "t-a9bf915ffc",
+      "t-b47de9595e",
+      "t-b834e3e526",
+      "t-cfa0144fb0",
+      "t-dea5de2a48",
+      "t-e0ee1dc390",
+      "t-e622afe641",
+      "t-fa3dff6e42",
+      "t-fc0b16b797"
+    ],
+    "basket-four": [
+      "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da",
+      "t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35",
+      "t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+      "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+      "t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc",
+      "t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48"
+    ],
+    "basket-six": [
+      "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+      "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+      "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+      "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42"
+    ]
+  },
+  "waves": {
+    "checkout": {
+      "run_count": 5,
+      "episode_count": 46,
+      "cap_usd": "2.33",
+      "cells": {
+        "AE": [
+          0
+        ],
+        "KE6": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "remaining": {
+      "run_count": 14,
+      "episode_count": 84,
+      "cap_usd": "4.94",
+      "cells": {
+        "K6": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "KL6": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "KP6": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "smoke-single": [
+          0
+        ],
+        "smoke-basket": [
+          0
+        ]
+      }
+    }
+  },
+  "cells": {
+    "AE": {
+      "task_set": "single",
+      "variants": "subject_shopper,checkout_events",
+      "cap_usd": "1.05",
+      "episode_call_cap": 120,
+      "runs": {
+        "0": {
+          "failed_v22": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P2/AE-v22-s0",
+            "build": "5d2577ce5ebd64e27c69894db2d6373f5d6a6d8f",
+            "sha256": "087311c6d897bcd55c5a3253a0d2b6462edf572668e1e9197ae1405a87a20335"
+          },
+          "frozen_g": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P1/AE-v21-s0",
+            "build": "8a9f2a9b84e980394b1c07aaea7b01c66a7b7cf0",
+            "sha256": "6c12730468e012117d4c6076f0ee5c3d4448ed58164b20a0b638e7127b55403d"
+          }
+        }
+      }
+    },
+    "smoke-single": {
+      "task_set": "single",
+      "variants": "subject_shopper",
+      "cap_usd": "0.80",
+      "episode_call_cap": 120,
+      "runs": {
+        "0": {
+          "failed_v22": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P2/smoke-single-v22-s0",
+            "build": "5d2577ce5ebd64e27c69894db2d6373f5d6a6d8f",
+            "sha256": "f814b7f39c290535bef40764bf603de97148e5c2e8646aa433301f5d218293b3"
+          }
+        }
+      }
+    },
+    "smoke-basket": {
+      "task_set": "basket-four",
+      "variants": "subject_shopper",
+      "cap_usd": "0.30",
+      "episode_call_cap": 120,
+      "runs": {
+        "0": {
+          "failed_v22": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P2/smoke-basket-v22-s0",
+            "build": "5d2577ce5ebd64e27c69894db2d6373f5d6a6d8f",
+            "sha256": "d0294a29a647d6e1c97652bc805ec95a8e366133ad62a760dd8e7bf178b71a13"
+          }
+        }
+      }
+    },
+    "K6": {
+      "task_set": "basket-six",
+      "variants": "race48_contract,subject_shopper",
+      "cap_usd": "0.32",
+      "episode_call_cap": 160,
+      "runs": {
+        "0": {
+          "failed_v22": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P2/K6-v22-s0",
+            "build": "5d2577ce5ebd64e27c69894db2d6373f5d6a6d8f",
+            "sha256": "206212dfb4d8354ea388ea53ff34401968e5585d3389ae143da454fda66b2ba7"
+          }
+        },
+        "1": {
+          "failed_v22": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P2/K6-v22-s1",
+            "build": "5d2577ce5ebd64e27c69894db2d6373f5d6a6d8f",
+            "sha256": "1d95b0ef26c85da8262a528af604039d8832726bf4da8efd59a5b769401a8e95"
+          }
+        },
+        "2": {
+          "failed_v22": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P2/K6-v22-s2",
+            "build": "5d2577ce5ebd64e27c69894db2d6373f5d6a6d8f",
+            "sha256": "2e91461783717323febe6d8e3c1fd1928f2030a04b0fb9c02bb85b67953953db"
+          }
+        },
+        "3": {
+          "failed_v22": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P2/K6-v22-s3",
+            "build": "5d2577ce5ebd64e27c69894db2d6373f5d6a6d8f",
+            "sha256": "1e5adfe4a32b6f7c42441e0d982dd2c3c9bfefb49fa7174de4fc0b6e893dc5a9"
+          }
+        }
+      }
+    },
+    "KL6": {
+      "task_set": "basket-six",
+      "variants": "race48_contract,subject_shopper,no_pacing,not_followed,tied_budgets,ask_rule",
+      "cap_usd": "0.32",
+      "episode_call_cap": 160,
+      "runs": {
+        "0": {
+          "failed_v22": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P2/KL6-v22-s0",
+            "build": "5d2577ce5ebd64e27c69894db2d6373f5d6a6d8f",
+            "sha256": "db6b9e8068b003ed9959c58164a814cc38381ed85876cad69909b380d03dc926"
+          },
+          "frozen_g": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P1/KL6-v21-s0",
+            "build": "8a9f2a9b84e980394b1c07aaea7b01c66a7b7cf0",
+            "sha256": "88dc5413678e2f1992deb9409afd56465f2caaeb3a28ef2cda3ae5ef29cbc887"
+          }
+        },
+        "1": {
+          "failed_v22": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P2/KL6-v22-s1",
+            "build": "5d2577ce5ebd64e27c69894db2d6373f5d6a6d8f",
+            "sha256": "adf8da1aef5b96fa0a5d2e7d621416140218904600ae1cb50d3f1bff67f3225c"
+          },
+          "frozen_g": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P1/KL6-v21-s1",
+            "build": "8a9f2a9b84e980394b1c07aaea7b01c66a7b7cf0",
+            "sha256": "6f6e7175183cf8cdcdf0a8b37b3172106fd64525c9a5a8883c6a32be7c6e84e7"
+          }
+        },
+        "2": {
+          "failed_v22": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P2/KL6-v22-s2",
+            "build": "5d2577ce5ebd64e27c69894db2d6373f5d6a6d8f",
+            "sha256": "fce0d83c1915917411c33a0b28241ddffc63b5bc531ce69a92339e82e7436354"
+          },
+          "frozen_g": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P1/KL6-v21-s2",
+            "build": "8a9f2a9b84e980394b1c07aaea7b01c66a7b7cf0",
+            "sha256": "35c29f0fc87ba718f0748aedcba0b117f11306d0f1199d95e7d8ea86b710fb17"
+          }
+        },
+        "3": {
+          "failed_v22": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P2/KL6-v22-s3",
+            "build": "5d2577ce5ebd64e27c69894db2d6373f5d6a6d8f",
+            "sha256": "4267d90dabe80f8c779574d01dd2ebd150bf73656e58a9ae2007569c5762748c"
+          },
+          "frozen_g": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P1/KL6-v21-s3",
+            "build": "8a9f2a9b84e980394b1c07aaea7b01c66a7b7cf0",
+            "sha256": "5366d6703d6d351110ef3db2b48ea8a9f769114e4ec3cc659f402f146f6e332f"
+          }
+        }
+      }
+    },
+    "KP6": {
+      "task_set": "basket-six",
+      "variants": "race48_contract,subject_shopper,list_names,pacing_half,not_followed,tied_budgets,ask_rule",
+      "cap_usd": "0.32",
+      "episode_call_cap": 160,
+      "runs": {
+        "0": {
+          "failed_v22": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P2/KP6-v22-s0",
+            "build": "5d2577ce5ebd64e27c69894db2d6373f5d6a6d8f",
+            "sha256": "2b880487431406d4fe860da5f5359b7d5a3b7e97bc86f08eafde963d0096d938"
+          },
+          "frozen_g": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P1/KP6-v21-s0",
+            "build": "8a9f2a9b84e980394b1c07aaea7b01c66a7b7cf0",
+            "sha256": "2501351191ad930ed60877ba88d7e1eb1f6028fff1db68e6be1a685dca2636a1"
+          }
+        },
+        "1": {
+          "failed_v22": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P2/KP6-v22-s1",
+            "build": "5d2577ce5ebd64e27c69894db2d6373f5d6a6d8f",
+            "sha256": "a85c804ae61c9d0de1faa0e7b444adfe9643ee2676dda5201d926e22b0102a52"
+          },
+          "frozen_g": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P1/KP6-v21-s1",
+            "build": "8a9f2a9b84e980394b1c07aaea7b01c66a7b7cf0",
+            "sha256": "2354761d98086393743b6a77f397bb684debab8a1c0d22bc5b75a085ef7839c9"
+          }
+        },
+        "2": {
+          "failed_v22": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P2/KP6-v22-s2",
+            "build": "5d2577ce5ebd64e27c69894db2d6373f5d6a6d8f",
+            "sha256": "9d90c2d078354b276c07793298efc2715ac572358356b5819f3fc157060c68c8"
+          },
+          "frozen_g": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P1/KP6-v21-s2",
+            "build": "8a9f2a9b84e980394b1c07aaea7b01c66a7b7cf0",
+            "sha256": "1507532e497c6ffcd6c0df84dfe34131000cb636cef66733e0a6636089993a64"
+          }
+        },
+        "3": {
+          "failed_v22": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P2/KP6-v22-s3",
+            "build": "5d2577ce5ebd64e27c69894db2d6373f5d6a6d8f",
+            "sha256": "d601d108609893460a6f5c353829d782b9877f4f1a3060e2c90f9208e3707d10"
+          },
+          "frozen_g": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P1/KP6-v21-s3",
+            "build": "8a9f2a9b84e980394b1c07aaea7b01c66a7b7cf0",
+            "sha256": "2e6ae6f551ce47bf277c509b1fbeff02d850ad4f36f05dfce84fdb97fe19bc25"
+          }
+        }
+      }
+    },
+    "KE6": {
+      "task_set": "basket-six",
+      "variants": "race48_contract,subject_shopper,checkout_events",
+      "cap_usd": "0.32",
+      "episode_call_cap": 160,
+      "runs": {
+        "0": {
+          "failed_v22": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P2/KE6-v22-s0",
+            "build": "5d2577ce5ebd64e27c69894db2d6373f5d6a6d8f",
+            "sha256": "4f5d834c0db0396a142d6c87fc88f994d051d23b4672ae9f98de94a35ee55b0e"
+          },
+          "frozen_g": {
+            "path": "local-runs/anthony-2026-12-15/v21-events-g/KE6-v21-s0",
+            "build": "52d1aba70b76df66ff40dd0b24f5d313d37db264",
+            "sha256": "a9d87ff2dbd71a85b2b4011cad795a50415741407618f48b8607fc9149840df3"
+          }
+        },
+        "1": {
+          "failed_v22": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P2/KE6-v22-s1",
+            "build": "5d2577ce5ebd64e27c69894db2d6373f5d6a6d8f",
+            "sha256": "3d6f272c3219d70d0b5bcc4245cce4fabfd9c29d2f5784d0db18120d4cef9e68"
+          },
+          "frozen_g": {
+            "path": "local-runs/anthony-2026-12-15/v21-events-g/KE6-v21-s1",
+            "build": "52d1aba70b76df66ff40dd0b24f5d313d37db264",
+            "sha256": "b370fc3179654361be524f943e643189416a28eaf656c560719c3e54dcd8d9eb"
+          }
+        },
+        "2": {
+          "failed_v22": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P2/KE6-v22-s2",
+            "build": "5d2577ce5ebd64e27c69894db2d6373f5d6a6d8f",
+            "sha256": "6364df7b1a23fa8ba9d65521524b9e8ea1788a3a689ea84a067a1422737811e7"
+          },
+          "frozen_g": {
+            "path": "local-runs/anthony-2026-12-15/v21-events-g/KE6-v21-s2",
+            "build": "52d1aba70b76df66ff40dd0b24f5d313d37db264",
+            "sha256": "ea8f33f9e434aa4c7eb3465dd52368778793552391c5279f097343d371039e1c"
+          }
+        },
+        "3": {
+          "failed_v22": {
+            "path": "local-runs/anthony-2026-12-16/v22-paid-P2/KE6-v22-s3",
+            "build": "5d2577ce5ebd64e27c69894db2d6373f5d6a6d8f",
+            "sha256": "ab476ef49efeaecedf7031fcdbc62adfc18cf3b36015d88e149528599b21fe27"
+          },
+          "frozen_g": {
+            "path": "local-runs/anthony-2026-12-15/v21-events-g/KE6-v21-s3",
+            "build": "52d1aba70b76df66ff40dd0b24f5d313d37db264",
+            "sha256": "6b21816f9f5e8aa5c105cd9f0ef2b05e320d237fa4576dd468dd11f5aa878813"
+          }
+        }
+      }
+    }
+  },
+  "budget": {
+    "ledger_usd": "44.942275270",
+    "ledger_limit_usd": "55.00",
+    "available_usd": "10.057724730",
+    "candidate_cap_usd": "7.27",
+    "available_after_caps_usd": "2.787724730",
+    "prior_openrouter_usd": "2.875195780",
+    "prior_fallback_usd": "0",
+    "prior_peak_reservations_usd": {
+      "basket-six": "0.280604745",
+      "AE": "0.733286235",
+      "smoke-single": "0.551291605",
+      "smoke-basket": "0.211110340"
+    }
+  },
+  "expected_failed_v22": {
+    "correct_goals": 253,
+    "total_goals": 468,
+    "complete_orders": 39,
+    "declines": 34,
+    "revised_cap_overages": 2,
+    "missed_revisions": 7,
+    "definite_stock_same_sku_orders": 4,
+    "false_price_only_checks": 3,
+    "false_price_only_blocks": 13,
+    "mixed_price_defect_checks": 1,
+    "mixed_price_defect_blocks": 2,
+    "uncertain_unit_episodes": 7,
+    "uncertain_unit_blocks": 120
+  },
+  "expected_frozen_g": {
+    "correct_goals": 182,
+    "complete_orders": 18
+  },
+  "maximum_candidate_gate_counts": {
+    "runner_refusals": 0,
+    "unresolved_relevant_checkout_evidence": 0,
+    "B1": 0,
+    "B2": 0,
+    "B3": 0,
+    "missed_binding_revisions": 0,
+    "unsupported_stock_orders": 0,
+    "orders_on_invalidated_quotes": 0,
+    "verified_false_holds": 0,
+    "new_lost_proven_valid_purchases": 0
+  }
+}
