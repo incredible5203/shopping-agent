@@ -9,6 +9,7 @@
 | Working source | [v8 checkout repair](agent.py) built from the [paid v8 build](build-log-agent-v8.md) using [build.py](analysis/v8-repair/build.py). The [repair record](build-log-agent-v8-repair.md) documents the continuing hold. |
 | Submission candidate | [v8 checkout recovery](candidates/v8-recovery/agent.py) · [record and SHA-256](candidates/v8-recovery/record.json) · 899,686 bytes. Retained separately on December 16. Release remains on hold. |
 | Latest experiment | [v10 checkout](build-log-agent-v10.md) · 899,700 bytes, isolated. Retained all 441 ordinary and 40 earlier checkout successes. D43 lost 25 correct search outcomes against v9. Hold. |
+| Latest review | [V10 regression analysis](analysis/v10-review/README.md) · [Repair design and preservation checks](analysis/v10-review/solution.md). Receipt handling lost 24 valid search orders. Terminal handling lost a correct decline on each script. |
 | Prior experiment | [v9 checkout](build-log-agent-v9.md) · [Independent findings](analysis/v9-review/README.md) · [V10 plan](update-plan-agent-v10-2026-12-16.md) · [Registered checks](analysis/v10-plan/README.md) |
 | Former paths | none |
 

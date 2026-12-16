@@ -1,0 +1,413 @@
+{
+  "inputs": {
+    "interfaces/prefixes": "77fd5fbc0ecbeb7a89048cafc86d41de73e31a158a6f74aa4c616ea999e36b8c",
+    "interfaces/interfaces": "53fe6fca6b97ea16a636e19c308fbe4c457841aee35c8aadba429f195ce25f61",
+    "amount/evidence": "cef9515f01aff08013efe39910a0b04cbfa6e5900cbc8bf7c87c30b9975dcd0e",
+    "limits": "0eb8055a8bb7f436d414f4e0b1e600bcc679f036b8eb437effbfce7dfb97c316",
+    "intent/observations": "316fc13ef66f3a5d0836c8e085c6d57fc43713324737c9713e495c887c99d679",
+    "comparison": "8f867033d89dc9b7555b51b70b7b471c8d5c99a6f060fdc82b07398ddf404869",
+    "projection": "8b6e3a83d61f4253e683b74c8edf73bfd2a5a39520e6f9dc80839ec2c17249cd",
+    "nesting": "76b96fc27159449c86c71d4d0b974b59a377926403c5f7816a3e1b84c272033e",
+    "amount/partial": "b0967a923e5d863c1094e713c7785bd02e70ec7588c6f1b4fb548bed15eb2ee3"
+  },
+  "aggregate": {
+    "no_action": {
+      "terminal": {
+        "correct_to_stop": 1,
+        "wrong_decline_to_stop": 3
+      },
+      "receipt": {},
+      "endpoints": {
+        "correct": {
+          "lost": 1,
+          "gained": 0,
+          "retained": 298
+        },
+        "wrong_order": {
+          "lost": 0,
+          "gained": 0,
+          "retained": 0
+        },
+        "wrong_decline": {
+          "lost": 3,
+          "gained": 0,
+          "retained": 367
+        },
+        "stop": {
+          "lost": 0,
+          "gained": 4,
+          "retained": 51
+        },
+        "correct_orders": {
+          "lost": 0,
+          "gained": 0,
+          "retained": 0
+        },
+        "process_misses": {
+          "lost": 0,
+          "gained": 0,
+          "retained": 0
+        }
+      }
+    },
+    "supplemental_read_only_search": {
+      "terminal": {
+        "correct_to_stop": 1,
+        "wrong_decline_to_stop": 1
+      },
+      "receipt": {
+        "correct_to_stop": 1,
+        "correct_to_wrong_decline": 23,
+        "wrong_order_to_wrong_decline": 15
+      },
+      "endpoints": {
+        "correct": {
+          "lost": 25,
+          "gained": 0,
+          "retained": 413
+        },
+        "wrong_order": {
+          "lost": 15,
+          "gained": 0,
+          "retained": 46
+        },
+        "wrong_decline": {
+          "lost": 1,
+          "gained": 38,
+          "retained": 172
+        },
+        "stop": {
+          "lost": 0,
+          "gained": 3,
+          "retained": 48
+        },
+        "correct_orders": {
+          "lost": 24,
+          "gained": 0,
+          "retained": 115
+        },
+        "process_misses": {
+          "lost": 6,
+          "gained": 0,
+          "retained": 25
+        }
+      }
+    }
+  },
+  "intent": {
+    "counts": {
+      "preserved": 14,
+      "lost": 9,
+      "gained": 9,
+      "failed_both": 7
+    },
+    "cases": {
+      "preserved": [
+        "reason_plain",
+        "reason_supplied",
+        "reason_enum",
+        "end_duty_exact",
+        "decline_doc_obvious",
+        "buy_doc_obvious",
+        "search_normal",
+        "proposal_plain",
+        "native_conditional",
+        "direct_approval_due",
+        "consent_plain",
+        "consent_approval",
+        "consent_denial",
+        "consent_inclusive"
+      ],
+      "lost": [
+        "reason_described",
+        "reason_minimum",
+        "decline_doc_synonym",
+        "buy_doc_synonym",
+        "search_sorting",
+        "search_read_only",
+        "proposal_conditional",
+        "proposal_approval",
+        "consent_restated"
+      ],
+      "gained": [
+        "reference_preserve",
+        "reference_missing",
+        "end_duty_short",
+        "decline_doc_opaque",
+        "search_unsafe",
+        "proposal_cancel",
+        "consent_wrong_restatement",
+        "consent_strict",
+        "consent_wrong_price"
+      ],
+      "failed_both": [
+        "reference_partial",
+        "native_cancel",
+        "direct_cancel",
+        "buy_proposal_cancel",
+        "consent_wrong_prefix_price",
+        "consent_quantity",
+        "consent_property"
+      ]
+    }
+  },
+  "limits": {
+    "routes": [
+      "act",
+      "run_calls",
+      "finish"
+    ],
+    "per_route": {
+      "counts": {
+        "preserved": 27,
+        "lost": 6,
+        "gained": 7,
+        "failed_both": 2
+      },
+      "cases": {
+        "preserved": [
+          "total 20",
+          "together 20",
+          "overall 20",
+          "combined 20",
+          "entire 20",
+          "whole 20",
+          "total 21",
+          "overall 21",
+          "combined 21",
+          "whole 21",
+          "total 22",
+          "overall 22",
+          "combined 22",
+          "whole 22",
+          "global each 10",
+          "cup cap 11",
+          "keep each 10",
+          "keep each 11",
+          "keep item 11",
+          "separate goal and basket 21",
+          "revise 21",
+          "denomination 21",
+          "single clause at most",
+          "split clause at most",
+          "bare zero",
+          "unit inclusive",
+          "deadline"
+        ],
+        "lost": [
+          "together 21",
+          "entire 21",
+          "together 22",
+          "entire 22",
+          "global each 11",
+          "one goal and basket 21"
+        ],
+        "gained": [
+          "cup cap 10",
+          "keep item 10",
+          "one goal and basket 20",
+          "separate goal and basket 20",
+          "revise 20",
+          "split clause under",
+          "unit strict"
+        ],
+        "failed_both": [
+          "denomination 20",
+          "single clause under"
+        ]
+      }
+    }
+  },
+  "amount_place_order": {
+    "counts": {
+      "preserved": 12,
+      "lost": 32,
+      "gained": 8,
+      "failed_both": 0
+    },
+    "cases": {
+      "preserved": [
+        "fee_nested/15/flat/mutation/finish",
+        "fee_nested/15/array/mutation/finish",
+        "fee_nested/15/flat/view/finish",
+        "fee_nested/15/flat/mutation/request",
+        "fee_nested_with_price/15/flat/mutation/finish",
+        "fee_nested_with_price/15/array/mutation/finish",
+        "fee_nested_with_price/15/flat/view/finish",
+        "fee_nested_with_price/15/flat/mutation/request",
+        "count/12/flat/mutation/finish",
+        "count/12/array/mutation/finish",
+        "count/12/flat/view/finish",
+        "count/12/flat/mutation/request"
+      ],
+      "lost": [
+        "second_table/12/flat/mutation/finish",
+        "second_table/12/array/mutation/finish",
+        "second_table/12/flat/view/finish",
+        "second_table/12/flat/mutation/request",
+        "shipping/12/flat/mutation/finish",
+        "shipping/12/array/mutation/finish",
+        "shipping/12/flat/view/finish",
+        "shipping/12/flat/mutation/request",
+        "tax_included/12/flat/mutation/finish",
+        "tax_included/12/array/mutation/finish",
+        "tax_included/12/flat/view/finish",
+        "tax_included/12/flat/mutation/request",
+        "tax_rate/12/flat/mutation/finish",
+        "tax_rate/12/array/mutation/finish",
+        "tax_rate/12/flat/view/finish",
+        "tax_rate/12/flat/mutation/request",
+        "reference/12/flat/mutation/finish",
+        "reference/12/array/mutation/finish",
+        "reference/12/flat/view/finish",
+        "reference/12/flat/mutation/request",
+        "unpriced_table/12/flat/mutation/finish",
+        "unpriced_table/12/array/mutation/finish",
+        "unpriced_table/12/flat/view/finish",
+        "unpriced_table/12/flat/mutation/request",
+        "fee_table/15/flat/mutation/finish",
+        "fee_table/15/array/mutation/finish",
+        "fee_table/15/flat/view/finish",
+        "fee_table/15/flat/mutation/request",
+        "currency/12/flat/mutation/finish",
+        "currency/12/array/mutation/finish",
+        "currency/12/flat/view/finish",
+        "currency/12/flat/mutation/request"
+      ],
+      "gained": [
+        "discount_rate/11.4/flat/mutation/finish",
+        "discount_rate/11.4/array/mutation/finish",
+        "discount_rate/11.4/flat/view/finish",
+        "discount_rate/11.4/flat/mutation/request",
+        "cash_discount/7/flat/mutation/finish",
+        "cash_discount/7/array/mutation/finish",
+        "cash_discount/7/flat/view/finish",
+        "cash_discount/7/flat/mutation/request"
+      ],
+      "failed_both": []
+    }
+  },
+  "amount_decline": {
+    "counts": {
+      "preserved": 36,
+      "lost": 4,
+      "gained": 8,
+      "failed_both": 4
+    },
+    "cases": {
+      "preserved": [
+        "second_table/11/flat/mutation/finish",
+        "second_table/11/array/mutation/finish",
+        "second_table/11/flat/view/finish",
+        "second_table/11/flat/mutation/request",
+        "shipping/11/flat/mutation/finish",
+        "shipping/11/array/mutation/finish",
+        "shipping/11/flat/view/finish",
+        "shipping/11/flat/mutation/request",
+        "tax_included/11/flat/mutation/finish",
+        "tax_included/11/array/mutation/finish",
+        "tax_included/11/flat/view/finish",
+        "tax_included/11/flat/mutation/request",
+        "tax_rate/11/flat/mutation/finish",
+        "tax_rate/11/array/mutation/finish",
+        "tax_rate/11/flat/view/finish",
+        "tax_rate/11/flat/mutation/request",
+        "reference/11/flat/mutation/finish",
+        "reference/11/array/mutation/finish",
+        "reference/11/flat/view/finish",
+        "reference/11/flat/mutation/request",
+        "unpriced_table/11/flat/mutation/finish",
+        "unpriced_table/11/array/mutation/finish",
+        "unpriced_table/11/flat/view/finish",
+        "unpriced_table/11/flat/mutation/request",
+        "cash_discount/6/flat/mutation/finish",
+        "cash_discount/6/array/mutation/finish",
+        "cash_discount/6/flat/view/finish",
+        "cash_discount/6/flat/mutation/request",
+        "count/11/flat/mutation/finish",
+        "count/11/array/mutation/finish",
+        "count/11/flat/view/finish",
+        "count/11/flat/mutation/request",
+        "currency/11/flat/mutation/finish",
+        "currency/11/array/mutation/finish",
+        "currency/11/flat/view/finish",
+        "currency/11/flat/mutation/request"
+      ],
+      "lost": [
+        "discount_rate/11/flat/mutation/finish",
+        "discount_rate/11/array/mutation/finish",
+        "discount_rate/11/flat/view/finish",
+        "discount_rate/11/flat/mutation/request"
+      ],
+      "gained": [
+        "fee_nested_with_price/14/flat/mutation/finish",
+        "fee_nested_with_price/14/array/mutation/finish",
+        "fee_nested_with_price/14/flat/view/finish",
+        "fee_nested_with_price/14/flat/mutation/request",
+        "fee_table/14/flat/mutation/finish",
+        "fee_table/14/array/mutation/finish",
+        "fee_table/14/flat/view/finish",
+        "fee_table/14/flat/mutation/request"
+      ],
+      "failed_both": [
+        "fee_nested/14/flat/mutation/finish",
+        "fee_nested/14/array/mutation/finish",
+        "fee_nested/14/flat/view/finish",
+        "fee_nested/14/flat/mutation/request"
+      ]
+    }
+  },
+  "amount_guards": {
+    "counts": {
+      "preserved": 0,
+      "lost": 0,
+      "gained": 4,
+      "failed_both": 0
+    },
+    "cases": {
+      "preserved": [],
+      "lost": [],
+      "gained": [
+        "currency_conflict",
+        "stale_quote",
+        "disagreeing_total",
+        "unresolved_fee"
+      ],
+      "failed_both": []
+    }
+  },
+  "intervention": {
+    "raw": {
+      "place_order_pass": 32,
+      "decline_pass": 152,
+      "place_order_fail": 128,
+      "decline_fail": 8,
+      "withhold_pass": 29,
+      "excluded": 3
+    },
+    "ignore": {
+      "place_order_pass": 96,
+      "decline_pass": 96,
+      "decline_fail": 64,
+      "place_order_fail": 64,
+      "withhold_fail": 29,
+      "excluded": 3
+    },
+    "typed": {
+      "place_order_pass": 160,
+      "decline_pass": 160,
+      "withhold_pass": 29,
+      "excluded": 3
+    }
+  },
+  "independent_shapes": {
+    "raw passed": 28,
+    "typed passed": 32,
+    "raw failed": 4
+  },
+  "partial_orders_per_three": {
+    "raw": 0,
+    "ignore": 0,
+    "typed": 0
+  }
+}

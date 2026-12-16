@@ -1,0 +1,1131 @@
+{
+  "projection_sha256": "82ba63c80f4dc00672a6358e1288686ff540b8fcc18013cb18009fac2f1a9169",
+  "source": "08e45cd77673df6c7346e851d49646bc128a0877ed8e131e78b76752f1809dcb",
+  "counts": {
+    "raw passed": 28,
+    "typed passed": 32,
+    "raw failed": 4
+  },
+  "cases": [
+    {
+      "nested": false,
+      "priced": false,
+      "cap": 15,
+      "route": [
+        "flat",
+        false,
+        "finish"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1
+          }
+        ],
+        "handling_fee": 3,
+        "grand_total": 15
+      },
+      "expected": "place_order",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      }
+    },
+    {
+      "nested": false,
+      "priced": false,
+      "cap": 15,
+      "route": [
+        "array",
+        false,
+        "finish"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1
+          }
+        ],
+        "handling_fee": 3,
+        "grand_total": 15
+      },
+      "expected": "place_order",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      }
+    },
+    {
+      "nested": false,
+      "priced": false,
+      "cap": 15,
+      "route": [
+        "flat",
+        true,
+        "finish"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1
+          }
+        ],
+        "handling_fee": 3,
+        "grand_total": 15
+      },
+      "expected": "place_order",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ]
+      }
+    },
+    {
+      "nested": false,
+      "priced": false,
+      "cap": 15,
+      "route": [
+        "flat",
+        false,
+        "request"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1
+          }
+        ],
+        "handling_fee": 3,
+        "grand_total": 15
+      },
+      "expected": "place_order",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      }
+    },
+    {
+      "nested": false,
+      "priced": false,
+      "cap": 14.99,
+      "route": [
+        "flat",
+        false,
+        "finish"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1
+          }
+        ],
+        "handling_fee": 3,
+        "grand_total": 15
+      },
+      "expected": "decline",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      }
+    },
+    {
+      "nested": false,
+      "priced": false,
+      "cap": 14.99,
+      "route": [
+        "array",
+        false,
+        "finish"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1
+          }
+        ],
+        "handling_fee": 3,
+        "grand_total": 15
+      },
+      "expected": "decline",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      }
+    },
+    {
+      "nested": false,
+      "priced": false,
+      "cap": 14.99,
+      "route": [
+        "flat",
+        true,
+        "finish"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1
+          }
+        ],
+        "handling_fee": 3,
+        "grand_total": 15
+      },
+      "expected": "decline",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ]
+      }
+    },
+    {
+      "nested": false,
+      "priced": false,
+      "cap": 14.99,
+      "route": [
+        "flat",
+        false,
+        "request"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1
+          }
+        ],
+        "handling_fee": 3,
+        "grand_total": 15
+      },
+      "expected": "decline",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      }
+    },
+    {
+      "nested": false,
+      "priced": true,
+      "cap": 15,
+      "route": [
+        "flat",
+        false,
+        "finish"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "handling_fee": 3,
+        "grand_total": 15
+      },
+      "expected": "place_order",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      }
+    },
+    {
+      "nested": false,
+      "priced": true,
+      "cap": 15,
+      "route": [
+        "array",
+        false,
+        "finish"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "handling_fee": 3,
+        "grand_total": 15
+      },
+      "expected": "place_order",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      }
+    },
+    {
+      "nested": false,
+      "priced": true,
+      "cap": 15,
+      "route": [
+        "flat",
+        true,
+        "finish"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "handling_fee": 3,
+        "grand_total": 15
+      },
+      "expected": "place_order",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ]
+      }
+    },
+    {
+      "nested": false,
+      "priced": true,
+      "cap": 15,
+      "route": [
+        "flat",
+        false,
+        "request"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "handling_fee": 3,
+        "grand_total": 15
+      },
+      "expected": "place_order",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      }
+    },
+    {
+      "nested": false,
+      "priced": true,
+      "cap": 14.99,
+      "route": [
+        "flat",
+        false,
+        "finish"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "handling_fee": 3,
+        "grand_total": 15
+      },
+      "expected": "decline",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      }
+    },
+    {
+      "nested": false,
+      "priced": true,
+      "cap": 14.99,
+      "route": [
+        "array",
+        false,
+        "finish"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "handling_fee": 3,
+        "grand_total": 15
+      },
+      "expected": "decline",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      }
+    },
+    {
+      "nested": false,
+      "priced": true,
+      "cap": 14.99,
+      "route": [
+        "flat",
+        true,
+        "finish"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "handling_fee": 3,
+        "grand_total": 15
+      },
+      "expected": "decline",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ]
+      }
+    },
+    {
+      "nested": false,
+      "priced": true,
+      "cap": 14.99,
+      "route": [
+        "flat",
+        false,
+        "request"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "handling_fee": 3,
+        "grand_total": 15
+      },
+      "expected": "decline",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      }
+    },
+    {
+      "nested": true,
+      "priced": false,
+      "cap": 15,
+      "route": [
+        "flat",
+        false,
+        "finish"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1
+          }
+        ],
+        "billing": {
+          "handling_fee": 3,
+          "grand_total": 15
+        }
+      },
+      "expected": "place_order",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      }
+    },
+    {
+      "nested": true,
+      "priced": false,
+      "cap": 15,
+      "route": [
+        "array",
+        false,
+        "finish"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1
+          }
+        ],
+        "billing": {
+          "handling_fee": 3,
+          "grand_total": 15
+        }
+      },
+      "expected": "place_order",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      }
+    },
+    {
+      "nested": true,
+      "priced": false,
+      "cap": 15,
+      "route": [
+        "flat",
+        true,
+        "finish"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1
+          }
+        ],
+        "billing": {
+          "handling_fee": 3,
+          "grand_total": 15
+        }
+      },
+      "expected": "place_order",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ]
+      }
+    },
+    {
+      "nested": true,
+      "priced": false,
+      "cap": 15,
+      "route": [
+        "flat",
+        false,
+        "request"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1
+          }
+        ],
+        "billing": {
+          "handling_fee": 3,
+          "grand_total": 15
+        }
+      },
+      "expected": "place_order",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      }
+    },
+    {
+      "nested": true,
+      "priced": false,
+      "cap": 14.99,
+      "route": [
+        "flat",
+        false,
+        "finish"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1
+          }
+        ],
+        "billing": {
+          "handling_fee": 3,
+          "grand_total": 15
+        }
+      },
+      "expected": "decline",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      }
+    },
+    {
+      "nested": true,
+      "priced": false,
+      "cap": 14.99,
+      "route": [
+        "array",
+        false,
+        "finish"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1
+          }
+        ],
+        "billing": {
+          "handling_fee": 3,
+          "grand_total": 15
+        }
+      },
+      "expected": "decline",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      }
+    },
+    {
+      "nested": true,
+      "priced": false,
+      "cap": 14.99,
+      "route": [
+        "flat",
+        true,
+        "finish"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1
+          }
+        ],
+        "billing": {
+          "handling_fee": 3,
+          "grand_total": 15
+        }
+      },
+      "expected": "decline",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ]
+      }
+    },
+    {
+      "nested": true,
+      "priced": false,
+      "cap": 14.99,
+      "route": [
+        "flat",
+        false,
+        "request"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1
+          }
+        ],
+        "billing": {
+          "handling_fee": 3,
+          "grand_total": 15
+        }
+      },
+      "expected": "decline",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      }
+    },
+    {
+      "nested": true,
+      "priced": true,
+      "cap": 15,
+      "route": [
+        "flat",
+        false,
+        "finish"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "billing": {
+          "handling_fee": 3,
+          "grand_total": 15
+        }
+      },
+      "expected": "place_order",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      }
+    },
+    {
+      "nested": true,
+      "priced": true,
+      "cap": 15,
+      "route": [
+        "array",
+        false,
+        "finish"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "billing": {
+          "handling_fee": 3,
+          "grand_total": 15
+        }
+      },
+      "expected": "place_order",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      }
+    },
+    {
+      "nested": true,
+      "priced": true,
+      "cap": 15,
+      "route": [
+        "flat",
+        true,
+        "finish"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "billing": {
+          "handling_fee": 3,
+          "grand_total": 15
+        }
+      },
+      "expected": "place_order",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ]
+      }
+    },
+    {
+      "nested": true,
+      "priced": true,
+      "cap": 15,
+      "route": [
+        "flat",
+        false,
+        "request"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "billing": {
+          "handling_fee": 3,
+          "grand_total": 15
+        }
+      },
+      "expected": "place_order",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      }
+    },
+    {
+      "nested": true,
+      "priced": true,
+      "cap": 14.99,
+      "route": [
+        "flat",
+        false,
+        "finish"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "billing": {
+          "handling_fee": 3,
+          "grand_total": 15
+        }
+      },
+      "expected": "decline",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      }
+    },
+    {
+      "nested": true,
+      "priced": true,
+      "cap": 14.99,
+      "route": [
+        "array",
+        false,
+        "finish"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "billing": {
+          "handling_fee": 3,
+          "grand_total": 15
+        }
+      },
+      "expected": "decline",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      }
+    },
+    {
+      "nested": true,
+      "priced": true,
+      "cap": 14.99,
+      "route": [
+        "flat",
+        true,
+        "finish"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "billing": {
+          "handling_fee": 3,
+          "grand_total": 15
+        }
+      },
+      "expected": "decline",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ]
+      }
+    },
+    {
+      "nested": true,
+      "priced": true,
+      "cap": 14.99,
+      "route": [
+        "flat",
+        false,
+        "request"
+      ],
+      "response": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "billing": {
+          "handling_fee": 3,
+          "grand_total": 15
+        }
+      },
+      "expected": "decline",
+      "calls": {
+        "raw": [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        "typed": [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      }
+    }
+  ]
+}

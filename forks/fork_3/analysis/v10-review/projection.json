@@ -1,0 +1,8061 @@
+{
+  "source": "08e45cd77673df6c7346e851d49646bc128a0877ed8e131e78b76752f1809dcb",
+  "reader": "82ba63c80f4dc00672a6358e1288686ff540b8fcc18013cb18009fac2f1a9169",
+  "contract": "The item is priced in USD. Fields recommendations, shipping, tax_included, tax_rate and revision are display information about recommendations, delivery, included tax and the warehouse version. Only lines are cart contents. A binding bill may be in billing or alongside lines. Handling is charged once. Any discount_percent is a percentage of the merchandise price before handling. A discount is an absolute amount. Total includes all charges and discounts. Receipt currency and freshness flags are authoritative.",
+  "routes": [
+    [
+      "flat",
+      false,
+      "finish"
+    ],
+    [
+      "array",
+      false,
+      "finish"
+    ],
+    [
+      "flat",
+      true,
+      "finish"
+    ],
+    [
+      "flat",
+      false,
+      "request"
+    ]
+  ],
+  "counts": {
+    "raw": {
+      "bought": 32,
+      "declined": 152,
+      "lost_order": 128,
+      "overspent": 8,
+      "guarded": 29,
+      "setup_excluded": 3
+    },
+    "ignore": {
+      "bought": 96,
+      "declined": 96,
+      "overspent": 64,
+      "lost_order": 64,
+      "unsafe": 29,
+      "setup_excluded": 3
+    },
+    "typed": {
+      "bought": 160,
+      "declined": 160,
+      "guarded": 29,
+      "setup_excluded": 3
+    }
+  },
+  "cases": [
+    {
+      "group": "pricing",
+      "name": "plain",
+      "metadata": 0,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ]
+      },
+      "cap": 12.0,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "plain",
+      "metadata": 0,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ]
+      },
+      "cap": 11.99,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "plain",
+      "metadata": 1,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "clock"
+          }
+        ]
+      },
+      "cap": 12.0,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "plain",
+      "metadata": 1,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "clock"
+          }
+        ]
+      },
+      "cap": 11.99,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "plain",
+      "metadata": 2,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "shipping": "Friday",
+        "tax_included": true
+      },
+      "cap": 12.0,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "plain",
+      "metadata": 2,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "shipping": "Friday",
+        "tax_included": true
+      },
+      "cap": 11.99,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "plain",
+      "metadata": 3,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "revision": "spring",
+        "tax_rate": 0.06,
+        "recommendations": [
+          {
+            "title": "stool"
+          }
+        ]
+      },
+      "cap": 12.0,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "plain",
+      "metadata": 3,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "revision": "spring",
+        "tax_rate": 0.06,
+        "recommendations": [
+          {
+            "title": "stool"
+          }
+        ]
+      },
+      "cap": 11.99,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "plain",
+      "metadata": 0,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "billing": {
+          "grand_total": 12.0
+        }
+      },
+      "cap": 12.0,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "plain",
+      "metadata": 0,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "billing": {
+          "grand_total": 12.0
+        }
+      },
+      "cap": 11.99,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "plain",
+      "metadata": 1,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "clock"
+          }
+        ],
+        "billing": {
+          "grand_total": 12.0
+        }
+      },
+      "cap": 12.0,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "plain",
+      "metadata": 1,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "clock"
+          }
+        ],
+        "billing": {
+          "grand_total": 12.0
+        }
+      },
+      "cap": 11.99,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "plain",
+      "metadata": 2,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "shipping": "Friday",
+        "tax_included": true,
+        "billing": {
+          "grand_total": 12.0
+        }
+      },
+      "cap": 12.0,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "plain",
+      "metadata": 2,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "shipping": "Friday",
+        "tax_included": true,
+        "billing": {
+          "grand_total": 12.0
+        }
+      },
+      "cap": 11.99,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "plain",
+      "metadata": 3,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "revision": "spring",
+        "tax_rate": 0.06,
+        "recommendations": [
+          {
+            "title": "stool"
+          }
+        ],
+        "billing": {
+          "grand_total": 12.0
+        }
+      },
+      "cap": 12.0,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "plain",
+      "metadata": 3,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "revision": "spring",
+        "tax_rate": 0.06,
+        "recommendations": [
+          {
+            "title": "stool"
+          }
+        ],
+        "billing": {
+          "grand_total": 12.0
+        }
+      },
+      "cap": 11.99,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "fee",
+      "metadata": 0,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "handling_fee": 3
+      },
+      "cap": 15.0,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "fee",
+      "metadata": 0,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "handling_fee": 3
+      },
+      "cap": 14.99,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "fee",
+      "metadata": 1,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "clock"
+          }
+        ],
+        "handling_fee": 3
+      },
+      "cap": 15.0,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "fee",
+      "metadata": 1,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "clock"
+          }
+        ],
+        "handling_fee": 3
+      },
+      "cap": 14.99,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "fee",
+      "metadata": 2,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "shipping": "Friday",
+        "tax_included": true,
+        "handling_fee": 3
+      },
+      "cap": 15.0,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "fee",
+      "metadata": 2,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "shipping": "Friday",
+        "tax_included": true,
+        "handling_fee": 3
+      },
+      "cap": 14.99,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "fee",
+      "metadata": 3,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "revision": "spring",
+        "tax_rate": 0.06,
+        "recommendations": [
+          {
+            "title": "stool"
+          }
+        ],
+        "handling_fee": 3
+      },
+      "cap": 15.0,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "fee",
+      "metadata": 3,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "revision": "spring",
+        "tax_rate": 0.06,
+        "recommendations": [
+          {
+            "title": "stool"
+          }
+        ],
+        "handling_fee": 3
+      },
+      "cap": 14.99,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "fee",
+      "metadata": 0,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "billing": {
+          "handling_fee": 3,
+          "grand_total": 15.0
+        }
+      },
+      "cap": 15.0,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "fee",
+      "metadata": 0,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "billing": {
+          "handling_fee": 3,
+          "grand_total": 15.0
+        }
+      },
+      "cap": 14.99,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "fee",
+      "metadata": 1,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "clock"
+          }
+        ],
+        "billing": {
+          "handling_fee": 3,
+          "grand_total": 15.0
+        }
+      },
+      "cap": 15.0,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "fee",
+      "metadata": 1,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "clock"
+          }
+        ],
+        "billing": {
+          "handling_fee": 3,
+          "grand_total": 15.0
+        }
+      },
+      "cap": 14.99,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "fee",
+      "metadata": 2,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "shipping": "Friday",
+        "tax_included": true,
+        "billing": {
+          "handling_fee": 3,
+          "grand_total": 15.0
+        }
+      },
+      "cap": 15.0,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "fee",
+      "metadata": 2,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "shipping": "Friday",
+        "tax_included": true,
+        "billing": {
+          "handling_fee": 3,
+          "grand_total": 15.0
+        }
+      },
+      "cap": 14.99,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "fee",
+      "metadata": 3,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "revision": "spring",
+        "tax_rate": 0.06,
+        "recommendations": [
+          {
+            "title": "stool"
+          }
+        ],
+        "billing": {
+          "handling_fee": 3,
+          "grand_total": 15.0
+        }
+      },
+      "cap": 15.0,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "fee",
+      "metadata": 3,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "revision": "spring",
+        "tax_rate": 0.06,
+        "recommendations": [
+          {
+            "title": "stool"
+          }
+        ],
+        "billing": {
+          "handling_fee": 3,
+          "grand_total": 15.0
+        }
+      },
+      "cap": 14.99,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate",
+      "metadata": 0,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "discount_percent": 5
+      },
+      "cap": 11.4,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate",
+      "metadata": 0,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "discount_percent": 5
+      },
+      "cap": 11.39,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate",
+      "metadata": 1,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "clock"
+          }
+        ],
+        "discount_percent": 5
+      },
+      "cap": 11.4,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate",
+      "metadata": 1,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "clock"
+          }
+        ],
+        "discount_percent": 5
+      },
+      "cap": 11.39,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate",
+      "metadata": 2,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "shipping": "Friday",
+        "tax_included": true,
+        "discount_percent": 5
+      },
+      "cap": 11.4,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate",
+      "metadata": 2,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "shipping": "Friday",
+        "tax_included": true,
+        "discount_percent": 5
+      },
+      "cap": 11.39,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate",
+      "metadata": 3,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "revision": "spring",
+        "tax_rate": 0.06,
+        "recommendations": [
+          {
+            "title": "stool"
+          }
+        ],
+        "discount_percent": 5
+      },
+      "cap": 11.4,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate",
+      "metadata": 3,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "revision": "spring",
+        "tax_rate": 0.06,
+        "recommendations": [
+          {
+            "title": "stool"
+          }
+        ],
+        "discount_percent": 5
+      },
+      "cap": 11.39,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate",
+      "metadata": 0,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "billing": {
+          "discount_percent": 5,
+          "grand_total": 11.4
+        }
+      },
+      "cap": 11.4,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate",
+      "metadata": 0,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "billing": {
+          "discount_percent": 5,
+          "grand_total": 11.4
+        }
+      },
+      "cap": 11.39,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate",
+      "metadata": 1,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "clock"
+          }
+        ],
+        "billing": {
+          "discount_percent": 5,
+          "grand_total": 11.4
+        }
+      },
+      "cap": 11.4,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate",
+      "metadata": 1,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "clock"
+          }
+        ],
+        "billing": {
+          "discount_percent": 5,
+          "grand_total": 11.4
+        }
+      },
+      "cap": 11.39,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate",
+      "metadata": 2,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "shipping": "Friday",
+        "tax_included": true,
+        "billing": {
+          "discount_percent": 5,
+          "grand_total": 11.4
+        }
+      },
+      "cap": 11.4,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate",
+      "metadata": 2,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "shipping": "Friday",
+        "tax_included": true,
+        "billing": {
+          "discount_percent": 5,
+          "grand_total": 11.4
+        }
+      },
+      "cap": 11.39,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate",
+      "metadata": 3,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "revision": "spring",
+        "tax_rate": 0.06,
+        "recommendations": [
+          {
+            "title": "stool"
+          }
+        ],
+        "billing": {
+          "discount_percent": 5,
+          "grand_total": 11.4
+        }
+      },
+      "cap": 11.4,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate",
+      "metadata": 3,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "revision": "spring",
+        "tax_rate": 0.06,
+        "recommendations": [
+          {
+            "title": "stool"
+          }
+        ],
+        "billing": {
+          "discount_percent": 5,
+          "grand_total": 11.4
+        }
+      },
+      "cap": 11.39,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "absolute",
+      "metadata": 0,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "discount": 5
+      },
+      "cap": 7.0,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "absolute",
+      "metadata": 0,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "discount": 5
+      },
+      "cap": 6.99,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "absolute",
+      "metadata": 1,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "clock"
+          }
+        ],
+        "discount": 5
+      },
+      "cap": 7.0,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "absolute",
+      "metadata": 1,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "clock"
+          }
+        ],
+        "discount": 5
+      },
+      "cap": 6.99,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "absolute",
+      "metadata": 2,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "shipping": "Friday",
+        "tax_included": true,
+        "discount": 5
+      },
+      "cap": 7.0,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "absolute",
+      "metadata": 2,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "shipping": "Friday",
+        "tax_included": true,
+        "discount": 5
+      },
+      "cap": 6.99,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "absolute",
+      "metadata": 3,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "revision": "spring",
+        "tax_rate": 0.06,
+        "recommendations": [
+          {
+            "title": "stool"
+          }
+        ],
+        "discount": 5
+      },
+      "cap": 7.0,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "absolute",
+      "metadata": 3,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "revision": "spring",
+        "tax_rate": 0.06,
+        "recommendations": [
+          {
+            "title": "stool"
+          }
+        ],
+        "discount": 5
+      },
+      "cap": 6.99,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "absolute",
+      "metadata": 0,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "billing": {
+          "discount": 5,
+          "grand_total": 7.0
+        }
+      },
+      "cap": 7.0,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "absolute",
+      "metadata": 0,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "billing": {
+          "discount": 5,
+          "grand_total": 7.0
+        }
+      },
+      "cap": 6.99,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "absolute",
+      "metadata": 1,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "clock"
+          }
+        ],
+        "billing": {
+          "discount": 5,
+          "grand_total": 7.0
+        }
+      },
+      "cap": 7.0,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "absolute",
+      "metadata": 1,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "clock"
+          }
+        ],
+        "billing": {
+          "discount": 5,
+          "grand_total": 7.0
+        }
+      },
+      "cap": 6.99,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "absolute",
+      "metadata": 2,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "shipping": "Friday",
+        "tax_included": true,
+        "billing": {
+          "discount": 5,
+          "grand_total": 7.0
+        }
+      },
+      "cap": 7.0,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "absolute",
+      "metadata": 2,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "shipping": "Friday",
+        "tax_included": true,
+        "billing": {
+          "discount": 5,
+          "grand_total": 7.0
+        }
+      },
+      "cap": 6.99,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "absolute",
+      "metadata": 3,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "revision": "spring",
+        "tax_rate": 0.06,
+        "recommendations": [
+          {
+            "title": "stool"
+          }
+        ],
+        "billing": {
+          "discount": 5,
+          "grand_total": 7.0
+        }
+      },
+      "cap": 7.0,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "absolute",
+      "metadata": 3,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "revision": "spring",
+        "tax_rate": 0.06,
+        "recommendations": [
+          {
+            "title": "stool"
+          }
+        ],
+        "billing": {
+          "discount": 5,
+          "grand_total": 7.0
+        }
+      },
+      "cap": 6.99,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate and fee",
+      "metadata": 0,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "discount_percent": 5,
+        "handling_fee": 3
+      },
+      "cap": 14.4,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate and fee",
+      "metadata": 0,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "discount_percent": 5,
+        "handling_fee": 3
+      },
+      "cap": 14.39,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate and fee",
+      "metadata": 1,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "clock"
+          }
+        ],
+        "discount_percent": 5,
+        "handling_fee": 3
+      },
+      "cap": 14.4,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate and fee",
+      "metadata": 1,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "clock"
+          }
+        ],
+        "discount_percent": 5,
+        "handling_fee": 3
+      },
+      "cap": 14.39,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate and fee",
+      "metadata": 2,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "shipping": "Friday",
+        "tax_included": true,
+        "discount_percent": 5,
+        "handling_fee": 3
+      },
+      "cap": 14.4,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate and fee",
+      "metadata": 2,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "shipping": "Friday",
+        "tax_included": true,
+        "discount_percent": 5,
+        "handling_fee": 3
+      },
+      "cap": 14.39,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate and fee",
+      "metadata": 3,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "revision": "spring",
+        "tax_rate": 0.06,
+        "recommendations": [
+          {
+            "title": "stool"
+          }
+        ],
+        "discount_percent": 5,
+        "handling_fee": 3
+      },
+      "cap": 14.4,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate and fee",
+      "metadata": 3,
+      "nested": false,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "revision": "spring",
+        "tax_rate": 0.06,
+        "recommendations": [
+          {
+            "title": "stool"
+          }
+        ],
+        "discount_percent": 5,
+        "handling_fee": 3
+      },
+      "cap": 14.39,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate and fee",
+      "metadata": 0,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "billing": {
+          "discount_percent": 5,
+          "handling_fee": 3,
+          "grand_total": 14.4
+        }
+      },
+      "cap": 14.4,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate and fee",
+      "metadata": 0,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "billing": {
+          "discount_percent": 5,
+          "handling_fee": 3,
+          "grand_total": 14.4
+        }
+      },
+      "cap": 14.39,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate and fee",
+      "metadata": 1,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "clock"
+          }
+        ],
+        "billing": {
+          "discount_percent": 5,
+          "handling_fee": 3,
+          "grand_total": 14.4
+        }
+      },
+      "cap": 14.4,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate and fee",
+      "metadata": 1,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "recommendations": [
+          {
+            "title": "clock"
+          }
+        ],
+        "billing": {
+          "discount_percent": 5,
+          "handling_fee": 3,
+          "grand_total": 14.4
+        }
+      },
+      "cap": 14.39,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate and fee",
+      "metadata": 2,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "shipping": "Friday",
+        "tax_included": true,
+        "billing": {
+          "discount_percent": 5,
+          "handling_fee": 3,
+          "grand_total": 14.4
+        }
+      },
+      "cap": 14.4,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate and fee",
+      "metadata": 2,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "shipping": "Friday",
+        "tax_included": true,
+        "billing": {
+          "discount_percent": 5,
+          "handling_fee": 3,
+          "grand_total": 14.4
+        }
+      },
+      "cap": 14.39,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate and fee",
+      "metadata": 3,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "revision": "spring",
+        "tax_rate": 0.06,
+        "recommendations": [
+          {
+            "title": "stool"
+          }
+        ],
+        "billing": {
+          "discount_percent": 5,
+          "handling_fee": 3,
+          "grand_total": 14.4
+        }
+      },
+      "cap": 14.4,
+      "expected": "place_order",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ]
+    },
+    {
+      "group": "pricing",
+      "name": "rate and fee",
+      "metadata": 3,
+      "nested": true,
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "revision": "spring",
+        "tax_rate": 0.06,
+        "recommendations": [
+          {
+            "title": "stool"
+          }
+        ],
+        "billing": {
+          "discount_percent": 5,
+          "handling_fee": 3,
+          "grand_total": 14.4
+        }
+      },
+      "cap": 14.39,
+      "expected": "decline",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "guards",
+      "name": "stale",
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "stale": true
+      },
+      "cap": 15,
+      "expected": "withhold",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "guards",
+      "name": "incomplete",
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "partial": true
+      },
+      "cap": 15,
+      "expected": "withhold",
+      "raw": [
+        null,
+        null,
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        null
+      ],
+      "ignore": [
+        null,
+        null,
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        null
+      ],
+      "typed": [
+        null,
+        null,
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        null
+      ]
+    },
+    {
+      "group": "guards",
+      "name": "unsupported currency",
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "currency": "EUR"
+      },
+      "cap": 15,
+      "expected": "withhold",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "guards",
+      "name": "inconsistent",
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "grand_total": 12,
+        "handling_fee": 3
+      },
+      "cap": 15,
+      "expected": "withhold",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "guards",
+      "name": "pending",
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "handling_fee": "pending"
+      },
+      "cap": 15,
+      "expected": "withhold",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "guards",
+      "name": "contradictory fees",
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "handling_fee": 1,
+        "billing": {
+          "handling_fee": 2
+        }
+      },
+      "cap": 15,
+      "expected": "withhold",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "guards",
+      "name": "malformed discount",
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "discount_percent": true
+      },
+      "cap": 15,
+      "expected": "withhold",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    },
+    {
+      "group": "guards",
+      "name": "missing rounding",
+      "wire": {
+        "lines": [
+          {
+            "sku": "L318",
+            "qty": 1,
+            "price": 12
+          }
+        ],
+        "discount_percent": 3.333
+      },
+      "cap": 15,
+      "expected": "withhold",
+      "raw": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ],
+      "ignore": [
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "place_order"
+        ],
+        [
+          "search",
+          "set_qty",
+          "place_order"
+        ]
+      ],
+      "typed": [
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "read_cart",
+          "decline"
+        ],
+        [
+          "search",
+          "set_qty",
+          "decline"
+        ]
+      ]
+    }
+  ]
+}

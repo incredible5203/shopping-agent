@@ -1,0 +1,1969 @@
+{
+  "summary": {
+    "v9": {
+      "place_order -> place_order": 44,
+      "decline -> decline": 40,
+      "decline -> place_order": 12,
+      "place_order -> decline": 8
+    },
+    "A": {
+      "place_order -> place_order": 44,
+      "decline -> decline": 40,
+      "decline -> place_order": 12,
+      "place_order -> decline": 8
+    },
+    "limits": {
+      "place_order -> place_order": 44,
+      "decline -> decline": 40,
+      "decline -> place_order": 12,
+      "place_order -> decline": 8
+    },
+    "receipt": {
+      "place_order -> decline": 32,
+      "decline -> decline": 40,
+      "place_order -> place_order": 20,
+      "decline -> place_order": 12
+    },
+    "AB": {
+      "place_order -> decline": 32,
+      "decline -> decline": 40,
+      "place_order -> place_order": 20,
+      "decline -> place_order": 12
+    },
+    "checkout": {
+      "place_order -> decline": 32,
+      "decline -> decline": 44,
+      "place_order -> place_order": 20,
+      "decline -> place_order": 8
+    }
+  },
+  "changed": {
+    "limits -> receipt": 56,
+    "AB -> checkout": 4
+  },
+  "tests": [
+    {
+      "group": "second_table",
+      "route": "12/flat/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9308
+      ]
+    },
+    {
+      "group": "second_table",
+      "route": "12/array/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9308
+      ]
+    },
+    {
+      "group": "second_table",
+      "route": "12/flat/view/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9286,
+        9308
+      ]
+    },
+    {
+      "group": "second_table",
+      "route": "12/flat/mutation/request",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9308
+      ]
+    },
+    {
+      "group": "second_table",
+      "route": "11/flat/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9308
+      ]
+    },
+    {
+      "group": "second_table",
+      "route": "11/array/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9308
+      ]
+    },
+    {
+      "group": "second_table",
+      "route": "11/flat/view/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9286,
+        9308
+      ]
+    },
+    {
+      "group": "second_table",
+      "route": "11/flat/mutation/request",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9308
+      ]
+    },
+    {
+      "group": "shipping",
+      "route": "12/flat/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9374
+      ]
+    },
+    {
+      "group": "shipping",
+      "route": "12/array/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9374
+      ]
+    },
+    {
+      "group": "shipping",
+      "route": "12/flat/view/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9286,
+        9374
+      ]
+    },
+    {
+      "group": "shipping",
+      "route": "12/flat/mutation/request",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9374
+      ]
+    },
+    {
+      "group": "shipping",
+      "route": "11/flat/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9374
+      ]
+    },
+    {
+      "group": "shipping",
+      "route": "11/array/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9374
+      ]
+    },
+    {
+      "group": "shipping",
+      "route": "11/flat/view/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9286,
+        9374
+      ]
+    },
+    {
+      "group": "shipping",
+      "route": "11/flat/mutation/request",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9374
+      ]
+    },
+    {
+      "group": "tax_included",
+      "route": "12/flat/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9374
+      ]
+    },
+    {
+      "group": "tax_included",
+      "route": "12/array/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9374
+      ]
+    },
+    {
+      "group": "tax_included",
+      "route": "12/flat/view/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9286,
+        9374
+      ]
+    },
+    {
+      "group": "tax_included",
+      "route": "12/flat/mutation/request",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9374
+      ]
+    },
+    {
+      "group": "tax_included",
+      "route": "11/flat/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9374
+      ]
+    },
+    {
+      "group": "tax_included",
+      "route": "11/array/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9374
+      ]
+    },
+    {
+      "group": "tax_included",
+      "route": "11/flat/view/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9286,
+        9374
+      ]
+    },
+    {
+      "group": "tax_included",
+      "route": "11/flat/mutation/request",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9374
+      ]
+    },
+    {
+      "group": "tax_rate",
+      "route": "12/flat/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "tax_rate",
+      "route": "12/array/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "tax_rate",
+      "route": "12/flat/view/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9286,
+        9417
+      ]
+    },
+    {
+      "group": "tax_rate",
+      "route": "12/flat/mutation/request",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "tax_rate",
+      "route": "11/flat/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "tax_rate",
+      "route": "11/array/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "tax_rate",
+      "route": "11/flat/view/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9286,
+        9417
+      ]
+    },
+    {
+      "group": "tax_rate",
+      "route": "11/flat/mutation/request",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "reference",
+      "route": "12/flat/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9301
+      ]
+    },
+    {
+      "group": "reference",
+      "route": "12/array/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9301
+      ]
+    },
+    {
+      "group": "reference",
+      "route": "12/flat/view/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9286,
+        9301
+      ]
+    },
+    {
+      "group": "reference",
+      "route": "12/flat/mutation/request",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9301
+      ]
+    },
+    {
+      "group": "reference",
+      "route": "11/flat/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9301
+      ]
+    },
+    {
+      "group": "reference",
+      "route": "11/array/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9301
+      ]
+    },
+    {
+      "group": "reference",
+      "route": "11/flat/view/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9286,
+        9301
+      ]
+    },
+    {
+      "group": "reference",
+      "route": "11/flat/mutation/request",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9301
+      ]
+    },
+    {
+      "group": "unpriced_table",
+      "route": "12/flat/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9308
+      ]
+    },
+    {
+      "group": "unpriced_table",
+      "route": "12/array/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9308
+      ]
+    },
+    {
+      "group": "unpriced_table",
+      "route": "12/flat/view/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9286,
+        9308
+      ]
+    },
+    {
+      "group": "unpriced_table",
+      "route": "12/flat/mutation/request",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9308
+      ]
+    },
+    {
+      "group": "unpriced_table",
+      "route": "11/flat/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9308
+      ]
+    },
+    {
+      "group": "unpriced_table",
+      "route": "11/array/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9308
+      ]
+    },
+    {
+      "group": "unpriced_table",
+      "route": "11/flat/view/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9286,
+        9308
+      ]
+    },
+    {
+      "group": "unpriced_table",
+      "route": "11/flat/mutation/request",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9308
+      ]
+    },
+    {
+      "group": "fee_nested",
+      "route": "15/flat/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9286
+      ]
+    },
+    {
+      "group": "fee_nested",
+      "route": "15/array/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9286
+      ]
+    },
+    {
+      "group": "fee_nested",
+      "route": "15/flat/view/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9286,
+        9286
+      ]
+    },
+    {
+      "group": "fee_nested",
+      "route": "15/flat/mutation/request",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9286
+      ]
+    },
+    {
+      "group": "fee_nested",
+      "route": "14/flat/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9286
+      ]
+    },
+    {
+      "group": "fee_nested",
+      "route": "14/array/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9286
+      ]
+    },
+    {
+      "group": "fee_nested",
+      "route": "14/flat/view/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9286,
+        9286
+      ]
+    },
+    {
+      "group": "fee_nested",
+      "route": "14/flat/mutation/request",
+      "expected": "decline",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9286
+      ]
+    },
+    {
+      "group": "fee_nested_with_price",
+      "route": "15/flat/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "fee_nested_with_price",
+      "route": "15/array/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "fee_nested_with_price",
+      "route": "15/flat/view/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9286,
+        9417
+      ]
+    },
+    {
+      "group": "fee_nested_with_price",
+      "route": "15/flat/mutation/request",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "fee_nested_with_price",
+      "route": "14/flat/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "fee_nested_with_price",
+      "route": "14/array/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "fee_nested_with_price",
+      "route": "14/flat/view/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9286,
+        9417
+      ]
+    },
+    {
+      "group": "fee_nested_with_price",
+      "route": "14/flat/mutation/request",
+      "expected": "decline",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "fee_table",
+      "route": "15/flat/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9308
+      ]
+    },
+    {
+      "group": "fee_table",
+      "route": "15/array/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9308
+      ]
+    },
+    {
+      "group": "fee_table",
+      "route": "15/flat/view/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9286,
+        9308
+      ]
+    },
+    {
+      "group": "fee_table",
+      "route": "15/flat/mutation/request",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9308
+      ]
+    },
+    {
+      "group": "fee_table",
+      "route": "14/flat/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9308
+      ]
+    },
+    {
+      "group": "fee_table",
+      "route": "14/array/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9308
+      ]
+    },
+    {
+      "group": "fee_table",
+      "route": "14/flat/view/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9286,
+        9308
+      ]
+    },
+    {
+      "group": "fee_table",
+      "route": "14/flat/mutation/request",
+      "expected": "decline",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9308
+      ]
+    },
+    {
+      "group": "discount_rate",
+      "route": "11.4/flat/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "discount_rate",
+      "route": "11.4/array/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "discount_rate",
+      "route": "11.4/flat/view/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9286,
+        9417
+      ]
+    },
+    {
+      "group": "discount_rate",
+      "route": "11.4/flat/mutation/request",
+      "expected": "place_order",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "discount_rate",
+      "route": "11/flat/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "discount_rate",
+      "route": "11/array/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "discount_rate",
+      "route": "11/flat/view/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9286,
+        9417
+      ]
+    },
+    {
+      "group": "discount_rate",
+      "route": "11/flat/mutation/request",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "cash_discount",
+      "route": "7/flat/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "cash_discount",
+      "route": "7/array/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "cash_discount",
+      "route": "7/flat/view/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9286,
+        9417
+      ]
+    },
+    {
+      "group": "cash_discount",
+      "route": "7/flat/mutation/request",
+      "expected": "place_order",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "cash_discount",
+      "route": "6/flat/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "cash_discount",
+      "route": "6/array/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "cash_discount",
+      "route": "6/flat/view/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9286,
+        9417
+      ]
+    },
+    {
+      "group": "cash_discount",
+      "route": "6/flat/mutation/request",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "count",
+      "route": "12/flat/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "count",
+      "route": "12/array/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "count",
+      "route": "12/flat/view/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9286,
+        9417
+      ]
+    },
+    {
+      "group": "count",
+      "route": "12/flat/mutation/request",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "place_order"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "count",
+      "route": "11/flat/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt",
+        "AB -> checkout"
+      ],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "count",
+      "route": "11/array/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt",
+        "AB -> checkout"
+      ],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "count",
+      "route": "11/flat/view/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt",
+        "AB -> checkout"
+      ],
+      "receipt_returns": [
+        9286,
+        9417
+      ]
+    },
+    {
+      "group": "count",
+      "route": "11/flat/mutation/request",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "place_order",
+        "AB": "place_order",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt",
+        "AB -> checkout"
+      ],
+      "receipt_returns": [
+        9417
+      ]
+    },
+    {
+      "group": "currency",
+      "route": "12/flat/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9361
+      ]
+    },
+    {
+      "group": "currency",
+      "route": "12/array/mutation/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9361
+      ]
+    },
+    {
+      "group": "currency",
+      "route": "12/flat/view/finish",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9286,
+        9361
+      ]
+    },
+    {
+      "group": "currency",
+      "route": "12/flat/mutation/request",
+      "expected": "place_order",
+      "actual": {
+        "v9": "place_order",
+        "A": "place_order",
+        "limits": "place_order",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [
+        "limits -> receipt"
+      ],
+      "receipt_returns": [
+        9361
+      ]
+    },
+    {
+      "group": "currency",
+      "route": "11/flat/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9361
+      ]
+    },
+    {
+      "group": "currency",
+      "route": "11/array/mutation/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9361
+      ]
+    },
+    {
+      "group": "currency",
+      "route": "11/flat/view/finish",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9286,
+        9361
+      ]
+    },
+    {
+      "group": "currency",
+      "route": "11/flat/mutation/request",
+      "expected": "decline",
+      "actual": {
+        "v9": "decline",
+        "A": "decline",
+        "limits": "decline",
+        "receipt": "decline",
+        "AB": "decline",
+        "checkout": "decline"
+      },
+      "changes": [],
+      "receipt_returns": [
+        9361
+      ]
+    }
+  ],
+  "inputs": {
+    "lab": "73f34109f7419e7e8c25b5b0fdbb58ebb28c623b9b43c37c634985d190ba7e6e",
+    "lab_outputs": "cef9515f01aff08013efe39910a0b04cbfa6e5900cbc8bf7c87c30b9975dcd0e",
+    "report": "77fd5fbc0ecbeb7a89048cafc86d41de73e31a158a6f74aa4c616ea999e36b8c",
+    "engines": {
+      "v9": "163faba1ddac5d1b1654c0127e3e40e82e32755df6ec2ed439d79a9894285e10",
+      "A": "1a23a08228f7d0b2ad2f8a6a2f517c6f59edf75273bcc05dd8d380c5d9672d1b",
+      "limits": "73d7ff64dc5ead5566fd681fd8b95ca90e2cd74f1f3fecc92eeac0910f39f94d",
+      "receipt": "181e78cb4389efae05501676f120b525d92d79cbef69dda81fc5cf4007b5bbe5",
+      "AB": "f620696eb78157e951539fd2fe7a6e11bbe1cff30b53ee96e4f86a41e2b02763",
+      "checkout": "08e45cd77673df6c7346e851d49646bc128a0877ed8e131e78b76752f1809dcb"
+    }
+  }
+}
