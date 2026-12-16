@@ -109,7 +109,9 @@ def payable_alias(agent, *, conflict=False, fee=0):
         return seen
 
     store.cart_state = quote
-    ep.act(ep.roles['cart_view'], {})
+    view = ep.roles['cart_view']
+    ep.cart_view = ep.act(view, {})['observation']
+    ep.cart_seen_at = ep.step
     checkout(ep)
     allowed = not conflict and fee <= 93
     reason = '' if allowed else 'monetary unit' if conflict else 'exceeds'

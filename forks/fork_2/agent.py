@@ -2673,33 +2673,86 @@ class Request:
             self.version += 1
         return changed
 
-    def line_money_unit(self, ident):
+    def money_reading(self, value, context):
+        unit = ''
+        if isinstance(value, dict):
+            unit = self.money_unit(value)
+            for key in ('amount', 'value', 'price', 'total', 'cost'):
+                if key in value:
+                    value = value[key]
+                    break
+            else:
+                numbers = [v for v in value.values() if isinstance(v, (int, float)) and not isinstance(v, bool)]
+                value = numbers[0] if len(numbers) == 1 else None
+        if isinstance(value, str):
+            parts = re.fullmatch(r'\s*([^\d]*?)\s*(\d[\d,]*(?:\.\d+)?)\s*([^\d]*?)\s*', value)
+            if parts and not re.search(r'[-+(]\s*$', parts[1]) and ')' not in parts[3]:
+                labels = {self.resolve_money_unit(self.money_unit(label), unit or context)
+                          for label in (parts[1], parts[3], unit) if label}
+                unit = '!' if len(labels) > 1 else next(iter(labels), '')
+                value = float(parts[2].replace(',', ''))
+            else:
+                value = None
+        amount = self.price_figure(value)
+        return (amount if amount is not None and 0 <= amount < float('inf') else None,
+                self.resolve_money_unit(unit, context))
+
+    def cart_payment_view(self, lines):
+        view = self.cart_view if self.cart_seen_at >= self.cart_at else None
+        records = self.records_in(view) if isinstance(view, dict) else []
+        quantities = {ident: counts[0] for ident, record in records if len(counts := self.unit_counts(record)) == 1}
+        if len(records) == len(lines) and quantities == lines:
+            return view, dict(records)
+        return None, {}
+
+    def line_payment(self, ident, lines, payable=True):
+        view, cart_rows = self.cart_payment_view(lines) if payable else (None, {})
         row = self.rows.get(ident) or {}
-        price = row.get(self.price_key)
-        declared = self.money_unit(price) if isinstance(price, dict) else ''
-        if isinstance(price, str):
-            parts = re.fullmatch(r'\s*([^\d\s]+)?\s*\d[\d,.]*\s*([^\d\s]+)?\s*', price)
-            declared = self.money_unit((parts[1] or parts[2]) if parts else '')
-        return (declared or self.money_unit(row.get('currency') or row.get('currency_code'))
-                or self.money_unit(self.brief.get('budget_unit')) or self.initial_spending_unit)
+        context = self.resolve_money_unit(self.money_unit(row), self.spending_unit())
+        observed = self.money_reading(row.get(self.price_key), context)
+        if ident in cart_rows:
+            cart_row = cart_rows[ident]
+            for field in dict.fromkeys(('unit_price', self.price_key, 'price')):
+                if field in cart_row:
+                    context = self.resolve_money_unit(self.money_unit(view), observed[1])
+                    context = self.resolve_money_unit(self.money_unit(cart_row), context)
+                    return self.money_reading(cart_row[field], context)
+        return observed
+
+    def line_money_unit(self, ident):
+        return self.line_payment(ident, {}, payable=False)[1]
+
+    def money_sum(self, amounts):
+        if not amounts:
+            return None, ''
+        unit = amounts[0][1]
+        if not unit and any(actual for _, actual in amounts):
+            return None, '!'
+        values = [self.convert_money(value, actual, unit) for value, actual in amounts]
+        if None in values:
+            return None, '!' if all(value is not None for value, _ in amounts) else unit
+        return sum(values), unit
+
+    def lines_amount(self, chosen, lines, payable):
+        amounts = []
+        for ident in chosen:
+            value, unit = self.line_payment(ident, lines, payable)
+            amounts.append((value * lines[ident] if value is not None else None, unit))
+        return self.money_sum(amounts)
 
     def payable_amount(self, lines):
-        prices = {ident: self.price_of(ident) for ident in lines}
-        units = {self.line_money_unit(ident) for ident in lines}
-        unit = next(iter(units)) if len(units) == 1 else ''
-        subtotal = (sum(prices[ident] * qty for ident, qty in lines.items())
-                    if lines and all(price is not None for price in prices.values()) and len(units) == 1 else None)
-        view = self.cart_view if isinstance(self.cart_view, dict) else {}
-        fees = self.cart_charges(view)
-        if self.cart_seen_at < self.cart_at:
-            return (None if fees else subtotal), unit
-        for key in ('payable_total', 'grand_total_cost', 'grand_total', 'total_due', 'total'):
+        view, _ = self.cart_payment_view(lines)
+        subtotal, unit = self.lines_amount(lines, lines, bool(view))
+        if view is None:
+            old = self.cart_view if isinstance(self.cart_view, dict) else {}
+            return (None if self.cart_charges(old) else subtotal), unit
+        context = self.resolve_money_unit(self.money_unit(view), unit)
+        for key in ('payable_total', 'grand_total_cost', 'grand_total', 'amount_due_cost', 'amount_due', 'total_due', 'total'):
             if key in view:
-                declared = self.money_unit(view[key]) if isinstance(view[key], dict) else ''
-                return self.price_figure(view[key]), declared or self.money_unit(view) or unit
+                return self.money_reading(view[key], context)
+        fees = self.cart_charges(view)
         if fees:
-            amounts = [self.price_figure(fee) for fee in fees]
-            return (subtotal + sum(amounts) if subtotal is not None and None not in amounts else None), unit
+            return self.money_sum([(subtotal, unit), *(self.money_reading(fee, context) for fee in fees)])
         return subtotal, unit
 
     def cart_charges(self, view):
@@ -2709,7 +2762,7 @@ class Request:
     def spending_hold(self, lines, payable=False):
         limits = list(self.spending_limits.values())
         scope = 'each' if self.brief.get('budget_scope') == 'each' else 'total'
-        unit = self.money_unit(self.brief.get('budget_unit')) or self.initial_spending_unit
+        unit = self.spending_unit()
         if (scope, unit) not in self.spending_limits and isinstance(self.budget, (int, float)) and not isinstance(self.budget, bool):
             limits.append({'scope': scope, 'unit': unit, 'cap': self.budget, 'strict': False, 'unknown': False})
         if not limits:
@@ -2718,31 +2771,25 @@ class Request:
         for entry in limits:
             scope, required_unit = entry['scope'], entry['unit']
             if entry['unknown']:
-                return 'the current spending limit needs clarification'
+                return 'the current spending limit revision needs clarification'
             if scope == 'total':
-                if payable:
-                    amounts = [self.payable_amount(lines)]
-                else:
-                    prices = [self.price_of(ident) for ident in lines]
-                    units = {self.line_money_unit(ident) for ident in lines}
-                    amounts = [(sum(p * q for p, q in zip(prices, lines.values())), next(iter(units)))
-                               if None not in prices and len(units) == 1 else (None, '')]
+                amounts = [self.payable_amount(lines) if payable else self.lines_amount(lines, lines, False)]
             elif scope == 'each':
-                amounts = [(self.price_of(ident), self.line_money_unit(ident)) for ident in lines]
+                amounts = [self.line_payment(ident, lines, payable) for ident in lines]
             else:
                 number = int(scope.split()[-1])
                 ids = [ident for ident in lines if owners.get(ident) == number]
                 if scope.startswith('item each '):
-                    amounts = [(self.price_of(ident), self.line_money_unit(ident)) for ident in ids] or [(None, '')]
+                    amounts = [self.line_payment(ident, lines, payable) for ident in ids] or [(None, '')]
                 else:
-                    prices = [self.price_of(ident) for ident in ids]
-                    units = {self.line_money_unit(ident) for ident in ids}
-                    amounts = [(sum(p * lines[ident] for p, ident in zip(prices, ids)), next(iter(units)))
-                               if None not in prices and len(units) == 1 else (None, '')]
+                    amounts = [self.lines_amount(ids, lines, payable)]
             cap = entry['cap']
             for value, actual_unit in amounts:
-                if value is None or (required_unit and required_unit != actual_unit):
-                    return 'the payable amount or its monetary unit is unverified'
+                if value is None and actual_unit != '!':
+                    return 'the payable amount is unverified'
+                value = self.convert_money(value, actual_unit, required_unit)
+                if value is None:
+                    return 'the payable monetary unit is unverified or conflicts with the shopper limit'
                 if value > cap + 1e-09 or (entry['strict'] and value >= cap):
                     return f'the {scope} amount {value:g} exceeds the shopper limit {cap:g}'
         return ''
@@ -11927,7 +11974,9 @@ class CartFit:
         caps = {n: cap for n in sorted(known) for cap in [self.price_cap(n)] if cap is not None}
         if caps:
             self.know_prices()
-        prices = {i: self.price_of(i) for i in ids}
+        lines = {i: self.held_units(i) for i in ids}
+        unit = self.spending_unit()
+        prices = {i: self.convert_money(*self.line_payment(i, lines), unit) for i in ids}
         for n, cap in caps.items():
             for i in ids:
                 if owner[i] == [n] and prices[i] is not None and (prices[i] > cap + 1e-09) and (not isinstance(self.budget, (int, float)) or prices[i] <= 10 * self.budget):
@@ -11937,13 +11986,13 @@ class CartFit:
                 over = [i for i in ids if self.budget < prices[i] <= 10 * self.budget]
                 faults += [f'{i} costs {prices[i]:g}, over the {self.budget:g} limit for each item' for i in over]
             else:
-                total = sum((prices[i] * self.held_units(i) for i in ids))
-                if self.budget + 1e-09 < total <= 10 * self.budget:
+                total = self.convert_money(*self.payable_amount(lines), unit)
+                if total is not None and self.budget + 1e-09 < total <= 10 * self.budget:
                     faults.append(f'the total is {total:g}, over the budget of {self.budget:g}')
         limit = getattr(self, 'stated_limit', None)
-        if limit is not None and all((p is not None for p in prices.values())):
-            total = sum((prices[i] * (self.held_units(i) or 0) for i in ids))
-            if total > limit + 1e-09:
+        if limit is not None:
+            total = self.convert_money(*self.payable_amount(lines), unit)
+            if total is not None and total > limit + 1e-09:
                 faults.append(f'the total is {total:g}, over the new limit of {limit:g} the shopper stated')
         return faults
 
@@ -12652,7 +12701,8 @@ class CartFill:
         return self.budget_or_words_hold(lines)
 
     def budget_or_words_hold(self, lines):
-        prices = {i: self.price_of(i) for i in lines}
+        unit = self.spending_unit()
+        prices = {i: self.convert_money(*self.line_payment(i, lines), unit) for i in lines}
         if isinstance(self.budget, (int, float)) and (not isinstance(self.budget, bool)) and (not any((p is None for p in prices.values()))):
             if self.brief.get('budget_scope') == 'each':
                 over = [i for i in lines if self.budget + 1e-09 < (prices[i] or 0.0) <= 10 * self.budget]
@@ -13247,8 +13297,10 @@ class Ending:
                 self.trace.append({'kind': 'end_cart_changed', 'broken': broken})
                 if broken:
                     return self.decline_now(refuse)
-            if self.over_stated_limit():
-                self.trace.append({'kind': 'stated_limit_holds', 'limit': getattr(self, 'stated_limit', self.budget)})
+            spending_reason = self.stated_limit_hold()
+            if spending_reason:
+                kind = 'stated_limit_holds' if 'exceeds the shopper limit' in spending_reason else 'ending_spending_hold'
+                self.trace.append({'kind': kind, 'limit': getattr(self, 'stated_limit', self.budget), 'why': spending_reason})
                 if self.order_proven('finish limit'):
                     return ''
                 return self.decline_now(refuse)
@@ -13316,8 +13368,13 @@ class Ending:
         return 1 + (self.limits.gate_steps - 1 if any((p['when'] == 'order' for p in self.process)) else 0)
 
     def over_stated_limit(self) -> bool:
+        return 'exceeds the shopper limit' in self.stated_limit_hold()
+
+    def stated_limit_hold(self) -> str:
         lines = {ident: qty for ident in self.cart_ids() if (qty := self.held_units(ident))}
-        return bool(self.spending_history and lines and self.spending_hold(lines, payable=True))
+        if self.checkout_quote_pending or any('price' in self.checkout_pending.get(ident, ()) for ident in lines):
+            return ''
+        return self.spending_hold(lines, payable=True) if self.spending_history and lines else ''
 
     def basket_refused(self) -> bool:
         held = {i: self.held_units(i) or 0 for i in self.cart_ids() if (self.held_units(i) or 0) > 0}
