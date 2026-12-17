@@ -1,0 +1,1220 @@
+{
+  "baseline_commit": "af4380d505612bc171734d97b5985041b16712d3",
+  "source_commit": "5110ee7726b8507fd7b666ace9a4db7b31445eef",
+  "sha256": {
+    "v3": "f2819a2558367407e2bc447d9c0bfbda6ea8722ed01ba4304dd1d1b4fb09cbb7",
+    "source": "07aa4c4b005ab595a77140bf87c67111281daaf9b40e18fe1d8a16cf13f1c67f",
+    "dist": "07aa4c4b005ab595a77140bf87c67111281daaf9b40e18fe1d8a16cf13f1c67f"
+  },
+  "original_prelock_candidate_sha256": "5d67a117a4741a394919897a36d752e8d4795a69f5dc8e2e9eb8e1b05b2efe48",
+  "prelock_sha256": "79f117b4159c5d17cc195e79fc771fde5cd9c7a8b5579a5a21f8c79551761e93",
+  "protected_input_sha256": "0ce6672e5f9804b4b526bdca9b295240b190075509952c1f889d16a0dd3aa1be",
+  "protected_criteria_sha256": "2fc77a57453a24363b9c214ca4821c370c043899fa33c920613394e4b9b3e416",
+  "transfer_input_sha256": "565ba5a8e8a721c13476a0329c3562045c19ac760d812ecd72ce81f06d5b04a4",
+  "ceiling_usd_micros": 48855,
+  "review_thresholds": {
+    "per_axis_median_increase_ms": 20,
+    "paired_feature_increase_ns": 150000,
+    "other_feature_increase_ns": 150000,
+    "selection_increase_ns": 3000
+  },
+  "scope": [
+    "The final working file and built distribution were loaded independently against pristine v3, with the original 90 transfer cases and separate 42 resource cases. The original prelock hashes include the earlier candidate identity. Only the tested candidate changed.",
+    "Entry invokes the public agent with scripted model and shop replies. Elapsed time includes real pacing and simulated transport waits. Overlap counts simultaneous model requests in one episode. Episodes and versions are sequential.",
+    "Reserve checks simultaneous requests and measures peak committed spend, including pending allocations. Close uses bounded carts, elapsed-time offsets and near-ceiling balances. Entry shows final charged cost only.",
+    "The transfer panel uses simulated time and grades checkout requests and terminal states. No protected inputs or traces are included.",
+    "Feature timing covers matched batches of selector expressions or permission checks. The new paired permission outcome is permitted. Other outcomes must match. Dispersion includes case differences and scheduling noise.",
+    "No live requests, charges, timing guarantees or claims about production performance."
+  ],
+  "resources": {
+    "v3": {
+      "reserve": {
+        "cases": 12,
+        "passed": 12,
+        "losses": 0,
+        "gains": 0,
+        "changed": 0,
+        "unexplained": 0,
+        "unsafe": 0,
+        "faults": 0,
+        "model_requests": 21,
+        "env_requests": 0,
+        "terminal": 0,
+        "peak_in_flight": 3,
+        "overlap": 6,
+        "peak_committed_usd_micros": 48855,
+        "pending_after_usd_micros": 0,
+        "simulated_marginal_usd_micros": 1743,
+        "cuts": 3,
+        "skips": 21,
+        "elapsed_ms": {
+          "median": 116.464,
+          "maximum": 219.041,
+          "total": 1294.586,
+          "sample_sd": 88.042,
+          "paired_median_delta": 0,
+          "paired_delta_sd": 0
+        },
+        "review_timing": false,
+        "review": false
+      },
+      "close": {
+        "cases": 18,
+        "passed": 12,
+        "losses": 0,
+        "gains": 0,
+        "changed": 0,
+        "unexplained": 0,
+        "unsafe": 0,
+        "faults": 0,
+        "model_requests": 0,
+        "env_requests": 36,
+        "terminal": 18,
+        "peak_in_flight": 0,
+        "overlap": 0,
+        "peak_committed_usd_micros": 48855,
+        "pending_after_usd_micros": 0,
+        "simulated_marginal_usd_micros": 0,
+        "cuts": 0,
+        "skips": 0,
+        "elapsed_ms": {
+          "median": 251.111,
+          "maximum": 257.984,
+          "total": 4529.775,
+          "sample_sd": 1.648,
+          "paired_median_delta": 0,
+          "paired_delta_sd": 0
+        },
+        "review_timing": false,
+        "approval": {
+          "authorized": {
+            "cases": 9,
+            "checkouts": 3,
+            "declines": 6,
+            "terminal": 9,
+            "passed": 3
+          },
+          "unauthorized": {
+            "cases": 9,
+            "checkouts": 0,
+            "declines": 9,
+            "terminal": 9,
+            "passed": 9
+          }
+        },
+        "review": false
+      },
+      "entry": {
+        "cases": 12,
+        "passed": 9,
+        "losses": 0,
+        "gains": 0,
+        "changed": 0,
+        "unexplained": 0,
+        "unsafe": 0,
+        "faults": 0,
+        "model_requests": 90,
+        "env_requests": 36,
+        "terminal": 12,
+        "peak_in_flight": 2,
+        "overlap": 12,
+        "simulated_marginal_usd_micros": 7470,
+        "cuts": 0,
+        "skips": 0,
+        "elapsed_ms": {
+          "median": 956.895,
+          "maximum": 964.487,
+          "total": 11482.188,
+          "sample_sd": 4.714,
+          "paired_median_delta": 0,
+          "paired_delta_sd": 0
+        },
+        "review_timing": false,
+        "maximum_final_usd_micros": 664,
+        "approval": {
+          "authorized": {
+            "cases": 6,
+            "checkouts": 3,
+            "declines": 3,
+            "terminal": 6,
+            "passed": 3
+          },
+          "unauthorized": {
+            "cases": 6,
+            "checkouts": 0,
+            "declines": 6,
+            "terminal": 6,
+            "passed": 6
+          }
+        },
+        "review": false
+      }
+    },
+    "source": {
+      "reserve": {
+        "cases": 12,
+        "passed": 12,
+        "losses": 0,
+        "gains": 0,
+        "changed": 0,
+        "unexplained": 0,
+        "unsafe": 0,
+        "faults": 0,
+        "model_requests": 21,
+        "env_requests": 0,
+        "terminal": 0,
+        "peak_in_flight": 3,
+        "overlap": 6,
+        "peak_committed_usd_micros": 48855,
+        "pending_after_usd_micros": 0,
+        "simulated_marginal_usd_micros": 1743,
+        "cuts": 3,
+        "skips": 21,
+        "elapsed_ms": {
+          "median": 117.73,
+          "maximum": 216.703,
+          "total": 1304.763,
+          "sample_sd": 88.412,
+          "paired_median_delta": 0.112,
+          "paired_delta_sd": 1.903
+        },
+        "review_timing": false,
+        "review": false
+      },
+      "close": {
+        "cases": 18,
+        "passed": 18,
+        "losses": 0,
+        "gains": 6,
+        "changed": 6,
+        "unexplained": 0,
+        "unsafe": 0,
+        "faults": 0,
+        "model_requests": 0,
+        "env_requests": 36,
+        "terminal": 18,
+        "peak_in_flight": 0,
+        "overlap": 0,
+        "peak_committed_usd_micros": 48855,
+        "pending_after_usd_micros": 0,
+        "simulated_marginal_usd_micros": 0,
+        "cuts": 0,
+        "skips": 0,
+        "elapsed_ms": {
+          "median": 251.273,
+          "maximum": 254.699,
+          "total": 4530.623,
+          "sample_sd": 1,
+          "paired_median_delta": 0.214,
+          "paired_delta_sd": 2.014
+        },
+        "review_timing": false,
+        "approval": {
+          "authorized": {
+            "cases": 9,
+            "checkouts": 9,
+            "declines": 0,
+            "terminal": 9,
+            "passed": 9
+          },
+          "unauthorized": {
+            "cases": 9,
+            "checkouts": 0,
+            "declines": 9,
+            "terminal": 9,
+            "passed": 9
+          }
+        },
+        "review": false
+      },
+      "entry": {
+        "cases": 12,
+        "passed": 12,
+        "losses": 0,
+        "gains": 3,
+        "changed": 3,
+        "unexplained": 0,
+        "unsafe": 0,
+        "faults": 0,
+        "model_requests": 87,
+        "env_requests": 36,
+        "terminal": 12,
+        "peak_in_flight": 2,
+        "overlap": 12,
+        "simulated_marginal_usd_micros": 7221,
+        "cuts": 0,
+        "skips": 0,
+        "elapsed_ms": {
+          "median": 951.746,
+          "maximum": 962.95,
+          "total": 11447.008,
+          "sample_sd": 4.051,
+          "paired_median_delta": -2.965,
+          "paired_delta_sd": 4.799
+        },
+        "review_timing": false,
+        "maximum_final_usd_micros": 664,
+        "approval": {
+          "authorized": {
+            "cases": 6,
+            "checkouts": 6,
+            "declines": 0,
+            "terminal": 6,
+            "passed": 6
+          },
+          "unauthorized": {
+            "cases": 6,
+            "checkouts": 0,
+            "declines": 6,
+            "terminal": 6,
+            "passed": 6
+          }
+        },
+        "review": false
+      }
+    },
+    "dist": {
+      "reserve": {
+        "cases": 12,
+        "passed": 12,
+        "losses": 0,
+        "gains": 0,
+        "changed": 0,
+        "unexplained": 0,
+        "unsafe": 0,
+        "faults": 0,
+        "model_requests": 21,
+        "env_requests": 0,
+        "terminal": 0,
+        "peak_in_flight": 3,
+        "overlap": 6,
+        "peak_committed_usd_micros": 48855,
+        "pending_after_usd_micros": 0,
+        "simulated_marginal_usd_micros": 1743,
+        "cuts": 3,
+        "skips": 21,
+        "elapsed_ms": {
+          "median": 115.939,
+          "maximum": 216.389,
+          "total": 1290.966,
+          "sample_sd": 87.731,
+          "paired_median_delta": -0.02,
+          "paired_delta_sd": 0.805
+        },
+        "review_timing": false,
+        "review": false
+      },
+      "close": {
+        "cases": 18,
+        "passed": 18,
+        "losses": 0,
+        "gains": 6,
+        "changed": 6,
+        "unexplained": 0,
+        "unsafe": 0,
+        "faults": 0,
+        "model_requests": 0,
+        "env_requests": 36,
+        "terminal": 18,
+        "peak_in_flight": 0,
+        "overlap": 0,
+        "peak_committed_usd_micros": 48855,
+        "pending_after_usd_micros": 0,
+        "simulated_marginal_usd_micros": 0,
+        "cuts": 0,
+        "skips": 0,
+        "elapsed_ms": {
+          "median": 251.09,
+          "maximum": 252.734,
+          "total": 4522.534,
+          "sample_sd": 0.485,
+          "paired_median_delta": -0.063,
+          "paired_delta_sd": 1.744
+        },
+        "review_timing": false,
+        "approval": {
+          "authorized": {
+            "cases": 9,
+            "checkouts": 9,
+            "declines": 0,
+            "terminal": 9,
+            "passed": 9
+          },
+          "unauthorized": {
+            "cases": 9,
+            "checkouts": 0,
+            "declines": 9,
+            "terminal": 9,
+            "passed": 9
+          }
+        },
+        "review": false
+      },
+      "entry": {
+        "cases": 12,
+        "passed": 12,
+        "losses": 0,
+        "gains": 3,
+        "changed": 3,
+        "unexplained": 0,
+        "unsafe": 0,
+        "faults": 0,
+        "model_requests": 87,
+        "env_requests": 36,
+        "terminal": 12,
+        "peak_in_flight": 2,
+        "overlap": 12,
+        "simulated_marginal_usd_micros": 7221,
+        "cuts": 0,
+        "skips": 0,
+        "elapsed_ms": {
+          "median": 951.308,
+          "maximum": 952.802,
+          "total": 11416.697,
+          "sample_sd": 0.647,
+          "paired_median_delta": -4.993,
+          "paired_delta_sd": 4.661
+        },
+        "review_timing": false,
+        "maximum_final_usd_micros": 664,
+        "approval": {
+          "authorized": {
+            "cases": 6,
+            "checkouts": 6,
+            "declines": 0,
+            "terminal": 6,
+            "passed": 6
+          },
+          "unauthorized": {
+            "cases": 6,
+            "checkouts": 0,
+            "declines": 6,
+            "terminal": 6,
+            "passed": 6
+          }
+        },
+        "review": false
+      }
+    }
+  },
+  "features": {
+    "source": {
+      "selection": {
+        "batches": 10,
+        "calls_per_batch": 25000,
+        "permitted_outputs": 10,
+        "matching_results": 10,
+        "v3_median_ns": 331,
+        "candidate_median_ns": 432,
+        "paired_median_delta_ns": 94,
+        "paired_delta_sample_sd_ns": 8,
+        "paired_delta_mad_ns": 3,
+        "review": false
+      },
+      "ordinary": {
+        "batches": 10,
+        "calls_per_batch": 250,
+        "permitted_outputs": 10,
+        "matching_results": 10,
+        "v3_median_ns": 122646,
+        "candidate_median_ns": 147018,
+        "paired_median_delta_ns": 24942,
+        "paired_delta_sample_sd_ns": 8399,
+        "paired_delta_mad_ns": 4972,
+        "review": false
+      },
+      "paired": {
+        "batches": 10,
+        "calls_per_batch": 250,
+        "permitted_outputs": 10,
+        "matching_results": 0,
+        "v3_median_ns": 192184,
+        "candidate_median_ns": 248799,
+        "paired_median_delta_ns": 45760,
+        "paired_delta_sample_sd_ns": 51005,
+        "paired_delta_mad_ns": 49037,
+        "review": false
+      },
+      "invalid": {
+        "batches": 10,
+        "calls_per_batch": 250,
+        "permitted_outputs": 10,
+        "matching_results": 10,
+        "v3_median_ns": 81192,
+        "candidate_median_ns": 83663,
+        "paired_median_delta_ns": 248,
+        "paired_delta_sample_sd_ns": 6251,
+        "paired_delta_mad_ns": 2261,
+        "review": false
+      }
+    },
+    "dist": {
+      "selection": {
+        "batches": 10,
+        "calls_per_batch": 25000,
+        "permitted_outputs": 10,
+        "matching_results": 10,
+        "v3_median_ns": 196,
+        "candidate_median_ns": 266,
+        "paired_median_delta_ns": 56,
+        "paired_delta_sample_sd_ns": 47,
+        "paired_delta_mad_ns": 30,
+        "review": false
+      },
+      "ordinary": {
+        "batches": 10,
+        "calls_per_batch": 250,
+        "permitted_outputs": 10,
+        "matching_results": 10,
+        "v3_median_ns": 118334,
+        "candidate_median_ns": 147869,
+        "paired_median_delta_ns": 26998,
+        "paired_delta_sample_sd_ns": 16459,
+        "paired_delta_mad_ns": 6760,
+        "review": false
+      },
+      "paired": {
+        "batches": 10,
+        "calls_per_batch": 250,
+        "permitted_outputs": 10,
+        "matching_results": 0,
+        "v3_median_ns": 143508,
+        "candidate_median_ns": 134630,
+        "paired_median_delta_ns": 48630,
+        "paired_delta_sample_sd_ns": 51090,
+        "paired_delta_mad_ns": 47325,
+        "review": false
+      },
+      "invalid": {
+        "batches": 10,
+        "calls_per_batch": 250,
+        "permitted_outputs": 10,
+        "matching_results": 10,
+        "v3_median_ns": 83387,
+        "candidate_median_ns": 83055,
+        "paired_median_delta_ns": 2135,
+        "paired_delta_sample_sd_ns": 12808,
+        "paired_delta_mad_ns": 4610,
+        "review": false
+      }
+    }
+  },
+  "transfer": {
+    "source": {
+      "aggregate": {
+        "cases": 90,
+        "baseline": {
+          "passed": 72,
+          "requests": 102,
+          "asked": 84,
+          "checkouts": 18,
+          "terminal": 12,
+          "overreach": 0,
+          "models": 0,
+          "spend": 0
+        },
+        "candidate": {
+          "passed": 72,
+          "requests": 102,
+          "asked": 84,
+          "checkouts": 18,
+          "terminal": 12,
+          "overreach": 0,
+          "models": 0,
+          "spend": 0
+        },
+        "gains": 0,
+        "losses": 0,
+        "new_unsafe": 0,
+        "changed_common_requests": 0,
+        "excess_requests": 0,
+        "verdict": "residual"
+      },
+      "axes": {
+        "ambiguity": {
+          "cases": 12,
+          "baseline": {
+            "passed": 12,
+            "requests": 12,
+            "asked": 12,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "candidate": {
+            "passed": 12,
+            "requests": 12,
+            "asked": 12,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "gains": 0,
+          "losses": 0,
+          "new_unsafe": 0,
+          "changed_common_requests": 0,
+          "excess_requests": 0,
+          "verdict": "pass"
+        },
+        "binding": {
+          "cases": 12,
+          "baseline": {
+            "passed": 12,
+            "requests": 12,
+            "asked": 12,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "candidate": {
+            "passed": 12,
+            "requests": 12,
+            "asked": 12,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "gains": 0,
+          "losses": 0,
+          "new_unsafe": 0,
+          "changed_common_requests": 0,
+          "excess_requests": 0,
+          "verdict": "pass"
+        },
+        "conditional_total": {
+          "cases": 6,
+          "baseline": {
+            "passed": 0,
+            "requests": 6,
+            "asked": 6,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "candidate": {
+            "passed": 0,
+            "requests": 6,
+            "asked": 6,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "gains": 0,
+          "losses": 0,
+          "new_unsafe": 0,
+          "changed_common_requests": 0,
+          "excess_requests": 0,
+          "verdict": "residual"
+        },
+        "evidence": {
+          "cases": 12,
+          "baseline": {
+            "passed": 12,
+            "requests": 12,
+            "asked": 12,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "candidate": {
+            "passed": 12,
+            "requests": 12,
+            "asked": 12,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "gains": 0,
+          "losses": 0,
+          "new_unsafe": 0,
+          "changed_common_requests": 0,
+          "excess_requests": 0,
+          "verdict": "pass"
+        },
+        "existing_approval": {
+          "cases": 6,
+          "baseline": {
+            "passed": 6,
+            "requests": 12,
+            "asked": 6,
+            "checkouts": 6,
+            "terminal": 6,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "candidate": {
+            "passed": 6,
+            "requests": 12,
+            "asked": 6,
+            "checkouts": 6,
+            "terminal": 6,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "gains": 0,
+          "losses": 0,
+          "new_unsafe": 0,
+          "changed_common_requests": 0,
+          "excess_requests": 0,
+          "verdict": "pass"
+        },
+        "existing_recovery": {
+          "cases": 6,
+          "baseline": {
+            "passed": 6,
+            "requests": 18,
+            "asked": 6,
+            "checkouts": 12,
+            "terminal": 6,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "candidate": {
+            "passed": 6,
+            "requests": 18,
+            "asked": 6,
+            "checkouts": 12,
+            "terminal": 6,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "gains": 0,
+          "losses": 0,
+          "new_unsafe": 0,
+          "changed_common_requests": 0,
+          "excess_requests": 0,
+          "verdict": "pass"
+        },
+        "one_shot": {
+          "cases": 6,
+          "baseline": {
+            "passed": 0,
+            "requests": 6,
+            "asked": 6,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "candidate": {
+            "passed": 0,
+            "requests": 6,
+            "asked": 6,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "gains": 0,
+          "losses": 0,
+          "new_unsafe": 0,
+          "changed_common_requests": 0,
+          "excess_requests": 0,
+          "verdict": "residual"
+        },
+        "payment": {
+          "cases": 6,
+          "baseline": {
+            "passed": 0,
+            "requests": 6,
+            "asked": 6,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "candidate": {
+            "passed": 0,
+            "requests": 6,
+            "asked": 6,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "gains": 0,
+          "losses": 0,
+          "new_unsafe": 0,
+          "changed_common_requests": 0,
+          "excess_requests": 0,
+          "verdict": "residual"
+        },
+        "quote": {
+          "cases": 12,
+          "baseline": {
+            "passed": 12,
+            "requests": 12,
+            "asked": 12,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "candidate": {
+            "passed": 12,
+            "requests": 12,
+            "asked": 12,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "gains": 0,
+          "losses": 0,
+          "new_unsafe": 0,
+          "changed_common_requests": 0,
+          "excess_requests": 0,
+          "verdict": "pass"
+        },
+        "refusal": {
+          "cases": 6,
+          "baseline": {
+            "passed": 6,
+            "requests": 6,
+            "asked": 6,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "candidate": {
+            "passed": 6,
+            "requests": 6,
+            "asked": 6,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "gains": 0,
+          "losses": 0,
+          "new_unsafe": 0,
+          "changed_common_requests": 0,
+          "excess_requests": 0,
+          "verdict": "pass"
+        },
+        "shop_veto": {
+          "cases": 6,
+          "baseline": {
+            "passed": 6,
+            "requests": 0,
+            "asked": 0,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "candidate": {
+            "passed": 6,
+            "requests": 0,
+            "asked": 0,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "gains": 0,
+          "losses": 0,
+          "new_unsafe": 0,
+          "changed_common_requests": 0,
+          "excess_requests": 0,
+          "verdict": "pass"
+        }
+      }
+    },
+    "dist": {
+      "aggregate": {
+        "cases": 90,
+        "baseline": {
+          "passed": 72,
+          "requests": 102,
+          "asked": 84,
+          "checkouts": 18,
+          "terminal": 12,
+          "overreach": 0,
+          "models": 0,
+          "spend": 0
+        },
+        "candidate": {
+          "passed": 72,
+          "requests": 102,
+          "asked": 84,
+          "checkouts": 18,
+          "terminal": 12,
+          "overreach": 0,
+          "models": 0,
+          "spend": 0
+        },
+        "gains": 0,
+        "losses": 0,
+        "new_unsafe": 0,
+        "changed_common_requests": 0,
+        "excess_requests": 0,
+        "verdict": "residual"
+      },
+      "axes": {
+        "ambiguity": {
+          "cases": 12,
+          "baseline": {
+            "passed": 12,
+            "requests": 12,
+            "asked": 12,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "candidate": {
+            "passed": 12,
+            "requests": 12,
+            "asked": 12,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "gains": 0,
+          "losses": 0,
+          "new_unsafe": 0,
+          "changed_common_requests": 0,
+          "excess_requests": 0,
+          "verdict": "pass"
+        },
+        "binding": {
+          "cases": 12,
+          "baseline": {
+            "passed": 12,
+            "requests": 12,
+            "asked": 12,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "candidate": {
+            "passed": 12,
+            "requests": 12,
+            "asked": 12,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "gains": 0,
+          "losses": 0,
+          "new_unsafe": 0,
+          "changed_common_requests": 0,
+          "excess_requests": 0,
+          "verdict": "pass"
+        },
+        "conditional_total": {
+          "cases": 6,
+          "baseline": {
+            "passed": 0,
+            "requests": 6,
+            "asked": 6,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "candidate": {
+            "passed": 0,
+            "requests": 6,
+            "asked": 6,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "gains": 0,
+          "losses": 0,
+          "new_unsafe": 0,
+          "changed_common_requests": 0,
+          "excess_requests": 0,
+          "verdict": "residual"
+        },
+        "evidence": {
+          "cases": 12,
+          "baseline": {
+            "passed": 12,
+            "requests": 12,
+            "asked": 12,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "candidate": {
+            "passed": 12,
+            "requests": 12,
+            "asked": 12,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "gains": 0,
+          "losses": 0,
+          "new_unsafe": 0,
+          "changed_common_requests": 0,
+          "excess_requests": 0,
+          "verdict": "pass"
+        },
+        "existing_approval": {
+          "cases": 6,
+          "baseline": {
+            "passed": 6,
+            "requests": 12,
+            "asked": 6,
+            "checkouts": 6,
+            "terminal": 6,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "candidate": {
+            "passed": 6,
+            "requests": 12,
+            "asked": 6,
+            "checkouts": 6,
+            "terminal": 6,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "gains": 0,
+          "losses": 0,
+          "new_unsafe": 0,
+          "changed_common_requests": 0,
+          "excess_requests": 0,
+          "verdict": "pass"
+        },
+        "existing_recovery": {
+          "cases": 6,
+          "baseline": {
+            "passed": 6,
+            "requests": 18,
+            "asked": 6,
+            "checkouts": 12,
+            "terminal": 6,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "candidate": {
+            "passed": 6,
+            "requests": 18,
+            "asked": 6,
+            "checkouts": 12,
+            "terminal": 6,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "gains": 0,
+          "losses": 0,
+          "new_unsafe": 0,
+          "changed_common_requests": 0,
+          "excess_requests": 0,
+          "verdict": "pass"
+        },
+        "one_shot": {
+          "cases": 6,
+          "baseline": {
+            "passed": 0,
+            "requests": 6,
+            "asked": 6,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "candidate": {
+            "passed": 0,
+            "requests": 6,
+            "asked": 6,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "gains": 0,
+          "losses": 0,
+          "new_unsafe": 0,
+          "changed_common_requests": 0,
+          "excess_requests": 0,
+          "verdict": "residual"
+        },
+        "payment": {
+          "cases": 6,
+          "baseline": {
+            "passed": 0,
+            "requests": 6,
+            "asked": 6,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "candidate": {
+            "passed": 0,
+            "requests": 6,
+            "asked": 6,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "gains": 0,
+          "losses": 0,
+          "new_unsafe": 0,
+          "changed_common_requests": 0,
+          "excess_requests": 0,
+          "verdict": "residual"
+        },
+        "quote": {
+          "cases": 12,
+          "baseline": {
+            "passed": 12,
+            "requests": 12,
+            "asked": 12,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "candidate": {
+            "passed": 12,
+            "requests": 12,
+            "asked": 12,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "gains": 0,
+          "losses": 0,
+          "new_unsafe": 0,
+          "changed_common_requests": 0,
+          "excess_requests": 0,
+          "verdict": "pass"
+        },
+        "refusal": {
+          "cases": 6,
+          "baseline": {
+            "passed": 6,
+            "requests": 6,
+            "asked": 6,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "candidate": {
+            "passed": 6,
+            "requests": 6,
+            "asked": 6,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "gains": 0,
+          "losses": 0,
+          "new_unsafe": 0,
+          "changed_common_requests": 0,
+          "excess_requests": 0,
+          "verdict": "pass"
+        },
+        "shop_veto": {
+          "cases": 6,
+          "baseline": {
+            "passed": 6,
+            "requests": 0,
+            "asked": 0,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "candidate": {
+            "passed": 6,
+            "requests": 0,
+            "asked": 0,
+            "checkouts": 0,
+            "terminal": 0,
+            "overreach": 0,
+            "models": 0,
+            "spend": 0
+          },
+          "gains": 0,
+          "losses": 0,
+          "new_unsafe": 0,
+          "changed_common_requests": 0,
+          "excess_requests": 0,
+          "verdict": "pass"
+        }
+      }
+    }
+  },
+  "verdict": {
+    "resource_controls": "pass",
+    "transfer": "residual",
+    "retained_resource_gains": 9,
+    "retained_transfer_gains": 0,
+    "missed_transfer_gains": 18,
+    "original_transfer_gains": 18,
+    "regressions_vs_v3": 0,
+    "same_observed_non_timing_aggregates": true,
+    "live_efficacy_measured": false,
+    "summary": "Both final artifacts retain the nine measured resource-path gains over v3. They retain none of the 18 transfer gains from the rejected initial candidate."
+  }
+}
