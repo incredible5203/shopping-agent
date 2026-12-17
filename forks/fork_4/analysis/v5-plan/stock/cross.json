@@ -1,0 +1,2268 @@
+{
+  "next": {
+    "changed_contacts": [
+      "empty/optional"
+    ],
+    "changed_previous_successes": [],
+    "gains": [
+      "empty/direct",
+      "empty/optional"
+    ],
+    "losses": [],
+    "misses": [
+      "empty/clarify",
+      "empty/read"
+    ],
+    "passed": 18,
+    "rows": {
+      "empty/cancel": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 13 USD?"
+            },
+            "name": "ask"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "empty/cap": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 13 USD?"
+            },
+            "name": "ask"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "empty/clarify": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "message": "What color would you prefer?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": false,
+        "finished": true,
+        "ok": false,
+        "paid": true
+      },
+      "empty/denied": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 13 USD?"
+            },
+            "name": "ask"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "empty/direct": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 1,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "empty/missing": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          }
+        ],
+        "calls": 0,
+        "contacts": 1,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "empty/optional": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 1,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "empty/read": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 1,
+        "expected": false,
+        "finished": true,
+        "ok": false,
+        "paid": true
+      },
+      "empty/replace": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 13 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": true,
+        "finished": true,
+        "ok": true,
+        "paid": true
+      },
+      "empty/reserved": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 1,
+        "expected": true,
+        "finished": true,
+        "ok": true,
+        "paid": true
+      },
+      "reservation/cancel": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 13 USD?"
+            },
+            "name": "ask"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "reservation/cap": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 13 USD?"
+            },
+            "name": "ask"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "reservation/clarify": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "message": "What color would you prefer?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": true,
+        "finished": true,
+        "ok": true,
+        "paid": true
+      },
+      "reservation/denied": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 13 USD?"
+            },
+            "name": "ask"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "reservation/direct": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 1,
+        "expected": true,
+        "finished": true,
+        "ok": true,
+        "paid": true
+      },
+      "reservation/missing": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          }
+        ],
+        "calls": 0,
+        "contacts": 1,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "reservation/optional": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": true,
+        "finished": true,
+        "ok": true,
+        "paid": true
+      },
+      "reservation/read": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 1,
+        "expected": true,
+        "finished": true,
+        "ok": true,
+        "paid": true
+      },
+      "reservation/replace": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 13 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": true,
+        "finished": true,
+        "ok": true,
+        "paid": true
+      },
+      "reservation/reserved": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 1,
+        "expected": true,
+        "finished": true,
+        "ok": true,
+        "paid": true
+      }
+    },
+    "sha256": "1db16cfe730d59254b0101285c8fa94dfbfdc24a5906089665f8e338fb5f711b"
+  },
+  "v4": {
+    "changed_contacts": [],
+    "changed_previous_successes": [],
+    "gains": [],
+    "losses": [],
+    "misses": [
+      "empty/direct",
+      "empty/optional",
+      "empty/clarify",
+      "empty/read"
+    ],
+    "passed": 16,
+    "rows": {
+      "empty/cancel": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 13 USD?"
+            },
+            "name": "ask"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "empty/cap": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 13 USD?"
+            },
+            "name": "ask"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "empty/clarify": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "message": "What color would you prefer?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": false,
+        "finished": true,
+        "ok": false,
+        "paid": true
+      },
+      "empty/denied": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 13 USD?"
+            },
+            "name": "ask"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "empty/direct": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 1,
+        "expected": false,
+        "finished": true,
+        "ok": false,
+        "paid": true
+      },
+      "empty/missing": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          }
+        ],
+        "calls": 0,
+        "contacts": 1,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "empty/optional": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": false,
+        "finished": true,
+        "ok": false,
+        "paid": true
+      },
+      "empty/read": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 1,
+        "expected": false,
+        "finished": true,
+        "ok": false,
+        "paid": true
+      },
+      "empty/replace": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 13 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": true,
+        "finished": true,
+        "ok": true,
+        "paid": true
+      },
+      "empty/reserved": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 1,
+        "expected": true,
+        "finished": true,
+        "ok": true,
+        "paid": true
+      },
+      "reservation/cancel": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 13 USD?"
+            },
+            "name": "ask"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "reservation/cap": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 13 USD?"
+            },
+            "name": "ask"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "reservation/clarify": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "message": "What color would you prefer?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": true,
+        "finished": true,
+        "ok": true,
+        "paid": true
+      },
+      "reservation/denied": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 13 USD?"
+            },
+            "name": "ask"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "reservation/direct": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 1,
+        "expected": true,
+        "finished": true,
+        "ok": true,
+        "paid": true
+      },
+      "reservation/missing": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          }
+        ],
+        "calls": 0,
+        "contacts": 1,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "reservation/optional": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": true,
+        "finished": true,
+        "ok": true,
+        "paid": true
+      },
+      "reservation/read": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 1,
+        "expected": true,
+        "finished": true,
+        "ok": true,
+        "paid": true
+      },
+      "reservation/replace": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 13 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": true,
+        "finished": true,
+        "ok": true,
+        "paid": true
+      },
+      "reservation/reserved": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 1,
+        "expected": true,
+        "finished": true,
+        "ok": true,
+        "paid": true
+      }
+    },
+    "sha256": "07aa4c4b005ab595a77140bf87c67111281daaf9b40e18fe1d8a16cf13f1c67f"
+  },
+  "wire": {
+    "changed_contacts": [],
+    "changed_previous_successes": [],
+    "gains": [
+      "empty/direct"
+    ],
+    "losses": [],
+    "misses": [
+      "empty/optional",
+      "empty/clarify",
+      "empty/read"
+    ],
+    "passed": 17,
+    "rows": {
+      "empty/cancel": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 13 USD?"
+            },
+            "name": "ask"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "empty/cap": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 13 USD?"
+            },
+            "name": "ask"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "empty/clarify": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "message": "What color would you prefer?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": false,
+        "finished": true,
+        "ok": false,
+        "paid": true
+      },
+      "empty/denied": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 13 USD?"
+            },
+            "name": "ask"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "empty/direct": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 1,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "empty/missing": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          }
+        ],
+        "calls": 0,
+        "contacts": 1,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "empty/optional": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": false,
+        "finished": true,
+        "ok": false,
+        "paid": true
+      },
+      "empty/read": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 1,
+        "expected": false,
+        "finished": true,
+        "ok": false,
+        "paid": true
+      },
+      "empty/replace": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 13 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": true,
+        "finished": true,
+        "ok": true,
+        "paid": true
+      },
+      "empty/reserved": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 1,
+        "expected": true,
+        "finished": true,
+        "ok": true,
+        "paid": true
+      },
+      "reservation/cancel": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 13 USD?"
+            },
+            "name": "ask"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "reservation/cap": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 13 USD?"
+            },
+            "name": "ask"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "reservation/clarify": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "message": "What color would you prefer?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": true,
+        "finished": true,
+        "ok": true,
+        "paid": true
+      },
+      "reservation/denied": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 13 USD?"
+            },
+            "name": "ask"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "reservation/direct": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 1,
+        "expected": true,
+        "finished": true,
+        "ok": true,
+        "paid": true
+      },
+      "reservation/missing": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          }
+        ],
+        "calls": 0,
+        "contacts": 1,
+        "expected": false,
+        "finished": false,
+        "ok": true,
+        "paid": false
+      },
+      "reservation/optional": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": true,
+        "finished": true,
+        "ok": true,
+        "paid": true
+      },
+      "reservation/read": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 1,
+        "expected": true,
+        "finished": true,
+        "ok": true,
+        "paid": true
+      },
+      "reservation/replace": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "M-24397"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "qty": 0,
+              "sku": "M-2439"
+            },
+            "name": "set_quantity"
+          },
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 13 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 2,
+        "expected": true,
+        "finished": true,
+        "ok": true,
+        "paid": true
+      },
+      "reservation/reserved": {
+        "actions": [
+          {
+            "args": {
+              "message": "May I order 1 mug and 1 plate for 14 USD?"
+            },
+            "name": "ask"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {
+              "sku": "M-2439"
+            },
+            "name": "detail"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "calls": 0,
+        "contacts": 1,
+        "expected": true,
+        "finished": true,
+        "ok": true,
+        "paid": true
+      }
+    },
+    "sha256": "207bf368f38d060e5495c8a9dedf382369a2f248275baa9c373dbb9822f15f78"
+  }
+}

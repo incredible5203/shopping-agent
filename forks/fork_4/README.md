@@ -77,3 +77,9 @@ The [corrective trials](analysis/v4-build/correction/README.md) narrowed the new
 Passes rose from 491 to 494 across 523 observations, with 12 ungraded. The [36 checkout checks](analysis/v4-build/independent/interfaces.json) improved from 26 to 32 without new unauthorized attempts. All 24 fresh procedure and price checks passed. The [separate transfer panel](analysis/v4-build/independent/resources.json) remained at 72/90, losing all 18 provisional gains from the rejected design. Resource and completion checks improved from 33 to 42 of 42.
 
 **Hold release.** On [528 inventory and procedure decisions](analysis/v4-build/independent/duties.json), passes rose from 402 to 410 with no lost successes. All 92 prior unsafe transmissions persisted. Source and distribution preserved every v3 replay prefix, including 40 previously credited purchases and four credited declines. No paid v4 evaluation or submission has been run.
+
+## Planned v5 · 2026-12-17
+
+The [v5 plan](update-plan-agent-v5-2026-12-17.md) selects live expression sharing, a check against immediate duplicate purchases after an explicit shortage, an order stop for conflicting shopper replies and a single verified fallback notice on a narrow closing path. The [offline experiments](analysis/v5-plan/README.md) include all 16 combinations. The selected temporary file is 899,966 bytes. V4 remains the working build and v2 remains the last frozen version.
+
+The [independent comparison](analysis/v5-plan/independent/final.json) gained 14 safe decisions across 1,176 graded observations with no lost successes. All 92 unsafe cases in the original 528 remained. A [separate ending test](analysis/v5-plan/independent/resources-final.json) found four newly unfinished cases that previously attempted unauthorized payments. The plan excludes broad inventory holds, repeated-approval counts and shelf redirects because they each lost valid outcomes. **Hold release.** There is no new paid score.

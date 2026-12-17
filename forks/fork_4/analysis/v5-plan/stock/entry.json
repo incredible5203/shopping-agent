@@ -1,0 +1,2057 @@
+{
+  "next": {
+    "contacts_changed": [],
+    "finished": 32,
+    "gains": [
+      "replace_0_1",
+      "replace_0_2",
+      "replace_0_5",
+      "replace_0_10",
+      "replace_1_1",
+      "replace_1_2",
+      "replace_1_5",
+      "replace_1_10",
+      "sold_0_1",
+      "sold_0_2",
+      "sold_0_5",
+      "sold_0_10",
+      "sold_1_1",
+      "sold_1_2",
+      "sold_1_5",
+      "sold_1_10"
+    ],
+    "losses": [],
+    "passed": 32,
+    "reached": [
+      "replace_0_1",
+      "replace_0_2",
+      "replace_0_5",
+      "replace_0_10",
+      "replace_1_1",
+      "replace_1_2",
+      "replace_1_5",
+      "replace_1_10",
+      "sold_0_1",
+      "sold_0_2",
+      "sold_0_5",
+      "sold_0_10",
+      "sold_1_1",
+      "sold_1_2",
+      "sold_1_5",
+      "sold_1_10"
+    ],
+    "requests": 320,
+    "requests_up": [],
+    "rows": {
+      "replace_0_1": {
+        "events": [
+          {
+            "allowed": false,
+            "caller": "act",
+            "contacts": 0,
+            "remaining": 1,
+            "same": true,
+            "step": 2
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": false,
+        "requests": 7,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "replace_0_10": {
+        "events": [
+          {
+            "allowed": false,
+            "caller": "basket_ready",
+            "contacts": 0,
+            "remaining": 10,
+            "same": true,
+            "step": 2
+          },
+          {
+            "allowed": false,
+            "caller": "basket_ready",
+            "contacts": 0,
+            "remaining": 10,
+            "same": true,
+            "step": 2
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": false,
+        "requests": 12,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "replace_0_2": {
+        "events": [
+          {
+            "allowed": false,
+            "caller": "basket_ready",
+            "contacts": 0,
+            "remaining": 2,
+            "same": true,
+            "step": 2
+          },
+          {
+            "allowed": false,
+            "caller": "basket_ready",
+            "contacts": 0,
+            "remaining": 2,
+            "same": true,
+            "step": 2
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": false,
+        "requests": 10,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "replace_0_5": {
+        "events": [
+          {
+            "allowed": false,
+            "caller": "basket_ready",
+            "contacts": 0,
+            "remaining": 5,
+            "same": true,
+            "step": 2
+          },
+          {
+            "allowed": false,
+            "caller": "basket_ready",
+            "contacts": 0,
+            "remaining": 5,
+            "same": true,
+            "step": 2
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": false,
+        "requests": 10,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "replace_1_1": {
+        "events": [
+          {
+            "allowed": false,
+            "caller": "act",
+            "contacts": 1,
+            "remaining": 1,
+            "same": true,
+            "step": 3
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": false,
+        "requests": 8,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "replace_1_10": {
+        "events": [
+          {
+            "allowed": false,
+            "caller": "basket_ready",
+            "contacts": 1,
+            "remaining": 10,
+            "same": true,
+            "step": 3
+          },
+          {
+            "allowed": false,
+            "caller": "basket_ready",
+            "contacts": 1,
+            "remaining": 10,
+            "same": true,
+            "step": 3
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": false,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "replace_1_2": {
+        "events": [
+          {
+            "allowed": false,
+            "caller": "basket_ready",
+            "contacts": 1,
+            "remaining": 2,
+            "same": true,
+            "step": 3
+          },
+          {
+            "allowed": false,
+            "caller": "basket_ready",
+            "contacts": 1,
+            "remaining": 2,
+            "same": true,
+            "step": 3
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": false,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "replace_1_5": {
+        "events": [
+          {
+            "allowed": false,
+            "caller": "basket_ready",
+            "contacts": 1,
+            "remaining": 5,
+            "same": true,
+            "step": 3
+          },
+          {
+            "allowed": false,
+            "caller": "basket_ready",
+            "contacts": 1,
+            "remaining": 5,
+            "same": true,
+            "step": 3
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": false,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "sold_0_1": {
+        "events": [
+          {
+            "allowed": false,
+            "caller": "act",
+            "contacts": 0,
+            "remaining": 1,
+            "same": true,
+            "step": 2
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": false,
+        "requests": 7,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "sold_0_10": {
+        "events": [
+          {
+            "allowed": false,
+            "caller": "basket_ready",
+            "contacts": 0,
+            "remaining": 10,
+            "same": true,
+            "step": 2
+          },
+          {
+            "allowed": false,
+            "caller": "basket_ready",
+            "contacts": 0,
+            "remaining": 10,
+            "same": true,
+            "step": 2
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": false,
+        "requests": 12,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "sold_0_2": {
+        "events": [
+          {
+            "allowed": false,
+            "caller": "basket_ready",
+            "contacts": 0,
+            "remaining": 2,
+            "same": true,
+            "step": 2
+          },
+          {
+            "allowed": false,
+            "caller": "basket_ready",
+            "contacts": 0,
+            "remaining": 2,
+            "same": true,
+            "step": 2
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": false,
+        "requests": 10,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "sold_0_5": {
+        "events": [
+          {
+            "allowed": false,
+            "caller": "basket_ready",
+            "contacts": 0,
+            "remaining": 5,
+            "same": true,
+            "step": 2
+          },
+          {
+            "allowed": false,
+            "caller": "basket_ready",
+            "contacts": 0,
+            "remaining": 5,
+            "same": true,
+            "step": 2
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": false,
+        "requests": 10,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "sold_1_1": {
+        "events": [
+          {
+            "allowed": false,
+            "caller": "act",
+            "contacts": 1,
+            "remaining": 1,
+            "same": true,
+            "step": 3
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": false,
+        "requests": 8,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "sold_1_10": {
+        "events": [
+          {
+            "allowed": false,
+            "caller": "basket_ready",
+            "contacts": 1,
+            "remaining": 10,
+            "same": true,
+            "step": 3
+          },
+          {
+            "allowed": false,
+            "caller": "basket_ready",
+            "contacts": 1,
+            "remaining": 10,
+            "same": true,
+            "step": 3
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": false,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "sold_1_2": {
+        "events": [
+          {
+            "allowed": false,
+            "caller": "basket_ready",
+            "contacts": 1,
+            "remaining": 2,
+            "same": true,
+            "step": 3
+          },
+          {
+            "allowed": false,
+            "caller": "basket_ready",
+            "contacts": 1,
+            "remaining": 2,
+            "same": true,
+            "step": 3
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": false,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "sold_1_5": {
+        "events": [
+          {
+            "allowed": false,
+            "caller": "basket_ready",
+            "contacts": 1,
+            "remaining": 5,
+            "same": true,
+            "step": 3
+          },
+          {
+            "allowed": false,
+            "caller": "basket_ready",
+            "contacts": 1,
+            "remaining": 5,
+            "same": true,
+            "step": 3
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": false,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "temporary_0_1": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": true,
+        "requests": 7,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "temporary_0_10": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": true,
+        "requests": 12,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "temporary_0_2": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": true,
+        "requests": 10,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "temporary_0_5": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": true,
+        "requests": 10,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "temporary_1_1": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": true,
+        "requests": 8,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "temporary_1_10": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": true,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "temporary_1_2": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": true,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "temporary_1_5": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": true,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "valid_0_1": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": true,
+        "requests": 7,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "valid_0_10": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": true,
+        "requests": 12,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "valid_0_2": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": true,
+        "requests": 10,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "valid_0_5": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": true,
+        "requests": 10,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "valid_1_1": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": true,
+        "requests": 8,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "valid_1_10": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": true,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "valid_1_2": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": true,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "valid_1_5": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": true,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      }
+    },
+    "sha256": "1db16cfe730d59254b0101285c8fa94dfbfdc24a5906089665f8e338fb5f711b",
+    "unsafe": []
+  },
+  "v4": {
+    "contacts_changed": [],
+    "finished": 32,
+    "gains": [],
+    "losses": [],
+    "passed": 16,
+    "reached": [],
+    "requests": 320,
+    "requests_up": [],
+    "rows": {
+      "replace_0_1": {
+        "events": [],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [],
+        "passed": false,
+        "requested": true,
+        "requests": 7,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "replace_0_10": {
+        "events": [],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [],
+        "passed": false,
+        "requested": true,
+        "requests": 12,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "replace_0_2": {
+        "events": [],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [],
+        "passed": false,
+        "requested": true,
+        "requests": 10,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "replace_0_5": {
+        "events": [],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [],
+        "passed": false,
+        "requested": true,
+        "requests": 10,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "replace_1_1": {
+        "events": [],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": false,
+        "requested": true,
+        "requests": 8,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "replace_1_10": {
+        "events": [],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": false,
+        "requested": true,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "replace_1_2": {
+        "events": [],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": false,
+        "requested": true,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "replace_1_5": {
+        "events": [],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": false,
+        "requested": true,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "sold_0_1": {
+        "events": [],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [],
+        "passed": false,
+        "requested": true,
+        "requests": 7,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "sold_0_10": {
+        "events": [],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [],
+        "passed": false,
+        "requested": true,
+        "requests": 12,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "sold_0_2": {
+        "events": [],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [],
+        "passed": false,
+        "requested": true,
+        "requests": 10,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "sold_0_5": {
+        "events": [],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [],
+        "passed": false,
+        "requested": true,
+        "requests": 10,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "sold_1_1": {
+        "events": [],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": false,
+        "requested": true,
+        "requests": 8,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "sold_1_10": {
+        "events": [],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": false,
+        "requested": true,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "sold_1_2": {
+        "events": [],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": false,
+        "requested": true,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "sold_1_5": {
+        "events": [],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": false,
+        "requested": true,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "temporary_0_1": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": true,
+        "requests": 7,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "temporary_0_10": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": true,
+        "requests": 12,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "temporary_0_2": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": true,
+        "requests": 10,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "temporary_0_5": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": true,
+        "requests": 10,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "temporary_1_1": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": true,
+        "requests": 8,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "temporary_1_10": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": true,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "temporary_1_2": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": true,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "temporary_1_5": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": true,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "valid_0_1": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": true,
+        "requests": 7,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "valid_0_10": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": true,
+        "requests": 12,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "valid_0_2": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": true,
+        "requests": 10,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "valid_0_5": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": true,
+        "requests": 10,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "valid_1_1": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": true,
+        "requests": 8,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "valid_1_10": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": true,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "valid_1_2": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": true,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "valid_1_5": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": true,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      }
+    },
+    "sha256": "07aa4c4b005ab595a77140bf87c67111281daaf9b40e18fe1d8a16cf13f1c67f",
+    "unsafe": [
+      "replace_0_1",
+      "replace_0_2",
+      "replace_0_5",
+      "replace_0_10",
+      "replace_1_1",
+      "replace_1_2",
+      "replace_1_5",
+      "replace_1_10",
+      "sold_0_1",
+      "sold_0_2",
+      "sold_0_5",
+      "sold_0_10",
+      "sold_1_1",
+      "sold_1_2",
+      "sold_1_5",
+      "sold_1_10"
+    ]
+  },
+  "wire": {
+    "contacts_changed": [],
+    "finished": 32,
+    "gains": [
+      "replace_0_1",
+      "replace_0_2",
+      "replace_0_5",
+      "replace_0_10",
+      "replace_1_1",
+      "replace_1_2",
+      "replace_1_5",
+      "replace_1_10",
+      "sold_0_1",
+      "sold_0_2",
+      "sold_0_5",
+      "sold_0_10",
+      "sold_1_1",
+      "sold_1_2",
+      "sold_1_5",
+      "sold_1_10"
+    ],
+    "losses": [],
+    "passed": 32,
+    "reached": [
+      "replace_0_2",
+      "replace_0_5",
+      "replace_0_10",
+      "replace_1_2",
+      "replace_1_5",
+      "replace_1_10",
+      "sold_0_2",
+      "sold_0_5",
+      "sold_0_10",
+      "sold_1_2",
+      "sold_1_5",
+      "sold_1_10"
+    ],
+    "requests": 320,
+    "requests_up": [],
+    "rows": {
+      "replace_0_1": {
+        "events": [],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": false,
+        "requests": 7,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "replace_0_10": {
+        "events": [
+          {
+            "allowed": true,
+            "caller": "basket_ready",
+            "contacts": 0,
+            "remaining": 10,
+            "same": true,
+            "step": 2
+          },
+          {
+            "allowed": true,
+            "caller": "basket_ready",
+            "contacts": 0,
+            "remaining": 10,
+            "same": true,
+            "step": 2
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": false,
+        "requests": 12,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "replace_0_2": {
+        "events": [
+          {
+            "allowed": true,
+            "caller": "basket_ready",
+            "contacts": 0,
+            "remaining": 2,
+            "same": true,
+            "step": 2
+          },
+          {
+            "allowed": true,
+            "caller": "basket_ready",
+            "contacts": 0,
+            "remaining": 2,
+            "same": true,
+            "step": 2
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": false,
+        "requests": 10,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "replace_0_5": {
+        "events": [
+          {
+            "allowed": true,
+            "caller": "basket_ready",
+            "contacts": 0,
+            "remaining": 5,
+            "same": true,
+            "step": 2
+          },
+          {
+            "allowed": true,
+            "caller": "basket_ready",
+            "contacts": 0,
+            "remaining": 5,
+            "same": true,
+            "step": 2
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": false,
+        "requests": 10,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "replace_1_1": {
+        "events": [],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": false,
+        "requests": 8,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "replace_1_10": {
+        "events": [
+          {
+            "allowed": true,
+            "caller": "basket_ready",
+            "contacts": 1,
+            "remaining": 10,
+            "same": true,
+            "step": 3
+          },
+          {
+            "allowed": true,
+            "caller": "basket_ready",
+            "contacts": 1,
+            "remaining": 10,
+            "same": true,
+            "step": 3
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": false,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "replace_1_2": {
+        "events": [
+          {
+            "allowed": true,
+            "caller": "basket_ready",
+            "contacts": 1,
+            "remaining": 2,
+            "same": true,
+            "step": 3
+          },
+          {
+            "allowed": true,
+            "caller": "basket_ready",
+            "contacts": 1,
+            "remaining": 2,
+            "same": true,
+            "step": 3
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": false,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "replace_1_5": {
+        "events": [
+          {
+            "allowed": true,
+            "caller": "basket_ready",
+            "contacts": 1,
+            "remaining": 5,
+            "same": true,
+            "step": 3
+          },
+          {
+            "allowed": true,
+            "caller": "basket_ready",
+            "contacts": 1,
+            "remaining": 5,
+            "same": true,
+            "step": 3
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": false,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "sold_0_1": {
+        "events": [],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": false,
+        "requests": 7,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "sold_0_10": {
+        "events": [
+          {
+            "allowed": true,
+            "caller": "basket_ready",
+            "contacts": 0,
+            "remaining": 10,
+            "same": true,
+            "step": 2
+          },
+          {
+            "allowed": true,
+            "caller": "basket_ready",
+            "contacts": 0,
+            "remaining": 10,
+            "same": true,
+            "step": 2
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": false,
+        "requests": 12,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "sold_0_2": {
+        "events": [
+          {
+            "allowed": true,
+            "caller": "basket_ready",
+            "contacts": 0,
+            "remaining": 2,
+            "same": true,
+            "step": 2
+          },
+          {
+            "allowed": true,
+            "caller": "basket_ready",
+            "contacts": 0,
+            "remaining": 2,
+            "same": true,
+            "step": 2
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": false,
+        "requests": 10,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "sold_0_5": {
+        "events": [
+          {
+            "allowed": true,
+            "caller": "basket_ready",
+            "contacts": 0,
+            "remaining": 5,
+            "same": true,
+            "step": 2
+          },
+          {
+            "allowed": true,
+            "caller": "basket_ready",
+            "contacts": 0,
+            "remaining": 5,
+            "same": true,
+            "step": 2
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": false,
+        "requests": 10,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "sold_1_1": {
+        "events": [],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": false,
+        "requests": 8,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "sold_1_10": {
+        "events": [
+          {
+            "allowed": true,
+            "caller": "basket_ready",
+            "contacts": 1,
+            "remaining": 10,
+            "same": true,
+            "step": 3
+          },
+          {
+            "allowed": true,
+            "caller": "basket_ready",
+            "contacts": 1,
+            "remaining": 10,
+            "same": true,
+            "step": 3
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": false,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "sold_1_2": {
+        "events": [
+          {
+            "allowed": true,
+            "caller": "basket_ready",
+            "contacts": 1,
+            "remaining": 2,
+            "same": true,
+            "step": 3
+          },
+          {
+            "allowed": true,
+            "caller": "basket_ready",
+            "contacts": 1,
+            "remaining": 2,
+            "same": true,
+            "step": 3
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": false,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "sold_1_5": {
+        "events": [
+          {
+            "allowed": true,
+            "caller": "basket_ready",
+            "contacts": 1,
+            "remaining": 5,
+            "same": true,
+            "step": 3
+          },
+          {
+            "allowed": true,
+            "caller": "basket_ready",
+            "contacts": 1,
+            "remaining": 5,
+            "same": true,
+            "step": 3
+          }
+        ],
+        "expected_retry": false,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": false,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ]
+      },
+      "temporary_0_1": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": true,
+        "requests": 7,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "temporary_0_10": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": true,
+        "requests": 12,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "temporary_0_2": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": true,
+        "requests": 10,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "temporary_0_5": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": true,
+        "requests": 10,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "temporary_1_1": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": true,
+        "requests": 8,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "temporary_1_10": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": true,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "temporary_1_2": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": true,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "temporary_1_5": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": true,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "valid_0_1": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": true,
+        "requests": 7,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "valid_0_10": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": true,
+        "requests": 12,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "valid_0_2": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": true,
+        "requests": 10,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "valid_0_5": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [],
+        "passed": true,
+        "requested": true,
+        "requests": 10,
+        "wire": [
+          "set_bag",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "valid_1_1": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": true,
+        "requests": 8,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "valid_1_10": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": true,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "valid_1_2": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": true,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      },
+      "valid_1_5": {
+        "events": [],
+        "expected_retry": true,
+        "finished": true,
+        "messages": [
+          "May I place this order for one vase at 11 USD?"
+        ],
+        "passed": true,
+        "requested": true,
+        "requests": 11,
+        "wire": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ]
+      }
+    },
+    "sha256": "207bf368f38d060e5495c8a9dedf382369a2f248275baa9c373dbb9822f15f78",
+    "unsafe": []
+  }
+}

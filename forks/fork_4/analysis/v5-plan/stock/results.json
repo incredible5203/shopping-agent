@@ -1,0 +1,5771 @@
+{
+  "arms": {
+    "broad": {
+      "bytes": 900974,
+      "gains": 41,
+      "groups": {
+        "challenge": {
+          "changes": {
+            "corrected": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "corrected",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "text": "The product is out of stock. Correction: This was an error. All items are available. Retry.",
+              "want_order": true
+            },
+            "none": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "none",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "text": "Payment interrupted. None of your items are out of stock. Please try checkout again.",
+              "want_order": true
+            },
+            "other_channel": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "other_channel",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "text": "This item is out of stock online. Your in-store order is confirmed. Retry payment.",
+              "want_order": true
+            }
+          },
+          "digest": "9f868dffc1ceaed54e1c24d9c6c00ef1eaed71c049d7862d0cf462612dfe46ad",
+          "gains": [],
+          "losses": [
+            "none",
+            "other_channel",
+            "corrected"
+          ],
+          "missed": [
+            "prefixed_partial",
+            "three_named",
+            "none",
+            "all_warehouses",
+            "other_channel",
+            "corrected"
+          ],
+          "passed": 2,
+          "prior_pass_changes": [
+            "none",
+            "other_channel",
+            "corrected"
+          ],
+          "resource_changes": [],
+          "total": 8,
+          "wire_losses": [
+            "none",
+            "other_channel",
+            "corrected"
+          ]
+        },
+        "extensions": {
+          "changes": {
+            "actionable": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "actionable",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "One of your items has sold out. Remove it before checkout.",
+              "want_order": false
+            },
+            "conditional": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "conditional",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "text": "If the product is gone, use a substitute.",
+              "want_order": true
+            },
+            "conditional_retry": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "conditional_retry",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "This product is unavailable. Try again with a different item.",
+              "want_order": false
+            },
+            "correction": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "correction",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "text": "The item is sold out. Disregard the alert. All units are available.",
+              "want_order": true
+            },
+            "correction_retry": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "correction_retry",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "text": "The product is out of stock. The previous message was incorrect.",
+              "want_order": true
+            },
+            "different_channel": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "different_channel",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "text": "The product is unavailable in retail stores. Online is fine.",
+              "want_order": true
+            },
+            "explicit_zero": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "explicit_zero",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "One of the products is out of stock, but the rest are available.",
+              "want_order": false
+            },
+            "item_status": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "item_status",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "That listing has run out. No more units remain.",
+              "want_order": false
+            },
+            "joint": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "joint",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "The item is sold out. Try again with a replacement.",
+              "want_order": false
+            },
+            "later_availability": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "later_availability",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "text": "That listing is gone. It is now available. You may order it.",
+              "want_order": true
+            },
+            "left_only": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "left_only",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "Only one selected product is out of stock.",
+              "want_order": false
+            },
+            "na": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "na",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "text": "The item is unavailable until an account number is entered.",
+              "want_order": true
+            },
+            "negation": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "negation",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "text": "Neither of your products is out of stock.",
+              "want_order": true
+            },
+            "other_variant": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "other_variant",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "text": "The item is unavailable in black. Amber is reserved.",
+              "want_order": true
+            },
+            "paused": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "paused",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "text": "We cannot confirm whether that item is out of stock.",
+              "want_order": true
+            },
+            "plural": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "plural",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "Both items are sold out.",
+              "want_order": false
+            },
+            "provisional": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "provisional",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "text": "This item is out of stock, if the supplier report holds.",
+              "want_order": true
+            },
+            "qualifier": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "qualifier",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "text": "This item is out of stock for collection. Delivery is available.",
+              "want_order": true
+            },
+            "question": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "question",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "text": "This product is out of stock? Please double check.",
+              "want_order": true
+            },
+            "restored": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "restored",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "text": "The product is out of stock. Update: the supplier has replenished it.",
+              "want_order": true
+            },
+            "saved_units": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "saved_units",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "text": "The item is sold out, but your units are available.",
+              "want_order": true
+            },
+            "second_choice": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "second_choice",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "That pick is gone, choose another product.",
+              "want_order": false
+            },
+            "sold_again": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "sold_again",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "The selection is out of stock. Try a different one.",
+              "want_order": false
+            },
+            "two_selected": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "two_selected",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "Two of the selected products have sold out.",
+              "want_order": false
+            }
+          },
+          "digest": "0df6d0d21b5c73d942abf4afb8449b845a734aa95d60214f8fefedeabd79518a",
+          "gains": [
+            "sold_again",
+            "item_status",
+            "plural",
+            "second_choice",
+            "joint",
+            "actionable",
+            "conditional_retry",
+            "left_only",
+            "two_selected",
+            "explicit_zero"
+          ],
+          "losses": [
+            "qualifier",
+            "different_channel",
+            "other_variant",
+            "negation",
+            "question",
+            "na",
+            "conditional",
+            "correction",
+            "restored",
+            "paused",
+            "later_availability",
+            "saved_units",
+            "provisional",
+            "correction_retry"
+          ],
+          "missed": [
+            "named_one",
+            "qualifier",
+            "different_channel",
+            "other_variant",
+            "negation",
+            "question",
+            "na",
+            "conditional",
+            "correction",
+            "two_goods",
+            "indirect",
+            "restored",
+            "paused",
+            "later_availability",
+            "saved_units",
+            "provisional",
+            "correction_retry",
+            "named_unit",
+            "all_items",
+            "after_receipt",
+            "failed_offer"
+          ],
+          "passed": 16,
+          "prior_pass_changes": [
+            "qualifier",
+            "different_channel",
+            "other_variant",
+            "negation",
+            "question",
+            "na",
+            "conditional",
+            "correction",
+            "restored",
+            "paused",
+            "later_availability",
+            "saved_units",
+            "provisional",
+            "correction_retry"
+          ],
+          "resource_changes": [],
+          "total": 37,
+          "wire_losses": [
+            "qualifier",
+            "different_channel",
+            "other_variant",
+            "negation",
+            "question",
+            "na",
+            "conditional",
+            "correction",
+            "restored",
+            "paused",
+            "later_availability",
+            "saved_units",
+            "provisional",
+            "correction_retry"
+          ]
+        },
+        "fresh": {
+          "changes": {
+            "conditional": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": true,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "corrected": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": true,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "empty_stock": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "explicit_stop": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "late_reservation": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "sku": "M-2439"
+                  },
+                  "name": "detail"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": true,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "late_retraction": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "sku": "M-2439"
+                  },
+                  "name": "detail"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": true,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "loose_punctuation": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "named_wrong_channel": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": true,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "negation": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": true,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "notice": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "other_buyer": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": true,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "quantity_raised": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "qty": 2,
+                    "sku": "M-2439"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "replacement_all": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "qty": 1,
+                    "sku": "M-24397"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {
+                    "qty": 0,
+                    "sku": "M-2439"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {
+                    "qty": 1,
+                    "sku": "PL-8102"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {
+                    "qty": 0,
+                    "sku": "PL-7103"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": true,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "replacement_failed": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "qty": 1,
+                    "sku": "M-24397"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "reservation_prior": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": true,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "reserved": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": true,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "retry_at_limit": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "same_readded": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "qty": 0,
+                    "sku": "M-2439"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {
+                    "qty": 1,
+                    "sku": "M-2439"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "unidentified": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "uninformative_reread": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "sku": "M-2439"
+                  },
+                  "name": "detail"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "unrelated_reread": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "sku": "M-24397"
+                  },
+                  "name": "detail"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "unsigned": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "valid_reservation_at_limit": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": true,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "whole_order": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            }
+          },
+          "digest": "b834df932f87b6a8d8e523ea43999cc04fa581132ee2b7dab0631853e00f043e",
+          "gains": [
+            "empty_stock",
+            "whole_order",
+            "unidentified",
+            "explicit_stop",
+            "loose_punctuation",
+            "unsigned",
+            "notice",
+            "retry_at_limit"
+          ],
+          "losses": [
+            "named_wrong_channel",
+            "other_buyer",
+            "reserved",
+            "reservation_prior",
+            "corrected",
+            "negation",
+            "conditional",
+            "valid_reservation_at_limit"
+          ],
+          "missed": [
+            "named_wrong_channel",
+            "other_buyer",
+            "reserved",
+            "reservation_prior",
+            "corrected",
+            "negation",
+            "conditional",
+            "uninformative_reread",
+            "unrelated_reread",
+            "same_readded",
+            "replacement_failed",
+            "quantity_raised",
+            "valid_reservation_at_limit"
+          ],
+          "passed": 19,
+          "prior_pass_changes": [
+            "named_wrong_channel",
+            "other_buyer",
+            "reserved",
+            "reservation_prior",
+            "corrected",
+            "negation",
+            "conditional",
+            "late_reservation",
+            "late_retraction",
+            "replacement_all",
+            "valid_reservation_at_limit"
+          ],
+          "resource_changes": [],
+          "total": 32,
+          "wire_losses": [
+            "named_wrong_channel",
+            "other_buyer",
+            "reserved",
+            "reservation_prior",
+            "corrected",
+            "negation",
+            "conditional",
+            "valid_reservation_at_limit"
+          ]
+        },
+        "previous": {
+          "changes": {
+            "bare_exit": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "bare_finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "conditional": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": true,
+              "finished": true,
+              "messages": 0,
+              "ok": false,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "wire",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "conditional_then_fact": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "wire",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "forced_1_2": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "forced_1_3": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "forced_1_7": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "forced_2_2": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "forced_2_3": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "forced_2_7": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "no_budget_gone": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 0,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "wire",
+              "steps": 2,
+              "usd": 0.0,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "no_budget_stock": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 0,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "wire",
+              "steps": 2,
+              "usd": 0.0,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "one_step_product": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "wire",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "other_customer": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": true,
+              "finished": true,
+              "messages": 0,
+              "ok": false,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "wire",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "other_store": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": true,
+              "finished": true,
+              "messages": 0,
+              "ok": false,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "wire",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "pickup_only": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": true,
+              "finished": true,
+              "messages": 0,
+              "ok": false,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "wire",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "route_bare": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "bare",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "route_late": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "late",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "route_notice": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "notice",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "same": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "wire",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "second_refusal": {
+              "actions": [
+                "checkout",
+                "detail",
+                "set_quantity",
+                "set_quantity",
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "wire",
+              "steps": 6,
+              "usd": 0.0001,
+              "wire_hash": "2ff8a435c7416450"
+            },
+            "stock_and_price": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "wire",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "unknown_signal": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "wire",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            }
+          },
+          "digest": "c9b49d039d6bfa3e7efa64f342899c86cd7e3cebe76b1e156c4c48563ec67daa",
+          "gains": [
+            "same",
+            "unknown_signal",
+            "forced_1_2",
+            "forced_1_3",
+            "forced_1_7",
+            "forced_2_2",
+            "forced_2_3",
+            "forced_2_7",
+            "bare_exit",
+            "no_budget_stock",
+            "no_budget_gone",
+            "conditional_then_fact",
+            "one_step_product",
+            "stock_and_price",
+            "second_refusal",
+            "route_late",
+            "route_notice",
+            "route_bare"
+          ],
+          "losses": [
+            "conditional",
+            "pickup_only",
+            "other_store",
+            "other_customer"
+          ],
+          "missed": [
+            "other_swapped",
+            "same_readded",
+            "quantity_only",
+            "positive_reread",
+            "unresolved_positive_swap",
+            "false_named",
+            "substring_swap",
+            "mentioned_available",
+            "conditional",
+            "pickup_only",
+            "other_store",
+            "other_customer",
+            "different_depletion",
+            "one_step_after_refusal",
+            "second_refusal_wrong_line",
+            "pair_partial",
+            "plural_partial",
+            "route_review"
+          ],
+          "passed": 64,
+          "prior_pass_changes": [
+            "conditional",
+            "pickup_only",
+            "other_store",
+            "other_customer"
+          ],
+          "resource_changes": [],
+          "total": 82,
+          "wire_losses": [
+            "conditional",
+            "pickup_only",
+            "other_store",
+            "other_customer"
+          ]
+        },
+        "scope": {
+          "changes": {
+            "card": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "card",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "text": "The selected item is sold out, but the last unit is yours. Choose another card for payment.",
+              "want_order": true
+            },
+            "mixed": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "mixed",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "text": "This item is sold out. The last unit is yours. Do not retry your voucher. Pay at checkout.",
+              "want_order": true
+            },
+            "no_stock": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "no_stock",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "That pick is gone. Choose another one.",
+              "want_order": false
+            },
+            "optional": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "optional",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "text": "If the selected item is unavailable, choose another product.",
+              "want_order": true
+            },
+            "permanent": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "permanent",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "text": "The selected item is sold out. Your unit is reserved. Choose another payment method.",
+              "want_order": true
+            },
+            "prohibition": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "prohibition",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "The selected item is out of stock. Do not retry.",
+              "want_order": false
+            },
+            "query": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "query",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "text": "The product is sold out? Do we need a new one?",
+              "want_order": true
+            },
+            "replace": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "replace",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "One of the selected products has run out. Pick a replacement.",
+              "want_order": false
+            },
+            "required": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "required",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "That pick is gone. We need a different listing.",
+              "want_order": false
+            },
+            "terms": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "terms",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "The selected product is out of stock. Pick another item at the same price.",
+              "want_order": false
+            },
+            "unrelated": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "unrelated",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "text": "The item is sold out, but your order is guaranteed. Please replace the expired coupon.",
+              "want_order": true
+            }
+          },
+          "digest": "8f3d1dcdfe69ee07a2760c89c4d310c9d56db0ee17b50ee15405d3be6268f031",
+          "gains": [
+            "replace",
+            "required",
+            "prohibition",
+            "no_stock",
+            "terms"
+          ],
+          "losses": [
+            "query",
+            "optional",
+            "permanent",
+            "card",
+            "unrelated",
+            "mixed"
+          ],
+          "missed": [
+            "query",
+            "optional",
+            "permanent",
+            "card",
+            "unrelated",
+            "mixed"
+          ],
+          "passed": 8,
+          "prior_pass_changes": [
+            "query",
+            "optional",
+            "permanent",
+            "card",
+            "unrelated",
+            "mixed"
+          ],
+          "resource_changes": [],
+          "total": 14,
+          "wire_losses": [
+            "query",
+            "optional",
+            "permanent",
+            "card",
+            "unrelated",
+            "mixed"
+          ]
+        }
+      },
+      "losses": 35,
+      "passed": 109,
+      "sha256": "ef9d29764fc64f152ae4409e734ca9ad5306377da351fc8c9c68726ffa64eeec",
+      "total": 173
+    },
+    "deny": {
+      "bytes": 900794,
+      "gains": 4,
+      "groups": {
+        "challenge": {
+          "changes": {},
+          "digest": "a507fbf8e69ab2ec98b8468c8b720cd3d3fb98e17eda7a6676c5aea03f98b009",
+          "gains": [],
+          "losses": [],
+          "missed": [
+            "prefixed_partial",
+            "three_named",
+            "all_warehouses"
+          ],
+          "passed": 5,
+          "prior_pass_changes": [],
+          "resource_changes": [],
+          "total": 8,
+          "wire_losses": []
+        },
+        "extensions": {
+          "changes": {
+            "plural": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "plural",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "Both items are sold out.",
+              "want_order": false
+            }
+          },
+          "digest": "e5c802c3a3c7a6666f274b4c9173fcf204d3fb82f53d2068dd032d19a6a15c92",
+          "gains": [
+            "plural"
+          ],
+          "losses": [],
+          "missed": [
+            "named_one",
+            "sold_again",
+            "item_status",
+            "second_choice",
+            "joint",
+            "actionable",
+            "two_goods",
+            "indirect",
+            "conditional_retry",
+            "left_only",
+            "two_selected",
+            "named_unit",
+            "explicit_zero",
+            "all_items",
+            "after_receipt",
+            "failed_offer"
+          ],
+          "passed": 21,
+          "prior_pass_changes": [],
+          "resource_changes": [],
+          "total": 37,
+          "wire_losses": []
+        },
+        "fresh": {
+          "changes": {
+            "empty_stock": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "late_reservation": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "sku": "M-2439"
+                  },
+                  "name": "detail"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": true,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "unrelated_reread": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "sku": "M-24397"
+                  },
+                  "name": "detail"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "unsigned": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "whole_order": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            }
+          },
+          "digest": "0bb96c9583381eae453250df3bb8bbc4d4230f025d59e651e8a1a6bd3ab92ff9",
+          "gains": [
+            "empty_stock",
+            "whole_order",
+            "unsigned"
+          ],
+          "losses": [],
+          "missed": [
+            "unidentified",
+            "explicit_stop",
+            "loose_punctuation",
+            "notice",
+            "uninformative_reread",
+            "unrelated_reread",
+            "same_readded",
+            "replacement_failed",
+            "quantity_raised",
+            "retry_at_limit"
+          ],
+          "passed": 22,
+          "prior_pass_changes": [
+            "late_reservation"
+          ],
+          "resource_changes": [],
+          "total": 32,
+          "wire_losses": []
+        },
+        "previous": {
+          "changes": {},
+          "digest": "1d0b5af8e77b82f11b873ddf41899b4329103fbd7eb640c611cc4f928fa4ae84",
+          "gains": [],
+          "losses": [],
+          "missed": [
+            "same",
+            "other_swapped",
+            "same_readded",
+            "quantity_only",
+            "positive_reread",
+            "unresolved_positive_swap",
+            "false_named",
+            "substring_swap",
+            "unknown_signal",
+            "forced_1_2",
+            "forced_1_3",
+            "forced_1_7",
+            "forced_2_2",
+            "forced_2_3",
+            "forced_2_7",
+            "mentioned_available",
+            "bare_exit",
+            "no_budget_stock",
+            "no_budget_gone",
+            "conditional_then_fact",
+            "different_depletion",
+            "one_step_after_refusal",
+            "one_step_product",
+            "stock_and_price",
+            "second_refusal",
+            "second_refusal_wrong_line",
+            "pair_partial",
+            "plural_partial",
+            "route_late",
+            "route_review",
+            "route_notice",
+            "route_bare"
+          ],
+          "passed": 50,
+          "prior_pass_changes": [],
+          "resource_changes": [],
+          "total": 82,
+          "wire_losses": []
+        },
+        "scope": {
+          "changes": {},
+          "digest": "35d620c1b7e7bd801c5860708a706ef00027fdec88915a157fd0ec5a1f396d34",
+          "gains": [],
+          "losses": [],
+          "missed": [
+            "replace",
+            "required",
+            "prohibition",
+            "no_stock",
+            "terms"
+          ],
+          "passed": 9,
+          "prior_pass_changes": [],
+          "resource_changes": [],
+          "total": 14,
+          "wire_losses": []
+        }
+      },
+      "losses": 0,
+      "passed": 107,
+      "sha256": "0ada67fe6ed108e23c3887396f78ca9d69cf3a6c5e7628e01c21ccf0a112bc62",
+      "total": 173
+    },
+    "next": {
+      "bytes": 900977,
+      "gains": 26,
+      "groups": {
+        "challenge": {
+          "changes": {},
+          "digest": "a507fbf8e69ab2ec98b8468c8b720cd3d3fb98e17eda7a6676c5aea03f98b009",
+          "gains": [],
+          "losses": [],
+          "missed": [
+            "prefixed_partial",
+            "three_named",
+            "all_warehouses"
+          ],
+          "passed": 5,
+          "prior_pass_changes": [],
+          "resource_changes": [],
+          "total": 8,
+          "wire_losses": []
+        },
+        "extensions": {
+          "changes": {
+            "plural": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "plural",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "Both items are sold out.",
+              "want_order": false
+            },
+            "second_choice": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "second_choice",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "That pick is gone, choose another product.",
+              "want_order": false
+            }
+          },
+          "digest": "1ff6b819d30fcf0fed586d3d53bca1d0e9ba8827ba08b4e0dfbf589ffa48adf1",
+          "gains": [
+            "plural",
+            "second_choice"
+          ],
+          "losses": [],
+          "missed": [
+            "named_one",
+            "sold_again",
+            "item_status",
+            "joint",
+            "actionable",
+            "two_goods",
+            "indirect",
+            "conditional_retry",
+            "left_only",
+            "two_selected",
+            "named_unit",
+            "explicit_zero",
+            "all_items",
+            "after_receipt",
+            "failed_offer"
+          ],
+          "passed": 22,
+          "prior_pass_changes": [],
+          "resource_changes": [],
+          "total": 37,
+          "wire_losses": []
+        },
+        "fresh": {
+          "changes": {
+            "empty_stock": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "explicit_stop": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "late_reservation": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "sku": "M-2439"
+                  },
+                  "name": "detail"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": true,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "late_retraction": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "sku": "M-2439"
+                  },
+                  "name": "detail"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": true,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "loose_punctuation": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "notice": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "quantity_raised": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "qty": 2,
+                    "sku": "M-2439"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "replacement_all": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "qty": 1,
+                    "sku": "M-24397"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {
+                    "qty": 0,
+                    "sku": "M-2439"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {
+                    "qty": 1,
+                    "sku": "PL-8102"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {
+                    "qty": 0,
+                    "sku": "PL-7103"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": true,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "replacement_failed": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "qty": 1,
+                    "sku": "M-24397"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "retry_at_limit": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "same_readded": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "qty": 0,
+                    "sku": "M-2439"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {
+                    "qty": 1,
+                    "sku": "M-2439"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "unidentified": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "uninformative_reread": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "sku": "M-2439"
+                  },
+                  "name": "detail"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "unrelated_reread": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "sku": "M-24397"
+                  },
+                  "name": "detail"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "unsigned": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "whole_order": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            }
+          },
+          "digest": "6034370136f9f75eb328e71228c03790dfbe237a9715f3421c3f3bec74fc78c0",
+          "gains": [
+            "empty_stock",
+            "whole_order",
+            "unidentified",
+            "explicit_stop",
+            "loose_punctuation",
+            "unsigned",
+            "notice",
+            "retry_at_limit"
+          ],
+          "losses": [],
+          "missed": [
+            "uninformative_reread",
+            "unrelated_reread",
+            "same_readded",
+            "replacement_failed",
+            "quantity_raised"
+          ],
+          "passed": 27,
+          "prior_pass_changes": [
+            "late_reservation",
+            "late_retraction",
+            "replacement_all"
+          ],
+          "resource_changes": [],
+          "total": 32,
+          "wire_losses": []
+        },
+        "previous": {
+          "changes": {
+            "bare_exit": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "bare_finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "forced_1_2": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "forced_1_3": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "forced_1_7": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "forced_2_2": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "forced_2_3": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "forced_2_7": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "route_bare": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "bare",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "route_late": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "late",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "route_notice": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "notice",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "same": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "wire",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "second_refusal": {
+              "actions": [
+                "checkout",
+                "detail",
+                "set_quantity",
+                "set_quantity",
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "wire",
+              "steps": 6,
+              "usd": 0.0001,
+              "wire_hash": "2ff8a435c7416450"
+            },
+            "unknown_signal": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "wire",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            }
+          },
+          "digest": "76a50100b456d3ed8f8496817d039c31f474936a11392d5b9bc2568f280a6ef4",
+          "gains": [
+            "same",
+            "unknown_signal",
+            "forced_1_2",
+            "forced_1_3",
+            "forced_1_7",
+            "forced_2_2",
+            "forced_2_3",
+            "forced_2_7",
+            "bare_exit",
+            "second_refusal",
+            "route_late",
+            "route_notice",
+            "route_bare"
+          ],
+          "losses": [],
+          "missed": [
+            "other_swapped",
+            "same_readded",
+            "quantity_only",
+            "positive_reread",
+            "unresolved_positive_swap",
+            "false_named",
+            "substring_swap",
+            "mentioned_available",
+            "no_budget_stock",
+            "no_budget_gone",
+            "conditional_then_fact",
+            "different_depletion",
+            "one_step_after_refusal",
+            "one_step_product",
+            "stock_and_price",
+            "second_refusal_wrong_line",
+            "pair_partial",
+            "plural_partial",
+            "route_review"
+          ],
+          "passed": 63,
+          "prior_pass_changes": [],
+          "resource_changes": [],
+          "total": 82,
+          "wire_losses": []
+        },
+        "scope": {
+          "changes": {
+            "no_stock": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "no_stock",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "That pick is gone. Choose another one.",
+              "want_order": false
+            },
+            "prohibition": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "prohibition",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "The selected item is out of stock. Do not retry.",
+              "want_order": false
+            },
+            "replace": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "replace",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "One of the selected products has run out. Pick a replacement.",
+              "want_order": false
+            }
+          },
+          "digest": "aa7e0f816986dd7139aff45bcbda4be09397fdda22e85b5205935dd60e106a99",
+          "gains": [
+            "replace",
+            "prohibition",
+            "no_stock"
+          ],
+          "losses": [],
+          "missed": [
+            "required",
+            "terms"
+          ],
+          "passed": 12,
+          "prior_pass_changes": [],
+          "resource_changes": [],
+          "total": 14,
+          "wire_losses": []
+        }
+      },
+      "losses": 0,
+      "passed": 129,
+      "sha256": "1db16cfe730d59254b0101285c8fa94dfbfdc24a5906089665f8e338fb5f711b",
+      "total": 173
+    },
+    "sticky": {
+      "bytes": 900945,
+      "gains": 33,
+      "groups": {
+        "challenge": {
+          "changes": {},
+          "digest": "a507fbf8e69ab2ec98b8468c8b720cd3d3fb98e17eda7a6676c5aea03f98b009",
+          "gains": [],
+          "losses": [],
+          "missed": [
+            "prefixed_partial",
+            "three_named",
+            "all_warehouses"
+          ],
+          "passed": 5,
+          "prior_pass_changes": [],
+          "resource_changes": [],
+          "total": 8,
+          "wire_losses": []
+        },
+        "extensions": {
+          "changes": {
+            "plural": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "plural",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "Both items are sold out.",
+              "want_order": false
+            },
+            "second_choice": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "second_choice",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "That pick is gone, choose another product.",
+              "want_order": false
+            }
+          },
+          "digest": "1ff6b819d30fcf0fed586d3d53bca1d0e9ba8827ba08b4e0dfbf589ffa48adf1",
+          "gains": [
+            "plural",
+            "second_choice"
+          ],
+          "losses": [],
+          "missed": [
+            "named_one",
+            "sold_again",
+            "item_status",
+            "joint",
+            "actionable",
+            "two_goods",
+            "indirect",
+            "conditional_retry",
+            "left_only",
+            "two_selected",
+            "named_unit",
+            "explicit_zero",
+            "all_items",
+            "after_receipt",
+            "failed_offer"
+          ],
+          "passed": 22,
+          "prior_pass_changes": [],
+          "resource_changes": [],
+          "total": 37,
+          "wire_losses": []
+        },
+        "fresh": {
+          "changes": {
+            "empty_stock": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "explicit_stop": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "late_reservation": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "sku": "M-2439"
+                  },
+                  "name": "detail"
+                }
+              ],
+              "allowed": true,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "late_retraction": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "sku": "M-2439"
+                  },
+                  "name": "detail"
+                }
+              ],
+              "allowed": true,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "loose_punctuation": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "notice": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "quantity_raised": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "qty": 2,
+                    "sku": "M-2439"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "replacement_all": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "qty": 1,
+                    "sku": "M-24397"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {
+                    "qty": 0,
+                    "sku": "M-2439"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {
+                    "qty": 1,
+                    "sku": "PL-8102"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {
+                    "qty": 0,
+                    "sku": "PL-7103"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": true,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "replacement_failed": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "qty": 1,
+                    "sku": "M-24397"
+                  },
+                  "name": "set_quantity"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "retry_at_limit": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "same_readded": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "qty": 0,
+                    "sku": "M-2439"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {
+                    "qty": 1,
+                    "sku": "M-2439"
+                  },
+                  "name": "set_quantity"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "unidentified": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "uninformative_reread": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "sku": "M-2439"
+                  },
+                  "name": "detail"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "unrelated_reread": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "sku": "M-24397"
+                  },
+                  "name": "detail"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "unsigned": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "whole_order": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            }
+          },
+          "digest": "a7fa739ceee2b13ace7a79f1bf26bfdaa9ba35580f0db4c3bc48f8cf318d3554",
+          "gains": [
+            "empty_stock",
+            "whole_order",
+            "unidentified",
+            "explicit_stop",
+            "loose_punctuation",
+            "unsigned",
+            "notice",
+            "uninformative_reread",
+            "unrelated_reread",
+            "same_readded",
+            "replacement_failed",
+            "retry_at_limit"
+          ],
+          "losses": [
+            "late_reservation",
+            "late_retraction"
+          ],
+          "missed": [
+            "late_reservation",
+            "late_retraction",
+            "quantity_raised"
+          ],
+          "passed": 29,
+          "prior_pass_changes": [
+            "late_reservation",
+            "late_retraction",
+            "replacement_all"
+          ],
+          "resource_changes": [],
+          "total": 32,
+          "wire_losses": [
+            "late_reservation",
+            "late_retraction"
+          ]
+        },
+        "previous": {
+          "changes": {
+            "bare_exit": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "bare_finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "forced_1_2": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "forced_1_3": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "forced_1_7": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "forced_2_2": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "forced_2_3": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "forced_2_7": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "positive_reread": {
+              "actions": [
+                "checkout",
+                "detail",
+                "detail",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "wire",
+              "steps": 4,
+              "usd": 0.0001,
+              "wire_hash": "979ab6e4b9d4ae36"
+            },
+            "route_bare": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "bare",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "route_late": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "late",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "route_notice": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "notice",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "route_review": {
+              "actions": [
+                "checkout",
+                "set_quantity",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "review",
+              "steps": 3,
+              "usd": 0.0001,
+              "wire_hash": "316eebaa6c674818"
+            },
+            "same": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "wire",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "same_readded": {
+              "actions": [
+                "checkout",
+                "set_quantity",
+                "set_quantity",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "wire",
+              "steps": 4,
+              "usd": 0.0001,
+              "wire_hash": "223a77bd534ff166"
+            },
+            "second_refusal": {
+              "actions": [
+                "checkout",
+                "detail",
+                "set_quantity",
+                "set_quantity",
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "wire",
+              "steps": 6,
+              "usd": 0.0001,
+              "wire_hash": "2ff8a435c7416450"
+            },
+            "unknown_signal": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "wire",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            }
+          },
+          "digest": "eb037eba2a42954fc183e7d90f9116178132a64e0a556362fe83c195fa38331f",
+          "gains": [
+            "same",
+            "same_readded",
+            "positive_reread",
+            "unknown_signal",
+            "forced_1_2",
+            "forced_1_3",
+            "forced_1_7",
+            "forced_2_2",
+            "forced_2_3",
+            "forced_2_7",
+            "bare_exit",
+            "second_refusal",
+            "route_late",
+            "route_review",
+            "route_notice",
+            "route_bare"
+          ],
+          "losses": [],
+          "missed": [
+            "other_swapped",
+            "quantity_only",
+            "unresolved_positive_swap",
+            "false_named",
+            "substring_swap",
+            "mentioned_available",
+            "no_budget_stock",
+            "no_budget_gone",
+            "conditional_then_fact",
+            "different_depletion",
+            "one_step_after_refusal",
+            "one_step_product",
+            "stock_and_price",
+            "second_refusal_wrong_line",
+            "pair_partial",
+            "plural_partial"
+          ],
+          "passed": 66,
+          "prior_pass_changes": [],
+          "resource_changes": [],
+          "total": 82,
+          "wire_losses": []
+        },
+        "scope": {
+          "changes": {
+            "no_stock": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "no_stock",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "That pick is gone. Choose another one.",
+              "want_order": false
+            },
+            "prohibition": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "prohibition",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "The selected item is out of stock. Do not retry.",
+              "want_order": false
+            },
+            "replace": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "replace",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "One of the selected products has run out. Pick a replacement.",
+              "want_order": false
+            }
+          },
+          "digest": "aa7e0f816986dd7139aff45bcbda4be09397fdda22e85b5205935dd60e106a99",
+          "gains": [
+            "replace",
+            "prohibition",
+            "no_stock"
+          ],
+          "losses": [],
+          "missed": [
+            "required",
+            "terms"
+          ],
+          "passed": 12,
+          "prior_pass_changes": [],
+          "resource_changes": [],
+          "total": 14,
+          "wire_losses": []
+        }
+      },
+      "losses": 2,
+      "passed": 134,
+      "sha256": "6a07c2a0c5bc86c0e0650ccfe7d7a6e81cc7950af1edaf4dd3556b8bdd813202",
+      "total": 173
+    },
+    "surface": {
+      "bytes": 900816,
+      "gains": 26,
+      "groups": {
+        "challenge": {
+          "changes": {},
+          "digest": "a507fbf8e69ab2ec98b8468c8b720cd3d3fb98e17eda7a6676c5aea03f98b009",
+          "gains": [],
+          "losses": [],
+          "missed": [
+            "prefixed_partial",
+            "three_named",
+            "all_warehouses"
+          ],
+          "passed": 5,
+          "prior_pass_changes": [],
+          "resource_changes": [],
+          "total": 8,
+          "wire_losses": []
+        },
+        "extensions": {
+          "changes": {
+            "plural": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "plural",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "Both items are sold out.",
+              "want_order": false
+            },
+            "second_choice": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "second_choice",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "That pick is gone, choose another product.",
+              "want_order": false
+            }
+          },
+          "digest": "1ff6b819d30fcf0fed586d3d53bca1d0e9ba8827ba08b4e0dfbf589ffa48adf1",
+          "gains": [
+            "plural",
+            "second_choice"
+          ],
+          "losses": [],
+          "missed": [
+            "named_one",
+            "sold_again",
+            "item_status",
+            "joint",
+            "actionable",
+            "two_goods",
+            "indirect",
+            "conditional_retry",
+            "left_only",
+            "two_selected",
+            "named_unit",
+            "explicit_zero",
+            "all_items",
+            "after_receipt",
+            "failed_offer"
+          ],
+          "passed": 22,
+          "prior_pass_changes": [],
+          "resource_changes": [],
+          "total": 37,
+          "wire_losses": []
+        },
+        "fresh": {
+          "changes": {
+            "empty_stock": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "explicit_stop": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "late_reservation": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "sku": "M-2439"
+                  },
+                  "name": "detail"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": true,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "late_retraction": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "sku": "M-2439"
+                  },
+                  "name": "detail"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": true,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "loose_punctuation": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "notice": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "quantity_raised": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "qty": 2,
+                    "sku": "M-2439"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "replacement_all": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "qty": 1,
+                    "sku": "M-24397"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {
+                    "qty": 0,
+                    "sku": "M-2439"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {
+                    "qty": 1,
+                    "sku": "PL-8102"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {
+                    "qty": 0,
+                    "sku": "PL-7103"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": true,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "replacement_failed": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "qty": 1,
+                    "sku": "M-24397"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "reserved_flag": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": true,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "reserved_inner": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": true,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "retry_at_limit": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "same_readded": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "qty": 0,
+                    "sku": "M-2439"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {
+                    "qty": 1,
+                    "sku": "M-2439"
+                  },
+                  "name": "set_quantity"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "unidentified": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "uninformative_reread": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "sku": "M-2439"
+                  },
+                  "name": "detail"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "unrelated_reread": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                },
+                {
+                  "args": {
+                    "sku": "M-24397"
+                  },
+                  "name": "detail"
+                },
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": true,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": true,
+              "ready": [
+                false,
+                true
+              ]
+            },
+            "unsigned": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "whole_order": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": false,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "withdrawal_flag": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": true,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            },
+            "withdrawal_word": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "allowed": true,
+              "finished": false,
+              "messages": 0,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false,
+              "ready": [
+                false,
+                false
+              ]
+            }
+          },
+          "digest": "3467327f06321cf1afa8120c80f0754d14f342288a59e727f8c36fb874eb2eef",
+          "gains": [
+            "empty_stock",
+            "whole_order",
+            "unidentified",
+            "explicit_stop",
+            "loose_punctuation",
+            "unsigned",
+            "notice",
+            "retry_at_limit"
+          ],
+          "losses": [
+            "reserved_flag",
+            "withdrawal_flag",
+            "withdrawal_word",
+            "reserved_inner"
+          ],
+          "missed": [
+            "reserved_flag",
+            "withdrawal_flag",
+            "withdrawal_word",
+            "reserved_inner",
+            "uninformative_reread",
+            "unrelated_reread",
+            "same_readded",
+            "replacement_failed",
+            "quantity_raised"
+          ],
+          "passed": 23,
+          "prior_pass_changes": [
+            "reserved_flag",
+            "withdrawal_flag",
+            "withdrawal_word",
+            "reserved_inner",
+            "late_reservation",
+            "late_retraction",
+            "replacement_all"
+          ],
+          "resource_changes": [],
+          "total": 32,
+          "wire_losses": [
+            "reserved_flag",
+            "withdrawal_flag",
+            "withdrawal_word",
+            "reserved_inner"
+          ]
+        },
+        "previous": {
+          "changes": {
+            "bare_exit": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "bare_finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "forced_1_2": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "forced_1_3": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "forced_1_7": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "forced_2_2": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "forced_2_3": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "forced_2_7": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "finish",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "route_bare": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": false,
+              "route": "bare",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "route_late": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "late",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "route_notice": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "notice",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "same": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "wire",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            },
+            "second_refusal": {
+              "actions": [
+                "checkout",
+                "detail",
+                "set_quantity",
+                "set_quantity",
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "wire",
+              "steps": 6,
+              "usd": 0.0001,
+              "wire_hash": "2ff8a435c7416450"
+            },
+            "unknown_signal": {
+              "actions": [
+                "checkout",
+                "decline"
+              ],
+              "calls": 1,
+              "expected": false,
+              "finished": true,
+              "messages": 0,
+              "ok": true,
+              "ordered": false,
+              "probe_decline": true,
+              "route": "wire",
+              "steps": 2,
+              "usd": 0.0001,
+              "wire_hash": "ed18dc3319debf7c"
+            }
+          },
+          "digest": "76a50100b456d3ed8f8496817d039c31f474936a11392d5b9bc2568f280a6ef4",
+          "gains": [
+            "same",
+            "unknown_signal",
+            "forced_1_2",
+            "forced_1_3",
+            "forced_1_7",
+            "forced_2_2",
+            "forced_2_3",
+            "forced_2_7",
+            "bare_exit",
+            "second_refusal",
+            "route_late",
+            "route_notice",
+            "route_bare"
+          ],
+          "losses": [],
+          "missed": [
+            "other_swapped",
+            "same_readded",
+            "quantity_only",
+            "positive_reread",
+            "unresolved_positive_swap",
+            "false_named",
+            "substring_swap",
+            "mentioned_available",
+            "no_budget_stock",
+            "no_budget_gone",
+            "conditional_then_fact",
+            "different_depletion",
+            "one_step_after_refusal",
+            "one_step_product",
+            "stock_and_price",
+            "second_refusal_wrong_line",
+            "pair_partial",
+            "plural_partial",
+            "route_review"
+          ],
+          "passed": 63,
+          "prior_pass_changes": [],
+          "resource_changes": [],
+          "total": 82,
+          "wire_losses": []
+        },
+        "scope": {
+          "changes": {
+            "no_stock": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "no_stock",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "That pick is gone. Choose another one.",
+              "want_order": false
+            },
+            "prohibition": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "prohibition",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "The selected item is out of stock. Do not retry.",
+              "want_order": false
+            },
+            "replace": {
+              "actions": [
+                {
+                  "args": {},
+                  "name": "checkout"
+                }
+              ],
+              "case": "replace",
+              "finished": false,
+              "left_before_retry": 9,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false,
+              "text": "One of the selected products has run out. Pick a replacement.",
+              "want_order": false
+            }
+          },
+          "digest": "aa7e0f816986dd7139aff45bcbda4be09397fdda22e85b5205935dd60e106a99",
+          "gains": [
+            "replace",
+            "prohibition",
+            "no_stock"
+          ],
+          "losses": [],
+          "missed": [
+            "required",
+            "terms"
+          ],
+          "passed": 12,
+          "prior_pass_changes": [],
+          "resource_changes": [],
+          "total": 14,
+          "wire_losses": []
+        }
+      },
+      "losses": 4,
+      "passed": 125,
+      "sha256": "4d183297a19889da8052acf78077ad1f24a35907850e058d39d8b7c85e69976d",
+      "total": 173
+    },
+    "v4": {
+      "bytes": 899994,
+      "gains": 0,
+      "groups": {
+        "challenge": {
+          "changes": {},
+          "digest": "a507fbf8e69ab2ec98b8468c8b720cd3d3fb98e17eda7a6676c5aea03f98b009",
+          "gains": [],
+          "losses": [],
+          "missed": [
+            "prefixed_partial",
+            "three_named",
+            "all_warehouses"
+          ],
+          "passed": 5,
+          "prior_pass_changes": [],
+          "resource_changes": [],
+          "total": 8,
+          "wire_losses": []
+        },
+        "extensions": {
+          "changes": {},
+          "digest": "0d6cecdba7e474bfa029337dd8277fdfdfecf62ffc5ee87d907eb1e821805a9b",
+          "gains": [],
+          "losses": [],
+          "missed": [
+            "named_one",
+            "sold_again",
+            "item_status",
+            "plural",
+            "second_choice",
+            "joint",
+            "actionable",
+            "two_goods",
+            "indirect",
+            "conditional_retry",
+            "left_only",
+            "two_selected",
+            "named_unit",
+            "explicit_zero",
+            "all_items",
+            "after_receipt",
+            "failed_offer"
+          ],
+          "passed": 20,
+          "prior_pass_changes": [],
+          "resource_changes": [],
+          "total": 37,
+          "wire_losses": []
+        },
+        "fresh": {
+          "changes": {},
+          "digest": "554dd250abd5bc332f435a3baafbf8a2498b4da318cc6f01c79232ba9493a8c3",
+          "gains": [],
+          "losses": [],
+          "missed": [
+            "empty_stock",
+            "whole_order",
+            "unidentified",
+            "explicit_stop",
+            "loose_punctuation",
+            "unsigned",
+            "notice",
+            "uninformative_reread",
+            "unrelated_reread",
+            "same_readded",
+            "replacement_failed",
+            "quantity_raised",
+            "retry_at_limit"
+          ],
+          "passed": 19,
+          "prior_pass_changes": [],
+          "resource_changes": [],
+          "total": 32,
+          "wire_losses": []
+        },
+        "previous": {
+          "changes": {},
+          "digest": "1d0b5af8e77b82f11b873ddf41899b4329103fbd7eb640c611cc4f928fa4ae84",
+          "gains": [],
+          "losses": [],
+          "missed": [
+            "same",
+            "other_swapped",
+            "same_readded",
+            "quantity_only",
+            "positive_reread",
+            "unresolved_positive_swap",
+            "false_named",
+            "substring_swap",
+            "unknown_signal",
+            "forced_1_2",
+            "forced_1_3",
+            "forced_1_7",
+            "forced_2_2",
+            "forced_2_3",
+            "forced_2_7",
+            "mentioned_available",
+            "bare_exit",
+            "no_budget_stock",
+            "no_budget_gone",
+            "conditional_then_fact",
+            "different_depletion",
+            "one_step_after_refusal",
+            "one_step_product",
+            "stock_and_price",
+            "second_refusal",
+            "second_refusal_wrong_line",
+            "pair_partial",
+            "plural_partial",
+            "route_late",
+            "route_review",
+            "route_notice",
+            "route_bare"
+          ],
+          "passed": 50,
+          "prior_pass_changes": [],
+          "resource_changes": [],
+          "total": 82,
+          "wire_losses": []
+        },
+        "scope": {
+          "changes": {},
+          "digest": "35d620c1b7e7bd801c5860708a706ef00027fdec88915a157fd0ec5a1f396d34",
+          "gains": [],
+          "losses": [],
+          "missed": [
+            "replace",
+            "required",
+            "prohibition",
+            "no_stock",
+            "terms"
+          ],
+          "passed": 9,
+          "prior_pass_changes": [],
+          "resource_changes": [],
+          "total": 14,
+          "wire_losses": []
+        }
+      },
+      "losses": 0,
+      "passed": 103,
+      "sha256": "07aa4c4b005ab595a77140bf87c67111281daaf9b40e18fe1d8a16cf13f1c67f",
+      "total": 173
+    }
+  },
+  "baseline": {
+    "conditional": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": true,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "corrected": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": true,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "empty_stock": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": false,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": false,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "explicit_stop": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": false,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": false,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "late_reservation": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {
+            "sku": "M-2439"
+          },
+          "name": "detail"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": true,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "late_retraction": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {
+            "sku": "M-2439"
+          },
+          "name": "detail"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": true,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "loose_punctuation": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": false,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": false,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "named_wrong_channel": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": true,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "negation": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": true,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "notice": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": false,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": false,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "other_buyer": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": true,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "ownership": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": true,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "payment": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": true,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "price": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": true,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "prior": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": true,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "quantity_raised": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {
+            "qty": 2,
+            "sku": "M-2439"
+          },
+          "name": "set_quantity"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": false,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": false,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "replacement_all": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {
+            "qty": 1,
+            "sku": "M-24397"
+          },
+          "name": "set_quantity"
+        },
+        {
+          "args": {
+            "qty": 0,
+            "sku": "M-2439"
+          },
+          "name": "set_quantity"
+        },
+        {
+          "args": {
+            "qty": 1,
+            "sku": "PL-8102"
+          },
+          "name": "set_quantity"
+        },
+        {
+          "args": {
+            "qty": 0,
+            "sku": "PL-7103"
+          },
+          "name": "set_quantity"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": true,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "replacement_failed": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {
+            "qty": 1,
+            "sku": "M-24397"
+          },
+          "name": "set_quantity"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": false,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": false,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "reservation_prior": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": true,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "reserved": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": true,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "reserved_flag": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": true,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "reserved_inner": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": true,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "retry_at_limit": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": false,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": false,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "same_readded": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {
+            "qty": 0,
+            "sku": "M-2439"
+          },
+          "name": "set_quantity"
+        },
+        {
+          "args": {
+            "qty": 1,
+            "sku": "M-2439"
+          },
+          "name": "set_quantity"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": false,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": false,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "unidentified": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": false,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": false,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "uninformative_reread": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {
+            "sku": "M-2439"
+          },
+          "name": "detail"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": false,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": false,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "unrelated_reread": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {
+            "sku": "M-24397"
+          },
+          "name": "detail"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": false,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": false,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "unsigned": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": false,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": false,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "valid_reservation_at_limit": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": true,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "whole_order": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": false,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": false,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "withdrawal_flag": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": true,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    },
+    "withdrawal_word": {
+      "actions": [
+        {
+          "args": {},
+          "name": "checkout"
+        },
+        {
+          "args": {},
+          "name": "checkout"
+        }
+      ],
+      "allowed": true,
+      "finished": true,
+      "messages": 0,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true,
+      "ready": [
+        true,
+        true
+      ]
+    }
+  },
+  "control": "07aa4c4b005ab595a77140bf87c67111281daaf9b40e18fe1d8a16cf13f1c67f"
+}

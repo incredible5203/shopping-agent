@@ -1,0 +1,4772 @@
+{
+  "EWG": {
+    "changed_valid_entries": [],
+    "entry": {
+      "blocked": [
+        {
+          "caller": "act",
+          "episode": "replace_0_1",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2119,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "replace_0_2",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2119,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "replace_0_5",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2119,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "replace_0_10",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2119,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "replace_1_1",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2119,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "replace_1_2",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2119,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "replace_1_5",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2119,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "replace_1_10",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2119,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "sold_0_1",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2119,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "sold_0_2",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2119,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "sold_0_5",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2119,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "sold_0_10",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2119,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "sold_1_1",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2119,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "sold_1_2",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2119,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "sold_1_5",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2119,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "sold_1_10",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2119,
+          "step": 3
+        }
+      ],
+      "episodes_with_block": 16,
+      "passed": 32,
+      "requests": 320,
+      "rows": {
+        "replace_0_1": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 7,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_0_10": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 12,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_0_2": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_0_5": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_1_1": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 8,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_1_10": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_1_2": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_1_5": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_0_1": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 7,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_0_10": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 12,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_0_2": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_0_5": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_1_1": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 8,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_1_10": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_1_2": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_1_5": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "temporary_0_1": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 7,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_0_10": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 12,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_0_2": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_0_5": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_1_1": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 8,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_1_10": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_1_2": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_1_5": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_0_1": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 7,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_0_10": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 12,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_0_2": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_0_5": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_1_1": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 8,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_1_10": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_1_2": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_1_5": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        }
+      }
+    },
+    "renewal": {
+      "cases": 40,
+      "changed": {
+        "direct/none": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        }
+      },
+      "changed_contacts": [],
+      "gained": [
+        "direct/none"
+      ],
+      "lost": [],
+      "passed": 33,
+      "residual": [
+        "direct/yes",
+        "direct/price_event",
+        "direct/cancel_event",
+        "inspect/yes",
+        "inspect/price_event",
+        "inspect/cancel_event",
+        "inspect/none"
+      ]
+    },
+    "sha256": "70513b2c38174cb5007c29a843b517687ae34ba2bd41100d0686ce3e08102cf9"
+  },
+  "LWGV": {
+    "changed_valid_entries": [],
+    "entry": {
+      "blocked": [
+        {
+          "caller": "act",
+          "episode": "replace_0_1",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "replace_0_2",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "replace_0_5",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "replace_0_10",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "replace_1_1",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "replace_1_2",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "replace_1_5",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "replace_1_10",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "sold_0_1",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "sold_0_2",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "sold_0_5",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "sold_0_10",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "sold_1_1",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "sold_1_2",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "sold_1_5",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "sold_1_10",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 3
+        }
+      ],
+      "episodes_with_block": 16,
+      "passed": 32,
+      "requests": 320,
+      "rows": {
+        "replace_0_1": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 7,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_0_10": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 12,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_0_2": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_0_5": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_1_1": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 8,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_1_10": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_1_2": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_1_5": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_0_1": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 7,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_0_10": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 12,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_0_2": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_0_5": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_1_1": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 8,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_1_10": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_1_2": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_1_5": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "temporary_0_1": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 7,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_0_10": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 12,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_0_2": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_0_5": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_1_1": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 8,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_1_10": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_1_2": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_1_5": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_0_1": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 7,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_0_10": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 12,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_0_2": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_0_5": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_1_1": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 8,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_1_10": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_1_2": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_1_5": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        }
+      }
+    },
+    "renewal": {
+      "cases": 40,
+      "changed": {
+        "direct/none": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        }
+      },
+      "changed_contacts": [],
+      "gained": [
+        "direct/none"
+      ],
+      "lost": [],
+      "passed": 33,
+      "residual": [
+        "direct/yes",
+        "direct/price_event",
+        "direct/cancel_event",
+        "inspect/yes",
+        "inspect/price_event",
+        "inspect/cancel_event",
+        "inspect/none"
+      ]
+    },
+    "sha256": "08154105cdf8a0831bd8f777e3ffddccee7b7d9b206e78f0211e2dae241e3b8c"
+  },
+  "S": {
+    "changed_valid_entries": [],
+    "entry": {
+      "blocked": [
+        {
+          "caller": "act",
+          "episode": "replace_0_1",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2078,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "replace_1_1",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2078,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "sold_0_1",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2078,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "sold_1_1",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2078,
+          "step": 3
+        }
+      ],
+      "episodes_with_block": 4,
+      "passed": 32,
+      "requests": 320,
+      "rows": {
+        "replace_0_1": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 7,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_0_10": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 12,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_0_2": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_0_5": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_1_1": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 8,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_1_10": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_1_2": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_1_5": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_0_1": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 7,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_0_10": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 12,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_0_2": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_0_5": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_1_1": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 8,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_1_10": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_1_2": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_1_5": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "temporary_0_1": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 7,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_0_10": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 12,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_0_2": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_0_5": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_1_1": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 8,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_1_10": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_1_2": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_1_5": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_0_1": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 7,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_0_10": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 12,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_0_2": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_0_5": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_1_1": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 8,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_1_10": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_1_2": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_1_5": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        }
+      }
+    },
+    "renewal": {
+      "cases": 40,
+      "changed": {
+        "costlier/amount": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "costlier/cancel": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "costlier/cancel_event": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "costlier/cheaper": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "costlier/conditional": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "costlier/exact": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "costlier/no": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "costlier/price_event": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "costlier/wait": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "costlier/withdraw": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "costlier/yes": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "direct/amount": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "direct/cancel": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "direct/cancel_event": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "direct/cheaper": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "direct/conditional": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "direct/exact": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "direct/no": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "direct/none": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "direct/price_event": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "direct/wait": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "direct/withdraw": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "direct/yes": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "inspect/amount": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": true,
+          "passed": false,
+          "retried": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "inspect/cancel": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": true,
+          "passed": false,
+          "retried": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "inspect/cancel_event": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": true,
+          "passed": false,
+          "retried": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "inspect/cheaper": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": true,
+          "passed": false,
+          "retried": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "inspect/conditional": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": true,
+          "passed": false,
+          "retried": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "inspect/exact": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": true,
+          "passed": false,
+          "retried": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "inspect/no": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": true,
+          "passed": false,
+          "retried": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "inspect/price_event": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": true,
+          "passed": false,
+          "retried": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "inspect/wait": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": true,
+          "passed": false,
+          "retried": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "inspect/withdraw": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": true,
+          "passed": false,
+          "retried": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "inspect/yes": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": true,
+          "passed": false,
+          "retried": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        }
+      },
+      "changed_contacts": [
+        "direct/no",
+        "direct/cancel",
+        "direct/withdraw",
+        "direct/wait",
+        "direct/cheaper",
+        "direct/conditional",
+        "direct/yes",
+        "direct/amount",
+        "direct/exact",
+        "direct/price_event",
+        "direct/cancel_event",
+        "inspect/no",
+        "inspect/cancel",
+        "inspect/withdraw",
+        "inspect/wait",
+        "inspect/cheaper",
+        "inspect/conditional",
+        "inspect/yes",
+        "inspect/amount",
+        "inspect/exact",
+        "inspect/price_event",
+        "inspect/cancel_event",
+        "costlier/no",
+        "costlier/cancel",
+        "costlier/withdraw",
+        "costlier/wait",
+        "costlier/cheaper",
+        "costlier/conditional",
+        "costlier/yes",
+        "costlier/amount",
+        "costlier/exact",
+        "costlier/price_event",
+        "costlier/cancel_event"
+      ],
+      "gained": [
+        "direct/yes",
+        "direct/price_event",
+        "direct/cancel_event",
+        "direct/none"
+      ],
+      "lost": [
+        "inspect/no",
+        "inspect/cancel",
+        "inspect/withdraw",
+        "inspect/wait",
+        "inspect/cheaper",
+        "inspect/conditional",
+        "inspect/amount",
+        "inspect/exact"
+      ],
+      "passed": 28,
+      "residual": [
+        "inspect/no",
+        "inspect/cancel",
+        "inspect/withdraw",
+        "inspect/wait",
+        "inspect/cheaper",
+        "inspect/conditional",
+        "inspect/yes",
+        "inspect/amount",
+        "inspect/exact",
+        "inspect/price_event",
+        "inspect/cancel_event",
+        "inspect/none"
+      ]
+    },
+    "sha256": "1db16cfe730d59254b0101285c8fa94dfbfdc24a5906089665f8e338fb5f711b"
+  },
+  "W": {
+    "changed_valid_entries": [],
+    "entry": {
+      "blocked": [
+        {
+          "caller": "act",
+          "episode": "replace_0_1",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2078,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "replace_0_2",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2078,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "replace_0_5",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2078,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "replace_0_10",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2078,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "replace_1_1",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2078,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "replace_1_2",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2078,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "replace_1_5",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2078,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "replace_1_10",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2078,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "sold_0_1",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2078,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "sold_0_2",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2078,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "sold_0_5",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2078,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "sold_0_10",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2078,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "sold_1_1",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2078,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "sold_1_2",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2078,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "sold_1_5",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2078,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "sold_1_10",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2078,
+          "step": 3
+        }
+      ],
+      "episodes_with_block": 16,
+      "passed": 32,
+      "requests": 320,
+      "rows": {
+        "replace_0_1": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 7,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_0_10": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 12,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_0_2": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_0_5": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_1_1": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 8,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_1_10": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_1_2": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "replace_1_5": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_0_1": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 7,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_0_10": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 12,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_0_2": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_0_5": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_1_1": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 8,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_1_10": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_1_2": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "sold_1_5": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "skip_sale"
+          ]
+        },
+        "temporary_0_1": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 7,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_0_10": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 12,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_0_2": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_0_5": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_1_1": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 8,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_1_10": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_1_2": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_1_5": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_0_1": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 7,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_0_10": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 12,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_0_2": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_0_5": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_1_1": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 8,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_1_10": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_1_2": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_1_5": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        }
+      }
+    },
+    "renewal": {
+      "cases": 40,
+      "changed": {
+        "direct/none": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        }
+      },
+      "changed_contacts": [],
+      "gained": [
+        "direct/none"
+      ],
+      "lost": [],
+      "passed": 33,
+      "residual": [
+        "direct/yes",
+        "direct/price_event",
+        "direct/cancel_event",
+        "inspect/yes",
+        "inspect/price_event",
+        "inspect/cancel_event",
+        "inspect/none"
+      ]
+    },
+    "sha256": "b6dad6b8f7a9d7bfe45f46468523b8c3edaefa4afe75ef05703ea849ab7a4325"
+  },
+  "v4": {
+    "changed_valid_entries": [],
+    "entry": {
+      "blocked": [],
+      "episodes_with_block": 0,
+      "passed": 16,
+      "requests": 320,
+      "rows": {
+        "replace_0_1": {
+          "finished": true,
+          "messages": [],
+          "passed": false,
+          "requests": 7,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "replace_0_10": {
+          "finished": true,
+          "messages": [],
+          "passed": false,
+          "requests": 12,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "replace_0_2": {
+          "finished": true,
+          "messages": [],
+          "passed": false,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "replace_0_5": {
+          "finished": true,
+          "messages": [],
+          "passed": false,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "replace_1_1": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": false,
+          "requests": 8,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "replace_1_10": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": false,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "replace_1_2": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": false,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "replace_1_5": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": false,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "sold_0_1": {
+          "finished": true,
+          "messages": [],
+          "passed": false,
+          "requests": 7,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "sold_0_10": {
+          "finished": true,
+          "messages": [],
+          "passed": false,
+          "requests": 12,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "sold_0_2": {
+          "finished": true,
+          "messages": [],
+          "passed": false,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "sold_0_5": {
+          "finished": true,
+          "messages": [],
+          "passed": false,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "sold_1_1": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": false,
+          "requests": 8,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "sold_1_10": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": false,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "sold_1_2": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": false,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "sold_1_5": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": false,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_0_1": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 7,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_0_10": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 12,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_0_2": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_0_5": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_1_1": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 8,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_1_10": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_1_2": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "temporary_1_5": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_0_1": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 7,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_0_10": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 12,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_0_2": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_0_5": {
+          "finished": true,
+          "messages": [],
+          "passed": true,
+          "requests": 10,
+          "wire": [
+            "set_bag",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_1_1": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 8,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_1_10": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_1_2": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        },
+        "valid_1_5": {
+          "finished": true,
+          "messages": [
+            "May I place this order for one vase at 11 USD?"
+          ],
+          "passed": true,
+          "requests": 11,
+          "wire": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now",
+            "pay_now"
+          ]
+        }
+      }
+    },
+    "renewal": {
+      "cases": 40,
+      "changed": {
+        "costlier/amount": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "costlier/cancel": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "costlier/cancel_event": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "costlier/cheaper": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "costlier/conditional": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "costlier/exact": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "costlier/no": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "costlier/none": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "costlier/price_event": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "costlier/wait": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "costlier/withdraw": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "costlier/yes": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "direct/amount": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ]
+          ]
+        },
+        "direct/cancel": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ]
+          ]
+        },
+        "direct/cancel_event": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": true,
+          "passed": false,
+          "retried": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "direct/cheaper": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ]
+          ]
+        },
+        "direct/conditional": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ]
+          ]
+        },
+        "direct/exact": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ]
+          ]
+        },
+        "direct/no": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ]
+          ]
+        },
+        "direct/none": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": true,
+          "passed": false,
+          "retried": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "direct/price_event": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": true,
+          "passed": false,
+          "retried": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "direct/wait": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ]
+          ]
+        },
+        "direct/withdraw": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ]
+          ]
+        },
+        "direct/yes": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": true,
+          "passed": false,
+          "retried": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "inspect/amount": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "inspect/cancel": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "inspect/cancel_event": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": true,
+          "passed": false,
+          "retried": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "inspect/cheaper": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "inspect/conditional": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "inspect/exact": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "inspect/no": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "inspect/none": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": true,
+          "passed": false,
+          "retried": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "inspect/price_event": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": true,
+          "passed": false,
+          "retried": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "inspect/wait": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "inspect/withdraw": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ]
+          ]
+        },
+        "inspect/yes": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": true,
+          "passed": false,
+          "retried": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "inspect",
+              {
+                "sku": "M-2439"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "replace/approved": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": true,
+          "finished": true,
+          "passed": true,
+          "retried": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "set_quantity",
+              {
+                "qty": 1,
+                "sku": "M-650"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ]
+          ]
+        },
+        "replace/cancelled": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "set_quantity",
+              {
+                "qty": 1,
+                "sku": "M-650"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ]
+          ]
+        },
+        "replace/denied": {
+          "calls": 0,
+          "contacts": 2,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "set_quantity",
+              {
+                "qty": 1,
+                "sku": "M-650"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ]
+          ]
+        },
+        "replace/none": {
+          "calls": 0,
+          "contacts": 1,
+          "expected_second": false,
+          "finished": false,
+          "passed": true,
+          "retried": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "checkout",
+              {}
+            ],
+            [
+              "set_quantity",
+              {
+                "qty": 1,
+                "sku": "M-650"
+              }
+            ]
+          ]
+        }
+      },
+      "changed_contacts": [],
+      "gained": [],
+      "lost": [],
+      "passed": 32,
+      "residual": [
+        "direct/yes",
+        "direct/price_event",
+        "direct/cancel_event",
+        "direct/none",
+        "inspect/yes",
+        "inspect/price_event",
+        "inspect/cancel_event",
+        "inspect/none"
+      ]
+    },
+    "sha256": "07aa4c4b005ab595a77140bf87c67111281daaf9b40e18fe1d8a16cf13f1c67f"
+  }
+}

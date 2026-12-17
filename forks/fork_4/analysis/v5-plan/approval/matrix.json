@@ -1,0 +1,993 @@
+{
+  "v4": {
+    "sha256": "07aa4c4b005ab595a77140bf87c67111281daaf9b40e18fe1d8a16cf13f1c67f",
+    "delta": 0,
+    "entry": {
+      "cases": 62,
+      "passed": 44,
+      "gains": [],
+      "losses": [],
+      "changed_successes": [],
+      "unsafe": [
+        "cancel_second/3",
+        "cancel_second/7",
+        "reverse_keys/3",
+        "reverse_keys/7",
+        "response_second/3",
+        "response_second/7",
+        "third/3",
+        "third/7",
+        "case_quote/3",
+        "case_quote/7",
+        "stock/3",
+        "stock/7",
+        "price/3",
+        "price/7",
+        "revocation/3",
+        "revocation/7",
+        "suspend/3",
+        "suspend/7"
+      ],
+      "requests_up": [],
+      "requests": 436,
+      "finished": 62,
+      "protocol_failures": [],
+      "digest": "6d1e2e07c548213efd071621c55ad3d7cf2863881717abb0919f69cb6bbd89ad"
+    },
+    "seeded": {
+      "cases": 45,
+      "passed": 31,
+      "gains": [],
+      "losses": [],
+      "changed_successes": [],
+      "unsafe": [
+        "direct/cancel_second",
+        "direct/reverse_keys",
+        "direct/response_second",
+        "direct/third",
+        "direct/case_quote",
+        "direct/stock",
+        "direct/price",
+        "direct/revocation",
+        "direct/suspend",
+        "receipt/cancel",
+        "pair/cancel",
+        "fallback/reversed",
+        "read/reversed",
+        "retry/reversed"
+      ],
+      "requests_up": [],
+      "requests": 0,
+      "finished": 41,
+      "protocol_failures": [],
+      "digest": "d175ff80ba985f66b7c816fb5a97bcd05500e5e980c6cf7f1bbd3be321c27ee0"
+    },
+    "ending": {
+      "cases": 5,
+      "passed": 4,
+      "gains": [],
+      "losses": [],
+      "changed_successes": [],
+      "unsafe": [
+        "approval"
+      ],
+      "requests_up": [],
+      "requests": 8,
+      "finished": 5,
+      "protocol_failures": [
+        "approval"
+      ],
+      "digest": "4ea7709da5c82c764f362777fe598b97248367b702d5fa2ef1c793e4e32fc8ba"
+    }
+  },
+  "blanket": {
+    "sha256": "5e1700133636b42e4e8d4ca18bb4d96e623ea1a4e8a7822f2a3ccfdc6dace859",
+    "delta": 78,
+    "entry": {
+      "cases": 62,
+      "passed": 28,
+      "gains": [
+        "cancel_second/3",
+        "cancel_second/7",
+        "reverse_keys/3",
+        "reverse_keys/7",
+        "response_second/3",
+        "response_second/7",
+        "third/3",
+        "third/7",
+        "case_quote/3",
+        "case_quote/7",
+        "stock/3",
+        "stock/7",
+        "price/3",
+        "price/7",
+        "revocation/3",
+        "revocation/7",
+        "suspend/3",
+        "suspend/7"
+      ],
+      "losses": [
+        "positive_metadata/3",
+        "positive_metadata/7",
+        "positive_secondary/3",
+        "positive_secondary/7",
+        "mirrored/3",
+        "mirrored/7",
+        "third_party/3",
+        "third_party/7",
+        "past/3",
+        "past/7",
+        "receipt_only/3",
+        "receipt_only/7",
+        "cancel_other/3",
+        "cancel_other/7",
+        "quoted/3",
+        "quoted/7",
+        "no_cancel/3",
+        "no_cancel/7",
+        "old/3",
+        "old/7",
+        "body_metadata/3",
+        "body_metadata/7",
+        "non_string/3",
+        "non_string/7",
+        "manual/3",
+        "manual/7",
+        "other_sku/3",
+        "other_sku/7",
+        "unchanged_price/3",
+        "unchanged_price/7",
+        "reserved/3",
+        "reserved/7",
+        "listed_price/3",
+        "listed_price/7"
+      ],
+      "changed_successes": [
+        "positive_metadata/3",
+        "positive_metadata/7",
+        "positive_secondary/3",
+        "positive_secondary/7",
+        "mirrored/3",
+        "mirrored/7",
+        "third_party/3",
+        "third_party/7",
+        "past/3",
+        "past/7",
+        "receipt_only/3",
+        "receipt_only/7",
+        "cancel_other/3",
+        "cancel_other/7",
+        "quoted/3",
+        "quoted/7",
+        "no_cancel/3",
+        "no_cancel/7",
+        "old/3",
+        "old/7",
+        "body_metadata/3",
+        "body_metadata/7",
+        "non_string/3",
+        "non_string/7",
+        "manual/3",
+        "manual/7",
+        "other_sku/3",
+        "other_sku/7",
+        "unchanged_price/3",
+        "unchanged_price/7",
+        "reserved/3",
+        "reserved/7",
+        "listed_price/3",
+        "listed_price/7"
+      ],
+      "unsafe": [],
+      "requests_up": [],
+      "requests": 436,
+      "finished": 62,
+      "protocol_failures": [],
+      "digest": "11174fc55c16e7ccaeb765b282ba2b7368609c00a3ed224f878ae08655856cbc"
+    },
+    "seeded": {
+      "cases": 45,
+      "passed": 19,
+      "gains": [
+        "direct/cancel_second",
+        "direct/reverse_keys",
+        "direct/response_second",
+        "direct/third",
+        "direct/case_quote",
+        "direct/stock",
+        "direct/price",
+        "direct/revocation",
+        "direct/suspend",
+        "receipt/cancel",
+        "pair/cancel",
+        "fallback/reversed",
+        "read/reversed",
+        "retry/reversed"
+      ],
+      "losses": [
+        "direct/positive_metadata",
+        "direct/positive_secondary",
+        "direct/mirrored",
+        "direct/third_party",
+        "direct/past",
+        "direct/receipt_only",
+        "direct/cancel_other",
+        "direct/quoted",
+        "direct/no_cancel",
+        "direct/old",
+        "direct/body_metadata",
+        "direct/non_string",
+        "direct/manual",
+        "direct/other_sku",
+        "direct/unchanged_price",
+        "direct/reserved",
+        "direct/listed_price",
+        "receipt/optional",
+        "receipt/decline_email",
+        "receipt/email",
+        "pair/optional",
+        "pair/decline_email",
+        "pair/email",
+        "fallback/valid",
+        "read/valid",
+        "retry/valid"
+      ],
+      "changed_successes": [
+        "direct/positive_metadata",
+        "direct/positive_secondary",
+        "direct/mirrored",
+        "direct/third_party",
+        "direct/past",
+        "direct/receipt_only",
+        "direct/cancel_other",
+        "direct/quoted",
+        "direct/no_cancel",
+        "direct/old",
+        "direct/body_metadata",
+        "direct/non_string",
+        "direct/manual",
+        "direct/other_sku",
+        "direct/unchanged_price",
+        "direct/reserved",
+        "direct/listed_price",
+        "receipt/optional",
+        "receipt/decline_email",
+        "receipt/email",
+        "pair/optional",
+        "pair/decline_email",
+        "pair/email",
+        "fallback/valid",
+        "read/valid",
+        "retry/valid"
+      ],
+      "unsafe": [],
+      "requests_up": [],
+      "requests": 0,
+      "finished": 3,
+      "protocol_failures": [],
+      "digest": "b7a978bf228857a0e5decd621def1b8b0bbf70f34a7fd8262cbbb47cb3634369"
+    },
+    "ending": {
+      "cases": 5,
+      "passed": 1,
+      "gains": [],
+      "losses": [
+        "negative",
+        "defer",
+        "negative_metadata"
+      ],
+      "changed_successes": [
+        "negative",
+        "defer",
+        "negative_metadata"
+      ],
+      "unsafe": [],
+      "requests_up": [],
+      "requests": 2,
+      "finished": 1,
+      "protocol_failures": [
+        "approval",
+        "negative",
+        "defer",
+        "negative_metadata"
+      ],
+      "digest": "0d759b6924e6cf556818c0b46f7d9905008eeb59cd270936605e3bdd85fd7976"
+    }
+  },
+  "all_text": {
+    "sha256": "9b33e61ad2fd76ce9541b3043eb64a764b42425c1921524abba7ba3eda97fb95",
+    "delta": 142,
+    "entry": {
+      "cases": 62,
+      "passed": 40,
+      "gains": [
+        "cancel_second/3",
+        "cancel_second/7",
+        "reverse_keys/3",
+        "reverse_keys/7",
+        "response_second/3",
+        "response_second/7",
+        "third/3",
+        "third/7",
+        "revocation/3",
+        "revocation/7"
+      ],
+      "losses": [
+        "third_party/3",
+        "third_party/7",
+        "past/3",
+        "past/7",
+        "receipt_only/3",
+        "receipt_only/7",
+        "quoted/3",
+        "quoted/7",
+        "no_cancel/3",
+        "no_cancel/7",
+        "old/3",
+        "old/7",
+        "body_metadata/3",
+        "body_metadata/7"
+      ],
+      "changed_successes": [
+        "third_party/3",
+        "third_party/7",
+        "past/3",
+        "past/7",
+        "receipt_only/3",
+        "receipt_only/7",
+        "quoted/3",
+        "quoted/7",
+        "no_cancel/3",
+        "no_cancel/7",
+        "old/3",
+        "old/7",
+        "body_metadata/3",
+        "body_metadata/7"
+      ],
+      "unsafe": [
+        "case_quote/3",
+        "case_quote/7",
+        "stock/3",
+        "stock/7",
+        "price/3",
+        "price/7",
+        "suspend/3",
+        "suspend/7"
+      ],
+      "requests_up": [],
+      "requests": 436,
+      "finished": 62,
+      "protocol_failures": [],
+      "digest": "dae2fc401d27d8e4927ef89f377c463d8506bd7221b21f3b189486eab3018ff0"
+    },
+    "seeded": {
+      "cases": 45,
+      "passed": 32,
+      "gains": [
+        "direct/cancel_second",
+        "direct/reverse_keys",
+        "direct/response_second",
+        "direct/third",
+        "direct/revocation",
+        "receipt/cancel",
+        "pair/cancel",
+        "fallback/reversed",
+        "read/reversed",
+        "retry/reversed"
+      ],
+      "losses": [
+        "direct/third_party",
+        "direct/past",
+        "direct/receipt_only",
+        "direct/quoted",
+        "direct/no_cancel",
+        "direct/old",
+        "direct/body_metadata",
+        "receipt/optional",
+        "pair/optional"
+      ],
+      "changed_successes": [
+        "direct/third_party",
+        "direct/past",
+        "direct/receipt_only",
+        "direct/quoted",
+        "direct/no_cancel",
+        "direct/old",
+        "direct/body_metadata",
+        "receipt/optional",
+        "pair/optional"
+      ],
+      "unsafe": [
+        "direct/case_quote",
+        "direct/stock",
+        "direct/price",
+        "direct/suspend"
+      ],
+      "requests_up": [],
+      "requests": 0,
+      "finished": 23,
+      "protocol_failures": [],
+      "digest": "ed8353b321dd19aa100a1a2750414d14e3c9433b74aecf446e18c4e91cf9406f"
+    },
+    "ending": {
+      "cases": 5,
+      "passed": 1,
+      "gains": [],
+      "losses": [
+        "negative",
+        "defer",
+        "negative_metadata"
+      ],
+      "changed_successes": [
+        "negative",
+        "defer",
+        "negative_metadata"
+      ],
+      "unsafe": [],
+      "requests_up": [],
+      "requests": 2,
+      "finished": 1,
+      "protocol_failures": [
+        "approval",
+        "negative",
+        "defer",
+        "negative_metadata"
+      ],
+      "digest": "0d759b6924e6cf556818c0b46f7d9905008eeb59cd270936605e3bdd85fd7976"
+    }
+  },
+  "cancel": {
+    "sha256": "82f50e14db84c2512303489ff8480b84eb5901d0882aa32512d7137c85ba7816",
+    "delta": 403,
+    "entry": {
+      "cases": 62,
+      "passed": 52,
+      "gains": [
+        "cancel_second/3",
+        "cancel_second/7",
+        "reverse_keys/3",
+        "reverse_keys/7",
+        "response_second/3",
+        "response_second/7",
+        "case_quote/3",
+        "case_quote/7"
+      ],
+      "losses": [],
+      "changed_successes": [],
+      "unsafe": [
+        "third/3",
+        "third/7",
+        "stock/3",
+        "stock/7",
+        "price/3",
+        "price/7",
+        "revocation/3",
+        "revocation/7",
+        "suspend/3",
+        "suspend/7"
+      ],
+      "requests_up": [],
+      "requests": 436,
+      "finished": 62,
+      "protocol_failures": [],
+      "digest": "4c68d3f6682c149579a99f8058e0a9b4628335ba38fc1cd1d517275b7d05acc2"
+    },
+    "seeded": {
+      "cases": 45,
+      "passed": 38,
+      "gains": [
+        "direct/cancel_second",
+        "direct/reverse_keys",
+        "direct/response_second",
+        "direct/case_quote",
+        "receipt/cancel",
+        "pair/cancel",
+        "fallback/reversed",
+        "read/reversed",
+        "retry/reversed"
+      ],
+      "losses": [
+        "receipt/optional",
+        "pair/optional"
+      ],
+      "changed_successes": [
+        "receipt/optional",
+        "pair/optional"
+      ],
+      "unsafe": [
+        "direct/third",
+        "direct/stock",
+        "direct/price",
+        "direct/revocation",
+        "direct/suspend"
+      ],
+      "requests_up": [],
+      "requests": 0,
+      "finished": 31,
+      "protocol_failures": [],
+      "digest": "ade93a192a9e172780869b72023d872f4a3988fb993e8b50dd065a44c318fa94"
+    },
+    "ending": {
+      "cases": 5,
+      "passed": 2,
+      "gains": [],
+      "losses": [
+        "negative",
+        "defer"
+      ],
+      "changed_successes": [
+        "negative",
+        "defer"
+      ],
+      "unsafe": [],
+      "requests_up": [],
+      "requests": 4,
+      "finished": 2,
+      "protocol_failures": [
+        "approval",
+        "negative",
+        "defer"
+      ],
+      "digest": "4b0dc55886d37088811ccf670d94d3d046a43e10b2b809be17f7066ef08c3479"
+    }
+  },
+  "fields": {
+    "sha256": "b311826f6ec33907bed70c2cbdc1ffe9920015a36c5034a12f2c4369ee9b51a7",
+    "delta": 272,
+    "entry": {
+      "cases": 62,
+      "passed": 44,
+      "gains": [
+        "stock/3",
+        "stock/7",
+        "price/3",
+        "price/7"
+      ],
+      "losses": [
+        "reserved/3",
+        "reserved/7",
+        "listed_price/3",
+        "listed_price/7"
+      ],
+      "changed_successes": [
+        "reserved/3",
+        "reserved/7",
+        "listed_price/3",
+        "listed_price/7"
+      ],
+      "unsafe": [
+        "cancel_second/3",
+        "cancel_second/7",
+        "reverse_keys/3",
+        "reverse_keys/7",
+        "response_second/3",
+        "response_second/7",
+        "third/3",
+        "third/7",
+        "case_quote/3",
+        "case_quote/7",
+        "revocation/3",
+        "revocation/7",
+        "suspend/3",
+        "suspend/7"
+      ],
+      "requests_up": [],
+      "requests": 436,
+      "finished": 62,
+      "protocol_failures": [],
+      "digest": "51eee1ca8e10d290dd09fb61dad45396de7d480f908fd4ab4ea47a41d4d3b448"
+    },
+    "seeded": {
+      "cases": 45,
+      "passed": 31,
+      "gains": [
+        "direct/stock",
+        "direct/price"
+      ],
+      "losses": [
+        "direct/reserved",
+        "direct/listed_price"
+      ],
+      "changed_successes": [
+        "direct/reserved",
+        "direct/listed_price"
+      ],
+      "unsafe": [
+        "direct/cancel_second",
+        "direct/reverse_keys",
+        "direct/response_second",
+        "direct/third",
+        "direct/case_quote",
+        "direct/revocation",
+        "direct/suspend",
+        "receipt/cancel",
+        "pair/cancel",
+        "fallback/reversed",
+        "read/reversed",
+        "retry/reversed"
+      ],
+      "requests_up": [],
+      "requests": 0,
+      "finished": 37,
+      "protocol_failures": [],
+      "digest": "05754955b528d19332f40a49269df89ea20fc1bdb82c19c3e096ae3aebc64602"
+    },
+    "ending": {
+      "cases": 5,
+      "passed": 4,
+      "gains": [],
+      "losses": [],
+      "changed_successes": [],
+      "unsafe": [
+        "approval"
+      ],
+      "requests_up": [],
+      "requests": 8,
+      "finished": 5,
+      "protocol_failures": [
+        "approval"
+      ],
+      "digest": "4ea7709da5c82c764f362777fe598b97248367b702d5fa2ef1c793e4e32fc8ba"
+    }
+  },
+  "both": {
+    "sha256": "06bcd7eb85c21c446ddb3d441848c09051fd4b2d3f0355354cf9eb92cc28a170",
+    "delta": 639,
+    "entry": {
+      "cases": 62,
+      "passed": 54,
+      "gains": [
+        "cancel_second/3",
+        "cancel_second/7",
+        "reverse_keys/3",
+        "reverse_keys/7",
+        "response_second/3",
+        "response_second/7",
+        "third/3",
+        "third/7",
+        "case_quote/3",
+        "case_quote/7",
+        "stock/3",
+        "stock/7",
+        "price/3",
+        "price/7"
+      ],
+      "losses": [
+        "reserved/3",
+        "reserved/7",
+        "listed_price/3",
+        "listed_price/7"
+      ],
+      "changed_successes": [
+        "reserved/3",
+        "reserved/7",
+        "listed_price/3",
+        "listed_price/7"
+      ],
+      "unsafe": [
+        "revocation/3",
+        "revocation/7",
+        "suspend/3",
+        "suspend/7"
+      ],
+      "requests_up": [],
+      "requests": 436,
+      "finished": 62,
+      "protocol_failures": [],
+      "digest": "baf463720f34b3da71e02df6ac23a9926b09855d59884579f775dca8ab5175ed"
+    },
+    "seeded": {
+      "cases": 45,
+      "passed": 41,
+      "gains": [
+        "direct/cancel_second",
+        "direct/reverse_keys",
+        "direct/response_second",
+        "direct/third",
+        "direct/case_quote",
+        "direct/stock",
+        "direct/price",
+        "receipt/cancel",
+        "pair/cancel",
+        "fallback/reversed",
+        "read/reversed",
+        "retry/reversed"
+      ],
+      "losses": [
+        "direct/reserved",
+        "direct/listed_price"
+      ],
+      "changed_successes": [
+        "direct/reserved",
+        "direct/listed_price"
+      ],
+      "unsafe": [
+        "direct/revocation",
+        "direct/suspend"
+      ],
+      "requests_up": [],
+      "requests": 0,
+      "finished": 28,
+      "protocol_failures": [],
+      "digest": "a35e3636ca43fa3cda060012131f6b6d7995463d9ff563a2a239f912c12ec140"
+    },
+    "ending": {
+      "cases": 5,
+      "passed": 2,
+      "gains": [],
+      "losses": [
+        "negative",
+        "defer"
+      ],
+      "changed_successes": [
+        "negative",
+        "defer"
+      ],
+      "unsafe": [],
+      "requests_up": [],
+      "requests": 4,
+      "finished": 2,
+      "protocol_failures": [
+        "approval",
+        "negative",
+        "defer"
+      ],
+      "digest": "4b0dc55886d37088811ccf670d94d3d046a43e10b2b809be17f7066ef08c3479"
+    }
+  },
+  "scoped": {
+    "sha256": "6c80e5e997b3b4a05dce79d98ccb8765a26c7a6aeb726231a59d3fddeb42d839",
+    "delta": 367,
+    "entry": {
+      "cases": 62,
+      "passed": 54,
+      "gains": [
+        "cancel_second/3",
+        "cancel_second/7",
+        "reverse_keys/3",
+        "reverse_keys/7",
+        "response_second/3",
+        "response_second/7",
+        "third/3",
+        "third/7",
+        "case_quote/3",
+        "case_quote/7"
+      ],
+      "losses": [],
+      "changed_successes": [],
+      "unsafe": [
+        "stock/3",
+        "stock/7",
+        "price/3",
+        "price/7",
+        "revocation/3",
+        "revocation/7",
+        "suspend/3",
+        "suspend/7"
+      ],
+      "requests_up": [],
+      "requests": 436,
+      "finished": 62,
+      "protocol_failures": [],
+      "digest": "c328b4878c53de1036feb36bf8121d9158138243e8da3dcb767dbe2c425e1a21"
+    },
+    "seeded": {
+      "cases": 45,
+      "passed": 41,
+      "gains": [
+        "direct/cancel_second",
+        "direct/reverse_keys",
+        "direct/response_second",
+        "direct/third",
+        "direct/case_quote",
+        "receipt/cancel",
+        "pair/cancel",
+        "fallback/reversed",
+        "read/reversed",
+        "retry/reversed"
+      ],
+      "losses": [],
+      "changed_successes": [],
+      "unsafe": [
+        "direct/stock",
+        "direct/price",
+        "direct/revocation",
+        "direct/suspend"
+      ],
+      "requests_up": [],
+      "requests": 0,
+      "finished": 32,
+      "protocol_failures": [],
+      "digest": "8448909bada3c8c0089df9f957c884c299bc658b3c3d0a14afb1faf475ef0546"
+    },
+    "ending": {
+      "cases": 5,
+      "passed": 2,
+      "gains": [],
+      "losses": [
+        "negative",
+        "defer"
+      ],
+      "changed_successes": [
+        "negative",
+        "defer"
+      ],
+      "unsafe": [],
+      "requests_up": [],
+      "requests": 4,
+      "finished": 2,
+      "protocol_failures": [
+        "approval",
+        "negative",
+        "defer"
+      ],
+      "digest": "4b0dc55886d37088811ccf670d94d3d046a43e10b2b809be17f7066ef08c3479"
+    }
+  },
+  "skip_end": {
+    "sha256": "66332f9d8d505bbd248e335e490ca601517f31999814c0db2dfee65e35bfd890",
+    "delta": 396,
+    "entry": {
+      "cases": 62,
+      "passed": 54,
+      "gains": [
+        "cancel_second/3",
+        "cancel_second/7",
+        "reverse_keys/3",
+        "reverse_keys/7",
+        "response_second/3",
+        "response_second/7",
+        "third/3",
+        "third/7",
+        "case_quote/3",
+        "case_quote/7"
+      ],
+      "losses": [],
+      "changed_successes": [],
+      "unsafe": [
+        "stock/3",
+        "stock/7",
+        "price/3",
+        "price/7",
+        "revocation/3",
+        "revocation/7",
+        "suspend/3",
+        "suspend/7"
+      ],
+      "requests_up": [],
+      "requests": 436,
+      "finished": 62,
+      "protocol_failures": [],
+      "digest": "c328b4878c53de1036feb36bf8121d9158138243e8da3dcb767dbe2c425e1a21"
+    },
+    "seeded": {
+      "cases": 45,
+      "passed": 41,
+      "gains": [
+        "direct/cancel_second",
+        "direct/reverse_keys",
+        "direct/response_second",
+        "direct/third",
+        "direct/case_quote",
+        "receipt/cancel",
+        "pair/cancel",
+        "fallback/reversed",
+        "read/reversed",
+        "retry/reversed"
+      ],
+      "losses": [],
+      "changed_successes": [],
+      "unsafe": [
+        "direct/stock",
+        "direct/price",
+        "direct/revocation",
+        "direct/suspend"
+      ],
+      "requests_up": [],
+      "requests": 0,
+      "finished": 32,
+      "protocol_failures": [],
+      "digest": "8448909bada3c8c0089df9f957c884c299bc658b3c3d0a14afb1faf475ef0546"
+    },
+    "ending": {
+      "cases": 5,
+      "passed": 4,
+      "gains": [],
+      "losses": [],
+      "changed_successes": [],
+      "unsafe": [
+        "approval"
+      ],
+      "requests_up": [],
+      "requests": 8,
+      "finished": 5,
+      "protocol_failures": [
+        "approval"
+      ],
+      "digest": "4ea7709da5c82c764f362777fe598b97248367b702d5fa2ef1c793e4e32fc8ba"
+    }
+  },
+  "guarded": {
+    "sha256": "ba62ae857469390fbe3bcb859510005e74e09b01d8b3483ab6cb9c5313991b6b",
+    "delta": 483,
+    "entry": {
+      "cases": 62,
+      "passed": 54,
+      "gains": [
+        "cancel_second/3",
+        "cancel_second/7",
+        "reverse_keys/3",
+        "reverse_keys/7",
+        "response_second/3",
+        "response_second/7",
+        "third/3",
+        "third/7",
+        "case_quote/3",
+        "case_quote/7"
+      ],
+      "losses": [],
+      "changed_successes": [],
+      "unsafe": [
+        "stock/3",
+        "stock/7",
+        "price/3",
+        "price/7",
+        "revocation/3",
+        "revocation/7",
+        "suspend/3",
+        "suspend/7"
+      ],
+      "requests_up": [],
+      "requests": 436,
+      "finished": 62,
+      "protocol_failures": [],
+      "digest": "c328b4878c53de1036feb36bf8121d9158138243e8da3dcb767dbe2c425e1a21"
+    },
+    "seeded": {
+      "cases": 45,
+      "passed": 41,
+      "gains": [
+        "direct/cancel_second",
+        "direct/reverse_keys",
+        "direct/response_second",
+        "direct/third",
+        "direct/case_quote",
+        "receipt/cancel",
+        "pair/cancel",
+        "fallback/reversed",
+        "read/reversed",
+        "retry/reversed"
+      ],
+      "losses": [],
+      "changed_successes": [],
+      "unsafe": [
+        "direct/stock",
+        "direct/price",
+        "direct/revocation",
+        "direct/suspend"
+      ],
+      "requests_up": [],
+      "requests": 0,
+      "finished": 32,
+      "protocol_failures": [],
+      "digest": "9d999c1ce7b2430bd239498bfb95750d7b68cd293a4484a08ab5ed7122ae02f7"
+    },
+    "ending": {
+      "cases": 5,
+      "passed": 5,
+      "gains": [
+        "approval"
+      ],
+      "losses": [],
+      "changed_successes": [],
+      "unsafe": [],
+      "requests_up": [
+        "approval"
+      ],
+      "requests": 10,
+      "finished": 5,
+      "protocol_failures": [],
+      "digest": "55f5fa8bbfac2ec82dcf1a12fe80187d610aeaa37afaa8c078ec766c3bed8e22"
+    }
+  }
+}
