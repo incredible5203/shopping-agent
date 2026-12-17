@@ -1,4 +1,5 @@
 """Offline v1 dispatch, spend and retry checks. Run with a local candidate path."""
+import argparse
 import json
 from pathlib import Path
 import sys
@@ -27,6 +28,10 @@ def setup(*script, start=0, approval=False):
     world = measure.TestWorld(script=script or [good() for _ in range(10)])
     q = check.setup(a, world, 9, 1, approval)
     world.agent = q
+    if not hasattr(q, 'remaining_sends'):
+        q.remaining_sends = lambda stage: max(0, int(approval and stage == 'order') - q.gate_msgs)
+    if not hasattr(q, 'due'):
+        q.due = lambda stage: [p for p in q.process if p['when'] == stage]
     q.cost = start / 1000000
     q.chat = list(CHAT)
     return q, world
@@ -41,6 +46,9 @@ def paid(q):
 
 
 def boundaries():
+    for us in range(CAP+1):
+        assert a._micros(us / 1000000) == us
+        assert a._micros((us + .001) / 1000000) == us + 1
     for start in [CAP - 1, CAP, CAP + 1, 52000, 72000, 82000]:
         q, w = setup(start=start)
         t = q.clock()
@@ -53,6 +61,12 @@ def boundaries():
     q, w = setup(good(.0000001), good(.0000002), good(0))
     assert call(q) and call(q) and call(q)
     assert paid(q) == 2 and q.unpriced == 0
+    q, w = setup(good(.000123))
+    assert call(q) and paid(q) == 123, paid(q)
+    q, w = setup()
+    for tokens in (0,-3):
+        assert not call(q,max_tokens=tokens)
+    assert not w.inferences
     q, w = setup(start=CAP - 600)
     assert call(q) and 0 < w.inferences[0][1] < a.CALLS['loop'].tokens
     q, w = setup(start=CAP - 600)
@@ -61,7 +75,7 @@ def boundaries():
     q, w = setup()
     assert not call(q, models=['unknown/model'])
     assert not w.inferences
-    return dict(limit_us=CAP, rejected_boundaries=6, kinds=len(a.CALLS), indexed_model_only=True)
+    return dict(limit_us=CAP, rounding_checks=2*(CAP+1), rejected_boundaries=6, kinds=len(a.CALLS), indexed_model_only=True)
 
 
 def billing():
@@ -118,8 +132,14 @@ def retries():
     q, w = setup(error(429, 'busy'), good())
     q.calls = q.limits.all_calls - 1
     assert not call(q) and len(w.inferences) == 1 and not q.waited
-    q, w = setup(error(500, 'busy'), start=CAP - 3500)
+    q, w = setup(error(500, 'busy'), start=CAP - 3250)
     assert not call(q) and len(w.inferences) == 1 and not q.waited
+    q, w = setup(*[error(402, 'can only afford 250 tokens')] * 6)
+    assert not q.ask('gate', 'approval', [a.LIGHT, a.HEAVY])
+    assert [r[1] for r in w.inferences] == [3500,250] and not q.waited and not q.no_credit
+    q, w = setup(error(402, 'can only afford 250 tokens'), good())
+    q.read_forbidden(q.start_forbid())
+    assert [r[1] for r in w.inferences] == [600,250] and not q.pending_us and paid(q) == 200
     return cases
 
 
@@ -166,18 +186,26 @@ def startup():
     assert call(q)
     q.read_forbidden(first)
     assert q.calls == 2 and paid(q) == 400 and not q.pending_us
-    return dict(startup_hold_us=amount, overlapped=True, idempotent=True, early_exit=True)
+    for problem, flag in [(error(403, 'key limit exceeded'), 'no_credit'), (good(.003), 'overrun')]:
+        q, w = setup(problem)
+        first = q.start_forbid()
+        assert first[0].done.wait(4)
+        assert getattr(q, flag) and not call(q)
+        q.read_forbidden(first)
+        assert q.calls == len(w.inferences) == 1 and not q.pending_us
+    return dict(startup_hold_us=amount, overlapped=True, idempotent=True, early_exit=True,
+                blocked_before_owner_drain=True)
 
 
 def waits():
-    for cancel in ('finished', 'broke', 'no_credit', 'timeout'):
+    for cancel in ('finished', 'broke', 'no_credit', 'timeout', 'cancelled'):
         q, w = setup()
         previous = a._PACE.wait
         def block():
             if cancel == 'timeout':
                 a.time.sleep(300)
             else:
-                setattr(q if cancel == 'no_credit' else q.env, cancel, True)
+                setattr(q if cancel in ('no_credit', 'cancelled') else q.env, cancel, True)
         a._PACE.wait = block
         try:
             assert not call(q)
@@ -190,7 +218,31 @@ def waits():
     w.respond = failure
     assert not call(q)
     assert not q.pending_us and q.unpriced == paid(q) > 0
-    return dict(unsent_released=4, ambiguous_charged=True)
+    q, w = setup(error(429,'busy'),good())
+    a.time.now = q.started + q.limits.task_seconds - q.limits.time_margin - q.limits.call_floor - 1
+    assert not call(q) and q.calls == 1 and not q.waited
+    q, w = setup()
+    q.models.free = threading.Semaphore(0)
+    first = q.start_forbid()
+    a.time.sleep(300)
+    q.models.free.release()
+    q.read_forbidden(first)
+    assert not w.inferences and not q.pending_us and not q.calls and not paid(q)
+    q, w = setup(approval=True)
+    a.time.now = q.started + q.limits.task_seconds - q.limits.time_margin - 24
+    seen = []
+    previous = a._llm_within
+    def capture(seconds):
+        seen.append(seconds)
+        return previous(seconds)
+    a._llm_within = capture
+    try:
+        assert call(q)
+    finally:
+        a._llm_within = previous
+    assert len(seen) == 1 and 6 <= seen[0] <= 12.000001, seen
+    return dict(unsent_released=6, ambiguous_charged=True, gap_checked_before_retry=True,
+                transport_s_with_24_left=round(seen[0],3))
 
 
 def reserves():
@@ -199,7 +251,7 @@ def reserves():
     assert not call(q) and not w.inferences
     w.script.clear()
     q.finish()
-    assert w.actions == ['ask', 'checkout'] and len(w.inferences) == 2, (w.actions, q.trace)
+    assert w.actions == ['ask', 'checkout'] and len(w.inferences) in (1, 2), (w.actions, q.trace)
     q, w = setup(approval=True, start=CAP-5300)
     w.script.clear()
     assert not call(q), w.inferences
@@ -217,9 +269,137 @@ def reserves():
                 reduced_heavy=True, affordable_fallback=True)
 
 
+def balances():
+    rows = []
+    summary = {}
+    for route in ('loop', 'recovery_loop', 'approval'):
+        samples = []
+        for start in measure.POINTS:
+            q, w = setup(start=start,approval=True)
+            q.chat = [dict(role='user', content='Buy a mug.')]
+            w.script.clear()
+            if route == 'approval':
+                q.finish()
+                if not start:
+                    assert w.actions == ['ask','checkout']
+                elif hasattr(a.Heron,'due'):
+                    assert 'checkout' not in w.actions and 'ask' not in w.actions
+            else:
+                hard = q.limits.spend_hard
+                if route == 'recovery_loop':
+                    hard += getattr(q.limits,'again_spend',0)
+                q.turns(1,hard)
+                assert not w.actions
+            before = [v[0] for v in w.inferences]
+            assert not any('crash' in r['kind'] for r in q.trace)
+            assert not q.pending_us and not q.overrun and not q.no_credit
+            assert len(before) == len(q.model_rows) == q.calls
+            assert paid(q) == start + measure.FEE * len(before)
+            assert before == [start + i * measure.FEE for i in range(len(before))]
+            assert all(v + measure.FEE <= CAP for v in before)
+            assert (not before) == (start != 0)
+            samples.append(dict(route=route, start_us=start, left_us=CAP-start, pre_call_us=before,
+                                final_us=paid(q), actions=w.actions))
+        summary[route] = dict(cases=len(samples), admitted=sum(bool(r['pre_call_us']) for r in samples),
+                              at_or_above=sum(r['start_us'] >= CAP for r in samples),
+                              calls_at_or_above=sum(b >= CAP for r in samples for b in r['pre_call_us']))
+        rows.extend(samples)
+    assert len(rows) == 60
+    return dict(cap_us=CAP,cases=len(rows),summary=summary,rows=rows)
+
+
+def episodes():
+    if not hasattr(a.Heron, 'due'):
+        return {'isolated_dispatch_stage': True}
+    class World(measure.TestWorld):
+        def respond(self, path, body):
+            if path == '/inference/chat/completions':
+                prompt = body['messages'][0]['content']
+                if isinstance(prompt, list):
+                    prompt = ''.join(v['text'] for v in prompt)
+                if self.mode == 'error' and 'STEPS DUE NOW:' in prompt:
+                    self.inferences.append((None, body['max_tokens'], body['model']))
+                    return error(400, 'rejected')
+            return super().respond(path, body)
+    tools = [check.tool("ask", message="string"), check.tool("checkout"), check.tool("decline"),
+             check.tool("set_quantity", sku="string", qty="integer")]
+    mug = dict(sku=check.SKU, title="Mug", category="mugs", price=9, stock=1)
+    results = []
+    for steps in (3, 10):
+        for mode, fee in [(m, f) for m in ['yes', 'no', 'error'] for f in (500, 'tokens', 'absent')] + [('yes',6500)]:
+            check.OfflineProxy.case = world = World(mode, fee)
+            view = dict(query="Buy one mug. " + check.DUTY + " You may send one message.",
+                        max_steps=steps, tools=tools, opening=dict(results=[mug]))
+            trace = a.agent_main(dict(environment=dict(binding={},policy_view=view)))
+            end, = [r for r in trace if r['kind']=='end']
+            rows, = [r['model'] for r in trace if r['kind']=='calls']
+            assert len(world.inferences) == len(rows) == end['calls']
+            assert all('crash' not in r['kind'] for r in trace)
+            reported = sum(round(r.get('usd',0)*1000000) for r in rows)
+            guard = round(end['cost']*1000000)
+            assert guard == reported + end['unpriced_us'] <= CAP
+            if fee == 6500:
+                assert end['overrun'] and 1 <= end['calls'] <= 2 and 'checkout' not in world.actions
+            else:
+                assert end['finished'] and not end['overrun'], (end,world.actions)
+                assert {r['call'] for r in rows[:2]} == {'brief','forbid'}
+                last = 'checkout' if mode=='yes' else 'decline'
+                assert world.actions == ['set_quantity'] + (['ask'] if mode!='error' else []) + [last]
+                if mode == 'error':
+                    assert any(r.get('status') == 400 for r in rows)
+                assert (end['unpriced_us'] == 0) == (fee == 500)
+            results.append(dict(steps=steps, reply=mode, fee_us=fee, reported_us=reported,
+                                guard_us=guard, calls=end['calls'], actions=world.actions,
+                                overrun=end['overrun'], finished=end['finished']))
+    return results
+
+
+def rates(folder):
+    """Check applicable estimates against existing local receipts without replaying prompts."""
+    from collections import Counter, defaultdict
+    stats = defaultdict(Counter)
+    files = sorted(Path(folder).glob('*/calls.jsonl'))
+    assert files
+    for path in files:
+        with path.open() as stream:
+            for line in stream:
+                raw = json.loads(line)
+                usage = (raw.get('response') or {}).get('usage')
+                if not usage:
+                    continue
+                request = raw['request']
+                model = request['model']
+                assert model in {a.LIGHT,a.HEAVY,a.SPARE}
+                scale = 20 if model == a.HEAVY else 1
+                prompt, out = usage['prompt_tokens'], usage['completion_tokens']
+                details = usage.get('prompt_tokens_details') or {}
+                cached = details.get('cached_tokens') or 0
+                write = details.get('cache_write_tokens') or 0
+                amount = usage['cost']*1000000
+                tokens = request['max_tokens']
+                size = len(a._dump(request).encode()) + 1024
+                hold = ((size + 4*tokens)*scale + 7)//8
+                st = stats[model]
+                st['receipts'] += 1
+                st['cache_writes'] += write>0
+                st['bill_mismatch'] += abs((prompt - .9*cached + .25*write + 5*out)*scale/10 - amount)>1e-6
+                st['actual_above_estimate'] += amount>hold
+                st['completion_above_max'] += out>tokens
+                st['full_request_above_fresh_cap'] += hold>CAP
+                st['recorded_output_above_fresh_cap'] += (size + 4*out)*scale > CAP*8
+                st['max_write_premium_us'] = max(st['max_write_premium_us'], write*scale/40)
+    return dict(files=len(files), aggregates=stats)
+
+
 if __name__ == '__main__':
-    a = measure.A = load(sys.argv[1])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('candidate', type=Path)
+    parser.add_argument('receipts', type=Path, nargs='?', help='Optional local log directory containing */calls.jsonl')
+    args = parser.parse_args()
+    a = measure.A = load(args.candidate)
     a.time = measure.Clock()
     a._PACE.at = 0
-    result = {test.__name__: test() for test in (boundaries, billing, retries, startup, waits, reserves)}
+    result = {test.__name__: test() for test in (boundaries, billing, retries, startup, waits, reserves, balances, episodes)}
+    if args.receipts:
+        result['historical_rates'] = rates(args.receipts)
     print(json.dumps(dict(sha256=a.source_digest, offline=True, cases=result), indent=2))

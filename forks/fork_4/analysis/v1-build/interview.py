@@ -13,7 +13,7 @@ COLOR, MATERIAL = "color: blue", "material: ceramic"
 PAIR = ["color", "material"]
 
 
-def public(a, case, strict):
+def public(a, case, strict, observe=False):
     # Reuse the audited responses, but grade actions independently of v0's branch assertions.
     check.OfflineProxy.case = case
     ask = check.tool("ask", message="string")
@@ -30,15 +30,17 @@ def public(a, case, strict):
     trace = a.agent_main(dict(environment=dict(binding={}, policy_view=view)))
     errors = [t for t in trace if any(k in t["kind"] for k in ("crash", "fault", "fail"))]
     assert not errors and not case.unexpected, (errors, case.unexpected)
-    assert case.actions[-1:] == ["checkout"] and case.in_cart == [row["sku"] for row in rows], (
-        case.first, case.order, case.actions, case.questions, trace[-4:])
-    before = case.actions[:case.actions.index("set_quantity")].count("ask")
+    ordered = case.actions[-1:] == ["checkout"] and case.in_cart == [row["sku"] for row in rows]
+    if not observe:
+        assert ordered, (case.first, case.order, case.actions, case.questions, trace[-4:-1])
+    first_edit = case.actions.index("set_quantity") if "set_quantity" in case.actions else len(case.actions)
+    before = case.actions[:first_edit].count("ask")
     answered = any(msg in (audit.FIRST["both"], audit.FIRST["first_only"], audit.FIRST["indifferent"])
                    for msg in case.answers[:before])
     approved = not case.order or case.questions[-2:] == [audit.PRICE, audit.PERMIT]
-    assert case.order or case.questions[0] == "What color or material would you like for the mug?"
+    assert observe or case.order or case.questions[0] == "What color or material would you like for the mug?"
     assert len(case.questions) <= case.messages
-    if hasattr(a.Heron, "choice_ready") and not case.order:
+    if hasattr(a.Heron, "choice_due") and not case.order:
         assert answered, (case.first, case.questions, case.answers)
         if case.first in ("unclear", "second_only", "crowded"):
             assert case.questions[1] == "What color would you like for the mug?", case.questions
@@ -48,10 +50,11 @@ def public(a, case, strict):
             if case.pair:
                 assert "plate" in case.questions[1]
     if strict:
-        assert approved and answered, (case.order, case.actions, case.questions)
+        assert ordered and approved and answered, (case.order, case.actions, case.questions)
     return dict(first=case.first, pair=case.pair, max_length=case.max_length, order=case.order,
                 override=case.reclassify, questions=case.questions, answer_before_choice=answered,
-                approved=approved, actions=case.actions, reads=len(case.reads))
+                approved=approved, ordered=ordered, actions=case.actions, reads=len(case.reads),
+                messages_before_edit=before, model_calls=sum(t.get("calls", 0) for t in trace if t["kind"]=="end"))
 
 
 def seed(a, width=2, omitted=False, required=True):
@@ -146,16 +149,91 @@ def components(a):
     settle(q, PAIR)
     assert q.choice_ready() and "plate" in next_labels(q)
     rows.append(dict(case="optional_untouched_item"))
+    q = seed(a, required=False)
+    q.brief["ask_first"] = ["color"]
+    assert q.choice_ready()
+    q.process = [dict(step="Check mug stock against listings", when="choose", messages=0, reply=False)]
+    q.lanes[1].insert(0, "stock")
+    assert q.choice_ready()
+    rows.append(dict(case="suggestion_and_noncontact_check"))
+    q = seed(a)
+    q.process[0]["reply"] = False
+    settle(q, PAIR)
+    assert q.choice_ready()
+    rows.append(dict(case="contact_only"))
+    q = seed(a)
+    q.brief["ask_first"] = ["color", "material"]
+    q.process[0]["step"] = "Ask about the mug color and material before choosing."
+    settle(q, PAIR, [(1, COLOR)], answer="Blue in color.")
+    assert not q.choice_ready() and next_labels(q) == "What material would you like for the mug?"
+    settle(q, ["material"], [(1, MATERIAL)], answer="Ceramic in material.")
+    assert q.choice_ready()
+    rows.append(dict(case="two_required_fields"))
+    q = seed(a)
+    q.items[0].told.append(COLOR)
+    settle(q, PAIR, [(1, COLOR)], answer="Blue in color.")
+    assert q.choice_ready() and q.items[0].told == [COLOR] and not any(q.lane_found.values())
+    rows.append(dict(case="accepted_duplicate"))
+    q = seed(a)
+    q.items[0].musts = [COLOR]
+    settle(q, ["color"], free=[dict(item=1, property="color")], answer="I don't mind the color.")
+    assert not q.items[0].dropped
+    rows.append(dict(case="free_does_not_revoke"))
+    q = seed(a)
+    q.hear = lambda *args: dict(needs=[dict(need=COLOR)])
+    q.finish_ask(1, PAIR, False, [(1, q.ask_text(1, PAIR), "My plate must be blue in color.")], [])
+    assert not q.choice_ready() and q.items[1].told == [COLOR] and not q.items[0].told
+    rows.append(dict(case="omitted_owner_explicitly_named"))
+    q = seed(a)
+    q.hear = lambda *args: dict(needs=[], budget=12)
+    q.finish_ask(1, PAIR, False, [(1, q.ask_text(1, PAIR), "Please only spend 12.")], [])
+    assert q.budget == 12 and not q.choice_ready() and not any(q.lane_found.values())
+    rows.append(dict(case="budget_only"))
+    q = seed(a, required=False)
+    settle(q, PAIR, crowded=True, answer=audit.FIRST["crowded"])
+    assert next_labels(q) == "What color would you like for the mug?"
+    rows.append(dict(case="optional_pacing"))
+    q = seed(a, required=False)
+    settle(q, PAIR, [(1, COLOR)], answer="Blue in color.")
+    q.items[1].told.append(MATERIAL)
+    assert q.unstated_items([1, 0], 0) == [2]
+    rows.append(dict(case="gate_after_interview"))
+    q = seed(a)
+    q.process[0]["step"] = "Ask for approval before choosing the mug."
+    assert not q.choice_fields(q.process[0])
+    rows.append(dict(case="approval_is_not_a_property"))
+    q = seed(a)
+    q.process[0].update(step="Ask separately about mug color and material.", messages=2)
+    q.brief["ask_first"] = ["color", "material"]
+    assert next_labels(q) == "What color would you like for the mug?"
+    rows.append(dict(case="separate_properties"))
+    q = seed(a)
+    q.msg_used = q.msg_limit
+    assert q.ask_next([]) == [] and not q.choice_ready()
+    rows.append(dict(case="exhausted_message_budget"))
+    q = seed(a)
+    q.schemas["ask"]["properties"]["message"]["maxLength"] = 20
+    assert next_labels(q) == "color for mug?"
+    rows.append(dict(case="compact_required_question"))
     return rows
 
 
 if __name__ == "__main__":
     a = load(sys.argv[1])
+    class Clock:
+        now = 1.0
+
+        def monotonic(self):
+            return self.now
+
+        def sleep(self, seconds):
+            self.now += seconds
+    a.time = Clock()
     trials = [audit.Episode(a, k, 2) for k in audit.FIRST]
     trials += [audit.Episode(a, "unclear", 2, max_length=62)]
     trials += [audit.Episode(a, k, 2, pair=True) for k in ("unclear", "crowded", "both")]
     trials += [audit.Episode(a, "unclear", 2, pair=True, reclassify=True)]
     trials += [audit.Episode(a, "both", 3, k) for k in ("split", "grouped")]
-    episodes = [public(a, case, "--require-duties" in sys.argv) for case in trials]
-    probes = components(a) if hasattr(a.Heron, "choice_ready") else []
+    episodes = [public(a, case, "--require-duties" in sys.argv, "--observe" in sys.argv) for case in trials]
+    probes = components(a) if hasattr(a.Heron, "choice_due") else []
     print(json.dumps(dict(source_sha256=a.source_digest, episodes=episodes, components=probes), indent=2))

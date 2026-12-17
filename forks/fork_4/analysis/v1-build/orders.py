@@ -104,10 +104,18 @@ class Terminal:
                                          finished=action['name'] in ('checkout', 'decline', 'end')), error=None)
 
 
+class GateShop(gate_probe.Shop):
+    def respond(self, path, body):
+        if path == '/environment/call' and body['action']['name'] == 'decline':
+            self.actions.append('decline')
+            return SimpleNamespace(data=dict(step=body['step'], finished=True, observation=dict(ok=True)), error=None)
+        return super().respond(path, body)
+
+
 def controls(a):
     out = {}
     for units in (1, 2):
-        shop = gate_probe.Shop(units)
+        shop = GateShop(units)
         q = check.setup(a, shop, 9, 1, True)
         q.finish()
         out[f'edit_{units}'] = (shop.actions.count('checkout') == int(units == 1)
