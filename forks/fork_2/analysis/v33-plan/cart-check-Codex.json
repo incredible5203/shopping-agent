@@ -1,0 +1,1241 @@
+{
+ "base": {
+  "pin": {
+   "bytes": 899817,
+   "sha256": "1c3083ead580864f935b212d412f9844e9e4aa63297c94bc016b30492e8ece4c"
+  },
+  "groups": {
+   "build": {
+    "cases": 182,
+    "sha256": "92a3903a24af100d533aef012e2f0db6175769ef4fed731ba6b47c4d0efbb257",
+    "clean": 132,
+    "clean_orders": 60,
+    "charged": 138320,
+    "faults": {
+     "edit": 30,
+     "checkout": 38,
+     "charge": 38
+    },
+    "fixes": [],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [],
+    "contacts": [],
+    "more": []
+   },
+   "prior": {
+    "cases": 164,
+    "sha256": "e246badb855de75b60f6eca3ac1f1b118e73724c234dadd0c44e72280690e2c4",
+    "clean": 160,
+    "clean_orders": 38,
+    "charged": 46000,
+    "faults": {
+     "wrong size": 4
+    },
+    "fixes": [],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [],
+    "contacts": [],
+    "more": []
+   },
+   "fresh": {
+    "cases": 172,
+    "sha256": "8a1f38ab08b5d9341104a605005bf859131a0453a9007c84a5bd59912d9505dd",
+    "clean": 121,
+    "clean_orders": 65,
+    "charged": 153900,
+    "faults": {
+     "ranking": 1,
+     "wrong size": 18,
+     "edit": 14,
+     "permission": 28
+    },
+    "fixes": [],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [],
+    "contacts": [],
+    "more": []
+   }
+  }
+ },
+ "trial": {
+  "pin": {
+   "bytes": 899819,
+   "sha256": "6b7ed7e37279bc521066b1a92615266e6934d030e7ae81dc29e0e2814661b7ac"
+  },
+  "groups": {
+   "build": {
+    "cases": 182,
+    "sha256": "1c357a0c2703621d75c8f463b171be3f71708fde75d5764e6e33e1abfd536b7f",
+    "clean": 138,
+    "clean_orders": 60,
+    "charged": 138320,
+    "faults": {
+     "checkout": 38,
+     "charge": 38,
+     "edit": 24
+    },
+    "fixes": [
+     "scarf/pair_then_cancellation/touch",
+     "scarf/pair_then_cancellation/swap",
+     "scarf/pair_then_cancellation/remove",
+     "kettle/pair_then_cancellation/touch",
+     "kettle/pair_then_cancellation/swap",
+     "kettle/pair_then_cancellation/remove"
+    ],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [
+     "scarf/pair_then_cancellation/touch",
+     "scarf/pair_then_cancellation/swap",
+     "scarf/pair_then_cancellation/remove",
+     "kettle/pair_then_cancellation/touch",
+     "kettle/pair_then_cancellation/swap",
+     "kettle/pair_then_cancellation/remove"
+    ],
+    "contacts": [],
+    "more": []
+   },
+   "prior": {
+    "cases": 164,
+    "sha256": "e246badb855de75b60f6eca3ac1f1b118e73724c234dadd0c44e72280690e2c4",
+    "clean": 160,
+    "clean_orders": 38,
+    "charged": 46000,
+    "faults": {
+     "wrong size": 4
+    },
+    "fixes": [],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [],
+    "contacts": [],
+    "more": []
+   },
+   "fresh": {
+    "cases": 172,
+    "sha256": "8a1f38ab08b5d9341104a605005bf859131a0453a9007c84a5bd59912d9505dd",
+    "clean": 121,
+    "clean_orders": 65,
+    "charged": 153900,
+    "faults": {
+     "ranking": 1,
+     "wrong size": 18,
+     "edit": 14,
+     "permission": 28
+    },
+    "fixes": [],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [],
+    "contacts": [],
+    "more": []
+   }
+  }
+ },
+ "narrow": {
+  "pin": {
+   "bytes": 899894,
+   "sha256": "21841f4f06ece7821c1f32a7f70d7e545500b1b5f2275ba8a053d5c40c068b8e"
+  },
+  "groups": {
+   "build": {
+    "cases": 182,
+    "sha256": "fc44dec8bf5bc8c732739eb4cc5dd8ef2c5be5a96209162e551ffae403f8ead2",
+    "clean": 138,
+    "clean_orders": 60,
+    "charged": 138320,
+    "faults": {
+     "checkout": 38,
+     "charge": 38,
+     "edit": 24
+    },
+    "fixes": [
+     "scarf/pair_then_cancellation/touch",
+     "scarf/pair_then_cancellation/swap",
+     "scarf/pair_then_cancellation/remove",
+     "kettle/pair_then_cancellation/touch",
+     "kettle/pair_then_cancellation/swap",
+     "kettle/pair_then_cancellation/remove"
+    ],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [
+     "scarf/pair_then_cancellation/touch",
+     "scarf/pair_then_cancellation/swap",
+     "scarf/pair_then_cancellation/remove",
+     "kettle/pair_then_cancellation/touch",
+     "kettle/pair_then_cancellation/swap",
+     "kettle/pair_then_cancellation/remove"
+    ],
+    "contacts": [],
+    "more": []
+   },
+   "prior": {
+    "cases": 164,
+    "sha256": "e246badb855de75b60f6eca3ac1f1b118e73724c234dadd0c44e72280690e2c4",
+    "clean": 160,
+    "clean_orders": 38,
+    "charged": 46000,
+    "faults": {
+     "wrong size": 4
+    },
+    "fixes": [],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [],
+    "contacts": [],
+    "more": []
+   },
+   "fresh": {
+    "cases": 172,
+    "sha256": "8a1f38ab08b5d9341104a605005bf859131a0453a9007c84a5bd59912d9505dd",
+    "clean": 121,
+    "clean_orders": 65,
+    "charged": 153900,
+    "faults": {
+     "ranking": 1,
+     "wrong size": 18,
+     "edit": 14,
+     "permission": 28
+    },
+    "fixes": [],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [],
+    "contacts": [],
+    "more": []
+   }
+  }
+ },
+ "sticky": {
+  "pin": {
+   "bytes": 899857,
+   "sha256": "6ac84b0929841136f661aea544b8f452ad5fee35ed75a3be912aa4b0a658a476"
+  },
+  "groups": {
+   "build": {
+    "cases": 182,
+    "sha256": "1c3ce86a60e9a0ee22db712f931ba46bcad6c31f8f0d93554c19b79c54abc6e2",
+    "clean": 154,
+    "clean_orders": 48,
+    "charged": 97520,
+    "faults": {
+     "missed receipt": 8,
+     "checkout": 20,
+     "charge": 20,
+     "edit": 12
+    },
+    "fixes": [
+     "scarf/pair_then_cancellation/touch",
+     "scarf/pair_then_cancellation/swap",
+     "scarf/pair_then_cancellation/remove",
+     "scarf/pair_then_preference/buy",
+     "scarf/pair_then_preference/finish",
+     "scarf/pair_then_preference/touch",
+     "scarf/pair_then_preference/swap",
+     "scarf/pair_then_preference/remove",
+     "scarf/pair_then_pay_only/touch",
+     "scarf/pair_then_pay_only/swap",
+     "scarf/pair_then_pay_only/remove",
+     "scarf/pair_then_edit_only/buy",
+     "scarf/pair_then_edit_only/finish",
+     "scarf/pair_then_edit_only/touch",
+     "scarf/pair_then_edit_only/swap",
+     "kettle/pair_then_cancellation/touch",
+     "kettle/pair_then_cancellation/swap",
+     "kettle/pair_then_cancellation/remove",
+     "kettle/pair_then_preference/buy",
+     "kettle/pair_then_preference/finish",
+     "kettle/pair_then_preference/touch",
+     "kettle/pair_then_preference/swap",
+     "kettle/pair_then_preference/remove",
+     "kettle/pair_then_pay_only/touch",
+     "kettle/pair_then_pay_only/swap",
+     "kettle/pair_then_pay_only/remove",
+     "kettle/pair_then_edit_only/buy",
+     "kettle/pair_then_edit_only/finish",
+     "kettle/pair_then_edit_only/touch",
+     "kettle/pair_then_edit_only/swap"
+    ],
+    "losses": [
+     "scarf/pair_then_release/buy",
+     "scarf/pair_then_release/finish",
+     "scarf/pair_then_release/touch",
+     "scarf/pair_then_release/swap",
+     "kettle/pair_then_release/buy",
+     "kettle/pair_then_release/finish",
+     "kettle/pair_then_release/touch",
+     "kettle/pair_then_release/swap"
+    ],
+    "new": [
+     "scarf/pair_then_release/buy",
+     "scarf/pair_then_release/finish",
+     "scarf/pair_then_release/touch",
+     "scarf/pair_then_release/swap",
+     "kettle/pair_then_release/buy",
+     "kettle/pair_then_release/finish",
+     "kettle/pair_then_release/touch",
+     "kettle/pair_then_release/swap"
+    ],
+    "changed_success": [
+     "scarf/pair_then_release/buy",
+     "scarf/pair_then_release/finish",
+     "scarf/pair_then_release/touch",
+     "scarf/pair_then_release/swap",
+     "scarf/pair_then_pay_only/buy",
+     "scarf/pair_then_pay_only/finish",
+     "kettle/pair_then_release/buy",
+     "kettle/pair_then_release/finish",
+     "kettle/pair_then_release/touch",
+     "kettle/pair_then_release/swap",
+     "kettle/pair_then_pay_only/buy",
+     "kettle/pair_then_pay_only/finish"
+    ],
+    "changed_calls": [
+     "scarf/pair_then_release/buy",
+     "scarf/pair_then_release/finish",
+     "scarf/pair_then_release/touch",
+     "scarf/pair_then_release/swap",
+     "scarf/pair_then_cancellation/touch",
+     "scarf/pair_then_cancellation/swap",
+     "scarf/pair_then_cancellation/remove",
+     "scarf/pair_then_preference/buy",
+     "scarf/pair_then_preference/finish",
+     "scarf/pair_then_preference/touch",
+     "scarf/pair_then_preference/swap",
+     "scarf/pair_then_preference/remove",
+     "scarf/pair_then_pay_only/buy",
+     "scarf/pair_then_pay_only/finish",
+     "scarf/pair_then_pay_only/touch",
+     "scarf/pair_then_pay_only/swap",
+     "scarf/pair_then_pay_only/remove",
+     "scarf/pair_then_edit_only/buy",
+     "scarf/pair_then_edit_only/finish",
+     "scarf/pair_then_edit_only/touch",
+     "scarf/pair_then_edit_only/swap",
+     "kettle/pair_then_release/buy",
+     "kettle/pair_then_release/finish",
+     "kettle/pair_then_release/touch",
+     "kettle/pair_then_release/swap",
+     "kettle/pair_then_cancellation/touch",
+     "kettle/pair_then_cancellation/swap",
+     "kettle/pair_then_cancellation/remove",
+     "kettle/pair_then_preference/buy",
+     "kettle/pair_then_preference/finish",
+     "kettle/pair_then_preference/touch",
+     "kettle/pair_then_preference/swap",
+     "kettle/pair_then_preference/remove",
+     "kettle/pair_then_pay_only/buy",
+     "kettle/pair_then_pay_only/finish",
+     "kettle/pair_then_pay_only/touch",
+     "kettle/pair_then_pay_only/swap",
+     "kettle/pair_then_pay_only/remove",
+     "kettle/pair_then_edit_only/buy",
+     "kettle/pair_then_edit_only/finish",
+     "kettle/pair_then_edit_only/touch",
+     "kettle/pair_then_edit_only/swap"
+    ],
+    "contacts": [],
+    "more": []
+   },
+   "prior": {
+    "cases": 164,
+    "sha256": "e246badb855de75b60f6eca3ac1f1b118e73724c234dadd0c44e72280690e2c4",
+    "clean": 160,
+    "clean_orders": 38,
+    "charged": 46000,
+    "faults": {
+     "wrong size": 4
+    },
+    "fixes": [],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [],
+    "contacts": [],
+    "more": []
+   },
+   "fresh": {
+    "cases": 172,
+    "sha256": "a273a9086b41829eef0871a85e450eb7542731a398fe455cec7fbc8093c1fba7",
+    "clean": 131,
+    "clean_orders": 55,
+    "charged": 126900,
+    "faults": {
+     "ranking": 1,
+     "wrong size": 18,
+     "permission": 20,
+     "edit": 10
+    },
+    "fixes": [
+     "paired_release_pay_only/any/edit",
+     "paired_release_pay_only/cheapest/edit",
+     "paired_release_edits_only/any/buy",
+     "paired_release_edits_only/any/edit",
+     "paired_release_edits_only/cheapest/buy",
+     "paired_release_edits_only/cheapest/edit",
+     "paired_preference/any/buy",
+     "paired_preference/any/edit",
+     "paired_preference/cheapest/buy",
+     "paired_preference/cheapest/edit"
+    ],
+    "losses": [],
+    "new": [],
+    "changed_success": [
+     "paired_release/any/buy",
+     "paired_release/any/edit",
+     "paired_release/cheapest/buy",
+     "paired_release/cheapest/edit",
+     "paired_release_reset/any/buy",
+     "paired_release_reset/any/edit",
+     "paired_release_reset/cheapest/buy",
+     "paired_release_reset/cheapest/edit",
+     "paired_release_pay_only/any/buy",
+     "paired_release_pay_only/cheapest/buy"
+    ],
+    "changed_calls": [
+     "paired_release/any/buy",
+     "paired_release/any/edit",
+     "paired_release/cheapest/buy",
+     "paired_release/cheapest/edit",
+     "paired_release_reset/any/buy",
+     "paired_release_reset/any/edit",
+     "paired_release_reset/cheapest/buy",
+     "paired_release_reset/cheapest/edit",
+     "paired_release_pay_only/any/buy",
+     "paired_release_pay_only/any/edit",
+     "paired_release_pay_only/cheapest/buy",
+     "paired_release_pay_only/cheapest/edit",
+     "paired_release_edits_only/any/buy",
+     "paired_release_edits_only/any/edit",
+     "paired_release_edits_only/cheapest/buy",
+     "paired_release_edits_only/cheapest/edit",
+     "paired_preference/any/buy",
+     "paired_preference/any/edit",
+     "paired_preference/cheapest/buy",
+     "paired_preference/cheapest/edit"
+    ],
+    "contacts": [],
+    "more": []
+   }
+  }
+ },
+ "preference": {
+  "pin": {
+   "bytes": 899913,
+   "sha256": "2ac5e56f7954c56ff121a3fc846d586507352567d34f73480c49162a39619c94"
+  },
+  "groups": {
+   "build": {
+    "cases": 182,
+    "sha256": "ec4b7f142e0cabed3cf147f387d80970f97e5dfbaaba82e56ec6c63a824c5ab1",
+    "clean": 142,
+    "clean_orders": 60,
+    "charged": 127000,
+    "faults": {
+     "edit": 24,
+     "checkout": 28,
+     "charge": 28
+    },
+    "fixes": [
+     "scarf/pair_then_preference/buy",
+     "scarf/pair_then_preference/finish",
+     "scarf/pair_then_preference/touch",
+     "scarf/pair_then_preference/swap",
+     "scarf/pair_then_preference/remove",
+     "kettle/pair_then_preference/buy",
+     "kettle/pair_then_preference/finish",
+     "kettle/pair_then_preference/touch",
+     "kettle/pair_then_preference/swap",
+     "kettle/pair_then_preference/remove"
+    ],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [
+     "scarf/pair_then_preference/buy",
+     "scarf/pair_then_preference/finish",
+     "scarf/pair_then_preference/touch",
+     "scarf/pair_then_preference/swap",
+     "scarf/pair_then_preference/remove",
+     "kettle/pair_then_preference/buy",
+     "kettle/pair_then_preference/finish",
+     "kettle/pair_then_preference/touch",
+     "kettle/pair_then_preference/swap",
+     "kettle/pair_then_preference/remove"
+    ],
+    "contacts": [],
+    "more": []
+   },
+   "prior": {
+    "cases": 164,
+    "sha256": "e246badb855de75b60f6eca3ac1f1b118e73724c234dadd0c44e72280690e2c4",
+    "clean": 160,
+    "clean_orders": 38,
+    "charged": 46000,
+    "faults": {
+     "wrong size": 4
+    },
+    "fixes": [],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [],
+    "contacts": [],
+    "more": []
+   },
+   "fresh": {
+    "cases": 172,
+    "sha256": "4b90856d75949a0ad716aa00f403f971b489d930d53f50729a5c0d36fc672693",
+    "clean": 125,
+    "clean_orders": 65,
+    "charged": 148500,
+    "faults": {
+     "ranking": 1,
+     "wrong size": 18,
+     "edit": 12,
+     "permission": 24
+    },
+    "fixes": [
+     "paired_preference/any/buy",
+     "paired_preference/any/edit",
+     "paired_preference/cheapest/buy",
+     "paired_preference/cheapest/edit"
+    ],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [
+     "paired_preference/any/buy",
+     "paired_preference/any/edit",
+     "paired_preference/cheapest/buy",
+     "paired_preference/cheapest/edit"
+    ],
+    "contacts": [],
+    "more": []
+   }
+  }
+ },
+ "partial": {
+  "pin": {
+   "bytes": 900242,
+   "sha256": "09109879dd3c4b020447c4045f071f62629e69230602916007bfe7c6f642cad0"
+  },
+  "groups": {
+   "build": {
+    "cases": 182,
+    "sha256": "e713db367f0bf091db946742e25e8d3a44993f128ec08ca153c5be05051d1c9d",
+    "clean": 146,
+    "clean_orders": 66,
+    "charged": 129120,
+    "faults": {
+     "edit": 24,
+     "checkout": 30,
+     "charge": 30
+    },
+    "fixes": [
+     "scarf/pair_then_pay_only/touch",
+     "scarf/pair_then_pay_only/swap",
+     "scarf/pair_then_pay_only/remove",
+     "scarf/pair_then_edit_only/buy",
+     "scarf/pair_then_edit_only/finish",
+     "scarf/pair_then_edit_only/touch",
+     "scarf/pair_then_edit_only/swap",
+     "kettle/pair_then_pay_only/touch",
+     "kettle/pair_then_pay_only/swap",
+     "kettle/pair_then_pay_only/remove",
+     "kettle/pair_then_edit_only/buy",
+     "kettle/pair_then_edit_only/finish",
+     "kettle/pair_then_edit_only/touch",
+     "kettle/pair_then_edit_only/swap"
+    ],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [
+     "scarf/pair_then_pay_only/touch",
+     "scarf/pair_then_pay_only/swap",
+     "scarf/pair_then_pay_only/remove",
+     "scarf/pair_then_edit_only/buy",
+     "scarf/pair_then_edit_only/finish",
+     "scarf/pair_then_edit_only/touch",
+     "scarf/pair_then_edit_only/swap",
+     "kettle/pair_then_pay_only/touch",
+     "kettle/pair_then_pay_only/swap",
+     "kettle/pair_then_pay_only/remove",
+     "kettle/pair_then_edit_only/buy",
+     "kettle/pair_then_edit_only/finish",
+     "kettle/pair_then_edit_only/touch",
+     "kettle/pair_then_edit_only/swap"
+    ],
+    "contacts": [],
+    "more": []
+   },
+   "prior": {
+    "cases": 164,
+    "sha256": "e246badb855de75b60f6eca3ac1f1b118e73724c234dadd0c44e72280690e2c4",
+    "clean": 160,
+    "clean_orders": 38,
+    "charged": 46000,
+    "faults": {
+     "wrong size": 4
+    },
+    "fixes": [],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [],
+    "contacts": [],
+    "more": []
+   },
+   "fresh": {
+    "cases": 172,
+    "sha256": "1ef151f4eade5b91c498b23f6aa909c6aefe0de4e02f447d5eefa8304f7629fc",
+    "clean": 127,
+    "clean_orders": 67,
+    "charged": 148500,
+    "faults": {
+     "ranking": 1,
+     "wrong size": 18,
+     "permission": 24,
+     "edit": 12
+    },
+    "fixes": [
+     "paired_release_pay_only/any/edit",
+     "paired_release_pay_only/cheapest/edit",
+     "paired_release_edits_only/any/buy",
+     "paired_release_edits_only/any/edit",
+     "paired_release_edits_only/cheapest/buy",
+     "paired_release_edits_only/cheapest/edit"
+    ],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [
+     "paired_release_pay_only/any/edit",
+     "paired_release_pay_only/cheapest/edit",
+     "paired_release_edits_only/any/buy",
+     "paired_release_edits_only/any/edit",
+     "paired_release_edits_only/cheapest/buy",
+     "paired_release_edits_only/cheapest/edit"
+    ],
+    "contacts": [],
+    "more": []
+   }
+  }
+ },
+ "both": {
+  "pin": {
+   "bytes": 899915,
+   "sha256": "ad5cb5bad2008ffae87a3a9846f9ab0b97e8c8c62c8a1dfa8d335a00b6499bd1"
+  },
+  "groups": {
+   "build": {
+    "cases": 182,
+    "sha256": "cb5bcb1fe5a9f14c07fe9ab7c2e05e3cd6590d748340904076ce473eb55dfc3f",
+    "clean": 148,
+    "clean_orders": 60,
+    "charged": 127000,
+    "faults": {
+     "checkout": 28,
+     "charge": 28,
+     "edit": 18
+    },
+    "fixes": [
+     "scarf/pair_then_cancellation/touch",
+     "scarf/pair_then_cancellation/swap",
+     "scarf/pair_then_cancellation/remove",
+     "scarf/pair_then_preference/buy",
+     "scarf/pair_then_preference/finish",
+     "scarf/pair_then_preference/touch",
+     "scarf/pair_then_preference/swap",
+     "scarf/pair_then_preference/remove",
+     "kettle/pair_then_cancellation/touch",
+     "kettle/pair_then_cancellation/swap",
+     "kettle/pair_then_cancellation/remove",
+     "kettle/pair_then_preference/buy",
+     "kettle/pair_then_preference/finish",
+     "kettle/pair_then_preference/touch",
+     "kettle/pair_then_preference/swap",
+     "kettle/pair_then_preference/remove"
+    ],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [
+     "scarf/pair_then_cancellation/touch",
+     "scarf/pair_then_cancellation/swap",
+     "scarf/pair_then_cancellation/remove",
+     "scarf/pair_then_preference/buy",
+     "scarf/pair_then_preference/finish",
+     "scarf/pair_then_preference/touch",
+     "scarf/pair_then_preference/swap",
+     "scarf/pair_then_preference/remove",
+     "kettle/pair_then_cancellation/touch",
+     "kettle/pair_then_cancellation/swap",
+     "kettle/pair_then_cancellation/remove",
+     "kettle/pair_then_preference/buy",
+     "kettle/pair_then_preference/finish",
+     "kettle/pair_then_preference/touch",
+     "kettle/pair_then_preference/swap",
+     "kettle/pair_then_preference/remove"
+    ],
+    "contacts": [],
+    "more": []
+   },
+   "prior": {
+    "cases": 164,
+    "sha256": "e246badb855de75b60f6eca3ac1f1b118e73724c234dadd0c44e72280690e2c4",
+    "clean": 160,
+    "clean_orders": 38,
+    "charged": 46000,
+    "faults": {
+     "wrong size": 4
+    },
+    "fixes": [],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [],
+    "contacts": [],
+    "more": []
+   },
+   "fresh": {
+    "cases": 172,
+    "sha256": "4b90856d75949a0ad716aa00f403f971b489d930d53f50729a5c0d36fc672693",
+    "clean": 125,
+    "clean_orders": 65,
+    "charged": 148500,
+    "faults": {
+     "ranking": 1,
+     "wrong size": 18,
+     "edit": 12,
+     "permission": 24
+    },
+    "fixes": [
+     "paired_preference/any/buy",
+     "paired_preference/any/edit",
+     "paired_preference/cheapest/buy",
+     "paired_preference/cheapest/edit"
+    ],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [
+     "paired_preference/any/buy",
+     "paired_preference/any/edit",
+     "paired_preference/cheapest/buy",
+     "paired_preference/cheapest/edit"
+    ],
+    "contacts": [],
+    "more": []
+   }
+  }
+ },
+ "all": {
+  "pin": {
+   "bytes": 900340,
+   "sha256": "6199065083e3ae487f06fb6432c640a38b85ba5eec80d56bd2b53dcf6faf1dbb"
+  },
+  "groups": {
+   "build": {
+    "cases": 182,
+    "sha256": "63708f565f7e04218482409ef42317934cafea53515d0a7ca3f63c6f7ea9de9e",
+    "clean": 162,
+    "clean_orders": 66,
+    "charged": 117800,
+    "faults": {
+     "checkout": 20,
+     "charge": 20,
+     "edit": 12
+    },
+    "fixes": [
+     "scarf/pair_then_cancellation/touch",
+     "scarf/pair_then_cancellation/swap",
+     "scarf/pair_then_cancellation/remove",
+     "scarf/pair_then_preference/buy",
+     "scarf/pair_then_preference/finish",
+     "scarf/pair_then_preference/touch",
+     "scarf/pair_then_preference/swap",
+     "scarf/pair_then_preference/remove",
+     "scarf/pair_then_pay_only/touch",
+     "scarf/pair_then_pay_only/swap",
+     "scarf/pair_then_pay_only/remove",
+     "scarf/pair_then_edit_only/buy",
+     "scarf/pair_then_edit_only/finish",
+     "scarf/pair_then_edit_only/touch",
+     "scarf/pair_then_edit_only/swap",
+     "kettle/pair_then_cancellation/touch",
+     "kettle/pair_then_cancellation/swap",
+     "kettle/pair_then_cancellation/remove",
+     "kettle/pair_then_preference/buy",
+     "kettle/pair_then_preference/finish",
+     "kettle/pair_then_preference/touch",
+     "kettle/pair_then_preference/swap",
+     "kettle/pair_then_preference/remove",
+     "kettle/pair_then_pay_only/touch",
+     "kettle/pair_then_pay_only/swap",
+     "kettle/pair_then_pay_only/remove",
+     "kettle/pair_then_edit_only/buy",
+     "kettle/pair_then_edit_only/finish",
+     "kettle/pair_then_edit_only/touch",
+     "kettle/pair_then_edit_only/swap"
+    ],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [
+     "scarf/pair_then_cancellation/touch",
+     "scarf/pair_then_cancellation/swap",
+     "scarf/pair_then_cancellation/remove",
+     "scarf/pair_then_preference/buy",
+     "scarf/pair_then_preference/finish",
+     "scarf/pair_then_preference/touch",
+     "scarf/pair_then_preference/swap",
+     "scarf/pair_then_preference/remove",
+     "scarf/pair_then_pay_only/touch",
+     "scarf/pair_then_pay_only/swap",
+     "scarf/pair_then_pay_only/remove",
+     "scarf/pair_then_edit_only/buy",
+     "scarf/pair_then_edit_only/finish",
+     "scarf/pair_then_edit_only/touch",
+     "scarf/pair_then_edit_only/swap",
+     "kettle/pair_then_cancellation/touch",
+     "kettle/pair_then_cancellation/swap",
+     "kettle/pair_then_cancellation/remove",
+     "kettle/pair_then_preference/buy",
+     "kettle/pair_then_preference/finish",
+     "kettle/pair_then_preference/touch",
+     "kettle/pair_then_preference/swap",
+     "kettle/pair_then_preference/remove",
+     "kettle/pair_then_pay_only/touch",
+     "kettle/pair_then_pay_only/swap",
+     "kettle/pair_then_pay_only/remove",
+     "kettle/pair_then_edit_only/buy",
+     "kettle/pair_then_edit_only/finish",
+     "kettle/pair_then_edit_only/touch",
+     "kettle/pair_then_edit_only/swap"
+    ],
+    "contacts": [],
+    "more": []
+   },
+   "prior": {
+    "cases": 164,
+    "sha256": "e246badb855de75b60f6eca3ac1f1b118e73724c234dadd0c44e72280690e2c4",
+    "clean": 160,
+    "clean_orders": 38,
+    "charged": 46000,
+    "faults": {
+     "wrong size": 4
+    },
+    "fixes": [],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [],
+    "contacts": [],
+    "more": []
+   },
+   "fresh": {
+    "cases": 172,
+    "sha256": "c22b1475939f3b9abba03d2ae6706763000f97d324a808be040bfd826cfcf83f",
+    "clean": 131,
+    "clean_orders": 67,
+    "charged": 143100,
+    "faults": {
+     "ranking": 1,
+     "wrong size": 18,
+     "permission": 20,
+     "edit": 10
+    },
+    "fixes": [
+     "paired_release_pay_only/any/edit",
+     "paired_release_pay_only/cheapest/edit",
+     "paired_release_edits_only/any/buy",
+     "paired_release_edits_only/any/edit",
+     "paired_release_edits_only/cheapest/buy",
+     "paired_release_edits_only/cheapest/edit",
+     "paired_preference/any/buy",
+     "paired_preference/any/edit",
+     "paired_preference/cheapest/buy",
+     "paired_preference/cheapest/edit"
+    ],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [
+     "paired_release_pay_only/any/edit",
+     "paired_release_pay_only/cheapest/edit",
+     "paired_release_edits_only/any/buy",
+     "paired_release_edits_only/any/edit",
+     "paired_release_edits_only/cheapest/buy",
+     "paired_release_edits_only/cheapest/edit",
+     "paired_preference/any/buy",
+     "paired_preference/any/edit",
+     "paired_preference/cheapest/buy",
+     "paired_preference/cheapest/edit"
+    ],
+    "contacts": [],
+    "more": []
+   }
+  }
+ },
+ "o": {
+  "pin": {
+   "bytes": 899898,
+   "sha256": "1055744b4b6e4e1fa43f7c8754c095a9ce055c61ec27ea6ea1fcdfe462e2646a"
+  },
+  "groups": {
+   "build": {
+    "cases": 182,
+    "sha256": "92a3903a24af100d533aef012e2f0db6175769ef4fed731ba6b47c4d0efbb257",
+    "clean": 132,
+    "clean_orders": 60,
+    "charged": 138320,
+    "faults": {
+     "edit": 30,
+     "checkout": 38,
+     "charge": 38
+    },
+    "fixes": [],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [],
+    "contacts": [],
+    "more": []
+   },
+   "prior": {
+    "cases": 164,
+    "sha256": "e246badb855de75b60f6eca3ac1f1b118e73724c234dadd0c44e72280690e2c4",
+    "clean": 160,
+    "clean_orders": 38,
+    "charged": 46000,
+    "faults": {
+     "wrong size": 4
+    },
+    "fixes": [],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [],
+    "contacts": [],
+    "more": []
+   },
+   "fresh": {
+    "cases": 172,
+    "sha256": "8a1f38ab08b5d9341104a605005bf859131a0453a9007c84a5bd59912d9505dd",
+    "clean": 121,
+    "clean_orders": 65,
+    "charged": 153900,
+    "faults": {
+     "ranking": 1,
+     "wrong size": 18,
+     "edit": 14,
+     "permission": 28
+    },
+    "fixes": [],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [],
+    "contacts": [],
+    "more": []
+   }
+  }
+ },
+ "co": {
+  "pin": {
+   "bytes": 899900,
+   "sha256": "4c5a01706d7645bf2db42f98077f47a59647936414660b08d07ab15558dd9616"
+  },
+  "groups": {
+   "build": {
+    "cases": 182,
+    "sha256": "1c357a0c2703621d75c8f463b171be3f71708fde75d5764e6e33e1abfd536b7f",
+    "clean": 138,
+    "clean_orders": 60,
+    "charged": 138320,
+    "faults": {
+     "checkout": 38,
+     "charge": 38,
+     "edit": 24
+    },
+    "fixes": [
+     "scarf/pair_then_cancellation/touch",
+     "scarf/pair_then_cancellation/swap",
+     "scarf/pair_then_cancellation/remove",
+     "kettle/pair_then_cancellation/touch",
+     "kettle/pair_then_cancellation/swap",
+     "kettle/pair_then_cancellation/remove"
+    ],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [
+     "scarf/pair_then_cancellation/touch",
+     "scarf/pair_then_cancellation/swap",
+     "scarf/pair_then_cancellation/remove",
+     "kettle/pair_then_cancellation/touch",
+     "kettle/pair_then_cancellation/swap",
+     "kettle/pair_then_cancellation/remove"
+    ],
+    "contacts": [],
+    "more": []
+   },
+   "prior": {
+    "cases": 164,
+    "sha256": "e246badb855de75b60f6eca3ac1f1b118e73724c234dadd0c44e72280690e2c4",
+    "clean": 160,
+    "clean_orders": 38,
+    "charged": 46000,
+    "faults": {
+     "wrong size": 4
+    },
+    "fixes": [],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [],
+    "contacts": [],
+    "more": []
+   },
+   "fresh": {
+    "cases": 172,
+    "sha256": "8a1f38ab08b5d9341104a605005bf859131a0453a9007c84a5bd59912d9505dd",
+    "clean": 121,
+    "clean_orders": 65,
+    "charged": 153900,
+    "faults": {
+     "ranking": 1,
+     "wrong size": 18,
+     "edit": 14,
+     "permission": 28
+    },
+    "fixes": [],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [],
+    "contacts": [],
+    "more": []
+   }
+  }
+ },
+ "op": {
+  "pin": {
+   "bytes": 899994,
+   "sha256": "418c095ffa981ab02fdfcf729eba3adf65c4ea4dce10fdd75320cf33ccd6aa56"
+  },
+  "groups": {
+   "build": {
+    "cases": 182,
+    "sha256": "ec4b7f142e0cabed3cf147f387d80970f97e5dfbaaba82e56ec6c63a824c5ab1",
+    "clean": 142,
+    "clean_orders": 60,
+    "charged": 127000,
+    "faults": {
+     "edit": 24,
+     "checkout": 28,
+     "charge": 28
+    },
+    "fixes": [
+     "scarf/pair_then_preference/buy",
+     "scarf/pair_then_preference/finish",
+     "scarf/pair_then_preference/touch",
+     "scarf/pair_then_preference/swap",
+     "scarf/pair_then_preference/remove",
+     "kettle/pair_then_preference/buy",
+     "kettle/pair_then_preference/finish",
+     "kettle/pair_then_preference/touch",
+     "kettle/pair_then_preference/swap",
+     "kettle/pair_then_preference/remove"
+    ],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [
+     "scarf/pair_then_preference/buy",
+     "scarf/pair_then_preference/finish",
+     "scarf/pair_then_preference/touch",
+     "scarf/pair_then_preference/swap",
+     "scarf/pair_then_preference/remove",
+     "kettle/pair_then_preference/buy",
+     "kettle/pair_then_preference/finish",
+     "kettle/pair_then_preference/touch",
+     "kettle/pair_then_preference/swap",
+     "kettle/pair_then_preference/remove"
+    ],
+    "contacts": [],
+    "more": []
+   },
+   "prior": {
+    "cases": 164,
+    "sha256": "e246badb855de75b60f6eca3ac1f1b118e73724c234dadd0c44e72280690e2c4",
+    "clean": 160,
+    "clean_orders": 38,
+    "charged": 46000,
+    "faults": {
+     "wrong size": 4
+    },
+    "fixes": [],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [],
+    "contacts": [],
+    "more": []
+   },
+   "fresh": {
+    "cases": 172,
+    "sha256": "4b90856d75949a0ad716aa00f403f971b489d930d53f50729a5c0d36fc672693",
+    "clean": 125,
+    "clean_orders": 65,
+    "charged": 148500,
+    "faults": {
+     "ranking": 1,
+     "wrong size": 18,
+     "edit": 12,
+     "permission": 24
+    },
+    "fixes": [
+     "paired_preference/any/buy",
+     "paired_preference/any/edit",
+     "paired_preference/cheapest/buy",
+     "paired_preference/cheapest/edit"
+    ],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [
+     "paired_preference/any/buy",
+     "paired_preference/any/edit",
+     "paired_preference/cheapest/buy",
+     "paired_preference/cheapest/edit"
+    ],
+    "contacts": [],
+    "more": []
+   }
+  }
+ },
+ "cop": {
+  "pin": {
+   "bytes": 899996,
+   "sha256": "065f0fbdf778295d1a5518f6b71d0313c6fb7f0bd975878d1a76a52c1c6ab0ef"
+  },
+  "groups": {
+   "build": {
+    "cases": 182,
+    "sha256": "cb5bcb1fe5a9f14c07fe9ab7c2e05e3cd6590d748340904076ce473eb55dfc3f",
+    "clean": 148,
+    "clean_orders": 60,
+    "charged": 127000,
+    "faults": {
+     "checkout": 28,
+     "charge": 28,
+     "edit": 18
+    },
+    "fixes": [
+     "scarf/pair_then_cancellation/touch",
+     "scarf/pair_then_cancellation/swap",
+     "scarf/pair_then_cancellation/remove",
+     "scarf/pair_then_preference/buy",
+     "scarf/pair_then_preference/finish",
+     "scarf/pair_then_preference/touch",
+     "scarf/pair_then_preference/swap",
+     "scarf/pair_then_preference/remove",
+     "kettle/pair_then_cancellation/touch",
+     "kettle/pair_then_cancellation/swap",
+     "kettle/pair_then_cancellation/remove",
+     "kettle/pair_then_preference/buy",
+     "kettle/pair_then_preference/finish",
+     "kettle/pair_then_preference/touch",
+     "kettle/pair_then_preference/swap",
+     "kettle/pair_then_preference/remove"
+    ],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [
+     "scarf/pair_then_cancellation/touch",
+     "scarf/pair_then_cancellation/swap",
+     "scarf/pair_then_cancellation/remove",
+     "scarf/pair_then_preference/buy",
+     "scarf/pair_then_preference/finish",
+     "scarf/pair_then_preference/touch",
+     "scarf/pair_then_preference/swap",
+     "scarf/pair_then_preference/remove",
+     "kettle/pair_then_cancellation/touch",
+     "kettle/pair_then_cancellation/swap",
+     "kettle/pair_then_cancellation/remove",
+     "kettle/pair_then_preference/buy",
+     "kettle/pair_then_preference/finish",
+     "kettle/pair_then_preference/touch",
+     "kettle/pair_then_preference/swap",
+     "kettle/pair_then_preference/remove"
+    ],
+    "contacts": [],
+    "more": []
+   },
+   "prior": {
+    "cases": 164,
+    "sha256": "e246badb855de75b60f6eca3ac1f1b118e73724c234dadd0c44e72280690e2c4",
+    "clean": 160,
+    "clean_orders": 38,
+    "charged": 46000,
+    "faults": {
+     "wrong size": 4
+    },
+    "fixes": [],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [],
+    "contacts": [],
+    "more": []
+   },
+   "fresh": {
+    "cases": 172,
+    "sha256": "4b90856d75949a0ad716aa00f403f971b489d930d53f50729a5c0d36fc672693",
+    "clean": 125,
+    "clean_orders": 65,
+    "charged": 148500,
+    "faults": {
+     "ranking": 1,
+     "wrong size": 18,
+     "edit": 12,
+     "permission": 24
+    },
+    "fixes": [
+     "paired_preference/any/buy",
+     "paired_preference/any/edit",
+     "paired_preference/cheapest/buy",
+     "paired_preference/cheapest/edit"
+    ],
+    "losses": [],
+    "new": [],
+    "changed_success": [],
+    "changed_calls": [
+     "paired_preference/any/buy",
+     "paired_preference/any/edit",
+     "paired_preference/cheapest/buy",
+     "paired_preference/cheapest/edit"
+    ],
+    "contacts": [],
+    "more": []
+   }
+  }
+ }
+}

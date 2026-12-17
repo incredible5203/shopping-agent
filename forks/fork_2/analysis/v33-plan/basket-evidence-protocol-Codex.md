@@ -1,0 +1,11 @@
+# Last-decision evidence diagnostic
+
+December 17, 2026. Recorded after the responsive shop run and before the additional evidence probes. Use the same frozen v32 and historical archive pins as the [contact protocol](basket-protocol-Codex.md). Preserve its rejection conditions.
+
+Separate absent evidence from affordability and choice failure on the 12 uncredited historical declines. Check all five credited declines and five fully credited baskets as controls. Inspect the final store action and actual fallback entries. On copies only, account for each named listing by its first rejection under `proven_candidates`, including unknown details, missing price, availability, item caps, total limits and failing active fields. Match the count and names surviving these filters against the original helper. Record every owner including those after the first empty pool. Inspect outstanding choices, pending refresh and remaining actions. Keep the original result, stop at the first discrepancy and explicitly state any effects of observation.
+
+These probe counts can identify why an available candidate failed the existing local proof. They cannot establish that the store had no suitable listing or that forcing a purchase was justified. The presence of an empty pool on successful paths would veto a universal strict-proof requirement. Never reduce proof or force a write based on this panel. Test active requirement changes and ranking separately.
+
+## Field and value isolation
+
+The frozen replay found empty strict candidate pools on three of five credited basket purchases. Before applying any field experiments, separate a missing key from a different value. On fresh local shoes, spread and shirt records vary only the feature name or only the wording of its value, then both. Compare exact property pairs, inferred bindings, strict proof and the final candidate pool. Include contradictory and unrelated attributes, such as a carrying case closure and a lining material. A naive same-value-anywhere control must accept a wrong property. These are isolated evidence probes with no checkout. Do not copy any catalogue-specific mapping into the agent or draw a purchase inference from proof alone.

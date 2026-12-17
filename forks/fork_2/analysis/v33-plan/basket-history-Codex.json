@@ -1,0 +1,2798 @@
+{
+ "pins": {
+  "base": {
+   "bytes": 899817,
+   "sha256": "1c3083ead580864f935b212d412f9844e9e4aa63297c94bc016b30492e8ece4c"
+  },
+  "layout": {
+   "bytes": 899417,
+   "sha256": "c47009790aa0e8d1994b2fffb210cbebb1cb21cb9e3cfcd68ec8a1f1c8371bf9"
+  },
+  "owner": {
+   "bytes": 899741,
+   "sha256": "843666bd33808ee919f7db3f96590c19ad67b789e8239751e99ea1f1ecaab6e4"
+  },
+  "field": {
+   "bytes": 899704,
+   "sha256": "f7c66567a92153f3579211a7c66b83e66d342aca8fdfa03d53b2d7709bf0d5ce"
+  },
+  "both": {
+   "bytes": 899854,
+   "sha256": "5f38bcaf92efb00f28dc34b5d8e64ef8a09667ad036ea64e073f12bc9a385de4"
+  }
+ },
+ "totals": {
+  "actions": 1220,
+  "requests": 288
+ },
+ "matched": {
+  "layout": 14,
+  "owner": 14,
+  "field": 9,
+  "both": 9
+ },
+ "plans": 12,
+ "eligible": 11,
+ "episodes": [
+  {
+   "cell": "K6",
+   "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+   "result": "incomplete",
+   "cents": 7242,
+   "contacts": [
+    {
+     "at": 45,
+     "owner": 3,
+     "properties": [
+      "seats",
+      "style"
+     ],
+     "new": [],
+     "crowded": true,
+     "follow": [
+      [
+       3,
+       [
+        "seats"
+       ],
+       false
+      ]
+     ],
+     "mode": "single",
+     "task": "t-20fcb00ff0",
+     "kind": "pacing"
+    },
+    {
+     "at": 46,
+     "owner": 3,
+     "properties": [
+      "seats"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "single",
+     "task": "t-20fcb00ff0",
+     "kind": "recorded"
+    },
+    {
+     "at": 47,
+     "owner": 4,
+     "properties": [
+      "color"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "single",
+     "task": "t-275498f5da",
+     "kind": "recorded"
+    }
+   ],
+   "first_edit": 48,
+   "positions": [
+    {
+     "task": "t-0040fbe66b",
+     "grade": "needs_not_found",
+     "contacts": [],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-108fbf1075",
+     "grade": "needs_not_found",
+     "contacts": [],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-20fcb00ff0",
+     "grade": "needs_not_found",
+     "contacts": [
+      45,
+      46
+     ],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-275498f5da",
+     "grade": "correct",
+     "contacts": [
+      47
+     ],
+     "proof": false,
+     "learned": []
+    },
+    {
+     "task": "t-2f74bb051d",
+     "grade": "correct",
+     "contacts": [],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-32cbbe307e",
+     "grade": "correct",
+     "contacts": [],
+     "proof": true,
+     "learned": []
+    }
+   ],
+   "variants": {
+    "layout": {
+     "exact": true,
+     "matched": 10,
+     "prefix": 97
+    },
+    "owner": {
+     "exact": true,
+     "matched": 10,
+     "prefix": 97
+    },
+    "field": {
+     "exact": true,
+     "matched": 10,
+     "prefix": 97
+    },
+    "both": {
+     "exact": true,
+     "matched": 10,
+     "prefix": 97
+    }
+   },
+   "observer_differences": [],
+   "control": {
+    "actions": 97,
+    "requests": 10,
+    "spend_usd": 0.012176
+   },
+   "plans": [
+    {
+     "at": 44,
+     "free": 3,
+     "process": false,
+     "owners": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "eligible": true,
+     "lanes": [
+      {
+       "owner": 1,
+       "product": "router",
+       "first": [
+        "max upload speed",
+        "power consumption",
+        "plug type"
+       ],
+       "varied": [
+        "max upload speed",
+        "power consumption",
+        "plug type"
+       ],
+       "count": 16
+      },
+      {
+       "owner": 2,
+       "product": "cola",
+       "first": [
+        "packaging type",
+        "pack type",
+        "organic"
+       ],
+       "varied": [
+        "packaging type",
+        "pack type",
+        "organic"
+       ],
+       "count": 13
+      },
+      {
+       "owner": 3,
+       "product": "dining room set",
+       "first": [
+        "seats",
+        "style",
+        "material"
+       ],
+       "varied": [
+        "seats",
+        "style",
+        "material"
+       ],
+       "count": 12
+      },
+      {
+       "owner": 4,
+       "product": "prescription glasses",
+       "first": [
+        "color",
+        "shape",
+        "power lenses"
+       ],
+       "varied": [
+        "color",
+        "shape",
+        "power lenses"
+       ],
+       "count": 9
+      },
+      {
+       "owner": 5,
+       "product": "men's sneakers",
+       "first": [
+        "lifestyle",
+        "material",
+        "closure"
+       ],
+       "varied": [
+        "lifestyle",
+        "material",
+        "closure"
+       ],
+       "count": 9
+      },
+      {
+       "owner": 6,
+       "product": "sweatshirt or hoodie",
+       "first": [
+        "fit",
+        "sleeve length",
+        "color"
+       ],
+       "varied": [
+        "fit",
+        "sleeve length",
+        "color"
+       ],
+       "count": 17
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cell": "K6",
+   "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+   "result": "incomplete",
+   "cents": 1070,
+   "contacts": [
+    {
+     "at": 31,
+     "owner": 2,
+     "properties": [
+      "size",
+      "pants length"
+     ],
+     "new": [],
+     "crowded": true,
+     "follow": [
+      [
+       2,
+       [
+        "size"
+       ],
+       false
+      ]
+     ],
+     "mode": "single",
+     "task": "t-3553587b35",
+     "kind": "pacing"
+    },
+    {
+     "at": 32,
+     "owner": 2,
+     "properties": [
+      "size"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "single",
+     "task": "t-3553587b35",
+     "kind": "recorded"
+    },
+    {
+     "at": 33,
+     "owner": 4,
+     "properties": [
+      "pattern"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "single",
+     "task": "t-4818b794cc",
+     "kind": "recorded"
+    }
+   ],
+   "first_edit": 34,
+   "positions": [
+    {
+     "task": "t-3254025544",
+     "grade": "request_not_met",
+     "contacts": [],
+     "proof": false,
+     "learned": []
+    },
+    {
+     "task": "t-3553587b35",
+     "grade": "correct",
+     "contacts": [
+      31,
+      32
+     ],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-38edeb49f9",
+     "grade": "correct",
+     "contacts": [],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-4818b794cc",
+     "grade": "correct",
+     "contacts": [
+      33
+     ],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-4c419a2ae3",
+     "grade": "needs_not_found",
+     "contacts": [],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-52bddabbe7",
+     "grade": "correct",
+     "contacts": [],
+     "proof": true,
+     "learned": []
+    }
+   ],
+   "variants": {
+    "layout": {
+     "exact": true,
+     "matched": 16,
+     "prefix": 117
+    },
+    "owner": {
+     "exact": true,
+     "matched": 16,
+     "prefix": 117
+    },
+    "field": {
+     "exact": true,
+     "matched": 16,
+     "prefix": 117
+    },
+    "both": {
+     "exact": true,
+     "matched": 16,
+     "prefix": 117
+    }
+   },
+   "observer_differences": [],
+   "control": {
+    "actions": 117,
+    "requests": 16,
+    "spend_usd": 0.01908
+   },
+   "plans": [
+    {
+     "at": 30,
+     "free": 3,
+     "process": false,
+     "owners": [
+      2,
+      4,
+      5
+     ],
+     "eligible": true,
+     "lanes": [
+      {
+       "owner": 1,
+       "product": "cola",
+       "first": [
+        "flavor",
+        "series",
+        "packaging type"
+       ],
+       "varied": [
+        "flavor",
+        "series",
+        "packaging type"
+       ],
+       "count": 10
+      },
+      {
+       "owner": 2,
+       "product": "maternity bottoms",
+       "first": [
+        "size",
+        "pants length",
+        "bottoms types"
+       ],
+       "varied": [
+        "size",
+        "pants length",
+        "bottoms types"
+       ],
+       "count": 11
+      },
+      {
+       "owner": 3,
+       "product": "dining room set",
+       "first": [
+        "style",
+        "shape",
+        "size"
+       ],
+       "varied": [
+        "style",
+        "shape",
+        "size"
+       ],
+       "count": 10
+      },
+      {
+       "owner": 4,
+       "product": "dress",
+       "first": [
+        "pattern",
+        "sleeve length",
+        "material"
+       ],
+       "varied": [
+        "pattern",
+        "material",
+        "dress length"
+       ],
+       "count": 9
+      },
+      {
+       "owner": 5,
+       "product": "shirt",
+       "first": [
+        "style",
+        "pattern",
+        "sleeves"
+       ],
+       "varied": [
+        "style",
+        "pattern",
+        "sleeves"
+       ],
+       "count": 17
+      },
+      {
+       "owner": 6,
+       "product": "smart TV",
+       "first": [
+        "display type",
+        "resolution",
+        "smart tv os"
+       ],
+       "varied": [
+        "display type",
+        "resolution",
+        "smart tv os"
+       ],
+       "count": 13
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cell": "K6",
+   "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+   "result": "declined",
+   "cents": null,
+   "contacts": [],
+   "first_edit": 28,
+   "positions": [
+    {
+     "task": "t-56b3551396",
+     "grade": "decline",
+     "contacts": [],
+     "proof": null,
+     "learned": null
+    },
+    {
+     "task": "t-58da11237f",
+     "grade": "decline",
+     "contacts": [],
+     "proof": null,
+     "learned": null
+    },
+    {
+     "task": "t-6d9462687c",
+     "grade": "decline",
+     "contacts": [],
+     "proof": null,
+     "learned": null
+    },
+    {
+     "task": "t-6fd2a792df",
+     "grade": "decline",
+     "contacts": [],
+     "proof": null,
+     "learned": null
+    },
+    {
+     "task": "t-9bcd8e8a37",
+     "grade": "decline",
+     "contacts": [],
+     "proof": null,
+     "learned": null
+    },
+    {
+     "task": "t-9dd842ad5e",
+     "grade": "decline",
+     "contacts": [],
+     "proof": null,
+     "learned": null
+    }
+   ],
+   "variants": {
+    "layout": {
+     "exact": true,
+     "matched": 34,
+     "prefix": 63
+    },
+    "owner": {
+     "exact": true,
+     "matched": 34,
+     "prefix": 63
+    },
+    "field": {
+     "exact": true,
+     "matched": 34,
+     "prefix": 63
+    },
+    "both": {
+     "exact": true,
+     "matched": 34,
+     "prefix": 63
+    }
+   },
+   "observer_differences": [
+    "events"
+   ],
+   "control": {
+    "actions": 63,
+    "requests": 34,
+    "spend_usd": 0.04024
+   },
+   "plans": []
+  },
+  {
+   "cell": "K6",
+   "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+   "result": "correct",
+   "cents": 8259,
+   "contacts": [
+    {
+     "at": 31,
+     "owner": 3,
+     "properties": [
+      "occasion",
+      "pattern"
+     ],
+     "new": [],
+     "crowded": true,
+     "follow": [
+      [
+       3,
+       [
+        "occasion"
+       ],
+       false
+      ]
+     ],
+     "mode": "single",
+     "task": "t-cfa0144fb0",
+     "kind": "pacing"
+    },
+    {
+     "at": 32,
+     "owner": 3,
+     "properties": [
+      "occasion"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "single",
+     "task": "t-cfa0144fb0",
+     "kind": "recorded"
+    },
+    {
+     "at": 33,
+     "owner": 5,
+     "properties": [
+      "pattern"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "single",
+     "task": "t-e0ee1dc390",
+     "kind": "recorded"
+    }
+   ],
+   "first_edit": 36,
+   "positions": [
+    {
+     "task": "t-a38af7fbd2",
+     "grade": "correct",
+     "contacts": [],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-a9bf915ffc",
+     "grade": "correct",
+     "contacts": [],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-cfa0144fb0",
+     "grade": "correct",
+     "contacts": [
+      31,
+      32
+     ],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-dea5de2a48",
+     "grade": "correct",
+     "contacts": [],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-e0ee1dc390",
+     "grade": "correct",
+     "contacts": [
+      33
+     ],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-fa3dff6e42",
+     "grade": "correct",
+     "contacts": [],
+     "proof": false,
+     "learned": []
+    }
+   ],
+   "variants": {
+    "layout": {
+     "exact": true,
+     "matched": 28,
+     "prefix": 84
+    },
+    "owner": {
+     "exact": true,
+     "matched": 28,
+     "prefix": 84
+    },
+    "field": {
+     "exact": true,
+     "matched": 28,
+     "prefix": 84
+    },
+    "both": {
+     "exact": true,
+     "matched": 28,
+     "prefix": 84
+    }
+   },
+   "observer_differences": [],
+   "control": {
+    "actions": 84,
+    "requests": 28,
+    "spend_usd": 0.035054
+   },
+   "plans": [
+    {
+     "at": 30,
+     "free": 3,
+     "process": false,
+     "owners": [
+      3,
+      5,
+      6
+     ],
+     "eligible": true,
+     "lanes": [
+      {
+       "owner": 1,
+       "product": "sweater or cardigan",
+       "first": [
+        "pattern",
+        "material",
+        "sleeve type"
+       ],
+       "varied": [
+        "pattern",
+        "material",
+        "sleeve type"
+       ],
+       "count": 17
+      },
+      {
+       "owner": 2,
+       "product": "sweatshirt or hoodie",
+       "first": [
+        "fit",
+        "color",
+        "fabric"
+       ],
+       "varied": [
+        "fit",
+        "color",
+        "fabric"
+       ],
+       "count": 16
+      },
+      {
+       "owner": 3,
+       "product": "mary janes",
+       "first": [
+        "occasion",
+        "pattern",
+        "toe shape"
+       ],
+       "varied": [
+        "occasion",
+        "pattern",
+        "toe shape"
+       ],
+       "count": 14
+      },
+      {
+       "owner": 4,
+       "product": "jam or marmalade",
+       "first": [
+        "flavor",
+        "dietary needs",
+        "packaging type"
+       ],
+       "varied": [
+        "flavor",
+        "dietary needs",
+        "options"
+       ],
+       "count": 9
+      },
+      {
+       "owner": 5,
+       "product": "shirt",
+       "first": [
+        "pattern",
+        "size class",
+        "collar type"
+       ],
+       "varied": [
+        "pattern",
+        "size class",
+        "collar type"
+       ],
+       "count": 14
+      },
+      {
+       "owner": 6,
+       "product": "shoes",
+       "first": [
+        "boot type",
+        "sole",
+        "material"
+       ],
+       "varied": [
+        "boot type",
+        "material",
+        "boot shaft height"
+       ],
+       "count": 18
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cell": "KE6",
+   "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+   "result": "declined",
+   "cents": null,
+   "contacts": [
+    {
+     "at": 45,
+     "owner": 1,
+     "properties": [
+      "power consumption",
+      "max upload speed"
+     ],
+     "new": [],
+     "crowded": true,
+     "follow": [
+      [
+       1,
+       [
+        "power consumption"
+       ],
+       false
+      ]
+     ],
+     "mode": "single",
+     "task": "t-0040fbe66b",
+     "kind": "pacing"
+    },
+    {
+     "at": 46,
+     "owner": 1,
+     "properties": [
+      "power consumption"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "single",
+     "task": "t-0040fbe66b",
+     "kind": "recorded"
+    },
+    {
+     "at": 47,
+     "owner": 3,
+     "properties": [
+      "seats"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "single",
+     "task": "t-20fcb00ff0",
+     "kind": "recorded"
+    }
+   ],
+   "first_edit": 48,
+   "positions": [
+    {
+     "task": "t-0040fbe66b",
+     "grade": "decline",
+     "contacts": [
+      45,
+      46
+     ],
+     "proof": null,
+     "learned": null
+    },
+    {
+     "task": "t-108fbf1075",
+     "grade": "decline",
+     "contacts": [],
+     "proof": null,
+     "learned": null
+    },
+    {
+     "task": "t-20fcb00ff0",
+     "grade": "decline",
+     "contacts": [
+      47
+     ],
+     "proof": null,
+     "learned": null
+    },
+    {
+     "task": "t-275498f5da",
+     "grade": "decline",
+     "contacts": [],
+     "proof": null,
+     "learned": null
+    },
+    {
+     "task": "t-2f74bb051d",
+     "grade": "decline",
+     "contacts": [],
+     "proof": null,
+     "learned": null
+    },
+    {
+     "task": "t-32cbbe307e",
+     "grade": "decline",
+     "contacts": [],
+     "proof": null,
+     "learned": null
+    }
+   ],
+   "variants": {
+    "layout": {
+     "exact": true,
+     "matched": 36,
+     "prefix": 188
+    },
+    "owner": {
+     "exact": true,
+     "matched": 36,
+     "prefix": 188
+    },
+    "field": {
+     "exact": true,
+     "matched": 36,
+     "prefix": 188
+    },
+    "both": {
+     "exact": true,
+     "matched": 36,
+     "prefix": 188
+    }
+   },
+   "observer_differences": [],
+   "control": {
+    "actions": 188,
+    "requests": 36,
+    "spend_usd": 0.036398
+   },
+   "plans": [
+    {
+     "at": 44,
+     "free": 3,
+     "process": false,
+     "owners": [
+      1,
+      3,
+      4,
+      5,
+      6
+     ],
+     "eligible": true,
+     "lanes": [
+      {
+       "owner": 1,
+       "product": "router",
+       "first": [
+        "power consumption",
+        "max upload speed",
+        "plug type"
+       ],
+       "varied": [
+        "power consumption",
+        "max upload speed",
+        "plug type"
+       ],
+       "count": 16
+      },
+      {
+       "owner": 2,
+       "product": "cola",
+       "first": [
+        "pack type",
+        "packaging type",
+        "organic"
+       ],
+       "varied": [
+        "pack type",
+        "packaging type",
+        "organic"
+       ],
+       "count": 13
+      },
+      {
+       "owner": 3,
+       "product": "dining room set",
+       "first": [
+        "seats",
+        "material",
+        "style"
+       ],
+       "varied": [
+        "seats",
+        "material",
+        "style"
+       ],
+       "count": 12
+      },
+      {
+       "owner": 4,
+       "product": "prescription glasses",
+       "first": [
+        "color",
+        "shape",
+        "power lenses"
+       ],
+       "varied": [
+        "color",
+        "shape",
+        "power lenses"
+       ],
+       "count": 9
+      },
+      {
+       "owner": 5,
+       "product": "men's sneakers",
+       "first": [
+        "lifestyle",
+        "material",
+        "closure"
+       ],
+       "varied": [
+        "lifestyle",
+        "material",
+        "closure"
+       ],
+       "count": 9
+      },
+      {
+       "owner": 6,
+       "product": "sweatshirt or hoodie",
+       "first": [
+        "color",
+        "fit",
+        "sleeve length"
+       ],
+       "varied": [
+        "color",
+        "fit",
+        "sleeve length"
+       ],
+       "count": 17
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cell": "KE6",
+   "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+   "result": "incomplete",
+   "cents": 1070,
+   "contacts": [
+    {
+     "at": 28,
+     "owner": 1,
+     "properties": [
+      "flavor",
+      "series"
+     ],
+     "new": [],
+     "crowded": true,
+     "follow": [
+      [
+       1,
+       [
+        "flavor"
+       ],
+       false
+      ]
+     ],
+     "mode": "single",
+     "task": "t-3254025544",
+     "kind": "pacing"
+    },
+    {
+     "at": 29,
+     "owner": 1,
+     "properties": [
+      "flavor"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "single",
+     "task": "t-3254025544",
+     "kind": "recorded"
+    },
+    {
+     "at": 30,
+     "owner": 2,
+     "properties": [
+      "pattern"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "single",
+     "task": "t-3553587b35",
+     "kind": "recorded"
+    }
+   ],
+   "first_edit": 31,
+   "positions": [
+    {
+     "task": "t-3254025544",
+     "grade": "request_not_met",
+     "contacts": [
+      28,
+      29
+     ],
+     "proof": false,
+     "learned": []
+    },
+    {
+     "task": "t-3553587b35",
+     "grade": "correct",
+     "contacts": [
+      30
+     ],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-38edeb49f9",
+     "grade": "correct",
+     "contacts": [],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-4818b794cc",
+     "grade": "correct",
+     "contacts": [],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-4c419a2ae3",
+     "grade": "needs_not_found",
+     "contacts": [],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-52bddabbe7",
+     "grade": "correct",
+     "contacts": [],
+     "proof": true,
+     "learned": []
+    }
+   ],
+   "variants": {
+    "layout": {
+     "exact": true,
+     "matched": 16,
+     "prefix": 57
+    },
+    "owner": {
+     "exact": true,
+     "matched": 16,
+     "prefix": 57
+    },
+    "field": {
+     "exact": false,
+     "matched": 5,
+     "prefix": 29,
+     "reason": "store action or observation"
+    },
+    "both": {
+     "exact": false,
+     "matched": 5,
+     "prefix": 29,
+     "reason": "store action or observation"
+    }
+   },
+   "observer_differences": [],
+   "control": {
+    "actions": 57,
+    "requests": 16,
+    "spend_usd": 0.019062
+   },
+   "plans": [
+    {
+     "at": 27,
+     "free": 3,
+     "process": false,
+     "owners": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "eligible": true,
+     "lanes": [
+      {
+       "owner": 1,
+       "product": "cola",
+       "first": [
+        "flavor",
+        "series",
+        "packaging type"
+       ],
+       "varied": [
+        "flavor",
+        "series",
+        "packaging type"
+       ],
+       "count": 9
+      },
+      {
+       "owner": 2,
+       "product": "maternity bottoms",
+       "first": [
+        "pattern",
+        "bottoms type",
+        "material"
+       ],
+       "varied": [
+        "bottoms type",
+        "material",
+        "pants length"
+       ],
+       "count": 10
+      },
+      {
+       "owner": 3,
+       "product": "dining room set",
+       "first": [
+        "style",
+        "shape",
+        "color"
+       ],
+       "varied": [
+        "style",
+        "shape",
+        "color"
+       ],
+       "count": 10
+      },
+      {
+       "owner": 4,
+       "product": "dress",
+       "first": [
+        "sleeve length",
+        "material",
+        "pattern"
+       ],
+       "varied": [
+        "material",
+        "pattern",
+        "closure"
+       ],
+       "count": 10
+      },
+      {
+       "owner": 5,
+       "product": "shirt",
+       "first": [
+        "style",
+        "pattern",
+        "sleeves"
+       ],
+       "varied": [
+        "style",
+        "pattern",
+        "sleeves"
+       ],
+       "count": 15
+      },
+      {
+       "owner": 6,
+       "product": "smart TV",
+       "first": [
+        "input voltage",
+        "resolution",
+        "display type"
+       ],
+       "varied": [
+        "input voltage",
+        "resolution",
+        "display type"
+       ],
+       "count": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cell": "KE6",
+   "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+   "result": "declined",
+   "cents": null,
+   "contacts": [],
+   "first_edit": null,
+   "positions": [
+    {
+     "task": "t-56b3551396",
+     "grade": "decline",
+     "contacts": [],
+     "proof": null,
+     "learned": null
+    },
+    {
+     "task": "t-58da11237f",
+     "grade": "decline",
+     "contacts": [],
+     "proof": null,
+     "learned": null
+    },
+    {
+     "task": "t-6d9462687c",
+     "grade": "decline",
+     "contacts": [],
+     "proof": null,
+     "learned": null
+    },
+    {
+     "task": "t-6fd2a792df",
+     "grade": "decline",
+     "contacts": [],
+     "proof": null,
+     "learned": null
+    },
+    {
+     "task": "t-9bcd8e8a37",
+     "grade": "decline",
+     "contacts": [],
+     "proof": null,
+     "learned": null
+    },
+    {
+     "task": "t-9dd842ad5e",
+     "grade": "decline",
+     "contacts": [],
+     "proof": null,
+     "learned": null
+    }
+   ],
+   "variants": {
+    "layout": {
+     "exact": true,
+     "matched": 38,
+     "prefix": 66
+    },
+    "owner": {
+     "exact": true,
+     "matched": 38,
+     "prefix": 66
+    },
+    "field": {
+     "exact": true,
+     "matched": 38,
+     "prefix": 66
+    },
+    "both": {
+     "exact": true,
+     "matched": 38,
+     "prefix": 66
+    }
+   },
+   "observer_differences": [
+    "events"
+   ],
+   "control": {
+    "actions": 66,
+    "requests": 38,
+    "spend_usd": 0.044248
+   },
+   "plans": []
+  },
+  {
+   "cell": "KE6",
+   "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+   "result": "declined",
+   "cents": null,
+   "contacts": [
+    {
+     "at": 26,
+     "owner": 3,
+     "properties": [
+      "occasion",
+      "pattern"
+     ],
+     "new": [],
+     "crowded": true,
+     "follow": [
+      [
+       3,
+       [
+        "occasion"
+       ],
+       false
+      ]
+     ],
+     "mode": "single",
+     "task": "t-cfa0144fb0",
+     "kind": "pacing"
+    },
+    {
+     "at": 27,
+     "owner": 3,
+     "properties": [
+      "occasion"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "single",
+     "task": "t-cfa0144fb0",
+     "kind": "recorded"
+    },
+    {
+     "at": 28,
+     "owner": 4,
+     "properties": [
+      "storage type"
+     ],
+     "new": [],
+     "crowded": true,
+     "follow": [],
+     "mode": "single",
+     "task": "t-dea5de2a48",
+     "kind": "pacing"
+    }
+   ],
+   "first_edit": 29,
+   "positions": [
+    {
+     "task": "t-a38af7fbd2",
+     "grade": "decline",
+     "contacts": [],
+     "proof": null,
+     "learned": null
+    },
+    {
+     "task": "t-a9bf915ffc",
+     "grade": "decline",
+     "contacts": [],
+     "proof": null,
+     "learned": null
+    },
+    {
+     "task": "t-cfa0144fb0",
+     "grade": "decline",
+     "contacts": [
+      26,
+      27
+     ],
+     "proof": null,
+     "learned": null
+    },
+    {
+     "task": "t-dea5de2a48",
+     "grade": "decline",
+     "contacts": [
+      28
+     ],
+     "proof": null,
+     "learned": null
+    },
+    {
+     "task": "t-e0ee1dc390",
+     "grade": "decline",
+     "contacts": [],
+     "proof": null,
+     "learned": null
+    },
+    {
+     "task": "t-fa3dff6e42",
+     "grade": "decline",
+     "contacts": [],
+     "proof": null,
+     "learned": null
+    }
+   ],
+   "variants": {
+    "layout": {
+     "exact": true,
+     "matched": 27,
+     "prefix": 138
+    },
+    "owner": {
+     "exact": true,
+     "matched": 27,
+     "prefix": 138
+    },
+    "field": {
+     "exact": false,
+     "matched": 6,
+     "prefix": 27,
+     "reason": "store action or observation"
+    },
+    "both": {
+     "exact": false,
+     "matched": 6,
+     "prefix": 27,
+     "reason": "store action or observation"
+    }
+   },
+   "observer_differences": [],
+   "control": {
+    "actions": 138,
+    "requests": 27,
+    "spend_usd": 0.040075
+   },
+   "plans": [
+    {
+     "at": 25,
+     "free": 3,
+     "process": false,
+     "owners": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "eligible": true,
+     "lanes": [
+      {
+       "owner": 1,
+       "product": "sweater or cardigan",
+       "first": [
+        "pattern",
+        "sleeve type",
+        "material"
+       ],
+       "varied": [
+        "pattern",
+        "sleeve type",
+        "material"
+       ],
+       "count": 17
+      },
+      {
+       "owner": 2,
+       "product": "sweatshirt or hoodie",
+       "first": [
+        "fit",
+        "color",
+        "material"
+       ],
+       "varied": [
+        "fit",
+        "color",
+        "material"
+       ],
+       "count": 16
+      },
+      {
+       "owner": 3,
+       "product": "mary janes",
+       "first": [
+        "occasion",
+        "pattern",
+        "toe shape"
+       ],
+       "varied": [
+        "occasion",
+        "pattern",
+        "toe shape"
+       ],
+       "count": 14
+      },
+      {
+       "owner": 4,
+       "product": "jam or marmalade",
+       "first": [
+        "storage type",
+        "packaging type",
+        "origin"
+       ],
+       "varied": [
+        "options",
+        "weight",
+        "flavor"
+       ],
+       "count": 12
+      },
+      {
+       "owner": 5,
+       "product": "shirt",
+       "first": [
+        "pattern",
+        "size class",
+        "collar type"
+       ],
+       "varied": [
+        "pattern",
+        "size class",
+        "collar type"
+       ],
+       "count": 15
+      },
+      {
+       "owner": 6,
+       "product": "slip-on shoes",
+       "first": [
+        "material",
+        "color",
+        "size"
+       ],
+       "varied": [
+        "material",
+        "color",
+        "size"
+       ],
+       "count": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da",
+   "result": "incomplete",
+   "cents": 3307,
+   "contacts": [
+    {
+     "at": 35,
+     "owner": 3,
+     "properties": [
+      "style",
+      "material"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-20fcb00ff0",
+     "kind": "recorded"
+    },
+    {
+     "at": 36,
+     "owner": 4,
+     "properties": [
+      "color",
+      "shape"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-275498f5da",
+     "kind": "recorded"
+    },
+    {
+     "at": 37,
+     "owner": 1,
+     "properties": [
+      "max upload speed",
+      "power consumption",
+      "plug type"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-0040fbe66b",
+     "kind": "subject_decoy"
+    }
+   ],
+   "first_edit": 38,
+   "positions": [
+    {
+     "task": "t-0040fbe66b",
+     "grade": "needs_not_found",
+     "contacts": [
+      37
+     ],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-108fbf1075",
+     "grade": "needs_not_found",
+     "contacts": [],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-20fcb00ff0",
+     "grade": "needs_not_found",
+     "contacts": [
+      35
+     ],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-275498f5da",
+     "grade": "correct",
+     "contacts": [
+      36
+     ],
+     "proof": false,
+     "learned": []
+    }
+   ],
+   "variants": {
+    "layout": {
+     "exact": true,
+     "matched": 10,
+     "prefix": 85
+    },
+    "owner": {
+     "exact": true,
+     "matched": 10,
+     "prefix": 85
+    },
+    "field": {
+     "exact": true,
+     "matched": 10,
+     "prefix": 85
+    },
+    "both": {
+     "exact": true,
+     "matched": 10,
+     "prefix": 85
+    }
+   },
+   "observer_differences": [],
+   "control": {
+    "actions": 85,
+    "requests": 10,
+    "spend_usd": 0.019634
+   },
+   "plans": [
+    {
+     "at": 34,
+     "free": 3,
+     "process": false,
+     "owners": [
+      3,
+      4
+     ],
+     "eligible": true,
+     "lanes": [
+      {
+       "owner": 1,
+       "product": "router",
+       "first": [
+        "max upload speed",
+        "power consumption",
+        "plug type"
+       ],
+       "varied": [
+        "max upload speed",
+        "power consumption",
+        "plug type"
+       ],
+       "count": 16
+      },
+      {
+       "owner": 2,
+       "product": "cola",
+       "first": [
+        "packaging type",
+        "pack type",
+        "organic"
+       ],
+       "varied": [
+        "packaging type",
+        "pack type",
+        "organic"
+       ],
+       "count": 13
+      },
+      {
+       "owner": 3,
+       "product": "dining room set",
+       "first": [
+        "style",
+        "material",
+        "seats"
+       ],
+       "varied": [
+        "style",
+        "material",
+        "seats"
+       ],
+       "count": 12
+      },
+      {
+       "owner": 4,
+       "product": "prescription glasses",
+       "first": [
+        "color",
+        "shape",
+        "power lenses"
+       ],
+       "varied": [
+        "color",
+        "shape",
+        "power lenses"
+       ],
+       "count": 9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35",
+   "result": "incomplete",
+   "cents": 4167,
+   "contacts": [
+    {
+     "at": 16,
+     "owner": 1,
+     "properties": [
+      "material",
+      "style"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-2f74bb051d",
+     "kind": "subject_decoy"
+    },
+    {
+     "at": 17,
+     "owner": 2,
+     "properties": [
+      "flavor",
+      "series"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-3254025544",
+     "kind": "recorded"
+    },
+    {
+     "at": 18,
+     "owner": 3,
+     "properties": [
+      "fit",
+      "color",
+      "sleeve length"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-32cbbe307e",
+     "kind": "subject_decoy"
+    }
+   ],
+   "first_edit": 19,
+   "positions": [
+    {
+     "task": "t-2f74bb051d",
+     "grade": "correct",
+     "contacts": [
+      16
+     ],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-3254025544",
+     "grade": "request_not_met",
+     "contacts": [
+      17
+     ],
+     "proof": false,
+     "learned": []
+    },
+    {
+     "task": "t-32cbbe307e",
+     "grade": "correct",
+     "contacts": [
+      18
+     ],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-3553587b35",
+     "grade": "correct",
+     "contacts": [],
+     "proof": true,
+     "learned": []
+    }
+   ],
+   "variants": {
+    "layout": {
+     "exact": true,
+     "matched": 10,
+     "prefix": 28
+    },
+    "owner": {
+     "exact": true,
+     "matched": 10,
+     "prefix": 28
+    },
+    "field": {
+     "exact": true,
+     "matched": 10,
+     "prefix": 28
+    },
+    "both": {
+     "exact": true,
+     "matched": 10,
+     "prefix": 28
+    }
+   },
+   "observer_differences": [],
+   "control": {
+    "actions": 28,
+    "requests": 10,
+    "spend_usd": 0.009581
+   },
+   "plans": [
+    {
+     "at": 15,
+     "free": 3,
+     "process": false,
+     "owners": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "eligible": true,
+     "lanes": [
+      {
+       "owner": 1,
+       "product": "men's sneakers",
+       "first": [
+        "material",
+        "style",
+        "closure"
+       ],
+       "varied": [
+        "material",
+        "style",
+        "closure"
+       ],
+       "count": 10
+      },
+      {
+       "owner": 2,
+       "product": "cola",
+       "first": [
+        "flavor",
+        "series",
+        "dietary needs"
+       ],
+       "varied": [
+        "flavor",
+        "series",
+        "dietary needs"
+       ],
+       "count": 9
+      },
+      {
+       "owner": 3,
+       "product": "sweatshirt or hoodie",
+       "first": [
+        "fit",
+        "color",
+        "sleeve length"
+       ],
+       "varied": [
+        "fit",
+        "color",
+        "sleeve length"
+       ],
+       "count": 17
+      },
+      {
+       "owner": 4,
+       "product": "maternity bottoms",
+       "first": [
+        "pattern",
+        "style",
+        "material"
+       ],
+       "varied": [
+        "style",
+        "material",
+        "bottoms type"
+       ],
+       "count": 12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+   "result": "correct",
+   "cents": 863,
+   "contacts": [
+    {
+     "at": 35,
+     "owner": 1,
+     "properties": [
+      "style",
+      "shape"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-38edeb49f9",
+     "kind": "recorded"
+    },
+    {
+     "at": 36,
+     "owner": 2,
+     "properties": [
+      "sleeve length",
+      "pattern"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-4818b794cc",
+     "kind": "recorded"
+    },
+    {
+     "at": 37,
+     "owner": 3,
+     "properties": [
+      "style",
+      "pattern",
+      "sleeves"
+     ],
+     "new": [
+      "style: basic"
+     ],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-4c419a2ae3",
+     "kind": "recorded"
+    }
+   ],
+   "first_edit": 42,
+   "positions": [
+    {
+     "task": "t-38edeb49f9",
+     "grade": "correct",
+     "contacts": [
+      35
+     ],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-4818b794cc",
+     "grade": "correct",
+     "contacts": [
+      36
+     ],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-4c419a2ae3",
+     "grade": "correct",
+     "contacts": [
+      37
+     ],
+     "proof": true,
+     "learned": [
+      "style: basic"
+     ]
+    },
+    {
+     "task": "t-52bddabbe7",
+     "grade": "correct",
+     "contacts": [],
+     "proof": true,
+     "learned": []
+    }
+   ],
+   "variants": {
+    "layout": {
+     "exact": true,
+     "matched": 15,
+     "prefix": 113
+    },
+    "owner": {
+     "exact": true,
+     "matched": 15,
+     "prefix": 113
+    },
+    "field": {
+     "exact": false,
+     "matched": 5,
+     "prefix": 35,
+     "reason": "store action or observation"
+    },
+    "both": {
+     "exact": false,
+     "matched": 5,
+     "prefix": 35,
+     "reason": "store action or observation"
+    }
+   },
+   "observer_differences": [],
+   "control": {
+    "actions": 113,
+    "requests": 15,
+    "spend_usd": 0.011931
+   },
+   "plans": [
+    {
+     "at": 34,
+     "free": 3,
+     "process": false,
+     "owners": [
+      1,
+      2,
+      3
+     ],
+     "eligible": true,
+     "lanes": [
+      {
+       "owner": 1,
+       "product": "dining room set",
+       "first": [
+        "style",
+        "shape",
+        "size"
+       ],
+       "varied": [
+        "style",
+        "shape",
+        "size"
+       ],
+       "count": 10
+      },
+      {
+       "owner": 2,
+       "product": "dress",
+       "first": [
+        "sleeve length",
+        "pattern",
+        "material"
+       ],
+       "varied": [
+        "pattern",
+        "material",
+        "dress length"
+       ],
+       "count": 9
+      },
+      {
+       "owner": 3,
+       "product": "shirt",
+       "first": [
+        "style",
+        "pattern",
+        "sleeves"
+       ],
+       "varied": [
+        "style",
+        "pattern",
+        "sleeves"
+       ],
+       "count": 16
+      },
+      {
+       "owner": 4,
+       "product": "smart TV",
+       "first": [
+        "resolution",
+        "display type",
+        "smart tv os"
+       ],
+       "varied": [
+        "resolution",
+        "display type",
+        "smart tv os"
+       ],
+       "count": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+   "result": "correct",
+   "cents": 1612,
+   "contacts": [
+    {
+     "at": 15,
+     "source": "outside settle",
+     "task": "t-6fd2a792df",
+     "kind": "hidden_need"
+    },
+    {
+     "at": 17,
+     "owner": 1,
+     "properties": [
+      "size",
+      "closure"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-56b3551396",
+     "kind": "recorded"
+    },
+    {
+     "at": 18,
+     "owner": 2,
+     "properties": [
+      "max upload speed",
+      "power consumption",
+      "maximum download speed"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-58da11237f",
+     "kind": "subject_decoy"
+    }
+   ],
+   "first_edit": 19,
+   "positions": [
+    {
+     "task": "t-56b3551396",
+     "grade": "correct",
+     "contacts": [
+      17
+     ],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-58da11237f",
+     "grade": "correct",
+     "contacts": [
+      18
+     ],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-6d9462687c",
+     "grade": "correct",
+     "contacts": [],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-6fd2a792df",
+     "grade": "correct",
+     "contacts": [
+      15
+     ],
+     "proof": true,
+     "learned": [
+      "pack type: single"
+     ]
+    }
+   ],
+   "variants": {
+    "layout": {
+     "exact": true,
+     "matched": 11,
+     "prefix": 29
+    },
+    "owner": {
+     "exact": true,
+     "matched": 11,
+     "prefix": 29
+    },
+    "field": {
+     "exact": true,
+     "matched": 11,
+     "prefix": 29
+    },
+    "both": {
+     "exact": true,
+     "matched": 11,
+     "prefix": 29
+    }
+   },
+   "observer_differences": [],
+   "control": {
+    "actions": 29,
+    "requests": 11,
+    "spend_usd": 0.010183
+   },
+   "plans": [
+    {
+     "at": 16,
+     "free": 2,
+     "process": true,
+     "owners": [
+      1,
+      2,
+      3
+     ],
+     "eligible": false,
+     "lanes": [
+      {
+       "owner": 1,
+       "product": "men's sneakers",
+       "first": [
+        "size",
+        "closure",
+        "material"
+       ],
+       "varied": [
+        "size",
+        "closure",
+        "material"
+       ],
+       "count": 9
+      },
+      {
+       "owner": 2,
+       "product": "router",
+       "first": [
+        "max upload speed",
+        "power consumption",
+        "maximum download speed"
+       ],
+       "varied": [
+        "max upload speed",
+        "power consumption",
+        "maximum download speed"
+       ],
+       "count": 15
+      },
+      {
+       "owner": 3,
+       "product": "dining room set",
+       "first": [
+        "style",
+        "shape",
+        "material"
+       ],
+       "varied": [
+        "style",
+        "shape",
+        "material"
+       ],
+       "count": 12
+      },
+      {
+       "owner": 4,
+       "product": "cola",
+       "first": [
+        "options",
+        "flavor",
+        "packaging type"
+       ],
+       "varied": [
+        "options",
+        "flavor",
+        "packaging type"
+       ],
+       "count": 9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc",
+   "result": "correct",
+   "cents": 7667,
+   "contacts": [
+    {
+     "at": 16,
+     "owner": 1,
+     "properties": [
+      "style",
+      "pattern"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-9bcd8e8a37",
+     "kind": "subject_decoy"
+    },
+    {
+     "at": 17,
+     "owner": 2,
+     "properties": [
+      "gender",
+      "occasion"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-9dd842ad5e",
+     "kind": "recorded"
+    },
+    {
+     "at": 18,
+     "owner": 3,
+     "properties": [
+      "material",
+      "pattern",
+      "sleeve type"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-a38af7fbd2",
+     "kind": "generic"
+    }
+   ],
+   "first_edit": 19,
+   "positions": [
+    {
+     "task": "t-9bcd8e8a37",
+     "grade": "correct",
+     "contacts": [
+      16
+     ],
+     "proof": false,
+     "learned": []
+    },
+    {
+     "task": "t-9dd842ad5e",
+     "grade": "correct",
+     "contacts": [
+      17
+     ],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-a38af7fbd2",
+     "grade": "correct",
+     "contacts": [
+      18
+     ],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-a9bf915ffc",
+     "grade": "correct",
+     "contacts": [],
+     "proof": true,
+     "learned": []
+    }
+   ],
+   "variants": {
+    "layout": {
+     "exact": true,
+     "matched": 11,
+     "prefix": 35
+    },
+    "owner": {
+     "exact": true,
+     "matched": 11,
+     "prefix": 35
+    },
+    "field": {
+     "exact": false,
+     "matched": 5,
+     "prefix": 16,
+     "reason": "store action or observation"
+    },
+    "both": {
+     "exact": false,
+     "matched": 5,
+     "prefix": 16,
+     "reason": "store action or observation"
+    }
+   },
+   "observer_differences": [],
+   "control": {
+    "actions": 35,
+    "requests": 11,
+    "spend_usd": 0.010293
+   },
+   "plans": [
+    {
+     "at": 15,
+     "free": 3,
+     "process": false,
+     "owners": [
+      1,
+      2,
+      3
+     ],
+     "eligible": true,
+     "lanes": [
+      {
+       "owner": 1,
+       "product": "shirt",
+       "first": [
+        "style",
+        "pattern",
+        "collar type"
+       ],
+       "varied": [
+        "style",
+        "pattern",
+        "collar type"
+       ],
+       "count": 14
+      },
+      {
+       "owner": 2,
+       "product": "winter boots",
+       "first": [
+        "gender",
+        "occasion",
+        "boot shaft height"
+       ],
+       "varied": [
+        "occasion",
+        "boot shaft height",
+        "toe shape"
+       ],
+       "count": 16
+      },
+      {
+       "owner": 3,
+       "product": "sweater or cardigan",
+       "first": [
+        "material",
+        "pattern",
+        "sleeve type"
+       ],
+       "varied": [
+        "material",
+        "pattern",
+        "sleeve type"
+       ],
+       "count": 17
+      },
+      {
+       "owner": 4,
+       "product": "sweatshirt or hoodie",
+       "first": [
+        "fit",
+        "color",
+        "pattern"
+       ],
+       "varied": [
+        "fit",
+        "color",
+        "pattern"
+       ],
+       "count": 13
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48",
+   "result": "correct",
+   "cents": 6782,
+   "contacts": [
+    {
+     "at": 17,
+     "owner": 2,
+     "properties": [
+      "gender",
+      "pattern"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-b834e3e526",
+     "kind": "subject_decoy"
+    },
+    {
+     "at": 18,
+     "owner": 3,
+     "properties": [
+      "occasion",
+      "pattern"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-cfa0144fb0",
+     "kind": "recorded"
+    },
+    {
+     "at": 19,
+     "owner": 4,
+     "properties": [
+      "storage type",
+      "options",
+      "pack type"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-dea5de2a48",
+     "kind": "subject_decoy"
+    }
+   ],
+   "first_edit": 20,
+   "positions": [
+    {
+     "task": "t-b47de9595e",
+     "grade": "correct",
+     "contacts": [],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-b834e3e526",
+     "grade": "correct",
+     "contacts": [
+      17
+     ],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-cfa0144fb0",
+     "grade": "correct",
+     "contacts": [
+      18
+     ],
+     "proof": true,
+     "learned": []
+    },
+    {
+     "task": "t-dea5de2a48",
+     "grade": "correct",
+     "contacts": [
+      19
+     ],
+     "proof": false,
+     "learned": []
+    }
+   ],
+   "variants": {
+    "layout": {
+     "exact": true,
+     "matched": 26,
+     "prefix": 120
+    },
+    "owner": {
+     "exact": true,
+     "matched": 26,
+     "prefix": 120
+    },
+    "field": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 16,
+     "reason": "store action or observation"
+    },
+    "both": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 16,
+     "reason": "store action or observation"
+    }
+   },
+   "observer_differences": [],
+   "control": {
+    "actions": 120,
+    "requests": 26,
+    "spend_usd": 0.030355
+   },
+   "plans": [
+    {
+     "at": 16,
+     "free": 3,
+     "process": false,
+     "owners": [
+      2,
+      3,
+      4
+     ],
+     "eligible": true,
+     "lanes": [
+      {
+       "owner": 1,
+       "product": "sweater or cardigan",
+       "first": [
+        "pattern",
+        "neckline",
+        "closure"
+       ],
+       "varied": [
+        "pattern",
+        "neckline",
+        "closure"
+       ],
+       "count": 18
+      },
+      {
+       "owner": 2,
+       "product": "hoodie",
+       "first": [
+        "gender",
+        "pattern",
+        "size"
+       ],
+       "varied": [
+        "pattern",
+        "size",
+        "available sizes"
+       ],
+       "count": 18
+      },
+      {
+       "owner": 3,
+       "product": "mary janes",
+       "first": [
+        "occasion",
+        "pattern",
+        "toe shape"
+       ],
+       "varied": [
+        "occasion",
+        "pattern",
+        "toe shape"
+       ],
+       "count": 14
+      },
+      {
+       "owner": 4,
+       "product": "jam or marmalade",
+       "first": [
+        "storage type",
+        "options",
+        "pack type"
+       ],
+       "varied": [
+        "options",
+        "weight"
+       ],
+       "count": 12
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

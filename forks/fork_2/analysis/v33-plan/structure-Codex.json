@@ -1,0 +1,121 @@
+{
+ "control": "1c3083ead580864f935b212d412f9844e9e4aa63297c94bc016b30492e8ece4c",
+ "candidate": "1b2ecaca62aa8976ea81f1a95b13aa10183e1b1f983c98d529da9d5e857f3205",
+ "signatures": 1282,
+ "imports": 11,
+ "formatted": 443,
+ "compiled": 2095,
+ "changed": [
+  "Interview.note_reply",
+  "Interview.offer_choices"
+ ],
+ "calls": {
+  "note_reply": [
+   [
+    "Interview.send",
+    "self.note_reply(reply, sent, number, text)"
+   ]
+  ],
+  "offer_choices": [
+   [
+    "Runtime.act",
+    "self.offer_choices(lines)"
+   ],
+   [
+    "Interview.interview",
+    "self.offer_choices()"
+   ],
+   [
+    "Ending.finish",
+    "self.offer_choices()"
+   ],
+   [
+    "Ending.order_proven",
+    "self.offer_choices()"
+   ]
+  ],
+  "record_spending": [
+   [
+    "Request.read_budget",
+    "self.record_spending(self.request, 'brief')"
+   ],
+   [
+    "CatalogNotes.take_note",
+    "self.record_spending('\\n'.join(lines), 'store note')"
+   ],
+   [
+    "Interview.note_reply",
+    "self.record_spending(words, 'shopper reply')"
+   ],
+   [
+    "Ending.checkout_refused",
+    "self.record_spending(text, 'checkout refusal')"
+   ]
+  ],
+  "purchase_hold": [
+   [
+    "Runtime.act",
+    "self.purchase_hold()"
+   ]
+  ]
+ },
+ "writes": {
+  "Interview.note_reply": {
+   "mandate": 1
+  },
+  "Interview.offer_choices": {}
+ },
+ "request": [
+  [
+   "Runtime.__init__",
+   "self.request = str(self.view.get('query') or '')"
+  ]
+ ],
+ "edits": [
+  {
+   "first": 8011,
+   "last": 8013,
+   "delta": 81
+  },
+  {
+   "first": 8638,
+   "last": 8638,
+   "delta": 70
+  },
+  {
+   "first": 8645,
+   "last": 8645,
+   "delta": -46
+  },
+  {
+   "first": 8660,
+   "last": 8660,
+   "delta": 96
+  },
+  {
+   "first": 8676,
+   "last": 8676,
+   "delta": -46
+  },
+  {
+   "first": 8682,
+   "last": 8682,
+   "delta": -46
+  },
+  {
+   "first": 8684,
+   "last": 8684,
+   "delta": 6
+  },
+  {
+   "first": 8689,
+   "last": 8691,
+   "delta": 63
+  }
+ ],
+ "rejected": [
+  "case lost",
+  "wrong request",
+  "eager outside delivery"
+ ]
+}

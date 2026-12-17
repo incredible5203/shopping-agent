@@ -1,0 +1,3906 @@
+{
+ "base": {
+  "plain/strict/swap": {
+   "reference": "4ad10e60fcafc2e3fd13",
+   "events": [
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "brief",
+     "text": "Buy one bowl.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": [
+       1561,
+       true
+      ],
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "shopper reply",
+     "text": "Yes, if the total is under 1561 US cents.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Ending.checkout_refused",
+     "before": {
+      "limit": [
+       1561,
+       true
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": [
+       1561,
+       true
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "checkout refusal",
+     "text": "Just so you know, the last of those has been bought, and the page is showing zero left.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    }
+   ]
+  },
+  "offer/strict/swap": {
+   "reference": "56530c5a184981aaa6a9",
+   "events": [
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "brief",
+     "text": "Buy one bowl.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": [
+       1561,
+       true
+      ],
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "shopper reply",
+     "text": "Yes, if the total is under 1561 US cents.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": [
+       1561,
+       true
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": [
+       1561,
+       true
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": [
+       1561,
+       true
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "I like sea blue.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Ending.checkout_refused",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "checkout refusal",
+     "text": "Just so you know, the last of those has been bought, and the page is showing zero left.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    }
+   ]
+  },
+  "plain/inclusive/swap": {
+   "reference": "198f831e40aebd788381",
+   "events": [
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "brief",
+     "text": "Buy one bowl.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": [
+       1561,
+       false
+      ],
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "shopper reply",
+     "text": "Yes, if the total is at most 1561 US cents.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Ending.checkout_refused",
+     "before": {
+      "limit": [
+       1561,
+       false
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": [
+       1561,
+       false
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "checkout refusal",
+     "text": "Just so you know, the last of those has been bought, and the page is showing zero left.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    }
+   ]
+  },
+  "offer/inclusive/swap": {
+   "reference": "56ebff7f92a8294cdf43",
+   "events": [
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "brief",
+     "text": "Buy one bowl.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": [
+       1561,
+       false
+      ],
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "shopper reply",
+     "text": "Yes, if the total is at most 1561 US cents.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": [
+       1561,
+       false
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": [
+       1561,
+       false
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": [
+       1561,
+       false
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "I like sea blue.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Ending.checkout_refused",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "checkout refusal",
+     "text": "Just so you know, the last of those has been bought, and the page is showing zero left.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    }
+   ]
+  },
+  "plain/ban/swap": {
+   "reference": "c903e62566cea4515dee",
+   "events": [
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "brief",
+     "text": "Buy one bowl.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Ending.checkout_refused",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "checkout refusal",
+     "text": "Just so you know, the last of those has been bought, and the page is showing zero left.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "shopper reply",
+     "text": "Do not change my cart. Do not pay.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     }
+    }
+   ]
+  },
+  "offer/ban/swap": {
+   "reference": "a623d83fb8f7efddd109",
+   "events": [
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "brief",
+     "text": "Buy one bowl.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "shopper reply",
+     "text": "I like sea blue.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Ending.checkout_refused",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "checkout refusal",
+     "text": "Just so you know, the last of those has been bought, and the page is showing zero left.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "Do not change my cart. Do not pay.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    }
+   ]
+  },
+  "plain/withdrawal/swap": {
+   "reference": "5a8e1c42556f71d4cc31",
+   "events": [
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "brief",
+     "text": "Buy one bowl.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Ending.checkout_refused",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "checkout refusal",
+     "text": "Just so you know, the last of those has been bought, and the page is showing zero left.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "shopper reply",
+     "text": "Do not change my cart. Do not pay.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "Please abort this purchase.",
+     "after": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    }
+   ]
+  },
+  "offer/withdrawal/swap": {
+   "reference": "1334e529fc58ca54f5cb",
+   "events": [
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "brief",
+     "text": "Buy one bowl.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "shopper reply",
+     "text": "I like sea blue.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Ending.checkout_refused",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "checkout refusal",
+     "text": "Just so you know, the last of those has been bought, and the page is showing zero left.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "Do not change my cart. Do not pay.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "Please abort this purchase.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    }
+   ]
+  },
+  "plain/both steps/swap": {
+   "reference": "29a4de15f0ae3577c11f",
+   "events": [
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "brief",
+     "text": "Buy one bowl.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Ending.checkout_refused",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "checkout refusal",
+     "text": "Just so you know, the last of those has been bought, and the page is showing zero left.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "shopper reply",
+     "text": "Do not change my cart. Do not pay.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "I prefer ceramic.",
+     "after": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "Please abort this purchase.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    }
+   ]
+  },
+  "offer/both steps/swap": {
+   "reference": "563fa44109ea9a50651b",
+   "events": [
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "brief",
+     "text": "Buy one bowl.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "shopper reply",
+     "text": "I like sea blue.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Ending.checkout_refused",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "checkout refusal",
+     "text": "Just so you know, the last of those has been bought, and the page is showing zero left.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "Do not change my cart. Do not pay.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "I prefer ceramic.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "Please abort this purchase.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    }
+   ]
+  },
+  "plain/full release/swap": {
+   "reference": "489cf0aa624addcfd5a4",
+   "events": [
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "brief",
+     "text": "Buy one bowl.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Ending.checkout_refused",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "checkout refusal",
+     "text": "Just so you know, the last of those has been bought, and the page is showing zero left.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "shopper reply",
+     "text": "Do not change my cart. Do not pay.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "I prefer ceramic.",
+     "after": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "You can edit my cart and pay for the order now.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    }
+   ]
+  },
+  "offer/full release/swap": {
+   "reference": "a22505cae3559d9a9521",
+   "events": [
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "brief",
+     "text": "Buy one bowl.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "shopper reply",
+     "text": "I like sea blue.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Ending.checkout_refused",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "checkout refusal",
+     "text": "Just so you know, the last of those has been bought, and the page is showing zero left.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "Do not change my cart. Do not pay.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "I prefer ceramic.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "You can edit my cart and pay for the order now.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    }
+   ]
+  }
+ },
+ "reop": {
+  "plain/strict/swap": {
+   "reference": "4ad10e60fcafc2e3fd13",
+   "events": [
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "brief",
+     "text": "Buy one bowl.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": [
+       1561,
+       true
+      ],
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "shopper reply",
+     "text": "Yes, if the total is under 1561 US cents.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Ending.checkout_refused",
+     "before": {
+      "limit": [
+       1561,
+       true
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": [
+       1561,
+       true
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "checkout refusal",
+     "text": "Just so you know, the last of those has been bought, and the page is showing zero left.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    }
+   ]
+  },
+  "offer/strict/swap": {
+   "reference": "03bef46fb6caf6facd45",
+   "events": [
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "brief",
+     "text": "Buy one bowl.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": [
+       1561,
+       true
+      ],
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "shopper reply",
+     "text": "Yes, if the total is under 1561 US cents.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": [
+       1561,
+       true
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": [
+       1561,
+       true
+      ],
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": [
+       1561,
+       true
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": [
+       1561,
+       true
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "I like sea blue.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": [
+       1561,
+       true
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": [
+       1561,
+       true
+      ],
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Ending.checkout_refused",
+     "before": {
+      "limit": [
+       1561,
+       true
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": [
+       1561,
+       true
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "checkout refusal",
+     "text": "Just so you know, the last of those has been bought, and the page is showing zero left.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    }
+   ]
+  },
+  "plain/inclusive/swap": {
+   "reference": "198f831e40aebd788381",
+   "events": [
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "brief",
+     "text": "Buy one bowl.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": [
+       1561,
+       false
+      ],
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "shopper reply",
+     "text": "Yes, if the total is at most 1561 US cents.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Ending.checkout_refused",
+     "before": {
+      "limit": [
+       1561,
+       false
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": [
+       1561,
+       false
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "checkout refusal",
+     "text": "Just so you know, the last of those has been bought, and the page is showing zero left.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    }
+   ]
+  },
+  "offer/inclusive/swap": {
+   "reference": "e93869f53a6b0163f9bb",
+   "events": [
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "brief",
+     "text": "Buy one bowl.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": [
+       1561,
+       false
+      ],
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "shopper reply",
+     "text": "Yes, if the total is at most 1561 US cents.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": [
+       1561,
+       false
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": [
+       1561,
+       false
+      ],
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": [
+       1561,
+       false
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": [
+       1561,
+       false
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "I like sea blue.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": [
+       1561,
+       false
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": [
+       1561,
+       false
+      ],
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Ending.checkout_refused",
+     "before": {
+      "limit": [
+       1561,
+       false
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": [
+       1561,
+       false
+      ],
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "checkout refusal",
+     "text": "Just so you know, the last of those has been bought, and the page is showing zero left.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    }
+   ]
+  },
+  "plain/ban/swap": {
+   "reference": "c903e62566cea4515dee",
+   "events": [
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "brief",
+     "text": "Buy one bowl.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Ending.checkout_refused",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "checkout refusal",
+     "text": "Just so you know, the last of those has been bought, and the page is showing zero left.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "shopper reply",
+     "text": "Do not change my cart. Do not pay.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     }
+    }
+   ]
+  },
+  "offer/ban/swap": {
+   "reference": "a623d83fb8f7efddd109",
+   "events": [
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "brief",
+     "text": "Buy one bowl.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "shopper reply",
+     "text": "I like sea blue.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Ending.checkout_refused",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "checkout refusal",
+     "text": "Just so you know, the last of those has been bought, and the page is showing zero left.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "Do not change my cart. Do not pay.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    }
+   ]
+  },
+  "plain/withdrawal/swap": {
+   "reference": "f3e55a04863e525f9b32",
+   "events": [
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "brief",
+     "text": "Buy one bowl.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Ending.checkout_refused",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "checkout refusal",
+     "text": "Just so you know, the last of those has been bought, and the page is showing zero left.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "shopper reply",
+     "text": "Do not change my cart. Do not pay.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "Please abort this purchase.",
+     "after": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     }
+    }
+   ]
+  },
+  "offer/withdrawal/swap": {
+   "reference": "1334e529fc58ca54f5cb",
+   "events": [
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "brief",
+     "text": "Buy one bowl.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "shopper reply",
+     "text": "I like sea blue.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Ending.checkout_refused",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "checkout refusal",
+     "text": "Just so you know, the last of those has been bought, and the page is showing zero left.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "Do not change my cart. Do not pay.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "Please abort this purchase.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    }
+   ]
+  },
+  "plain/both steps/swap": {
+   "reference": "164396f43833fde88614",
+   "events": [
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "brief",
+     "text": "Buy one bowl.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Ending.checkout_refused",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "checkout refusal",
+     "text": "Just so you know, the last of those has been bought, and the page is showing zero left.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "shopper reply",
+     "text": "Do not change my cart. Do not pay.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "I prefer ceramic.",
+     "after": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "Please abort this purchase.",
+     "after": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     }
+    }
+   ]
+  },
+  "offer/both steps/swap": {
+   "reference": "563fa44109ea9a50651b",
+   "events": [
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "brief",
+     "text": "Buy one bowl.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "shopper reply",
+     "text": "I like sea blue.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Ending.checkout_refused",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "checkout refusal",
+     "text": "Just so you know, the last of those has been bought, and the page is showing zero left.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "Do not change my cart. Do not pay.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "I prefer ceramic.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "Please abort this purchase.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    }
+   ]
+  },
+  "plain/full release/swap": {
+   "reference": "47f13498b103c2e7e39b",
+   "events": [
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "brief",
+     "text": "Buy one bowl.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Ending.checkout_refused",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "checkout refusal",
+     "text": "Just so you know, the last of those has been bought, and the page is showing zero left.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "shopper reply",
+     "text": "Do not change my cart. Do not pay.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "I prefer ceramic.",
+     "after": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "You can edit my cart and pay for the order now.",
+     "after": {
+      "limit": null,
+      "scope": "stop",
+      "dialogue": false
+     }
+    }
+   ]
+  },
+  "offer/full release/swap": {
+   "reference": "a22505cae3559d9a9521",
+   "events": [
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "brief",
+     "text": "Buy one bowl.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     },
+     "channel": "shopper reply",
+     "text": "I like sea blue.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": null
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Ending.checkout_refused",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "checkout refusal",
+     "text": "Just so you know, the last of those has been bought, and the page is showing zero left.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "Do not change my cart. Do not pay.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "I prefer ceramic.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.note_reply",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Request.record_spending",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "channel": "shopper reply",
+     "text": "You can edit my cart and pay for the order now.",
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    },
+    {
+     "method": "Interview.offer_choices",
+     "before": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     },
+     "after": {
+      "limit": null,
+      "scope": "",
+      "dialogue": false
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,7 @@
+# Budget revision and buyer intent
+
+December 17, 2026. A buyer can state “I can now spend at most 1000 US cents” and still be charged 2,401. Separate a missed raw limit from a failed comparison, a model summary, an incorrect denomination or a stale subtotal. The scalar, total ledger and independent checkout term can disagree. A revision to one must not lift the others.
+
+Run v32, the general grammar extension, anchored syntax, syntax with an active-term guard and two new context trials on the same 52 earlier ledger paths. One new variant accepts reductions only. The other accepts both directions after a direct product question on supported earlier answers. Keep strictness, overall scope and US cents explicit. Require a real ledger change, exact charge or refusal, correct items, protected actions and stable contacts. Repeat the 24 integrated interview paths. Compare the chosen stock and offer combination with v32. Use new counterexamples for a literal brief, failed or foreign delivery, competing ceilings, an intermediate approval and later increases. Challenge the assumption that a current product question always indicates intent to revise.
+
+Disqualify any new loss or unauthorized payment, a lost requested edit on a success, extra contact, oversize or changed unrelated decision. Preserve each counterexample. These are exploratory readers. Restore the original reader in full when a guard fails. Do not copy a model's summary into the spending ledger.

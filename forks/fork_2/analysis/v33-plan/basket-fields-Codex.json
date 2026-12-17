@@ -1,0 +1,271 @@
+{
+ "sha256": "1c3083ead580864f935b212d412f9844e9e4aa63297c94bc016b30492e8ece4c",
+ "groups": {
+  "shoe": {
+   "need": "fastening: slip-on",
+   "results": {
+    "same": {
+     "facts": {
+      "fastening": "slip-on",
+      "origin": "local"
+     },
+     "expected": true,
+     "strict": true,
+     "opened": true,
+     "exact": [
+      [
+       "fastening",
+       "slip-on"
+      ]
+     ],
+     "bound": [],
+     "same_value_anywhere": true
+    },
+    "alternate key": {
+     "facts": {
+      "closure": "slip-on",
+      "origin": "local"
+     },
+     "expected": true,
+     "strict": false,
+     "opened": true,
+     "exact": [],
+     "bound": [],
+     "same_value_anywhere": true
+    },
+    "unrelated": {
+     "facts": {
+      "carrying case closure": "slip-on",
+      "origin": "local"
+     },
+     "expected": false,
+     "strict": false,
+     "opened": true,
+     "exact": [],
+     "bound": [],
+     "same_value_anywhere": true
+    },
+    "conflict": {
+     "facts": {
+      "fastening": "laces",
+      "case closure": "slip-on",
+      "origin": "local"
+     },
+     "expected": false,
+     "strict": false,
+     "opened": true,
+     "exact": [
+      [
+       "fastening",
+       "laces"
+      ]
+     ],
+     "bound": [],
+     "same_value_anywhere": true
+    },
+    "sparse same": {
+     "facts": {
+      "fastening": "slip-on"
+     },
+     "expected": true,
+     "strict": false,
+     "opened": false,
+     "exact": [],
+     "bound": [],
+     "same_value_anywhere": true
+    }
+   }
+  },
+  "spread": {
+   "need": "type: large serve pack",
+   "results": {
+    "same": {
+     "facts": {
+      "type": "large serve pack",
+      "origin": "local"
+     },
+     "expected": true,
+     "strict": true,
+     "opened": true,
+     "exact": [
+      [
+       "type",
+       "large serve pack"
+      ]
+     ],
+     "bound": [],
+     "same_value_anywhere": true
+    },
+    "alternate key": {
+     "facts": {
+      "pack_type": "large serve pack",
+      "origin": "local"
+     },
+     "expected": true,
+     "strict": false,
+     "opened": true,
+     "exact": [],
+     "bound": [],
+     "same_value_anywhere": true
+    },
+    "alternate value": {
+     "facts": {
+      "type": "large serve",
+      "origin": "local"
+     },
+     "expected": true,
+     "strict": false,
+     "opened": true,
+     "exact": [
+      [
+       "type",
+       "large serve"
+      ]
+     ],
+     "bound": [],
+     "same_value_anywhere": false
+    },
+    "both": {
+     "facts": {
+      "pack_type": "large serve",
+      "origin": "local"
+     },
+     "expected": true,
+     "strict": false,
+     "opened": true,
+     "exact": [],
+     "bound": [],
+     "same_value_anywhere": false
+    },
+    "unrelated": {
+     "facts": {
+      "suggested accompaniment": "large serve pack",
+      "origin": "local"
+     },
+     "expected": false,
+     "strict": false,
+     "opened": true,
+     "exact": [],
+     "bound": [],
+     "same_value_anywhere": true
+    },
+    "conflict": {
+     "facts": {
+      "type": "single portion",
+      "suggested accompaniment": "large serve pack",
+      "origin": "local"
+     },
+     "expected": false,
+     "strict": false,
+     "opened": true,
+     "exact": [
+      [
+       "type",
+       "single portion"
+      ]
+     ],
+     "bound": [],
+     "same_value_anywhere": true
+    },
+    "sparse same": {
+     "facts": {
+      "type": "large serve pack"
+     },
+     "expected": true,
+     "strict": false,
+     "opened": false,
+     "exact": [],
+     "bound": [],
+     "same_value_anywhere": true
+    }
+   }
+  },
+  "shirt": {
+   "need": "fabric: polyester",
+   "results": {
+    "same": {
+     "facts": {
+      "fabric": "polyester",
+      "origin": "local"
+     },
+     "expected": true,
+     "strict": true,
+     "opened": true,
+     "exact": [
+      [
+       "fabric",
+       "polyester"
+      ]
+     ],
+     "bound": [],
+     "same_value_anywhere": true
+    },
+    "alternate key": {
+     "facts": {
+      "main material": "polyester",
+      "origin": "local"
+     },
+     "expected": true,
+     "strict": false,
+     "opened": true,
+     "exact": [],
+     "bound": [],
+     "same_value_anywhere": true
+    },
+    "unrelated": {
+     "facts": {
+      "lining": "polyester",
+      "origin": "local"
+     },
+     "expected": false,
+     "strict": false,
+     "opened": true,
+     "exact": [],
+     "bound": [],
+     "same_value_anywhere": true
+    },
+    "conflict": {
+     "facts": {
+      "fabric": "cotton",
+      "lining": "polyester",
+      "origin": "local"
+     },
+     "expected": false,
+     "strict": false,
+     "opened": true,
+     "exact": [
+      [
+       "fabric",
+       "cotton"
+      ]
+     ],
+     "bound": [],
+     "same_value_anywhere": true
+    },
+    "absent": {
+     "facts": {
+      "color": "white",
+      "origin": "local"
+     },
+     "expected": false,
+     "strict": false,
+     "opened": true,
+     "exact": [],
+     "bound": [],
+     "same_value_anywhere": false
+    },
+    "sparse same": {
+     "facts": {
+      "fabric": "polyester"
+     },
+     "expected": true,
+     "strict": false,
+     "opened": false,
+     "exact": [],
+     "bound": [],
+     "same_value_anywhere": true
+    }
+   }
+  }
+ }
+}

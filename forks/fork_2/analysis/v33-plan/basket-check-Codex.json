@@ -1,0 +1,169 @@
+{
+ "sha256": "1c3083ead580864f935b212d412f9844e9e4aa63297c94bc016b30492e8ece4c",
+ "stores": {
+  "base": {
+   "passed": 28,
+   "gains": 0,
+   "losses": 0,
+   "possible_lines": 66,
+   "matched_lines": 56,
+   "wrong_purchase": 10,
+   "missed_refusal": 0,
+   "contacts": 50,
+   "steps": 198,
+   "attempts": 48,
+   "cost": 0.0192,
+   "cents": 52424
+  },
+  "layout": {
+   "passed": 28,
+   "gains": 0,
+   "losses": 0,
+   "possible_lines": 66,
+   "matched_lines": 56,
+   "wrong_purchase": 10,
+   "missed_refusal": 0,
+   "contacts": 50,
+   "steps": 198,
+   "attempts": 48,
+   "cost": 0.0192,
+   "cents": 52424
+  },
+  "owner": {
+   "passed": 22,
+   "gains": 2,
+   "losses": 8,
+   "possible_lines": 66,
+   "matched_lines": 58,
+   "wrong_purchase": 16,
+   "missed_refusal": 8,
+   "contacts": 50,
+   "steps": 210,
+   "attempts": 46,
+   "cost": 0.0184,
+   "cents": 71490
+  },
+  "field": {
+   "passed": 30,
+   "gains": 4,
+   "losses": 2,
+   "possible_lines": 66,
+   "matched_lines": 60,
+   "wrong_purchase": 8,
+   "missed_refusal": 2,
+   "contacts": 50,
+   "steps": 208,
+   "attempts": 46,
+   "cost": 0.0184,
+   "cents": 57208
+  },
+  "both": {
+   "passed": 28,
+   "gains": 10,
+   "losses": 10,
+   "possible_lines": 66,
+   "matched_lines": 66,
+   "wrong_purchase": 10,
+   "missed_refusal": 10,
+   "contacts": 50,
+   "steps": 228,
+   "attempts": 46,
+   "cost": 0.0184,
+   "cents": 76294
+  }
+ },
+ "ranking": [
+  {
+   "task": "t-108fbf1075",
+   "cell": "AE",
+   "event": "stock",
+   "paid": 330,
+   "pool": 1,
+   "minimum": 330.0,
+   "remaining": 4
+  },
+  {
+   "task": "t-32cbbe307e",
+   "cell": "AE",
+   "event": "stock",
+   "paid": 4161,
+   "pool": 2,
+   "minimum": 4161.0,
+   "remaining": 5
+  },
+  {
+   "task": "t-38edeb49f9",
+   "cell": "AE",
+   "event": "stock",
+   "paid": 2648,
+   "pool": 3,
+   "minimum": 2648.0,
+   "remaining": 13
+  },
+  {
+   "task": "t-b47de9595e",
+   "cell": "smoke-single",
+   "event": null,
+   "paid": 4290,
+   "pool": 6,
+   "minimum": 2290.0,
+   "remaining": 2
+  }
+ ],
+ "fields": {
+  "probes": 18,
+  "strict_match": 3,
+  "strict_wrong": 0,
+  "value_only_wrong": 6
+ },
+ "changed": {
+  "both / credited prefix": 3,
+  "both / uncredited prefix": 2,
+  "field / credited prefix": 3,
+  "field / uncredited prefix": 2
+ },
+ "proof": {
+  "declined after stock": {
+   "paths": 4,
+   "empty_final": 3,
+   "pending": 4,
+   "duty": 0,
+   "fallback": 4
+  },
+  "credited declined": {
+   "paths": 5,
+   "empty_final": 5,
+   "pending": 0,
+   "duty": 2,
+   "fallback": 5
+  },
+  "declined after budget down": {
+   "paths": 3,
+   "empty_final": 3,
+   "pending": 0,
+   "duty": 0,
+   "fallback": 3
+  },
+  "choice withheld": {
+   "paths": 4,
+   "empty_final": 3,
+   "pending": 0,
+   "duty": 4,
+   "fallback": 3
+  },
+  "credited ordered": {
+   "paths": 5,
+   "empty_final": 3,
+   "pending": 0,
+   "duty": 0,
+   "fallback": 0
+  },
+  "declined before checkout": {
+   "paths": 1,
+   "empty_final": 1,
+   "pending": 0,
+   "duty": 0,
+   "fallback": 1
+  }
+ }
+}
