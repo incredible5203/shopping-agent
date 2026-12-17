@@ -1,0 +1,121 @@
+{
+ "pin": "1c3083ead580864f935b212d412f9844e9e4aa63297c94bc016b30492e8ece4c",
+ "signatures": 1282,
+ "calls": {
+  "offer_choices": [
+   [
+    "Runtime.act",
+    "self.offer_choices(lines)"
+   ],
+   [
+    "Interview.interview",
+    "self.offer_choices()"
+   ],
+   [
+    "Ending.finish",
+    "self.offer_choices()"
+   ],
+   [
+    "Ending.order_proven",
+    "self.offer_choices()"
+   ]
+  ],
+  "note_reply": [
+   [
+    "Interview.send",
+    "self.note_reply(reply, sent, number, text)"
+   ]
+  ],
+  "record_spending": [
+   [
+    "Request.read_budget",
+    "self.record_spending(self.request, 'brief')"
+   ],
+   [
+    "CatalogNotes.take_note",
+    "self.record_spending('\\n'.join(lines), 'store note')"
+   ],
+   [
+    "Interview.note_reply",
+    "self.record_spending(words, 'shopper reply')"
+   ],
+   [
+    "Ending.checkout_refused",
+    "self.record_spending(text, 'checkout refusal')"
+   ]
+  ],
+  "purchase_hold": [
+   [
+    "Runtime.act",
+    "self.purchase_hold()"
+   ]
+  ]
+ },
+ "added_writes": {
+  "Interview.note_reply": {
+   "payment_context": 1,
+   "mandate": 1
+  },
+  "Interview.offer_choices": {
+   "pay_term": 1
+  }
+ },
+ "imports": 11,
+ "formatted": 443,
+ "old_compiled": 2091,
+ "new_compiled": 2095,
+ "changed": [
+  "Interview.note_reply",
+  "Interview.note_reply.<locals>.<genexpr>#3",
+  "Interview.offer_choices"
+ ],
+ "added": [
+  "Interview.note_reply.<locals>.<genexpr>#4",
+  "Interview.note_reply.<locals>.<genexpr>#5",
+  "Interview.note_reply.<locals>.<genexpr>#6",
+  "Interview.note_reply.<locals>.<genexpr>#7"
+ ],
+ "restored_generator": true,
+ "edits": [
+  {
+   "first": 7976,
+   "last": 7976,
+   "delta": 41
+  },
+  {
+   "first": 8010,
+   "last": 8010,
+   "delta": 62
+  },
+  {
+   "first": 8015,
+   "last": 8015,
+   "delta": 87
+  },
+  {
+   "first": 8635,
+   "last": 8654,
+   "delta": 1536
+  },
+  {
+   "first": 8672,
+   "last": 8672,
+   "delta": -406
+  },
+  {
+   "first": 8675,
+   "last": 8680,
+   "delta": 872
+  },
+  {
+   "first": 8682,
+   "last": 8682,
+   "delta": 0
+  }
+ ],
+ "detected": [
+  "lost question history",
+  "wrong latch",
+  "missing amount restore"
+ ]
+}

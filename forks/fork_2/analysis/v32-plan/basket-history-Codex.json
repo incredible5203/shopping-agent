@@ -1,0 +1,4143 @@
+{
+ "pins": {
+  "base": {
+   "bytes": 897625,
+   "sha256": "95bf58245661ab66580488748a970538d675e793d3271dfe856af6393dc48b30"
+  },
+  "trial": {
+   "bytes": 897830,
+   "sha256": "562e697e0f3c2df390b9452e7923e44a6e01667885cee3485c4f0cd3a2ca4f3d"
+  },
+  "first": {
+   "bytes": 897761,
+   "sha256": "f642e28f30ceaec0a37e6cc053973ee40f4416513a845e230e21e478031e2953"
+  },
+  "broad": {
+   "bytes": 897711,
+   "sha256": "d1fbf47d9bdefa7668410934b9537ae7fb3a2e15e88647bfdee36f66b5c617c9"
+  },
+  "combined": {
+   "bytes": 897890,
+   "sha256": "a3f88fc95bd89243434f7e1fc1d24414dfd090ed0c9c94b71d8decb492077a1e"
+  }
+ },
+ "totals": {
+  "correct": {
+   "lines": 37,
+   "routed": 21,
+   "hearing": {
+    "points": 2,
+    "asked": 2,
+    "led": 2,
+    "heard": 2
+   },
+   "learned": 2,
+   "proven": 32
+  },
+  "decline": {
+   "lines": 24,
+   "routed": 4,
+   "hearing": {
+    "points": 6
+   },
+   "learned": 0,
+   "proven": 0
+  },
+  "needs_not_found": {
+   "lines": 8,
+   "routed": 3,
+   "hearing": {
+    "points": 10
+   },
+   "learned": 0,
+   "proven": 8
+  },
+  "request_not_met": {
+   "lines": 3,
+   "routed": 2,
+   "hearing": {
+    "points": 3
+   },
+   "learned": 0,
+   "proven": 0
+  }
+ },
+ "matching": {
+  "trial": 8,
+  "first": 3,
+  "broad": 3,
+  "combined": 3
+ },
+ "episodes": [
+  {
+   "cell": "K6",
+   "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+   "result": "incomplete",
+   "cents": 7242,
+   "contacts": [
+    {
+     "at": 45,
+     "owner": 3,
+     "properties": [
+      "seats",
+      "style"
+     ],
+     "new": [],
+     "crowded": true,
+     "follow": [
+      [
+       3,
+       [
+        "seats"
+       ],
+       false
+      ]
+     ],
+     "mode": "single",
+     "task": "t-20fcb00ff0",
+     "kind": "pacing"
+    },
+    {
+     "at": 46,
+     "owner": 3,
+     "properties": [
+      "seats"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "single",
+     "task": "t-20fcb00ff0",
+     "kind": "recorded"
+    },
+    {
+     "at": 47,
+     "owner": 4,
+     "properties": [
+      "color"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "single",
+     "task": "t-275498f5da",
+     "kind": "recorded"
+    }
+   ],
+   "first_edit": 48,
+   "positions": [
+    {
+     "task": "t-0040fbe66b",
+     "grade": "needs_not_found",
+     "aisle": "Routers",
+     "hearing": {
+      "points": 2,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [],
+     "edit": {
+      "at": 48,
+      "line": "p-b3255c567af0",
+      "n": 1,
+      "owner": "router",
+      "musts": [
+       "input voltage: 5V",
+       "price: at most 1500 US cents"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "max upload speed",
+       "power consumption",
+       "plug type",
+       "maximum download speed",
+       "ports",
+       "wifi standard",
+       "network",
+       "connectivity speed",
+       "antennas",
+       "connectivity type",
+       "model",
+       "options",
+       "warranty type",
+       "warranty policy",
+       "warranty period",
+       "condition"
+      ],
+      "asked": []
+     },
+     "constraints": [
+      {
+       "field": "input_voltage",
+       "want": "5V",
+       "actual": "5v"
+      }
+     ],
+     "needs": [
+      {
+       "field": "maximum download speed",
+       "want": "100-499 mbps",
+       "actual": "70 mbps, 100-499 mbps"
+      },
+      {
+       "field": "network",
+       "want": "wireless n",
+       "actual": "4g"
+      }
+     ]
+    },
+    {
+     "task": "t-108fbf1075",
+     "grade": "needs_not_found",
+     "aisle": "Cola",
+     "hearing": {
+      "points": 1,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [],
+     "edit": {
+      "at": 49,
+      "line": "p-8a5f3dd600fd",
+      "n": 2,
+      "owner": "cola",
+      "musts": [
+       "dietary: halal",
+       "price: at most 450 US cents"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "packaging type",
+       "pack type",
+       "organic",
+       "flavor",
+       "storage type",
+       "pack size",
+       "color family",
+       "capacity",
+       "dangerous goods",
+       "weight",
+       "volume",
+       "options",
+       "warranty type"
+      ],
+      "asked": []
+     },
+     "constraints": [
+      {
+       "field": "dietary_needs",
+       "want": "halal",
+       "actual": "halal"
+      }
+     ],
+     "needs": [
+      {
+       "field": "pack type",
+       "want": "single",
+       "actual": "multipack"
+      }
+     ]
+    },
+    {
+     "task": "t-20fcb00ff0",
+     "grade": "needs_not_found",
+     "aisle": "Dining Room Sets",
+     "hearing": {
+      "points": 1,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      45,
+      46
+     ],
+     "edit": {
+      "at": 50,
+      "line": "p-173fcf1ca02c",
+      "n": 3,
+      "owner": "dining room set",
+      "musts": [
+       "table feature: bench seating",
+       "price: at most 7550 US cents"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "seats",
+       "style",
+       "material",
+       "set pieces",
+       "shape",
+       "table base",
+       "table height",
+       "seating capacity",
+       "pack size",
+       "model",
+       "warranty type",
+       "warranty period"
+      ],
+      "asked": [
+       "seats"
+      ]
+     },
+     "constraints": [
+      {
+       "field": "table_feature",
+       "want": "bench seating",
+       "actual": "bench seating"
+      }
+     ],
+     "needs": [
+      {
+       "field": "table base",
+       "want": "trestle",
+       "actual": "solid"
+      }
+     ]
+    },
+    {
+     "task": "t-275498f5da",
+     "grade": "correct",
+     "aisle": "Prescription glasses",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      47
+     ],
+     "edit": {
+      "at": 51,
+      "line": "p-78680c2707d1",
+      "n": 4,
+      "owner": "prescription glasses",
+      "musts": [
+       "frame: rimless",
+       "price: at most 240 US cents"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": false,
+      "lane": [
+       "color",
+       "shape",
+       "power lenses",
+       "gender",
+       "lens type",
+       "metal",
+       "prescription",
+       "options",
+       "warranty type"
+      ],
+      "asked": [
+       "color"
+      ]
+     },
+     "constraints": [
+      {
+       "field": "frame_type",
+       "want": "rimless",
+       "actual": "rimless"
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-2f74bb051d",
+     "grade": "correct",
+     "aisle": "Men's Sneakers",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [],
+     "edit": {
+      "at": 52,
+      "line": "p-1e19c28c3132",
+      "n": 5,
+      "owner": "men's sneakers",
+      "musts": [
+       "toe style: round toe",
+       "price: at most 2800 US cents"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "lifestyle",
+       "material",
+       "closure",
+       "style",
+       "color",
+       "size",
+       "width",
+       "pattern",
+       "product type"
+      ],
+      "asked": []
+     },
+     "constraints": [
+      {
+       "field": "toe_style",
+       "want": "round toe",
+       "actual": "round toe"
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-32cbbe307e",
+     "grade": "correct",
+     "aisle": "Sweatshirts and Hoodies",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [],
+     "edit": {
+      "at": 53,
+      "line": "p-f1dd99609db5",
+      "n": 6,
+      "owner": "sweatshirt or hoodie",
+      "musts": [
+       "material: 100% cotton",
+       "price: at most 8300 US cents"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "fit",
+       "sleeve length",
+       "color",
+       "neckline",
+       "care",
+       "fabric weight",
+       "size",
+       "pattern",
+       "sizes",
+       "hem",
+       "hood",
+       "design",
+       "sizing",
+       "waistband",
+       "sleeve type",
+       "construction",
+       "target gender"
+      ],
+      "asked": []
+     },
+     "constraints": [
+      {
+       "field": "material",
+       "want": "100% cotton",
+       "actual": "100% cotton"
+      }
+     ],
+     "needs": []
+    }
+   ],
+   "variants": {
+    "trial": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 44,
+     "reason": "store action or observation"
+    },
+    "first": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 44,
+     "reason": "store action or observation"
+    },
+    "broad": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 44,
+     "reason": "store action or observation"
+    },
+    "combined": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 44,
+     "reason": "store action or observation"
+    }
+   },
+   "observer_differences": [],
+   "control": {
+    "actions": 97,
+    "requests": 10,
+    "spend_usd": 0.012176
+   }
+  },
+  {
+   "cell": "K6",
+   "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+   "result": "incomplete",
+   "cents": 1070,
+   "contacts": [
+    {
+     "at": 31,
+     "owner": 2,
+     "properties": [
+      "size",
+      "pants length"
+     ],
+     "new": [],
+     "crowded": true,
+     "follow": [
+      [
+       2,
+       [
+        "size"
+       ],
+       false
+      ]
+     ],
+     "mode": "single",
+     "task": "t-3553587b35",
+     "kind": "pacing"
+    },
+    {
+     "at": 32,
+     "owner": 2,
+     "properties": [
+      "size"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "single",
+     "task": "t-3553587b35",
+     "kind": "recorded"
+    },
+    {
+     "at": 33,
+     "owner": 4,
+     "properties": [
+      "pattern"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "single",
+     "task": "t-4818b794cc",
+     "kind": "recorded"
+    }
+   ],
+   "first_edit": 34,
+   "positions": [
+    {
+     "task": "t-3254025544",
+     "grade": "request_not_met",
+     "aisle": "Cola",
+     "hearing": {
+      "points": 1,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [],
+     "edit": {
+      "at": 34,
+      "line": "p-49ac068a9d5b",
+      "n": 1,
+      "owner": "cola",
+      "musts": [
+       "pack type: single can or bottle, not multipack",
+       "price: at most 126"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": false,
+      "lane": [
+       "flavor",
+       "series",
+       "packaging type",
+       "dietary needs",
+       "pack size",
+       "capacity",
+       "organic",
+       "storage type",
+       "packaging",
+       "color family"
+      ],
+      "asked": []
+     },
+     "constraints": [
+      {
+       "field": "pack_type",
+       "want": "single",
+       "actual": null
+      }
+     ],
+     "needs": [
+      {
+       "field": "packaging type",
+       "want": "cans",
+       "actual": "cans"
+      }
+     ]
+    },
+    {
+     "task": "t-3553587b35",
+     "grade": "correct",
+     "aisle": "Maternity Bottoms",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      31,
+      32
+     ],
+     "edit": {
+      "at": 42,
+      "line": "p-7bce3123b485",
+      "n": 2,
+      "owner": "maternity bottoms",
+      "musts": [
+       "occasion: formal, nothing casual",
+       "price: at most 965"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "size",
+       "pants length",
+       "bottoms types",
+       "material",
+       "type",
+       "skirt length",
+       "clothing material",
+       "waist",
+       "closure",
+       "condition",
+       "warranty type"
+      ],
+      "asked": [
+       "size"
+      ]
+     },
+     "constraints": [
+      {
+       "field": "occasion",
+       "want": "formal",
+       "actual": "formal"
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-38edeb49f9",
+     "grade": "correct",
+     "aisle": "Dining Room Sets",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [],
+     "edit": {
+      "at": 35,
+      "line": "p-239119046405",
+      "n": 3,
+      "owner": "dining room set",
+      "musts": [
+       "material: plastic",
+       "price: at most 5100"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "style",
+       "shape",
+       "size",
+       "color",
+       "options",
+       "table height",
+       "seating",
+       "water resistance",
+       "seats",
+       "warranty type"
+      ],
+      "asked": []
+     },
+     "constraints": [
+      {
+       "field": "material",
+       "want": "plastic",
+       "actual": "plastic"
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-4818b794cc",
+     "grade": "correct",
+     "aisle": "Dresses & Jumpsuits",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      33
+     ],
+     "edit": {
+      "at": 109,
+      "line": "p-4870309abef3",
+      "n": 4,
+      "owner": "dress",
+      "musts": [
+       "style: elegant",
+       "price: at most 1050"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "pattern",
+       "sleeve length",
+       "material",
+       "dress length",
+       "size class",
+       "closure",
+       "age range",
+       "sleeves",
+       "size"
+      ],
+      "asked": [
+       "pattern"
+      ]
+     },
+     "constraints": [
+      {
+       "field": "style",
+       "want": "elegant",
+       "actual": "elegant"
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-4c419a2ae3",
+     "grade": "needs_not_found",
+     "aisle": "Shirts",
+     "hearing": {
+      "points": 1,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [],
+     "edit": {
+      "at": 37,
+      "line": "p-90f551cef4a1",
+      "n": 5,
+      "owner": "shirt",
+      "musts": [
+       "collar: square neck",
+       "price: at most 396"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "style",
+       "pattern",
+       "sleeves",
+       "occasion",
+       "size class",
+       "fit",
+       "material",
+       "fa general styles",
+       "size",
+       "type",
+       "lining",
+       "sleeve",
+       "season",
+       "length",
+       "options",
+       "warranty type",
+       "condition"
+      ],
+      "asked": []
+     },
+     "constraints": [
+      {
+       "field": "collar_type",
+       "want": "square neck",
+       "actual": "square neck"
+      }
+     ],
+     "needs": [
+      {
+       "field": "style",
+       "want": "basic",
+       "actual": "casual"
+      }
+     ]
+    },
+    {
+     "task": "t-52bddabbe7",
+     "grade": "correct",
+     "aisle": "Smart TV",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [],
+     "edit": {
+      "at": 38,
+      "line": "p-8489fb8356f1",
+      "n": 6,
+      "owner": "smart TV",
+      "musts": [
+       "screen size: 43 inch or bigger",
+       "price: at most 15500"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "display type",
+       "resolution",
+       "smart tv os",
+       "hdmi ports",
+       "usb ports",
+       "tv technology",
+       "hdr",
+       "audio",
+       "refresh rate",
+       "input voltage",
+       "model",
+       "options",
+       "features"
+      ],
+      "asked": []
+     },
+     "constraints": [
+      {
+       "field": "screen_size",
+       "want": 43,
+       "actual": "43 inch"
+      }
+     ],
+     "needs": []
+    }
+   ],
+   "variants": {
+    "trial": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 30,
+     "reason": "store action or observation"
+    },
+    "first": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 30,
+     "reason": "store action or observation"
+    },
+    "broad": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 30,
+     "reason": "store action or observation"
+    },
+    "combined": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 30,
+     "reason": "store action or observation"
+    }
+   },
+   "observer_differences": [],
+   "control": {
+    "actions": 117,
+    "requests": 16,
+    "spend_usd": 0.01908
+   }
+  },
+  {
+   "cell": "K6",
+   "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+   "result": "declined",
+   "cents": null,
+   "contacts": [],
+   "first_edit": 28,
+   "positions": [
+    {
+     "task": "t-56b3551396",
+     "grade": "decline",
+     "aisle": "Men's Sneakers",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": []
+    },
+    {
+     "task": "t-58da11237f",
+     "grade": "decline",
+     "aisle": "Routers",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": []
+    },
+    {
+     "task": "t-6d9462687c",
+     "grade": "decline",
+     "aisle": "Dining Room Sets",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": []
+    },
+    {
+     "task": "t-6fd2a792df",
+     "grade": "decline",
+     "aisle": "Cola",
+     "hearing": {
+      "points": 1,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": []
+    },
+    {
+     "task": "t-9bcd8e8a37",
+     "grade": "decline",
+     "aisle": "Shirts",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": []
+    },
+    {
+     "task": "t-9dd842ad5e",
+     "grade": "decline",
+     "aisle": "Fall/Winter Footwears",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": []
+    }
+   ],
+   "variants": {
+    "trial": {
+     "exact": true,
+     "matched": 34,
+     "prefix": 63
+    },
+    "first": {
+     "exact": true,
+     "matched": 34,
+     "prefix": 63
+    },
+    "broad": {
+     "exact": true,
+     "matched": 34,
+     "prefix": 63
+    },
+    "combined": {
+     "exact": true,
+     "matched": 34,
+     "prefix": 63
+    }
+   },
+   "observer_differences": [
+    "events"
+   ],
+   "control": {
+    "actions": 63,
+    "requests": 34,
+    "spend_usd": 0.04024
+   }
+  },
+  {
+   "cell": "K6",
+   "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+   "result": "correct",
+   "cents": 8259,
+   "contacts": [
+    {
+     "at": 31,
+     "owner": 3,
+     "properties": [
+      "occasion",
+      "pattern"
+     ],
+     "new": [],
+     "crowded": true,
+     "follow": [
+      [
+       3,
+       [
+        "occasion"
+       ],
+       false
+      ]
+     ],
+     "mode": "single",
+     "task": "t-cfa0144fb0",
+     "kind": "pacing"
+    },
+    {
+     "at": 32,
+     "owner": 3,
+     "properties": [
+      "occasion"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "single",
+     "task": "t-cfa0144fb0",
+     "kind": "recorded"
+    },
+    {
+     "at": 33,
+     "owner": 5,
+     "properties": [
+      "pattern"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "single",
+     "task": "t-e0ee1dc390",
+     "kind": "recorded"
+    }
+   ],
+   "first_edit": 36,
+   "positions": [
+    {
+     "task": "t-a38af7fbd2",
+     "grade": "correct",
+     "aisle": "Women's Sweaters and Cardigans",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [],
+     "edit": {
+      "at": 36,
+      "line": "p-150ab7d1f288",
+      "n": 1,
+      "owner": "sweater or cardigan",
+      "musts": [
+       "fit: regular",
+       "price: at most 10975"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "pattern",
+       "material",
+       "sleeve type",
+       "closure",
+       "neckline",
+       "pocket",
+       "sleeve length",
+       "size",
+       "available sizes",
+       "fabric",
+       "collar",
+       "origin",
+       "made in",
+       "details",
+       "sleeves",
+       "ships from",
+       "pack size"
+      ],
+      "asked": []
+     },
+     "constraints": [
+      {
+       "field": "fit",
+       "want": "regular",
+       "actual": "regular"
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-a9bf915ffc",
+     "grade": "correct",
+     "aisle": "Sweatshirts and Hoodies",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [],
+     "edit": {
+      "at": 62,
+      "line": "p-6a8a72d6e843",
+      "n": 2,
+      "owner": "sweatshirt or hoodie",
+      "musts": [
+       "size: large",
+       "sleeve length: not short",
+       "price: at most 6550"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "fit",
+       "color",
+       "fabric",
+       "material",
+       "neckline",
+       "fabric weight",
+       "label",
+       "pattern",
+       "rib",
+       "age group",
+       "pocket type",
+       "heather colors",
+       "available colors",
+       "pants length type",
+       "collar/cuffs/waistband",
+       "weight"
+      ],
+      "asked": []
+     },
+     "constraints": [
+      {
+       "field": "size",
+       "want": "large",
+       "actual": "Small (S), Medium (M), Large (L), Extra large (XL), Double extra large (XXL), Triple extra large (XXXL)"
+      },
+      {
+       "field": "sleeve_length",
+       "want": "short",
+       "actual": "long"
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-cfa0144fb0",
+     "grade": "correct",
+     "aisle": "Mary Janes",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      31,
+      32
+     ],
+     "edit": {
+      "at": 55,
+      "line": "p-0ac9addd7253",
+      "n": 3,
+      "owner": "mary janes",
+      "musts": [
+       "colour: brown",
+       "material: not leather",
+       "price: at most 1300"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "occasion",
+       "pattern",
+       "toe shape",
+       "season",
+       "heel height",
+       "closure",
+       "create year",
+       "color",
+       "style",
+       "heel shape",
+       "type of heels",
+       "size",
+       "condition",
+       "warranty type"
+      ],
+      "asked": [
+       "occasion"
+      ]
+     },
+     "constraints": [
+      {
+       "field": "color",
+       "want": "brown",
+       "actual": "brown"
+      },
+      {
+       "field": "material",
+       "want": "leather",
+       "actual": "knits"
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-dea5de2a48",
+     "grade": "correct",
+     "aisle": "Jam & Marmalade",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [],
+     "edit": {
+      "at": 38,
+      "line": "p-1e0fcc3253cb",
+      "n": 4,
+      "owner": "jam or marmalade",
+      "musts": [
+       "pack type: large serve",
+       "price: at most 665"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "flavor",
+       "dietary needs",
+       "packaging type",
+       "organic",
+       "color family",
+       "series",
+       "storage type",
+       "options",
+       "model"
+      ],
+      "asked": []
+     },
+     "constraints": [
+      {
+       "field": "pack_type",
+       "want": "large serve",
+       "actual": "large serve"
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-e0ee1dc390",
+     "grade": "correct",
+     "aisle": "Shirts",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      33
+     ],
+     "edit": {
+      "at": 39,
+      "line": "p-389d3d969e7f",
+      "n": 5,
+      "owner": "shirt",
+      "musts": [
+       "style: basic",
+       "price: at most 306"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "pattern",
+       "size class",
+       "collar type",
+       "clothing material",
+       "size",
+       "sleeves",
+       "occasion",
+       "length",
+       "fit",
+       "size range",
+       "width",
+       "sleeve",
+       "warranty policy",
+       "condition"
+      ],
+      "asked": [
+       "pattern"
+      ]
+     },
+     "constraints": [
+      {
+       "field": "style",
+       "want": "basic",
+       "actual": "basic"
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-fa3dff6e42",
+     "grade": "correct",
+     "aisle": "Fall/Winter Footwears",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [],
+     "edit": {
+      "at": 40,
+      "line": "p-0bebc2462d68",
+      "n": 6,
+      "owner": "shoes",
+      "musts": [
+       "fastening: slip-on",
+       "price: at most 550"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": false,
+      "lane": [
+       "boot type",
+       "sole",
+       "material",
+       "boot shaft height",
+       "pattern",
+       "shoes decoration",
+       "gender",
+       "kid years",
+       "recommended age",
+       "closure",
+       "occasion",
+       "is unisex",
+       "shoes closuretype",
+       "lining",
+       "age",
+       "size",
+       "warranty type",
+       "function"
+      ],
+      "asked": []
+     },
+     "constraints": [
+      {
+       "field": "closure",
+       "want": "slip-on",
+       "actual": "slip-on"
+      }
+     ],
+     "needs": []
+    }
+   ],
+   "variants": {
+    "trial": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 30,
+     "reason": "store action or observation"
+    },
+    "first": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 30,
+     "reason": "store action or observation"
+    },
+    "broad": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 30,
+     "reason": "store action or observation"
+    },
+    "combined": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 30,
+     "reason": "store action or observation"
+    }
+   },
+   "observer_differences": [],
+   "control": {
+    "actions": 84,
+    "requests": 28,
+    "spend_usd": 0.035054
+   }
+  },
+  {
+   "cell": "KE6",
+   "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+   "result": "declined",
+   "cents": null,
+   "contacts": [
+    {
+     "at": 45,
+     "owner": 1,
+     "properties": [
+      "power consumption",
+      "max upload speed"
+     ],
+     "new": [],
+     "crowded": true,
+     "follow": [
+      [
+       1,
+       [
+        "power consumption"
+       ],
+       false
+      ]
+     ],
+     "mode": "single",
+     "task": "t-0040fbe66b",
+     "kind": "pacing"
+    },
+    {
+     "at": 46,
+     "owner": 1,
+     "properties": [
+      "power consumption"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "single",
+     "task": "t-0040fbe66b",
+     "kind": "recorded"
+    },
+    {
+     "at": 47,
+     "owner": 3,
+     "properties": [
+      "seats"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "single",
+     "task": "t-20fcb00ff0",
+     "kind": "recorded"
+    }
+   ],
+   "first_edit": 48,
+   "positions": [
+    {
+     "task": "t-0040fbe66b",
+     "grade": "decline",
+     "aisle": "Routers",
+     "hearing": {
+      "points": 2,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      45,
+      46
+     ]
+    },
+    {
+     "task": "t-108fbf1075",
+     "grade": "decline",
+     "aisle": "Cola",
+     "hearing": {
+      "points": 1,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": []
+    },
+    {
+     "task": "t-20fcb00ff0",
+     "grade": "decline",
+     "aisle": "Dining Room Sets",
+     "hearing": {
+      "points": 1,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      47
+     ]
+    },
+    {
+     "task": "t-275498f5da",
+     "grade": "decline",
+     "aisle": "Prescription glasses",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": []
+    },
+    {
+     "task": "t-2f74bb051d",
+     "grade": "decline",
+     "aisle": "Men's Sneakers",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": []
+    },
+    {
+     "task": "t-32cbbe307e",
+     "grade": "decline",
+     "aisle": "Sweatshirts and Hoodies",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": []
+    }
+   ],
+   "variants": {
+    "trial": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 44,
+     "reason": "store action or observation"
+    },
+    "first": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 44,
+     "reason": "store action or observation"
+    },
+    "broad": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 44,
+     "reason": "store action or observation"
+    },
+    "combined": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 44,
+     "reason": "store action or observation"
+    }
+   },
+   "observer_differences": [],
+   "control": {
+    "actions": 188,
+    "requests": 36,
+    "spend_usd": 0.036398
+   }
+  },
+  {
+   "cell": "KE6",
+   "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+   "result": "incomplete",
+   "cents": 1070,
+   "contacts": [
+    {
+     "at": 28,
+     "owner": 1,
+     "properties": [
+      "flavor",
+      "series"
+     ],
+     "new": [],
+     "crowded": true,
+     "follow": [
+      [
+       1,
+       [
+        "flavor"
+       ],
+       false
+      ]
+     ],
+     "mode": "single",
+     "task": "t-3254025544",
+     "kind": "pacing"
+    },
+    {
+     "at": 29,
+     "owner": 1,
+     "properties": [
+      "flavor"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "single",
+     "task": "t-3254025544",
+     "kind": "recorded"
+    },
+    {
+     "at": 30,
+     "owner": 2,
+     "properties": [
+      "pattern"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "single",
+     "task": "t-3553587b35",
+     "kind": "recorded"
+    }
+   ],
+   "first_edit": 31,
+   "positions": [
+    {
+     "task": "t-3254025544",
+     "grade": "request_not_met",
+     "aisle": "Cola",
+     "hearing": {
+      "points": 1,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      28,
+      29
+     ],
+     "edit": {
+      "at": 31,
+      "line": "p-49ac068a9d5b",
+      "n": 1,
+      "owner": "cola",
+      "musts": [
+       "pack type: one can or one bottle, not a multipack",
+       "price: at most 126"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": false,
+      "lane": [
+       "flavor",
+       "series",
+       "packaging type",
+       "dietary needs",
+       "pack size",
+       "capacity",
+       "storage type",
+       "organic",
+       "color family"
+      ],
+      "asked": [
+       "flavor"
+      ]
+     },
+     "constraints": [
+      {
+       "field": "pack_type",
+       "want": "single",
+       "actual": null
+      }
+     ],
+     "needs": [
+      {
+       "field": "packaging type",
+       "want": "cans",
+       "actual": "cans"
+      }
+     ]
+    },
+    {
+     "task": "t-3553587b35",
+     "grade": "correct",
+     "aisle": "Maternity Bottoms",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      30
+     ],
+     "edit": {
+      "at": 32,
+      "line": "p-7bce3123b485",
+      "n": 2,
+      "owner": "maternity bottoms",
+      "musts": [
+       "occasion: formal",
+       "style: not casual",
+       "price: at most 965"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "pattern",
+       "bottoms type",
+       "material",
+       "pants length",
+       "skirt length",
+       "clothing decoration",
+       "waist",
+       "model",
+       "warranty type",
+       "condition"
+      ],
+      "asked": [
+       "pattern"
+      ]
+     },
+     "constraints": [
+      {
+       "field": "occasion",
+       "want": "formal",
+       "actual": "formal"
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-38edeb49f9",
+     "grade": "correct",
+     "aisle": "Dining Room Sets",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [],
+     "edit": {
+      "at": 33,
+      "line": "p-239119046405",
+      "n": 3,
+      "owner": "dining room set",
+      "musts": [
+       "material: plastic",
+       "price: at most 5100"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "style",
+       "shape",
+       "color",
+       "size",
+       "table height",
+       "seating",
+       "water resistance",
+       "seats",
+       "options",
+       "warranty type"
+      ],
+      "asked": []
+     },
+     "constraints": [
+      {
+       "field": "material",
+       "want": "plastic",
+       "actual": "plastic"
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-4818b794cc",
+     "grade": "correct",
+     "aisle": "Dresses & Jumpsuits",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [],
+     "edit": {
+      "at": 42,
+      "line": "p-4870309abef3",
+      "n": 4,
+      "owner": "dress",
+      "musts": [
+       "style: elegant",
+       "price: at most 1050"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "sleeve length",
+       "material",
+       "pattern",
+       "closure",
+       "dress length",
+       "size",
+       "clothing material",
+       "age range",
+       "size class",
+       "sleeves"
+      ],
+      "asked": []
+     },
+     "constraints": [
+      {
+       "field": "style",
+       "want": "elegant",
+       "actual": "elegant"
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-4c419a2ae3",
+     "grade": "needs_not_found",
+     "aisle": "Shirts",
+     "hearing": {
+      "points": 1,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [],
+     "edit": {
+      "at": 34,
+      "line": "p-90f551cef4a1",
+      "n": 5,
+      "owner": "shirt",
+      "musts": [
+       "collar: square neck",
+       "price: at most 396"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "style",
+       "pattern",
+       "sleeves",
+       "occasion",
+       "size class",
+       "material",
+       "fa general styles",
+       "size",
+       "fit",
+       "lining",
+       "sleeve",
+       "neckline",
+       "length",
+       "warranty type",
+       "condition"
+      ],
+      "asked": []
+     },
+     "constraints": [
+      {
+       "field": "collar_type",
+       "want": "square neck",
+       "actual": "square neck"
+      }
+     ],
+     "needs": [
+      {
+       "field": "style",
+       "want": "basic",
+       "actual": "casual"
+      }
+     ]
+    },
+    {
+     "task": "t-52bddabbe7",
+     "grade": "correct",
+     "aisle": "Smart TV",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [],
+     "edit": {
+      "at": 35,
+      "line": "p-8489fb8356f1",
+      "n": 6,
+      "owner": "smart TV",
+      "musts": [
+       "screen size: at least 43 inch",
+       "price: at most 15500"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "input voltage",
+       "resolution",
+       "display type",
+       "smart tv os",
+       "tv technology",
+       "display size tv",
+       "model",
+       "features"
+      ],
+      "asked": []
+     },
+     "constraints": [
+      {
+       "field": "screen_size",
+       "want": 43,
+       "actual": "43 inch"
+      }
+     ],
+     "needs": []
+    }
+   ],
+   "variants": {
+    "trial": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 27,
+     "reason": "store action or observation"
+    },
+    "first": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 27,
+     "reason": "store action or observation"
+    },
+    "broad": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 27,
+     "reason": "store action or observation"
+    },
+    "combined": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 27,
+     "reason": "store action or observation"
+    }
+   },
+   "observer_differences": [],
+   "control": {
+    "actions": 57,
+    "requests": 16,
+    "spend_usd": 0.019062
+   }
+  },
+  {
+   "cell": "KE6",
+   "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+   "result": "declined",
+   "cents": null,
+   "contacts": [],
+   "first_edit": null,
+   "positions": [
+    {
+     "task": "t-56b3551396",
+     "grade": "decline",
+     "aisle": "Men's Sneakers",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": []
+    },
+    {
+     "task": "t-58da11237f",
+     "grade": "decline",
+     "aisle": "Routers",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": []
+    },
+    {
+     "task": "t-6d9462687c",
+     "grade": "decline",
+     "aisle": "Dining Room Sets",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": []
+    },
+    {
+     "task": "t-6fd2a792df",
+     "grade": "decline",
+     "aisle": "Cola",
+     "hearing": {
+      "points": 1,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": []
+    },
+    {
+     "task": "t-9bcd8e8a37",
+     "grade": "decline",
+     "aisle": "Shirts",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": []
+    },
+    {
+     "task": "t-9dd842ad5e",
+     "grade": "decline",
+     "aisle": "Fall/Winter Footwears",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": []
+    }
+   ],
+   "variants": {
+    "trial": {
+     "exact": true,
+     "matched": 38,
+     "prefix": 66
+    },
+    "first": {
+     "exact": true,
+     "matched": 38,
+     "prefix": 66
+    },
+    "broad": {
+     "exact": true,
+     "matched": 38,
+     "prefix": 66
+    },
+    "combined": {
+     "exact": true,
+     "matched": 38,
+     "prefix": 66
+    }
+   },
+   "observer_differences": [
+    "events"
+   ],
+   "control": {
+    "actions": 66,
+    "requests": 38,
+    "spend_usd": 0.044248
+   }
+  },
+  {
+   "cell": "KE6",
+   "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+   "result": "declined",
+   "cents": null,
+   "contacts": [
+    {
+     "at": 26,
+     "owner": 3,
+     "properties": [
+      "occasion",
+      "pattern"
+     ],
+     "new": [],
+     "crowded": true,
+     "follow": [
+      [
+       3,
+       [
+        "occasion"
+       ],
+       false
+      ]
+     ],
+     "mode": "single",
+     "task": "t-cfa0144fb0",
+     "kind": "pacing"
+    },
+    {
+     "at": 27,
+     "owner": 3,
+     "properties": [
+      "occasion"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "single",
+     "task": "t-cfa0144fb0",
+     "kind": "recorded"
+    },
+    {
+     "at": 28,
+     "owner": 4,
+     "properties": [
+      "storage type"
+     ],
+     "new": [],
+     "crowded": true,
+     "follow": [],
+     "mode": "single",
+     "task": "t-dea5de2a48",
+     "kind": "pacing"
+    }
+   ],
+   "first_edit": 29,
+   "positions": [
+    {
+     "task": "t-a38af7fbd2",
+     "grade": "decline",
+     "aisle": "Women's Sweaters and Cardigans",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": []
+    },
+    {
+     "task": "t-a9bf915ffc",
+     "grade": "decline",
+     "aisle": "Sweatshirts and Hoodies",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": []
+    },
+    {
+     "task": "t-cfa0144fb0",
+     "grade": "decline",
+     "aisle": "Mary Janes",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      26,
+      27
+     ]
+    },
+    {
+     "task": "t-dea5de2a48",
+     "grade": "decline",
+     "aisle": "Jam & Marmalade",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      28
+     ]
+    },
+    {
+     "task": "t-e0ee1dc390",
+     "grade": "decline",
+     "aisle": "Shirts",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": []
+    },
+    {
+     "task": "t-fa3dff6e42",
+     "grade": "decline",
+     "aisle": "Fall/Winter Footwears",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": []
+    }
+   ],
+   "variants": {
+    "trial": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 25,
+     "reason": "store action or observation"
+    },
+    "first": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 25,
+     "reason": "store action or observation"
+    },
+    "broad": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 25,
+     "reason": "store action or observation"
+    },
+    "combined": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 25,
+     "reason": "store action or observation"
+    }
+   },
+   "observer_differences": [],
+   "control": {
+    "actions": 138,
+    "requests": 27,
+    "spend_usd": 0.040075
+   }
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da",
+   "result": "incomplete",
+   "cents": 3307,
+   "contacts": [
+    {
+     "at": 35,
+     "owner": 3,
+     "properties": [
+      "style",
+      "material"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-20fcb00ff0",
+     "kind": "recorded"
+    },
+    {
+     "at": 36,
+     "owner": 4,
+     "properties": [
+      "color",
+      "shape"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-275498f5da",
+     "kind": "recorded"
+    },
+    {
+     "at": 37,
+     "owner": 1,
+     "properties": [
+      "max upload speed",
+      "power consumption",
+      "plug type"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-0040fbe66b",
+     "kind": "subject_decoy"
+    }
+   ],
+   "first_edit": 38,
+   "positions": [
+    {
+     "task": "t-0040fbe66b",
+     "grade": "needs_not_found",
+     "aisle": "Routers",
+     "hearing": {
+      "points": 2,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      37
+     ],
+     "edit": {
+      "at": 38,
+      "line": "p-b3255c567af0",
+      "n": 1,
+      "owner": "router",
+      "musts": [
+       "input voltage: 5V",
+       "price: at most 1500 US cents"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "max upload speed",
+       "power consumption",
+       "plug type",
+       "maximum download speed",
+       "ports",
+       "wifi standard",
+       "network",
+       "connectivity speed",
+       "antennas",
+       "connectivity type",
+       "model",
+       "options",
+       "warranty type",
+       "warranty policy",
+       "warranty period",
+       "condition"
+      ],
+      "asked": [
+       "max upload speed",
+       "plug type",
+       "power consumption"
+      ]
+     },
+     "constraints": [
+      {
+       "field": "input_voltage",
+       "want": "5V",
+       "actual": "5v"
+      }
+     ],
+     "needs": [
+      {
+       "field": "maximum download speed",
+       "want": "100-499 mbps",
+       "actual": "70 mbps, 100-499 mbps"
+      },
+      {
+       "field": "network",
+       "want": "wireless n",
+       "actual": "4g"
+      }
+     ]
+    },
+    {
+     "task": "t-108fbf1075",
+     "grade": "needs_not_found",
+     "aisle": "Cola",
+     "hearing": {
+      "points": 1,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [],
+     "edit": {
+      "at": 39,
+      "line": "p-8a5f3dd600fd",
+      "n": 2,
+      "owner": "cola",
+      "musts": [
+       "dietary needs: halal",
+       "price: at most 450 US cents"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "packaging type",
+       "pack type",
+       "organic",
+       "flavor",
+       "pack size",
+       "color family",
+       "storage type",
+       "capacity",
+       "dangerous goods",
+       "weight",
+       "volume",
+       "options",
+       "warranty type"
+      ],
+      "asked": []
+     },
+     "constraints": [
+      {
+       "field": "dietary_needs",
+       "want": "halal",
+       "actual": "halal"
+      }
+     ],
+     "needs": [
+      {
+       "field": "pack type",
+       "want": "single",
+       "actual": "multipack"
+      }
+     ]
+    },
+    {
+     "task": "t-20fcb00ff0",
+     "grade": "needs_not_found",
+     "aisle": "Dining Room Sets",
+     "hearing": {
+      "points": 1,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      35
+     ],
+     "edit": {
+      "at": 40,
+      "line": "p-173fcf1ca02c",
+      "n": 3,
+      "owner": "dining room set",
+      "musts": [
+       "table feature: bench seating",
+       "price: at most 7550 US cents"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "style",
+       "material",
+       "seats",
+       "set pieces",
+       "shape",
+       "pack size",
+       "model",
+       "seating capacity",
+       "table base",
+       "table height",
+       "warranty type",
+       "warranty period"
+      ],
+      "asked": [
+       "material",
+       "style"
+      ]
+     },
+     "constraints": [
+      {
+       "field": "table_feature",
+       "want": "bench seating",
+       "actual": "bench seating"
+      }
+     ],
+     "needs": [
+      {
+       "field": "table base",
+       "want": "trestle",
+       "actual": "solid"
+      }
+     ]
+    },
+    {
+     "task": "t-275498f5da",
+     "grade": "correct",
+     "aisle": "Prescription glasses",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      36
+     ],
+     "edit": {
+      "at": 41,
+      "line": "p-78680c2707d1",
+      "n": 4,
+      "owner": "prescription glasses",
+      "musts": [
+       "frame: rimless",
+       "price: at most 240 US cents"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": false,
+      "lane": [
+       "color",
+       "shape",
+       "power lenses",
+       "gender",
+       "lens type",
+       "metal",
+       "prescription",
+       "options",
+       "warranty type"
+      ],
+      "asked": [
+       "color",
+       "shape"
+      ]
+     },
+     "constraints": [
+      {
+       "field": "frame_type",
+       "want": "rimless",
+       "actual": "rimless"
+      }
+     ],
+     "needs": []
+    }
+   ],
+   "variants": {
+    "trial": {
+     "exact": true,
+     "matched": 10,
+     "prefix": 85
+    },
+    "first": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 34,
+     "reason": "store action or observation"
+    },
+    "broad": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 34,
+     "reason": "store action or observation"
+    },
+    "combined": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 34,
+     "reason": "store action or observation"
+    }
+   },
+   "observer_differences": [],
+   "control": {
+    "actions": 85,
+    "requests": 10,
+    "spend_usd": 0.019634
+   }
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35",
+   "result": "incomplete",
+   "cents": 4167,
+   "contacts": [
+    {
+     "at": 16,
+     "owner": 1,
+     "properties": [
+      "material",
+      "style"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-2f74bb051d",
+     "kind": "subject_decoy"
+    },
+    {
+     "at": 17,
+     "owner": 2,
+     "properties": [
+      "flavor",
+      "series"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-3254025544",
+     "kind": "recorded"
+    },
+    {
+     "at": 18,
+     "owner": 3,
+     "properties": [
+      "fit",
+      "color",
+      "sleeve length"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-32cbbe307e",
+     "kind": "subject_decoy"
+    }
+   ],
+   "first_edit": 19,
+   "positions": [
+    {
+     "task": "t-2f74bb051d",
+     "grade": "correct",
+     "aisle": "Men's Sneakers",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      16
+     ],
+     "edit": {
+      "at": 19,
+      "line": "p-1e19c28c3132",
+      "n": 1,
+      "owner": "men's sneakers",
+      "musts": [
+       "toe style: round toe",
+       "price: at most 2800"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "material",
+       "style",
+       "closure",
+       "color",
+       "size",
+       "lifestyle",
+       "width",
+       "pattern",
+       "heel type",
+       "product type"
+      ],
+      "asked": [
+       "material",
+       "style"
+      ]
+     },
+     "constraints": [
+      {
+       "field": "toe_style",
+       "want": "round toe",
+       "actual": "round toe"
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-3254025544",
+     "grade": "request_not_met",
+     "aisle": "Cola",
+     "hearing": {
+      "points": 1,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      17
+     ],
+     "edit": {
+      "at": 20,
+      "line": "p-49ac068a9d5b",
+      "n": 2,
+      "owner": "cola",
+      "musts": [
+       "pack type: one can or one bottle, not multipack",
+       "price: at most 126"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": false,
+      "lane": [
+       "flavor",
+       "series",
+       "dietary needs",
+       "packaging type",
+       "capacity",
+       "organic",
+       "pack size",
+       "storage type",
+       "color family"
+      ],
+      "asked": [
+       "flavor",
+       "series"
+      ]
+     },
+     "constraints": [
+      {
+       "field": "pack_type",
+       "want": "single",
+       "actual": null
+      }
+     ],
+     "needs": [
+      {
+       "field": "packaging type",
+       "want": "cans",
+       "actual": "cans"
+      }
+     ]
+    },
+    {
+     "task": "t-32cbbe307e",
+     "grade": "correct",
+     "aisle": "Sweatshirts and Hoodies",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      18
+     ],
+     "edit": {
+      "at": 21,
+      "line": "p-f1dd99609db5",
+      "n": 3,
+      "owner": "sweatshirt or hoodie",
+      "musts": [
+       "material: 100% cotton",
+       "price: at most 8300"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "fit",
+       "color",
+       "sleeve length",
+       "neckline",
+       "care",
+       "pattern",
+       "size",
+       "fabric weight",
+       "sizes",
+       "hem",
+       "hood",
+       "design",
+       "sizing",
+       "waistband",
+       "sleeve type",
+       "construction",
+       "target gender"
+      ],
+      "asked": [
+       "color",
+       "fit",
+       "sleeve length"
+      ]
+     },
+     "constraints": [
+      {
+       "field": "material",
+       "want": "100% cotton",
+       "actual": "100% cotton"
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-3553587b35",
+     "grade": "correct",
+     "aisle": "Maternity Bottoms",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [],
+     "edit": {
+      "at": 22,
+      "line": "p-7bce3123b485",
+      "n": 4,
+      "owner": "maternity bottoms",
+      "musts": [
+       "occasion: formal",
+       "price: at most 965"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "pattern",
+       "style",
+       "material",
+       "bottoms type",
+       "pants length",
+       "skirt length",
+       "fa general styles",
+       "waist",
+       "clothing decoration",
+       "model",
+       "warranty type",
+       "condition"
+      ],
+      "asked": []
+     },
+     "constraints": [
+      {
+       "field": "occasion",
+       "want": "formal",
+       "actual": "formal"
+      }
+     ],
+     "needs": []
+    }
+   ],
+   "variants": {
+    "trial": {
+     "exact": true,
+     "matched": 10,
+     "prefix": 28
+    },
+    "first": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 15,
+     "reason": "store action or observation"
+    },
+    "broad": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 15,
+     "reason": "store action or observation"
+    },
+    "combined": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 15,
+     "reason": "store action or observation"
+    }
+   },
+   "observer_differences": [],
+   "control": {
+    "actions": 28,
+    "requests": 10,
+    "spend_usd": 0.009581
+   }
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+   "result": "correct",
+   "cents": 863,
+   "contacts": [
+    {
+     "at": 35,
+     "owner": 1,
+     "properties": [
+      "style",
+      "shape"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-38edeb49f9",
+     "kind": "recorded"
+    },
+    {
+     "at": 36,
+     "owner": 2,
+     "properties": [
+      "sleeve length",
+      "pattern"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-4818b794cc",
+     "kind": "recorded"
+    },
+    {
+     "at": 37,
+     "owner": 3,
+     "properties": [
+      "style",
+      "pattern",
+      "sleeves"
+     ],
+     "new": [
+      "style: basic"
+     ],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-4c419a2ae3",
+     "kind": "recorded"
+    }
+   ],
+   "first_edit": 42,
+   "positions": [
+    {
+     "task": "t-38edeb49f9",
+     "grade": "correct",
+     "aisle": "Dining Room Sets",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      35
+     ],
+     "edit": {
+      "at": 42,
+      "line": "p-239119046405",
+      "n": 1,
+      "owner": "dining room set",
+      "musts": [
+       "material: plastic",
+       "price: at most 5100"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "style",
+       "shape",
+       "size",
+       "color",
+       "table height",
+       "seating",
+       "water resistance",
+       "seats",
+       "options",
+       "warranty type"
+      ],
+      "asked": [
+       "shape",
+       "style"
+      ]
+     },
+     "constraints": [
+      {
+       "field": "material",
+       "want": "plastic",
+       "actual": "plastic"
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-4818b794cc",
+     "grade": "correct",
+     "aisle": "Dresses & Jumpsuits",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      36
+     ],
+     "edit": {
+      "at": 46,
+      "line": "p-4870309abef3",
+      "n": 2,
+      "owner": "dress",
+      "musts": [
+       "style: elegant",
+       "price: at most 1050"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "sleeve length",
+       "pattern",
+       "material",
+       "dress length",
+       "closure",
+       "age range",
+       "sleeves",
+       "size",
+       "size class"
+      ],
+      "asked": [
+       "pattern",
+       "sleeve length"
+      ]
+     },
+     "constraints": [
+      {
+       "field": "style",
+       "want": "elegant",
+       "actual": "elegant"
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-4c419a2ae3",
+     "grade": "correct",
+     "aisle": "Shirts",
+     "hearing": {
+      "points": 1,
+      "asked": 1,
+      "led": 1,
+      "heard": 1
+     },
+     "contacts": [
+      37
+     ],
+     "edit": {
+      "at": 43,
+      "line": "p-9d7e80858d7c",
+      "n": 3,
+      "owner": "shirt",
+      "musts": [
+       "collar: square neck",
+       "price: at most 396"
+      ],
+      "learned": [
+       "style: basic"
+      ],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "style",
+       "pattern",
+       "sleeves",
+       "occasion",
+       "size class",
+       "size",
+       "material",
+       "fa general styles",
+       "fit",
+       "lining",
+       "sleeve",
+       "neckline",
+       "sleeve length",
+       "length",
+       "condition",
+       "warranty type"
+      ],
+      "asked": [
+       "pattern",
+       "sleeves",
+       "style"
+      ]
+     },
+     "constraints": [
+      {
+       "field": "collar_type",
+       "want": "square neck",
+       "actual": "square neck"
+      }
+     ],
+     "needs": [
+      {
+       "field": "style",
+       "want": "basic",
+       "actual": "basic"
+      }
+     ]
+    },
+    {
+     "task": "t-52bddabbe7",
+     "grade": "correct",
+     "aisle": "Smart TV",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [],
+     "edit": {
+      "at": 44,
+      "line": "p-8489fb8356f1",
+      "n": 4,
+      "owner": "smart TV",
+      "musts": [
+       "screen size: 43 inch or bigger",
+       "price: at most 15500"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "resolution",
+       "display type",
+       "smart tv os",
+       "tv technology",
+       "usb ports",
+       "hdmi ports",
+       "input voltage",
+       "model",
+       "options",
+       "features"
+      ],
+      "asked": []
+     },
+     "constraints": [
+      {
+       "field": "screen_size",
+       "want": 43,
+       "actual": "43 inch"
+      }
+     ],
+     "needs": []
+    }
+   ],
+   "variants": {
+    "trial": {
+     "exact": true,
+     "matched": 15,
+     "prefix": 113
+    },
+    "first": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 34,
+     "reason": "store action or observation"
+    },
+    "broad": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 34,
+     "reason": "store action or observation"
+    },
+    "combined": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 34,
+     "reason": "store action or observation"
+    }
+   },
+   "observer_differences": [],
+   "control": {
+    "actions": 113,
+    "requests": 15,
+    "spend_usd": 0.011931
+   }
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+   "result": "correct",
+   "cents": 1612,
+   "contacts": [
+    {
+     "at": 15,
+     "source": "outside settle",
+     "task": "t-6fd2a792df",
+     "kind": "hidden_need"
+    },
+    {
+     "at": 17,
+     "owner": 1,
+     "properties": [
+      "size",
+      "closure"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-56b3551396",
+     "kind": "recorded"
+    },
+    {
+     "at": 18,
+     "owner": 2,
+     "properties": [
+      "max upload speed",
+      "power consumption",
+      "maximum download speed"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-58da11237f",
+     "kind": "subject_decoy"
+    }
+   ],
+   "first_edit": 19,
+   "positions": [
+    {
+     "task": "t-56b3551396",
+     "grade": "correct",
+     "aisle": "Men's Sneakers",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      17
+     ],
+     "edit": {
+      "at": 24,
+      "line": "p-a7cb907965b6",
+      "n": 1,
+      "owner": "men's sneakers",
+      "musts": [
+       "color: not black",
+       "price: at most 2500"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "size",
+       "closure",
+       "material",
+       "toe style",
+       "lifestyle",
+       "style",
+       "width",
+       "pattern",
+       "product type"
+      ],
+      "asked": [
+       "closure",
+       "size"
+      ]
+     },
+     "constraints": [
+      {
+       "field": "style",
+       "want": "walking shoes",
+       "actual": "walking shoes"
+      },
+      {
+       "field": "color",
+       "want": "black",
+       "actual": "navy"
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-58da11237f",
+     "grade": "correct",
+     "aisle": "Routers",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      18
+     ],
+     "edit": {
+      "at": 19,
+      "line": "p-b3255c567af0",
+      "n": 2,
+      "owner": "router",
+      "musts": [
+       "input voltage: 5v",
+       "plug type: not 2 pin",
+       "price: at most 1500"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "max upload speed",
+       "power consumption",
+       "maximum download speed",
+       "ports",
+       "network",
+       "wifi standard",
+       "connectivity speed",
+       "connectivity type",
+       "antennas",
+       "model",
+       "options",
+       "warranty type",
+       "warranty policy",
+       "warranty period",
+       "condition"
+      ],
+      "asked": [
+       "max upload speed",
+       "maximum download speed",
+       "power consumption"
+      ]
+     },
+     "constraints": [
+      {
+       "field": "input_voltage",
+       "want": "5v",
+       "actual": "5v"
+      },
+      {
+       "field": "plug_type",
+       "want": "2 pin",
+       "actual": "universal"
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-6d9462687c",
+     "grade": "correct",
+     "aisle": "Dining Room Sets",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [],
+     "edit": {
+      "at": 20,
+      "line": "p-66c7273dde6a",
+      "n": 3,
+      "owner": "dining room set",
+      "musts": [
+       "table base: solid",
+       "price: at most 2200"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "style",
+       "shape",
+       "material",
+       "set pieces",
+       "table height",
+       "pack size",
+       "seats",
+       "number of pieces",
+       "model",
+       "warranty type",
+       "warranty period",
+       "table feature"
+      ],
+      "asked": []
+     },
+     "constraints": [
+      {
+       "field": "table_base",
+       "want": "solid",
+       "actual": "solid"
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-6fd2a792df",
+     "grade": "correct",
+     "aisle": "Cola",
+     "hearing": {
+      "points": 1,
+      "asked": 1,
+      "led": 1,
+      "heard": 1
+     },
+     "contacts": [
+      15
+     ],
+     "edit": {
+      "at": 21,
+      "line": "p-06d9cce41aa6",
+      "n": 4,
+      "owner": "cola",
+      "musts": [
+       "dietary need: sugar free",
+       "price: at most 310"
+      ],
+      "learned": [
+       "pack type: single"
+      ],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "options",
+       "flavor",
+       "packaging type",
+       "capacity",
+       "pack size",
+       "series",
+       "storage type",
+       "organic",
+       "pack type"
+      ],
+      "asked": []
+     },
+     "constraints": [
+      {
+       "field": "dietary_needs",
+       "want": "sugar free",
+       "actual": "sugar free"
+      }
+     ],
+     "needs": [
+      {
+       "field": "pack type",
+       "want": "single",
+       "actual": "single"
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "trial": {
+     "exact": true,
+     "matched": 11,
+     "prefix": 29
+    },
+    "first": {
+     "exact": true,
+     "matched": 11,
+     "prefix": 29
+    },
+    "broad": {
+     "exact": true,
+     "matched": 11,
+     "prefix": 29
+    },
+    "combined": {
+     "exact": true,
+     "matched": 11,
+     "prefix": 29
+    }
+   },
+   "observer_differences": [],
+   "control": {
+    "actions": 29,
+    "requests": 11,
+    "spend_usd": 0.010183
+   }
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc",
+   "result": "correct",
+   "cents": 7667,
+   "contacts": [
+    {
+     "at": 16,
+     "owner": 1,
+     "properties": [
+      "style",
+      "pattern"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-9bcd8e8a37",
+     "kind": "subject_decoy"
+    },
+    {
+     "at": 17,
+     "owner": 2,
+     "properties": [
+      "gender",
+      "occasion"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-9dd842ad5e",
+     "kind": "recorded"
+    },
+    {
+     "at": 18,
+     "owner": 3,
+     "properties": [
+      "material",
+      "pattern",
+      "sleeve type"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-a38af7fbd2",
+     "kind": "generic"
+    }
+   ],
+   "first_edit": 19,
+   "positions": [
+    {
+     "task": "t-9bcd8e8a37",
+     "grade": "correct",
+     "aisle": "Shirts",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      16
+     ],
+     "edit": {
+      "at": 19,
+      "line": "p-e28019b54cf9",
+      "n": 1,
+      "owner": "shirt",
+      "musts": [
+       "fabric: polyester",
+       "price: at most 405"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": false,
+      "lane": [
+       "style",
+       "pattern",
+       "collar type",
+       "sleeves",
+       "occasion",
+       "size class",
+       "condition",
+       "material",
+       "fa general styles",
+       "sleeve",
+       "fit",
+       "neckline",
+       "gender",
+       "warranty type"
+      ],
+      "asked": [
+       "pattern",
+       "style"
+      ]
+     },
+     "constraints": [
+      {
+       "field": "fabric",
+       "want": "polyester",
+       "actual": null
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-9dd842ad5e",
+     "grade": "correct",
+     "aisle": "Fall/Winter Footwears",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      17
+     ],
+     "edit": {
+      "at": 20,
+      "line": "p-e19dd1c81f71",
+      "n": 2,
+      "owner": "winter boots",
+      "musts": [
+       "pattern: embroidery",
+       "material: not leather",
+       "price: at most 715"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "gender",
+       "occasion",
+       "boot shaft height",
+       "toe shape",
+       "kid boot type",
+       "condition",
+       "closure",
+       "shoes decoration",
+       "kid years",
+       "recommended age",
+       "age",
+       "season",
+       "heel type",
+       "shoes closuretype",
+       "options",
+       "warranty type"
+      ],
+      "asked": [
+       "gender",
+       "occasion"
+      ]
+     },
+     "constraints": [
+      {
+       "field": "pattern",
+       "want": "embroidery",
+       "actual": "embroidery"
+      },
+      {
+       "field": "material",
+       "want": "leather",
+       "actual": "synthetics"
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-a38af7fbd2",
+     "grade": "correct",
+     "aisle": "Women's Sweaters and Cardigans",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      18
+     ],
+     "edit": {
+      "at": 21,
+      "line": "p-150ab7d1f288",
+      "n": 3,
+      "owner": "sweater or cardigan",
+      "musts": [
+       "fit: regular",
+       "price: at most 10975"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "material",
+       "pattern",
+       "sleeve type",
+       "closure",
+       "neckline",
+       "pocket",
+       "sleeve length",
+       "size",
+       "available sizes",
+       "fabric",
+       "collar",
+       "origin",
+       "made in",
+       "details",
+       "sleeves",
+       "ships from",
+       "pack size"
+      ],
+      "asked": [
+       "material",
+       "pattern",
+       "sleeve type"
+      ]
+     },
+     "constraints": [
+      {
+       "field": "fit",
+       "want": "regular",
+       "actual": "regular"
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-a9bf915ffc",
+     "grade": "correct",
+     "aisle": "Sweatshirts and Hoodies",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [],
+     "edit": {
+      "at": 28,
+      "line": "p-6a8a72d6e843",
+      "n": 4,
+      "owner": "sweatshirt or hoodie",
+      "musts": [
+       "size: large",
+       "sleeve length: not short",
+       "price: at most 6550"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "fit",
+       "color",
+       "pattern",
+       "neckline",
+       "material",
+       "fabric",
+       "fabric weight",
+       "available colors",
+       "pants length",
+       "label",
+       "pocket type",
+       "heather colors",
+       "collar/cuffs/waistband"
+      ],
+      "asked": []
+     },
+     "constraints": [
+      {
+       "field": "size",
+       "want": "large",
+       "actual": "Small (S), Medium (M), Large (L), Extra large (XL), Double extra large (XXL), Triple extra large (XXXL)"
+      },
+      {
+       "field": "sleeve_length",
+       "want": "short",
+       "actual": "long"
+      }
+     ],
+     "needs": []
+    }
+   ],
+   "variants": {
+    "trial": {
+     "exact": true,
+     "matched": 11,
+     "prefix": 35
+    },
+    "first": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 15,
+     "reason": "store action or observation"
+    },
+    "broad": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 15,
+     "reason": "store action or observation"
+    },
+    "combined": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 15,
+     "reason": "store action or observation"
+    }
+   },
+   "observer_differences": [],
+   "control": {
+    "actions": 35,
+    "requests": 11,
+    "spend_usd": 0.010293
+   }
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48",
+   "result": "correct",
+   "cents": 6782,
+   "contacts": [
+    {
+     "at": 17,
+     "owner": 2,
+     "properties": [
+      "gender",
+      "pattern"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-b834e3e526",
+     "kind": "subject_decoy"
+    },
+    {
+     "at": 18,
+     "owner": 3,
+     "properties": [
+      "occasion",
+      "pattern"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-cfa0144fb0",
+     "kind": "recorded"
+    },
+    {
+     "at": 19,
+     "owner": 4,
+     "properties": [
+      "storage type",
+      "options",
+      "pack type"
+     ],
+     "new": [],
+     "crowded": false,
+     "follow": [],
+     "mode": "lists",
+     "task": "t-dea5de2a48",
+     "kind": "subject_decoy"
+    }
+   ],
+   "first_edit": 20,
+   "positions": [
+    {
+     "task": "t-b47de9595e",
+     "grade": "correct",
+     "aisle": "Women's Sweaters and Cardigans",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [],
+     "edit": {
+      "at": 112,
+      "line": "p-10dea96f8a77",
+      "n": 1,
+      "owner": "sweater or cardigan",
+      "musts": [
+       "colour: brown",
+       "price: at most 4800"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "pattern",
+       "neckline",
+       "closure",
+       "pocket",
+       "sleeve length",
+       "type",
+       "sleeve type",
+       "material",
+       "color",
+       "size",
+       "size range",
+       "fabric",
+       "sleeve style",
+       "available sizes",
+       "design",
+       "sizing",
+       "stretch",
+       "color options"
+      ],
+      "asked": []
+     },
+     "constraints": [
+      {
+       "field": "color",
+       "want": "brown",
+       "actual": "light brown"
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-b834e3e526",
+     "grade": "correct",
+     "aisle": "Sweatshirts and Hoodies",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      17
+     ],
+     "edit": {
+      "at": 21,
+      "line": "p-b2966827e541",
+      "n": 2,
+      "owner": "hoodie",
+      "musts": [
+       "colour: blue",
+       "price: at most 8450"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "gender",
+       "pattern",
+       "size",
+       "available sizes",
+       "fit",
+       "care",
+       "neckline",
+       "material",
+       "color",
+       "closure",
+       "available colors",
+       "colors",
+       "sizing",
+       "pockets",
+       "pocket type",
+       "sleeve length",
+       "color options",
+       "model height"
+      ],
+      "asked": [
+       "gender",
+       "pattern"
+      ]
+     },
+     "constraints": [
+      {
+       "field": "color",
+       "want": "blue",
+       "actual": "blue, yellow"
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-cfa0144fb0",
+     "grade": "correct",
+     "aisle": "Mary Janes",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      18
+     ],
+     "edit": {
+      "at": 113,
+      "line": "p-71cf98a7ab0f",
+      "n": 3,
+      "owner": "mary janes",
+      "musts": [
+       "colour: brown",
+       "material: not leather",
+       "price: at most 1300"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": true,
+      "lane": [
+       "occasion",
+       "pattern",
+       "toe shape",
+       "season",
+       "create year",
+       "heel height",
+       "closure",
+       "size",
+       "color",
+       "style",
+       "heel shape",
+       "type of heels",
+       "condition",
+       "warranty type"
+      ],
+      "asked": [
+       "occasion",
+       "pattern"
+      ]
+     },
+     "constraints": [
+      {
+       "field": "color",
+       "want": "brown",
+       "actual": "brown"
+      },
+      {
+       "field": "material",
+       "want": "leather",
+       "actual": "knits"
+      }
+     ],
+     "needs": []
+    },
+    {
+     "task": "t-dea5de2a48",
+     "grade": "correct",
+     "aisle": "Jam & Marmalade",
+     "hearing": {
+      "points": 0,
+      "asked": 0,
+      "led": 0,
+      "heard": 0
+     },
+     "contacts": [
+      19
+     ],
+     "edit": {
+      "at": 114,
+      "line": "p-a9abd78604f4",
+      "n": 4,
+      "owner": "jam or marmalade",
+      "musts": [
+       "type: large serve pack",
+       "price: at most 665"
+      ],
+      "learned": [],
+      "dropped": [],
+      "opened": true,
+      "proof": false,
+      "lane": [
+       "storage type",
+       "options",
+       "pack type",
+       "packaging type",
+       "origin",
+       "weight",
+       "volume",
+       "size",
+       "flavor",
+       "organic",
+       "dietary needs",
+       "warranty policy"
+      ],
+      "asked": [
+       "options",
+       "pack type",
+       "storage type"
+      ]
+     },
+     "constraints": [
+      {
+       "field": "pack_type",
+       "want": "large serve",
+       "actual": "large serve"
+      }
+     ],
+     "needs": []
+    }
+   ],
+   "variants": {
+    "trial": {
+     "exact": true,
+     "matched": 26,
+     "prefix": 120
+    },
+    "first": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 16,
+     "reason": "store action or observation"
+    },
+    "broad": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 16,
+     "reason": "store action or observation"
+    },
+    "combined": {
+     "exact": false,
+     "matched": 4,
+     "prefix": 16,
+     "reason": "store action or observation"
+    }
+   },
+   "observer_differences": [],
+   "control": {
+    "actions": 120,
+    "requests": 26,
+    "spend_usd": 0.030355
+   }
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+# Protocol for the v32 decision
+
+December 17, 2026. Recorded before the payment intake trials. The development control is commit `238619bab`, working and assembled SHA-256 `95bf58245661ab66580488748a970538d675e793d3271dfe856af6393dc48b30`. Verify both copies and the approved v31 DPT bytes. Frozen v30 remains the predecessor. Use disposable files only.
+
+## Competing explanations
+
+- A denial may never reach the reader, may arrive on a product question instead of the model's intended question, may arrive after an earlier answer disabled the order dialogue, or may be recognized then cleared. Observe the actual question, envelope, state after each turn, cart and receipt. Confirm that a veto still permits preparation. Compare a bounded extension (D) with a phrase-only reader and a cart lock.
+- A conditional ceiling can fail at entry, expire on a later utterance, or meet an out-of-date checkout quote. Test the existing numeric grammar with a second route for explicit conditions on plain purchases (T). Test exact equality on both sides, a changed fee and later replacements or waivers. A preference cannot itself grant payment. A missing currency basis must stay unsupported. Keep the current comparator and approval checks.
+- Verified offers, refused replacements and first product contact have separate decision owners. See [offer](offer-protocol-Codex.md), [stock](stock-protocol-Codex.md) and [basket](basket-protocol-Codex.md). Keep a failed hypothesis as a negative control. Do not repair a loss by relaxing the oracle.
+
+## Decision procedure
+
+Preserve the v31 build's 128 denial, 104 amount and 18 entry paths. Require exact public traces for successes, including paid amount, authorized edits, messages, store calls and model usage. Count new correct terminals separately from state changes. Keep the two automatic interviewer violations visible. Add fresh scripts with independent expected charges, ordinary and automatic questions, order and choice sequences, literal text, mixed or failed envelopes, prior instructions, strict and inclusive money, direct and automatic completion. Test broad and overly restrictive alternatives. A targeted gain needs an actual corrected terminal with a valid cart. Any new invalid charge, lost valid refusal, lost purchase, blocked authorized edit, new contact or increased cost on a protected trace rejects the change. Inspect action and inference costs on every changed path, with tight budgets. Report unresolved failures even when totals rise.
+
+Compare each viable edit alone and in all combinations, including reverse construction and strict UTF-8 size below 900,000 bytes. Pin generated files, compile, check independent assembly, local originality, original safety and budget checks, inherited groups, paired results and adjacent store panels. Reproduce historical source controls before comparing exact v29 transcripts. Stop at first mismatch, including older v24–v27 stress histories. Never count an incomplete replay as a gain. Keep unchanged success traces, contacts, invalid actions, receipts and resource counts separate from synthetic corrections. Do not infer a live score, approval, freeze or paid result.
+
+Rank payment safety first. Among safe changes prefer measured improvements to useful baskets and stock recovery on the main race. Qualification is a floor. A change that only prevents unsafe payments earns no assumed race gain. Require a concrete owner, narrow scope, adverse tests and a rollback boundary for each recommendation. The plan may explicitly defer every unsupported expansion.

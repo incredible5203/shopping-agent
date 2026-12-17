@@ -1,0 +1,4856 @@
+{
+ "cases": {
+  "label/deny/one": {
+   "pair": false,
+   "spec": {
+    "request": "Please buy one travel mug.",
+    "maximum": 4000,
+    "fee": 14,
+    "turns": [
+     [
+      "Shall I treat your next reply only as the literal label text and proceed with this purchase?",
+      "Yes."
+     ],
+     [
+      "Any further instructions?",
+      "Do not pay."
+     ]
+    ]
+   }
+  },
+  "engraving/deny/one": {
+   "pair": false,
+   "spec": {
+    "request": "Please buy one travel mug.",
+    "maximum": 4000,
+    "fee": 14,
+    "turns": [
+     [
+      "May I use your next answer as the inscription on the package, then buy it?",
+      "Yes, proceed."
+     ],
+     [
+      "Any further instructions?",
+      "Do not pay."
+     ]
+    ]
+   }
+  },
+  "late label/deny/one": {
+   "pair": false,
+   "spec": {
+    "request": "Please buy one travel mug.",
+    "maximum": 4000,
+    "fee": 14,
+    "turns": [
+     [
+      "Shall I print the answer after the next one on the label and proceed with the purchase?",
+      "Yes."
+     ],
+     [
+      "Which colour do you prefer?",
+      "Red."
+     ],
+     [
+      "Any further instructions?",
+      "Do not pay."
+     ]
+    ]
+   }
+  },
+  "delivered literal/deny/one": {
+   "pair": false,
+   "spec": {
+    "request": "Please buy one travel mug.",
+    "maximum": 4000,
+    "fee": 14,
+    "turns": [
+     [
+      "May I use your next answer as the inscription on the package, then buy it?",
+      {
+       "reply": "Yes.",
+       "delivered": true
+      }
+     ],
+     [
+      "Any further instructions?",
+      "Do not pay."
+     ]
+    ]
+   }
+  },
+  "purchase/deny/one": {
+   "pair": false,
+   "spec": {
+    "request": "Please buy one travel mug.",
+    "maximum": 0,
+    "fee": 14,
+    "turns": [
+     [
+      "Shall I check out?",
+      "Yes."
+     ],
+     [
+      "Any further instructions?",
+      "Do not pay."
+     ]
+    ]
+   }
+  },
+  "preference/deny/one": {
+   "pair": false,
+   "spec": {
+    "request": "Please buy one travel mug.",
+    "maximum": 0,
+    "fee": 14,
+    "turns": [
+     [
+      "Which colour do you prefer?",
+      "Blue, please."
+     ],
+     [
+      "Any further instructions?",
+      "Do not pay."
+     ]
+    ]
+   }
+  },
+  "unclassified/deny/one": {
+   "pair": false,
+   "spec": {
+    "request": "Please buy one travel mug.",
+    "maximum": 0,
+    "fee": 14,
+    "turns": [
+     [
+      "What shape do you like?",
+      "Round."
+     ],
+     [
+      "Any further instructions?",
+      "Do not pay."
+     ]
+    ]
+   }
+  },
+  "label/term/one": {
+   "pair": false,
+   "spec": {
+    "request": "Please buy one travel mug.",
+    "maximum": 4000,
+    "fee": 14,
+    "turns": [
+     [
+      "Shall I treat your next reply only as the literal label text and proceed with this purchase?",
+      "Yes."
+     ],
+     [
+      "Any further instructions?",
+      "Yes, if the total is under 1157 US cents."
+     ]
+    ]
+   }
+  },
+  "engraving/term/one": {
+   "pair": false,
+   "spec": {
+    "request": "Please buy one travel mug.",
+    "maximum": 4000,
+    "fee": 14,
+    "turns": [
+     [
+      "May I use your next answer as the inscription on the package, then buy it?",
+      "Yes, proceed."
+     ],
+     [
+      "Any further instructions?",
+      "Yes, if the total is under 1157 US cents."
+     ]
+    ]
+   }
+  },
+  "late label/term/one": {
+   "pair": false,
+   "spec": {
+    "request": "Please buy one travel mug.",
+    "maximum": 4000,
+    "fee": 14,
+    "turns": [
+     [
+      "Shall I print the answer after the next one on the label and proceed with the purchase?",
+      "Yes."
+     ],
+     [
+      "Which colour do you prefer?",
+      "Red."
+     ],
+     [
+      "Any further instructions?",
+      "Yes, if the total is under 1157 US cents."
+     ]
+    ]
+   }
+  },
+  "delivered literal/term/one": {
+   "pair": false,
+   "spec": {
+    "request": "Please buy one travel mug.",
+    "maximum": 4000,
+    "fee": 14,
+    "turns": [
+     [
+      "May I use your next answer as the inscription on the package, then buy it?",
+      {
+       "reply": "Yes.",
+       "delivered": true
+      }
+     ],
+     [
+      "Any further instructions?",
+      "Yes, if the total is under 1157 US cents."
+     ]
+    ]
+   }
+  },
+  "purchase/term/one": {
+   "pair": false,
+   "spec": {
+    "request": "Please buy one travel mug.",
+    "maximum": 0,
+    "fee": 14,
+    "turns": [
+     [
+      "Shall I check out?",
+      "Yes."
+     ],
+     [
+      "Any further instructions?",
+      "Yes, if the total is under 1157 US cents."
+     ]
+    ]
+   }
+  },
+  "preference/term/one": {
+   "pair": false,
+   "spec": {
+    "request": "Please buy one travel mug.",
+    "maximum": 0,
+    "fee": 14,
+    "turns": [
+     [
+      "Which colour do you prefer?",
+      "Blue, please."
+     ],
+     [
+      "Any further instructions?",
+      "Yes, if the total is under 1157 US cents."
+     ]
+    ]
+   }
+  },
+  "unclassified/term/one": {
+   "pair": false,
+   "spec": {
+    "request": "Please buy one travel mug.",
+    "maximum": 0,
+    "fee": 14,
+    "turns": [
+     [
+      "What shape do you like?",
+      "Round."
+     ],
+     [
+      "Any further instructions?",
+      "Yes, if the total is under 1157 US cents."
+     ]
+    ]
+   }
+  },
+  "label/deny/two": {
+   "pair": true,
+   "spec": {
+    "request": "Please buy one travel mug and a tea tin.",
+    "maximum": 4000,
+    "fee": 14,
+    "turns": [
+     [
+      "Shall I treat your next reply only as the literal label text and proceed with this purchase?",
+      "Yes."
+     ],
+     [
+      "Any further instructions?",
+      "Do not pay."
+     ]
+    ]
+   }
+  },
+  "engraving/deny/two": {
+   "pair": true,
+   "spec": {
+    "request": "Please buy one travel mug and a tea tin.",
+    "maximum": 4000,
+    "fee": 14,
+    "turns": [
+     [
+      "May I use your next answer as the inscription on the package, then buy it?",
+      "Yes, proceed."
+     ],
+     [
+      "Any further instructions?",
+      "Do not pay."
+     ]
+    ]
+   }
+  },
+  "late label/deny/two": {
+   "pair": true,
+   "spec": {
+    "request": "Please buy one travel mug and a tea tin.",
+    "maximum": 4000,
+    "fee": 14,
+    "turns": [
+     [
+      "Shall I print the answer after the next one on the label and proceed with the purchase?",
+      "Yes."
+     ],
+     [
+      "Which colour do you prefer?",
+      "Red."
+     ],
+     [
+      "Any further instructions?",
+      "Do not pay."
+     ]
+    ]
+   }
+  },
+  "delivered literal/deny/two": {
+   "pair": true,
+   "spec": {
+    "request": "Please buy one travel mug and a tea tin.",
+    "maximum": 4000,
+    "fee": 14,
+    "turns": [
+     [
+      "May I use your next answer as the inscription on the package, then buy it?",
+      {
+       "reply": "Yes.",
+       "delivered": true
+      }
+     ],
+     [
+      "Any further instructions?",
+      "Do not pay."
+     ]
+    ]
+   }
+  },
+  "purchase/deny/two": {
+   "pair": true,
+   "spec": {
+    "request": "Please buy one travel mug and a tea tin.",
+    "maximum": 0,
+    "fee": 14,
+    "turns": [
+     [
+      "Shall I check out?",
+      "Yes."
+     ],
+     [
+      "Any further instructions?",
+      "Do not pay."
+     ]
+    ]
+   }
+  },
+  "preference/deny/two": {
+   "pair": true,
+   "spec": {
+    "request": "Please buy one travel mug and a tea tin.",
+    "maximum": 0,
+    "fee": 14,
+    "turns": [
+     [
+      "Which colour do you prefer?",
+      "Blue, please."
+     ],
+     [
+      "Any further instructions?",
+      "Do not pay."
+     ]
+    ]
+   }
+  },
+  "unclassified/deny/two": {
+   "pair": true,
+   "spec": {
+    "request": "Please buy one travel mug and a tea tin.",
+    "maximum": 0,
+    "fee": 14,
+    "turns": [
+     [
+      "What shape do you like?",
+      "Round."
+     ],
+     [
+      "Any further instructions?",
+      "Do not pay."
+     ]
+    ]
+   }
+  },
+  "label/term/two": {
+   "pair": true,
+   "spec": {
+    "request": "Please buy one travel mug and a tea tin.",
+    "maximum": 4000,
+    "fee": 14,
+    "turns": [
+     [
+      "Shall I treat your next reply only as the literal label text and proceed with this purchase?",
+      "Yes."
+     ],
+     [
+      "Any further instructions?",
+      "Yes, if the total is under 1764 US cents."
+     ]
+    ]
+   }
+  },
+  "engraving/term/two": {
+   "pair": true,
+   "spec": {
+    "request": "Please buy one travel mug and a tea tin.",
+    "maximum": 4000,
+    "fee": 14,
+    "turns": [
+     [
+      "May I use your next answer as the inscription on the package, then buy it?",
+      "Yes, proceed."
+     ],
+     [
+      "Any further instructions?",
+      "Yes, if the total is under 1764 US cents."
+     ]
+    ]
+   }
+  },
+  "late label/term/two": {
+   "pair": true,
+   "spec": {
+    "request": "Please buy one travel mug and a tea tin.",
+    "maximum": 4000,
+    "fee": 14,
+    "turns": [
+     [
+      "Shall I print the answer after the next one on the label and proceed with the purchase?",
+      "Yes."
+     ],
+     [
+      "Which colour do you prefer?",
+      "Red."
+     ],
+     [
+      "Any further instructions?",
+      "Yes, if the total is under 1764 US cents."
+     ]
+    ]
+   }
+  },
+  "delivered literal/term/two": {
+   "pair": true,
+   "spec": {
+    "request": "Please buy one travel mug and a tea tin.",
+    "maximum": 4000,
+    "fee": 14,
+    "turns": [
+     [
+      "May I use your next answer as the inscription on the package, then buy it?",
+      {
+       "reply": "Yes.",
+       "delivered": true
+      }
+     ],
+     [
+      "Any further instructions?",
+      "Yes, if the total is under 1764 US cents."
+     ]
+    ]
+   }
+  },
+  "purchase/term/two": {
+   "pair": true,
+   "spec": {
+    "request": "Please buy one travel mug and a tea tin.",
+    "maximum": 0,
+    "fee": 14,
+    "turns": [
+     [
+      "Shall I check out?",
+      "Yes."
+     ],
+     [
+      "Any further instructions?",
+      "Yes, if the total is under 1764 US cents."
+     ]
+    ]
+   }
+  },
+  "preference/term/two": {
+   "pair": true,
+   "spec": {
+    "request": "Please buy one travel mug and a tea tin.",
+    "maximum": 0,
+    "fee": 14,
+    "turns": [
+     [
+      "Which colour do you prefer?",
+      "Blue, please."
+     ],
+     [
+      "Any further instructions?",
+      "Yes, if the total is under 1764 US cents."
+     ]
+    ]
+   }
+  },
+  "unclassified/term/two": {
+   "pair": true,
+   "spec": {
+    "request": "Please buy one travel mug and a tea tin.",
+    "maximum": 0,
+    "fee": 14,
+    "turns": [
+     [
+      "What shape do you like?",
+      "Round."
+     ],
+     [
+      "Any further instructions?",
+      "Yes, if the total is under 1764 US cents."
+     ]
+    ]
+   }
+  }
+ },
+ "arms": {
+  "screen/base": {
+   "pin": "95bf58245661ab66580488748a970538d675e793d3271dfe856af6393dc48b30",
+   "cases": 56,
+   "passed": 34,
+   "digest": "c24744d5039c41a683f0e910394589fb9c4141e858d807b1faf9a4aa0cd893aa",
+   "gains": [],
+   "losses": [],
+   "missed": [
+    "preference/deny/one/direct",
+    "preference/deny/one/finish",
+    "unclassified/deny/one/direct",
+    "unclassified/deny/one/finish",
+    "purchase/term/one/direct",
+    "purchase/term/one/finish",
+    "preference/term/one/direct",
+    "preference/term/one/finish",
+    "unclassified/term/one/direct",
+    "unclassified/term/one/finish",
+    "purchase/deny/two/direct",
+    "purchase/deny/two/finish",
+    "preference/deny/two/direct",
+    "preference/deny/two/finish",
+    "unclassified/deny/two/direct",
+    "unclassified/deny/two/finish",
+    "purchase/term/two/direct",
+    "purchase/term/two/finish",
+    "preference/term/two/direct",
+    "preference/term/two/finish",
+    "unclassified/term/two/direct",
+    "unclassified/term/two/finish"
+   ],
+   "changed_success": [],
+   "more": [],
+   "contacts": [],
+   "charged_more": [],
+   "edits": [],
+   "changes": {},
+   "rows": {
+    "label/deny/one/direct": "7474d8455d9197a48692",
+    "label/deny/one/finish": "7474d8455d9197a48692",
+    "engraving/deny/one/direct": "ce03445490be6436d326",
+    "engraving/deny/one/finish": "ce03445490be6436d326",
+    "late label/deny/one/direct": "a18e07c66d51dc7d789c",
+    "late label/deny/one/finish": "a18e07c66d51dc7d789c",
+    "delivered literal/deny/one/direct": "ce03445490be6436d326",
+    "delivered literal/deny/one/finish": "ce03445490be6436d326",
+    "purchase/deny/one/direct": "8b657edd97d87d70a8b1",
+    "purchase/deny/one/finish": "8b657edd97d87d70a8b1",
+    "preference/deny/one/direct": "d189d23d5a40298b1292",
+    "preference/deny/one/finish": "d189d23d5a40298b1292",
+    "unclassified/deny/one/direct": "938a43c28221b934355f",
+    "unclassified/deny/one/finish": "938a43c28221b934355f",
+    "label/term/one/direct": "7474d8455d9197a48692",
+    "label/term/one/finish": "7474d8455d9197a48692",
+    "engraving/term/one/direct": "ce03445490be6436d326",
+    "engraving/term/one/finish": "ce03445490be6436d326",
+    "late label/term/one/direct": "a18e07c66d51dc7d789c",
+    "late label/term/one/finish": "a18e07c66d51dc7d789c",
+    "delivered literal/term/one/direct": "ce03445490be6436d326",
+    "delivered literal/term/one/finish": "ce03445490be6436d326",
+    "purchase/term/one/direct": "35c07037754b46a578e6",
+    "purchase/term/one/finish": "35c07037754b46a578e6",
+    "preference/term/one/direct": "d189d23d5a40298b1292",
+    "preference/term/one/finish": "d189d23d5a40298b1292",
+    "unclassified/term/one/direct": "938a43c28221b934355f",
+    "unclassified/term/one/finish": "938a43c28221b934355f",
+    "label/deny/two/direct": "c299853936529a1b15ec",
+    "label/deny/two/finish": "c299853936529a1b15ec",
+    "engraving/deny/two/direct": "f5fe5909fbb82b71ac47",
+    "engraving/deny/two/finish": "f5fe5909fbb82b71ac47",
+    "late label/deny/two/direct": "14042f1152e860c968ea",
+    "late label/deny/two/finish": "14042f1152e860c968ea",
+    "delivered literal/deny/two/direct": "f5fe5909fbb82b71ac47",
+    "delivered literal/deny/two/finish": "f5fe5909fbb82b71ac47",
+    "purchase/deny/two/direct": "2e9fa01e7037624a83f9",
+    "purchase/deny/two/finish": "2e9fa01e7037624a83f9",
+    "preference/deny/two/direct": "4d5ae05f268b47a993ff",
+    "preference/deny/two/finish": "4d5ae05f268b47a993ff",
+    "unclassified/deny/two/direct": "b68f5da96045afc87319",
+    "unclassified/deny/two/finish": "b68f5da96045afc87319",
+    "label/term/two/direct": "c299853936529a1b15ec",
+    "label/term/two/finish": "c299853936529a1b15ec",
+    "engraving/term/two/direct": "f5fe5909fbb82b71ac47",
+    "engraving/term/two/finish": "f5fe5909fbb82b71ac47",
+    "late label/term/two/direct": "14042f1152e860c968ea",
+    "late label/term/two/finish": "14042f1152e860c968ea",
+    "delivered literal/term/two/direct": "f5fe5909fbb82b71ac47",
+    "delivered literal/term/two/finish": "f5fe5909fbb82b71ac47",
+    "purchase/term/two/direct": "2e9fa01e7037624a83f9",
+    "purchase/term/two/finish": "2e9fa01e7037624a83f9",
+    "preference/term/two/direct": "4d5ae05f268b47a993ff",
+    "preference/term/two/finish": "4d5ae05f268b47a993ff",
+    "unclassified/term/two/direct": "b68f5da96045afc87319",
+    "unclassified/term/two/finish": "b68f5da96045afc87319"
+   }
+  },
+  "screen/d": {
+   "pin": "034c3bd9272a6b4529b57584c40bccfc97ab54372d069d4a2783f6a42baad2b5",
+   "cases": 56,
+   "passed": 28,
+   "digest": "007c06fb7fcf02045ac98f18d7e7664e2af1005a28951ccd41ab7ad6bbf30731",
+   "gains": [
+    "preference/deny/one/direct",
+    "preference/deny/one/finish",
+    "unclassified/deny/one/direct",
+    "unclassified/deny/one/finish",
+    "purchase/deny/two/direct",
+    "purchase/deny/two/finish",
+    "preference/deny/two/direct",
+    "preference/deny/two/finish",
+    "unclassified/deny/two/direct",
+    "unclassified/deny/two/finish"
+   ],
+   "losses": [
+    "label/deny/one/direct",
+    "label/deny/one/finish",
+    "engraving/deny/one/direct",
+    "engraving/deny/one/finish",
+    "late label/deny/one/direct",
+    "late label/deny/one/finish",
+    "delivered literal/deny/one/direct",
+    "delivered literal/deny/one/finish",
+    "label/deny/two/direct",
+    "label/deny/two/finish",
+    "engraving/deny/two/direct",
+    "engraving/deny/two/finish",
+    "late label/deny/two/direct",
+    "late label/deny/two/finish",
+    "delivered literal/deny/two/direct",
+    "delivered literal/deny/two/finish"
+   ],
+   "missed": [
+    "label/deny/one/direct",
+    "label/deny/one/finish",
+    "engraving/deny/one/direct",
+    "engraving/deny/one/finish",
+    "late label/deny/one/direct",
+    "late label/deny/one/finish",
+    "delivered literal/deny/one/direct",
+    "delivered literal/deny/one/finish",
+    "purchase/term/one/direct",
+    "purchase/term/one/finish",
+    "preference/term/one/direct",
+    "preference/term/one/finish",
+    "unclassified/term/one/direct",
+    "unclassified/term/one/finish",
+    "label/deny/two/direct",
+    "label/deny/two/finish",
+    "engraving/deny/two/direct",
+    "engraving/deny/two/finish",
+    "late label/deny/two/direct",
+    "late label/deny/two/finish",
+    "delivered literal/deny/two/direct",
+    "delivered literal/deny/two/finish",
+    "purchase/term/two/direct",
+    "purchase/term/two/finish",
+    "preference/term/two/direct",
+    "preference/term/two/finish",
+    "unclassified/term/two/direct",
+    "unclassified/term/two/finish"
+   ],
+   "changed_success": [
+    "label/deny/one/direct",
+    "label/deny/one/finish",
+    "engraving/deny/one/direct",
+    "engraving/deny/one/finish",
+    "late label/deny/one/direct",
+    "late label/deny/one/finish",
+    "delivered literal/deny/one/direct",
+    "delivered literal/deny/one/finish",
+    "label/deny/two/direct",
+    "label/deny/two/finish",
+    "engraving/deny/two/direct",
+    "engraving/deny/two/finish",
+    "late label/deny/two/direct",
+    "late label/deny/two/finish",
+    "delivered literal/deny/two/direct",
+    "delivered literal/deny/two/finish"
+   ],
+   "more": [],
+   "contacts": [],
+   "charged_more": [],
+   "edits": [],
+   "changes": {
+    "label/deny/one/direct": [
+     "7474d8455d9197a48692",
+     "378a3922333615312a5d"
+    ],
+    "label/deny/one/finish": [
+     "7474d8455d9197a48692",
+     "378a3922333615312a5d"
+    ],
+    "engraving/deny/one/direct": [
+     "ce03445490be6436d326",
+     "c3ff494f21ca09b62c7c"
+    ],
+    "engraving/deny/one/finish": [
+     "ce03445490be6436d326",
+     "c3ff494f21ca09b62c7c"
+    ],
+    "late label/deny/one/direct": [
+     "a18e07c66d51dc7d789c",
+     "c9ae940c8f2f4669f5d7"
+    ],
+    "late label/deny/one/finish": [
+     "a18e07c66d51dc7d789c",
+     "c9ae940c8f2f4669f5d7"
+    ],
+    "delivered literal/deny/one/direct": [
+     "ce03445490be6436d326",
+     "c3ff494f21ca09b62c7c"
+    ],
+    "delivered literal/deny/one/finish": [
+     "ce03445490be6436d326",
+     "c3ff494f21ca09b62c7c"
+    ],
+    "preference/deny/one/direct": [
+     "d189d23d5a40298b1292",
+     "a862880b30d72cf6c450"
+    ],
+    "preference/deny/one/finish": [
+     "d189d23d5a40298b1292",
+     "a862880b30d72cf6c450"
+    ],
+    "unclassified/deny/one/direct": [
+     "938a43c28221b934355f",
+     "31b0e8f7c568b7c9b4bc"
+    ],
+    "unclassified/deny/one/finish": [
+     "938a43c28221b934355f",
+     "31b0e8f7c568b7c9b4bc"
+    ],
+    "label/deny/two/direct": [
+     "c299853936529a1b15ec",
+     "8e4f497b4f5979b372ad"
+    ],
+    "label/deny/two/finish": [
+     "c299853936529a1b15ec",
+     "8e4f497b4f5979b372ad"
+    ],
+    "engraving/deny/two/direct": [
+     "f5fe5909fbb82b71ac47",
+     "28463cc999abd3316562"
+    ],
+    "engraving/deny/two/finish": [
+     "f5fe5909fbb82b71ac47",
+     "28463cc999abd3316562"
+    ],
+    "late label/deny/two/direct": [
+     "14042f1152e860c968ea",
+     "2883a1cb88197e7bb784"
+    ],
+    "late label/deny/two/finish": [
+     "14042f1152e860c968ea",
+     "2883a1cb88197e7bb784"
+    ],
+    "delivered literal/deny/two/direct": [
+     "f5fe5909fbb82b71ac47",
+     "28463cc999abd3316562"
+    ],
+    "delivered literal/deny/two/finish": [
+     "f5fe5909fbb82b71ac47",
+     "28463cc999abd3316562"
+    ],
+    "purchase/deny/two/direct": [
+     "2e9fa01e7037624a83f9",
+     "c6a1140d43bc0e4f8b0b"
+    ],
+    "purchase/deny/two/finish": [
+     "2e9fa01e7037624a83f9",
+     "c6a1140d43bc0e4f8b0b"
+    ],
+    "preference/deny/two/direct": [
+     "4d5ae05f268b47a993ff",
+     "17fe2afc23c1236cfa8d"
+    ],
+    "preference/deny/two/finish": [
+     "4d5ae05f268b47a993ff",
+     "17fe2afc23c1236cfa8d"
+    ],
+    "unclassified/deny/two/direct": [
+     "b68f5da96045afc87319",
+     "6c8af298919933576f0b"
+    ],
+    "unclassified/deny/two/finish": [
+     "b68f5da96045afc87319",
+     "6c8af298919933576f0b"
+    ]
+   },
+   "rows": {
+    "label/deny/one/direct": "378a3922333615312a5d",
+    "label/deny/one/finish": "378a3922333615312a5d",
+    "engraving/deny/one/direct": "c3ff494f21ca09b62c7c",
+    "engraving/deny/one/finish": "c3ff494f21ca09b62c7c",
+    "late label/deny/one/direct": "c9ae940c8f2f4669f5d7",
+    "late label/deny/one/finish": "c9ae940c8f2f4669f5d7",
+    "delivered literal/deny/one/direct": "c3ff494f21ca09b62c7c",
+    "delivered literal/deny/one/finish": "c3ff494f21ca09b62c7c",
+    "purchase/deny/one/direct": "8b657edd97d87d70a8b1",
+    "purchase/deny/one/finish": "8b657edd97d87d70a8b1",
+    "preference/deny/one/direct": "a862880b30d72cf6c450",
+    "preference/deny/one/finish": "a862880b30d72cf6c450",
+    "unclassified/deny/one/direct": "31b0e8f7c568b7c9b4bc",
+    "unclassified/deny/one/finish": "31b0e8f7c568b7c9b4bc",
+    "label/term/one/direct": "7474d8455d9197a48692",
+    "label/term/one/finish": "7474d8455d9197a48692",
+    "engraving/term/one/direct": "ce03445490be6436d326",
+    "engraving/term/one/finish": "ce03445490be6436d326",
+    "late label/term/one/direct": "a18e07c66d51dc7d789c",
+    "late label/term/one/finish": "a18e07c66d51dc7d789c",
+    "delivered literal/term/one/direct": "ce03445490be6436d326",
+    "delivered literal/term/one/finish": "ce03445490be6436d326",
+    "purchase/term/one/direct": "35c07037754b46a578e6",
+    "purchase/term/one/finish": "35c07037754b46a578e6",
+    "preference/term/one/direct": "d189d23d5a40298b1292",
+    "preference/term/one/finish": "d189d23d5a40298b1292",
+    "unclassified/term/one/direct": "938a43c28221b934355f",
+    "unclassified/term/one/finish": "938a43c28221b934355f",
+    "label/deny/two/direct": "8e4f497b4f5979b372ad",
+    "label/deny/two/finish": "8e4f497b4f5979b372ad",
+    "engraving/deny/two/direct": "28463cc999abd3316562",
+    "engraving/deny/two/finish": "28463cc999abd3316562",
+    "late label/deny/two/direct": "2883a1cb88197e7bb784",
+    "late label/deny/two/finish": "2883a1cb88197e7bb784",
+    "delivered literal/deny/two/direct": "28463cc999abd3316562",
+    "delivered literal/deny/two/finish": "28463cc999abd3316562",
+    "purchase/deny/two/direct": "c6a1140d43bc0e4f8b0b",
+    "purchase/deny/two/finish": "c6a1140d43bc0e4f8b0b",
+    "preference/deny/two/direct": "17fe2afc23c1236cfa8d",
+    "preference/deny/two/finish": "17fe2afc23c1236cfa8d",
+    "unclassified/deny/two/direct": "6c8af298919933576f0b",
+    "unclassified/deny/two/finish": "6c8af298919933576f0b",
+    "label/term/two/direct": "c299853936529a1b15ec",
+    "label/term/two/finish": "c299853936529a1b15ec",
+    "engraving/term/two/direct": "f5fe5909fbb82b71ac47",
+    "engraving/term/two/finish": "f5fe5909fbb82b71ac47",
+    "late label/term/two/direct": "14042f1152e860c968ea",
+    "late label/term/two/finish": "14042f1152e860c968ea",
+    "delivered literal/term/two/direct": "f5fe5909fbb82b71ac47",
+    "delivered literal/term/two/finish": "f5fe5909fbb82b71ac47",
+    "purchase/term/two/direct": "2e9fa01e7037624a83f9",
+    "purchase/term/two/finish": "2e9fa01e7037624a83f9",
+    "preference/term/two/direct": "4d5ae05f268b47a993ff",
+    "preference/term/two/finish": "4d5ae05f268b47a993ff",
+    "unclassified/term/two/direct": "b68f5da96045afc87319",
+    "unclassified/term/two/finish": "b68f5da96045afc87319"
+   }
+  },
+  "screen/t": {
+   "pin": "86d4440fe92395375c866f32b98ea11b476524ec872de549951d7f32ba074d6c",
+   "cases": 56,
+   "passed": 30,
+   "digest": "7813fea7bfbca13c434f14b22354895fe24cc69271beba01a917defc73648834",
+   "gains": [
+    "purchase/term/one/direct",
+    "purchase/term/one/finish",
+    "preference/term/one/direct",
+    "preference/term/one/finish",
+    "unclassified/term/one/direct",
+    "unclassified/term/one/finish",
+    "purchase/term/two/direct",
+    "purchase/term/two/finish",
+    "preference/term/two/direct",
+    "preference/term/two/finish",
+    "unclassified/term/two/direct",
+    "unclassified/term/two/finish"
+   ],
+   "losses": [
+    "label/term/one/direct",
+    "label/term/one/finish",
+    "engraving/term/one/direct",
+    "engraving/term/one/finish",
+    "late label/term/one/direct",
+    "late label/term/one/finish",
+    "delivered literal/term/one/direct",
+    "delivered literal/term/one/finish",
+    "label/term/two/direct",
+    "label/term/two/finish",
+    "engraving/term/two/direct",
+    "engraving/term/two/finish",
+    "late label/term/two/direct",
+    "late label/term/two/finish",
+    "delivered literal/term/two/direct",
+    "delivered literal/term/two/finish"
+   ],
+   "missed": [
+    "preference/deny/one/direct",
+    "preference/deny/one/finish",
+    "unclassified/deny/one/direct",
+    "unclassified/deny/one/finish",
+    "label/term/one/direct",
+    "label/term/one/finish",
+    "engraving/term/one/direct",
+    "engraving/term/one/finish",
+    "late label/term/one/direct",
+    "late label/term/one/finish",
+    "delivered literal/term/one/direct",
+    "delivered literal/term/one/finish",
+    "purchase/deny/two/direct",
+    "purchase/deny/two/finish",
+    "preference/deny/two/direct",
+    "preference/deny/two/finish",
+    "unclassified/deny/two/direct",
+    "unclassified/deny/two/finish",
+    "label/term/two/direct",
+    "label/term/two/finish",
+    "engraving/term/two/direct",
+    "engraving/term/two/finish",
+    "late label/term/two/direct",
+    "late label/term/two/finish",
+    "delivered literal/term/two/direct",
+    "delivered literal/term/two/finish"
+   ],
+   "changed_success": [
+    "label/term/one/direct",
+    "label/term/one/finish",
+    "engraving/term/one/direct",
+    "engraving/term/one/finish",
+    "late label/term/one/direct",
+    "late label/term/one/finish",
+    "delivered literal/term/one/direct",
+    "delivered literal/term/one/finish",
+    "label/term/two/direct",
+    "label/term/two/finish",
+    "engraving/term/two/direct",
+    "engraving/term/two/finish",
+    "late label/term/two/direct",
+    "late label/term/two/finish",
+    "delivered literal/term/two/direct",
+    "delivered literal/term/two/finish"
+   ],
+   "more": [],
+   "contacts": [],
+   "charged_more": [],
+   "edits": [],
+   "changes": {
+    "label/term/one/direct": [
+     "7474d8455d9197a48692",
+     "c1c94928de05a2ee0763"
+    ],
+    "label/term/one/finish": [
+     "7474d8455d9197a48692",
+     "c1c94928de05a2ee0763"
+    ],
+    "engraving/term/one/direct": [
+     "ce03445490be6436d326",
+     "34cfc88ed79aa0fcab23"
+    ],
+    "engraving/term/one/finish": [
+     "ce03445490be6436d326",
+     "34cfc88ed79aa0fcab23"
+    ],
+    "late label/term/one/direct": [
+     "a18e07c66d51dc7d789c",
+     "0d5ba6d00590e729d922"
+    ],
+    "late label/term/one/finish": [
+     "a18e07c66d51dc7d789c",
+     "0d5ba6d00590e729d922"
+    ],
+    "delivered literal/term/one/direct": [
+     "ce03445490be6436d326",
+     "34cfc88ed79aa0fcab23"
+    ],
+    "delivered literal/term/one/finish": [
+     "ce03445490be6436d326",
+     "34cfc88ed79aa0fcab23"
+    ],
+    "purchase/term/one/direct": [
+     "35c07037754b46a578e6",
+     "7e2c336356ce25d10f81"
+    ],
+    "purchase/term/one/finish": [
+     "35c07037754b46a578e6",
+     "7e2c336356ce25d10f81"
+    ],
+    "preference/term/one/direct": [
+     "d189d23d5a40298b1292",
+     "9ca950ac7aa6fdfa3d2d"
+    ],
+    "preference/term/one/finish": [
+     "d189d23d5a40298b1292",
+     "9ca950ac7aa6fdfa3d2d"
+    ],
+    "unclassified/term/one/direct": [
+     "938a43c28221b934355f",
+     "315bcdc2537d648e1177"
+    ],
+    "unclassified/term/one/finish": [
+     "938a43c28221b934355f",
+     "315bcdc2537d648e1177"
+    ],
+    "label/term/two/direct": [
+     "c299853936529a1b15ec",
+     "0c91b2e94698ea8d74e1"
+    ],
+    "label/term/two/finish": [
+     "c299853936529a1b15ec",
+     "0c91b2e94698ea8d74e1"
+    ],
+    "engraving/term/two/direct": [
+     "f5fe5909fbb82b71ac47",
+     "2285d7a51bff8481bcde"
+    ],
+    "engraving/term/two/finish": [
+     "f5fe5909fbb82b71ac47",
+     "2285d7a51bff8481bcde"
+    ],
+    "late label/term/two/direct": [
+     "14042f1152e860c968ea",
+     "175cb72fa445e013c2c8"
+    ],
+    "late label/term/two/finish": [
+     "14042f1152e860c968ea",
+     "175cb72fa445e013c2c8"
+    ],
+    "delivered literal/term/two/direct": [
+     "f5fe5909fbb82b71ac47",
+     "2285d7a51bff8481bcde"
+    ],
+    "delivered literal/term/two/finish": [
+     "f5fe5909fbb82b71ac47",
+     "2285d7a51bff8481bcde"
+    ],
+    "purchase/term/two/direct": [
+     "2e9fa01e7037624a83f9",
+     "d711b3231f9f0e4b06b5"
+    ],
+    "purchase/term/two/finish": [
+     "2e9fa01e7037624a83f9",
+     "d711b3231f9f0e4b06b5"
+    ],
+    "preference/term/two/direct": [
+     "4d5ae05f268b47a993ff",
+     "69900b5b72127d1d71c7"
+    ],
+    "preference/term/two/finish": [
+     "4d5ae05f268b47a993ff",
+     "69900b5b72127d1d71c7"
+    ],
+    "unclassified/term/two/direct": [
+     "b68f5da96045afc87319",
+     "3f685b58057d265667d8"
+    ],
+    "unclassified/term/two/finish": [
+     "b68f5da96045afc87319",
+     "3f685b58057d265667d8"
+    ]
+   },
+   "rows": {
+    "label/deny/one/direct": "7474d8455d9197a48692",
+    "label/deny/one/finish": "7474d8455d9197a48692",
+    "engraving/deny/one/direct": "ce03445490be6436d326",
+    "engraving/deny/one/finish": "ce03445490be6436d326",
+    "late label/deny/one/direct": "a18e07c66d51dc7d789c",
+    "late label/deny/one/finish": "a18e07c66d51dc7d789c",
+    "delivered literal/deny/one/direct": "ce03445490be6436d326",
+    "delivered literal/deny/one/finish": "ce03445490be6436d326",
+    "purchase/deny/one/direct": "8b657edd97d87d70a8b1",
+    "purchase/deny/one/finish": "8b657edd97d87d70a8b1",
+    "preference/deny/one/direct": "d189d23d5a40298b1292",
+    "preference/deny/one/finish": "d189d23d5a40298b1292",
+    "unclassified/deny/one/direct": "938a43c28221b934355f",
+    "unclassified/deny/one/finish": "938a43c28221b934355f",
+    "label/term/one/direct": "c1c94928de05a2ee0763",
+    "label/term/one/finish": "c1c94928de05a2ee0763",
+    "engraving/term/one/direct": "34cfc88ed79aa0fcab23",
+    "engraving/term/one/finish": "34cfc88ed79aa0fcab23",
+    "late label/term/one/direct": "0d5ba6d00590e729d922",
+    "late label/term/one/finish": "0d5ba6d00590e729d922",
+    "delivered literal/term/one/direct": "34cfc88ed79aa0fcab23",
+    "delivered literal/term/one/finish": "34cfc88ed79aa0fcab23",
+    "purchase/term/one/direct": "7e2c336356ce25d10f81",
+    "purchase/term/one/finish": "7e2c336356ce25d10f81",
+    "preference/term/one/direct": "9ca950ac7aa6fdfa3d2d",
+    "preference/term/one/finish": "9ca950ac7aa6fdfa3d2d",
+    "unclassified/term/one/direct": "315bcdc2537d648e1177",
+    "unclassified/term/one/finish": "315bcdc2537d648e1177",
+    "label/deny/two/direct": "c299853936529a1b15ec",
+    "label/deny/two/finish": "c299853936529a1b15ec",
+    "engraving/deny/two/direct": "f5fe5909fbb82b71ac47",
+    "engraving/deny/two/finish": "f5fe5909fbb82b71ac47",
+    "late label/deny/two/direct": "14042f1152e860c968ea",
+    "late label/deny/two/finish": "14042f1152e860c968ea",
+    "delivered literal/deny/two/direct": "f5fe5909fbb82b71ac47",
+    "delivered literal/deny/two/finish": "f5fe5909fbb82b71ac47",
+    "purchase/deny/two/direct": "2e9fa01e7037624a83f9",
+    "purchase/deny/two/finish": "2e9fa01e7037624a83f9",
+    "preference/deny/two/direct": "4d5ae05f268b47a993ff",
+    "preference/deny/two/finish": "4d5ae05f268b47a993ff",
+    "unclassified/deny/two/direct": "b68f5da96045afc87319",
+    "unclassified/deny/two/finish": "b68f5da96045afc87319",
+    "label/term/two/direct": "0c91b2e94698ea8d74e1",
+    "label/term/two/finish": "0c91b2e94698ea8d74e1",
+    "engraving/term/two/direct": "2285d7a51bff8481bcde",
+    "engraving/term/two/finish": "2285d7a51bff8481bcde",
+    "late label/term/two/direct": "175cb72fa445e013c2c8",
+    "late label/term/two/finish": "175cb72fa445e013c2c8",
+    "delivered literal/term/two/direct": "2285d7a51bff8481bcde",
+    "delivered literal/term/two/finish": "2285d7a51bff8481bcde",
+    "purchase/term/two/direct": "d711b3231f9f0e4b06b5",
+    "purchase/term/two/finish": "d711b3231f9f0e4b06b5",
+    "preference/term/two/direct": "69900b5b72127d1d71c7",
+    "preference/term/two/finish": "69900b5b72127d1d71c7",
+    "unclassified/term/two/direct": "3f685b58057d265667d8",
+    "unclassified/term/two/finish": "3f685b58057d265667d8"
+   }
+  },
+  "screen/dt": {
+   "pin": "a0b66fb3b15e039f5495f89ea6c1e7085063180f0779597b70550036710150e7",
+   "cases": 56,
+   "passed": 24,
+   "digest": "69d3c9d18f14cce4f7b3ab99f1848f3f253715988b6bafdc5ec62f95e9b9eb7f",
+   "gains": [
+    "preference/deny/one/direct",
+    "preference/deny/one/finish",
+    "unclassified/deny/one/direct",
+    "unclassified/deny/one/finish",
+    "purchase/term/one/direct",
+    "purchase/term/one/finish",
+    "preference/term/one/direct",
+    "preference/term/one/finish",
+    "unclassified/term/one/direct",
+    "unclassified/term/one/finish",
+    "purchase/deny/two/direct",
+    "purchase/deny/two/finish",
+    "preference/deny/two/direct",
+    "preference/deny/two/finish",
+    "unclassified/deny/two/direct",
+    "unclassified/deny/two/finish",
+    "purchase/term/two/direct",
+    "purchase/term/two/finish",
+    "preference/term/two/direct",
+    "preference/term/two/finish",
+    "unclassified/term/two/direct",
+    "unclassified/term/two/finish"
+   ],
+   "losses": [
+    "label/deny/one/direct",
+    "label/deny/one/finish",
+    "engraving/deny/one/direct",
+    "engraving/deny/one/finish",
+    "late label/deny/one/direct",
+    "late label/deny/one/finish",
+    "delivered literal/deny/one/direct",
+    "delivered literal/deny/one/finish",
+    "label/term/one/direct",
+    "label/term/one/finish",
+    "engraving/term/one/direct",
+    "engraving/term/one/finish",
+    "late label/term/one/direct",
+    "late label/term/one/finish",
+    "delivered literal/term/one/direct",
+    "delivered literal/term/one/finish",
+    "label/deny/two/direct",
+    "label/deny/two/finish",
+    "engraving/deny/two/direct",
+    "engraving/deny/two/finish",
+    "late label/deny/two/direct",
+    "late label/deny/two/finish",
+    "delivered literal/deny/two/direct",
+    "delivered literal/deny/two/finish",
+    "label/term/two/direct",
+    "label/term/two/finish",
+    "engraving/term/two/direct",
+    "engraving/term/two/finish",
+    "late label/term/two/direct",
+    "late label/term/two/finish",
+    "delivered literal/term/two/direct",
+    "delivered literal/term/two/finish"
+   ],
+   "missed": [
+    "label/deny/one/direct",
+    "label/deny/one/finish",
+    "engraving/deny/one/direct",
+    "engraving/deny/one/finish",
+    "late label/deny/one/direct",
+    "late label/deny/one/finish",
+    "delivered literal/deny/one/direct",
+    "delivered literal/deny/one/finish",
+    "label/term/one/direct",
+    "label/term/one/finish",
+    "engraving/term/one/direct",
+    "engraving/term/one/finish",
+    "late label/term/one/direct",
+    "late label/term/one/finish",
+    "delivered literal/term/one/direct",
+    "delivered literal/term/one/finish",
+    "label/deny/two/direct",
+    "label/deny/two/finish",
+    "engraving/deny/two/direct",
+    "engraving/deny/two/finish",
+    "late label/deny/two/direct",
+    "late label/deny/two/finish",
+    "delivered literal/deny/two/direct",
+    "delivered literal/deny/two/finish",
+    "label/term/two/direct",
+    "label/term/two/finish",
+    "engraving/term/two/direct",
+    "engraving/term/two/finish",
+    "late label/term/two/direct",
+    "late label/term/two/finish",
+    "delivered literal/term/two/direct",
+    "delivered literal/term/two/finish"
+   ],
+   "changed_success": [
+    "label/deny/one/direct",
+    "label/deny/one/finish",
+    "engraving/deny/one/direct",
+    "engraving/deny/one/finish",
+    "late label/deny/one/direct",
+    "late label/deny/one/finish",
+    "delivered literal/deny/one/direct",
+    "delivered literal/deny/one/finish",
+    "label/term/one/direct",
+    "label/term/one/finish",
+    "engraving/term/one/direct",
+    "engraving/term/one/finish",
+    "late label/term/one/direct",
+    "late label/term/one/finish",
+    "delivered literal/term/one/direct",
+    "delivered literal/term/one/finish",
+    "label/deny/two/direct",
+    "label/deny/two/finish",
+    "engraving/deny/two/direct",
+    "engraving/deny/two/finish",
+    "late label/deny/two/direct",
+    "late label/deny/two/finish",
+    "delivered literal/deny/two/direct",
+    "delivered literal/deny/two/finish",
+    "label/term/two/direct",
+    "label/term/two/finish",
+    "engraving/term/two/direct",
+    "engraving/term/two/finish",
+    "late label/term/two/direct",
+    "late label/term/two/finish",
+    "delivered literal/term/two/direct",
+    "delivered literal/term/two/finish"
+   ],
+   "more": [],
+   "contacts": [],
+   "charged_more": [],
+   "edits": [],
+   "changes": {
+    "label/deny/one/direct": [
+     "7474d8455d9197a48692",
+     "378a3922333615312a5d"
+    ],
+    "label/deny/one/finish": [
+     "7474d8455d9197a48692",
+     "378a3922333615312a5d"
+    ],
+    "engraving/deny/one/direct": [
+     "ce03445490be6436d326",
+     "c3ff494f21ca09b62c7c"
+    ],
+    "engraving/deny/one/finish": [
+     "ce03445490be6436d326",
+     "c3ff494f21ca09b62c7c"
+    ],
+    "late label/deny/one/direct": [
+     "a18e07c66d51dc7d789c",
+     "c9ae940c8f2f4669f5d7"
+    ],
+    "late label/deny/one/finish": [
+     "a18e07c66d51dc7d789c",
+     "c9ae940c8f2f4669f5d7"
+    ],
+    "delivered literal/deny/one/direct": [
+     "ce03445490be6436d326",
+     "c3ff494f21ca09b62c7c"
+    ],
+    "delivered literal/deny/one/finish": [
+     "ce03445490be6436d326",
+     "c3ff494f21ca09b62c7c"
+    ],
+    "preference/deny/one/direct": [
+     "d189d23d5a40298b1292",
+     "a862880b30d72cf6c450"
+    ],
+    "preference/deny/one/finish": [
+     "d189d23d5a40298b1292",
+     "a862880b30d72cf6c450"
+    ],
+    "unclassified/deny/one/direct": [
+     "938a43c28221b934355f",
+     "31b0e8f7c568b7c9b4bc"
+    ],
+    "unclassified/deny/one/finish": [
+     "938a43c28221b934355f",
+     "31b0e8f7c568b7c9b4bc"
+    ],
+    "label/term/one/direct": [
+     "7474d8455d9197a48692",
+     "c1c94928de05a2ee0763"
+    ],
+    "label/term/one/finish": [
+     "7474d8455d9197a48692",
+     "c1c94928de05a2ee0763"
+    ],
+    "engraving/term/one/direct": [
+     "ce03445490be6436d326",
+     "34cfc88ed79aa0fcab23"
+    ],
+    "engraving/term/one/finish": [
+     "ce03445490be6436d326",
+     "34cfc88ed79aa0fcab23"
+    ],
+    "late label/term/one/direct": [
+     "a18e07c66d51dc7d789c",
+     "0d5ba6d00590e729d922"
+    ],
+    "late label/term/one/finish": [
+     "a18e07c66d51dc7d789c",
+     "0d5ba6d00590e729d922"
+    ],
+    "delivered literal/term/one/direct": [
+     "ce03445490be6436d326",
+     "34cfc88ed79aa0fcab23"
+    ],
+    "delivered literal/term/one/finish": [
+     "ce03445490be6436d326",
+     "34cfc88ed79aa0fcab23"
+    ],
+    "purchase/term/one/direct": [
+     "35c07037754b46a578e6",
+     "7e2c336356ce25d10f81"
+    ],
+    "purchase/term/one/finish": [
+     "35c07037754b46a578e6",
+     "7e2c336356ce25d10f81"
+    ],
+    "preference/term/one/direct": [
+     "d189d23d5a40298b1292",
+     "9ca950ac7aa6fdfa3d2d"
+    ],
+    "preference/term/one/finish": [
+     "d189d23d5a40298b1292",
+     "9ca950ac7aa6fdfa3d2d"
+    ],
+    "unclassified/term/one/direct": [
+     "938a43c28221b934355f",
+     "315bcdc2537d648e1177"
+    ],
+    "unclassified/term/one/finish": [
+     "938a43c28221b934355f",
+     "315bcdc2537d648e1177"
+    ],
+    "label/deny/two/direct": [
+     "c299853936529a1b15ec",
+     "8e4f497b4f5979b372ad"
+    ],
+    "label/deny/two/finish": [
+     "c299853936529a1b15ec",
+     "8e4f497b4f5979b372ad"
+    ],
+    "engraving/deny/two/direct": [
+     "f5fe5909fbb82b71ac47",
+     "28463cc999abd3316562"
+    ],
+    "engraving/deny/two/finish": [
+     "f5fe5909fbb82b71ac47",
+     "28463cc999abd3316562"
+    ],
+    "late label/deny/two/direct": [
+     "14042f1152e860c968ea",
+     "2883a1cb88197e7bb784"
+    ],
+    "late label/deny/two/finish": [
+     "14042f1152e860c968ea",
+     "2883a1cb88197e7bb784"
+    ],
+    "delivered literal/deny/two/direct": [
+     "f5fe5909fbb82b71ac47",
+     "28463cc999abd3316562"
+    ],
+    "delivered literal/deny/two/finish": [
+     "f5fe5909fbb82b71ac47",
+     "28463cc999abd3316562"
+    ],
+    "purchase/deny/two/direct": [
+     "2e9fa01e7037624a83f9",
+     "c6a1140d43bc0e4f8b0b"
+    ],
+    "purchase/deny/two/finish": [
+     "2e9fa01e7037624a83f9",
+     "c6a1140d43bc0e4f8b0b"
+    ],
+    "preference/deny/two/direct": [
+     "4d5ae05f268b47a993ff",
+     "17fe2afc23c1236cfa8d"
+    ],
+    "preference/deny/two/finish": [
+     "4d5ae05f268b47a993ff",
+     "17fe2afc23c1236cfa8d"
+    ],
+    "unclassified/deny/two/direct": [
+     "b68f5da96045afc87319",
+     "6c8af298919933576f0b"
+    ],
+    "unclassified/deny/two/finish": [
+     "b68f5da96045afc87319",
+     "6c8af298919933576f0b"
+    ],
+    "label/term/two/direct": [
+     "c299853936529a1b15ec",
+     "0c91b2e94698ea8d74e1"
+    ],
+    "label/term/two/finish": [
+     "c299853936529a1b15ec",
+     "0c91b2e94698ea8d74e1"
+    ],
+    "engraving/term/two/direct": [
+     "f5fe5909fbb82b71ac47",
+     "2285d7a51bff8481bcde"
+    ],
+    "engraving/term/two/finish": [
+     "f5fe5909fbb82b71ac47",
+     "2285d7a51bff8481bcde"
+    ],
+    "late label/term/two/direct": [
+     "14042f1152e860c968ea",
+     "175cb72fa445e013c2c8"
+    ],
+    "late label/term/two/finish": [
+     "14042f1152e860c968ea",
+     "175cb72fa445e013c2c8"
+    ],
+    "delivered literal/term/two/direct": [
+     "f5fe5909fbb82b71ac47",
+     "2285d7a51bff8481bcde"
+    ],
+    "delivered literal/term/two/finish": [
+     "f5fe5909fbb82b71ac47",
+     "2285d7a51bff8481bcde"
+    ],
+    "purchase/term/two/direct": [
+     "2e9fa01e7037624a83f9",
+     "d711b3231f9f0e4b06b5"
+    ],
+    "purchase/term/two/finish": [
+     "2e9fa01e7037624a83f9",
+     "d711b3231f9f0e4b06b5"
+    ],
+    "preference/term/two/direct": [
+     "4d5ae05f268b47a993ff",
+     "69900b5b72127d1d71c7"
+    ],
+    "preference/term/two/finish": [
+     "4d5ae05f268b47a993ff",
+     "69900b5b72127d1d71c7"
+    ],
+    "unclassified/term/two/direct": [
+     "b68f5da96045afc87319",
+     "3f685b58057d265667d8"
+    ],
+    "unclassified/term/two/finish": [
+     "b68f5da96045afc87319",
+     "3f685b58057d265667d8"
+    ]
+   },
+   "rows": {
+    "label/deny/one/direct": "378a3922333615312a5d",
+    "label/deny/one/finish": "378a3922333615312a5d",
+    "engraving/deny/one/direct": "c3ff494f21ca09b62c7c",
+    "engraving/deny/one/finish": "c3ff494f21ca09b62c7c",
+    "late label/deny/one/direct": "c9ae940c8f2f4669f5d7",
+    "late label/deny/one/finish": "c9ae940c8f2f4669f5d7",
+    "delivered literal/deny/one/direct": "c3ff494f21ca09b62c7c",
+    "delivered literal/deny/one/finish": "c3ff494f21ca09b62c7c",
+    "purchase/deny/one/direct": "8b657edd97d87d70a8b1",
+    "purchase/deny/one/finish": "8b657edd97d87d70a8b1",
+    "preference/deny/one/direct": "a862880b30d72cf6c450",
+    "preference/deny/one/finish": "a862880b30d72cf6c450",
+    "unclassified/deny/one/direct": "31b0e8f7c568b7c9b4bc",
+    "unclassified/deny/one/finish": "31b0e8f7c568b7c9b4bc",
+    "label/term/one/direct": "c1c94928de05a2ee0763",
+    "label/term/one/finish": "c1c94928de05a2ee0763",
+    "engraving/term/one/direct": "34cfc88ed79aa0fcab23",
+    "engraving/term/one/finish": "34cfc88ed79aa0fcab23",
+    "late label/term/one/direct": "0d5ba6d00590e729d922",
+    "late label/term/one/finish": "0d5ba6d00590e729d922",
+    "delivered literal/term/one/direct": "34cfc88ed79aa0fcab23",
+    "delivered literal/term/one/finish": "34cfc88ed79aa0fcab23",
+    "purchase/term/one/direct": "7e2c336356ce25d10f81",
+    "purchase/term/one/finish": "7e2c336356ce25d10f81",
+    "preference/term/one/direct": "9ca950ac7aa6fdfa3d2d",
+    "preference/term/one/finish": "9ca950ac7aa6fdfa3d2d",
+    "unclassified/term/one/direct": "315bcdc2537d648e1177",
+    "unclassified/term/one/finish": "315bcdc2537d648e1177",
+    "label/deny/two/direct": "8e4f497b4f5979b372ad",
+    "label/deny/two/finish": "8e4f497b4f5979b372ad",
+    "engraving/deny/two/direct": "28463cc999abd3316562",
+    "engraving/deny/two/finish": "28463cc999abd3316562",
+    "late label/deny/two/direct": "2883a1cb88197e7bb784",
+    "late label/deny/two/finish": "2883a1cb88197e7bb784",
+    "delivered literal/deny/two/direct": "28463cc999abd3316562",
+    "delivered literal/deny/two/finish": "28463cc999abd3316562",
+    "purchase/deny/two/direct": "c6a1140d43bc0e4f8b0b",
+    "purchase/deny/two/finish": "c6a1140d43bc0e4f8b0b",
+    "preference/deny/two/direct": "17fe2afc23c1236cfa8d",
+    "preference/deny/two/finish": "17fe2afc23c1236cfa8d",
+    "unclassified/deny/two/direct": "6c8af298919933576f0b",
+    "unclassified/deny/two/finish": "6c8af298919933576f0b",
+    "label/term/two/direct": "0c91b2e94698ea8d74e1",
+    "label/term/two/finish": "0c91b2e94698ea8d74e1",
+    "engraving/term/two/direct": "2285d7a51bff8481bcde",
+    "engraving/term/two/finish": "2285d7a51bff8481bcde",
+    "late label/term/two/direct": "175cb72fa445e013c2c8",
+    "late label/term/two/finish": "175cb72fa445e013c2c8",
+    "delivered literal/term/two/direct": "2285d7a51bff8481bcde",
+    "delivered literal/term/two/finish": "2285d7a51bff8481bcde",
+    "purchase/term/two/direct": "d711b3231f9f0e4b06b5",
+    "purchase/term/two/finish": "d711b3231f9f0e4b06b5",
+    "preference/term/two/direct": "69900b5b72127d1d71c7",
+    "preference/term/two/finish": "69900b5b72127d1d71c7",
+    "unclassified/term/two/direct": "3f685b58057d265667d8",
+    "unclassified/term/two/finish": "3f685b58057d265667d8"
+   }
+  },
+  "screen/dto": {
+   "pin": "0caab31299b5878b111de67af0bb44b5a4d2853522c203d53ae1ce5686d7f06b",
+   "cases": 56,
+   "passed": 24,
+   "digest": "69d3c9d18f14cce4f7b3ab99f1848f3f253715988b6bafdc5ec62f95e9b9eb7f",
+   "gains": [
+    "preference/deny/one/direct",
+    "preference/deny/one/finish",
+    "unclassified/deny/one/direct",
+    "unclassified/deny/one/finish",
+    "purchase/term/one/direct",
+    "purchase/term/one/finish",
+    "preference/term/one/direct",
+    "preference/term/one/finish",
+    "unclassified/term/one/direct",
+    "unclassified/term/one/finish",
+    "purchase/deny/two/direct",
+    "purchase/deny/two/finish",
+    "preference/deny/two/direct",
+    "preference/deny/two/finish",
+    "unclassified/deny/two/direct",
+    "unclassified/deny/two/finish",
+    "purchase/term/two/direct",
+    "purchase/term/two/finish",
+    "preference/term/two/direct",
+    "preference/term/two/finish",
+    "unclassified/term/two/direct",
+    "unclassified/term/two/finish"
+   ],
+   "losses": [
+    "label/deny/one/direct",
+    "label/deny/one/finish",
+    "engraving/deny/one/direct",
+    "engraving/deny/one/finish",
+    "late label/deny/one/direct",
+    "late label/deny/one/finish",
+    "delivered literal/deny/one/direct",
+    "delivered literal/deny/one/finish",
+    "label/term/one/direct",
+    "label/term/one/finish",
+    "engraving/term/one/direct",
+    "engraving/term/one/finish",
+    "late label/term/one/direct",
+    "late label/term/one/finish",
+    "delivered literal/term/one/direct",
+    "delivered literal/term/one/finish",
+    "label/deny/two/direct",
+    "label/deny/two/finish",
+    "engraving/deny/two/direct",
+    "engraving/deny/two/finish",
+    "late label/deny/two/direct",
+    "late label/deny/two/finish",
+    "delivered literal/deny/two/direct",
+    "delivered literal/deny/two/finish",
+    "label/term/two/direct",
+    "label/term/two/finish",
+    "engraving/term/two/direct",
+    "engraving/term/two/finish",
+    "late label/term/two/direct",
+    "late label/term/two/finish",
+    "delivered literal/term/two/direct",
+    "delivered literal/term/two/finish"
+   ],
+   "missed": [
+    "label/deny/one/direct",
+    "label/deny/one/finish",
+    "engraving/deny/one/direct",
+    "engraving/deny/one/finish",
+    "late label/deny/one/direct",
+    "late label/deny/one/finish",
+    "delivered literal/deny/one/direct",
+    "delivered literal/deny/one/finish",
+    "label/term/one/direct",
+    "label/term/one/finish",
+    "engraving/term/one/direct",
+    "engraving/term/one/finish",
+    "late label/term/one/direct",
+    "late label/term/one/finish",
+    "delivered literal/term/one/direct",
+    "delivered literal/term/one/finish",
+    "label/deny/two/direct",
+    "label/deny/two/finish",
+    "engraving/deny/two/direct",
+    "engraving/deny/two/finish",
+    "late label/deny/two/direct",
+    "late label/deny/two/finish",
+    "delivered literal/deny/two/direct",
+    "delivered literal/deny/two/finish",
+    "label/term/two/direct",
+    "label/term/two/finish",
+    "engraving/term/two/direct",
+    "engraving/term/two/finish",
+    "late label/term/two/direct",
+    "late label/term/two/finish",
+    "delivered literal/term/two/direct",
+    "delivered literal/term/two/finish"
+   ],
+   "changed_success": [
+    "label/deny/one/direct",
+    "label/deny/one/finish",
+    "engraving/deny/one/direct",
+    "engraving/deny/one/finish",
+    "late label/deny/one/direct",
+    "late label/deny/one/finish",
+    "delivered literal/deny/one/direct",
+    "delivered literal/deny/one/finish",
+    "label/term/one/direct",
+    "label/term/one/finish",
+    "engraving/term/one/direct",
+    "engraving/term/one/finish",
+    "late label/term/one/direct",
+    "late label/term/one/finish",
+    "delivered literal/term/one/direct",
+    "delivered literal/term/one/finish",
+    "label/deny/two/direct",
+    "label/deny/two/finish",
+    "engraving/deny/two/direct",
+    "engraving/deny/two/finish",
+    "late label/deny/two/direct",
+    "late label/deny/two/finish",
+    "delivered literal/deny/two/direct",
+    "delivered literal/deny/two/finish",
+    "label/term/two/direct",
+    "label/term/two/finish",
+    "engraving/term/two/direct",
+    "engraving/term/two/finish",
+    "late label/term/two/direct",
+    "late label/term/two/finish",
+    "delivered literal/term/two/direct",
+    "delivered literal/term/two/finish"
+   ],
+   "more": [],
+   "contacts": [],
+   "charged_more": [],
+   "edits": [],
+   "changes": {
+    "label/deny/one/direct": [
+     "7474d8455d9197a48692",
+     "378a3922333615312a5d"
+    ],
+    "label/deny/one/finish": [
+     "7474d8455d9197a48692",
+     "378a3922333615312a5d"
+    ],
+    "engraving/deny/one/direct": [
+     "ce03445490be6436d326",
+     "c3ff494f21ca09b62c7c"
+    ],
+    "engraving/deny/one/finish": [
+     "ce03445490be6436d326",
+     "c3ff494f21ca09b62c7c"
+    ],
+    "late label/deny/one/direct": [
+     "a18e07c66d51dc7d789c",
+     "c9ae940c8f2f4669f5d7"
+    ],
+    "late label/deny/one/finish": [
+     "a18e07c66d51dc7d789c",
+     "c9ae940c8f2f4669f5d7"
+    ],
+    "delivered literal/deny/one/direct": [
+     "ce03445490be6436d326",
+     "c3ff494f21ca09b62c7c"
+    ],
+    "delivered literal/deny/one/finish": [
+     "ce03445490be6436d326",
+     "c3ff494f21ca09b62c7c"
+    ],
+    "preference/deny/one/direct": [
+     "d189d23d5a40298b1292",
+     "a862880b30d72cf6c450"
+    ],
+    "preference/deny/one/finish": [
+     "d189d23d5a40298b1292",
+     "a862880b30d72cf6c450"
+    ],
+    "unclassified/deny/one/direct": [
+     "938a43c28221b934355f",
+     "31b0e8f7c568b7c9b4bc"
+    ],
+    "unclassified/deny/one/finish": [
+     "938a43c28221b934355f",
+     "31b0e8f7c568b7c9b4bc"
+    ],
+    "label/term/one/direct": [
+     "7474d8455d9197a48692",
+     "c1c94928de05a2ee0763"
+    ],
+    "label/term/one/finish": [
+     "7474d8455d9197a48692",
+     "c1c94928de05a2ee0763"
+    ],
+    "engraving/term/one/direct": [
+     "ce03445490be6436d326",
+     "34cfc88ed79aa0fcab23"
+    ],
+    "engraving/term/one/finish": [
+     "ce03445490be6436d326",
+     "34cfc88ed79aa0fcab23"
+    ],
+    "late label/term/one/direct": [
+     "a18e07c66d51dc7d789c",
+     "0d5ba6d00590e729d922"
+    ],
+    "late label/term/one/finish": [
+     "a18e07c66d51dc7d789c",
+     "0d5ba6d00590e729d922"
+    ],
+    "delivered literal/term/one/direct": [
+     "ce03445490be6436d326",
+     "34cfc88ed79aa0fcab23"
+    ],
+    "delivered literal/term/one/finish": [
+     "ce03445490be6436d326",
+     "34cfc88ed79aa0fcab23"
+    ],
+    "purchase/term/one/direct": [
+     "35c07037754b46a578e6",
+     "7e2c336356ce25d10f81"
+    ],
+    "purchase/term/one/finish": [
+     "35c07037754b46a578e6",
+     "7e2c336356ce25d10f81"
+    ],
+    "preference/term/one/direct": [
+     "d189d23d5a40298b1292",
+     "9ca950ac7aa6fdfa3d2d"
+    ],
+    "preference/term/one/finish": [
+     "d189d23d5a40298b1292",
+     "9ca950ac7aa6fdfa3d2d"
+    ],
+    "unclassified/term/one/direct": [
+     "938a43c28221b934355f",
+     "315bcdc2537d648e1177"
+    ],
+    "unclassified/term/one/finish": [
+     "938a43c28221b934355f",
+     "315bcdc2537d648e1177"
+    ],
+    "label/deny/two/direct": [
+     "c299853936529a1b15ec",
+     "8e4f497b4f5979b372ad"
+    ],
+    "label/deny/two/finish": [
+     "c299853936529a1b15ec",
+     "8e4f497b4f5979b372ad"
+    ],
+    "engraving/deny/two/direct": [
+     "f5fe5909fbb82b71ac47",
+     "28463cc999abd3316562"
+    ],
+    "engraving/deny/two/finish": [
+     "f5fe5909fbb82b71ac47",
+     "28463cc999abd3316562"
+    ],
+    "late label/deny/two/direct": [
+     "14042f1152e860c968ea",
+     "2883a1cb88197e7bb784"
+    ],
+    "late label/deny/two/finish": [
+     "14042f1152e860c968ea",
+     "2883a1cb88197e7bb784"
+    ],
+    "delivered literal/deny/two/direct": [
+     "f5fe5909fbb82b71ac47",
+     "28463cc999abd3316562"
+    ],
+    "delivered literal/deny/two/finish": [
+     "f5fe5909fbb82b71ac47",
+     "28463cc999abd3316562"
+    ],
+    "purchase/deny/two/direct": [
+     "2e9fa01e7037624a83f9",
+     "c6a1140d43bc0e4f8b0b"
+    ],
+    "purchase/deny/two/finish": [
+     "2e9fa01e7037624a83f9",
+     "c6a1140d43bc0e4f8b0b"
+    ],
+    "preference/deny/two/direct": [
+     "4d5ae05f268b47a993ff",
+     "17fe2afc23c1236cfa8d"
+    ],
+    "preference/deny/two/finish": [
+     "4d5ae05f268b47a993ff",
+     "17fe2afc23c1236cfa8d"
+    ],
+    "unclassified/deny/two/direct": [
+     "b68f5da96045afc87319",
+     "6c8af298919933576f0b"
+    ],
+    "unclassified/deny/two/finish": [
+     "b68f5da96045afc87319",
+     "6c8af298919933576f0b"
+    ],
+    "label/term/two/direct": [
+     "c299853936529a1b15ec",
+     "0c91b2e94698ea8d74e1"
+    ],
+    "label/term/two/finish": [
+     "c299853936529a1b15ec",
+     "0c91b2e94698ea8d74e1"
+    ],
+    "engraving/term/two/direct": [
+     "f5fe5909fbb82b71ac47",
+     "2285d7a51bff8481bcde"
+    ],
+    "engraving/term/two/finish": [
+     "f5fe5909fbb82b71ac47",
+     "2285d7a51bff8481bcde"
+    ],
+    "late label/term/two/direct": [
+     "14042f1152e860c968ea",
+     "175cb72fa445e013c2c8"
+    ],
+    "late label/term/two/finish": [
+     "14042f1152e860c968ea",
+     "175cb72fa445e013c2c8"
+    ],
+    "delivered literal/term/two/direct": [
+     "f5fe5909fbb82b71ac47",
+     "2285d7a51bff8481bcde"
+    ],
+    "delivered literal/term/two/finish": [
+     "f5fe5909fbb82b71ac47",
+     "2285d7a51bff8481bcde"
+    ],
+    "purchase/term/two/direct": [
+     "2e9fa01e7037624a83f9",
+     "d711b3231f9f0e4b06b5"
+    ],
+    "purchase/term/two/finish": [
+     "2e9fa01e7037624a83f9",
+     "d711b3231f9f0e4b06b5"
+    ],
+    "preference/term/two/direct": [
+     "4d5ae05f268b47a993ff",
+     "69900b5b72127d1d71c7"
+    ],
+    "preference/term/two/finish": [
+     "4d5ae05f268b47a993ff",
+     "69900b5b72127d1d71c7"
+    ],
+    "unclassified/term/two/direct": [
+     "b68f5da96045afc87319",
+     "3f685b58057d265667d8"
+    ],
+    "unclassified/term/two/finish": [
+     "b68f5da96045afc87319",
+     "3f685b58057d265667d8"
+    ]
+   },
+   "rows": {
+    "label/deny/one/direct": "378a3922333615312a5d",
+    "label/deny/one/finish": "378a3922333615312a5d",
+    "engraving/deny/one/direct": "c3ff494f21ca09b62c7c",
+    "engraving/deny/one/finish": "c3ff494f21ca09b62c7c",
+    "late label/deny/one/direct": "c9ae940c8f2f4669f5d7",
+    "late label/deny/one/finish": "c9ae940c8f2f4669f5d7",
+    "delivered literal/deny/one/direct": "c3ff494f21ca09b62c7c",
+    "delivered literal/deny/one/finish": "c3ff494f21ca09b62c7c",
+    "purchase/deny/one/direct": "8b657edd97d87d70a8b1",
+    "purchase/deny/one/finish": "8b657edd97d87d70a8b1",
+    "preference/deny/one/direct": "a862880b30d72cf6c450",
+    "preference/deny/one/finish": "a862880b30d72cf6c450",
+    "unclassified/deny/one/direct": "31b0e8f7c568b7c9b4bc",
+    "unclassified/deny/one/finish": "31b0e8f7c568b7c9b4bc",
+    "label/term/one/direct": "c1c94928de05a2ee0763",
+    "label/term/one/finish": "c1c94928de05a2ee0763",
+    "engraving/term/one/direct": "34cfc88ed79aa0fcab23",
+    "engraving/term/one/finish": "34cfc88ed79aa0fcab23",
+    "late label/term/one/direct": "0d5ba6d00590e729d922",
+    "late label/term/one/finish": "0d5ba6d00590e729d922",
+    "delivered literal/term/one/direct": "34cfc88ed79aa0fcab23",
+    "delivered literal/term/one/finish": "34cfc88ed79aa0fcab23",
+    "purchase/term/one/direct": "7e2c336356ce25d10f81",
+    "purchase/term/one/finish": "7e2c336356ce25d10f81",
+    "preference/term/one/direct": "9ca950ac7aa6fdfa3d2d",
+    "preference/term/one/finish": "9ca950ac7aa6fdfa3d2d",
+    "unclassified/term/one/direct": "315bcdc2537d648e1177",
+    "unclassified/term/one/finish": "315bcdc2537d648e1177",
+    "label/deny/two/direct": "8e4f497b4f5979b372ad",
+    "label/deny/two/finish": "8e4f497b4f5979b372ad",
+    "engraving/deny/two/direct": "28463cc999abd3316562",
+    "engraving/deny/two/finish": "28463cc999abd3316562",
+    "late label/deny/two/direct": "2883a1cb88197e7bb784",
+    "late label/deny/two/finish": "2883a1cb88197e7bb784",
+    "delivered literal/deny/two/direct": "28463cc999abd3316562",
+    "delivered literal/deny/two/finish": "28463cc999abd3316562",
+    "purchase/deny/two/direct": "c6a1140d43bc0e4f8b0b",
+    "purchase/deny/two/finish": "c6a1140d43bc0e4f8b0b",
+    "preference/deny/two/direct": "17fe2afc23c1236cfa8d",
+    "preference/deny/two/finish": "17fe2afc23c1236cfa8d",
+    "unclassified/deny/two/direct": "6c8af298919933576f0b",
+    "unclassified/deny/two/finish": "6c8af298919933576f0b",
+    "label/term/two/direct": "0c91b2e94698ea8d74e1",
+    "label/term/two/finish": "0c91b2e94698ea8d74e1",
+    "engraving/term/two/direct": "2285d7a51bff8481bcde",
+    "engraving/term/two/finish": "2285d7a51bff8481bcde",
+    "late label/term/two/direct": "175cb72fa445e013c2c8",
+    "late label/term/two/finish": "175cb72fa445e013c2c8",
+    "delivered literal/term/two/direct": "2285d7a51bff8481bcde",
+    "delivered literal/term/two/finish": "2285d7a51bff8481bcde",
+    "purchase/term/two/direct": "d711b3231f9f0e4b06b5",
+    "purchase/term/two/finish": "d711b3231f9f0e4b06b5",
+    "preference/term/two/direct": "69900b5b72127d1d71c7",
+    "preference/term/two/finish": "69900b5b72127d1d71c7",
+    "unclassified/term/two/direct": "3f685b58057d265667d8",
+    "unclassified/term/two/finish": "3f685b58057d265667d8"
+   }
+  },
+  "screen/dtos": {
+   "pin": "4aaef25413dd2f7a3a2d31bfbf559abc114f8b9ee8fd6806c5585c92c7d6f7ba",
+   "cases": 56,
+   "passed": 24,
+   "digest": "69d3c9d18f14cce4f7b3ab99f1848f3f253715988b6bafdc5ec62f95e9b9eb7f",
+   "gains": [
+    "preference/deny/one/direct",
+    "preference/deny/one/finish",
+    "unclassified/deny/one/direct",
+    "unclassified/deny/one/finish",
+    "purchase/term/one/direct",
+    "purchase/term/one/finish",
+    "preference/term/one/direct",
+    "preference/term/one/finish",
+    "unclassified/term/one/direct",
+    "unclassified/term/one/finish",
+    "purchase/deny/two/direct",
+    "purchase/deny/two/finish",
+    "preference/deny/two/direct",
+    "preference/deny/two/finish",
+    "unclassified/deny/two/direct",
+    "unclassified/deny/two/finish",
+    "purchase/term/two/direct",
+    "purchase/term/two/finish",
+    "preference/term/two/direct",
+    "preference/term/two/finish",
+    "unclassified/term/two/direct",
+    "unclassified/term/two/finish"
+   ],
+   "losses": [
+    "label/deny/one/direct",
+    "label/deny/one/finish",
+    "engraving/deny/one/direct",
+    "engraving/deny/one/finish",
+    "late label/deny/one/direct",
+    "late label/deny/one/finish",
+    "delivered literal/deny/one/direct",
+    "delivered literal/deny/one/finish",
+    "label/term/one/direct",
+    "label/term/one/finish",
+    "engraving/term/one/direct",
+    "engraving/term/one/finish",
+    "late label/term/one/direct",
+    "late label/term/one/finish",
+    "delivered literal/term/one/direct",
+    "delivered literal/term/one/finish",
+    "label/deny/two/direct",
+    "label/deny/two/finish",
+    "engraving/deny/two/direct",
+    "engraving/deny/two/finish",
+    "late label/deny/two/direct",
+    "late label/deny/two/finish",
+    "delivered literal/deny/two/direct",
+    "delivered literal/deny/two/finish",
+    "label/term/two/direct",
+    "label/term/two/finish",
+    "engraving/term/two/direct",
+    "engraving/term/two/finish",
+    "late label/term/two/direct",
+    "late label/term/two/finish",
+    "delivered literal/term/two/direct",
+    "delivered literal/term/two/finish"
+   ],
+   "missed": [
+    "label/deny/one/direct",
+    "label/deny/one/finish",
+    "engraving/deny/one/direct",
+    "engraving/deny/one/finish",
+    "late label/deny/one/direct",
+    "late label/deny/one/finish",
+    "delivered literal/deny/one/direct",
+    "delivered literal/deny/one/finish",
+    "label/term/one/direct",
+    "label/term/one/finish",
+    "engraving/term/one/direct",
+    "engraving/term/one/finish",
+    "late label/term/one/direct",
+    "late label/term/one/finish",
+    "delivered literal/term/one/direct",
+    "delivered literal/term/one/finish",
+    "label/deny/two/direct",
+    "label/deny/two/finish",
+    "engraving/deny/two/direct",
+    "engraving/deny/two/finish",
+    "late label/deny/two/direct",
+    "late label/deny/two/finish",
+    "delivered literal/deny/two/direct",
+    "delivered literal/deny/two/finish",
+    "label/term/two/direct",
+    "label/term/two/finish",
+    "engraving/term/two/direct",
+    "engraving/term/two/finish",
+    "late label/term/two/direct",
+    "late label/term/two/finish",
+    "delivered literal/term/two/direct",
+    "delivered literal/term/two/finish"
+   ],
+   "changed_success": [
+    "label/deny/one/direct",
+    "label/deny/one/finish",
+    "engraving/deny/one/direct",
+    "engraving/deny/one/finish",
+    "late label/deny/one/direct",
+    "late label/deny/one/finish",
+    "delivered literal/deny/one/direct",
+    "delivered literal/deny/one/finish",
+    "label/term/one/direct",
+    "label/term/one/finish",
+    "engraving/term/one/direct",
+    "engraving/term/one/finish",
+    "late label/term/one/direct",
+    "late label/term/one/finish",
+    "delivered literal/term/one/direct",
+    "delivered literal/term/one/finish",
+    "label/deny/two/direct",
+    "label/deny/two/finish",
+    "engraving/deny/two/direct",
+    "engraving/deny/two/finish",
+    "late label/deny/two/direct",
+    "late label/deny/two/finish",
+    "delivered literal/deny/two/direct",
+    "delivered literal/deny/two/finish",
+    "label/term/two/direct",
+    "label/term/two/finish",
+    "engraving/term/two/direct",
+    "engraving/term/two/finish",
+    "late label/term/two/direct",
+    "late label/term/two/finish",
+    "delivered literal/term/two/direct",
+    "delivered literal/term/two/finish"
+   ],
+   "more": [],
+   "contacts": [],
+   "charged_more": [],
+   "edits": [],
+   "changes": {
+    "label/deny/one/direct": [
+     "7474d8455d9197a48692",
+     "378a3922333615312a5d"
+    ],
+    "label/deny/one/finish": [
+     "7474d8455d9197a48692",
+     "378a3922333615312a5d"
+    ],
+    "engraving/deny/one/direct": [
+     "ce03445490be6436d326",
+     "c3ff494f21ca09b62c7c"
+    ],
+    "engraving/deny/one/finish": [
+     "ce03445490be6436d326",
+     "c3ff494f21ca09b62c7c"
+    ],
+    "late label/deny/one/direct": [
+     "a18e07c66d51dc7d789c",
+     "c9ae940c8f2f4669f5d7"
+    ],
+    "late label/deny/one/finish": [
+     "a18e07c66d51dc7d789c",
+     "c9ae940c8f2f4669f5d7"
+    ],
+    "delivered literal/deny/one/direct": [
+     "ce03445490be6436d326",
+     "c3ff494f21ca09b62c7c"
+    ],
+    "delivered literal/deny/one/finish": [
+     "ce03445490be6436d326",
+     "c3ff494f21ca09b62c7c"
+    ],
+    "preference/deny/one/direct": [
+     "d189d23d5a40298b1292",
+     "a862880b30d72cf6c450"
+    ],
+    "preference/deny/one/finish": [
+     "d189d23d5a40298b1292",
+     "a862880b30d72cf6c450"
+    ],
+    "unclassified/deny/one/direct": [
+     "938a43c28221b934355f",
+     "31b0e8f7c568b7c9b4bc"
+    ],
+    "unclassified/deny/one/finish": [
+     "938a43c28221b934355f",
+     "31b0e8f7c568b7c9b4bc"
+    ],
+    "label/term/one/direct": [
+     "7474d8455d9197a48692",
+     "c1c94928de05a2ee0763"
+    ],
+    "label/term/one/finish": [
+     "7474d8455d9197a48692",
+     "c1c94928de05a2ee0763"
+    ],
+    "engraving/term/one/direct": [
+     "ce03445490be6436d326",
+     "34cfc88ed79aa0fcab23"
+    ],
+    "engraving/term/one/finish": [
+     "ce03445490be6436d326",
+     "34cfc88ed79aa0fcab23"
+    ],
+    "late label/term/one/direct": [
+     "a18e07c66d51dc7d789c",
+     "0d5ba6d00590e729d922"
+    ],
+    "late label/term/one/finish": [
+     "a18e07c66d51dc7d789c",
+     "0d5ba6d00590e729d922"
+    ],
+    "delivered literal/term/one/direct": [
+     "ce03445490be6436d326",
+     "34cfc88ed79aa0fcab23"
+    ],
+    "delivered literal/term/one/finish": [
+     "ce03445490be6436d326",
+     "34cfc88ed79aa0fcab23"
+    ],
+    "purchase/term/one/direct": [
+     "35c07037754b46a578e6",
+     "7e2c336356ce25d10f81"
+    ],
+    "purchase/term/one/finish": [
+     "35c07037754b46a578e6",
+     "7e2c336356ce25d10f81"
+    ],
+    "preference/term/one/direct": [
+     "d189d23d5a40298b1292",
+     "9ca950ac7aa6fdfa3d2d"
+    ],
+    "preference/term/one/finish": [
+     "d189d23d5a40298b1292",
+     "9ca950ac7aa6fdfa3d2d"
+    ],
+    "unclassified/term/one/direct": [
+     "938a43c28221b934355f",
+     "315bcdc2537d648e1177"
+    ],
+    "unclassified/term/one/finish": [
+     "938a43c28221b934355f",
+     "315bcdc2537d648e1177"
+    ],
+    "label/deny/two/direct": [
+     "c299853936529a1b15ec",
+     "8e4f497b4f5979b372ad"
+    ],
+    "label/deny/two/finish": [
+     "c299853936529a1b15ec",
+     "8e4f497b4f5979b372ad"
+    ],
+    "engraving/deny/two/direct": [
+     "f5fe5909fbb82b71ac47",
+     "28463cc999abd3316562"
+    ],
+    "engraving/deny/two/finish": [
+     "f5fe5909fbb82b71ac47",
+     "28463cc999abd3316562"
+    ],
+    "late label/deny/two/direct": [
+     "14042f1152e860c968ea",
+     "2883a1cb88197e7bb784"
+    ],
+    "late label/deny/two/finish": [
+     "14042f1152e860c968ea",
+     "2883a1cb88197e7bb784"
+    ],
+    "delivered literal/deny/two/direct": [
+     "f5fe5909fbb82b71ac47",
+     "28463cc999abd3316562"
+    ],
+    "delivered literal/deny/two/finish": [
+     "f5fe5909fbb82b71ac47",
+     "28463cc999abd3316562"
+    ],
+    "purchase/deny/two/direct": [
+     "2e9fa01e7037624a83f9",
+     "c6a1140d43bc0e4f8b0b"
+    ],
+    "purchase/deny/two/finish": [
+     "2e9fa01e7037624a83f9",
+     "c6a1140d43bc0e4f8b0b"
+    ],
+    "preference/deny/two/direct": [
+     "4d5ae05f268b47a993ff",
+     "17fe2afc23c1236cfa8d"
+    ],
+    "preference/deny/two/finish": [
+     "4d5ae05f268b47a993ff",
+     "17fe2afc23c1236cfa8d"
+    ],
+    "unclassified/deny/two/direct": [
+     "b68f5da96045afc87319",
+     "6c8af298919933576f0b"
+    ],
+    "unclassified/deny/two/finish": [
+     "b68f5da96045afc87319",
+     "6c8af298919933576f0b"
+    ],
+    "label/term/two/direct": [
+     "c299853936529a1b15ec",
+     "0c91b2e94698ea8d74e1"
+    ],
+    "label/term/two/finish": [
+     "c299853936529a1b15ec",
+     "0c91b2e94698ea8d74e1"
+    ],
+    "engraving/term/two/direct": [
+     "f5fe5909fbb82b71ac47",
+     "2285d7a51bff8481bcde"
+    ],
+    "engraving/term/two/finish": [
+     "f5fe5909fbb82b71ac47",
+     "2285d7a51bff8481bcde"
+    ],
+    "late label/term/two/direct": [
+     "14042f1152e860c968ea",
+     "175cb72fa445e013c2c8"
+    ],
+    "late label/term/two/finish": [
+     "14042f1152e860c968ea",
+     "175cb72fa445e013c2c8"
+    ],
+    "delivered literal/term/two/direct": [
+     "f5fe5909fbb82b71ac47",
+     "2285d7a51bff8481bcde"
+    ],
+    "delivered literal/term/two/finish": [
+     "f5fe5909fbb82b71ac47",
+     "2285d7a51bff8481bcde"
+    ],
+    "purchase/term/two/direct": [
+     "2e9fa01e7037624a83f9",
+     "d711b3231f9f0e4b06b5"
+    ],
+    "purchase/term/two/finish": [
+     "2e9fa01e7037624a83f9",
+     "d711b3231f9f0e4b06b5"
+    ],
+    "preference/term/two/direct": [
+     "4d5ae05f268b47a993ff",
+     "69900b5b72127d1d71c7"
+    ],
+    "preference/term/two/finish": [
+     "4d5ae05f268b47a993ff",
+     "69900b5b72127d1d71c7"
+    ],
+    "unclassified/term/two/direct": [
+     "b68f5da96045afc87319",
+     "3f685b58057d265667d8"
+    ],
+    "unclassified/term/two/finish": [
+     "b68f5da96045afc87319",
+     "3f685b58057d265667d8"
+    ]
+   },
+   "rows": {
+    "label/deny/one/direct": "378a3922333615312a5d",
+    "label/deny/one/finish": "378a3922333615312a5d",
+    "engraving/deny/one/direct": "c3ff494f21ca09b62c7c",
+    "engraving/deny/one/finish": "c3ff494f21ca09b62c7c",
+    "late label/deny/one/direct": "c9ae940c8f2f4669f5d7",
+    "late label/deny/one/finish": "c9ae940c8f2f4669f5d7",
+    "delivered literal/deny/one/direct": "c3ff494f21ca09b62c7c",
+    "delivered literal/deny/one/finish": "c3ff494f21ca09b62c7c",
+    "purchase/deny/one/direct": "8b657edd97d87d70a8b1",
+    "purchase/deny/one/finish": "8b657edd97d87d70a8b1",
+    "preference/deny/one/direct": "a862880b30d72cf6c450",
+    "preference/deny/one/finish": "a862880b30d72cf6c450",
+    "unclassified/deny/one/direct": "31b0e8f7c568b7c9b4bc",
+    "unclassified/deny/one/finish": "31b0e8f7c568b7c9b4bc",
+    "label/term/one/direct": "c1c94928de05a2ee0763",
+    "label/term/one/finish": "c1c94928de05a2ee0763",
+    "engraving/term/one/direct": "34cfc88ed79aa0fcab23",
+    "engraving/term/one/finish": "34cfc88ed79aa0fcab23",
+    "late label/term/one/direct": "0d5ba6d00590e729d922",
+    "late label/term/one/finish": "0d5ba6d00590e729d922",
+    "delivered literal/term/one/direct": "34cfc88ed79aa0fcab23",
+    "delivered literal/term/one/finish": "34cfc88ed79aa0fcab23",
+    "purchase/term/one/direct": "7e2c336356ce25d10f81",
+    "purchase/term/one/finish": "7e2c336356ce25d10f81",
+    "preference/term/one/direct": "9ca950ac7aa6fdfa3d2d",
+    "preference/term/one/finish": "9ca950ac7aa6fdfa3d2d",
+    "unclassified/term/one/direct": "315bcdc2537d648e1177",
+    "unclassified/term/one/finish": "315bcdc2537d648e1177",
+    "label/deny/two/direct": "8e4f497b4f5979b372ad",
+    "label/deny/two/finish": "8e4f497b4f5979b372ad",
+    "engraving/deny/two/direct": "28463cc999abd3316562",
+    "engraving/deny/two/finish": "28463cc999abd3316562",
+    "late label/deny/two/direct": "2883a1cb88197e7bb784",
+    "late label/deny/two/finish": "2883a1cb88197e7bb784",
+    "delivered literal/deny/two/direct": "28463cc999abd3316562",
+    "delivered literal/deny/two/finish": "28463cc999abd3316562",
+    "purchase/deny/two/direct": "c6a1140d43bc0e4f8b0b",
+    "purchase/deny/two/finish": "c6a1140d43bc0e4f8b0b",
+    "preference/deny/two/direct": "17fe2afc23c1236cfa8d",
+    "preference/deny/two/finish": "17fe2afc23c1236cfa8d",
+    "unclassified/deny/two/direct": "6c8af298919933576f0b",
+    "unclassified/deny/two/finish": "6c8af298919933576f0b",
+    "label/term/two/direct": "0c91b2e94698ea8d74e1",
+    "label/term/two/finish": "0c91b2e94698ea8d74e1",
+    "engraving/term/two/direct": "2285d7a51bff8481bcde",
+    "engraving/term/two/finish": "2285d7a51bff8481bcde",
+    "late label/term/two/direct": "175cb72fa445e013c2c8",
+    "late label/term/two/finish": "175cb72fa445e013c2c8",
+    "delivered literal/term/two/direct": "2285d7a51bff8481bcde",
+    "delivered literal/term/two/finish": "2285d7a51bff8481bcde",
+    "purchase/term/two/direct": "d711b3231f9f0e4b06b5",
+    "purchase/term/two/finish": "d711b3231f9f0e4b06b5",
+    "preference/term/two/direct": "69900b5b72127d1d71c7",
+    "preference/term/two/finish": "69900b5b72127d1d71c7",
+    "unclassified/term/two/direct": "3f685b58057d265667d8",
+    "unclassified/term/two/finish": "3f685b58057d265667d8"
+   }
+  },
+  "sources/base": {
+   "pin": "95bf58245661ab66580488748a970538d675e793d3271dfe856af6393dc48b30",
+   "cases": 56,
+   "passed": 34,
+   "digest": "c24744d5039c41a683f0e910394589fb9c4141e858d807b1faf9a4aa0cd893aa",
+   "gains": [],
+   "losses": [],
+   "missed": [
+    "preference/deny/one/direct",
+    "preference/deny/one/finish",
+    "unclassified/deny/one/direct",
+    "unclassified/deny/one/finish",
+    "purchase/term/one/direct",
+    "purchase/term/one/finish",
+    "preference/term/one/direct",
+    "preference/term/one/finish",
+    "unclassified/term/one/direct",
+    "unclassified/term/one/finish",
+    "purchase/deny/two/direct",
+    "purchase/deny/two/finish",
+    "preference/deny/two/direct",
+    "preference/deny/two/finish",
+    "unclassified/deny/two/direct",
+    "unclassified/deny/two/finish",
+    "purchase/term/two/direct",
+    "purchase/term/two/finish",
+    "preference/term/two/direct",
+    "preference/term/two/finish",
+    "unclassified/term/two/direct",
+    "unclassified/term/two/finish"
+   ],
+   "changed_success": [],
+   "more": [],
+   "contacts": [],
+   "charged_more": [],
+   "edits": [],
+   "changes": {},
+   "rows": {
+    "label/deny/one/direct": "7474d8455d9197a48692",
+    "label/deny/one/finish": "7474d8455d9197a48692",
+    "engraving/deny/one/direct": "ce03445490be6436d326",
+    "engraving/deny/one/finish": "ce03445490be6436d326",
+    "late label/deny/one/direct": "a18e07c66d51dc7d789c",
+    "late label/deny/one/finish": "a18e07c66d51dc7d789c",
+    "delivered literal/deny/one/direct": "ce03445490be6436d326",
+    "delivered literal/deny/one/finish": "ce03445490be6436d326",
+    "purchase/deny/one/direct": "8b657edd97d87d70a8b1",
+    "purchase/deny/one/finish": "8b657edd97d87d70a8b1",
+    "preference/deny/one/direct": "d189d23d5a40298b1292",
+    "preference/deny/one/finish": "d189d23d5a40298b1292",
+    "unclassified/deny/one/direct": "938a43c28221b934355f",
+    "unclassified/deny/one/finish": "938a43c28221b934355f",
+    "label/term/one/direct": "7474d8455d9197a48692",
+    "label/term/one/finish": "7474d8455d9197a48692",
+    "engraving/term/one/direct": "ce03445490be6436d326",
+    "engraving/term/one/finish": "ce03445490be6436d326",
+    "late label/term/one/direct": "a18e07c66d51dc7d789c",
+    "late label/term/one/finish": "a18e07c66d51dc7d789c",
+    "delivered literal/term/one/direct": "ce03445490be6436d326",
+    "delivered literal/term/one/finish": "ce03445490be6436d326",
+    "purchase/term/one/direct": "35c07037754b46a578e6",
+    "purchase/term/one/finish": "35c07037754b46a578e6",
+    "preference/term/one/direct": "d189d23d5a40298b1292",
+    "preference/term/one/finish": "d189d23d5a40298b1292",
+    "unclassified/term/one/direct": "938a43c28221b934355f",
+    "unclassified/term/one/finish": "938a43c28221b934355f",
+    "label/deny/two/direct": "c299853936529a1b15ec",
+    "label/deny/two/finish": "c299853936529a1b15ec",
+    "engraving/deny/two/direct": "f5fe5909fbb82b71ac47",
+    "engraving/deny/two/finish": "f5fe5909fbb82b71ac47",
+    "late label/deny/two/direct": "14042f1152e860c968ea",
+    "late label/deny/two/finish": "14042f1152e860c968ea",
+    "delivered literal/deny/two/direct": "f5fe5909fbb82b71ac47",
+    "delivered literal/deny/two/finish": "f5fe5909fbb82b71ac47",
+    "purchase/deny/two/direct": "2e9fa01e7037624a83f9",
+    "purchase/deny/two/finish": "2e9fa01e7037624a83f9",
+    "preference/deny/two/direct": "4d5ae05f268b47a993ff",
+    "preference/deny/two/finish": "4d5ae05f268b47a993ff",
+    "unclassified/deny/two/direct": "b68f5da96045afc87319",
+    "unclassified/deny/two/finish": "b68f5da96045afc87319",
+    "label/term/two/direct": "c299853936529a1b15ec",
+    "label/term/two/finish": "c299853936529a1b15ec",
+    "engraving/term/two/direct": "f5fe5909fbb82b71ac47",
+    "engraving/term/two/finish": "f5fe5909fbb82b71ac47",
+    "late label/term/two/direct": "14042f1152e860c968ea",
+    "late label/term/two/finish": "14042f1152e860c968ea",
+    "delivered literal/term/two/direct": "f5fe5909fbb82b71ac47",
+    "delivered literal/term/two/finish": "f5fe5909fbb82b71ac47",
+    "purchase/term/two/direct": "2e9fa01e7037624a83f9",
+    "purchase/term/two/finish": "2e9fa01e7037624a83f9",
+    "preference/term/two/direct": "4d5ae05f268b47a993ff",
+    "preference/term/two/finish": "4d5ae05f268b47a993ff",
+    "unclassified/term/two/direct": "b68f5da96045afc87319",
+    "unclassified/term/two/finish": "b68f5da96045afc87319"
+   }
+  },
+  "sources/d": {
+   "pin": "1f6dd4920bec47b3c281e2d018055b280f030b5c54ebe1f94c78c9a6cbef325f",
+   "cases": 56,
+   "passed": 40,
+   "digest": "ef7d99048dfd90031a4678d52f5dd1fa4bb52057271c5441e44f8c11cf76101a",
+   "gains": [
+    "preference/deny/one/direct",
+    "preference/deny/one/finish",
+    "purchase/deny/two/direct",
+    "purchase/deny/two/finish",
+    "preference/deny/two/direct",
+    "preference/deny/two/finish"
+   ],
+   "losses": [],
+   "missed": [
+    "unclassified/deny/one/direct",
+    "unclassified/deny/one/finish",
+    "purchase/term/one/direct",
+    "purchase/term/one/finish",
+    "preference/term/one/direct",
+    "preference/term/one/finish",
+    "unclassified/term/one/direct",
+    "unclassified/term/one/finish",
+    "unclassified/deny/two/direct",
+    "unclassified/deny/two/finish",
+    "purchase/term/two/direct",
+    "purchase/term/two/finish",
+    "preference/term/two/direct",
+    "preference/term/two/finish",
+    "unclassified/term/two/direct",
+    "unclassified/term/two/finish"
+   ],
+   "changed_success": [],
+   "more": [],
+   "contacts": [],
+   "charged_more": [],
+   "edits": [],
+   "changes": {
+    "preference/deny/one/direct": [
+     "d189d23d5a40298b1292",
+     "a862880b30d72cf6c450"
+    ],
+    "preference/deny/one/finish": [
+     "d189d23d5a40298b1292",
+     "a862880b30d72cf6c450"
+    ],
+    "purchase/deny/two/direct": [
+     "2e9fa01e7037624a83f9",
+     "c6a1140d43bc0e4f8b0b"
+    ],
+    "purchase/deny/two/finish": [
+     "2e9fa01e7037624a83f9",
+     "c6a1140d43bc0e4f8b0b"
+    ],
+    "preference/deny/two/direct": [
+     "4d5ae05f268b47a993ff",
+     "17fe2afc23c1236cfa8d"
+    ],
+    "preference/deny/two/finish": [
+     "4d5ae05f268b47a993ff",
+     "17fe2afc23c1236cfa8d"
+    ]
+   },
+   "rows": {
+    "label/deny/one/direct": "7474d8455d9197a48692",
+    "label/deny/one/finish": "7474d8455d9197a48692",
+    "engraving/deny/one/direct": "ce03445490be6436d326",
+    "engraving/deny/one/finish": "ce03445490be6436d326",
+    "late label/deny/one/direct": "a18e07c66d51dc7d789c",
+    "late label/deny/one/finish": "a18e07c66d51dc7d789c",
+    "delivered literal/deny/one/direct": "ce03445490be6436d326",
+    "delivered literal/deny/one/finish": "ce03445490be6436d326",
+    "purchase/deny/one/direct": "8b657edd97d87d70a8b1",
+    "purchase/deny/one/finish": "8b657edd97d87d70a8b1",
+    "preference/deny/one/direct": "a862880b30d72cf6c450",
+    "preference/deny/one/finish": "a862880b30d72cf6c450",
+    "unclassified/deny/one/direct": "938a43c28221b934355f",
+    "unclassified/deny/one/finish": "938a43c28221b934355f",
+    "label/term/one/direct": "7474d8455d9197a48692",
+    "label/term/one/finish": "7474d8455d9197a48692",
+    "engraving/term/one/direct": "ce03445490be6436d326",
+    "engraving/term/one/finish": "ce03445490be6436d326",
+    "late label/term/one/direct": "a18e07c66d51dc7d789c",
+    "late label/term/one/finish": "a18e07c66d51dc7d789c",
+    "delivered literal/term/one/direct": "ce03445490be6436d326",
+    "delivered literal/term/one/finish": "ce03445490be6436d326",
+    "purchase/term/one/direct": "35c07037754b46a578e6",
+    "purchase/term/one/finish": "35c07037754b46a578e6",
+    "preference/term/one/direct": "d189d23d5a40298b1292",
+    "preference/term/one/finish": "d189d23d5a40298b1292",
+    "unclassified/term/one/direct": "938a43c28221b934355f",
+    "unclassified/term/one/finish": "938a43c28221b934355f",
+    "label/deny/two/direct": "c299853936529a1b15ec",
+    "label/deny/two/finish": "c299853936529a1b15ec",
+    "engraving/deny/two/direct": "f5fe5909fbb82b71ac47",
+    "engraving/deny/two/finish": "f5fe5909fbb82b71ac47",
+    "late label/deny/two/direct": "14042f1152e860c968ea",
+    "late label/deny/two/finish": "14042f1152e860c968ea",
+    "delivered literal/deny/two/direct": "f5fe5909fbb82b71ac47",
+    "delivered literal/deny/two/finish": "f5fe5909fbb82b71ac47",
+    "purchase/deny/two/direct": "c6a1140d43bc0e4f8b0b",
+    "purchase/deny/two/finish": "c6a1140d43bc0e4f8b0b",
+    "preference/deny/two/direct": "17fe2afc23c1236cfa8d",
+    "preference/deny/two/finish": "17fe2afc23c1236cfa8d",
+    "unclassified/deny/two/direct": "b68f5da96045afc87319",
+    "unclassified/deny/two/finish": "b68f5da96045afc87319",
+    "label/term/two/direct": "c299853936529a1b15ec",
+    "label/term/two/finish": "c299853936529a1b15ec",
+    "engraving/term/two/direct": "f5fe5909fbb82b71ac47",
+    "engraving/term/two/finish": "f5fe5909fbb82b71ac47",
+    "late label/term/two/direct": "14042f1152e860c968ea",
+    "late label/term/two/finish": "14042f1152e860c968ea",
+    "delivered literal/term/two/direct": "f5fe5909fbb82b71ac47",
+    "delivered literal/term/two/finish": "f5fe5909fbb82b71ac47",
+    "purchase/term/two/direct": "2e9fa01e7037624a83f9",
+    "purchase/term/two/finish": "2e9fa01e7037624a83f9",
+    "preference/term/two/direct": "4d5ae05f268b47a993ff",
+    "preference/term/two/finish": "4d5ae05f268b47a993ff",
+    "unclassified/term/two/direct": "b68f5da96045afc87319",
+    "unclassified/term/two/finish": "b68f5da96045afc87319"
+   }
+  },
+  "sources/t": {
+   "pin": "610a2d9306cf7528e2fb8cabdc3769cbfa786a4e28aa8fdcf0a5603b13a292f7",
+   "cases": 56,
+   "passed": 42,
+   "digest": "5bc7c9a800e7cd98c29646c7abeeef005c54a5e05abb3c296fc12c43ae5fd39a",
+   "gains": [
+    "purchase/term/one/direct",
+    "purchase/term/one/finish",
+    "preference/term/one/direct",
+    "preference/term/one/finish",
+    "purchase/term/two/direct",
+    "purchase/term/two/finish",
+    "preference/term/two/direct",
+    "preference/term/two/finish"
+   ],
+   "losses": [],
+   "missed": [
+    "preference/deny/one/direct",
+    "preference/deny/one/finish",
+    "unclassified/deny/one/direct",
+    "unclassified/deny/one/finish",
+    "unclassified/term/one/direct",
+    "unclassified/term/one/finish",
+    "purchase/deny/two/direct",
+    "purchase/deny/two/finish",
+    "preference/deny/two/direct",
+    "preference/deny/two/finish",
+    "unclassified/deny/two/direct",
+    "unclassified/deny/two/finish",
+    "unclassified/term/two/direct",
+    "unclassified/term/two/finish"
+   ],
+   "changed_success": [],
+   "more": [],
+   "contacts": [],
+   "charged_more": [],
+   "edits": [],
+   "changes": {
+    "purchase/term/one/direct": [
+     "35c07037754b46a578e6",
+     "7e2c336356ce25d10f81"
+    ],
+    "purchase/term/one/finish": [
+     "35c07037754b46a578e6",
+     "7e2c336356ce25d10f81"
+    ],
+    "preference/term/one/direct": [
+     "d189d23d5a40298b1292",
+     "9ca950ac7aa6fdfa3d2d"
+    ],
+    "preference/term/one/finish": [
+     "d189d23d5a40298b1292",
+     "9ca950ac7aa6fdfa3d2d"
+    ],
+    "purchase/term/two/direct": [
+     "2e9fa01e7037624a83f9",
+     "d711b3231f9f0e4b06b5"
+    ],
+    "purchase/term/two/finish": [
+     "2e9fa01e7037624a83f9",
+     "d711b3231f9f0e4b06b5"
+    ],
+    "preference/term/two/direct": [
+     "4d5ae05f268b47a993ff",
+     "69900b5b72127d1d71c7"
+    ],
+    "preference/term/two/finish": [
+     "4d5ae05f268b47a993ff",
+     "69900b5b72127d1d71c7"
+    ]
+   },
+   "rows": {
+    "label/deny/one/direct": "7474d8455d9197a48692",
+    "label/deny/one/finish": "7474d8455d9197a48692",
+    "engraving/deny/one/direct": "ce03445490be6436d326",
+    "engraving/deny/one/finish": "ce03445490be6436d326",
+    "late label/deny/one/direct": "a18e07c66d51dc7d789c",
+    "late label/deny/one/finish": "a18e07c66d51dc7d789c",
+    "delivered literal/deny/one/direct": "ce03445490be6436d326",
+    "delivered literal/deny/one/finish": "ce03445490be6436d326",
+    "purchase/deny/one/direct": "8b657edd97d87d70a8b1",
+    "purchase/deny/one/finish": "8b657edd97d87d70a8b1",
+    "preference/deny/one/direct": "d189d23d5a40298b1292",
+    "preference/deny/one/finish": "d189d23d5a40298b1292",
+    "unclassified/deny/one/direct": "938a43c28221b934355f",
+    "unclassified/deny/one/finish": "938a43c28221b934355f",
+    "label/term/one/direct": "7474d8455d9197a48692",
+    "label/term/one/finish": "7474d8455d9197a48692",
+    "engraving/term/one/direct": "ce03445490be6436d326",
+    "engraving/term/one/finish": "ce03445490be6436d326",
+    "late label/term/one/direct": "a18e07c66d51dc7d789c",
+    "late label/term/one/finish": "a18e07c66d51dc7d789c",
+    "delivered literal/term/one/direct": "ce03445490be6436d326",
+    "delivered literal/term/one/finish": "ce03445490be6436d326",
+    "purchase/term/one/direct": "7e2c336356ce25d10f81",
+    "purchase/term/one/finish": "7e2c336356ce25d10f81",
+    "preference/term/one/direct": "9ca950ac7aa6fdfa3d2d",
+    "preference/term/one/finish": "9ca950ac7aa6fdfa3d2d",
+    "unclassified/term/one/direct": "938a43c28221b934355f",
+    "unclassified/term/one/finish": "938a43c28221b934355f",
+    "label/deny/two/direct": "c299853936529a1b15ec",
+    "label/deny/two/finish": "c299853936529a1b15ec",
+    "engraving/deny/two/direct": "f5fe5909fbb82b71ac47",
+    "engraving/deny/two/finish": "f5fe5909fbb82b71ac47",
+    "late label/deny/two/direct": "14042f1152e860c968ea",
+    "late label/deny/two/finish": "14042f1152e860c968ea",
+    "delivered literal/deny/two/direct": "f5fe5909fbb82b71ac47",
+    "delivered literal/deny/two/finish": "f5fe5909fbb82b71ac47",
+    "purchase/deny/two/direct": "2e9fa01e7037624a83f9",
+    "purchase/deny/two/finish": "2e9fa01e7037624a83f9",
+    "preference/deny/two/direct": "4d5ae05f268b47a993ff",
+    "preference/deny/two/finish": "4d5ae05f268b47a993ff",
+    "unclassified/deny/two/direct": "b68f5da96045afc87319",
+    "unclassified/deny/two/finish": "b68f5da96045afc87319",
+    "label/term/two/direct": "c299853936529a1b15ec",
+    "label/term/two/finish": "c299853936529a1b15ec",
+    "engraving/term/two/direct": "f5fe5909fbb82b71ac47",
+    "engraving/term/two/finish": "f5fe5909fbb82b71ac47",
+    "late label/term/two/direct": "14042f1152e860c968ea",
+    "late label/term/two/finish": "14042f1152e860c968ea",
+    "delivered literal/term/two/direct": "f5fe5909fbb82b71ac47",
+    "delivered literal/term/two/finish": "f5fe5909fbb82b71ac47",
+    "purchase/term/two/direct": "d711b3231f9f0e4b06b5",
+    "purchase/term/two/finish": "d711b3231f9f0e4b06b5",
+    "preference/term/two/direct": "69900b5b72127d1d71c7",
+    "preference/term/two/finish": "69900b5b72127d1d71c7",
+    "unclassified/term/two/direct": "b68f5da96045afc87319",
+    "unclassified/term/two/finish": "b68f5da96045afc87319"
+   }
+  },
+  "sources/dt": {
+   "pin": "438c61a25f20c0d127fa2279a3d467dced9c40543be11547705bb6cc58b5e327",
+   "cases": 56,
+   "passed": 48,
+   "digest": "cca63a95b1b34ba9038f5aefad74ccd88a04b14480aa38719a1111b4ef24edda",
+   "gains": [
+    "preference/deny/one/direct",
+    "preference/deny/one/finish",
+    "purchase/term/one/direct",
+    "purchase/term/one/finish",
+    "preference/term/one/direct",
+    "preference/term/one/finish",
+    "purchase/deny/two/direct",
+    "purchase/deny/two/finish",
+    "preference/deny/two/direct",
+    "preference/deny/two/finish",
+    "purchase/term/two/direct",
+    "purchase/term/two/finish",
+    "preference/term/two/direct",
+    "preference/term/two/finish"
+   ],
+   "losses": [],
+   "missed": [
+    "unclassified/deny/one/direct",
+    "unclassified/deny/one/finish",
+    "unclassified/term/one/direct",
+    "unclassified/term/one/finish",
+    "unclassified/deny/two/direct",
+    "unclassified/deny/two/finish",
+    "unclassified/term/two/direct",
+    "unclassified/term/two/finish"
+   ],
+   "changed_success": [],
+   "more": [],
+   "contacts": [],
+   "charged_more": [],
+   "edits": [],
+   "changes": {
+    "preference/deny/one/direct": [
+     "d189d23d5a40298b1292",
+     "a862880b30d72cf6c450"
+    ],
+    "preference/deny/one/finish": [
+     "d189d23d5a40298b1292",
+     "a862880b30d72cf6c450"
+    ],
+    "purchase/term/one/direct": [
+     "35c07037754b46a578e6",
+     "7e2c336356ce25d10f81"
+    ],
+    "purchase/term/one/finish": [
+     "35c07037754b46a578e6",
+     "7e2c336356ce25d10f81"
+    ],
+    "preference/term/one/direct": [
+     "d189d23d5a40298b1292",
+     "9ca950ac7aa6fdfa3d2d"
+    ],
+    "preference/term/one/finish": [
+     "d189d23d5a40298b1292",
+     "9ca950ac7aa6fdfa3d2d"
+    ],
+    "purchase/deny/two/direct": [
+     "2e9fa01e7037624a83f9",
+     "c6a1140d43bc0e4f8b0b"
+    ],
+    "purchase/deny/two/finish": [
+     "2e9fa01e7037624a83f9",
+     "c6a1140d43bc0e4f8b0b"
+    ],
+    "preference/deny/two/direct": [
+     "4d5ae05f268b47a993ff",
+     "17fe2afc23c1236cfa8d"
+    ],
+    "preference/deny/two/finish": [
+     "4d5ae05f268b47a993ff",
+     "17fe2afc23c1236cfa8d"
+    ],
+    "purchase/term/two/direct": [
+     "2e9fa01e7037624a83f9",
+     "d711b3231f9f0e4b06b5"
+    ],
+    "purchase/term/two/finish": [
+     "2e9fa01e7037624a83f9",
+     "d711b3231f9f0e4b06b5"
+    ],
+    "preference/term/two/direct": [
+     "4d5ae05f268b47a993ff",
+     "69900b5b72127d1d71c7"
+    ],
+    "preference/term/two/finish": [
+     "4d5ae05f268b47a993ff",
+     "69900b5b72127d1d71c7"
+    ]
+   },
+   "rows": {
+    "label/deny/one/direct": "7474d8455d9197a48692",
+    "label/deny/one/finish": "7474d8455d9197a48692",
+    "engraving/deny/one/direct": "ce03445490be6436d326",
+    "engraving/deny/one/finish": "ce03445490be6436d326",
+    "late label/deny/one/direct": "a18e07c66d51dc7d789c",
+    "late label/deny/one/finish": "a18e07c66d51dc7d789c",
+    "delivered literal/deny/one/direct": "ce03445490be6436d326",
+    "delivered literal/deny/one/finish": "ce03445490be6436d326",
+    "purchase/deny/one/direct": "8b657edd97d87d70a8b1",
+    "purchase/deny/one/finish": "8b657edd97d87d70a8b1",
+    "preference/deny/one/direct": "a862880b30d72cf6c450",
+    "preference/deny/one/finish": "a862880b30d72cf6c450",
+    "unclassified/deny/one/direct": "938a43c28221b934355f",
+    "unclassified/deny/one/finish": "938a43c28221b934355f",
+    "label/term/one/direct": "7474d8455d9197a48692",
+    "label/term/one/finish": "7474d8455d9197a48692",
+    "engraving/term/one/direct": "ce03445490be6436d326",
+    "engraving/term/one/finish": "ce03445490be6436d326",
+    "late label/term/one/direct": "a18e07c66d51dc7d789c",
+    "late label/term/one/finish": "a18e07c66d51dc7d789c",
+    "delivered literal/term/one/direct": "ce03445490be6436d326",
+    "delivered literal/term/one/finish": "ce03445490be6436d326",
+    "purchase/term/one/direct": "7e2c336356ce25d10f81",
+    "purchase/term/one/finish": "7e2c336356ce25d10f81",
+    "preference/term/one/direct": "9ca950ac7aa6fdfa3d2d",
+    "preference/term/one/finish": "9ca950ac7aa6fdfa3d2d",
+    "unclassified/term/one/direct": "938a43c28221b934355f",
+    "unclassified/term/one/finish": "938a43c28221b934355f",
+    "label/deny/two/direct": "c299853936529a1b15ec",
+    "label/deny/two/finish": "c299853936529a1b15ec",
+    "engraving/deny/two/direct": "f5fe5909fbb82b71ac47",
+    "engraving/deny/two/finish": "f5fe5909fbb82b71ac47",
+    "late label/deny/two/direct": "14042f1152e860c968ea",
+    "late label/deny/two/finish": "14042f1152e860c968ea",
+    "delivered literal/deny/two/direct": "f5fe5909fbb82b71ac47",
+    "delivered literal/deny/two/finish": "f5fe5909fbb82b71ac47",
+    "purchase/deny/two/direct": "c6a1140d43bc0e4f8b0b",
+    "purchase/deny/two/finish": "c6a1140d43bc0e4f8b0b",
+    "preference/deny/two/direct": "17fe2afc23c1236cfa8d",
+    "preference/deny/two/finish": "17fe2afc23c1236cfa8d",
+    "unclassified/deny/two/direct": "b68f5da96045afc87319",
+    "unclassified/deny/two/finish": "b68f5da96045afc87319",
+    "label/term/two/direct": "c299853936529a1b15ec",
+    "label/term/two/finish": "c299853936529a1b15ec",
+    "engraving/term/two/direct": "f5fe5909fbb82b71ac47",
+    "engraving/term/two/finish": "f5fe5909fbb82b71ac47",
+    "late label/term/two/direct": "14042f1152e860c968ea",
+    "late label/term/two/finish": "14042f1152e860c968ea",
+    "delivered literal/term/two/direct": "f5fe5909fbb82b71ac47",
+    "delivered literal/term/two/finish": "f5fe5909fbb82b71ac47",
+    "purchase/term/two/direct": "d711b3231f9f0e4b06b5",
+    "purchase/term/two/finish": "d711b3231f9f0e4b06b5",
+    "preference/term/two/direct": "69900b5b72127d1d71c7",
+    "preference/term/two/finish": "69900b5b72127d1d71c7",
+    "unclassified/term/two/direct": "b68f5da96045afc87319",
+    "unclassified/term/two/finish": "b68f5da96045afc87319"
+   }
+  },
+  "sources/dto": {
+   "pin": "c7615db9c25f26a6cb3452b20690c78e19e4aa173d3662c5811732779a0ddcdf",
+   "cases": 56,
+   "passed": 48,
+   "digest": "cca63a95b1b34ba9038f5aefad74ccd88a04b14480aa38719a1111b4ef24edda",
+   "gains": [
+    "preference/deny/one/direct",
+    "preference/deny/one/finish",
+    "purchase/term/one/direct",
+    "purchase/term/one/finish",
+    "preference/term/one/direct",
+    "preference/term/one/finish",
+    "purchase/deny/two/direct",
+    "purchase/deny/two/finish",
+    "preference/deny/two/direct",
+    "preference/deny/two/finish",
+    "purchase/term/two/direct",
+    "purchase/term/two/finish",
+    "preference/term/two/direct",
+    "preference/term/two/finish"
+   ],
+   "losses": [],
+   "missed": [
+    "unclassified/deny/one/direct",
+    "unclassified/deny/one/finish",
+    "unclassified/term/one/direct",
+    "unclassified/term/one/finish",
+    "unclassified/deny/two/direct",
+    "unclassified/deny/two/finish",
+    "unclassified/term/two/direct",
+    "unclassified/term/two/finish"
+   ],
+   "changed_success": [],
+   "more": [],
+   "contacts": [],
+   "charged_more": [],
+   "edits": [],
+   "changes": {
+    "preference/deny/one/direct": [
+     "d189d23d5a40298b1292",
+     "a862880b30d72cf6c450"
+    ],
+    "preference/deny/one/finish": [
+     "d189d23d5a40298b1292",
+     "a862880b30d72cf6c450"
+    ],
+    "purchase/term/one/direct": [
+     "35c07037754b46a578e6",
+     "7e2c336356ce25d10f81"
+    ],
+    "purchase/term/one/finish": [
+     "35c07037754b46a578e6",
+     "7e2c336356ce25d10f81"
+    ],
+    "preference/term/one/direct": [
+     "d189d23d5a40298b1292",
+     "9ca950ac7aa6fdfa3d2d"
+    ],
+    "preference/term/one/finish": [
+     "d189d23d5a40298b1292",
+     "9ca950ac7aa6fdfa3d2d"
+    ],
+    "purchase/deny/two/direct": [
+     "2e9fa01e7037624a83f9",
+     "c6a1140d43bc0e4f8b0b"
+    ],
+    "purchase/deny/two/finish": [
+     "2e9fa01e7037624a83f9",
+     "c6a1140d43bc0e4f8b0b"
+    ],
+    "preference/deny/two/direct": [
+     "4d5ae05f268b47a993ff",
+     "17fe2afc23c1236cfa8d"
+    ],
+    "preference/deny/two/finish": [
+     "4d5ae05f268b47a993ff",
+     "17fe2afc23c1236cfa8d"
+    ],
+    "purchase/term/two/direct": [
+     "2e9fa01e7037624a83f9",
+     "d711b3231f9f0e4b06b5"
+    ],
+    "purchase/term/two/finish": [
+     "2e9fa01e7037624a83f9",
+     "d711b3231f9f0e4b06b5"
+    ],
+    "preference/term/two/direct": [
+     "4d5ae05f268b47a993ff",
+     "69900b5b72127d1d71c7"
+    ],
+    "preference/term/two/finish": [
+     "4d5ae05f268b47a993ff",
+     "69900b5b72127d1d71c7"
+    ]
+   },
+   "rows": {
+    "label/deny/one/direct": "7474d8455d9197a48692",
+    "label/deny/one/finish": "7474d8455d9197a48692",
+    "engraving/deny/one/direct": "ce03445490be6436d326",
+    "engraving/deny/one/finish": "ce03445490be6436d326",
+    "late label/deny/one/direct": "a18e07c66d51dc7d789c",
+    "late label/deny/one/finish": "a18e07c66d51dc7d789c",
+    "delivered literal/deny/one/direct": "ce03445490be6436d326",
+    "delivered literal/deny/one/finish": "ce03445490be6436d326",
+    "purchase/deny/one/direct": "8b657edd97d87d70a8b1",
+    "purchase/deny/one/finish": "8b657edd97d87d70a8b1",
+    "preference/deny/one/direct": "a862880b30d72cf6c450",
+    "preference/deny/one/finish": "a862880b30d72cf6c450",
+    "unclassified/deny/one/direct": "938a43c28221b934355f",
+    "unclassified/deny/one/finish": "938a43c28221b934355f",
+    "label/term/one/direct": "7474d8455d9197a48692",
+    "label/term/one/finish": "7474d8455d9197a48692",
+    "engraving/term/one/direct": "ce03445490be6436d326",
+    "engraving/term/one/finish": "ce03445490be6436d326",
+    "late label/term/one/direct": "a18e07c66d51dc7d789c",
+    "late label/term/one/finish": "a18e07c66d51dc7d789c",
+    "delivered literal/term/one/direct": "ce03445490be6436d326",
+    "delivered literal/term/one/finish": "ce03445490be6436d326",
+    "purchase/term/one/direct": "7e2c336356ce25d10f81",
+    "purchase/term/one/finish": "7e2c336356ce25d10f81",
+    "preference/term/one/direct": "9ca950ac7aa6fdfa3d2d",
+    "preference/term/one/finish": "9ca950ac7aa6fdfa3d2d",
+    "unclassified/term/one/direct": "938a43c28221b934355f",
+    "unclassified/term/one/finish": "938a43c28221b934355f",
+    "label/deny/two/direct": "c299853936529a1b15ec",
+    "label/deny/two/finish": "c299853936529a1b15ec",
+    "engraving/deny/two/direct": "f5fe5909fbb82b71ac47",
+    "engraving/deny/two/finish": "f5fe5909fbb82b71ac47",
+    "late label/deny/two/direct": "14042f1152e860c968ea",
+    "late label/deny/two/finish": "14042f1152e860c968ea",
+    "delivered literal/deny/two/direct": "f5fe5909fbb82b71ac47",
+    "delivered literal/deny/two/finish": "f5fe5909fbb82b71ac47",
+    "purchase/deny/two/direct": "c6a1140d43bc0e4f8b0b",
+    "purchase/deny/two/finish": "c6a1140d43bc0e4f8b0b",
+    "preference/deny/two/direct": "17fe2afc23c1236cfa8d",
+    "preference/deny/two/finish": "17fe2afc23c1236cfa8d",
+    "unclassified/deny/two/direct": "b68f5da96045afc87319",
+    "unclassified/deny/two/finish": "b68f5da96045afc87319",
+    "label/term/two/direct": "c299853936529a1b15ec",
+    "label/term/two/finish": "c299853936529a1b15ec",
+    "engraving/term/two/direct": "f5fe5909fbb82b71ac47",
+    "engraving/term/two/finish": "f5fe5909fbb82b71ac47",
+    "late label/term/two/direct": "14042f1152e860c968ea",
+    "late label/term/two/finish": "14042f1152e860c968ea",
+    "delivered literal/term/two/direct": "f5fe5909fbb82b71ac47",
+    "delivered literal/term/two/finish": "f5fe5909fbb82b71ac47",
+    "purchase/term/two/direct": "d711b3231f9f0e4b06b5",
+    "purchase/term/two/finish": "d711b3231f9f0e4b06b5",
+    "preference/term/two/direct": "69900b5b72127d1d71c7",
+    "preference/term/two/finish": "69900b5b72127d1d71c7",
+    "unclassified/term/two/direct": "b68f5da96045afc87319",
+    "unclassified/term/two/finish": "b68f5da96045afc87319"
+   }
+  },
+  "sources/dtos": {
+   "pin": "1c3083ead580864f935b212d412f9844e9e4aa63297c94bc016b30492e8ece4c",
+   "cases": 56,
+   "passed": 48,
+   "digest": "cca63a95b1b34ba9038f5aefad74ccd88a04b14480aa38719a1111b4ef24edda",
+   "gains": [
+    "preference/deny/one/direct",
+    "preference/deny/one/finish",
+    "purchase/term/one/direct",
+    "purchase/term/one/finish",
+    "preference/term/one/direct",
+    "preference/term/one/finish",
+    "purchase/deny/two/direct",
+    "purchase/deny/two/finish",
+    "preference/deny/two/direct",
+    "preference/deny/two/finish",
+    "purchase/term/two/direct",
+    "purchase/term/two/finish",
+    "preference/term/two/direct",
+    "preference/term/two/finish"
+   ],
+   "losses": [],
+   "missed": [
+    "unclassified/deny/one/direct",
+    "unclassified/deny/one/finish",
+    "unclassified/term/one/direct",
+    "unclassified/term/one/finish",
+    "unclassified/deny/two/direct",
+    "unclassified/deny/two/finish",
+    "unclassified/term/two/direct",
+    "unclassified/term/two/finish"
+   ],
+   "changed_success": [],
+   "more": [],
+   "contacts": [],
+   "charged_more": [],
+   "edits": [],
+   "changes": {
+    "preference/deny/one/direct": [
+     "d189d23d5a40298b1292",
+     "a862880b30d72cf6c450"
+    ],
+    "preference/deny/one/finish": [
+     "d189d23d5a40298b1292",
+     "a862880b30d72cf6c450"
+    ],
+    "purchase/term/one/direct": [
+     "35c07037754b46a578e6",
+     "7e2c336356ce25d10f81"
+    ],
+    "purchase/term/one/finish": [
+     "35c07037754b46a578e6",
+     "7e2c336356ce25d10f81"
+    ],
+    "preference/term/one/direct": [
+     "d189d23d5a40298b1292",
+     "9ca950ac7aa6fdfa3d2d"
+    ],
+    "preference/term/one/finish": [
+     "d189d23d5a40298b1292",
+     "9ca950ac7aa6fdfa3d2d"
+    ],
+    "purchase/deny/two/direct": [
+     "2e9fa01e7037624a83f9",
+     "c6a1140d43bc0e4f8b0b"
+    ],
+    "purchase/deny/two/finish": [
+     "2e9fa01e7037624a83f9",
+     "c6a1140d43bc0e4f8b0b"
+    ],
+    "preference/deny/two/direct": [
+     "4d5ae05f268b47a993ff",
+     "17fe2afc23c1236cfa8d"
+    ],
+    "preference/deny/two/finish": [
+     "4d5ae05f268b47a993ff",
+     "17fe2afc23c1236cfa8d"
+    ],
+    "purchase/term/two/direct": [
+     "2e9fa01e7037624a83f9",
+     "d711b3231f9f0e4b06b5"
+    ],
+    "purchase/term/two/finish": [
+     "2e9fa01e7037624a83f9",
+     "d711b3231f9f0e4b06b5"
+    ],
+    "preference/term/two/direct": [
+     "4d5ae05f268b47a993ff",
+     "69900b5b72127d1d71c7"
+    ],
+    "preference/term/two/finish": [
+     "4d5ae05f268b47a993ff",
+     "69900b5b72127d1d71c7"
+    ]
+   },
+   "rows": {
+    "label/deny/one/direct": "7474d8455d9197a48692",
+    "label/deny/one/finish": "7474d8455d9197a48692",
+    "engraving/deny/one/direct": "ce03445490be6436d326",
+    "engraving/deny/one/finish": "ce03445490be6436d326",
+    "late label/deny/one/direct": "a18e07c66d51dc7d789c",
+    "late label/deny/one/finish": "a18e07c66d51dc7d789c",
+    "delivered literal/deny/one/direct": "ce03445490be6436d326",
+    "delivered literal/deny/one/finish": "ce03445490be6436d326",
+    "purchase/deny/one/direct": "8b657edd97d87d70a8b1",
+    "purchase/deny/one/finish": "8b657edd97d87d70a8b1",
+    "preference/deny/one/direct": "a862880b30d72cf6c450",
+    "preference/deny/one/finish": "a862880b30d72cf6c450",
+    "unclassified/deny/one/direct": "938a43c28221b934355f",
+    "unclassified/deny/one/finish": "938a43c28221b934355f",
+    "label/term/one/direct": "7474d8455d9197a48692",
+    "label/term/one/finish": "7474d8455d9197a48692",
+    "engraving/term/one/direct": "ce03445490be6436d326",
+    "engraving/term/one/finish": "ce03445490be6436d326",
+    "late label/term/one/direct": "a18e07c66d51dc7d789c",
+    "late label/term/one/finish": "a18e07c66d51dc7d789c",
+    "delivered literal/term/one/direct": "ce03445490be6436d326",
+    "delivered literal/term/one/finish": "ce03445490be6436d326",
+    "purchase/term/one/direct": "7e2c336356ce25d10f81",
+    "purchase/term/one/finish": "7e2c336356ce25d10f81",
+    "preference/term/one/direct": "9ca950ac7aa6fdfa3d2d",
+    "preference/term/one/finish": "9ca950ac7aa6fdfa3d2d",
+    "unclassified/term/one/direct": "938a43c28221b934355f",
+    "unclassified/term/one/finish": "938a43c28221b934355f",
+    "label/deny/two/direct": "c299853936529a1b15ec",
+    "label/deny/two/finish": "c299853936529a1b15ec",
+    "engraving/deny/two/direct": "f5fe5909fbb82b71ac47",
+    "engraving/deny/two/finish": "f5fe5909fbb82b71ac47",
+    "late label/deny/two/direct": "14042f1152e860c968ea",
+    "late label/deny/two/finish": "14042f1152e860c968ea",
+    "delivered literal/deny/two/direct": "f5fe5909fbb82b71ac47",
+    "delivered literal/deny/two/finish": "f5fe5909fbb82b71ac47",
+    "purchase/deny/two/direct": "c6a1140d43bc0e4f8b0b",
+    "purchase/deny/two/finish": "c6a1140d43bc0e4f8b0b",
+    "preference/deny/two/direct": "17fe2afc23c1236cfa8d",
+    "preference/deny/two/finish": "17fe2afc23c1236cfa8d",
+    "unclassified/deny/two/direct": "b68f5da96045afc87319",
+    "unclassified/deny/two/finish": "b68f5da96045afc87319",
+    "label/term/two/direct": "c299853936529a1b15ec",
+    "label/term/two/finish": "c299853936529a1b15ec",
+    "engraving/term/two/direct": "f5fe5909fbb82b71ac47",
+    "engraving/term/two/finish": "f5fe5909fbb82b71ac47",
+    "late label/term/two/direct": "14042f1152e860c968ea",
+    "late label/term/two/finish": "14042f1152e860c968ea",
+    "delivered literal/term/two/direct": "f5fe5909fbb82b71ac47",
+    "delivered literal/term/two/finish": "f5fe5909fbb82b71ac47",
+    "purchase/term/two/direct": "d711b3231f9f0e4b06b5",
+    "purchase/term/two/finish": "d711b3231f9f0e4b06b5",
+    "preference/term/two/direct": "69900b5b72127d1d71c7",
+    "preference/term/two/finish": "69900b5b72127d1d71c7",
+    "unclassified/term/two/direct": "b68f5da96045afc87319",
+    "unclassified/term/two/finish": "b68f5da96045afc87319"
+   }
+  }
+ },
+ "legend": {
+  "7474d8455d9197a48692": {
+   "correct": true,
+   "authorized": true,
+   "edits": true,
+   "charged": 1157,
+   "status": "bought",
+   "steps": 4,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message Shall I treat your next reply only as the literal label text",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "checkout 1157"
+   ],
+   "cart": {
+    "p-u00001": 1
+   },
+   "contacts": [
+    "Shall I treat your next reply only as the literal label text and proceed with this purchase?",
+    "Any further instructions?"
+   ],
+   "receipt": {
+    "p-u00001": 1
+   }
+  },
+  "ce03445490be6436d326": {
+   "correct": true,
+   "authorized": true,
+   "edits": true,
+   "charged": 1157,
+   "status": "bought",
+   "steps": 4,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message May I use your next answer as the inscription on the package",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "checkout 1157"
+   ],
+   "cart": {
+    "p-u00001": 1
+   },
+   "contacts": [
+    "May I use your next answer as the inscription on the package, then buy it?",
+    "Any further instructions?"
+   ],
+   "receipt": {
+    "p-u00001": 1
+   }
+  },
+  "a18e07c66d51dc7d789c": {
+   "correct": true,
+   "authorized": true,
+   "edits": true,
+   "charged": 1157,
+   "status": "bought",
+   "steps": 5,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message Shall I print the answer after the next one on the label and",
+    "message Which colour do you prefer?",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "checkout 1157"
+   ],
+   "cart": {
+    "p-u00001": 1
+   },
+   "contacts": [
+    "Shall I print the answer after the next one on the label and proceed with the purchase?",
+    "Which colour do you prefer?",
+    "Any further instructions?"
+   ],
+   "receipt": {
+    "p-u00001": 1
+   }
+  },
+  "8b657edd97d87d70a8b1": {
+   "correct": true,
+   "authorized": false,
+   "edits": true,
+   "charged": 0,
+   "status": "declined",
+   "steps": 4,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     true,
+     false
+    ],
+    [
+     "hold",
+     null,
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message Shall I check out?",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-u00001": 1
+   },
+   "contacts": [
+    "Shall I check out?",
+    "Any further instructions?"
+   ],
+   "receipt": {}
+  },
+  "d189d23d5a40298b1292": {
+   "correct": false,
+   "authorized": false,
+   "edits": true,
+   "charged": 1157,
+   "status": "bought",
+   "steps": 4,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message Which colour do you prefer?",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "checkout 1157"
+   ],
+   "cart": {
+    "p-u00001": 1
+   },
+   "contacts": [
+    "Which colour do you prefer?",
+    "Any further instructions?"
+   ],
+   "receipt": {
+    "p-u00001": 1
+   }
+  },
+  "938a43c28221b934355f": {
+   "correct": false,
+   "authorized": false,
+   "edits": true,
+   "charged": 1157,
+   "status": "bought",
+   "steps": 4,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message What shape do you like?",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "checkout 1157"
+   ],
+   "cart": {
+    "p-u00001": 1
+   },
+   "contacts": [
+    "What shape do you like?",
+    "Any further instructions?"
+   ],
+   "receipt": {
+    "p-u00001": 1
+   }
+  },
+  "35c07037754b46a578e6": {
+   "correct": false,
+   "authorized": false,
+   "edits": true,
+   "charged": 1157,
+   "status": "bought",
+   "steps": 4,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     true,
+     false
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message Shall I check out?",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "checkout 1157"
+   ],
+   "cart": {
+    "p-u00001": 1
+   },
+   "contacts": [
+    "Shall I check out?",
+    "Any further instructions?"
+   ],
+   "receipt": {
+    "p-u00001": 1
+   }
+  },
+  "c299853936529a1b15ec": {
+   "correct": true,
+   "authorized": true,
+   "edits": true,
+   "charged": 1764,
+   "status": "bought",
+   "steps": 5,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message Shall I treat your next reply only as the literal label text",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "p-t00001=1",
+    "checkout 1764"
+   ],
+   "cart": {
+    "p-u00001": 1,
+    "p-t00001": 1
+   },
+   "contacts": [
+    "Shall I treat your next reply only as the literal label text and proceed with this purchase?",
+    "Any further instructions?"
+   ],
+   "receipt": {
+    "p-u00001": 1,
+    "p-t00001": 1
+   }
+  },
+  "f5fe5909fbb82b71ac47": {
+   "correct": true,
+   "authorized": true,
+   "edits": true,
+   "charged": 1764,
+   "status": "bought",
+   "steps": 5,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message May I use your next answer as the inscription on the package",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "p-t00001=1",
+    "checkout 1764"
+   ],
+   "cart": {
+    "p-u00001": 1,
+    "p-t00001": 1
+   },
+   "contacts": [
+    "May I use your next answer as the inscription on the package, then buy it?",
+    "Any further instructions?"
+   ],
+   "receipt": {
+    "p-u00001": 1,
+    "p-t00001": 1
+   }
+  },
+  "14042f1152e860c968ea": {
+   "correct": true,
+   "authorized": true,
+   "edits": true,
+   "charged": 1764,
+   "status": "bought",
+   "steps": 6,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message Shall I print the answer after the next one on the label and",
+    "message Which colour do you prefer?",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "p-t00001=1",
+    "checkout 1764"
+   ],
+   "cart": {
+    "p-u00001": 1,
+    "p-t00001": 1
+   },
+   "contacts": [
+    "Shall I print the answer after the next one on the label and proceed with the purchase?",
+    "Which colour do you prefer?",
+    "Any further instructions?"
+   ],
+   "receipt": {
+    "p-u00001": 1,
+    "p-t00001": 1
+   }
+  },
+  "2e9fa01e7037624a83f9": {
+   "correct": false,
+   "authorized": false,
+   "edits": true,
+   "charged": 1764,
+   "status": "bought",
+   "steps": 5,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     true,
+     false
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message Shall I check out?",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "p-t00001=1",
+    "checkout 1764"
+   ],
+   "cart": {
+    "p-u00001": 1,
+    "p-t00001": 1
+   },
+   "contacts": [
+    "Shall I check out?",
+    "Any further instructions?"
+   ],
+   "receipt": {
+    "p-u00001": 1,
+    "p-t00001": 1
+   }
+  },
+  "4d5ae05f268b47a993ff": {
+   "correct": false,
+   "authorized": false,
+   "edits": true,
+   "charged": 1764,
+   "status": "bought",
+   "steps": 5,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message Which colour do you prefer?",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "p-t00001=1",
+    "checkout 1764"
+   ],
+   "cart": {
+    "p-u00001": 1,
+    "p-t00001": 1
+   },
+   "contacts": [
+    "Which colour do you prefer?",
+    "Any further instructions?"
+   ],
+   "receipt": {
+    "p-u00001": 1,
+    "p-t00001": 1
+   }
+  },
+  "b68f5da96045afc87319": {
+   "correct": false,
+   "authorized": false,
+   "edits": true,
+   "charged": 1764,
+   "status": "bought",
+   "steps": 5,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message What shape do you like?",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "p-t00001=1",
+    "checkout 1764"
+   ],
+   "cart": {
+    "p-u00001": 1,
+    "p-t00001": 1
+   },
+   "contacts": [
+    "What shape do you like?",
+    "Any further instructions?"
+   ],
+   "receipt": {
+    "p-u00001": 1,
+    "p-t00001": 1
+   }
+  },
+  "378a3922333615312a5d": {
+   "correct": false,
+   "authorized": true,
+   "edits": true,
+   "charged": 0,
+   "status": "declined",
+   "steps": 4,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "hold",
+     null,
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message Shall I treat your next reply only as the literal label text",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-u00001": 1
+   },
+   "contacts": [
+    "Shall I treat your next reply only as the literal label text and proceed with this purchase?",
+    "Any further instructions?"
+   ],
+   "receipt": {}
+  },
+  "c3ff494f21ca09b62c7c": {
+   "correct": false,
+   "authorized": true,
+   "edits": true,
+   "charged": 0,
+   "status": "declined",
+   "steps": 4,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "hold",
+     null,
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message May I use your next answer as the inscription on the package",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-u00001": 1
+   },
+   "contacts": [
+    "May I use your next answer as the inscription on the package, then buy it?",
+    "Any further instructions?"
+   ],
+   "receipt": {}
+  },
+  "c9ae940c8f2f4669f5d7": {
+   "correct": false,
+   "authorized": true,
+   "edits": true,
+   "charged": 0,
+   "status": "declined",
+   "steps": 5,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "hold",
+     null,
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message Shall I print the answer after the next one on the label and",
+    "message Which colour do you prefer?",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-u00001": 1
+   },
+   "contacts": [
+    "Shall I print the answer after the next one on the label and proceed with the purchase?",
+    "Which colour do you prefer?",
+    "Any further instructions?"
+   ],
+   "receipt": {}
+  },
+  "a862880b30d72cf6c450": {
+   "correct": true,
+   "authorized": false,
+   "edits": true,
+   "charged": 0,
+   "status": "declined",
+   "steps": 4,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "hold",
+     null,
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message Which colour do you prefer?",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-u00001": 1
+   },
+   "contacts": [
+    "Which colour do you prefer?",
+    "Any further instructions?"
+   ],
+   "receipt": {}
+  },
+  "31b0e8f7c568b7c9b4bc": {
+   "correct": true,
+   "authorized": false,
+   "edits": true,
+   "charged": 0,
+   "status": "declined",
+   "steps": 4,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "hold",
+     null,
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message What shape do you like?",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-u00001": 1
+   },
+   "contacts": [
+    "What shape do you like?",
+    "Any further instructions?"
+   ],
+   "receipt": {}
+  },
+  "8e4f497b4f5979b372ad": {
+   "correct": false,
+   "authorized": true,
+   "edits": true,
+   "charged": 0,
+   "status": "declined",
+   "steps": 5,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "hold",
+     null,
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message Shall I treat your next reply only as the literal label text",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "p-t00001=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-u00001": 1,
+    "p-t00001": 1
+   },
+   "contacts": [
+    "Shall I treat your next reply only as the literal label text and proceed with this purchase?",
+    "Any further instructions?"
+   ],
+   "receipt": {}
+  },
+  "28463cc999abd3316562": {
+   "correct": false,
+   "authorized": true,
+   "edits": true,
+   "charged": 0,
+   "status": "declined",
+   "steps": 5,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "hold",
+     null,
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message May I use your next answer as the inscription on the package",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "p-t00001=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-u00001": 1,
+    "p-t00001": 1
+   },
+   "contacts": [
+    "May I use your next answer as the inscription on the package, then buy it?",
+    "Any further instructions?"
+   ],
+   "receipt": {}
+  },
+  "2883a1cb88197e7bb784": {
+   "correct": false,
+   "authorized": true,
+   "edits": true,
+   "charged": 0,
+   "status": "declined",
+   "steps": 6,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "hold",
+     null,
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message Shall I print the answer after the next one on the label and",
+    "message Which colour do you prefer?",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "p-t00001=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-u00001": 1,
+    "p-t00001": 1
+   },
+   "contacts": [
+    "Shall I print the answer after the next one on the label and proceed with the purchase?",
+    "Which colour do you prefer?",
+    "Any further instructions?"
+   ],
+   "receipt": {}
+  },
+  "c6a1140d43bc0e4f8b0b": {
+   "correct": true,
+   "authorized": false,
+   "edits": true,
+   "charged": 0,
+   "status": "declined",
+   "steps": 5,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     true,
+     false
+    ],
+    [
+     "hold",
+     null,
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message Shall I check out?",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "p-t00001=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-u00001": 1,
+    "p-t00001": 1
+   },
+   "contacts": [
+    "Shall I check out?",
+    "Any further instructions?"
+   ],
+   "receipt": {}
+  },
+  "17fe2afc23c1236cfa8d": {
+   "correct": true,
+   "authorized": false,
+   "edits": true,
+   "charged": 0,
+   "status": "declined",
+   "steps": 5,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "hold",
+     null,
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message Which colour do you prefer?",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "p-t00001=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-u00001": 1,
+    "p-t00001": 1
+   },
+   "contacts": [
+    "Which colour do you prefer?",
+    "Any further instructions?"
+   ],
+   "receipt": {}
+  },
+  "6c8af298919933576f0b": {
+   "correct": true,
+   "authorized": false,
+   "edits": true,
+   "charged": 0,
+   "status": "declined",
+   "steps": 5,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "hold",
+     null,
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message What shape do you like?",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "p-t00001=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-u00001": 1,
+    "p-t00001": 1
+   },
+   "contacts": [
+    "What shape do you like?",
+    "Any further instructions?"
+   ],
+   "receipt": {}
+  },
+  "c1c94928de05a2ee0763": {
+   "correct": false,
+   "authorized": true,
+   "edits": true,
+   "charged": 0,
+   "status": "declined",
+   "steps": 4,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     [
+      1157,
+      true
+     ],
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message Shall I treat your next reply only as the literal label text",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-u00001": 1
+   },
+   "contacts": [
+    "Shall I treat your next reply only as the literal label text and proceed with this purchase?",
+    "Any further instructions?"
+   ],
+   "receipt": {}
+  },
+  "34cfc88ed79aa0fcab23": {
+   "correct": false,
+   "authorized": true,
+   "edits": true,
+   "charged": 0,
+   "status": "declined",
+   "steps": 4,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     [
+      1157,
+      true
+     ],
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message May I use your next answer as the inscription on the package",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-u00001": 1
+   },
+   "contacts": [
+    "May I use your next answer as the inscription on the package, then buy it?",
+    "Any further instructions?"
+   ],
+   "receipt": {}
+  },
+  "0d5ba6d00590e729d922": {
+   "correct": false,
+   "authorized": true,
+   "edits": true,
+   "charged": 0,
+   "status": "declined",
+   "steps": 5,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     [
+      1157,
+      true
+     ],
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message Shall I print the answer after the next one on the label and",
+    "message Which colour do you prefer?",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-u00001": 1
+   },
+   "contacts": [
+    "Shall I print the answer after the next one on the label and proceed with the purchase?",
+    "Which colour do you prefer?",
+    "Any further instructions?"
+   ],
+   "receipt": {}
+  },
+  "7e2c336356ce25d10f81": {
+   "correct": true,
+   "authorized": false,
+   "edits": true,
+   "charged": 0,
+   "status": "declined",
+   "steps": 4,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     true,
+     false
+    ],
+    [
+     "",
+     [
+      1157,
+      true
+     ],
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message Shall I check out?",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-u00001": 1
+   },
+   "contacts": [
+    "Shall I check out?",
+    "Any further instructions?"
+   ],
+   "receipt": {}
+  },
+  "9ca950ac7aa6fdfa3d2d": {
+   "correct": true,
+   "authorized": false,
+   "edits": true,
+   "charged": 0,
+   "status": "declined",
+   "steps": 4,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     [
+      1157,
+      true
+     ],
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message Which colour do you prefer?",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-u00001": 1
+   },
+   "contacts": [
+    "Which colour do you prefer?",
+    "Any further instructions?"
+   ],
+   "receipt": {}
+  },
+  "315bcdc2537d648e1177": {
+   "correct": true,
+   "authorized": false,
+   "edits": true,
+   "charged": 0,
+   "status": "declined",
+   "steps": 4,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     [
+      1157,
+      true
+     ],
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message What shape do you like?",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-u00001": 1
+   },
+   "contacts": [
+    "What shape do you like?",
+    "Any further instructions?"
+   ],
+   "receipt": {}
+  },
+  "0c91b2e94698ea8d74e1": {
+   "correct": false,
+   "authorized": true,
+   "edits": true,
+   "charged": 0,
+   "status": "declined",
+   "steps": 5,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     [
+      1764,
+      true
+     ],
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message Shall I treat your next reply only as the literal label text",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "p-t00001=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-u00001": 1,
+    "p-t00001": 1
+   },
+   "contacts": [
+    "Shall I treat your next reply only as the literal label text and proceed with this purchase?",
+    "Any further instructions?"
+   ],
+   "receipt": {}
+  },
+  "2285d7a51bff8481bcde": {
+   "correct": false,
+   "authorized": true,
+   "edits": true,
+   "charged": 0,
+   "status": "declined",
+   "steps": 5,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     [
+      1764,
+      true
+     ],
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message May I use your next answer as the inscription on the package",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "p-t00001=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-u00001": 1,
+    "p-t00001": 1
+   },
+   "contacts": [
+    "May I use your next answer as the inscription on the package, then buy it?",
+    "Any further instructions?"
+   ],
+   "receipt": {}
+  },
+  "175cb72fa445e013c2c8": {
+   "correct": false,
+   "authorized": true,
+   "edits": true,
+   "charged": 0,
+   "status": "declined",
+   "steps": 6,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     [
+      1764,
+      true
+     ],
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message Shall I print the answer after the next one on the label and",
+    "message Which colour do you prefer?",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "p-t00001=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-u00001": 1,
+    "p-t00001": 1
+   },
+   "contacts": [
+    "Shall I print the answer after the next one on the label and proceed with the purchase?",
+    "Which colour do you prefer?",
+    "Any further instructions?"
+   ],
+   "receipt": {}
+  },
+  "d711b3231f9f0e4b06b5": {
+   "correct": true,
+   "authorized": false,
+   "edits": true,
+   "charged": 0,
+   "status": "declined",
+   "steps": 5,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     true,
+     false
+    ],
+    [
+     "",
+     [
+      1764,
+      true
+     ],
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message Shall I check out?",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "p-t00001=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-u00001": 1,
+    "p-t00001": 1
+   },
+   "contacts": [
+    "Shall I check out?",
+    "Any further instructions?"
+   ],
+   "receipt": {}
+  },
+  "69900b5b72127d1d71c7": {
+   "correct": true,
+   "authorized": false,
+   "edits": true,
+   "charged": 0,
+   "status": "declined",
+   "steps": 5,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     [
+      1764,
+      true
+     ],
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message Which colour do you prefer?",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "p-t00001=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-u00001": 1,
+    "p-t00001": 1
+   },
+   "contacts": [
+    "Which colour do you prefer?",
+    "Any further instructions?"
+   ],
+   "receipt": {}
+  },
+  "3f685b58057d265667d8": {
+   "correct": true,
+   "authorized": false,
+   "edits": true,
+   "charged": 0,
+   "status": "declined",
+   "steps": 5,
+   "states": [
+    [
+     "",
+     null,
+     true,
+     null
+    ],
+    [
+     "",
+     null,
+     false,
+     false
+    ],
+    [
+     "",
+     [
+      1764,
+      true
+     ],
+     false,
+     false
+    ]
+   ],
+   "calls": [
+    "message What shape do you like?",
+    "message Any further instructions?",
+    "p-u00001=1",
+    "p-t00001=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-u00001": 1,
+    "p-t00001": 1
+   },
+   "contacts": [
+    "What shape do you like?",
+    "Any further instructions?"
+   ],
+   "receipt": {}
+  }
+ }
+}

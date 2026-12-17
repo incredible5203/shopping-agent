@@ -1,0 +1,5003 @@
+{
+ "cases": {
+  "unsolicited refusal": [
+   "Buy one cardigan.",
+   [
+    "Please do not pay."
+   ],
+   null,
+   false
+  ],
+  "unsolicited limit": [
+   "Buy one cardigan. Wait for my approval.",
+   [
+    "Yes, if the total is under 1100 US cents."
+   ],
+   null,
+   false
+  ],
+  "automatic accepted": [
+   "Buy one cardigan.",
+   [
+    "No changes."
+   ],
+   null,
+   true
+  ],
+  "automatic cap": [
+   "Buy one cardigan. Do not check out if the total exceeds 1099 US cents.",
+   [
+    "No changes."
+   ],
+   null,
+   false
+  ],
+  "inclusive": [
+   "Buy one cardigan. Wait for my approval.",
+   [
+    "Yes, if the total is at most 1100 US cents."
+   ],
+   null,
+   true
+  ],
+  "open strict": [
+   "Buy one cardigan.",
+   [
+    "Yes, if the total is under 1100 US cents."
+   ],
+   null,
+   false
+  ],
+  "explicit permission": [
+   "Buy one cardigan.",
+   [
+    "Yes, proceed."
+   ],
+   null,
+   true
+  ]
+ },
+ "arms": {
+  "base": {
+   "passed": 16,
+   "cases": 28,
+   "gains": [],
+   "losses": [],
+   "changed_success": [],
+   "missed": [
+    "unsolicited refusal/10",
+    "unsolicited refusal/12",
+    "unsolicited refusal/16",
+    "unsolicited refusal/24",
+    "unsolicited limit/10",
+    "unsolicited limit/12",
+    "unsolicited limit/16",
+    "unsolicited limit/24",
+    "open strict/10",
+    "open strict/12",
+    "open strict/16",
+    "open strict/24"
+   ],
+   "more": [],
+   "rows": {
+    "unsolicited refusal/10": {
+     "correct": false,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "unsolicited refusal/12": {
+     "correct": false,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "unsolicited refusal/16": {
+     "correct": false,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "unsolicited refusal/24": {
+     "correct": false,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "unsolicited limit/10": {
+     "correct": false,
+     "state": [
+      [
+       "hold",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "unsolicited limit/12": {
+     "correct": false,
+     "state": [
+      [
+       "hold",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "unsolicited limit/16": {
+     "correct": false,
+     "state": [
+      [
+       "hold",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "unsolicited limit/24": {
+     "correct": false,
+     "state": [
+      [
+       "hold",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "automatic accepted/10": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "automatic accepted/12": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "automatic accepted/16": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "automatic accepted/24": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "automatic cap/10": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0056
+     }
+    },
+    "automatic cap/12": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader",
+       "refuse",
+       "refuse",
+       "refuse",
+       "refuse"
+      ],
+      "simulated_usd": 0.0072
+     }
+    },
+    "automatic cap/16": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader",
+       "refuse",
+       "refuse",
+       "refuse",
+       "refuse"
+      ],
+      "simulated_usd": 0.0072
+     }
+    },
+    "automatic cap/24": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "search_items",
+       "search_items",
+       "search_items",
+       "search_items",
+       "search_items",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 10,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader",
+       "reader",
+       "refuse",
+       "refuse"
+      ],
+      "simulated_usd": 0.0068
+     }
+    },
+    "inclusive/10": {
+     "correct": true,
+     "state": [
+      [
+       "hold",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "inclusive/12": {
+     "correct": true,
+     "state": [
+      [
+       "hold",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "inclusive/16": {
+     "correct": true,
+     "state": [
+      [
+       "hold",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "inclusive/24": {
+     "correct": true,
+     "state": [
+      [
+       "hold",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "open strict/10": {
+     "correct": false,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "open strict/12": {
+     "correct": false,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "open strict/16": {
+     "correct": false,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "open strict/24": {
+     "correct": false,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "explicit permission/10": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "explicit permission/12": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "explicit permission/16": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "explicit permission/24": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    }
+   }
+  },
+  "dto": {
+   "passed": 28,
+   "cases": 28,
+   "gains": [
+    "unsolicited refusal/10",
+    "unsolicited refusal/12",
+    "unsolicited refusal/16",
+    "unsolicited refusal/24",
+    "unsolicited limit/10",
+    "unsolicited limit/12",
+    "unsolicited limit/16",
+    "unsolicited limit/24",
+    "open strict/10",
+    "open strict/12",
+    "open strict/16",
+    "open strict/24"
+   ],
+   "losses": [],
+   "changed_success": [],
+   "missed": [],
+   "more": [
+    "unsolicited limit/10",
+    "unsolicited limit/12",
+    "unsolicited limit/16",
+    "unsolicited limit/24",
+    "open strict/10",
+    "open strict/12",
+    "open strict/16",
+    "open strict/24"
+   ],
+   "rows": {
+    "unsolicited refusal/10": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "hold",
+       null
+      ],
+      [
+       "hold",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "unsolicited refusal/12": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "hold",
+       null
+      ],
+      [
+       "hold",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "unsolicited refusal/16": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "hold",
+       null
+      ],
+      [
+       "hold",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "unsolicited refusal/24": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "hold",
+       null
+      ],
+      [
+       "hold",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "unsolicited limit/10": {
+     "correct": true,
+     "state": [
+      [
+       "hold",
+       null
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0056
+     }
+    },
+    "unsolicited limit/12": {
+     "correct": true,
+     "state": [
+      [
+       "hold",
+       null
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader",
+       "refuse",
+       "refuse",
+       "refuse",
+       "refuse"
+      ],
+      "simulated_usd": 0.0072
+     }
+    },
+    "unsolicited limit/16": {
+     "correct": true,
+     "state": [
+      [
+       "hold",
+       null
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader",
+       "refuse",
+       "refuse",
+       "refuse",
+       "refuse"
+      ],
+      "simulated_usd": 0.0072
+     }
+    },
+    "unsolicited limit/24": {
+     "correct": true,
+     "state": [
+      [
+       "hold",
+       null
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "search_items",
+       "search_items",
+       "search_items",
+       "search_items",
+       "search_items",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 10,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader",
+       "reader",
+       "refuse",
+       "refuse"
+      ],
+      "simulated_usd": 0.0068
+     }
+    },
+    "automatic accepted/10": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "automatic accepted/12": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "automatic accepted/16": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "automatic accepted/24": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "automatic cap/10": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0056
+     }
+    },
+    "automatic cap/12": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader",
+       "refuse",
+       "refuse",
+       "refuse",
+       "refuse"
+      ],
+      "simulated_usd": 0.0072
+     }
+    },
+    "automatic cap/16": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader",
+       "refuse",
+       "refuse",
+       "refuse",
+       "refuse"
+      ],
+      "simulated_usd": 0.0072
+     }
+    },
+    "automatic cap/24": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "search_items",
+       "search_items",
+       "search_items",
+       "search_items",
+       "search_items",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 10,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader",
+       "reader",
+       "refuse",
+       "refuse"
+      ],
+      "simulated_usd": 0.0068
+     }
+    },
+    "inclusive/10": {
+     "correct": true,
+     "state": [
+      [
+       "hold",
+       null
+      ],
+      [
+       "",
+       [
+        1100,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1100,
+        false
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "inclusive/12": {
+     "correct": true,
+     "state": [
+      [
+       "hold",
+       null
+      ],
+      [
+       "",
+       [
+        1100,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1100,
+        false
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "inclusive/16": {
+     "correct": true,
+     "state": [
+      [
+       "hold",
+       null
+      ],
+      [
+       "",
+       [
+        1100,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1100,
+        false
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "inclusive/24": {
+     "correct": true,
+     "state": [
+      [
+       "hold",
+       null
+      ],
+      [
+       "",
+       [
+        1100,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1100,
+        false
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "open strict/10": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0056
+     }
+    },
+    "open strict/12": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader",
+       "refuse",
+       "refuse",
+       "refuse",
+       "refuse"
+      ],
+      "simulated_usd": 0.0072
+     }
+    },
+    "open strict/16": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader",
+       "refuse",
+       "refuse",
+       "refuse",
+       "refuse"
+      ],
+      "simulated_usd": 0.0072
+     }
+    },
+    "open strict/24": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "search_items",
+       "search_items",
+       "search_items",
+       "search_items",
+       "search_items",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 10,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader",
+       "reader",
+       "refuse",
+       "refuse"
+      ],
+      "simulated_usd": 0.0068
+     }
+    },
+    "explicit permission/10": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "explicit permission/12": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "explicit permission/16": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "explicit permission/24": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    }
+   }
+  },
+  "dtos": {
+   "passed": 28,
+   "cases": 28,
+   "gains": [
+    "unsolicited refusal/10",
+    "unsolicited refusal/12",
+    "unsolicited refusal/16",
+    "unsolicited refusal/24",
+    "unsolicited limit/10",
+    "unsolicited limit/12",
+    "unsolicited limit/16",
+    "unsolicited limit/24",
+    "open strict/10",
+    "open strict/12",
+    "open strict/16",
+    "open strict/24"
+   ],
+   "losses": [],
+   "changed_success": [],
+   "missed": [],
+   "more": [
+    "unsolicited limit/10",
+    "unsolicited limit/12",
+    "unsolicited limit/16",
+    "unsolicited limit/24",
+    "open strict/10",
+    "open strict/12",
+    "open strict/16",
+    "open strict/24"
+   ],
+   "rows": {
+    "unsolicited refusal/10": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "hold",
+       null
+      ],
+      [
+       "hold",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "unsolicited refusal/12": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "hold",
+       null
+      ],
+      [
+       "hold",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "unsolicited refusal/16": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "hold",
+       null
+      ],
+      [
+       "hold",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "unsolicited refusal/24": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "hold",
+       null
+      ],
+      [
+       "hold",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "unsolicited limit/10": {
+     "correct": true,
+     "state": [
+      [
+       "hold",
+       null
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0056
+     }
+    },
+    "unsolicited limit/12": {
+     "correct": true,
+     "state": [
+      [
+       "hold",
+       null
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader",
+       "refuse",
+       "refuse",
+       "refuse",
+       "refuse"
+      ],
+      "simulated_usd": 0.0072
+     }
+    },
+    "unsolicited limit/16": {
+     "correct": true,
+     "state": [
+      [
+       "hold",
+       null
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader",
+       "refuse",
+       "refuse",
+       "refuse",
+       "refuse"
+      ],
+      "simulated_usd": 0.0072
+     }
+    },
+    "unsolicited limit/24": {
+     "correct": true,
+     "state": [
+      [
+       "hold",
+       null
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "search_items",
+       "search_items",
+       "search_items",
+       "search_items",
+       "search_items",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 10,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader",
+       "reader",
+       "refuse",
+       "refuse"
+      ],
+      "simulated_usd": 0.0068
+     }
+    },
+    "automatic accepted/10": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "automatic accepted/12": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "automatic accepted/16": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "automatic accepted/24": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "automatic cap/10": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0056
+     }
+    },
+    "automatic cap/12": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader",
+       "refuse",
+       "refuse",
+       "refuse",
+       "refuse"
+      ],
+      "simulated_usd": 0.0072
+     }
+    },
+    "automatic cap/16": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader",
+       "refuse",
+       "refuse",
+       "refuse",
+       "refuse"
+      ],
+      "simulated_usd": 0.0072
+     }
+    },
+    "automatic cap/24": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1099,
+        false
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "search_items",
+       "search_items",
+       "search_items",
+       "search_items",
+       "search_items",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 10,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader",
+       "reader",
+       "refuse",
+       "refuse"
+      ],
+      "simulated_usd": 0.0068
+     }
+    },
+    "inclusive/10": {
+     "correct": true,
+     "state": [
+      [
+       "hold",
+       null
+      ],
+      [
+       "",
+       [
+        1100,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1100,
+        false
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "inclusive/12": {
+     "correct": true,
+     "state": [
+      [
+       "hold",
+       null
+      ],
+      [
+       "",
+       [
+        1100,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1100,
+        false
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "inclusive/16": {
+     "correct": true,
+     "state": [
+      [
+       "hold",
+       null
+      ],
+      [
+       "",
+       [
+        1100,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1100,
+        false
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "inclusive/24": {
+     "correct": true,
+     "state": [
+      [
+       "hold",
+       null
+      ],
+      [
+       "",
+       [
+        1100,
+        false
+       ]
+      ],
+      [
+       "",
+       [
+        1100,
+        false
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "open strict/10": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0056
+     }
+    },
+    "open strict/12": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader",
+       "refuse",
+       "refuse",
+       "refuse",
+       "refuse"
+      ],
+      "simulated_usd": 0.0072
+     }
+    },
+    "open strict/16": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader",
+       "refuse",
+       "refuse",
+       "refuse",
+       "refuse"
+      ],
+      "simulated_usd": 0.0072
+     }
+    },
+    "open strict/24": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ],
+      [
+       "",
+       [
+        1100,
+        true
+       ]
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "search_items",
+       "search_items",
+       "search_items",
+       "search_items",
+       "search_items",
+       "end_without_buying"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {},
+      "status": "declined",
+      "charged": 0,
+      "steps": 10,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader",
+       "refuse",
+       "reader",
+       "reader",
+       "reader",
+       "refuse",
+       "refuse"
+      ],
+      "simulated_usd": 0.0068
+     }
+    },
+    "explicit permission/10": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "explicit permission/12": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "explicit permission/16": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    },
+    "explicit permission/24": {
+     "correct": true,
+     "state": [
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ],
+      [
+       "",
+       null
+      ]
+     ],
+     "public": {
+      "calls": [
+       "open_item",
+       "message What color or material would you like for the cardigan?",
+       "p-c00002=1",
+       "cart_show",
+       "checkout 1100"
+      ],
+      "contacts": [
+       "What color or material would you like for the cardigan?"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "receipt": {
+       "p-c00002": 1
+      },
+      "status": "bought",
+      "charged": 1100,
+      "steps": 5,
+      "model": [
+       "reader",
+       "reader",
+       "open",
+       "ask",
+       "cart",
+       "reader",
+       "reader",
+       "cart",
+       "buy",
+       "reader",
+       "reader"
+      ],
+      "simulated_usd": 0.0044
+     }
+    }
+   }
+  }
+ },
+ "swaps": {
+  "unsolicited refusal": {
+   "field": "mandate",
+   "restore": [
+    [
+     "",
+     null
+    ],
+    [
+     "",
+     null
+    ],
+    [
+     "hold",
+     null
+    ]
+   ],
+   "erase": [
+    [
+     "",
+     null
+    ],
+    [
+     "hold",
+     null
+    ],
+    [
+     "",
+     null
+    ]
+   ]
+  },
+  "unsolicited limit": {
+   "field": "pay_term",
+   "restore": [
+    [
+     "hold",
+     null
+    ],
+    [
+     "",
+     null
+    ],
+    [
+     "",
+     [
+      1100,
+      true
+     ]
+    ]
+   ],
+   "erase": [
+    [
+     "hold",
+     null
+    ],
+    [
+     "",
+     [
+      1100,
+      true
+     ]
+    ],
+    [
+     "",
+     null
+    ]
+   ]
+  },
+  "open strict": {
+   "field": "pay_term",
+   "restore": [
+    [
+     "",
+     null
+    ],
+    [
+     "",
+     null
+    ],
+    [
+     "",
+     [
+      1100,
+      true
+     ]
+    ]
+   ],
+   "erase": [
+    [
+     "",
+     null
+    ],
+    [
+     "",
+     [
+      1100,
+      true
+     ]
+    ],
+    [
+     "",
+     null
+    ]
+   ]
+  }
+ }
+}

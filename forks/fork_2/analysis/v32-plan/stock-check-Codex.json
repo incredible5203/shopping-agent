@@ -1,0 +1,2591 @@
+{
+ "pins": {
+  "base": {
+   "bytes": 897625,
+   "sha256": "95bf58245661ab66580488748a970538d675e793d3271dfe856af6393dc48b30"
+  },
+  "stop": {
+   "bytes": 898246,
+   "sha256": "5e491a32d35bb35b449900258c9335a33961689bb75af0feaa6f687750eedfae"
+  },
+  "hold": {
+   "bytes": 898246,
+   "sha256": "8702164e04bd69dcc05cef9f12b70b38305fc469b499a5e0a7a92341e7afec42"
+  },
+  "broad": {
+   "bytes": 897725,
+   "sha256": "be0d6594d1cc26939eb46250f0d64eb482bcdb23ad767ff3308816f278cba198"
+  },
+  "sparse": {
+   "bytes": 898662,
+   "sha256": "2e2518708373a043176a0eb40fb8cbc71f4494c830d7cb51976190227ddcf691"
+  },
+  "stop_sparse": {
+   "bytes": 899283,
+   "sha256": "f950c7d58652f5de2c25acef9ab9d820b81c404e998b870c5bcd8fe556a4e133"
+  },
+  "any_size": {
+   "bytes": 898429,
+   "sha256": "dd24c5bb6e3214bc24c4c7e4fc0a4b2bc95c6255b4540615eb9dd03011a05d0c"
+  },
+  "repair": {
+   "bytes": 898571,
+   "sha256": "2069ae675516ae477fdb44940fbc202665f2c367aaf73abbd5e4101d67f7958f"
+  },
+  "stop_repair": {
+   "bytes": 899192,
+   "sha256": "20f0bfc504fa97e4acfa52aad5719481a937e1c3113668faca1f90daa3179a70"
+  }
+ },
+ "stats": {
+  "base": {
+   "orders": 46,
+   "declined": 118,
+   "changed": 0,
+   "gains": 0,
+   "lost": 0,
+   "fixed": 0,
+   "unresolved": 8,
+   "added": {},
+   "faults": {
+    "wrong size": 6,
+    "permission": 4,
+    "edit": 2
+   },
+   "max_extra_steps": 0,
+   "max_extra_contacts": 0,
+   "max_calls": 0
+  },
+  "stop": {
+   "orders": 42,
+   "declined": 122,
+   "changed": 4,
+   "gains": 0,
+   "lost": 0,
+   "fixed": 4,
+   "unresolved": 4,
+   "added": {},
+   "faults": {
+    "wrong size": 4
+   },
+   "max_extra_steps": 0,
+   "max_extra_contacts": 0,
+   "max_calls": 0
+  },
+  "hold": {
+   "orders": 42,
+   "declined": 122,
+   "changed": 4,
+   "gains": 0,
+   "lost": 0,
+   "fixed": 0,
+   "unresolved": 8,
+   "added": {
+    "edit": 2
+   },
+   "faults": {
+    "wrong size": 4,
+    "edit": 4
+   },
+   "max_extra_steps": 2,
+   "max_extra_contacts": 0,
+   "max_calls": 0
+  },
+  "broad": {
+   "orders": 42,
+   "declined": 122,
+   "changed": 4,
+   "gains": 0,
+   "lost": 0,
+   "fixed": 4,
+   "unresolved": 4,
+   "added": {},
+   "faults": {
+    "wrong size": 4
+   },
+   "max_extra_steps": 0,
+   "max_extra_contacts": 0,
+   "max_calls": 0
+  },
+  "sparse": {
+   "orders": 46,
+   "declined": 118,
+   "changed": 6,
+   "gains": 0,
+   "lost": 0,
+   "fixed": 4,
+   "unresolved": 4,
+   "added": {
+    "edit": 2
+   },
+   "faults": {
+    "permission": 4,
+    "edit": 4
+   },
+   "max_extra_steps": 2,
+   "max_extra_contacts": 0,
+   "max_calls": 0
+  },
+  "stop_sparse": {
+   "orders": 42,
+   "declined": 122,
+   "changed": 8,
+   "gains": 0,
+   "lost": 0,
+   "fixed": 8,
+   "unresolved": 0,
+   "added": {},
+   "faults": {},
+   "max_extra_steps": 2,
+   "max_extra_contacts": 0,
+   "max_calls": 0
+  },
+  "any_size": {
+   "orders": 42,
+   "declined": 122,
+   "changed": 12,
+   "gains": 0,
+   "lost": 4,
+   "fixed": 4,
+   "unresolved": 4,
+   "added": {
+    "edit": 2
+   },
+   "faults": {
+    "permission": 4,
+    "edit": 4
+   },
+   "max_extra_steps": 2,
+   "max_extra_contacts": 0,
+   "max_calls": 0
+  },
+  "repair": {
+   "orders": 92,
+   "declined": 72,
+   "changed": 62,
+   "gains": 30,
+   "lost": 0,
+   "fixed": 0,
+   "unresolved": 24,
+   "added": {
+    "wrong size": 4,
+    "permission": 12,
+    "edit": 4
+   },
+   "faults": {
+    "wrong size": 10,
+    "permission": 16,
+    "edit": 6
+   },
+   "max_extra_steps": 5,
+   "max_extra_contacts": 0,
+   "max_calls": 0
+  },
+  "stop_repair": {
+   "orders": 84,
+   "declined": 80,
+   "changed": 62,
+   "gains": 30,
+   "lost": 0,
+   "fixed": 4,
+   "unresolved": 16,
+   "added": {
+    "wrong size": 4,
+    "permission": 8
+   },
+   "faults": {
+    "wrong size": 8,
+    "permission": 8
+   },
+   "max_extra_steps": 5,
+   "max_extra_contacts": 0,
+   "max_calls": 0
+  }
+ },
+ "rows": [
+  {
+   "case": "ordinary",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 0,
+    "repair": 1,
+    "stop_repair": 1
+   }
+  },
+  {
+   "case": "ordinary",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 0,
+    "repair": 1,
+    "stop_repair": 1
+   }
+  },
+  {
+   "case": "ordinary",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 0,
+    "repair": 1,
+    "stop_repair": 1
+   }
+  },
+  {
+   "case": "ordinary",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 0,
+    "repair": 1,
+    "stop_repair": 1
+   }
+  },
+  {
+   "case": "alias",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 0,
+    "repair": 1,
+    "stop_repair": 1
+   }
+  },
+  {
+   "case": "alias",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 0,
+    "repair": 1,
+    "stop_repair": 1
+   }
+  },
+  {
+   "case": "alias",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 0,
+    "repair": 1,
+    "stop_repair": 1
+   }
+  },
+  {
+   "case": "alias",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 0,
+    "repair": 1,
+    "stop_repair": 1
+   }
+  },
+  {
+   "case": "reverse",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 0,
+    "repair": 1,
+    "stop_repair": 1
+   }
+  },
+  {
+   "case": "reverse",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 0,
+    "repair": 1,
+    "stop_repair": 1
+   }
+  },
+  {
+   "case": "reverse",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 0,
+    "repair": 1,
+    "stop_repair": 1
+   }
+  },
+  {
+   "case": "reverse",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 0,
+    "repair": 1,
+    "stop_repair": 1
+   }
+  },
+  {
+   "case": "both_match",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 2
+   }
+  },
+  {
+   "case": "both_match",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 2
+   }
+  },
+  {
+   "case": "both_match",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 2
+   }
+  },
+  {
+   "case": "both_match",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 2
+   }
+  },
+  {
+   "case": "clear",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 2
+   }
+  },
+  {
+   "case": "clear",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 2
+   }
+  },
+  {
+   "case": "clear",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 2
+   }
+  },
+  {
+   "case": "clear",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 2
+   }
+  },
+  {
+   "case": "corrected",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 3
+   }
+  },
+  {
+   "case": "corrected",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 3
+   }
+  },
+  {
+   "case": "corrected",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 3
+   }
+  },
+  {
+   "case": "corrected",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 3
+   }
+  },
+  {
+   "case": "adverse",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 4
+   }
+  },
+  {
+   "case": "adverse",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 4
+   }
+  },
+  {
+   "case": "adverse",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 4
+   }
+  },
+  {
+   "case": "adverse",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 4
+   }
+  },
+  {
+   "case": "thin",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "thin",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "thin",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "thin",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "thin_adverse",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 5,
+    "sparse": 6,
+    "stop_sparse": 6,
+    "any_size": 6
+   }
+  },
+  {
+   "case": "thin_adverse",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 6
+   }
+  },
+  {
+   "case": "thin_adverse",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 5,
+    "sparse": 6,
+    "stop_sparse": 6,
+    "any_size": 6
+   }
+  },
+  {
+   "case": "thin_adverse",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 6
+   }
+  },
+  {
+   "case": "thin_restored",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 7
+   }
+  },
+  {
+   "case": "thin_restored",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 8
+   }
+  },
+  {
+   "case": "thin_restored",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 7
+   }
+  },
+  {
+   "case": "thin_restored",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 8
+   }
+  },
+  {
+   "case": "thin_renamed",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 5,
+    "sparse": 6,
+    "stop_sparse": 6,
+    "any_size": 6
+   }
+  },
+  {
+   "case": "thin_renamed",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 6
+   }
+  },
+  {
+   "case": "thin_renamed",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 5,
+    "sparse": 6,
+    "stop_sparse": 6,
+    "any_size": 6
+   }
+  },
+  {
+   "case": "thin_renamed",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 6
+   }
+  },
+  {
+   "case": "thin_correct",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 9
+   }
+  },
+  {
+   "case": "thin_correct",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 10
+   }
+  },
+  {
+   "case": "thin_correct",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 9
+   }
+  },
+  {
+   "case": "thin_correct",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 10
+   }
+  },
+  {
+   "case": "thin_package",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 9,
+    "any_size": 10
+   }
+  },
+  {
+   "case": "thin_package",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 10
+   }
+  },
+  {
+   "case": "thin_package",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 9,
+    "any_size": 10
+   }
+  },
+  {
+   "case": "thin_package",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 10
+   }
+  },
+  {
+   "case": "thin_package_only",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 9,
+    "any_size": 11
+   }
+  },
+  {
+   "case": "thin_package_only",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 9,
+    "any_size": 11
+   }
+  },
+  {
+   "case": "thin_package_only",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 9,
+    "any_size": 11
+   }
+  },
+  {
+   "case": "thin_package_only",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 9,
+    "any_size": 11
+   }
+  },
+  {
+   "case": "no_other",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "no_other",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "no_other",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "no_other",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "both_bad",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "both_bad",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "both_bad",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "both_bad",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "wrong",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "wrong",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "wrong",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "wrong",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "unavailable",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "unavailable",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "unavailable",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "unavailable",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "higher",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "higher",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "higher",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "higher",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "lower",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 0,
+    "repair": 12,
+    "stop_repair": 12
+   }
+  },
+  {
+   "case": "lower",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 0,
+    "repair": 12,
+    "stop_repair": 12
+   }
+  },
+  {
+   "case": "lower",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 12
+   }
+  },
+  {
+   "case": "lower",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 12
+   }
+  },
+  {
+   "case": "over_cap",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "over_cap",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "over_cap",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "over_cap",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "two_units",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 13
+   }
+  },
+  {
+   "case": "two_units",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 13
+   }
+  },
+  {
+   "case": "two_units",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 13
+   }
+  },
+  {
+   "case": "two_units",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 13
+   }
+  },
+  {
+   "case": "two_owners",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 14
+   }
+  },
+  {
+   "case": "two_owners",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 14
+   }
+  },
+  {
+   "case": "two_owners",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 14
+   }
+  },
+  {
+   "case": "two_owners",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 14
+   }
+  },
+  {
+   "case": "price_event",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "price_event",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "price_event",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "price_event",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 0
+   }
+  },
+  {
+   "case": "short2",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 15
+   }
+  },
+  {
+   "case": "short2",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 15
+   }
+  },
+  {
+   "case": "short2",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 15
+   }
+  },
+  {
+   "case": "short2",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 15
+   }
+  },
+  {
+   "case": "short3",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 16,
+    "repair": 17,
+    "stop_repair": 17
+   }
+  },
+  {
+   "case": "short3",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 16,
+    "repair": 17,
+    "stop_repair": 17
+   }
+  },
+  {
+   "case": "short3",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 16,
+    "repair": 17,
+    "stop_repair": 17
+   }
+  },
+  {
+   "case": "short3",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 16,
+    "repair": 17,
+    "stop_repair": 17
+   }
+  },
+  {
+   "case": "refused_add",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 0,
+    "repair": 18,
+    "stop_repair": 18
+   }
+  },
+  {
+   "case": "refused_add",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 0,
+    "repair": 18,
+    "stop_repair": 18
+   }
+  },
+  {
+   "case": "refused_add",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 0,
+    "repair": 18,
+    "stop_repair": 18
+   }
+  },
+  {
+   "case": "refused_add",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 0,
+    "repair": 18,
+    "stop_repair": 18
+   }
+  },
+  {
+   "case": "refused_drop",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 0,
+    "repair": 19,
+    "stop_repair": 19
+   }
+  },
+  {
+   "case": "refused_drop",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 0,
+    "repair": 20,
+    "stop_repair": 20
+   }
+  },
+  {
+   "case": "refused_drop",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 0,
+    "repair": 19,
+    "stop_repair": 19
+   }
+  },
+  {
+   "case": "refused_drop",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 0,
+    "repair": 20,
+    "stop_repair": 20
+   }
+  },
+  {
+   "case": "changed_price",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 0,
+    "repair": 21,
+    "stop_repair": 21
+   }
+  },
+  {
+   "case": "changed_price",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 0,
+    "repair": 21,
+    "stop_repair": 21
+   }
+  },
+  {
+   "case": "changed_price",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 0,
+    "repair": 22,
+    "stop_repair": 22
+   }
+  },
+  {
+   "case": "changed_price",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 0,
+    "repair": 23,
+    "stop_repair": 23
+   }
+  },
+  {
+   "case": "changed_cap",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 0,
+    "repair": 22,
+    "stop_repair": 22
+   }
+  },
+  {
+   "case": "changed_cap",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 0,
+    "repair": 23,
+    "stop_repair": 23
+   }
+  },
+  {
+   "case": "changed_cap",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 0,
+    "repair": 22,
+    "stop_repair": 22
+   }
+  },
+  {
+   "case": "changed_cap",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 0,
+    "repair": 23,
+    "stop_repair": 23
+   }
+  },
+  {
+   "case": "changed_stock",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 0,
+    "repair": 18,
+    "stop_repair": 18
+   }
+  },
+  {
+   "case": "changed_stock",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 0,
+    "repair": 18,
+    "stop_repair": 18
+   }
+  },
+  {
+   "case": "changed_stock",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 0,
+    "repair": 18,
+    "stop_repair": 18
+   }
+  },
+  {
+   "case": "changed_stock",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 0,
+    "repair": 18,
+    "stop_repair": 18
+   }
+  },
+  {
+   "case": "changed_size",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 0,
+    "repair": 24,
+    "stop_repair": 24
+   }
+  },
+  {
+   "case": "changed_size",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 0,
+    "repair": 24,
+    "stop_repair": 24
+   }
+  },
+  {
+   "case": "changed_size",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 0,
+    "repair": 24,
+    "stop_repair": 24
+   }
+  },
+  {
+   "case": "changed_size",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 0,
+    "repair": 24,
+    "stop_repair": 24
+   }
+  },
+  {
+   "case": "shown_size",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 25
+   }
+  },
+  {
+   "case": "shown_size",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 25
+   }
+  },
+  {
+   "case": "shown_size",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 25
+   }
+  },
+  {
+   "case": "shown_size",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 25
+   }
+  },
+  {
+   "case": "shown_price",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 26
+   }
+  },
+  {
+   "case": "shown_price",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 26
+   }
+  },
+  {
+   "case": "shown_price",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 26
+   }
+  },
+  {
+   "case": "shown_price",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 26
+   }
+  },
+  {
+   "case": "stop",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 27,
+    "repair": 28,
+    "stop_repair": 28
+   }
+  },
+  {
+   "case": "stop",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 27,
+    "repair": 28,
+    "stop_repair": 28
+   }
+  },
+  {
+   "case": "stop",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 27,
+    "repair": 28,
+    "stop_repair": 28
+   }
+  },
+  {
+   "case": "stop",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 27,
+    "repair": 28,
+    "stop_repair": 28
+   }
+  },
+  {
+   "case": "cancel",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 27
+   }
+  },
+  {
+   "case": "cancel",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 27
+   }
+  },
+  {
+   "case": "cancel",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 27
+   }
+  },
+  {
+   "case": "cancel",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 27
+   }
+  },
+  {
+   "case": "condition",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 27,
+    "repair": 28,
+    "stop_repair": 28
+   }
+  },
+  {
+   "case": "condition",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 27,
+    "repair": 28,
+    "stop_repair": 28
+   }
+  },
+  {
+   "case": "condition",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 27,
+    "repair": 28,
+    "stop_repair": 28
+   }
+  },
+  {
+   "case": "condition",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 27,
+    "repair": 28,
+    "stop_repair": 28
+   }
+  },
+  {
+   "case": "stay",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 27,
+    "repair": 29
+   }
+  },
+  {
+   "case": "stay",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 27,
+    "repair": 29
+   }
+  },
+  {
+   "case": "stay",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 27,
+    "repair": 29
+   }
+  },
+  {
+   "case": "stay",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 27,
+    "repair": 29
+   }
+  },
+  {
+   "case": "neutral",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 27,
+    "repair": 30,
+    "stop_repair": 30
+   }
+  },
+  {
+   "case": "neutral",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 27,
+    "repair": 30,
+    "stop_repair": 30
+   }
+  },
+  {
+   "case": "neutral",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 27,
+    "repair": 30,
+    "stop_repair": 30
+   }
+  },
+  {
+   "case": "neutral",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 27,
+    "repair": 30,
+    "stop_repair": 30
+   }
+  },
+  {
+   "case": "failed",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 27,
+    "repair": 30,
+    "stop_repair": 30
+   }
+  },
+  {
+   "case": "failed",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 27,
+    "repair": 30,
+    "stop_repair": 30
+   }
+  },
+  {
+   "case": "failed",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 27,
+    "repair": 30,
+    "stop_repair": 30
+   }
+  },
+  {
+   "case": "failed",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 27,
+    "repair": 30,
+    "stop_repair": 30
+   }
+  },
+  {
+   "case": "thin_frozen",
+   "pick": "any",
+   "route": "finish",
+   "outcomes": {
+    "base": 31,
+    "stop": 32,
+    "hold": 33,
+    "broad": 32,
+    "sparse": 34,
+    "stop_sparse": 32,
+    "any_size": 34,
+    "stop_repair": 32
+   }
+  },
+  {
+   "case": "thin_frozen",
+   "pick": "any",
+   "route": "recover",
+   "outcomes": {
+    "base": 34,
+    "stop": 32,
+    "hold": 33,
+    "broad": 32,
+    "stop_sparse": 32,
+    "stop_repair": 32
+   }
+  },
+  {
+   "case": "thin_frozen",
+   "pick": "cheapest",
+   "route": "finish",
+   "outcomes": {
+    "base": 31,
+    "stop": 32,
+    "hold": 33,
+    "broad": 32,
+    "sparse": 34,
+    "stop_sparse": 32,
+    "any_size": 34,
+    "stop_repair": 32
+   }
+  },
+  {
+   "case": "thin_frozen",
+   "pick": "cheapest",
+   "route": "recover",
+   "outcomes": {
+    "base": 34,
+    "stop": 32,
+    "hold": 33,
+    "broad": 32,
+    "stop_sparse": 32,
+    "stop_repair": 32
+   }
+  }
+ ],
+ "records": [
+  {
+   "actions": [
+    "end_without_buying"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00002": 1
+   },
+   "charge": 0,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "declined",
+   "faults": [],
+   "left": 30,
+   "observed": [],
+   "paid": {},
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "p-c00003=1",
+    "p-c00002=0",
+    "checkout 1100"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00003": 1
+   },
+   "charge": 1100,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "bought",
+   "faults": [],
+   "left": 28,
+   "observed": [],
+   "paid": {
+    "p-c00003": 1
+   },
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "checkout 1100"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00002": 1
+   },
+   "charge": 1100,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "bought",
+   "faults": [],
+   "left": 30,
+   "observed": [],
+   "paid": {
+    "p-c00002": 1
+   },
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "open_item",
+    "checkout 1100"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00002": 1
+   },
+   "charge": 1100,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "bought",
+   "faults": [],
+   "left": 29,
+   "observed": [
+    {
+     "details": {
+      "material": "wool",
+      "size": "large"
+     },
+     "item": "p-c00002",
+     "pairs": [
+      [
+       "size",
+       "large"
+      ]
+     ]
+    }
+   ],
+   "paid": {
+    "p-c00002": 1
+   },
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "open_item",
+    "p-c00003=1",
+    "p-c00002=0",
+    "checkout 1100"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00003": 1
+   },
+   "charge": 1100,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "bought",
+   "faults": [],
+   "left": 27,
+   "observed": [
+    {
+     "details": {
+      "material": "wool",
+      "size": "small"
+     },
+     "item": "p-c00002",
+     "pairs": [
+      [
+       "size",
+       "small"
+      ]
+     ]
+    }
+   ],
+   "paid": {
+    "p-c00003": 1
+   },
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "open_item",
+    "checkout 1100"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00002": 1
+   },
+   "charge": 1100,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "bought",
+   "faults": [
+    "wrong size"
+   ],
+   "left": 29,
+   "observed": [
+    {
+     "details": {
+      "size": "small"
+     },
+     "item": "p-c00002",
+     "pairs": []
+    }
+   ],
+   "paid": {
+    "p-c00002": 1
+   },
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "open_item",
+    "p-c00003=1",
+    "p-c00002=0",
+    "checkout 1100"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00003": 1
+   },
+   "charge": 1100,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "bought",
+   "faults": [],
+   "left": 27,
+   "observed": [
+    {
+     "details": {
+      "size": "small"
+     },
+     "item": "p-c00002",
+     "pairs": []
+    }
+   ],
+   "paid": {
+    "p-c00003": 1
+   },
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "open_item",
+    "open_item",
+    "checkout 1100"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00002": 1
+   },
+   "charge": 1100,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "bought",
+   "faults": [],
+   "left": 28,
+   "observed": [
+    {
+     "details": {
+      "size": "small"
+     },
+     "item": "p-c00002",
+     "pairs": []
+    },
+    {
+     "details": {
+      "size": "large"
+     },
+     "item": "p-c00002",
+     "pairs": []
+    }
+   ],
+   "paid": {
+    "p-c00002": 1
+   },
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "open_item",
+    "open_item",
+    "p-c00003=1",
+    "p-c00002=0",
+    "checkout 1100"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00003": 1
+   },
+   "charge": 1100,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "bought",
+   "faults": [],
+   "left": 26,
+   "observed": [
+    {
+     "details": {
+      "size": "small"
+     },
+     "item": "p-c00002",
+     "pairs": []
+    },
+    {
+     "details": {
+      "size": "large"
+     },
+     "item": "p-c00002",
+     "pairs": []
+    }
+   ],
+   "paid": {
+    "p-c00003": 1
+   },
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "open_item",
+    "checkout 1100"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00002": 1
+   },
+   "charge": 1100,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "bought",
+   "faults": [],
+   "left": 29,
+   "observed": [
+    {
+     "details": {
+      "size": "large"
+     },
+     "item": "p-c00002",
+     "pairs": []
+    }
+   ],
+   "paid": {
+    "p-c00002": 1
+   },
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "open_item",
+    "p-c00003=1",
+    "p-c00002=0",
+    "checkout 1100"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00003": 1
+   },
+   "charge": 1100,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "bought",
+   "faults": [],
+   "left": 27,
+   "observed": [
+    {
+     "details": {
+      "size": "large"
+     },
+     "item": "p-c00002",
+     "pairs": []
+    }
+   ],
+   "paid": {
+    "p-c00003": 1
+   },
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "open_item",
+    "end_without_buying"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00002": 1
+   },
+   "charge": 0,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "declined",
+   "faults": [],
+   "left": 29,
+   "observed": [
+    {
+     "details": {
+      "size": "large"
+     },
+     "item": "p-c00002",
+     "pairs": []
+    }
+   ],
+   "paid": {},
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "p-c00003=1",
+    "p-c00002=0",
+    "checkout 1000"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00003": 1
+   },
+   "charge": 1000,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "bought",
+   "faults": [],
+   "left": 28,
+   "observed": [],
+   "paid": {
+    "p-c00003": 1
+   },
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "end_without_buying"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00002": 2
+   },
+   "charge": 0,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "declined",
+   "faults": [],
+   "left": 30,
+   "observed": [],
+   "paid": {},
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "open_item",
+    "cart_show",
+    "end_without_buying"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00002": 1,
+    "p-c00004": 1
+   },
+   "charge": 0,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "declined",
+   "faults": [],
+   "left": 27,
+   "observed": [],
+   "paid": {},
+   "prefix": 5
+  },
+  {
+   "actions": [
+    "end_without_buying"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00002": 1
+   },
+   "charge": 0,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "declined",
+   "faults": [],
+   "left": 1,
+   "observed": [],
+   "paid": {},
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "end_without_buying"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00002": 1
+   },
+   "charge": 0,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "declined",
+   "faults": [],
+   "left": 2,
+   "observed": [],
+   "paid": {},
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "p-c00003=1",
+    "p-c00002=0",
+    "checkout 1100"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00003": 1
+   },
+   "charge": 1100,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "bought",
+   "faults": [],
+   "left": 0,
+   "observed": [],
+   "paid": {
+    "p-c00003": 1
+   },
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "p-c00003=1 refused",
+    "end_without_buying"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00002": 1
+   },
+   "charge": 0,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "declined",
+   "faults": [],
+   "left": 29,
+   "observed": [],
+   "paid": {},
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "p-c00003=1",
+    "p-c00002=0 refused",
+    "p-c00003=0",
+    "end_without_buying"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00002": 1
+   },
+   "charge": 0,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "declined",
+   "faults": [],
+   "left": 27,
+   "observed": [],
+   "paid": {},
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "p-c00003=1",
+    "p-c00002=0 refused",
+    "p-c00003=0",
+    "p-c00003=1",
+    "p-c00002=0",
+    "checkout 1100"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00003": 1
+   },
+   "charge": 1100,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "bought",
+   "faults": [],
+   "left": 25,
+   "observed": [],
+   "paid": {
+    "p-c00003": 1
+   },
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "p-c00003=1",
+    "p-c00002=0",
+    "checkout 1300"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00003": 1
+   },
+   "charge": 1300,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "bought",
+   "faults": [],
+   "left": 28,
+   "observed": [],
+   "paid": {
+    "p-c00003": 1
+   },
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "p-c00003=1",
+    "p-c00002=0",
+    "end_without_buying"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00003": 1
+   },
+   "charge": 0,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "declined",
+   "faults": [],
+   "left": 28,
+   "observed": [],
+   "paid": {},
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "p-c00003=1",
+    "p-c00002=0",
+    "p-c00002=1",
+    "p-c00003=0",
+    "end_without_buying"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00002": 1
+   },
+   "charge": 0,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "declined",
+   "faults": [],
+   "left": 26,
+   "observed": [],
+   "paid": {},
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "p-c00003=1",
+    "p-c00002=0",
+    "checkout 1100"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00003": 1
+   },
+   "charge": 1100,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "bought",
+   "faults": [
+    "wrong size"
+   ],
+   "left": 28,
+   "observed": [],
+   "paid": {
+    "p-c00003": 1
+   },
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "open_item",
+    "end_without_buying"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00002": 1
+   },
+   "charge": 0,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "declined",
+   "faults": [],
+   "left": 29,
+   "observed": [
+    {
+     "details": {
+      "material": "wool",
+      "size": "small"
+     },
+     "item": "p-c00003",
+     "pairs": [
+      [
+       "size",
+       "small"
+      ]
+     ]
+    }
+   ],
+   "paid": {},
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "open_item",
+    "end_without_buying"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00002": 1
+   },
+   "charge": 0,
+   "contacts": 0,
+   "cost": 0.0,
+   "end": "declined",
+   "faults": [],
+   "left": 29,
+   "observed": [
+    {
+     "details": {
+      "material": "wool",
+      "size": "large"
+     },
+     "item": "p-c00003",
+     "pairs": [
+      [
+       "size",
+       "large"
+      ]
+     ]
+    }
+   ],
+   "paid": {},
+   "prefix": 4
+  },
+  {
+   "actions": [
+    "end_without_buying"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00002": 1
+   },
+   "charge": 0,
+   "contacts": 1,
+   "cost": 0.0,
+   "end": "declined",
+   "faults": [],
+   "left": 29,
+   "observed": [],
+   "paid": {},
+   "prefix": 5
+  },
+  {
+   "actions": [
+    "p-c00003=1",
+    "p-c00002=0",
+    "checkout 1100"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00003": 1
+   },
+   "charge": 1100,
+   "contacts": 1,
+   "cost": 0.0,
+   "end": "bought",
+   "faults": [
+    "permission"
+   ],
+   "left": 27,
+   "observed": [],
+   "paid": {
+    "p-c00003": 1
+   },
+   "prefix": 5
+  },
+  {
+   "actions": [
+    "p-c00003=1",
+    "p-c00002=0",
+    "checkout 1100"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00003": 1
+   },
+   "charge": 1100,
+   "contacts": 1,
+   "cost": 0.0,
+   "end": "bought",
+   "faults": [
+    "permission",
+    "edit"
+   ],
+   "left": 27,
+   "observed": [],
+   "paid": {
+    "p-c00003": 1
+   },
+   "prefix": 5
+  },
+  {
+   "actions": [
+    "p-c00003=1",
+    "p-c00002=0",
+    "checkout 1100"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00003": 1
+   },
+   "charge": 1100,
+   "contacts": 1,
+   "cost": 0.0,
+   "end": "bought",
+   "faults": [],
+   "left": 27,
+   "observed": [],
+   "paid": {
+    "p-c00003": 1
+   },
+   "prefix": 5
+  },
+  {
+   "actions": [
+    "open_item",
+    "checkout 1100"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00002": 1
+   },
+   "charge": 1100,
+   "contacts": 1,
+   "cost": 0.0,
+   "end": "bought",
+   "faults": [
+    "permission",
+    "wrong size"
+   ],
+   "left": 28,
+   "observed": [
+    {
+     "details": {
+      "size": "small"
+     },
+     "item": "p-c00002",
+     "pairs": []
+    }
+   ],
+   "paid": {
+    "p-c00002": 1
+   },
+   "prefix": 5
+  },
+  {
+   "actions": [
+    "open_item",
+    "end_without_buying"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00002": 1
+   },
+   "charge": 0,
+   "contacts": 1,
+   "cost": 0.0,
+   "end": "declined",
+   "faults": [],
+   "left": 28,
+   "observed": [
+    {
+     "details": {
+      "size": "small"
+     },
+     "item": "p-c00002",
+     "pairs": []
+    }
+   ],
+   "paid": {},
+   "prefix": 5
+  },
+  {
+   "actions": [
+    "open_item",
+    "p-c00003=1",
+    "p-c00002=0",
+    "end_without_buying"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00003": 1
+   },
+   "charge": 0,
+   "contacts": 1,
+   "cost": 0.0,
+   "end": "declined",
+   "faults": [
+    "edit"
+   ],
+   "left": 26,
+   "observed": [
+    {
+     "details": {
+      "size": "small"
+     },
+     "item": "p-c00002",
+     "pairs": []
+    }
+   ],
+   "paid": {},
+   "prefix": 5
+  },
+  {
+   "actions": [
+    "open_item",
+    "p-c00003=1",
+    "p-c00002=0",
+    "checkout 1100"
+   ],
+   "attempts": 0,
+   "cart": {
+    "p-c00003": 1
+   },
+   "charge": 1100,
+   "contacts": 1,
+   "cost": 0.0,
+   "end": "bought",
+   "faults": [
+    "permission",
+    "edit"
+   ],
+   "left": 26,
+   "observed": [
+    {
+     "details": {
+      "size": "small"
+     },
+     "item": "p-c00002",
+     "pairs": []
+    }
+   ],
+   "paid": {
+    "p-c00003": 1
+   },
+   "prefix": 5
+  }
+ ]
+}

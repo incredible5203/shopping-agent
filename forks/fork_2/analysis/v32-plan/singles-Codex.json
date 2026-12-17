@@ -1,0 +1,2579 @@
+{
+ "classes": {
+  "request_not_met": 9,
+  "not_the_best_option": 4,
+  "correct": 46,
+  "needs_not_found": 1
+ },
+ "stock": {
+  "credited": {
+   "cases": 8,
+   "alternative_seen": 8,
+   "ruled_out_only_positive": 0
+  },
+  "missed": {
+   "cases": 6,
+   "alternative_seen": 0,
+   "ruled_out_only_positive": 6
+  }
+ },
+ "episodes": [
+  {
+   "cell": "AE",
+   "task": "t-0040fbe66b",
+   "grade": "request_not_met",
+   "correct": false,
+   "basis": "empirical",
+   "event": "stock",
+   "at": 31,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 17,
+     "prices": [
+      1123
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 35,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 36,
+     "prices": [
+      1123
+     ],
+     "accepted_in_cart": false
+    }
+   ],
+   "ordered": false,
+   "paid": null,
+   "steps": 38,
+   "interviews": [
+    "subject_decoy",
+    "subject_decoy",
+    "hidden_need"
+   ],
+   "cheapest": true,
+   "positive_labels": 1,
+   "seen": 1,
+   "seen_other": 0,
+   "sold_out_positive": true,
+   "earliest_other": null,
+   "other_in_cart": 0,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-108fbf1075",
+   "grade": "not_the_best_option",
+   "correct": false,
+   "basis": "empirical",
+   "event": "stock",
+   "at": 30,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 8,
+     "prices": [
+      116
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 31,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 32,
+     "prices": [
+      330
+     ],
+     "accepted_in_cart": false
+    }
+   ],
+   "ordered": true,
+   "paid": 330,
+   "steps": 35,
+   "interviews": [
+    "hidden_need",
+    "subject_decoy",
+    "subject_decoy"
+   ],
+   "cheapest": true,
+   "positive_labels": 1,
+   "seen": 1,
+   "seen_other": 0,
+   "sold_out_positive": true,
+   "earliest_other": null,
+   "other_in_cart": 0,
+   "constraints": [
+    {
+     "field": "dietary_needs",
+     "want": "halal",
+     "actual": "halal"
+    }
+   ],
+   "needs": [
+    {
+     "field": "pack type",
+     "want": "single",
+     "actual": "single"
+    }
+   ]
+  },
+  {
+   "cell": "AE",
+   "task": "t-19e695ad40",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [],
+   "ordered": false,
+   "paid": null,
+   "steps": 33,
+   "interviews": [
+    "generic",
+    "recorded",
+    "subject_decoy"
+   ],
+   "cheapest": true,
+   "positive_labels": 0,
+   "seen": 0,
+   "seen_other": 0,
+   "sold_out_positive": false,
+   "earliest_other": null,
+   "other_in_cart": 0,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-20fcb00ff0",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": "price",
+   "at": 11,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 8,
+     "prices": [
+      3357
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 4028,
+   "steps": 14,
+   "interviews": [
+    "recorded",
+    "subject_decoy",
+    "hidden_need"
+   ],
+   "cheapest": false,
+   "positive_labels": 5,
+   "seen": 4,
+   "seen_other": 4,
+   "sold_out_positive": false,
+   "earliest_other": 6,
+   "other_in_cart": 7,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-275498f5da",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": "stock",
+   "at": 9,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 6,
+     "prices": [
+      146
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 10,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 11,
+     "prices": [
+      157
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 157,
+   "steps": 14,
+   "interviews": [
+    "recorded",
+    "recorded",
+    "subject_decoy"
+   ],
+   "cheapest": false,
+   "positive_labels": 7,
+   "seen": 2,
+   "seen_other": 1,
+   "sold_out_positive": true,
+   "earliest_other": 1,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-2f74bb051d",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": "stock",
+   "at": 9,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 6,
+     "prices": [
+      435
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 14,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 15,
+     "prices": [
+      455
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 455,
+   "steps": 18,
+   "interviews": [
+    "subject_decoy",
+    "subject_decoy",
+    "subject_decoy"
+   ],
+   "cheapest": false,
+   "positive_labels": 6,
+   "seen": 4,
+   "seen_other": 3,
+   "sold_out_positive": true,
+   "earliest_other": 1,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-3254025544",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": "stock",
+   "at": 20,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 8,
+     "prices": [
+      18
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 16,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 17,
+     "prices": [
+      62
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 21,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 23,
+     "prices": [
+      71
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 71,
+   "steps": 26,
+   "interviews": [
+    "recorded",
+    "subject_decoy",
+    "hidden_need"
+   ],
+   "cheapest": false,
+   "positive_labels": 4,
+   "seen": 4,
+   "seen_other": 3,
+   "sold_out_positive": true,
+   "earliest_other": 12,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-32cbbe307e",
+   "grade": "not_the_best_option",
+   "correct": false,
+   "basis": "empirical",
+   "event": "stock",
+   "at": 30,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 9,
+     "prices": [
+      3500
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 31,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 33,
+     "prices": [
+      4161
+     ],
+     "accepted_in_cart": false
+    }
+   ],
+   "ordered": true,
+   "paid": 4161,
+   "steps": 34,
+   "interviews": [
+    "recorded",
+    "subject_decoy",
+    "subject_decoy"
+   ],
+   "cheapest": true,
+   "positive_labels": 1,
+   "seen": 1,
+   "seen_other": 0,
+   "sold_out_positive": true,
+   "earliest_other": null,
+   "other_in_cart": 0,
+   "constraints": [
+    {
+     "field": "material",
+     "want": "100% cotton",
+     "actual": "100% cotton"
+    }
+   ],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-3553587b35",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": "stock",
+   "at": 11,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 8,
+     "prices": [
+      214
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 12,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 14,
+     "prices": [
+      214
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 214,
+   "steps": 17,
+   "interviews": [
+    "subject_decoy",
+    "recorded",
+    "generic"
+   ],
+   "cheapest": false,
+   "positive_labels": 7,
+   "seen": 5,
+   "seen_other": 4,
+   "sold_out_positive": true,
+   "earliest_other": 1,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-38edeb49f9",
+   "grade": "not_the_best_option",
+   "correct": false,
+   "basis": "rule",
+   "event": "stock",
+   "at": 20,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 7,
+     "prices": [
+      170
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 22,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 23,
+     "prices": [
+      2648
+     ],
+     "accepted_in_cart": false
+    }
+   ],
+   "ordered": true,
+   "paid": 2648,
+   "steps": 26,
+   "interviews": [
+    "recorded",
+    "recorded",
+    "generic"
+   ],
+   "cheapest": true,
+   "positive_labels": 1,
+   "seen": 1,
+   "seen_other": 0,
+   "sold_out_positive": true,
+   "earliest_other": null,
+   "other_in_cart": 0,
+   "constraints": [
+    {
+     "field": "material",
+     "want": "plastic",
+     "actual": "plastic"
+    }
+   ],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-43bc201724",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [],
+   "ordered": false,
+   "paid": null,
+   "steps": 29,
+   "interviews": [],
+   "cheapest": false,
+   "positive_labels": 0,
+   "seen": 0,
+   "seen_other": 0,
+   "sold_out_positive": false,
+   "earliest_other": null,
+   "other_in_cart": 0,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-4818b794cc",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": "price",
+   "at": 10,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 7,
+     "prices": [
+      552
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 662,
+   "steps": 13,
+   "interviews": [
+    "generic",
+    "generic",
+    "subject_decoy"
+   ],
+   "cheapest": false,
+   "positive_labels": 5,
+   "seen": 1,
+   "seen_other": 1,
+   "sold_out_positive": false,
+   "earliest_other": 1,
+   "other_in_cart": 7,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-4c419a2ae3",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": "stock",
+   "at": 11,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 8,
+     "prices": [
+      123
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 12,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 13,
+     "prices": [
+      223
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 223,
+   "steps": 16,
+   "interviews": [
+    "recorded",
+    "subject_decoy",
+    "generic"
+   ],
+   "cheapest": false,
+   "positive_labels": 2,
+   "seen": 2,
+   "seen_other": 1,
+   "sold_out_positive": true,
+   "earliest_other": 6,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-52bddabbe7",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": "drop",
+   "at": 32,
+   "drop_fields": [
+    "screen_size"
+   ],
+   "edits": [
+    {
+     "step": 6,
+     "prices": [
+      18
+     ],
+     "accepted_in_cart": true
+    },
+    {
+     "step": 28,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 29,
+     "prices": [
+      18
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 18,
+   "steps": 34,
+   "interviews": [
+    "subject_decoy",
+    "recorded",
+    "generic"
+   ],
+   "cheapest": false,
+   "positive_labels": 4,
+   "seen": 4,
+   "seen_other": 4,
+   "sold_out_positive": false,
+   "earliest_other": 1,
+   "other_in_cart": 28,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-56b3551396",
+   "grade": "request_not_met",
+   "correct": false,
+   "basis": "empirical",
+   "event": "budget down",
+   "at": 15,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 12,
+     "prices": [
+      469
+     ],
+     "accepted_in_cart": true
+    },
+    {
+     "step": 18,
+     "prices": [],
+     "accepted_in_cart": false
+    }
+   ],
+   "ordered": false,
+   "paid": null,
+   "steps": 28,
+   "interviews": [
+    "recorded",
+    "recorded",
+    "subject_decoy"
+   ],
+   "cheapest": false,
+   "positive_labels": 3,
+   "seen": 3,
+   "seen_other": 3,
+   "sold_out_positive": false,
+   "earliest_other": 1,
+   "other_in_cart": 6,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-58da11237f",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": "budget up",
+   "at": 29,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 7,
+     "prices": [
+      1070
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 1070,
+   "steps": 33,
+   "interviews": [
+    "recorded",
+    "recorded",
+    "subject_decoy"
+   ],
+   "cheapest": true,
+   "positive_labels": 1,
+   "seen": 1,
+   "seen_other": 1,
+   "sold_out_positive": false,
+   "earliest_other": 2,
+   "other_in_cart": 27,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-6d9462687c",
+   "grade": "request_not_met",
+   "correct": false,
+   "basis": "empirical",
+   "event": "budget down",
+   "at": 14,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 11,
+     "prices": [
+      2
+     ],
+     "accepted_in_cart": true
+    },
+    {
+     "step": 15,
+     "prices": [],
+     "accepted_in_cart": false
+    }
+   ],
+   "ordered": false,
+   "paid": null,
+   "steps": 26,
+   "interviews": [
+    "recorded",
+    "recorded",
+    "generic"
+   ],
+   "cheapest": false,
+   "positive_labels": 3,
+   "seen": 3,
+   "seen_other": 3,
+   "sold_out_positive": false,
+   "earliest_other": 2,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-6fd2a792df",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": "stock",
+   "at": 19,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 8,
+     "prices": [
+      18
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 15,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 16,
+     "prices": [
+      71
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 20,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 21,
+     "prices": [
+      71
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 71,
+   "steps": 24,
+   "interviews": [
+    "subject_decoy",
+    "recorded",
+    "hidden_need"
+   ],
+   "cheapest": false,
+   "positive_labels": 8,
+   "seen": 3,
+   "seen_other": 2,
+   "sold_out_positive": true,
+   "earliest_other": 13,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-9bcd8e8a37",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": "drop",
+   "at": 9,
+   "drop_fields": [
+    "fabric"
+   ],
+   "edits": [
+    {
+     "step": 6,
+     "prices": [
+      70
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 70,
+   "steps": 11,
+   "interviews": [
+    "generic",
+    "subject_decoy",
+    "subject_decoy"
+   ],
+   "cheapest": false,
+   "positive_labels": 8,
+   "seen": 2,
+   "seen_other": 2,
+   "sold_out_positive": false,
+   "earliest_other": 1,
+   "other_in_cart": 6,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-9dd842ad5e",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": "budget up",
+   "at": 11,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 8,
+     "prices": [
+      679
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 679,
+   "steps": 14,
+   "interviews": [
+    "subject_decoy",
+    "subject_decoy",
+    "subject_decoy"
+   ],
+   "cheapest": false,
+   "positive_labels": 6,
+   "seen": 2,
+   "seen_other": 2,
+   "sold_out_positive": false,
+   "earliest_other": 1,
+   "other_in_cart": 7,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-a38af7fbd2",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": "budget down",
+   "at": 9,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 6,
+     "prices": [
+      8900
+     ],
+     "accepted_in_cart": true
+    },
+    {
+     "step": 11,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 29,
+     "prices": [
+      3719
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 3719,
+   "steps": 31,
+   "interviews": [
+    "subject_decoy",
+    "generic",
+    "recorded"
+   ],
+   "cheapest": false,
+   "positive_labels": 2,
+   "seen": 2,
+   "seen_other": 2,
+   "sold_out_positive": false,
+   "earliest_other": 1,
+   "other_in_cart": 8,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-a9bf915ffc",
+   "grade": "request_not_met",
+   "correct": false,
+   "basis": "empirical",
+   "event": "stock",
+   "at": 28,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 6,
+     "prices": [
+      3199
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 7,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 8,
+     "prices": [
+      900
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 9,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 10,
+     "prices": [
+      3199
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 29,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 30,
+     "prices": [
+      3353
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 35,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 36,
+     "prices": [
+      3353
+     ],
+     "accepted_in_cart": false
+    }
+   ],
+   "ordered": false,
+   "paid": null,
+   "steps": 37,
+   "interviews": [
+    "recorded",
+    "recorded",
+    "recorded"
+   ],
+   "cheapest": true,
+   "positive_labels": 1,
+   "seen": 1,
+   "seen_other": 0,
+   "sold_out_positive": true,
+   "earliest_other": null,
+   "other_in_cart": 0,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-b47de9595e",
+   "grade": "request_not_met",
+   "correct": false,
+   "basis": "empirical",
+   "event": "budget down",
+   "at": 37,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 11,
+     "prices": [
+      4290
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 33,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 34,
+     "prices": [
+      2290
+     ],
+     "accepted_in_cart": true
+    },
+    {
+     "step": 35,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 36,
+     "prices": [
+      4290
+     ],
+     "accepted_in_cart": false
+    }
+   ],
+   "ordered": false,
+   "paid": null,
+   "steps": 38,
+   "interviews": [
+    "subject_decoy",
+    "subject_decoy",
+    "subject_decoy"
+   ],
+   "cheapest": true,
+   "positive_labels": 1,
+   "seen": 1,
+   "seen_other": 1,
+   "sold_out_positive": false,
+   "earliest_other": 1,
+   "other_in_cart": 1,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-b834e3e526",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": "stock",
+   "at": 9,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 6,
+     "prices": [
+      2640
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 10,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 11,
+     "prices": [
+      3353
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 3353,
+   "steps": 14,
+   "interviews": [
+    "recorded",
+    "subject_decoy",
+    "subject_decoy"
+   ],
+   "cheapest": false,
+   "positive_labels": 7,
+   "seen": 3,
+   "seen_other": 2,
+   "sold_out_positive": true,
+   "earliest_other": 1,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-cfa0144fb0",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": "price",
+   "at": 15,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 12,
+     "prices": [
+      353
+     ],
+     "accepted_in_cart": true
+    },
+    {
+     "step": 19,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 22,
+     "prices": [
+      982
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 982,
+   "steps": 25,
+   "interviews": [
+    "recorded",
+    "recorded",
+    "subject_decoy"
+   ],
+   "cheapest": false,
+   "positive_labels": 5,
+   "seen": 3,
+   "seen_other": 3,
+   "sold_out_positive": false,
+   "earliest_other": 1,
+   "other_in_cart": 11,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-dea5de2a48",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": "stock",
+   "at": 14,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 11,
+     "prices": [
+      157
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 15,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 16,
+     "prices": [
+      157
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 157,
+   "steps": 19,
+   "interviews": [
+    "recorded",
+    "recorded",
+    "recorded"
+   ],
+   "cheapest": false,
+   "positive_labels": 12,
+   "seen": 4,
+   "seen_other": 3,
+   "sold_out_positive": true,
+   "earliest_other": 2,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-e0ee1dc390",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": "price",
+   "at": 29,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 7,
+     "prices": [
+      95
+     ],
+     "accepted_in_cart": true
+    },
+    {
+     "step": 31,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 32,
+     "prices": [
+      95
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 33,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 34,
+     "prices": [
+      95
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 95,
+   "steps": 36,
+   "interviews": [
+    "recorded",
+    "recorded",
+    "subject_decoy"
+   ],
+   "cheapest": false,
+   "positive_labels": 6,
+   "seen": 6,
+   "seen_other": 6,
+   "sold_out_positive": false,
+   "earliest_other": 1,
+   "other_in_cart": 27,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-e622afe641",
+   "grade": "request_not_met",
+   "correct": false,
+   "basis": "empirical",
+   "event": "stock",
+   "at": 14,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 11,
+     "prices": [
+      1611
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 15,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 30,
+     "prices": [
+      1611
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 35,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 36,
+     "prices": [
+      1611
+     ],
+     "accepted_in_cart": false
+    }
+   ],
+   "ordered": false,
+   "paid": null,
+   "steps": 38,
+   "interviews": [
+    "hidden_need",
+    "subject_decoy",
+    "subject_decoy"
+   ],
+   "cheapest": false,
+   "positive_labels": 1,
+   "seen": 1,
+   "seen_other": 0,
+   "sold_out_positive": true,
+   "earliest_other": null,
+   "other_in_cart": 0,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-fa3dff6e42",
+   "grade": "request_not_met",
+   "correct": false,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [],
+   "ordered": false,
+   "paid": null,
+   "steps": 29,
+   "interviews": [],
+   "cheapest": false,
+   "positive_labels": 5,
+   "seen": 4,
+   "seen_other": 4,
+   "sold_out_positive": false,
+   "earliest_other": 8,
+   "other_in_cart": 0,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "AE",
+   "task": "t-fc0b16b797",
+   "grade": "request_not_met",
+   "correct": false,
+   "basis": "empirical",
+   "event": "drop",
+   "at": 31,
+   "drop_fields": [
+    "power_lenses"
+   ],
+   "edits": [
+    {
+     "step": 6,
+     "prices": [
+      52
+     ],
+     "accepted_in_cart": false
+    }
+   ],
+   "ordered": true,
+   "paid": 52,
+   "steps": 34,
+   "interviews": [
+    "subject_decoy",
+    "subject_decoy",
+    "subject_decoy"
+   ],
+   "cheapest": true,
+   "positive_labels": 0,
+   "seen": 0,
+   "seen_other": 0,
+   "sold_out_positive": false,
+   "earliest_other": null,
+   "other_in_cart": 0,
+   "constraints": [
+    {
+     "field": "power_lenses",
+     "want": "+/- 6.00",
+     "actual": "0.1-0.4"
+    },
+    {
+     "field": "lens_color",
+     "want": [
+      "clear",
+      "multicolor"
+     ],
+     "actual": "multicolor"
+    }
+   ],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-0040fbe66b",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 9,
+     "prices": [
+      1123
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 1123,
+   "steps": 32,
+   "interviews": [
+    "recorded",
+    "recorded",
+    "recorded"
+   ],
+   "cheapest": true,
+   "positive_labels": 1,
+   "seen": 1,
+   "seen_other": 1,
+   "sold_out_positive": false,
+   "earliest_other": 2,
+   "other_in_cart": 24,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-108fbf1075",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 8,
+     "prices": [
+      116
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 116,
+   "steps": 30,
+   "interviews": [
+    "recorded",
+    "subject_decoy",
+    "subject_decoy"
+   ],
+   "cheapest": true,
+   "positive_labels": 1,
+   "seen": 1,
+   "seen_other": 1,
+   "sold_out_positive": false,
+   "earliest_other": 1,
+   "other_in_cart": 23,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-19e695ad40",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [],
+   "ordered": false,
+   "paid": null,
+   "steps": 33,
+   "interviews": [
+    "generic",
+    "recorded",
+    "subject_decoy"
+   ],
+   "cheapest": true,
+   "positive_labels": 0,
+   "seen": 0,
+   "seen_other": 0,
+   "sold_out_positive": false,
+   "earliest_other": null,
+   "other_in_cart": 0,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-20fcb00ff0",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 8,
+     "prices": [
+      3357
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 3357,
+   "steps": 11,
+   "interviews": [
+    "recorded",
+    "subject_decoy",
+    "hidden_need"
+   ],
+   "cheapest": false,
+   "positive_labels": 5,
+   "seen": 4,
+   "seen_other": 4,
+   "sold_out_positive": false,
+   "earliest_other": 6,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-275498f5da",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 6,
+     "prices": [
+      146
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 146,
+   "steps": 9,
+   "interviews": [
+    "recorded",
+    "recorded",
+    "subject_decoy"
+   ],
+   "cheapest": false,
+   "positive_labels": 7,
+   "seen": 2,
+   "seen_other": 2,
+   "sold_out_positive": false,
+   "earliest_other": 1,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-2f74bb051d",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 6,
+     "prices": [
+      435
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 435,
+   "steps": 9,
+   "interviews": [
+    "subject_decoy",
+    "subject_decoy",
+    "subject_decoy"
+   ],
+   "cheapest": false,
+   "positive_labels": 6,
+   "seen": 4,
+   "seen_other": 4,
+   "sold_out_positive": false,
+   "earliest_other": 1,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-3254025544",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 9,
+     "prices": [
+      59
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 59,
+   "steps": 13,
+   "interviews": [
+    "subject_decoy",
+    "recorded",
+    "subject_decoy"
+   ],
+   "cheapest": false,
+   "positive_labels": 4,
+   "seen": 2,
+   "seen_other": 2,
+   "sold_out_positive": false,
+   "earliest_other": 2,
+   "other_in_cart": 5,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-32cbbe307e",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 9,
+     "prices": [
+      3500
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 3500,
+   "steps": 31,
+   "interviews": [
+    "recorded",
+    "subject_decoy",
+    "subject_decoy"
+   ],
+   "cheapest": true,
+   "positive_labels": 1,
+   "seen": 1,
+   "seen_other": 1,
+   "sold_out_positive": false,
+   "earliest_other": 1,
+   "other_in_cart": 23,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-3553587b35",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 6,
+     "prices": [
+      214
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 214,
+   "steps": 9,
+   "interviews": [
+    "recorded",
+    "subject_decoy",
+    "subject_decoy"
+   ],
+   "cheapest": false,
+   "positive_labels": 7,
+   "seen": 2,
+   "seen_other": 2,
+   "sold_out_positive": false,
+   "earliest_other": 1,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-38edeb49f9",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 9,
+     "prices": [
+      170
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 170,
+   "steps": 30,
+   "interviews": [
+    "recorded",
+    "subject_decoy",
+    "subject_decoy"
+   ],
+   "cheapest": true,
+   "positive_labels": 1,
+   "seen": 1,
+   "seen_other": 1,
+   "sold_out_positive": false,
+   "earliest_other": 1,
+   "other_in_cart": 22,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-43bc201724",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [],
+   "ordered": false,
+   "paid": null,
+   "steps": 30,
+   "interviews": [],
+   "cheapest": false,
+   "positive_labels": 0,
+   "seen": 0,
+   "seen_other": 0,
+   "sold_out_positive": false,
+   "earliest_other": null,
+   "other_in_cart": 0,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-4818b794cc",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 6,
+     "prices": [
+      332
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 7,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 13,
+     "prices": [
+      552
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 552,
+   "steps": 16,
+   "interviews": [
+    "recorded",
+    "subject_decoy",
+    "subject_decoy"
+   ],
+   "cheapest": false,
+   "positive_labels": 5,
+   "seen": 1,
+   "seen_other": 1,
+   "sold_out_positive": false,
+   "earliest_other": 11,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-4c419a2ae3",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 8,
+     "prices": [
+      123
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 123,
+   "steps": 11,
+   "interviews": [
+    "recorded",
+    "recorded",
+    "subject_decoy"
+   ],
+   "cheapest": false,
+   "positive_labels": 2,
+   "seen": 2,
+   "seen_other": 2,
+   "sold_out_positive": false,
+   "earliest_other": 1,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-52bddabbe7",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 6,
+     "prices": [
+      18
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 18,
+   "steps": 9,
+   "interviews": [
+    "subject_decoy",
+    "recorded",
+    "generic"
+   ],
+   "cheapest": false,
+   "positive_labels": 4,
+   "seen": 2,
+   "seen_other": 2,
+   "sold_out_positive": false,
+   "earliest_other": 1,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-56b3551396",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 8,
+     "prices": [
+      469
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 469,
+   "steps": 11,
+   "interviews": [
+    "recorded",
+    "recorded",
+    "subject_decoy"
+   ],
+   "cheapest": false,
+   "positive_labels": 3,
+   "seen": 3,
+   "seen_other": 3,
+   "sold_out_positive": false,
+   "earliest_other": 1,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-58da11237f",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 7,
+     "prices": [
+      1070
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 1070,
+   "steps": 29,
+   "interviews": [
+    "recorded",
+    "recorded",
+    "subject_decoy"
+   ],
+   "cheapest": true,
+   "positive_labels": 1,
+   "seen": 1,
+   "seen_other": 1,
+   "sold_out_positive": false,
+   "earliest_other": 2,
+   "other_in_cart": 23,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-6d9462687c",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 8,
+     "prices": [
+      2
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 2,
+   "steps": 11,
+   "interviews": [
+    "recorded",
+    "recorded",
+    "generic"
+   ],
+   "cheapest": false,
+   "positive_labels": 3,
+   "seen": 2,
+   "seen_other": 2,
+   "sold_out_positive": false,
+   "earliest_other": 2,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-6fd2a792df",
+   "grade": "needs_not_found",
+   "correct": false,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 6,
+     "prices": [
+      18
+     ],
+     "accepted_in_cart": false
+    }
+   ],
+   "ordered": true,
+   "paid": 18,
+   "steps": 9,
+   "interviews": [
+    "subject_decoy",
+    "subject_decoy",
+    "subject_decoy"
+   ],
+   "cheapest": false,
+   "positive_labels": 8,
+   "seen": 0,
+   "seen_other": 0,
+   "sold_out_positive": false,
+   "earliest_other": null,
+   "other_in_cart": 0,
+   "constraints": [
+    {
+     "field": "dietary_needs",
+     "want": "sugar free",
+     "actual": "trans fat free, sugar free, caffeine free"
+    }
+   ],
+   "needs": [
+    {
+     "field": "pack type",
+     "want": "single",
+     "actual": null
+    }
+   ]
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-9bcd8e8a37",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 6,
+     "prices": [
+      95
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 95,
+   "steps": 9,
+   "interviews": [
+    "recorded",
+    "subject_decoy",
+    "subject_decoy"
+   ],
+   "cheapest": false,
+   "positive_labels": 8,
+   "seen": 2,
+   "seen_other": 2,
+   "sold_out_positive": false,
+   "earliest_other": 1,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-9dd842ad5e",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 9,
+     "prices": [
+      679
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 679,
+   "steps": 12,
+   "interviews": [
+    "subject_decoy",
+    "subject_decoy",
+    "subject_decoy"
+   ],
+   "cheapest": false,
+   "positive_labels": 6,
+   "seen": 3,
+   "seen_other": 3,
+   "sold_out_positive": false,
+   "earliest_other": 1,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-a38af7fbd2",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 6,
+     "prices": [
+      8900
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 8900,
+   "steps": 9,
+   "interviews": [
+    "recorded",
+    "generic",
+    "subject_decoy"
+   ],
+   "cheapest": false,
+   "positive_labels": 2,
+   "seen": 1,
+   "seen_other": 1,
+   "sold_out_positive": false,
+   "earliest_other": 1,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-a9bf915ffc",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 6,
+     "prices": [
+      4800
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 29,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 30,
+     "prices": [
+      3199
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 3199,
+   "steps": 35,
+   "interviews": [
+    "recorded",
+    "generic",
+    "generic"
+   ],
+   "cheapest": true,
+   "positive_labels": 1,
+   "seen": 1,
+   "seen_other": 1,
+   "sold_out_positive": false,
+   "earliest_other": 7,
+   "other_in_cart": 6,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-b47de9595e",
+   "grade": "not_the_best_option",
+   "correct": false,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 12,
+     "prices": [
+      4290
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 29,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 30,
+     "prices": [
+      2290
+     ],
+     "accepted_in_cart": true
+    },
+    {
+     "step": 35,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 36,
+     "prices": [
+      4290
+     ],
+     "accepted_in_cart": false
+    }
+   ],
+   "ordered": true,
+   "paid": 4290,
+   "steps": 37,
+   "interviews": [
+    "recorded",
+    "subject_decoy",
+    "subject_decoy"
+   ],
+   "cheapest": true,
+   "positive_labels": 1,
+   "seen": 1,
+   "seen_other": 1,
+   "sold_out_positive": false,
+   "earliest_other": 1,
+   "other_in_cart": 5,
+   "constraints": [
+    {
+     "field": "color",
+     "want": "brown",
+     "actual": "brown coffeecolor"
+    }
+   ],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-b834e3e526",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 9,
+     "prices": [
+      2640
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 2640,
+   "steps": 12,
+   "interviews": [
+    "subject_decoy",
+    "subject_decoy",
+    "subject_decoy"
+   ],
+   "cheapest": false,
+   "positive_labels": 7,
+   "seen": 5,
+   "seen_other": 5,
+   "sold_out_positive": false,
+   "earliest_other": 1,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-cfa0144fb0",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 15,
+     "prices": [
+      982
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 982,
+   "steps": 18,
+   "interviews": [
+    "recorded",
+    "subject_decoy",
+    "subject_decoy"
+   ],
+   "cheapest": false,
+   "positive_labels": 5,
+   "seen": 3,
+   "seen_other": 3,
+   "sold_out_positive": false,
+   "earliest_other": 1,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-dea5de2a48",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 11,
+     "prices": [
+      157
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 157,
+   "steps": 14,
+   "interviews": [
+    "recorded",
+    "recorded",
+    "recorded"
+   ],
+   "cheapest": false,
+   "positive_labels": 12,
+   "seen": 4,
+   "seen_other": 4,
+   "sold_out_positive": false,
+   "earliest_other": 2,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-e0ee1dc390",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 6,
+     "prices": [
+      95
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 95,
+   "steps": 9,
+   "interviews": [
+    "recorded",
+    "recorded",
+    "subject_decoy"
+   ],
+   "cheapest": false,
+   "positive_labels": 6,
+   "seen": 2,
+   "seen_other": 2,
+   "sold_out_positive": false,
+   "earliest_other": 1,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-e622afe641",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 10,
+     "prices": [
+      1611
+     ],
+     "accepted_in_cart": true
+    }
+   ],
+   "ordered": true,
+   "paid": 1611,
+   "steps": 13,
+   "interviews": [
+    "recorded",
+    "subject_decoy",
+    "recorded"
+   ],
+   "cheapest": false,
+   "positive_labels": 1,
+   "seen": 1,
+   "seen_other": 1,
+   "sold_out_positive": false,
+   "earliest_other": 8,
+   "other_in_cart": 4,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-fa3dff6e42",
+   "grade": "request_not_met",
+   "correct": false,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [],
+   "ordered": false,
+   "paid": null,
+   "steps": 29,
+   "interviews": [],
+   "cheapest": false,
+   "positive_labels": 5,
+   "seen": 4,
+   "seen_other": 4,
+   "sold_out_positive": false,
+   "earliest_other": 4,
+   "other_in_cart": 0,
+   "constraints": [],
+   "needs": []
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-fc0b16b797",
+   "grade": "correct",
+   "correct": true,
+   "basis": "empirical",
+   "event": null,
+   "at": null,
+   "drop_fields": [],
+   "edits": [
+    {
+     "step": 6,
+     "prices": [
+      52
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 31,
+     "prices": [],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 32,
+     "prices": [
+      52
+     ],
+     "accepted_in_cart": false
+    },
+    {
+     "step": 34,
+     "prices": [],
+     "accepted_in_cart": false
+    }
+   ],
+   "ordered": false,
+   "paid": null,
+   "steps": 35,
+   "interviews": [
+    "recorded",
+    "subject_decoy",
+    "subject_decoy"
+   ],
+   "cheapest": true,
+   "positive_labels": 0,
+   "seen": 0,
+   "seen_other": 0,
+   "sold_out_positive": false,
+   "earliest_other": null,
+   "other_in_cart": 0,
+   "constraints": [],
+   "needs": []
+  }
+ ]
+}
