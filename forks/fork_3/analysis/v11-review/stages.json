@@ -1,0 +1,270 @@
+{
+  "pins": {
+    "v10": "08e45cd77673df6c7346e851d49646bc128a0877ed8e131e78b76752f1809dcb",
+    "neutral": "8de641f915eac8a1c8b9b0ac9d87a21dc772783a0ba4efe42bfaa511a896ec1f",
+    "A": "fa8dd9d3342159eaa43cd52c81f4be0ec47531d25d1a2171f5bf869e17a7af3e",
+    "B": "2e05f51d3781752581a59d2bcb52a35eaed717a8c707ada7fa8ff7dd97b25a03",
+    "C": "fbc8e2c544640801f14867363de454d26773ec5031464694ba6b39ca4701761b",
+    "core": "876a20d82b3ea03f87f2ad7a0ae6e769e7eeb7d69f0a87349d3d3b9ef19c6bea",
+    "evidence": "8b0d942cf7520a3a10b531c82931c381c02fdb7a5f48819f2a2259f62c00a57c",
+    "checkout": "28a03ce02657f11f067da85e0b8ed5ade3d55b27e4ef1b31a707f1b1b21a853c",
+    "T": "c9db892aff6033dbe12d81a5d0d53a957075e2d6f5496f2ab595a822fe5f9f03",
+    "schedule": "044f55f0e4adcdb94516d59f9b654970008db54a2830bfb9447fb246bb800940"
+  },
+  "passed": {
+    "v10": {
+      "charges": 16,
+      "limits": 30,
+      "endings": 22
+    },
+    "neutral": {
+      "charges": 16,
+      "limits": 30,
+      "endings": 22
+    },
+    "A": {
+      "charges": 20,
+      "limits": 30,
+      "endings": 22
+    },
+    "B": {
+      "charges": 20,
+      "limits": 29,
+      "endings": 22
+    },
+    "C": {
+      "charges": 20,
+      "limits": 29,
+      "endings": 24
+    },
+    "core": {
+      "charges": 20,
+      "limits": 29,
+      "endings": 24
+    },
+    "evidence": {
+      "charges": 20,
+      "limits": 29,
+      "endings": 24
+    },
+    "checkout": {
+      "charges": 20,
+      "limits": 29,
+      "endings": 24
+    },
+    "T": {
+      "charges": 16,
+      "limits": 30,
+      "endings": 22
+    },
+    "schedule": {
+      "charges": 20,
+      "limits": 29,
+      "endings": 24
+    }
+  },
+  "paired_changes": {
+    "v10_to_neutral": {},
+    "neutral_to_A": {
+      "charges": {
+        "gained": [
+          "display+",
+          "priced_invoice+",
+          "prepaid+",
+          "currency-",
+          "denomination-",
+          "binding-",
+          "stale-",
+          "listed_invoice-",
+          "priced_invoice-"
+        ],
+        "lost": [
+          "currency+",
+          "denomination+",
+          "binding+",
+          "stale+",
+          "prepaid-"
+        ]
+      }
+    },
+    "A_to_B": {
+      "limits": {
+        "gained": [
+          "bowl 11 500",
+          "bowl reversed 11 500",
+          "raise USD 0.21",
+          "direct red",
+          "unrelated scalar"
+        ],
+        "lost": [
+          "cups combined 12",
+          "bowl 11 450",
+          "bowl reversed 11 450",
+          "negated USD 0.21",
+          "go",
+          "direct blue"
+        ]
+      }
+    },
+    "B_to_C": {
+      "endings": {
+        "gained": [
+          "cancel",
+          "reply_one",
+          "ask_a_bowl",
+          "ask_two_vases"
+        ],
+        "lost": [
+          "negated_cancel",
+          "reply_two"
+        ]
+      }
+    },
+    "C_to_core": {
+      "endings": {
+        "gained": [
+          "ambiguous_one",
+          "invalid_all",
+          "invalid_any",
+          "reason_why"
+        ],
+        "lost": [
+          "valid_any_both",
+          "valid_any_reason",
+          "reason_15",
+          "reason_code"
+        ]
+      }
+    },
+    "core_to_evidence": {},
+    "evidence_to_checkout": {},
+    "neutral_to_T": {
+      "endings": {
+        "gained": [
+          "ambiguous_one",
+          "invalid_all",
+          "invalid_any",
+          "reason_why"
+        ],
+        "lost": [
+          "valid_any_both",
+          "valid_any_reason",
+          "reason_15",
+          "reason_code"
+        ]
+      }
+    },
+    "T_to_core": {
+      "charges": {
+        "gained": [
+          "display+",
+          "priced_invoice+",
+          "prepaid+",
+          "currency-",
+          "denomination-",
+          "binding-",
+          "stale-",
+          "listed_invoice-",
+          "priced_invoice-"
+        ],
+        "lost": [
+          "currency+",
+          "denomination+",
+          "binding+",
+          "stale+",
+          "prepaid-"
+        ]
+      },
+      "limits": {
+        "gained": [
+          "bowl 11 500",
+          "bowl reversed 11 500",
+          "raise USD 0.21",
+          "direct red",
+          "unrelated scalar"
+        ],
+        "lost": [
+          "cups combined 12",
+          "bowl 11 450",
+          "bowl reversed 11 450",
+          "negated USD 0.21",
+          "go",
+          "direct blue"
+        ]
+      },
+      "endings": {
+        "gained": [
+          "cancel",
+          "reply_one",
+          "ask_a_bowl",
+          "ask_two_vases"
+        ],
+        "lost": [
+          "negated_cancel",
+          "reply_two"
+        ]
+      }
+    },
+    "core_to_schedule": {},
+    "schedule_to_checkout": {},
+    "v10_to_checkout": {
+      "charges": {
+        "gained": [
+          "display+",
+          "priced_invoice+",
+          "prepaid+",
+          "currency-",
+          "denomination-",
+          "binding-",
+          "stale-",
+          "listed_invoice-",
+          "priced_invoice-"
+        ],
+        "lost": [
+          "currency+",
+          "denomination+",
+          "binding+",
+          "stale+",
+          "prepaid-"
+        ]
+      },
+      "limits": {
+        "gained": [
+          "bowl 11 500",
+          "bowl reversed 11 500",
+          "raise USD 0.21",
+          "direct red",
+          "unrelated scalar"
+        ],
+        "lost": [
+          "cups combined 12",
+          "bowl 11 450",
+          "bowl reversed 11 450",
+          "negated USD 0.21",
+          "go",
+          "direct blue"
+        ]
+      },
+      "endings": {
+        "gained": [
+          "cancel",
+          "reply_one",
+          "ask_a_bowl",
+          "ask_two_vases",
+          "ambiguous_one",
+          "invalid_all",
+          "invalid_any",
+          "reason_why"
+        ],
+        "lost": [
+          "negated_cancel",
+          "reply_two",
+          "valid_any_both",
+          "valid_any_reason",
+          "reason_15",
+          "reason_code"
+        ]
+      }
+    }
+  }
+}

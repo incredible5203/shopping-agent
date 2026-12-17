@@ -1,0 +1,211 @@
+{
+  "baskets": {
+    "correct": 11,
+    "declines": 0,
+    "episodes": 22,
+    "errors": 0,
+    "identical_to_native": 22,
+    "matched": 251,
+    "matched_refusals": 2,
+    "missing_endings": 0,
+    "orders": 22,
+    "repurchases": 0,
+    "requests": 251,
+    "scored": 22,
+    "stock": 0,
+    "unscored": 0
+  },
+  "checkout": {
+    "correct": 40,
+    "declines": 22,
+    "episodes": 104,
+    "errors": 0,
+    "identical_to_native": 67,
+    "matched": 1755,
+    "matched_refusals": 0,
+    "missing_endings": 0,
+    "orders": 57,
+    "repurchases": 0,
+    "requests": 1757,
+    "scored": 79,
+    "stock": 32,
+    "unscored": 25
+  },
+  "d20": {
+    "approval_due": 0,
+    "candidate_stop_on_incomparable": {
+      "changed_messages": 2,
+      "extra request": 22,
+      "no_replay_stop": 3
+    },
+    "comparable": {
+      "ambiguous_stock": 2,
+      "no_signal": 56,
+      "unresolved_price": 2
+    },
+    "first_divergence": {
+      "store_to_model": 21,
+      "store_to_store": 6
+    },
+    "incomparable_only": 3,
+    "incomparable_retries_by_repair_grade": {
+      "ambiguous_stock": {
+        "fail": 12,
+        "pass": 3,
+        "unknown": 1
+      },
+      "no_signal": {
+        "fail": 1
+      },
+      "unresolved_price": {
+        "fail": 4,
+        "pass": 6
+      }
+    },
+    "overlap_with_unscored": 24,
+    "unscored_only": 1
+  },
+  "d43": {
+    "no_action": {
+      "maximum_stops": 29,
+      "min_correct": 321,
+      "min_gain_vs_v10": 23,
+      "min_more_correct_orders_vs_v10": 0,
+      "min_stop_recoveries_beyond_old_correct": 11,
+      "min_v9_stops_or_suppressed_to_correct": 22,
+      "min_v9_stops_to_correct": 22,
+      "repair_to_v9": {
+        "correct_to_stop": 11,
+        "wrong_decline_to_stop": 11
+      },
+      "v10": {
+        "correct": 298,
+        "correct_orders": 0,
+        "process_misses": 0,
+        "stop": 55,
+        "wrong_decline": 367,
+        "wrong_order": 0
+      },
+      "v9": {
+        "correct": 299,
+        "correct_orders": 0,
+        "process_misses": 0,
+        "stop": 51,
+        "wrong_decline": 370,
+        "wrong_order": 0
+      }
+    },
+    "supplemental_read_only_search": {
+      "maximum_stops": 26,
+      "min_correct": 475,
+      "min_gain_vs_v10": 62,
+      "min_more_correct_orders_vs_v10": 26,
+      "min_stop_recoveries_beyond_old_correct": 9,
+      "min_v9_stops_or_suppressed_to_correct": 37,
+      "min_v9_stops_to_correct": 22,
+      "repair_to_v9": {
+        "correct_to_stop": 13,
+        "wrong_decline_to_stop": 8,
+        "wrong_order_to_stop": 1
+      },
+      "v10": {
+        "correct": 413,
+        "correct_orders": 115,
+        "process_misses": 25,
+        "stop": 51,
+        "wrong_decline": 210,
+        "wrong_order": 46
+      },
+      "v9": {
+        "correct": 438,
+        "correct_orders": 139,
+        "process_misses": 31,
+        "stop": 48,
+        "wrong_decline": 173,
+        "wrong_order": 61
+      }
+    }
+  },
+  "input_sha256": {
+    "agent.py": "65c01170c590a3d70f2c04b8f8af3c7b9e4cb08eeee2930ab81e2cb586e937c2",
+    "analysis/v10-build/interfaces/interfaces.json": "d9b98c22f38688e2a953366cafdc23439140ff79812feb4094563312f01e341d",
+    "analysis/v10-build/out/archived.json": "f9d3498809784c76b15937cfd0d780c595ecb90ddcf52d1d8e4a8f04c92e840e",
+    "analysis/v10-build/out/audit.json": "78e076021dcdfb7f13997a2d700b492b308e352a5e135cb5eb83aee247200cb4",
+    "analysis/v10-build/out/replay.json": "14a07181e53efeb500ab7ad57ed88419be587bfe30ea9c43c50e64b6b421a729",
+    "analysis/v10-review/interfaces/prefixes.json": "77fd5fbc0ecbeb7a89048cafc86d41de73e31a158a6f74aa4c616ea999e36b8c",
+    "candidates/v8-recovery/agent.py": "edefc6c9688178a6ad67734a81ac95dffa49c9938f6fa0de8ba10c244b7df938",
+    "candidates/v8-recovery/record.json": "e69de5787c2ae0484bd25e6e4151e947fb34857f020cf832f8c85d950874b524",
+    "dist/agent.py": "65c01170c590a3d70f2c04b8f8af3c7b9e4cb08eeee2930ab81e2cb586e937c2"
+  },
+  "ordinary": {
+    "4": {
+      "gained": 0,
+      "lost": 0,
+      "matched": 145,
+      "model_requests": 1965,
+      "native_passes": 108,
+      "retained": 108,
+      "total": 153,
+      "unscored": 0
+    },
+    "5": {
+      "gained": 0,
+      "lost": 0,
+      "matched": 146,
+      "model_requests": 1998,
+      "native_passes": 107,
+      "retained": 107,
+      "total": 153,
+      "unscored": 0
+    },
+    "6": {
+      "gained": 0,
+      "lost": 0,
+      "matched": 146,
+      "model_requests": 2032,
+      "native_passes": 108,
+      "retained": 108,
+      "total": 153,
+      "unscored": 0
+    },
+    "7": {
+      "gained": 0,
+      "lost": 0,
+      "matched": 168,
+      "model_requests": 2212,
+      "native_passes": 118,
+      "retained": 118,
+      "total": 175,
+      "unscored": 0
+    }
+  },
+  "review": "285d0ffc938911e049ac5706496b0427d0c91e79",
+  "source": {
+    "alias_savings_estimate": {
+      "KM_CAP_LOW": 65,
+      "KM_CATCH_ALL": 161,
+      "KM_ID_FIELD": 199,
+      "KM_MESSAGE_FIELD": 64,
+      "KM_NOT_MESSAGE": 45,
+      "KM_NOT_PROPERTY": 120,
+      "KM_OPEN_NOT": 115,
+      "KM_QUERY_WORDS": 80
+    },
+    "bytes": 899700,
+    "free": 299,
+    "provisional_free": 1148,
+    "syntax_call_counts": {
+      "_store_call": 2,
+      "_update_limits": 4,
+      "cart_mark": 19,
+      "owner_of": 35,
+      "price_limit": 3,
+      "price_of": 153,
+      "read_bill": 1,
+      "review_plan": 3,
+      "verify_cart": 4
+    }
+  },
+  "v10": "08e45cd77673df6c7346e851d49646bc128a0877ed8e131e78b76752f1809dcb",
+  "v9": "163faba1ddac5d1b1654c0127e3e40e82e32755df6ec2ed439d79a9894285e10"
+}

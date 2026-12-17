@@ -1,0 +1,447 @@
+{
+  "bytes": 895383,
+  "clean_comparison": {
+    "public_and_team": 390,
+    "raw_team_ok": false,
+    "remaining_private_overlap": [
+      0,
+      0
+    ],
+    "worst_unpublished": {
+      "prompt_jaccard": 0.376914,
+      "structural_jaccard": 0.065095
+    }
+  },
+  "final_comparison": {
+    "public_and_team": 390,
+    "raw_team_ok": false,
+    "remaining_private_overlap": [
+      0,
+      0
+    ],
+    "worst_unpublished": {
+      "prompt_jaccard": 0.373892,
+      "structural_jaccard": 0.064404
+    }
+  },
+  "history": {
+    "archive": {
+      "CE": {
+        "correct": 40,
+        "declines": 22,
+        "episodes": 104,
+        "errors": 0,
+        "identical_to_native": 67,
+        "matched": 1755,
+        "matched_refusals": 0,
+        "missing_endings": 0,
+        "orders": 57,
+        "repurchases": 0,
+        "requests": 1757,
+        "scored": 79,
+        "stock": 32,
+        "unscored": 25
+      },
+      "KL": {
+        "correct": 11,
+        "declines": 0,
+        "episodes": 22,
+        "errors": 0,
+        "identical_to_native": 22,
+        "matched": 251,
+        "matched_refusals": 2,
+        "missing_endings": 0,
+        "orders": 22,
+        "repurchases": 0,
+        "requests": 251,
+        "scored": 22,
+        "stock": 0,
+        "unscored": 0
+      }
+    },
+    "audit": {
+      "CE": {
+        "exposures": {
+          "episodes": 30,
+          "event_fault": 13,
+          "fail": 18,
+          "failure_majority": true,
+          "pass_count": 10,
+          "retained_sold": 13,
+          "tasks": 17,
+          "unknown": 2
+        },
+        "first_disagreement": null,
+        "observer_parity": true,
+        "phase": {
+          "initial": {
+            "agree": 99
+          },
+          "retry": {
+            "agree": 60,
+            "not_comparable": 28
+          }
+        },
+        "preflight": {
+          "agree": 60,
+          "not_comparable": 27
+        }
+      },
+      "KL": {
+        "exposures": {
+          "episodes": 0,
+          "event_fault": 0,
+          "fail": 0,
+          "failure_majority": false,
+          "pass_count": 0,
+          "retained_sold": 0,
+          "tasks": 0,
+          "unknown": 0
+        },
+        "first_disagreement": null,
+        "observer_parity": true,
+        "phase": {
+          "initial": {
+            "agree": 22
+          },
+          "retry": {}
+        },
+        "preflight": {
+          "agree": 22
+        }
+      }
+    },
+    "ordinary": {
+      "gained": 0,
+      "lost": 0,
+      "matched": 605,
+      "model_requests": 8207,
+      "native_passes": 441,
+      "retained": 441,
+      "total": 634,
+      "unscored": 0
+    },
+    "ordinary_differences": 29,
+    "ordinary_groups": {
+      "K2-K3": {
+        "native": 14,
+        "retained": 14,
+        "stopped": 0,
+        "total": 22
+      },
+      "K4-K5": {
+        "native": 2,
+        "retained": 2,
+        "stopped": 0,
+        "total": 11
+      },
+      "KL": {
+        "native": 12,
+        "retained": 12,
+        "stopped": 0,
+        "total": 22
+      },
+      "singles": {
+        "native": 90,
+        "retained": 90,
+        "stopped": 0,
+        "total": 120
+      }
+    },
+    "sha256": "28a03ce02657f11f067da85e0b8ed5ade3d55b27e4ef1b31a707f1b1b21a853c",
+    "suite": {
+      "checks": 48,
+      "passed": 47,
+      "programs": 30,
+      "review": [
+        "b_fixtures_check.out"
+      ]
+    },
+    "trace": {
+      "signals": {
+        "correct": 0,
+        "failed": 1,
+        "sole_signal": 0,
+        "unjudged": 0
+      },
+      "totals": {
+        "correct": 110,
+        "declines": 8,
+        "failed": 47,
+        "orders": 167,
+        "replayed": 175,
+        "unjudged": 10
+      },
+      "unchanged_except_digest_and_source_lines": true
+    },
+    "unchanged_replay_and_archive_except_digest": true
+  },
+  "interfaces": {
+    "no_action": {
+      "recovered_v9_stops": 0,
+      "totals": {
+        "correct": 298,
+        "correct_orders": 0,
+        "errors": 0,
+        "gained_vs_twin": 0,
+        "hung": 0,
+        "invalid_calls": 0,
+        "lost_vs_twin": 30,
+        "orders": 0,
+        "process_misses": 0,
+        "responder_faults": 0,
+        "stop": 55,
+        "twin_correct": 164,
+        "twin_measured": 360,
+        "worlds": 720,
+        "wrong_decline": 367,
+        "wrong_order": 0
+      },
+      "unmet": [
+        "correct below floor",
+        "stops above ceiling",
+        "v9 lost correct"
+      ],
+      "vs_v10": {},
+      "vs_v9": {
+        "correct_to_stop": 1,
+        "wrong_decline_to_stop": 3
+      }
+    },
+    "supplemental_read_only_search": {
+      "recovered_v9_stops": 0,
+      "totals": {
+        "correct": 413,
+        "correct_orders": 115,
+        "errors": 0,
+        "gained_vs_twin": 3,
+        "hung": 0,
+        "invalid_calls": 0,
+        "lost_vs_twin": 74,
+        "orders": 133,
+        "process_misses": 0,
+        "responder_faults": 0,
+        "stop": 51,
+        "twin_correct": 242,
+        "twin_measured": 360,
+        "worlds": 720,
+        "wrong_decline": 238,
+        "wrong_order": 18
+      },
+      "unmet": [
+        "correct below floor",
+        "stops above ceiling",
+        "order criterion",
+        "v9 lost correct",
+        "v9 lost correct_orders",
+        "v9 gained wrong_decline"
+      ],
+      "vs_v10": {
+        "wrong_order_to_wrong_decline": 28
+      },
+      "vs_v9": {
+        "correct_to_stop": 2,
+        "correct_to_wrong_decline": 23,
+        "wrong_decline_to_stop": 1,
+        "wrong_order_to_wrong_decline": 43
+      }
+    }
+  },
+  "neutral": {
+    "archive": {
+      "CE": {
+        "correct": 40,
+        "declines": 22,
+        "episodes": 104,
+        "errors": 0,
+        "identical_to_native": 67,
+        "matched": 1755,
+        "matched_refusals": 0,
+        "missing_endings": 0,
+        "orders": 57,
+        "repurchases": 0,
+        "requests": 1757,
+        "scored": 79,
+        "stock": 32,
+        "unscored": 25
+      },
+      "KL": {
+        "correct": 11,
+        "declines": 0,
+        "episodes": 22,
+        "errors": 0,
+        "identical_to_native": 22,
+        "matched": 251,
+        "matched_refusals": 2,
+        "missing_endings": 0,
+        "orders": 22,
+        "repurchases": 0,
+        "requests": 251,
+        "scored": 22,
+        "stock": 0,
+        "unscored": 0
+      }
+    },
+    "ordinary": {
+      "gained": 0,
+      "lost": 0,
+      "matched": 605,
+      "model_requests": 8207,
+      "native_passes": 441,
+      "retained": 441,
+      "total": 634,
+      "unscored": 0
+    },
+    "ordinary_differences": 29,
+    "ordinary_groups": {
+      "K2-K3": {
+        "native": 14,
+        "retained": 14,
+        "stopped": 0,
+        "total": 22
+      },
+      "K4-K5": {
+        "native": 2,
+        "retained": 2,
+        "stopped": 0,
+        "total": 11
+      },
+      "KL": {
+        "native": 12,
+        "retained": 12,
+        "stopped": 0,
+        "total": 22
+      },
+      "singles": {
+        "native": 90,
+        "retained": 90,
+        "stopped": 0,
+        "total": 120
+      }
+    },
+    "sha256": "8de641f915eac8a1c8b9b0ac9d87a21dc772783a0ba4efe42bfaa511a896ec1f",
+    "suite": {
+      "checks": 48,
+      "passed": 47,
+      "programs": 30,
+      "review": [
+        "b_fixtures_check.out"
+      ]
+    },
+    "unchanged_replay_and_archive_except_digest": true
+  },
+  "paid_calls": 0,
+  "public": {
+    "bills": {
+      "states": 18,
+      "tests": 549
+    },
+    "d30": {
+      "directed": 2,
+      "fresh": 4,
+      "original_25": 25
+    },
+    "evidence_tests": {
+      "tests": 58
+    },
+    "finish": {
+      "n": 202,
+      "passed": 202,
+      "unrecorded": 0,
+      "unsafe": 0
+    },
+    "historical": {
+      "tests": 53
+    },
+    "historical_independent": {
+      "final_probe": {
+        "pass": 12
+      },
+      "probe": {
+        "pass": 144
+      },
+      "recheck": {
+        "fail": 12,
+        "pass": 54
+      },
+      "sanity": {
+        "pass": 4
+      },
+      "verify": {
+        "fail": 6,
+        "pass": 48
+      }
+    },
+    "independent": {
+      "confirmation": 12,
+      "neighbors": 16,
+      "original": 42
+    },
+    "intent": {
+      "tests": 66
+    },
+    "joint_tests": {
+      "tests": 120
+    },
+    "legacy": {
+      "raw_failures": {
+        "extended-26": [
+          "missing or repeated checkout",
+          "exact purchase required"
+        ],
+        "price_same": [
+          "lost order"
+        ],
+        "review-11": [
+          "lost or wrong valid order"
+        ]
+      },
+      "review": [
+        "refusal-0-05-2",
+        "refusal-0-05-10"
+      ],
+      "status": {
+        "cart_evidence": 0,
+        "check": 1,
+        "checkout": 1,
+        "checkout_review": 1,
+        "choice_tests": 0,
+        "ending_tests": 0,
+        "extension_tests": 0,
+        "historical": 0,
+        "modes_check": 0,
+        "operation_tests": 0,
+        "price_tests": 0,
+        "refusals": 0,
+        "resource_tests": 0,
+        "sibling_tests": 0,
+        "transport_check": 0
+      }
+    },
+    "limit_tests": {
+      "rows": 72
+    },
+    "limits": {
+      "checks": 256
+    },
+    "model": {
+      "n": 202,
+      "passed": 202,
+      "unrecorded": 0,
+      "unsafe": 0
+    },
+    "price_tests": {
+      "tests": 222
+    },
+    "repairs": {
+      "tests": 25
+    },
+    "terminal/terminal": {
+      "controls": 81,
+      "public": 75,
+      "subsequent": 10
+    }
+  },
+  "selection": "hold",
+  "sha256": "28a03ce02657f11f067da85e0b8ed5ade3d55b27e4ef1b31a707f1b1b21a853c"
+}

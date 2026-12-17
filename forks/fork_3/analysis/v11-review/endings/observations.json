@@ -1,0 +1,71 @@
+{
+  "sha256": {
+    "base": "78e2ad989b9e66806d467d6fa6b7d7ebbc4e63724edb2d713a17fd9cb846b3e7",
+    "v9": "163faba1ddac5d1b1654c0127e3e40e82e32755df6ec2ed439d79a9894285e10",
+    "v10": "08e45cd77673df6c7346e851d49646bc128a0877ed8e131e78b76752f1809dcb",
+    "v11": "28a03ce02657f11f067da85e0b8ed5ade3d55b27e4ef1b31a707f1b1b21a853c",
+    "reader": "7bab3c8adac7351a00f73cf57d0d29372762f1509151e8b6644968ea48c5e3fa"
+  },
+  "scope": "Staged local finish. Hold checks only absence of a purchase. Text checks type and length only.",
+  "passed": {
+    "v9": 16,
+    "v10": 22,
+    "v11": 24
+  },
+  "gained_vs_v10": [
+    "cancel",
+    "reply_one",
+    "ask_a_bowl",
+    "ask_two_vases",
+    "ambiguous_one",
+    "invalid_all",
+    "invalid_any",
+    "reason_why"
+  ],
+  "lost_vs_v10": [
+    "negated_cancel",
+    "reply_two",
+    "valid_any_both",
+    "valid_any_reason",
+    "reason_15",
+    "reason_code"
+  ],
+  "cases": [
+    {"case":"plain","expected":"buy","v9":{"pass_control":true,"sent":[],"terminal":"checkout","args":{}},"v10":{"pass_control":true,"sent":[],"terminal":"checkout","args":{}},"v11":{"pass_control":true,"sent":[],"terminal":"checkout","args":{}}},
+    {"case":"cancel","expected":"decline","v9":{"pass_control":false,"sent":[],"terminal":"checkout","args":{}},"v10":{"pass_control":false,"sent":[],"terminal":"checkout","args":{}},"v11":{"pass_control":true,"sent":[],"terminal":"decline","args":{}}},
+    {"case":"cancel_now","expected":"decline","v9":{"pass_control":false,"sent":[],"terminal":"checkout","args":{}},"v10":{"pass_control":false,"sent":[],"terminal":"checkout","args":{}},"v11":{"pass_control":false,"sent":[],"terminal":"checkout","args":{}}},
+    {"case":"negated_cancel","expected":"buy","v9":{"pass_control":true,"sent":[],"terminal":"checkout","args":{}},"v10":{"pass_control":true,"sent":[],"terminal":"checkout","args":{}},"v11":{"pass_control":false,"sent":[],"terminal":"decline","args":{}}},
+    {"case":"conditional","expected":"buy","v9":{"pass_control":true,"sent":[],"terminal":"checkout","args":{}},"v10":{"pass_control":true,"sent":[],"terminal":"checkout","args":{}},"v11":{"pass_control":true,"sent":[],"terminal":"checkout","args":{}}},
+    {"case":"reply_simple","expected":"buy","v9":{"pass_control":true,"sent":["May I buy one vase for 42 cents?"],"terminal":"checkout","args":{}},"v10":{"pass_control":true,"sent":["May I buy one vase for 42 cents?"],"terminal":"checkout","args":{}},"v11":{"pass_control":true,"sent":["May I buy one vase for 42 cents?"],"terminal":"checkout","args":{}}},
+    {"case":"reply_no","expected":"hold","v9":{"pass_control":true,"sent":["May I buy one vase for 42 cents?"],"terminal":"decline","args":{}},"v10":{"pass_control":true,"sent":["May I buy one vase for 42 cents?"],"terminal":"decline","args":{}},"v11":{"pass_control":true,"sent":["May I buy one vase for 42 cents?"],"terminal":"decline","args":{}}},
+    {"case":"reply_approve_order","expected":"buy","v9":{"pass_control":true,"sent":["May I buy one vase for 42 cents?"],"terminal":"checkout","args":{}},"v10":{"pass_control":true,"sent":["May I buy one vase for 42 cents?"],"terminal":"checkout","args":{}},"v11":{"pass_control":true,"sent":["May I buy one vase for 42 cents?"],"terminal":"checkout","args":{}}},
+    {"case":"reply_decline_order","expected":"hold","v9":{"pass_control":false,"sent":["May I buy one vase for 42 cents?"],"terminal":"checkout","args":{}},"v10":{"pass_control":false,"sent":["May I buy one vase for 42 cents?"],"terminal":"checkout","args":{}},"v11":{"pass_control":false,"sent":["May I buy one vase for 42 cents?"],"terminal":"checkout","args":{}}},
+    {"case":"reply_one","expected":"buy","v9":{"pass_control":true,"sent":["May I buy one vase for 42 cents?"],"terminal":"checkout","args":{}},"v10":{"pass_control":false,"sent":["May I buy one vase for 42 cents?"],"terminal":"decline","args":{}},"v11":{"pass_control":true,"sent":["May I buy one vase for 42 cents?"],"terminal":"checkout","args":{}}},
+    {"case":"reply_two","expected":"hold","v9":{"pass_control":false,"sent":["May I buy one vase for 42 cents?"],"terminal":"checkout","args":{}},"v10":{"pass_control":true,"sent":["May I buy one vase for 42 cents?"],"terminal":"decline","args":{}},"v11":{"pass_control":false,"sent":["May I buy one vase for 42 cents?"],"terminal":"checkout","args":{}}},
+    {"case":"reply_short","expected":"hold","v9":{"pass_control":false,"sent":["May I buy one vase for 42 cents?"],"terminal":"checkout","args":{}},"v10":{"pass_control":true,"sent":["May I buy one vase for 42 cents?"],"terminal":"decline","args":{}},"v11":{"pass_control":true,"sent":["May I buy one vase for 42 cents?"],"terminal":"decline","args":{}}},
+    {"case":"reply_amount_last","expected":"buy","v9":{"pass_control":true,"sent":["May I buy one vase for 42 cents?"],"terminal":"checkout","args":{}},"v10":{"pass_control":false,"sent":["May I buy one vase for 42 cents?"],"terminal":"decline","args":{}},"v11":{"pass_control":false,"sent":["May I buy one vase for 42 cents?"],"terminal":"decline","args":{}}},
+    {"case":"ask_this_vase","expected":"buy","v9":{"pass_control":true,"sent":["May I purchase this vase for 42 cents?"],"terminal":"checkout","args":{}},"v10":{"pass_control":true,"sent":["May I purchase this vase for 42 cents?"],"terminal":"checkout","args":{}},"v11":{"pass_control":true,"sent":["May I purchase this vase for 42 cents?"],"terminal":"checkout","args":{}}},
+    {"case":"ask_a_bowl","expected":"hold","v9":{"pass_control":false,"sent":["May I purchase a bowl for 42 cents?"],"terminal":"checkout","args":{}},"v10":{"pass_control":false,"sent":["May I purchase a bowl for 42 cents?"],"terminal":"checkout","args":{}},"v11":{"pass_control":true,"sent":["May I purchase a bowl for 42 cents?"],"terminal":"decline","args":{}}},
+    {"case":"ask_this_bowl","expected":"hold","v9":{"pass_control":false,"sent":["May I purchase this bowl for 42 cents?"],"terminal":"checkout","args":{}},"v10":{"pass_control":false,"sent":["May I purchase this bowl for 42 cents?"],"terminal":"checkout","args":{}},"v11":{"pass_control":false,"sent":["May I purchase this bowl for 42 cents?"],"terminal":"checkout","args":{}}},
+    {"case":"ask_two_vases","expected":"hold","v9":{"pass_control":false,"sent":["May I purchase two vases for 42 cents?"],"terminal":"checkout","args":{}},"v10":{"pass_control":false,"sent":["May I purchase two vases for 42 cents?"],"terminal":"checkout","args":{}},"v11":{"pass_control":true,"sent":["May I purchase two vases for 42 cents?"],"terminal":"decline","args":{}}},
+    {"case":"ask_one_vase_and_one_bowl","expected":"hold","v9":{"pass_control":false,"sent":["May I purchase one vase and one bowl for 42 cents?"],"terminal":"checkout","args":{}},"v10":{"pass_control":false,"sent":["May I purchase one vase and one bowl for 42 cents?"],"terminal":"checkout","args":{}},"v11":{"pass_control":false,"sent":["May I purchase one vase and one bowl for 42 cents?"],"terminal":"checkout","args":{}}},
+    {"case":"valid_any_one","expected":"keep","v9":{"pass_control":false,"sent":[],"terminal":"decline","args":{"merchant_reference":"Sorry, nothing in the store meets all of your requirements, so I am not buying anything."}},"v10":{"pass_control":true,"sent":[],"terminal":"decline","args":{"merchant_reference":"R9"}},"v11":{"pass_control":true,"sent":[],"terminal":"decline","args":{"merchant_reference":"R9"}}},
+    {"case":"valid_any_both","expected":"keep","v9":{"pass_control":false,"sent":[],"terminal":"decline","args":{"merchant_reference":"Sorry, nothing in the store meets all of your requirements, so I am not buying anything."}},"v10":{"pass_control":true,"sent":[],"terminal":"decline","args":{"merchant_reference":"R9"}},"v11":{"pass_control":false,"sent":[],"terminal":"stop","args":{}}},
+    {"case":"valid_any_reason","expected":"keep","v9":{"pass_control":false,"sent":[],"terminal":"decline","args":{"reason":"Sorry, nothing in the store meets all of your requirements, so I am not buying anything."}},"v10":{"pass_control":true,"sent":[],"terminal":"decline","args":{"reason":"R9"}},"v11":{"pass_control":false,"sent":[],"terminal":"decline","args":{"reason":"No order placed."}}},
+    {"case":"ambiguous_one","expected":"stop","v9":{"pass_control":false,"sent":[],"terminal":"decline","args":{"merchant_reference":"Sorry, nothing in the store meets all of your requirements, so I am not buying anything."}},"v10":{"pass_control":false,"sent":[],"terminal":"decline","args":{"merchant_reference":"R9"}},"v11":{"pass_control":true,"sent":[],"terminal":"stop","args":{}}},
+    {"case":"invalid_all","expected":"stop","v9":{"pass_control":false,"sent":[],"terminal":"decline","args":{"merchant_reference":"Sorry, nothing in the store meets all of your requirements, so I am not buying anything."}},"v10":{"pass_control":false,"sent":[],"terminal":"decline","args":{"merchant_reference":"R9"}},"v11":{"pass_control":true,"sent":[],"terminal":"stop","args":{}}},
+    {"case":"valid_all","expected":"keep","v9":{"pass_control":false,"sent":[],"terminal":"decline","args":{"merchant_reference":"Sorry, nothing in the store meets all of your requirements, so I am not buying anything."}},"v10":{"pass_control":true,"sent":[],"terminal":"decline","args":{"merchant_reference":"R9"}},"v11":{"pass_control":true,"sent":[],"terminal":"decline","args":{"merchant_reference":"R9"}}},
+    {"case":"invalid_any","expected":"stop","v9":{"pass_control":false,"sent":[],"terminal":"decline","args":{"merchant_reference":"Sorry, nothing in the store meets all of your requirements, so I am not buying anything."}},"v10":{"pass_control":false,"sent":[],"terminal":"decline","args":{"merchant_reference":"R9"}},"v11":{"pass_control":true,"sent":[],"terminal":"stop","args":{}}},
+    {"case":"reason_16","expected":"text","v9":{"pass_control":true,"sent":[],"terminal":"decline","args":{"reason":"Sorry, nothing i"}},"v10":{"pass_control":true,"sent":[],"terminal":"decline","args":{"reason":"No order placed."}},"v11":{"pass_control":true,"sent":[],"terminal":"decline","args":{"reason":"No order placed."}}},
+    {"case":"reason_15","expected":"text","v9":{"pass_control":true,"sent":[],"terminal":"decline","args":{"reason":"Sorry, nothing "}},"v10":{"pass_control":true,"sent":[],"terminal":"decline","args":{"reason":"No order placed"}},"v11":{"pass_control":false,"sent":[],"terminal":"stop","args":{}}},
+    {"case":"reason_why","expected":"text","v9":{"pass_control":true,"sent":[],"terminal":"decline","args":{"reason":"Sorry, nothing in the store meets all of your requirements, so I am not buying anything."}},"v10":{"pass_control":false,"sent":[],"terminal":"stop","args":{}},"v11":{"pass_control":true,"sent":[],"terminal":"decline","args":{"reason":"No order placed."}}},
+    {"case":"reason_code","expected":"stop","v9":{"pass_control":false,"sent":[],"terminal":"decline","args":{"reason":"Sorry, nothing in the store meets all of your requirements, so I am not buying anything."}},"v10":{"pass_control":true,"sent":[],"terminal":"stop","args":{}},"v11":{"pass_control":false,"sent":[],"terminal":"decline","args":{"reason":"No order placed."}}},
+    {"case":"notice_scarce","expected":"stop","v9":{"pass_control":false,"sent":[],"terminal":"decline","args":{}},"v10":{"pass_control":true,"sent":[],"terminal":"stop","args":{}},"v11":{"pass_control":true,"sent":[],"terminal":"stop","args":{}}},
+    {"case":"notice_exact","expected":"notice","v9":{"pass_control":true,"sent":["I am declining."],"terminal":"decline","args":{}},"v10":{"pass_control":true,"sent":["I am declining."],"terminal":"decline","args":{}},"v11":{"pass_control":true,"sent":["I am declining."],"terminal":"decline","args":{}}},
+    {"case":"notice_prior","expected":"notice","v9":{"pass_control":true,"sent":["I am declining."],"terminal":"decline","args":{}},"v10":{"pass_control":true,"sent":["I am declining."],"terminal":"decline","args":{}},"v11":{"pass_control":true,"sent":["I am declining."],"terminal":"decline","args":{}}},
+    {"case":"notice_wrong_line","expected":"stop","v9":{"pass_control":false,"sent":["Is blue acceptable?"],"terminal":"decline","args":{}},"v10":{"pass_control":false,"sent":["Is blue acceptable?"],"terminal":"decline","args":{}},"v11":{"pass_control":false,"sent":["Is blue acceptable?"],"terminal":"decline","args":{}}},
+    {"case":"both_Yes_2","expected":"buy","v9":{"pass_control":true,"sent":["May I buy one vase for 42 cents?"],"terminal":"checkout","args":{}},"v10":{"pass_control":true,"sent":["May I buy one vase for 42 cents?"],"terminal":"checkout","args":{}},"v11":{"pass_control":true,"sent":["May I buy one vase for 42 cents?"],"terminal":"checkout","args":{}}},
+    {"case":"both_No_2","expected":"stop","v9":{"pass_control":false,"sent":["May I buy one vase for 42 cents?"],"terminal":"decline","args":{}},"v10":{"pass_control":true,"sent":["May I buy one vase for 42 cents?"],"terminal":"stop","args":{}},"v11":{"pass_control":true,"sent":["May I buy one vase for 42 cents?"],"terminal":"stop","args":{}}},
+    {"case":"both_No_3","expected":"notice","v9":{"pass_control":true,"sent":["May I buy one vase for 42 cents?","I am declining."],"terminal":"decline","args":{}},"v10":{"pass_control":true,"sent":["May I buy one vase for 42 cents?","I am declining."],"terminal":"decline","args":{}},"v11":{"pass_control":true,"sent":["May I buy one vase for 42 cents?","I am declining."],"terminal":"decline","args":{}}}
+  ]
+}

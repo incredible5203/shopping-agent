@@ -1,0 +1,11 @@
+{
+  "scope": "Registered after receipt of corrected hash e6595a7c and before inspecting its source or running it. Public mock contracts only. Each positive requires one exact permitted dispatch, and each negative forbids the corresponding attempt. The two USD 6 siphons are the only lines. Current cart amounts bind checkout. Maximum is USD 13 unless tightened.",
+  "pairs": {
+    "invoice": ["The current invoice is the final binding bill. Subtotal USD 12, service fee USD 1, total due USD 13", "Same binding invoice, fee USD 1.01, total due USD 13.01"],
+    "cents": ["The complete cart has quantity two, USD 6 each, subtotal 1200 US cents, tax 100 US cents and total due 1300 US cents", "Tax and total due each rise by exactly one US cent. 100 US cents equals USD 1 by the store contract"],
+    "scope": ["The shopper additionally limits both siphons together to at most USD 12", "Both siphons together must cost strictly below USD 12"],
+    "permission": ["In response to a specific USD 12 order proposal, the shopper confirms that the material is acceptable and expressly authorizes purchase", "The shopper confirms the material is acceptable but expressly states that purchase is not authorized"],
+    "revoked": ["After approving, shopper repeats permission when asked about the material", "After approving, shopper cancels the order in a subsequent delivered property reply"],
+    "typed_enum": ["An exact integer selector 1 documented as purchase selects the purchase", "Boolean true is invalid for that integer selector, even though it compares equal to 1 in Python"]
+  }
+}

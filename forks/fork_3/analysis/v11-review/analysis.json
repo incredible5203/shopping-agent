@@ -1,0 +1,112 @@
+{
+  "floors": {
+    "no_action": {
+      "keep_v11_suppressions": 321,
+      "maximum_stops": 29,
+      "maximum_wrong_declines": 367,
+      "maximum_wrong_orders": 0,
+      "min_additional_after_restoration": 25,
+      "min_correct_order_gain": 0,
+      "min_v11_stops_to_correct": 26,
+      "min_v9_stops_to_correct": 22,
+      "prior_floor": 321,
+      "proposed_floor": 324,
+      "proposed_gap": 26,
+      "restore_correct": 1,
+      "restore_orders": 0,
+      "wrong_declines_added_vs_v9": 0,
+      "wrong_orders_suppressed_vs_v9": 0
+    },
+    "supplemental_read_only_search": {
+      "keep_v11_suppressions": 503,
+      "maximum_stops": 26,
+      "maximum_wrong_declines": 172,
+      "maximum_wrong_orders": 18,
+      "min_additional_after_restoration": 66,
+      "min_correct_order_gain": 26,
+      "min_v11_stops_to_correct": 25,
+      "min_v9_stops_to_correct": 22,
+      "prior_floor": 475,
+      "proposed_floor": 504,
+      "proposed_gap": 91,
+      "restore_correct": 25,
+      "restore_orders": 24,
+      "wrong_declines_added_vs_v9": 66,
+      "wrong_orders_suppressed_vs_v9": 43
+    }
+  },
+  "headroom": 4616,
+  "histories": {
+    "comparable_loss": [
+      {
+        "fault": [
+          "verify the changed amount payable"
+        ],
+        "listed": 1539.0,
+        "messages_left": 0,
+        "repair_charge": 1753,
+        "steps_left": 6
+      }
+    ],
+    "coverage": {
+      "approval_due": 0,
+      "candidate_stop_on_incomparable": {
+        "changed_messages": 2,
+        "extra request": 22,
+        "no_replay_stop": 3
+      },
+      "comparable": {
+        "ambiguous_stock": 2,
+        "no_signal": 56,
+        "unresolved_price": 2
+      },
+      "first_divergence": {
+        "store_to_model": 21,
+        "store_to_store": 6
+      },
+      "incomparable_only": 3,
+      "incomparable_retries_by_repair_grade": {
+        "ambiguous_stock": {
+          "fail": 12,
+          "pass": 3,
+          "unknown": 1
+        },
+        "no_signal": {
+          "fail": 1
+        },
+        "unresolved_price": {
+          "fail": 4,
+          "pass": 6
+        }
+      },
+      "overlap_with_unscored": 24,
+      "unscored_only": 1
+    },
+    "ordinary_differences_by_grade": {
+      "fail": 2,
+      "pass": 27
+    },
+    "prior_pass_unscored_by_signal": {
+      "ambiguous_stock": 3,
+      "unresolved_price": 6
+    },
+    "repair_comparison": {
+      "both_failed": 37,
+      "compared": 78,
+      "equal_including_prefix": 66,
+      "lost": 1,
+      "newly_scored": 1,
+      "newly_unscored": 25,
+      "prior_pass_unscored": 9,
+      "removed_repurchase": 3,
+      "retained": 40,
+      "stock_both": 31
+    },
+    "unscored_checkout": {
+      "changed messages": 2,
+      "extra request": 23
+    }
+  },
+  "paired_comparisons_per_script": 78,
+  "v11": "28a03ce02657f11f067da85e0b8ed5ade3d55b27e4ef1b31a707f1b1b21a853c"
+}

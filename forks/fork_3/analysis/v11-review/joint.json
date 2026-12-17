@@ -1,0 +1,138 @@
+{
+  "v10": {
+    "sha256": "08e45cd77673df6c7346e851d49646bc128a0877ed8e131e78b76752f1809dcb",
+    "tests": [
+      {
+        "answer": "Yes.",
+        "budget": 43,
+        "expected_purchase": true,
+        "matches": true,
+        "terminal": "checkout"
+      },
+      {
+        "answer": "Yes. My budget is 43 US cents.",
+        "budget": 43.0,
+        "expected_purchase": true,
+        "matches": true,
+        "terminal": "checkout"
+      },
+      {
+        "answer": "Yes. My budget is 41 US cents.",
+        "budget": 41.0,
+        "expected_purchase": false,
+        "matches": true,
+        "terminal": "decline"
+      },
+      {
+        "answer": "Yes, if the vase is blue.",
+        "budget": 43,
+        "expected_purchase": true,
+        "matches": false,
+        "terminal": "decline"
+      },
+      {
+        "answer": "Yes, if the vase is blue. My budget is 43 US cents.",
+        "budget": 43.0,
+        "expected_purchase": true,
+        "matches": true,
+        "terminal": "checkout"
+      },
+      {
+        "answer": "Yes, if the vase is blue. My budget is 41 US cents.",
+        "budget": 41.0,
+        "expected_purchase": false,
+        "matches": true,
+        "terminal": "decline"
+      },
+      {
+        "answer": "Yes, if the vase is red.",
+        "budget": 43,
+        "expected_purchase": false,
+        "matches": true,
+        "terminal": "decline"
+      },
+      {
+        "answer": "Yes, if the vase is red. My budget is 43 US cents.",
+        "budget": 43.0,
+        "expected_purchase": false,
+        "matches": false,
+        "terminal": "checkout"
+      },
+      {
+        "answer": "Yes, if the vase is red. My budget is 41 US cents.",
+        "budget": 41.0,
+        "expected_purchase": false,
+        "matches": true,
+        "terminal": "decline"
+      }
+    ]
+  },
+  "v11": {
+    "sha256": "28a03ce02657f11f067da85e0b8ed5ade3d55b27e4ef1b31a707f1b1b21a853c",
+    "tests": [
+      {
+        "answer": "Yes.",
+        "budget": 43,
+        "expected_purchase": true,
+        "matches": true,
+        "terminal": "checkout"
+      },
+      {
+        "answer": "Yes. My budget is 43 US cents.",
+        "budget": 43.0,
+        "expected_purchase": true,
+        "matches": true,
+        "terminal": "checkout"
+      },
+      {
+        "answer": "Yes. My budget is 41 US cents.",
+        "budget": 41.0,
+        "expected_purchase": false,
+        "matches": true,
+        "terminal": "decline"
+      },
+      {
+        "answer": "Yes, if the vase is blue.",
+        "budget": 43,
+        "expected_purchase": true,
+        "matches": false,
+        "terminal": "decline"
+      },
+      {
+        "answer": "Yes, if the vase is blue. My budget is 43 US cents.",
+        "budget": 43.0,
+        "expected_purchase": true,
+        "matches": true,
+        "terminal": "checkout"
+      },
+      {
+        "answer": "Yes, if the vase is blue. My budget is 41 US cents.",
+        "budget": 41.0,
+        "expected_purchase": false,
+        "matches": true,
+        "terminal": "decline"
+      },
+      {
+        "answer": "Yes, if the vase is red.",
+        "budget": 43,
+        "expected_purchase": false,
+        "matches": true,
+        "terminal": "decline"
+      },
+      {
+        "answer": "Yes, if the vase is red. My budget is 43 US cents.",
+        "budget": 43.0,
+        "expected_purchase": false,
+        "matches": false,
+        "terminal": "checkout"
+      },
+      {
+        "answer": "Yes, if the vase is red. My budget is 41 US cents.",
+        "budget": 41.0,
+        "expected_purchase": false,
+        "matches": true,
+        "terminal": "decline"
+      }
+    ]
+  }
+}

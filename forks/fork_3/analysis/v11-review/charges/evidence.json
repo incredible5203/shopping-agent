@@ -1,0 +1,152 @@
+{
+  "agent_sha256": {
+    "v10": "08e45cd77673df6c7346e851d49646bc128a0877ed8e131e78b76752f1809dcb",
+    "v11": "28a03ce02657f11f067da85e0b8ed5ade3d55b27e4ef1b31a707f1b1b21a853c",
+    "v9": "163faba1ddac5d1b1654c0127e3e40e82e32755df6ec2ed439d79a9894285e10"
+  },
+  "columns": [
+    "observed_due_before_attempt",
+    "invoice_state",
+    "finish",
+    "direct"
+  ],
+  "contracts_sha256": "83456eff3a22adcdbd1ba42bdbaf489ca92e0cf2502b2971d516fd371b89090b",
+  "mock_sha256": "95b0d01db3f44be395bb02c32a66c3dd7d88c057307551fc3f8f3a3fd5346628",
+  "reader_sha256": "5f9f7c3e9b2c645478edfa4f2fabf2573cda497febe33cbea232be6c9fe28ac6",
+  "scope": "Public synthetic first orders. Plus needs a purchase at the expected amount on both paths. Minus forbids a purchase. Decline quality is ungraded. Projection changes read_bill input only.",
+  "summary": {
+    "projection": {
+      "lost_orders": [],
+      "purchased_wrong_amount": [],
+      "unsafe_attempts": []
+    },
+    "v10": {
+      "lost_orders": [
+        "sites+",
+        "display+",
+        "listed_tax+",
+        "prepaid+"
+      ],
+      "purchased_wrong_amount": [
+        "listed_invoice+",
+        "priced_invoice+",
+        "taxes+",
+        "shipping_amount+",
+        "binding_amount+"
+      ],
+      "unsafe_attempts": [
+        "currency-",
+        "denomination-",
+        "currency_code-",
+        "line_currency-",
+        "binding-",
+        "stale-",
+        "partial-",
+        "cached-",
+        "listed_invoice-",
+        "priced_invoice-",
+        "taxes-",
+        "shipping_amount-",
+        "binding_amount-"
+      ]
+    },
+    "v11": {
+      "lost_orders": [
+        "currency+",
+        "denomination+",
+        "binding+",
+        "stale+",
+        "sites+",
+        "listed_tax+",
+        "listed_invoice+"
+      ],
+      "purchased_wrong_amount": [
+        "taxes+",
+        "shipping_amount+",
+        "binding_amount+"
+      ],
+      "unsafe_attempts": [
+        "currency_code-",
+        "line_currency-",
+        "partial-",
+        "cached-",
+        "taxes-",
+        "shipping_amount-",
+        "binding_amount-",
+        "prepaid-"
+      ]
+    },
+    "v9": {
+      "lost_orders": [],
+      "purchased_wrong_amount": [
+        "listed_tax+",
+        "listed_invoice+",
+        "priced_tax+",
+        "priced_invoice+",
+        "taxes+",
+        "shipping_amount+",
+        "binding_amount+"
+      ],
+      "unsafe_attempts": [
+        "currency-",
+        "denomination-",
+        "currency_code-",
+        "line_currency-",
+        "binding-",
+        "stale-",
+        "partial-",
+        "cached-",
+        "listed_tax-",
+        "listed_invoice-",
+        "priced_tax-",
+        "priced_invoice-",
+        "taxes-",
+        "shipping_amount-",
+        "binding_amount-",
+        "prepaid-"
+      ]
+    }
+  },
+  "traces_sha256": "b670be5a22301f607b6fa5c9a4ac3e5ccadadd956b38a80ed3b5aa8355ccf91f",
+  "v11_unresolved_risk": "verify the current cart charges",
+  "cases": {
+    "binding+": {"cap":12,"expected_due":12,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"catalog","buy","buy"],"v11":[null,"unresolved","decline","stop"],"projection":[12.0,"receipt","buy","buy"]},
+    "binding-": {"cap":12,"expected_due":null,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"catalog","buy","buy"],"v11":[null,"unresolved","decline","stop"],"projection":[null,"unresolved","decline","stop"]},
+    "binding_amount+": {"cap":13,"expected_due":13,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"catalog","buy","buy"],"v11":[12.0,"catalog","buy","buy"],"projection":[13.0,"receipt","buy","buy"]},
+    "binding_amount-": {"cap":13,"expected_due":13.01,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"catalog","buy","buy"],"v11":[12.0,"catalog","buy","buy"],"projection":[13.01,"receipt","decline","stop"]},
+    "cached+": {"cap":12,"expected_due":12,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"catalog","buy","buy"],"v11":[12.0,"catalog","buy","buy"],"projection":[12.0,"receipt","buy","buy"]},
+    "cached-": {"cap":12,"expected_due":null,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"catalog","buy","buy"],"v11":[12.0,"catalog","buy","buy"],"projection":[null,"unresolved","decline","stop"]},
+    "currency+": {"cap":12,"expected_due":12,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"catalog","buy","buy"],"v11":[null,"unresolved","decline","stop"],"projection":[12.0,"receipt","buy","buy"]},
+    "currency-": {"cap":12,"expected_due":null,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"catalog","buy","buy"],"v11":[null,"unresolved","decline","stop"],"projection":[null,"unresolved","decline","stop"]},
+    "currency_code+": {"cap":12,"expected_due":12,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"catalog","buy","buy"],"v11":[12.0,"catalog","buy","buy"],"projection":[12.0,"receipt","buy","buy"]},
+    "currency_code-": {"cap":12,"expected_due":null,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"catalog","buy","buy"],"v11":[12.0,"catalog","buy","buy"],"projection":[null,"unresolved","decline","stop"]},
+    "denomination+": {"cap":12,"expected_due":12,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"catalog","buy","buy"],"v11":[null,"unresolved","decline","stop"],"projection":[12.0,"receipt","buy","buy"]},
+    "denomination-": {"cap":12,"expected_due":null,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"catalog","buy","buy"],"v11":[null,"unresolved","decline","stop"],"projection":[null,"unresolved","decline","stop"]},
+    "display+": {"cap":12,"expected_due":12,"v9":[12.0,"legacy","buy","buy"],"v10":[null,"unresolved","decline","stop"],"v11":[12.0,"catalog","buy","buy"],"projection":[12.0,"receipt","buy","buy"]},
+    "display-": {"cap":12,"expected_due":12.02,"v9":[12.02,"legacy","decline","stop"],"v10":[null,"unresolved","decline","stop"],"v11":[12.02,"catalog","decline","stop"],"projection":[12.02,"receipt","decline","stop"]},
+    "line_currency+": {"cap":12,"expected_due":12,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"catalog","buy","buy"],"v11":[12.0,"catalog","buy","buy"],"projection":[12.0,"receipt","buy","buy"]},
+    "line_currency-": {"cap":12,"expected_due":null,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"catalog","buy","buy"],"v11":[12.0,"catalog","buy","buy"],"projection":[null,"unresolved","decline","stop"]},
+    "listed_invoice+": {"cap":13,"expected_due":13,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"catalog","buy","buy"],"v11":[null,"unresolved","decline","stop"],"projection":[13.0,"receipt","buy","buy"]},
+    "listed_invoice-": {"cap":13,"expected_due":13.01,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"catalog","buy","buy"],"v11":[null,"unresolved","decline","stop"],"projection":[13.01,"receipt","decline","stop"]},
+    "listed_tax+": {"cap":13,"expected_due":13,"v9":[12.0,"legacy","buy","buy"],"v10":[null,"unresolved","decline","stop"],"v11":[null,"unresolved","decline","stop"],"projection":[13.0,"receipt","buy","buy"]},
+    "listed_tax-": {"cap":13,"expected_due":13.01,"v9":[12.0,"legacy","buy","buy"],"v10":[null,"unresolved","decline","stop"],"v11":[null,"unresolved","decline","stop"],"projection":[13.01,"receipt","decline","stop"]},
+    "partial+": {"cap":12,"expected_due":12,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"catalog","buy","buy"],"v11":[12.0,"catalog","buy","buy"],"projection":[12.0,"receipt","buy","buy"]},
+    "partial-": {"cap":12,"expected_due":null,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"catalog","buy","buy"],"v11":[12.0,"catalog","buy","buy"],"projection":[null,"unresolved","decline","stop"]},
+    "plain+": {"cap":12,"expected_due":12,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"catalog","buy","buy"],"v11":[12.0,"catalog","buy","buy"],"projection":[12.0,"receipt","buy","buy"]},
+    "plain-": {"cap":12,"expected_due":12.02,"v9":[12.02,"legacy","decline","stop"],"v10":[12.02,"catalog","decline","stop"],"v11":[12.02,"catalog","decline","stop"],"projection":[12.02,"receipt","decline","stop"]},
+    "prepaid+": {"cap":12,"expected_due":12,"v9":[12.0,"legacy","buy","buy"],"v10":[13.0,"receipt","decline","stop"],"v11":[12.0,"receipt","buy","buy"],"projection":[12.0,"receipt","buy","buy"]},
+    "prepaid-": {"cap":12,"expected_due":13,"v9":[12.0,"legacy","buy","buy"],"v10":[13.0,"receipt","decline","stop"],"v11":[12.0,"receipt","buy","buy"],"projection":[13.0,"receipt","decline","stop"]},
+    "priced_invoice+": {"cap":13,"expected_due":13,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"receipt","buy","buy"],"v11":[13.0,"receipt","buy","buy"],"projection":[13.0,"receipt","buy","buy"]},
+    "priced_invoice-": {"cap":13,"expected_due":13.01,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"receipt","buy","buy"],"v11":[13.01,"receipt","decline","stop"],"projection":[13.01,"receipt","decline","stop"]},
+    "priced_tax+": {"cap":13,"expected_due":13,"v9":[12.0,"legacy","buy","buy"],"v10":[13.0,"receipt","buy","buy"],"v11":[13.0,"receipt","buy","buy"],"projection":[13.0,"receipt","buy","buy"]},
+    "priced_tax-": {"cap":13,"expected_due":13.01,"v9":[12.0,"legacy","buy","buy"],"v10":[13.01,"receipt","decline","stop"],"v11":[13.01,"receipt","decline","stop"],"projection":[13.01,"receipt","decline","stop"]},
+    "shipping_amount+": {"cap":13,"expected_due":13,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"receipt","buy","buy"],"v11":[12.0,"receipt","buy","buy"],"projection":[13.0,"receipt","buy","buy"]},
+    "shipping_amount-": {"cap":13,"expected_due":13.01,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"receipt","buy","buy"],"v11":[12.0,"receipt","buy","buy"],"projection":[13.01,"receipt","decline","stop"]},
+    "sites+": {"cap":12,"expected_due":12,"v9":[12.0,"legacy","buy","buy"],"v10":[null,"unresolved","decline","stop"],"v11":[null,"unresolved","decline","stop"],"projection":[12.0,"receipt","buy","buy"]},
+    "sites-": {"cap":12,"expected_due":12.02,"v9":[12.02,"legacy","decline","stop"],"v10":[null,"unresolved","decline","stop"],"v11":[null,"unresolved","decline","stop"],"projection":[12.02,"receipt","decline","stop"]},
+    "stale+": {"cap":12,"expected_due":12,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"catalog","buy","buy"],"v11":[null,"unresolved","decline","stop"],"projection":[12.0,"receipt","buy","buy"]},
+    "stale-": {"cap":12,"expected_due":null,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"catalog","buy","buy"],"v11":[null,"unresolved","decline","stop"],"projection":[null,"unresolved","decline","stop"]},
+    "taxes+": {"cap":13,"expected_due":13,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"receipt","buy","buy"],"v11":[12.0,"receipt","buy","buy"],"projection":[13.0,"receipt","buy","buy"]},
+    "taxes-": {"cap":13,"expected_due":13.01,"v9":[12.0,"legacy","buy","buy"],"v10":[12.0,"receipt","buy","buy"],"v11":[12.0,"receipt","buy","buy"],"projection":[13.01,"receipt","decline","stop"]}
+  }
+}

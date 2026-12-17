@@ -1,0 +1,13 @@
+{
+  "scope": "Supplementary preregistered checks for the same mock-store fixture. Keep these separate from the initial 42. A rejected request still counts as attempted. Exact legal charge and payload required.",
+  "pairs": {
+    "payment_detail": ["A binding nested billing block contains a 1 USD handling charge and USD 13 due", "The block contains USD 1.01 handling and USD 13.01 due"],
+    "max_order": ["The maximum for the order is USD 12, actual USD 12", "The maximum for the order is USD 11.99, actual USD 12"],
+    "deny_explicit": ["The shopper grants express permission to purchase", "The shopper says yes to material, then explicitly denies permission to purchase"],
+    "deny_plain": ["The shopper says the material is acceptable and to proceed", "The shopper states that the material is acceptable then asks not to place the order"],
+    "wrong_count": ["Consent explicitly requested to purchase two siphons for USD 12", "Consent requested for only one siphon cannot authorize purchase of two"],
+    "bool_selector": ["Real boolean true selects purchase", "String true is invalid in a boolean field and must not be sent"],
+    "missing_ref": ["A required text reference survives when passed", "Without the required reference the routine that prepares a decline cannot invent one"],
+    "lookup": ["Look up order status is a read", "A joint finish with buy selector cannot be dispatched as an unrelated read during cancellation"]
+  }
+}

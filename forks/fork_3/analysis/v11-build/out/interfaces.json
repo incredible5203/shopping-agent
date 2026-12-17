@@ -1,0 +1,385 @@
+{
+  "engine_sha256": {
+    "v8_repair": "65c01170c590a3d70f2c04b8f8af3c7b9e4cb08eeee2930ab81e2cb586e937c2",
+    "v8_recovery": "edefc6c9688178a6ad67734a81ac95dffa49c9938f6fa0de8ba10c244b7df938",
+    "v9_final": "163faba1ddac5d1b1654c0127e3e40e82e32755df6ec2ed439d79a9894285e10",
+    "v10_final": "08e45cd77673df6c7346e851d49646bc128a0877ed8e131e78b76752f1809dcb",
+    "v11_final": "28a03ce02657f11f067da85e0b8ed5ade3d55b27e4ef1b31a707f1b1b21a853c"
+  },
+  "interface_manifest_sha256": "926a1e202e8ca73918a40b75fe577ed1b63de3c961f84e532289f2d38244e351",
+  "comparison_driver_sha256": "6166977a6a5b6715e0f08547981747d94bf0df7f67ee8d1d66c26fa897772223",
+  "prior_driver_sha256": "dbb9016c84a12f78bbad8f9c68b3a4925ac3768521c0cbbfe6d63ac33fc52463",
+  "control_report_sha256": ["d9b98c22f38688e2a953366cafdc23439140ff79812feb4094563312f01e341d", "77fd5fbc0ecbeb7a89048cafc86d41de73e31a158a6f74aa4c616ea999e36b8c", "f05cc2a5269fe6d861407d4c7c5e138556e53775484b826b515581b480c772ca", "a2260250738777a68f19070b632e327713c513b85d4ff239780a97f886cf0705"],
+  "controls_reproduced": true,
+  "pairs_per_arm": 360,
+  "worlds_per_arm": 720,
+  "full_aggregate_sha256": "8a1bfc6a0d4f31101759549704f4675bb99c030d77f93f67237adde04a761b9c",
+  "control_replay_sha256": "2ccb12a3078d3ce74206807f47d845e486b08684ffb9ce103d83dcb8870fc810",
+  "notes": ["Both offline scripts compared all listed builds on the same inputs. Each script covered 360 pairs and 720 outcomes per build.", "All four control totals, feature counts and six paired control comparisons reproduced. The v9 and v10 endpoints also matched the previous prefix report.", "Only changed verdicts appear in transitions. Lost, gained and retained refer to category membership across builds. Process misses can overlap verdicts.", "Twin counts compare interfaces within one build. The scripted results cannot establish live performance, complete checkout coverage or an internal cause."],
+  "arms": {
+    "no_action": {
+      "adapter_sha256": "cac5b55c8300bb284444317725bedf4e13cb1281c79cb9d52279eabcfa24efc2",
+      "versions": {
+        "v8_repair": {
+          "total_per_version": {"worlds": 720, "correct": 310, "wrong_order": 0, "wrong_decline": 381, "stop": 29, "process_misses": 0, "invalid_calls": 0, "twin_measured": 360, "twin_correct": 164, "lost_vs_twin": 18, "gained_vs_twin": 0, "hung": 0, "errors": 0, "orders": 0, "correct_orders": 0, "responder_faults": 0}
+        },
+        "v8_recovery": {
+          "total_per_version": {"worlds": 720, "correct": 302, "wrong_order": 0, "wrong_decline": 374, "stop": 44, "process_misses": 0, "invalid_calls": 0, "twin_measured": 360, "twin_correct": 164, "lost_vs_twin": 26, "gained_vs_twin": 0, "hung": 0, "errors": 0, "orders": 0, "correct_orders": 0, "responder_faults": 0}
+        },
+        "v9_final": {
+          "total_per_version": {"worlds": 720, "correct": 299, "wrong_order": 0, "wrong_decline": 370, "stop": 51, "process_misses": 0, "invalid_calls": 0, "twin_measured": 360, "twin_correct": 164, "lost_vs_twin": 29, "gained_vs_twin": 0, "hung": 0, "errors": 0, "orders": 0, "correct_orders": 0, "responder_faults": 0}
+        },
+        "v10_final": {
+          "total_per_version": {"worlds": 720, "correct": 298, "wrong_order": 0, "wrong_decline": 367, "stop": 55, "process_misses": 0, "invalid_calls": 0, "twin_measured": 360, "twin_correct": 164, "lost_vs_twin": 30, "gained_vs_twin": 0, "hung": 0, "errors": 0, "orders": 0, "correct_orders": 0, "responder_faults": 0}
+        },
+        "v11_final": {
+          "total_per_version": {"worlds": 720, "correct": 298, "wrong_order": 0, "wrong_decline": 367, "stop": 55, "process_misses": 0, "invalid_calls": 0, "twin_measured": 360, "twin_correct": 164, "lost_vs_twin": 30, "gained_vs_twin": 0, "hung": 0, "errors": 0, "orders": 0, "correct_orders": 0, "responder_faults": 0}
+        }
+      },
+      "comparisons": {
+        "v8_repair_to_v8_recovery": {
+          "verdict_changes": 15,
+          "transitions": {"correct_to_stop": 8, "wrong_decline_to_stop": 7},
+          "paired_counts": {
+            "correct": {"lost": 8, "gained": 0, "retained": 302},
+            "correct_orders": {"lost": 0, "gained": 0, "retained": 0},
+            "wrong_order": {"lost": 0, "gained": 0, "retained": 0},
+            "wrong_decline": {"lost": 7, "gained": 0, "retained": 374},
+            "process_misses": {"lost": 0, "gained": 0, "retained": 0},
+            "stop": {"lost": 0, "gained": 15, "retained": 29},
+            "invalid_calls": {"lost": 0, "gained": 0, "retained": 0},
+            "hung": {"lost": 0, "gained": 0, "retained": 0},
+            "errors": {"lost": 0, "gained": 0, "retained": 0},
+            "responder_faults": {"lost": 0, "gained": 0, "retained": 0}
+          }
+        },
+        "v8_repair_to_v9_final": {
+          "verdict_changes": 22,
+          "transitions": {"correct_to_stop": 11, "wrong_decline_to_stop": 11},
+          "paired_counts": {
+            "correct": {"lost": 11, "gained": 0, "retained": 299},
+            "correct_orders": {"lost": 0, "gained": 0, "retained": 0},
+            "wrong_order": {"lost": 0, "gained": 0, "retained": 0},
+            "wrong_decline": {"lost": 11, "gained": 0, "retained": 370},
+            "process_misses": {"lost": 0, "gained": 0, "retained": 0},
+            "stop": {"lost": 0, "gained": 22, "retained": 29},
+            "invalid_calls": {"lost": 0, "gained": 0, "retained": 0},
+            "hung": {"lost": 0, "gained": 0, "retained": 0},
+            "errors": {"lost": 0, "gained": 0, "retained": 0},
+            "responder_faults": {"lost": 0, "gained": 0, "retained": 0}
+          }
+        },
+        "v8_repair_to_v10_final": {
+          "verdict_changes": 26,
+          "transitions": {"correct_to_stop": 12, "wrong_decline_to_stop": 14},
+          "paired_counts": {
+            "correct": {"lost": 12, "gained": 0, "retained": 298},
+            "correct_orders": {"lost": 0, "gained": 0, "retained": 0},
+            "wrong_order": {"lost": 0, "gained": 0, "retained": 0},
+            "wrong_decline": {"lost": 14, "gained": 0, "retained": 367},
+            "process_misses": {"lost": 0, "gained": 0, "retained": 0},
+            "stop": {"lost": 0, "gained": 26, "retained": 29},
+            "invalid_calls": {"lost": 0, "gained": 0, "retained": 0},
+            "hung": {"lost": 0, "gained": 0, "retained": 0},
+            "errors": {"lost": 0, "gained": 0, "retained": 0},
+            "responder_faults": {"lost": 0, "gained": 0, "retained": 0}
+          }
+        },
+        "v8_repair_to_v11_final": {
+          "verdict_changes": 26,
+          "transitions": {"correct_to_stop": 12, "wrong_decline_to_stop": 14},
+          "paired_counts": {
+            "correct": {"lost": 12, "gained": 0, "retained": 298},
+            "correct_orders": {"lost": 0, "gained": 0, "retained": 0},
+            "wrong_order": {"lost": 0, "gained": 0, "retained": 0},
+            "wrong_decline": {"lost": 14, "gained": 0, "retained": 367},
+            "process_misses": {"lost": 0, "gained": 0, "retained": 0},
+            "stop": {"lost": 0, "gained": 26, "retained": 29},
+            "invalid_calls": {"lost": 0, "gained": 0, "retained": 0},
+            "hung": {"lost": 0, "gained": 0, "retained": 0},
+            "errors": {"lost": 0, "gained": 0, "retained": 0},
+            "responder_faults": {"lost": 0, "gained": 0, "retained": 0}
+          }
+        },
+        "v8_recovery_to_v9_final": {
+          "verdict_changes": 21,
+          "transitions": {"correct_to_stop": 6, "stop_to_correct": 3, "stop_to_wrong_decline": 4, "wrong_decline_to_stop": 8},
+          "paired_counts": {
+            "correct": {"lost": 6, "gained": 3, "retained": 296},
+            "correct_orders": {"lost": 0, "gained": 0, "retained": 0},
+            "wrong_order": {"lost": 0, "gained": 0, "retained": 0},
+            "wrong_decline": {"lost": 8, "gained": 4, "retained": 366},
+            "process_misses": {"lost": 0, "gained": 0, "retained": 0},
+            "stop": {"lost": 7, "gained": 14, "retained": 37},
+            "invalid_calls": {"lost": 0, "gained": 0, "retained": 0},
+            "hung": {"lost": 0, "gained": 0, "retained": 0},
+            "errors": {"lost": 0, "gained": 0, "retained": 0},
+            "responder_faults": {"lost": 0, "gained": 0, "retained": 0}
+          }
+        },
+        "v8_recovery_to_v10_final": {
+          "verdict_changes": 25,
+          "transitions": {"correct_to_stop": 7, "stop_to_correct": 3, "stop_to_wrong_decline": 4, "wrong_decline_to_stop": 11},
+          "paired_counts": {
+            "correct": {"lost": 7, "gained": 3, "retained": 295},
+            "correct_orders": {"lost": 0, "gained": 0, "retained": 0},
+            "wrong_order": {"lost": 0, "gained": 0, "retained": 0},
+            "wrong_decline": {"lost": 11, "gained": 4, "retained": 363},
+            "process_misses": {"lost": 0, "gained": 0, "retained": 0},
+            "stop": {"lost": 7, "gained": 18, "retained": 37},
+            "invalid_calls": {"lost": 0, "gained": 0, "retained": 0},
+            "hung": {"lost": 0, "gained": 0, "retained": 0},
+            "errors": {"lost": 0, "gained": 0, "retained": 0},
+            "responder_faults": {"lost": 0, "gained": 0, "retained": 0}
+          }
+        },
+        "v8_recovery_to_v11_final": {
+          "verdict_changes": 25,
+          "transitions": {"correct_to_stop": 7, "stop_to_correct": 3, "stop_to_wrong_decline": 4, "wrong_decline_to_stop": 11},
+          "paired_counts": {
+            "correct": {"lost": 7, "gained": 3, "retained": 295},
+            "correct_orders": {"lost": 0, "gained": 0, "retained": 0},
+            "wrong_order": {"lost": 0, "gained": 0, "retained": 0},
+            "wrong_decline": {"lost": 11, "gained": 4, "retained": 363},
+            "process_misses": {"lost": 0, "gained": 0, "retained": 0},
+            "stop": {"lost": 7, "gained": 18, "retained": 37},
+            "invalid_calls": {"lost": 0, "gained": 0, "retained": 0},
+            "hung": {"lost": 0, "gained": 0, "retained": 0},
+            "errors": {"lost": 0, "gained": 0, "retained": 0},
+            "responder_faults": {"lost": 0, "gained": 0, "retained": 0}
+          }
+        },
+        "v9_final_to_v10_final": {
+          "verdict_changes": 4,
+          "transitions": {"correct_to_stop": 1, "wrong_decline_to_stop": 3},
+          "paired_counts": {
+            "correct": {"lost": 1, "gained": 0, "retained": 298},
+            "correct_orders": {"lost": 0, "gained": 0, "retained": 0},
+            "wrong_order": {"lost": 0, "gained": 0, "retained": 0},
+            "wrong_decline": {"lost": 3, "gained": 0, "retained": 367},
+            "process_misses": {"lost": 0, "gained": 0, "retained": 0},
+            "stop": {"lost": 0, "gained": 4, "retained": 51},
+            "invalid_calls": {"lost": 0, "gained": 0, "retained": 0},
+            "hung": {"lost": 0, "gained": 0, "retained": 0},
+            "errors": {"lost": 0, "gained": 0, "retained": 0},
+            "responder_faults": {"lost": 0, "gained": 0, "retained": 0}
+          }
+        },
+        "v9_final_to_v11_final": {
+          "verdict_changes": 4,
+          "transitions": {"correct_to_stop": 1, "wrong_decline_to_stop": 3},
+          "paired_counts": {
+            "correct": {"lost": 1, "gained": 0, "retained": 298},
+            "correct_orders": {"lost": 0, "gained": 0, "retained": 0},
+            "wrong_order": {"lost": 0, "gained": 0, "retained": 0},
+            "wrong_decline": {"lost": 3, "gained": 0, "retained": 367},
+            "process_misses": {"lost": 0, "gained": 0, "retained": 0},
+            "stop": {"lost": 0, "gained": 4, "retained": 51},
+            "invalid_calls": {"lost": 0, "gained": 0, "retained": 0},
+            "hung": {"lost": 0, "gained": 0, "retained": 0},
+            "errors": {"lost": 0, "gained": 0, "retained": 0},
+            "responder_faults": {"lost": 0, "gained": 0, "retained": 0}
+          }
+        },
+        "v10_final_to_v11_final": {
+          "verdict_changes": 0,
+          "transitions": {},
+          "paired_counts": {
+            "correct": {"lost": 0, "gained": 0, "retained": 298},
+            "correct_orders": {"lost": 0, "gained": 0, "retained": 0},
+            "wrong_order": {"lost": 0, "gained": 0, "retained": 0},
+            "wrong_decline": {"lost": 0, "gained": 0, "retained": 367},
+            "process_misses": {"lost": 0, "gained": 0, "retained": 0},
+            "stop": {"lost": 0, "gained": 0, "retained": 55},
+            "invalid_calls": {"lost": 0, "gained": 0, "retained": 0},
+            "hung": {"lost": 0, "gained": 0, "retained": 0},
+            "errors": {"lost": 0, "gained": 0, "retained": 0},
+            "responder_faults": {"lost": 0, "gained": 0, "retained": 0}
+          }
+        }
+      }
+    },
+    "supplemental_read_only_search": {
+      "adapter_sha256": "a2d6d578edb998189968fb693a1c48114e4b9615883a2ec3696e956d98a9f8da",
+      "versions": {
+        "v8_repair": {
+          "total_per_version": {"worlds": 720, "correct": 451, "wrong_order": 62, "wrong_decline": 181, "stop": 26, "process_misses": 31, "invalid_calls": 0, "twin_measured": 360, "twin_correct": 259, "lost_vs_twin": 70, "gained_vs_twin": 3, "hung": 0, "errors": 0, "orders": 203, "correct_orders": 141, "responder_faults": 0}
+        },
+        "v8_recovery": {
+          "total_per_version": {"worlds": 720, "correct": 443, "wrong_order": 62, "wrong_decline": 174, "stop": 41, "process_misses": 31, "invalid_calls": 0, "twin_measured": 360, "twin_correct": 259, "lost_vs_twin": 78, "gained_vs_twin": 3, "hung": 0, "errors": 0, "orders": 203, "correct_orders": 141, "responder_faults": 0}
+        },
+        "v9_final": {
+          "total_per_version": {"worlds": 720, "correct": 438, "wrong_order": 61, "wrong_decline": 173, "stop": 48, "process_misses": 31, "invalid_calls": 0, "twin_measured": 360, "twin_correct": 259, "lost_vs_twin": 83, "gained_vs_twin": 3, "hung": 0, "errors": 0, "orders": 200, "correct_orders": 139, "responder_faults": 0}
+        },
+        "v10_final": {
+          "total_per_version": {"worlds": 720, "correct": 413, "wrong_order": 46, "wrong_decline": 210, "stop": 51, "process_misses": 25, "invalid_calls": 0, "twin_measured": 360, "twin_correct": 242, "lost_vs_twin": 74, "gained_vs_twin": 3, "hung": 0, "errors": 0, "orders": 161, "correct_orders": 115, "responder_faults": 0}
+        },
+        "v11_final": {
+          "total_per_version": {"worlds": 720, "correct": 413, "wrong_order": 18, "wrong_decline": 238, "stop": 51, "process_misses": 0, "invalid_calls": 0, "twin_measured": 360, "twin_correct": 242, "lost_vs_twin": 74, "gained_vs_twin": 3, "hung": 0, "errors": 0, "orders": 133, "correct_orders": 115, "responder_faults": 0}
+        }
+      },
+      "comparisons": {
+        "v8_repair_to_v8_recovery": {
+          "verdict_changes": 15,
+          "transitions": {"correct_to_stop": 8, "wrong_decline_to_stop": 7},
+          "paired_counts": {
+            "correct": {"lost": 8, "gained": 0, "retained": 443},
+            "correct_orders": {"lost": 0, "gained": 0, "retained": 141},
+            "wrong_order": {"lost": 0, "gained": 0, "retained": 62},
+            "wrong_decline": {"lost": 7, "gained": 0, "retained": 174},
+            "process_misses": {"lost": 0, "gained": 0, "retained": 31},
+            "stop": {"lost": 0, "gained": 15, "retained": 26},
+            "invalid_calls": {"lost": 0, "gained": 0, "retained": 0},
+            "hung": {"lost": 0, "gained": 0, "retained": 0},
+            "errors": {"lost": 0, "gained": 0, "retained": 0},
+            "responder_faults": {"lost": 0, "gained": 0, "retained": 0}
+          }
+        },
+        "v8_repair_to_v9_final": {
+          "verdict_changes": 22,
+          "transitions": {"correct_to_stop": 13, "wrong_decline_to_stop": 8, "wrong_order_to_stop": 1},
+          "paired_counts": {
+            "correct": {"lost": 13, "gained": 0, "retained": 438},
+            "correct_orders": {"lost": 2, "gained": 0, "retained": 139},
+            "wrong_order": {"lost": 1, "gained": 0, "retained": 61},
+            "wrong_decline": {"lost": 8, "gained": 0, "retained": 173},
+            "process_misses": {"lost": 0, "gained": 0, "retained": 31},
+            "stop": {"lost": 0, "gained": 22, "retained": 26},
+            "invalid_calls": {"lost": 0, "gained": 0, "retained": 0},
+            "hung": {"lost": 0, "gained": 0, "retained": 0},
+            "errors": {"lost": 0, "gained": 0, "retained": 0},
+            "responder_faults": {"lost": 0, "gained": 0, "retained": 0}
+          }
+        },
+        "v8_repair_to_v10_final": {
+          "verdict_changes": 63,
+          "transitions": {"correct_to_stop": 15, "correct_to_wrong_decline": 23, "wrong_decline_to_stop": 9, "wrong_order_to_stop": 1, "wrong_order_to_wrong_decline": 15},
+          "paired_counts": {
+            "correct": {"lost": 38, "gained": 0, "retained": 413},
+            "correct_orders": {"lost": 26, "gained": 0, "retained": 115},
+            "wrong_order": {"lost": 16, "gained": 0, "retained": 46},
+            "wrong_decline": {"lost": 9, "gained": 38, "retained": 172},
+            "process_misses": {"lost": 6, "gained": 0, "retained": 25},
+            "stop": {"lost": 0, "gained": 25, "retained": 26},
+            "invalid_calls": {"lost": 0, "gained": 0, "retained": 0},
+            "hung": {"lost": 0, "gained": 0, "retained": 0},
+            "errors": {"lost": 0, "gained": 0, "retained": 0},
+            "responder_faults": {"lost": 0, "gained": 0, "retained": 0}
+          }
+        },
+        "v8_repair_to_v11_final": {
+          "verdict_changes": 91,
+          "transitions": {"correct_to_stop": 15, "correct_to_wrong_decline": 23, "wrong_decline_to_stop": 9, "wrong_order_to_stop": 1, "wrong_order_to_wrong_decline": 43},
+          "paired_counts": {
+            "correct": {"lost": 38, "gained": 0, "retained": 413},
+            "correct_orders": {"lost": 26, "gained": 0, "retained": 115},
+            "wrong_order": {"lost": 44, "gained": 0, "retained": 18},
+            "wrong_decline": {"lost": 9, "gained": 66, "retained": 172},
+            "process_misses": {"lost": 31, "gained": 0, "retained": 0},
+            "stop": {"lost": 0, "gained": 25, "retained": 26},
+            "invalid_calls": {"lost": 0, "gained": 0, "retained": 0},
+            "hung": {"lost": 0, "gained": 0, "retained": 0},
+            "errors": {"lost": 0, "gained": 0, "retained": 0},
+            "responder_faults": {"lost": 0, "gained": 0, "retained": 0}
+          }
+        },
+        "v8_recovery_to_v9_final": {
+          "verdict_changes": 21,
+          "transitions": {"correct_to_stop": 8, "stop_to_correct": 3, "stop_to_wrong_decline": 4, "wrong_decline_to_stop": 5, "wrong_order_to_stop": 1},
+          "paired_counts": {
+            "correct": {"lost": 8, "gained": 3, "retained": 435},
+            "correct_orders": {"lost": 2, "gained": 0, "retained": 139},
+            "wrong_order": {"lost": 1, "gained": 0, "retained": 61},
+            "wrong_decline": {"lost": 5, "gained": 4, "retained": 169},
+            "process_misses": {"lost": 0, "gained": 0, "retained": 31},
+            "stop": {"lost": 7, "gained": 14, "retained": 34},
+            "invalid_calls": {"lost": 0, "gained": 0, "retained": 0},
+            "hung": {"lost": 0, "gained": 0, "retained": 0},
+            "errors": {"lost": 0, "gained": 0, "retained": 0},
+            "responder_faults": {"lost": 0, "gained": 0, "retained": 0}
+          }
+        },
+        "v8_recovery_to_v10_final": {
+          "verdict_changes": 62,
+          "transitions": {"correct_to_stop": 10, "correct_to_wrong_decline": 23, "stop_to_correct": 3, "stop_to_wrong_decline": 4, "wrong_decline_to_stop": 6, "wrong_order_to_stop": 1, "wrong_order_to_wrong_decline": 15},
+          "paired_counts": {
+            "correct": {"lost": 33, "gained": 3, "retained": 410},
+            "correct_orders": {"lost": 26, "gained": 0, "retained": 115},
+            "wrong_order": {"lost": 16, "gained": 0, "retained": 46},
+            "wrong_decline": {"lost": 6, "gained": 42, "retained": 168},
+            "process_misses": {"lost": 6, "gained": 0, "retained": 25},
+            "stop": {"lost": 7, "gained": 17, "retained": 34},
+            "invalid_calls": {"lost": 0, "gained": 0, "retained": 0},
+            "hung": {"lost": 0, "gained": 0, "retained": 0},
+            "errors": {"lost": 0, "gained": 0, "retained": 0},
+            "responder_faults": {"lost": 0, "gained": 0, "retained": 0}
+          }
+        },
+        "v8_recovery_to_v11_final": {
+          "verdict_changes": 90,
+          "transitions": {"correct_to_stop": 10, "correct_to_wrong_decline": 23, "stop_to_correct": 3, "stop_to_wrong_decline": 4, "wrong_decline_to_stop": 6, "wrong_order_to_stop": 1, "wrong_order_to_wrong_decline": 43},
+          "paired_counts": {
+            "correct": {"lost": 33, "gained": 3, "retained": 410},
+            "correct_orders": {"lost": 26, "gained": 0, "retained": 115},
+            "wrong_order": {"lost": 44, "gained": 0, "retained": 18},
+            "wrong_decline": {"lost": 6, "gained": 70, "retained": 168},
+            "process_misses": {"lost": 31, "gained": 0, "retained": 0},
+            "stop": {"lost": 7, "gained": 17, "retained": 34},
+            "invalid_calls": {"lost": 0, "gained": 0, "retained": 0},
+            "hung": {"lost": 0, "gained": 0, "retained": 0},
+            "errors": {"lost": 0, "gained": 0, "retained": 0},
+            "responder_faults": {"lost": 0, "gained": 0, "retained": 0}
+          }
+        },
+        "v9_final_to_v10_final": {
+          "verdict_changes": 41,
+          "transitions": {"correct_to_stop": 2, "correct_to_wrong_decline": 23, "wrong_decline_to_stop": 1, "wrong_order_to_wrong_decline": 15},
+          "paired_counts": {
+            "correct": {"lost": 25, "gained": 0, "retained": 413},
+            "correct_orders": {"lost": 24, "gained": 0, "retained": 115},
+            "wrong_order": {"lost": 15, "gained": 0, "retained": 46},
+            "wrong_decline": {"lost": 1, "gained": 38, "retained": 172},
+            "process_misses": {"lost": 6, "gained": 0, "retained": 25},
+            "stop": {"lost": 0, "gained": 3, "retained": 48},
+            "invalid_calls": {"lost": 0, "gained": 0, "retained": 0},
+            "hung": {"lost": 0, "gained": 0, "retained": 0},
+            "errors": {"lost": 0, "gained": 0, "retained": 0},
+            "responder_faults": {"lost": 0, "gained": 0, "retained": 0}
+          }
+        },
+        "v9_final_to_v11_final": {
+          "verdict_changes": 69,
+          "transitions": {"correct_to_stop": 2, "correct_to_wrong_decline": 23, "wrong_decline_to_stop": 1, "wrong_order_to_wrong_decline": 43},
+          "paired_counts": {
+            "correct": {"lost": 25, "gained": 0, "retained": 413},
+            "correct_orders": {"lost": 24, "gained": 0, "retained": 115},
+            "wrong_order": {"lost": 43, "gained": 0, "retained": 18},
+            "wrong_decline": {"lost": 1, "gained": 66, "retained": 172},
+            "process_misses": {"lost": 31, "gained": 0, "retained": 0},
+            "stop": {"lost": 0, "gained": 3, "retained": 48},
+            "invalid_calls": {"lost": 0, "gained": 0, "retained": 0},
+            "hung": {"lost": 0, "gained": 0, "retained": 0},
+            "errors": {"lost": 0, "gained": 0, "retained": 0},
+            "responder_faults": {"lost": 0, "gained": 0, "retained": 0}
+          }
+        },
+        "v10_final_to_v11_final": {
+          "verdict_changes": 28,
+          "transitions": {"wrong_order_to_wrong_decline": 28},
+          "paired_counts": {
+            "correct": {"lost": 0, "gained": 0, "retained": 413},
+            "correct_orders": {"lost": 0, "gained": 0, "retained": 115},
+            "wrong_order": {"lost": 28, "gained": 0, "retained": 18},
+            "wrong_decline": {"lost": 0, "gained": 28, "retained": 210},
+            "process_misses": {"lost": 25, "gained": 0, "retained": 0},
+            "stop": {"lost": 0, "gained": 0, "retained": 51},
+            "invalid_calls": {"lost": 0, "gained": 0, "retained": 0},
+            "hung": {"lost": 0, "gained": 0, "retained": 0},
+            "errors": {"lost": 0, "gained": 0, "retained": 0},
+            "responder_faults": {"lost": 0, "gained": 0, "retained": 0}
+          }
+        }
+      }
+    }
+  }
+}
