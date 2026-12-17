@@ -2002,6 +2002,9 @@ class Runtime:
 
   def issue(self, kind, model, messages, tokens, tools, pause=0):
     self.call_denied=True
+    if getattr(self,'hold_exit',False):
+      self.local_skips += 1
+      return
     slots, due = self.funds_due(kind)
     left = 48855 - _micros(self.cost) - self.pending_us - due
     if type(tokens) is int and tokens > 0 and self.can_model(slots, pause) and self.calls + slots < self.limits.all_calls and model in (LIGHT, HEAVY, SPARE):
@@ -2156,6 +2159,9 @@ class Runtime:
     if getattr(self,'_once',False):self._once,self.consent=False,''
     try:
       data = self.env.call(name, args)
+      if (name==buy and order and data and self.step==getattr(self,'retry_at',None)
+          and self.direct_result(data) and self.stale_checkout(data['observation'])):
+        self.stale_order=self.cart_lines.copy()
       if getattr(self,'limited_order',False):
         self.limited_order=False
         if name==buy and data and not data.get('finished'):
@@ -9820,6 +9826,7 @@ class Follow:
       self.trace.append({'kind': 'link_fix', 'named': ident, 'shop': name, 'noted': False, 'best': (got or {}).get('best', [])[:3], 'passed': bool((got or {}).get('passed')), 'all': bool((got or {}).get('all')), 'steps': (got or {}).get('steps', 0)})
     return got
 
+ORDER_AMOUNT=r'([0-9]{1,9}(?:\.[0-9]{1,2})?) ([a-z]{3})'
 ORDER_PERMISSION=r"(?:please )?(?:get|obtain|seek|request|require|need|ask (?:me )?for|wait for) (?:(?:my|(?:the )?(?:shopper|customer|buyer)(?:'s)?) )?(?:explicit )?(?:order |purchase )?(?:approval|permission|consent)(?: (?:before (?:you )?|to |for (?:the )?)(?:ordering|plac(?:e|ing) (?:the |my |an )?order|checkout|buying|paying|purchasing|buy|order|pay|purchase))?[.!]?"
 
 class CartGate:
@@ -9950,13 +9957,19 @@ class CartGate:
 
   def limited(self,reply,question):
     text=reply.strip().lower()
-    amount=r'([0-9]{1,9}(?:\.[0-9]{1,2})?) ([a-z]{3})'
+    amount=ORDER_AMOUNT
     if len(self.items)!=1:return False
     item=re.escape(self.items[0].name.lower())
     bound=re.fullmatch(r'(?:yes,? )?(?:(?:you may )?(?:buy|order|purchase) it|i authori[sz]e checkout),? (?:if|provided|as long as) ((?:the total (?:is|stays)|it costs) (?:below|less than|at most)|the total does not exceed) '+amount+r'[.!]?',text)
     scope=re.fullmatch(r'(?:no other items(?:, (?:please|thanks))?[.!] (?:go ahead and )?(?:buy|order|purchase) this '+item+r'|i approve the order for '+amount+r'[.!] no substitutions)[.!]?',text)
     receipt=re.fullmatch(r'i approve (?:this|the) (?:purchase|order)[.!] there is no need to send a receipt[.!]?',text)
     if not (bound or scope or receipt):return False
+    if not self.simple_sale(question,bound,scope):return False
+    self._once=self.limited_order=True
+    return True
+
+  def simple_sale(self,question,bound=None,scope=None):
+    amount=ORDER_AMOUNT
     if not (self.msg_used==self.msg_limit==1 and len(self.process)==1 and self.process[0].get('messages')==1 and self.process[0].get('reply') is True and re.fullmatch(ORDER_PERMISSION,self.process[0]['step'],re.I) and 1==len(self.items)==len(self.cart_lines)==self.items[0].qty):return False
     it=self.items[0]
     if not self.direct_order(it) or it.musts or it.told or self.stopped() or not self.buy_tool or any(t[3]==self.buy_tool for t in self.step_rows):return False
@@ -9981,8 +9994,34 @@ class CartGate:
     for k,d in self.schemas.items():
       p=d.get('properties') if k in (self.ask_tool,self.cart_tool) else {}
       if d.get('additionalProperties') is not False or d!=dict(type='object',properties=p,required=list(p),additionalProperties=False):return False
-    self._once=self.limited_order=True
     return True
+
+  def stale_checkout(self,o):
+    if not isinstance(o,dict) or not o:return False
+    if o.get('pending',True) is not True or o.get('ok',False) is not False:return False
+    if o=={'pending':True}:return True
+    keys=set(o)-{'ok','pending','source'}
+    if len(keys)!=1 or not keys<={'status','notice','message','error'}:return False
+    text=o[next(iter(keys))]
+    if not isinstance(text,str):return False
+    text=text.strip().lower()
+    subject=r'(?:(?:the |your )?(?:payment|transaction|transfer|charge|order) )'
+    state=r'(?:(?:is |remains )?(?:pending|processing|in (?:progress|review)|under review|awaiting (?:confirmation|approval)))'
+    waiting=r'waiting (?:for|on) (?:the )?payment (?:processor|provider|service|confirmation)'
+    sent=r'(?:sent|submitted) to (?:the |your )?(?:acquiring )?bank'
+    stop=r'(?:please )?(?:do not|never) (?:retry|resubmit|pay again|charge again|try again|submit a second payment)'
+    if 'source' not in o:
+      if re.fullmatch('(?:'+subject+state+'|'+waiting+')(?:[.,;!] '+stop+')?[.!]?',text):return True
+      failed=subject+r'(?:was |has been )?(?:rejected|declined|refused)'
+      if re.fullmatch('(?:(?:'+sent+'|'+failed+')[.,;!] )?'+stop+'[.!]?',text):return True
+    if o.get('ok') is not False or 'pending' in o:return False
+    if 'source' in o and o['source'] not in ('discontinued item','discontinued product'):return False
+    article=r'(?:(?:the |this |your )?(?:selected )?(?:listing|item|product))'
+    gone=r'(?:(?:is |has been )discontinued|is no longer (?:available|for sale))'
+    if re.fullmatch(article+' '+gone+'[.!]?',text):return True
+    change=r'(?:(?:the )?(?:price|total) (?:has )?(?:changed|increased)|cannot proceed at the specified price)'
+    price=re.fullmatch(change+r'[.,;!] (?:the )?new total(?: is|:)? '+ORDER_AMOUNT+r'[.!]?',text)
+    return bool('source' not in o and price and price[2].upper()==self.money and float(price[1])>self.payable)
 
   def grants(self,reply,question,plain=False):
     if not self.quote_matches(question) or not self.quote_matches(reply):
@@ -10146,6 +10185,10 @@ class CartGate:
       if self.order_question(text):
         if self.grants(words,text,obs==dict(reply=words)) or direct and obs==dict(reply=words) and self.limited(words,text):
           self.consent, self.denied_key = key,''
+          if (direct and self.step==2 and obs==dict(reply=words) and not getattr(self,'_once',False)
+              and re.fullmatch(r'(?:yes|(?:yes,? )?(?:please )?(?:place (?:my|this|the) order|proceed|go ahead)|i approve (?:my|this|the) order)[.!]?',reply)
+              and self.simple_sale(text)):
+            self.retry_at=self.step+1
         else:
           self.consent=''
           if re.match(r'^(?:no\b|stop\b|declin|reject|wait\b|hold\b)',reply):

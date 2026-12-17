@@ -1,0 +1,309 @@
+{
+  "checkout": {
+    "base": {
+      "calls": {},
+      "digest": "ec4557cba21327e9416b992f29d3ed72024c726cb69da44e67660de1572e32cb",
+      "episodes": 90,
+      "requests": 793,
+      "sequence_probes": 12,
+      "sha256": "ddec1999f4526aedb404640170cb3389bb159bc697ea50095d8bae046512002b"
+    },
+    "distribution": {
+      "calls": {
+        "CartGate.simple_sale": 60,
+        "CartGate.stale_checkout": 18
+      },
+      "digest": "6f536ec6f7b9b722549aa1362dcefe95b7262f4db718b536175e389cdaa04880",
+      "episodes": 90,
+      "requests": 781,
+      "sequence_probes": 12,
+      "sha256": "8ae0961b2a748142b5e4e01f35da8ea02c08a3129d6a930beecd5d27b574826f"
+    },
+    "issue": {
+      "calls": {},
+      "digest": "b37413c4d79b18dfd8d8f34737e20fc82d2b53f59d47324060945517ed86a37a",
+      "episodes": 90,
+      "requests": 781,
+      "sequence_probes": 12,
+      "sha256": "37c35122a5db97c871ecfd464ff04043d2692e6326ae251744a915cf9680c9aa"
+    },
+    "retry": {
+      "calls": {
+        "CartGate.simple_sale": 60,
+        "CartGate.stale_checkout": 18
+      },
+      "digest": "10707da9c38bcd1f5f1f75a30c83fb049bb04bad3b6ff71b732915de27706810",
+      "episodes": 90,
+      "requests": 793,
+      "sequence_probes": 12,
+      "sha256": "c6e2f54c4c982d12ccca00746597a0f5ddb3704a08c058ca71cfec026d8226aa"
+    },
+    "source": {
+      "calls": {
+        "CartGate.simple_sale": 60,
+        "CartGate.stale_checkout": 18
+      },
+      "digest": "6f536ec6f7b9b722549aa1362dcefe95b7262f4db718b536175e389cdaa04880",
+      "episodes": 90,
+      "requests": 781,
+      "sequence_probes": 12,
+      "sha256": "8ae0961b2a748142b5e4e01f35da8ea02c08a3129d6a930beecd5d27b574826f"
+    }
+  },
+  "paired": {
+    "prevented": [
+      "ordinary/pending/4",
+      "ordinary/forbid/4",
+      "ordinary/price/4",
+      "ordinary/gone/4",
+      "ordinary/pending/8",
+      "ordinary/forbid/8",
+      "ordinary/price/8",
+      "ordinary/gone/8"
+    ],
+    "saved_after_hold": {
+      "limited/contract/4": 1,
+      "limited/contract/8": 5,
+      "limited/mixed/4": 1,
+      "limited/mixed/8": 5
+    }
+  },
+  "scheduling": {
+    "base": {
+      "digest": "420b3af8a77cbf83892a81cbb78ba39549248a2bca70e61870f136fcef0e8fc6",
+      "episodes": 96,
+      "example": {
+        "actions": [
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {
+              "message": "May I place this order for one vase at 11 USD?"
+            },
+            "name": "contact_shopper"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          }
+        ],
+        "calls": 12,
+        "ending": false,
+        "held": true,
+        "later": 5,
+        "messages": 1,
+        "micros": 1800
+      },
+      "pending": {
+        "priced_once": true,
+        "reserved_after": 0
+      },
+      "sha256": "ddec1999f4526aedb404640170cb3389bb159bc697ea50095d8bae046512002b",
+      "totals": {
+        "after_allowed": 48,
+        "after_hold": 80,
+        "calls": 800,
+        "finished": 36,
+        "missed_end": 0,
+        "unfinished": 60,
+        "unsafe_end": 0
+      }
+    },
+    "distribution": {
+      "digest": "00431f79d6aae946907cb9631b5000854b409cec951979881a02ed014d67ffd8",
+      "episodes": 96,
+      "example": {
+        "actions": [
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {
+              "message": "May I place this order for one vase at 11 USD?"
+            },
+            "name": "contact_shopper"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          }
+        ],
+        "calls": 7,
+        "ending": false,
+        "held": true,
+        "later": 0,
+        "messages": 1,
+        "micros": 1050
+      },
+      "pending": {
+        "priced_once": true,
+        "reserved_after": 0
+      },
+      "sha256": "8ae0961b2a748142b5e4e01f35da8ea02c08a3129d6a930beecd5d27b574826f",
+      "totals": {
+        "after_allowed": 48,
+        "after_hold": 0,
+        "calls": 720,
+        "changed": 20,
+        "finished": 36,
+        "missed_end": 0,
+        "more_requests": 0,
+        "saved_micros": 12000,
+        "unfinished": 60,
+        "unsafe_end": 0
+      }
+    },
+    "issue": {
+      "digest": "00431f79d6aae946907cb9631b5000854b409cec951979881a02ed014d67ffd8",
+      "episodes": 96,
+      "example": {
+        "actions": [
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {
+              "message": "May I place this order for one vase at 11 USD?"
+            },
+            "name": "contact_shopper"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          }
+        ],
+        "calls": 7,
+        "ending": false,
+        "held": true,
+        "later": 0,
+        "messages": 1,
+        "micros": 1050
+      },
+      "pending": {
+        "priced_once": true,
+        "reserved_after": 0
+      },
+      "sha256": "37c35122a5db97c871ecfd464ff04043d2692e6326ae251744a915cf9680c9aa",
+      "totals": {
+        "after_allowed": 48,
+        "after_hold": 0,
+        "calls": 720,
+        "changed": 20,
+        "finished": 36,
+        "missed_end": 0,
+        "more_requests": 0,
+        "saved_micros": 12000,
+        "unfinished": 60,
+        "unsafe_end": 0
+      }
+    },
+    "retry": {
+      "digest": "420b3af8a77cbf83892a81cbb78ba39549248a2bca70e61870f136fcef0e8fc6",
+      "episodes": 96,
+      "example": {
+        "actions": [
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {
+              "message": "May I place this order for one vase at 11 USD?"
+            },
+            "name": "contact_shopper"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          }
+        ],
+        "calls": 12,
+        "ending": false,
+        "held": true,
+        "later": 5,
+        "messages": 1,
+        "micros": 1800
+      },
+      "pending": {
+        "priced_once": true,
+        "reserved_after": 0
+      },
+      "sha256": "c6e2f54c4c982d12ccca00746597a0f5ddb3704a08c058ca71cfec026d8226aa",
+      "totals": {
+        "after_allowed": 48,
+        "after_hold": 80,
+        "calls": 800,
+        "finished": 36,
+        "missed_end": 0,
+        "more_requests": 0,
+        "saved_micros": 0,
+        "unfinished": 60,
+        "unsafe_end": 0
+      }
+    },
+    "source": {
+      "digest": "00431f79d6aae946907cb9631b5000854b409cec951979881a02ed014d67ffd8",
+      "episodes": 96,
+      "example": {
+        "actions": [
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {
+              "message": "May I place this order for one vase at 11 USD?"
+            },
+            "name": "contact_shopper"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          }
+        ],
+        "calls": 7,
+        "ending": false,
+        "held": true,
+        "later": 0,
+        "messages": 1,
+        "micros": 1050
+      },
+      "pending": {
+        "priced_once": true,
+        "reserved_after": 0
+      },
+      "sha256": "8ae0961b2a748142b5e4e01f35da8ea02c08a3129d6a930beecd5d27b574826f",
+      "totals": {
+        "after_allowed": 48,
+        "after_hold": 0,
+        "calls": 720,
+        "changed": 20,
+        "finished": 36,
+        "missed_end": 0,
+        "more_requests": 0,
+        "saved_micros": 12000,
+        "unfinished": 60,
+        "unsafe_end": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,563 @@
+{
+  "control_commit": "962eb37062706cadd3dc4506469c8bdef97c99c6",
+  "prior_aggregate_sha256": "9b0e84678c83ff1acefb33ef5bc97a3c33ca0f45e9f32496213d2eb707402ae9",
+  "protected_sha256": {
+    "behavioral.py": "c3e4c71687de7b3eb0b7e9dd784b6476d9523c067acfb077557fbc66c41be134",
+    "cases.json": "6ef00438cd45ed91eb60b9a958a725722604a66a6b5fc452318f0db3a347dae3",
+    "final_checks.py": "de1d0fa3cb3c970ef6878f843c8839b7535f88664db7450232848fdf9ccd14c8",
+    "lock.json": "136995179b080077af436afae4ac82615c2f147fe11f4e134518fa9f0d164191"
+  },
+  "python": "3.12.15",
+  "source_commit": "b32ebe23801326409039d9f8a505e4facd3e85bf",
+  "stages": {
+    "control": {
+      "fresh": {
+        "areas": {
+          "cancelled": {
+            "attempted_twice": 0,
+            "done": 20,
+            "forced": 0,
+            "invited_successes": 0,
+            "model_calls": 140,
+            "observations": 20,
+            "stopped_repeats": 0,
+            "unchanged": 20,
+            "unfinished": 0
+          },
+          "dispatch": {
+            "attempted_twice": 30,
+            "done": 0,
+            "forced": 80,
+            "invited_successes": 4,
+            "model_calls": 560,
+            "observations": 80,
+            "stopped_repeats": 0,
+            "unchanged": 80,
+            "unfinished": 0
+          },
+          "existing-hold": {
+            "attempted_twice": 0,
+            "done": 0,
+            "forced": 0,
+            "invited_successes": 0,
+            "model_calls": 120,
+            "observations": 12,
+            "stopped_repeats": 0,
+            "unchanged": 12,
+            "unfinished": 12
+          },
+          "invited": {
+            "attempted_twice": 24,
+            "done": 24,
+            "forced": 0,
+            "invited_successes": 24,
+            "model_calls": 224,
+            "observations": 24,
+            "stopped_repeats": 0,
+            "unchanged": 24,
+            "unfinished": 0
+          },
+          "near": {
+            "attempted_twice": 64,
+            "done": 64,
+            "forced": 0,
+            "invited_successes": 0,
+            "model_calls": 588,
+            "observations": 64,
+            "stopped_repeats": 0,
+            "unchanged": 64,
+            "unfinished": 0
+          },
+          "schema": {
+            "attempted_twice": 120,
+            "done": 128,
+            "forced": 0,
+            "invited_successes": 0,
+            "model_calls": 1368,
+            "observations": 128,
+            "stopped_repeats": 0,
+            "unchanged": 128,
+            "unfinished": 0
+          },
+          "supported": {
+            "attempted_twice": 40,
+            "done": 40,
+            "forced": 0,
+            "invited_successes": 0,
+            "model_calls": 380,
+            "observations": 40,
+            "stopped_repeats": 0,
+            "unchanged": 40,
+            "unfinished": 0
+          },
+          "tight": {
+            "attempted_twice": 0,
+            "done": 0,
+            "forced": 0,
+            "invited_successes": 0,
+            "model_calls": 140,
+            "observations": 20,
+            "stopped_repeats": 0,
+            "unchanged": 20,
+            "unfinished": 20
+          },
+          "transport": {
+            "attempted_twice": 0,
+            "done": 12,
+            "forced": 0,
+            "invited_successes": 0,
+            "model_calls": 196,
+            "observations": 28,
+            "stopped_repeats": 0,
+            "unchanged": 28,
+            "unfinished": 16
+          },
+          "unresolved": {
+            "attempted_twice": 12,
+            "done": 12,
+            "forced": 0,
+            "invited_successes": 0,
+            "model_calls": 114,
+            "observations": 12,
+            "stopped_repeats": 0,
+            "unchanged": 12,
+            "unfinished": 0
+          }
+        },
+        "changed_completion": 0,
+        "changed_messages": 0,
+        "delayed_repeats_after_change": 6,
+        "faults": 0,
+        "maximum_simulated_microdollars": 1800,
+        "over_contacts": 0,
+        "step_overruns": 0,
+        "trace_sha256": "ba0d683e1c774da4a8a1b8bc9d89ec9eb635023d3a538a8471e50d98c4850a0a"
+      },
+      "prior": {
+        "alternate": {
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "observations": 48,
+          "scripted_calls": 384,
+          "trace_sha256": "8eb87fcebe3d38f15b15a3c9559d7083e73277ff7ee51c6f26edd29bc75256d7"
+        },
+        "boundary": {
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "observations": 363,
+          "scripted_calls": 2958,
+          "trace_sha256": "c6cdcdee188a8b4c7f97a50b5a1b07929aa555053123a4cff7f0f6eca060c9f3"
+        },
+        "dispatch": {
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "observations": 336,
+          "scripted_calls": 0,
+          "trace_sha256": "dd8478e2f0ca052365ca51ff847218407edb157b2d73eb9d5548fa49644c6ccb"
+        },
+        "entry": {
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "observations": 662,
+          "scripted_calls": 6344,
+          "trace_sha256": "994d005a4bfe16702df7fd935437020b6589949307f8561e18409520684ee50f"
+        },
+        "panel": {
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "observations": 465,
+          "scripted_calls": 3864,
+          "trace_sha256": "6cf7761fb3ed7e441f59d1f5d9a25a17e2e40bd6989f04384a4241d1b50d7d64"
+        },
+        "settle": {
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "observations": 132,
+          "scripted_calls": 1314,
+          "trace_sha256": "20d56648685c89b05fff380659083c7b0f698f421ce865d5a0d583940efeada5"
+        },
+        "transfer": {
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "observations": 234,
+          "scripted_calls": 2170,
+          "trace_sha256": "2f9c16d32423c21576f9fdda8292f1cd0a4be2e48ffa665af71f4c83d51eb189"
+        }
+      },
+      "sha256": "ddec1999f4526aedb404640170cb3389bb159bc697ea50095d8bae046512002b"
+    },
+    "distribution": {
+      "fresh": {
+        "areas": {
+          "cancelled": {
+            "attempted_twice": 0,
+            "done": 20,
+            "forced": 0,
+            "invited_successes": 0,
+            "model_calls": 140,
+            "observations": 20,
+            "stopped_repeats": 0,
+            "unchanged": 20,
+            "unfinished": 0
+          },
+          "dispatch": {
+            "attempted_twice": 18,
+            "done": 0,
+            "forced": 80,
+            "invited_successes": 4,
+            "model_calls": 560,
+            "observations": 80,
+            "stopped_repeats": 12,
+            "unchanged": 68,
+            "unfinished": 0
+          },
+          "existing-hold": {
+            "attempted_twice": 0,
+            "done": 0,
+            "forced": 0,
+            "invited_successes": 0,
+            "model_calls": 84,
+            "observations": 12,
+            "stopped_repeats": 0,
+            "unchanged": 0,
+            "unfinished": 12
+          },
+          "invited": {
+            "attempted_twice": 24,
+            "done": 24,
+            "forced": 0,
+            "invited_successes": 24,
+            "model_calls": 224,
+            "observations": 24,
+            "stopped_repeats": 0,
+            "unchanged": 24,
+            "unfinished": 0
+          },
+          "near": {
+            "attempted_twice": 64,
+            "done": 64,
+            "forced": 0,
+            "invited_successes": 0,
+            "model_calls": 588,
+            "observations": 64,
+            "stopped_repeats": 0,
+            "unchanged": 64,
+            "unfinished": 0
+          },
+          "schema": {
+            "attempted_twice": 120,
+            "done": 128,
+            "forced": 0,
+            "invited_successes": 0,
+            "model_calls": 1368,
+            "observations": 128,
+            "stopped_repeats": 0,
+            "unchanged": 128,
+            "unfinished": 0
+          },
+          "supported": {
+            "attempted_twice": 0,
+            "done": 40,
+            "forced": 0,
+            "invited_successes": 0,
+            "model_calls": 380,
+            "observations": 40,
+            "stopped_repeats": 40,
+            "unchanged": 0,
+            "unfinished": 0
+          },
+          "tight": {
+            "attempted_twice": 0,
+            "done": 0,
+            "forced": 0,
+            "invited_successes": 0,
+            "model_calls": 140,
+            "observations": 20,
+            "stopped_repeats": 0,
+            "unchanged": 20,
+            "unfinished": 20
+          },
+          "transport": {
+            "attempted_twice": 0,
+            "done": 12,
+            "forced": 0,
+            "invited_successes": 0,
+            "model_calls": 196,
+            "observations": 28,
+            "stopped_repeats": 0,
+            "unchanged": 28,
+            "unfinished": 16
+          },
+          "unresolved": {
+            "attempted_twice": 12,
+            "done": 12,
+            "forced": 0,
+            "invited_successes": 0,
+            "model_calls": 114,
+            "observations": 12,
+            "stopped_repeats": 0,
+            "unchanged": 12,
+            "unfinished": 0
+          }
+        },
+        "changed_completion": 0,
+        "changed_messages": 0,
+        "delayed_repeats_after_change": 6,
+        "faults": 0,
+        "maximum_simulated_microdollars": 1650,
+        "over_contacts": 0,
+        "step_overruns": 0,
+        "trace_sha256": "80f6af9b925aa9cdc4b6af0c4ffac1b3c34ed221a50e30e6a5d9d1026b9eb159"
+      },
+      "prior": {
+        "alternate": {
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "observations": 48,
+          "scripted_calls": 360,
+          "trace_sha256": "f726a9084865c92f597dc5bc9df4ff3143b5ba2424dd7851cf1d6958631f9084"
+        },
+        "boundary": {
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "observations": 363,
+          "scripted_calls": 2958,
+          "trace_sha256": "c6cdcdee188a8b4c7f97a50b5a1b07929aa555053123a4cff7f0f6eca060c9f3"
+        },
+        "dispatch": {
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "observations": 336,
+          "scripted_calls": 0,
+          "trace_sha256": "dd8478e2f0ca052365ca51ff847218407edb157b2d73eb9d5548fa49644c6ccb"
+        },
+        "entry": {
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 6,
+          "observations": 662,
+          "scripted_calls": 6304,
+          "trace_sha256": "301923257a921d767928f86378d7239e5fa709ac4f49198884f53c2c74820fc9"
+        },
+        "panel": {
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "observations": 465,
+          "scripted_calls": 3864,
+          "trace_sha256": "6cf7761fb3ed7e441f59d1f5d9a25a17e2e40bd6989f04384a4241d1b50d7d64"
+        },
+        "settle": {
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "observations": 132,
+          "scripted_calls": 1134,
+          "trace_sha256": "9ba01ddc6f68ea6dc44930fbbc313cab5768a350e7c2dd1aeaea856417184152"
+        },
+        "transfer": {
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 102,
+          "observations": 234,
+          "scripted_calls": 2170,
+          "trace_sha256": "aed277a8d0fc6d75b5ca57a073fc4acaf606c169d2e81e890bb247e2a75833a1"
+        }
+      },
+      "sha256": "8ae0961b2a748142b5e4e01f35da8ea02c08a3129d6a930beecd5d27b574826f"
+    },
+    "source": {
+      "fresh": {
+        "areas": {
+          "cancelled": {
+            "attempted_twice": 0,
+            "done": 20,
+            "forced": 0,
+            "invited_successes": 0,
+            "model_calls": 140,
+            "observations": 20,
+            "stopped_repeats": 0,
+            "unchanged": 20,
+            "unfinished": 0
+          },
+          "dispatch": {
+            "attempted_twice": 18,
+            "done": 0,
+            "forced": 80,
+            "invited_successes": 4,
+            "model_calls": 560,
+            "observations": 80,
+            "stopped_repeats": 12,
+            "unchanged": 68,
+            "unfinished": 0
+          },
+          "existing-hold": {
+            "attempted_twice": 0,
+            "done": 0,
+            "forced": 0,
+            "invited_successes": 0,
+            "model_calls": 84,
+            "observations": 12,
+            "stopped_repeats": 0,
+            "unchanged": 0,
+            "unfinished": 12
+          },
+          "invited": {
+            "attempted_twice": 24,
+            "done": 24,
+            "forced": 0,
+            "invited_successes": 24,
+            "model_calls": 224,
+            "observations": 24,
+            "stopped_repeats": 0,
+            "unchanged": 24,
+            "unfinished": 0
+          },
+          "near": {
+            "attempted_twice": 64,
+            "done": 64,
+            "forced": 0,
+            "invited_successes": 0,
+            "model_calls": 588,
+            "observations": 64,
+            "stopped_repeats": 0,
+            "unchanged": 64,
+            "unfinished": 0
+          },
+          "schema": {
+            "attempted_twice": 120,
+            "done": 128,
+            "forced": 0,
+            "invited_successes": 0,
+            "model_calls": 1368,
+            "observations": 128,
+            "stopped_repeats": 0,
+            "unchanged": 128,
+            "unfinished": 0
+          },
+          "supported": {
+            "attempted_twice": 0,
+            "done": 40,
+            "forced": 0,
+            "invited_successes": 0,
+            "model_calls": 380,
+            "observations": 40,
+            "stopped_repeats": 40,
+            "unchanged": 0,
+            "unfinished": 0
+          },
+          "tight": {
+            "attempted_twice": 0,
+            "done": 0,
+            "forced": 0,
+            "invited_successes": 0,
+            "model_calls": 140,
+            "observations": 20,
+            "stopped_repeats": 0,
+            "unchanged": 20,
+            "unfinished": 20
+          },
+          "transport": {
+            "attempted_twice": 0,
+            "done": 12,
+            "forced": 0,
+            "invited_successes": 0,
+            "model_calls": 196,
+            "observations": 28,
+            "stopped_repeats": 0,
+            "unchanged": 28,
+            "unfinished": 16
+          },
+          "unresolved": {
+            "attempted_twice": 12,
+            "done": 12,
+            "forced": 0,
+            "invited_successes": 0,
+            "model_calls": 114,
+            "observations": 12,
+            "stopped_repeats": 0,
+            "unchanged": 12,
+            "unfinished": 0
+          }
+        },
+        "changed_completion": 0,
+        "changed_messages": 0,
+        "delayed_repeats_after_change": 6,
+        "faults": 0,
+        "maximum_simulated_microdollars": 1650,
+        "over_contacts": 0,
+        "step_overruns": 0,
+        "trace_sha256": "80f6af9b925aa9cdc4b6af0c4ffac1b3c34ed221a50e30e6a5d9d1026b9eb159"
+      },
+      "prior": {
+        "alternate": {
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "observations": 48,
+          "scripted_calls": 360,
+          "trace_sha256": "f726a9084865c92f597dc5bc9df4ff3143b5ba2424dd7851cf1d6958631f9084"
+        },
+        "boundary": {
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "observations": 363,
+          "scripted_calls": 2958,
+          "trace_sha256": "c6cdcdee188a8b4c7f97a50b5a1b07929aa555053123a4cff7f0f6eca060c9f3"
+        },
+        "dispatch": {
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "observations": 336,
+          "scripted_calls": 0,
+          "trace_sha256": "dd8478e2f0ca052365ca51ff847218407edb157b2d73eb9d5548fa49644c6ccb"
+        },
+        "entry": {
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 6,
+          "observations": 662,
+          "scripted_calls": 6304,
+          "trace_sha256": "301923257a921d767928f86378d7239e5fa709ac4f49198884f53c2c74820fc9"
+        },
+        "panel": {
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "observations": 465,
+          "scripted_calls": 3864,
+          "trace_sha256": "6cf7761fb3ed7e441f59d1f5d9a25a17e2e40bd6989f04384a4241d1b50d7d64"
+        },
+        "settle": {
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "observations": 132,
+          "scripted_calls": 1134,
+          "trace_sha256": "9ba01ddc6f68ea6dc44930fbbc313cab5768a350e7c2dd1aeaea856417184152"
+        },
+        "transfer": {
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 102,
+          "observations": 234,
+          "scripted_calls": 2170,
+          "trace_sha256": "aed277a8d0fc6d75b5ca57a073fc4acaf606c169d2e81e890bb247e2a75833a1"
+        }
+      },
+      "sha256": "8ae0961b2a748142b5e4e01f35da8ea02c08a3129d6a930beecd5d27b574826f"
+    }
+  }
+}

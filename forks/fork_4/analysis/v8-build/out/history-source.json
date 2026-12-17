@@ -1,0 +1,54 @@
+{
+  "confirmed_before_stop": {
+    "episodes_with_multiple_attempts": 24,
+    "nonterminal_purchase": 26,
+    "purchases_sent": 82
+  },
+  "decisions": {
+    "original": {
+      "changed": [],
+      "correct": 14,
+      "gains": [],
+      "losses": [],
+      "n": 24,
+      "partial_veto": [
+        "category/discard",
+        "category/unrelated_enum",
+        "department/discard",
+        "department/unrelated_enum"
+      ]
+    },
+    "supplement": {
+      "changed": [],
+      "correct": 16,
+      "gains": [],
+      "losses": [],
+      "n": 26,
+      "partial_veto": [
+        "category/identical",
+        "category/stock_zero",
+        "category/unknown_terms",
+        "category/different_kind",
+        "category/packaging",
+        "department/identical",
+        "department/stock_zero",
+        "department/unknown_terms",
+        "department/different_kind",
+        "department/packaging"
+      ]
+    }
+  },
+  "sha256": "8ae0961b2a748142b5e4e01f35da8ea02c08a3129d6a930beecd5d27b574826f",
+  "summary": {
+    "changed": 0,
+    "changed_credited": 0,
+    "changed_failing_prefixes": 0,
+    "credited_episodes_with_dearer_proposals": 6,
+    "credited_episodes_with_proposals": 8,
+    "credited_exact": 44,
+    "episodes_with_proposals": 16,
+    "exact": 65,
+    "replayed": 74,
+    "single_line_replacement_proposals": 19
+  }
+}
