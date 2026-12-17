@@ -10,12 +10,29 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 17, 2026.** The [integrated v28 development build](build-log-agent-v28-integration-Codex.md)
+is 893,601 bytes. [Independent checks](analysis/v28-integration/README.md)
+verified 9,293 bytes of common savings and 318 bytes in the larger checkout
+experiment. Both reductions preserve their respective controls. The expanded
+behavior cut unauthorized payments from 58 to 12 in the original-request
+tests and from 72 to 12 in the revision tests. All 201 recorded wins replayed
+unchanged. The remaining payment and cart-edit failures block release.
+v27 remains the last freeze. No paid v28 evaluation was run.
+
+**December 17, 2026.** The [checkout authority review](review-agent-v28-authority-Codex-2026-12-17.md)
+traces the earlier proposal's 102 unauthorized payments across 26 scripted
+scenarios. The [offline comparison](analysis/v28-authority/README.md)
+found 18 missing original restrictions and 84 releases during dialogue.
+A 12-byte experiment prevented eight more payments and preserved 201
+recorded wins. It has no spare space and remains ineligible for release.
+That investigation left the working source unchanged.
+
 **December 17, 2026.** The [v28 follow-up plan](update-plan-agent-v28-followup-Codex-2026-12-17.md)
 recovers 664 bytes for two changes to the handling of customer instructions.
 The [combined offline trial](analysis/v28-followup/README.md) improved initial
 decisions from 290 to 306 of 352 and later decisions from 148 to 160 of 220.
 It retained all 201 recorded wins on repeat replay. The remaining 42 and 60
-unauthorized payments block release. The working agent remains at `1573798d7`.
+unauthorized payments blocked release. This trial used `1573798d7` as its control.
 No paid score improvement has been established.
 
 **December 17, 2026.** The [v28 development build](build-log-agent-v28-Codex.md)

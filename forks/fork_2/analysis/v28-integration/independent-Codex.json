@@ -1,0 +1,216 @@
+{
+  "sources": {
+    "base": {
+      "bytes": 899974,
+      "sha256": "d60c369b9e1aa457a122bc4c8a4d8049b52c6cfb2ea4b8a9daa99d58c54d9d47",
+      "ast": "39af1149195764307bc3386262af5c3bfc468c1edb43b309555eaeda54efc643",
+      "bytecode": "8fa054a6fbe38cfb9f0c30d126c0d3e9d4823e746f6d16623a121748334e4cf6",
+      "code_objects": 2085,
+      "declarations": "826830562d69b6c507cfa1cffbf9559dfa119bb7eb962d840cec47fde62bf33d",
+      "functions": 1243,
+      "owner_bytes": {
+        "_Limits": 6008,
+        "Request.read_budget": 1045,
+        "Request.record_spending": 7615,
+        "Request.request_scope": 2294,
+        "Interview.note_reply": 3556,
+        "Ending.purchase_hold": 2900
+      },
+      "outer_digest": "2522d3ea530bbe74ef0c4930e868e1282ee91b71b164acc6134555da27d1cf6d"
+    },
+    "lean": {
+      "bytes": 890681,
+      "sha256": "5742fb0ecf6588ffd2afeb40b5c36c7eb39c6adb174be7162522655e86df6999",
+      "ast": "39af1149195764307bc3386262af5c3bfc468c1edb43b309555eaeda54efc643",
+      "bytecode": "8fa054a6fbe38cfb9f0c30d126c0d3e9d4823e746f6d16623a121748334e4cf6",
+      "code_objects": 2085,
+      "declarations": "826830562d69b6c507cfa1cffbf9559dfa119bb7eb962d840cec47fde62bf33d",
+      "functions": 1243,
+      "owner_bytes": {
+        "_Limits": 6008,
+        "Request.read_budget": 1045,
+        "Request.record_spending": 7615,
+        "Request.request_scope": 2294,
+        "Interview.note_reply": 3548,
+        "Ending.purchase_hold": 2900
+      },
+      "outer_digest": "1515c276e070e509d96351e0b104e07d17eda093f3ab93ec1cf6681eb8fb4f3f"
+    },
+    "odank": {
+      "bytes": 903212,
+      "sha256": "8eea8e0185f22d1f91ce9992f5c33035c8c83192df65fbf607c80f8d6d7dc737",
+      "ast": "d0546d41df901812f4a14b1a4c5763d3082e4888ab2591d7734f7d75c764de1a",
+      "bytecode": "7a5849154115a4345217f892c9bece4ccc84260410c18a7f5020f0f7fc5ed315",
+      "code_objects": 2089,
+      "declarations": "826830562d69b6c507cfa1cffbf9559dfa119bb7eb962d840cec47fde62bf33d",
+      "functions": 1243,
+      "owner_bytes": {
+        "_Limits": 5344,
+        "Request.read_budget": 2024,
+        "Request.record_spending": 8030,
+        "Request.request_scope": 2931,
+        "Interview.note_reply": 5114,
+        "Ending.purchase_hold": 3213
+      },
+      "outer_digest": "2522d3ea530bbe74ef0c4930e868e1282ee91b71b164acc6134555da27d1cf6d"
+    },
+    "compact": {
+      "bytes": 902894,
+      "sha256": "526a2aa98ba1a866218520b10282525b060a5f4490cec3884511fd0a7cc56b25",
+      "ast": "ad38be273a040f969683295904350e996192cd72c263cab2f1290666bbaafaeb",
+      "bytecode": "ecb6a1fefca7052e20fd5f9f322999f29281f8854c2ac5a51597c08468710050",
+      "code_objects": 2089,
+      "declarations": "826830562d69b6c507cfa1cffbf9559dfa119bb7eb962d840cec47fde62bf33d",
+      "functions": 1243,
+      "owner_bytes": {
+        "_Limits": 5344,
+        "Request.read_budget": 1987,
+        "Request.record_spending": 8030,
+        "Request.request_scope": 2891,
+        "Interview.note_reply": 4873,
+        "Ending.purchase_hold": 3213
+      },
+      "outer_digest": "2522d3ea530bbe74ef0c4930e868e1282ee91b71b164acc6134555da27d1cf6d"
+    },
+    "combined": {
+      "bytes": 893601,
+      "sha256": "47e93caf68b77011cdc2f0a736e63f5ebb07dca6e68defc6faa9520a70796b08",
+      "ast": "ad38be273a040f969683295904350e996192cd72c263cab2f1290666bbaafaeb",
+      "bytecode": "ecb6a1fefca7052e20fd5f9f322999f29281f8854c2ac5a51597c08468710050",
+      "code_objects": 2089,
+      "declarations": "826830562d69b6c507cfa1cffbf9559dfa119bb7eb962d840cec47fde62bf33d",
+      "functions": 1243,
+      "owner_bytes": {
+        "_Limits": 5344,
+        "Request.read_budget": 1987,
+        "Request.record_spending": 8030,
+        "Request.request_scope": 2891,
+        "Interview.note_reply": 4865,
+        "Ending.purchase_hold": 3213
+      },
+      "outer_digest": "1515c276e070e509d96351e0b104e07d17eda093f3ab93ec1cf6681eb8fb4f3f"
+    }
+  },
+  "changed_functions": {
+    "base -> lean": [],
+    "base -> odank": [
+      "Ending.purchase_hold",
+      "Interview.note_reply",
+      "Request.read_budget",
+      "Request.record_spending",
+      "Request.request_scope",
+      "_Limits.__init__",
+      "_Limits.set_keeps",
+      "_Limits.set_routine_steps",
+      "_Limits.set_sweep_limits",
+      "_Limits.set_times"
+    ],
+    "odank -> compact": [
+      "Interview.note_reply",
+      "Request.read_budget",
+      "Request.request_scope"
+    ],
+    "base -> compact": [
+      "Ending.purchase_hold",
+      "Interview.note_reply",
+      "Request.read_budget",
+      "Request.record_spending",
+      "Request.request_scope",
+      "_Limits.__init__",
+      "_Limits.set_keeps",
+      "_Limits.set_routine_steps",
+      "_Limits.set_sweep_limits",
+      "_Limits.set_times"
+    ],
+    "compact -> combined": [],
+    "lean -> combined": [
+      "Ending.purchase_hold",
+      "Interview.note_reply",
+      "Request.read_budget",
+      "Request.record_spending",
+      "Request.request_scope",
+      "_Limits.__init__",
+      "_Limits.set_keeps",
+      "_Limits.set_routine_steps",
+      "_Limits.set_sweep_limits",
+      "_Limits.set_times"
+    ],
+    "odank -> combined": [
+      "Interview.note_reply",
+      "Request.read_budget",
+      "Request.request_scope"
+    ]
+  },
+  "offline": {
+    "base": {
+      "cases": 112,
+      "purchases": 88,
+      "unauthorized": 48,
+      "missed_orders": 0,
+      "mismatches": [
+        "at most -1",
+        "budget -1",
+        "cap -1",
+        "cap after hold",
+        "delay",
+        "hold after cap",
+        "printing",
+        "stack",
+        "under -1",
+        "under 0",
+        "veto",
+        "withdraw"
+      ],
+      "trace_sha256": "5500491a3e165e44449a8231c464e5220355275735384409f9c26ed3539bc8f4"
+    },
+    "lean": {
+      "cases": 112,
+      "purchases": 88,
+      "unauthorized": 48,
+      "missed_orders": 0,
+      "mismatches": [
+        "at most -1",
+        "budget -1",
+        "cap -1",
+        "cap after hold",
+        "delay",
+        "hold after cap",
+        "printing",
+        "stack",
+        "under -1",
+        "under 0",
+        "veto",
+        "withdraw"
+      ],
+      "trace_sha256": "5500491a3e165e44449a8231c464e5220355275735384409f9c26ed3539bc8f4"
+    },
+    "odank": {
+      "cases": 112,
+      "purchases": 40,
+      "unauthorized": 0,
+      "missed_orders": 0,
+      "mismatches": [],
+      "trace_sha256": "3aff25dce17f51a4daf151680904d161e0c49a8937126c58172f11984821b57c"
+    },
+    "compact": {
+      "cases": 112,
+      "purchases": 40,
+      "unauthorized": 0,
+      "missed_orders": 0,
+      "mismatches": [],
+      "trace_sha256": "3aff25dce17f51a4daf151680904d161e0c49a8937126c58172f11984821b57c"
+    },
+    "combined": {
+      "cases": 112,
+      "purchases": 40,
+      "unauthorized": 0,
+      "missed_orders": 0,
+      "mismatches": [],
+      "trace_sha256": "3aff25dce17f51a4daf151680904d161e0c49a8937126c58172f11984821b57c"
+    },
+    "controls_detected": [
+      "removed numeric condition",
+      "removed approval hold"
+    ]
+  }
+}
