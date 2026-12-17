@@ -10,6 +10,11 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 17, 2026.** [Frozen v28](freeze-agent-v28-Codex-2026-12-17.md)
+preserves the integrated 893,601-byte source for the next comparison.
+The local packaging gate passed. Known checkout and cart-edit failures
+remain open. No v28 paid run or submission took place.
+
 **December 17, 2026.** The [v28 residual review](review-agent-v28-residual-Codex-2026-12-17.md)
 traces 22 recorded misses and separates cart edits, permission, conditional
 amounts and stock recovery. A [disposable trial](analysis/v28-residual/README.md)
@@ -1162,6 +1167,7 @@ submissions are added to this table and to their own ledgers, which name the ver
 | [v25](agent_v25.py) ([record](agent_v25.json)) | 2026-12-17 | U26. [Customer choices and local holds](build-log-agent-v25-Codex.md) | `e471ca0d2` | 899,846 | `3bcd9f4e0fd144fd3905eb4f9d7ab0b03c2ea121a1b11d8d34faf9422ff02df3` | [Passed locally](dist/gate-v25.json) | [Paid comparison](paid-eval-agent-v25-Codex-2026-12-17.md) | None | Frozen, not submitted |
 | [v26](agent_v26.py) ([record](agent_v26.json)) | 2026-12-17 | U27. [Isolated basket comparison and explicit decline](build-log-agent-v26-Codex.md) | `dad7be463` (source `db1c05075`) | 899,988 | `11dd9b19c0b06ebb5de83baff9fe1bcd2d4bcbc4818a196cdbebe90dd969e221` | [Passed locally](dist/gate-v26.json) | [Paid comparison](paid-eval-agent-v26-Codex-2026-12-17.md) | None | Frozen, not submitted |
 | [v27](agent_v27.py) ([record](agent_v27.json)) | 2026-12-17 | U28. [Isolated comparison state and explicit measurement coverage](build-log-agent-v27-Codex.md) | `1d129dc8d` | 899,961 | `0a2813d4f4967f5ee85071af0353de5f6c1bc0c7d23c7b56783772a17565c940` | [Passed locally](dist/gate-v27.json) | [Paid comparison](paid-eval-agent-v27-Codex-2026-12-17.md) | None | Frozen, not submitted |
+| [v28](agent_v28.py) ([record](agent_v28.json)) | 2026-12-17 | U29. [Integrated checkout authority and source reductions](freeze-agent-v28-Codex-2026-12-17.md) | `e61fb577e` (source `aabed4ce0`) | 893,601 | `47e93caf68b77011cdc2f0a736e63f5ebb07dca6e68defc6faa9520a70796b08` | [Passed locally](dist/gate-v28.json) | None | None | Frozen baseline, known safety failures, not submitted |
 
 **Original v2 plan.** [`agent_v2.py` plan](update-plan-agent-v2-2026-12-11.md), confirmed December 11, 2026. Its evidence is the
 [race process analysis](analysis/phase0-race-process-2026-12-11.md): in race 49, process misses are set by the task for
