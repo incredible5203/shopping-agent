@@ -148,3 +148,9 @@ The [v10 working build](analysis/v10-build/README.md) matched the selected KNFA 
 In [502 new independent checks](analysis/v10-build/independent/transfer/README.md), v10 prevented 110 prohibited repeats and preserved all 78 graded recoveries. Another 44 episodes stayed open after previously closing on a prohibited payment. The [approval review](analysis/v10-build/independent/approval/README.md) recovered four mandatory acknowledgments. The [ordinary service review](analysis/v10-build/independent/receipt/README.md) still found 17 harmful exits in its new cases. No marker was active in 82 historical payment attempts. Live impact remains unknown. **Hold release.**
 
 The [v10 snapshot](agent_v10.json) matches both working files at `6e4fc2548`. The [all-public freeze gate](dist/gate-v10.json) passed. This freeze did not run a paid evaluation or submit the agent.
+
+## V11 update plan · December 17, 2026
+
+The [v11 plan](update-plan-agent-v11-2026-12-17.md) selects the disposable PAEDV trial for implementation review. V10 remains frozen and unchanged. [Evidence and reproduction](analysis/v11-plan/README.md) include [the verified comparisons](analysis/v11-plan/out/verified.json), [dependency map](analysis/v11-plan/out/dependencies.json) and [rejected inventory changes](analysis/v11-plan/out/inventory.json).
+
+In [6,831 transfer observations](analysis/v11-plan/independent/README.md), 127 prohibited submissions were prevented and 19 additional episodes remained open. The [service review](analysis/v11-plan/receipt/README.md) found 120 fewer harmful exits, 130 remaining and three additional authorized purchases for three extra scripted requests. [Approval checks](analysis/v11-plan/approval/README.md) retained the seven earlier gaps against v0. These panels overlap. None of the 82 recorded historical purchase attempts reached the new receipt checks. **Hold release.**

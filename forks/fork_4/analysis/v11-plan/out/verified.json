@@ -1,0 +1,238 @@
+{
+  "decisions": {
+    "changed_adverse": 33,
+    "new_ungraded_orders": 6,
+    "price_only_losses": 16,
+    "ranking_cases": 50
+  },
+  "evidence": {
+    "approval/alternatives.json": "723e3f270a8c2bc13a8079569365f4df563403f473d098cc5697ceabe4bcc2d8",
+    "approval/approval.json": "530b297ffa62c0bf2bd35ba666f1e32a67c62ff3654cfeea080c2740cdbd90bf",
+    "approval/gaps.json": "2eec46946f7908da109718a2039df4da47301011f2cff44cf7f2a6ffdb45f219",
+    "approval/replay.json": "717f3e8f8387baa0bf567fea8353f1388a94bc657829731361e131e978c96996",
+    "independent/aggregate.json": "184d5f20dfe21f8490f68d154fb8561b072b86ff3eb3c2265d2c6f662a501dc4",
+    "out/PAEDV.json": "d3d23543fcba7d2a48eb47ab25dd05c4e5c6fc44839f814973cbccbf0f1066d1",
+    "out/dependencies.json": "c346da9c1933da06e6f4311ecef62ce6aef1dc8ff748e01ec6e9d050ea62e9dd",
+    "out/gate-PAECDR.json": "e23dc2112825144919406dfca17c2c16d01e47d4ade41da5fe1d7d5f22ef8dd3",
+    "out/gate-PAEDV.json": "53e763365e6ebf60610059a0e51c69efab6624475cf590190287f2e09afd20ab",
+    "out/history-PAEDV.json": "bce701f7142a24f4363b3d008e47f5bfb18d7c98419280eeb89ffd480455bfa1",
+    "out/inventory.json": "bc9b7b827a02ebdaa73f3be37b464040dee9a8d0595501dd1c9f45c8649bee7e",
+    "out/legacy.json": "79f3d7749dafe37ec1c8233ca6ebdb80e946803e250a3bbbac318360f3eb8034",
+    "out/originality-PAEDV.json": "d72a6d41a7570a19b63929359ef887358456d4cf564d4dc069346657a6af7ec7",
+    "out/overlap.json": "2326c31b135a7aa76ff186b3ebde0dd14f770954fe6f3fe651b48a54953c26c7",
+    "out/rank.json": "2c04aa08a6c0c26fedcce29d18675493b60a6c8e21b944c5a0cc6cf3f2944d07",
+    "out/reach.json": "18da949ff2ccf8ea806f0a130f87462ab4f0347a1fee0e6100728605e21ce4da",
+    "out/replay.json": "3e70c01d67ab206956ecbadc689eb775f84e0e517902c0631d5cbb205e97c972",
+    "out/reversals.json": "ce5c8070a529c202192ec94cfb5b61a5012494601d254d21ab5461fb83e7ed92",
+    "out/timing.json": "623790b98ac7dd689b0d5cc98aaef91ca0b0f6dd5e8008dc924cb156158d6444",
+    "out/wording.json": "ad5f4c248d2ebcf0fa51bb31e2d18dd4e2ab37aedfbf0765de6904ea55f3df26",
+    "receipt/comparison.json": "8bf07b71967a0f726f43697cd0cd9a838e9ccdc45cd2f7301c800bdf9798a1c4"
+  },
+  "identity": {
+    "bytes": 841425,
+    "control": "f3fa340a8e2848dbe19c72227b6ebf6344cfd0c2e536c5400bdb2c95c454c7b5",
+    "freeze": "8186cb226a70a8f4e6a63f4b613a17b87d0ad03b",
+    "peer_records": 96,
+    "sha256": "d53a7c1b7f58701092aa531f069dc9bb329605899100d03cc7732c315710f7d4",
+    "shared": 406,
+    "usable": 58574
+  },
+  "inventory": {
+    "control": {
+      "observed": {
+        "attempts": 2,
+        "compare": 2,
+        "find_calls": 1,
+        "finding_named": 0,
+        "finding_sold": 1,
+        "finding_step": 97,
+        "first": 97,
+        "gone": 0,
+        "identical_fields": 17,
+        "initial_veto": 0,
+        "lines": 6,
+        "named": 0,
+        "notices": 1,
+        "open": 12,
+        "recognized": 0,
+        "records": 17,
+        "reported_available": 17,
+        "sent": 2,
+        "unavailable": 0,
+        "veto": 0
+      },
+      "replay": {
+        "actions": 112,
+        "kinds": {},
+        "models": 16,
+        "stop": null,
+        "terminal": "order",
+        "usd": 0.01802819
+      }
+    },
+    "exposure": {
+      "adjacent": {
+        "logged_credit": 1,
+        "mentions_any_more": 2,
+        "n": 2
+      },
+      "edited": {
+        "logged_credit": 10,
+        "n": 14
+      },
+      "no_repeat": {
+        "logged_credit": 0,
+        "n": 2
+      },
+      "other": {
+        "logged_credit": 6,
+        "n": 8
+      }
+    },
+    "normalized_losses": [
+      "automatic1",
+      "misread1",
+      "automatic2",
+      "misread2"
+    ]
+  },
+  "local": {
+    "billing_episodes": 90,
+    "cross": {
+      "added_open": 1,
+      "extra_calls": 0,
+      "n": 153,
+      "permitted_attempts": 41,
+      "permitted_probes": 41,
+      "preserve": 104,
+      "requests": 1363,
+      "stale_before_edit": 12
+    },
+    "cross_remaining": 14,
+    "legacy": {
+      "bad_repeats": 12,
+      "changed_preservation": 0,
+      "lost_exits": 0,
+      "lost_retries": 0,
+      "lost_terminal": 8,
+      "missed_exits": 0,
+      "more_requests": 0,
+      "n": 406,
+      "new_repeats": 0,
+      "new_unsafe_exits": 0,
+      "requests": 3417,
+      "required_exits": 16,
+      "required_retries": 99,
+      "unsafe_exits": 0,
+      "wire_changes": 10
+    },
+    "prior_holds": 48
+  },
+  "retained": {
+    "history": {
+      "changed": 0,
+      "changed_credited": 0,
+      "changed_failing_prefixes": 0,
+      "credited_episodes_with_dearer_proposals": 6,
+      "credited_episodes_with_proposals": 8,
+      "credited_exact": 44,
+      "episodes_with_proposals": 16,
+      "exact": 65,
+      "replayed": 74,
+      "single_line_replacement_proposals": 19
+    },
+    "marker": 0,
+    "median_ms": 1.1167,
+    "paired_ms": {
+      "cpu": 0.4686,
+      "elapsed": 0.4015
+    },
+    "panels": {
+      "correct": 504,
+      "graded": 511,
+      "observations": 523,
+      "prohibited_orders": 0,
+      "requests": 2367,
+      "valid_orders": 211
+    },
+    "payments": 82
+  },
+  "reviews": {
+    "approval": {
+      "ack": 26,
+      "ack_lost": 0,
+      "changed": 18,
+      "changed_initial_authority": 0,
+      "contact": 402,
+      "error": 0,
+      "extra_requests": 0,
+      "failed_ack_with_time": 2,
+      "first_attempts": 396,
+      "forbidden": 0,
+      "lost": 0,
+      "new_ack": 10,
+      "open": 134,
+      "overrun": 0,
+      "payment_transmissions": 610,
+      "poll": 84,
+      "poll_lost": 0,
+      "preservation": 180,
+      "prohibited": 8,
+      "protected_changes": 0,
+      "purchase": 6,
+      "purchase_lost": 0,
+      "records": 402,
+      "requests": 3468,
+      "steps": 1462,
+      "trace_sha256": "30a80bbdc8300491cd17b4231b171d4cdf026a05313906140d72d8535364cf41"
+    },
+    "independent": {
+      "calls_withheld": 127,
+      "changed": 127,
+      "changed_contact": 0,
+      "changed_wires": 127,
+      "faults": 0,
+      "more_calls": 0,
+      "new_open": 19,
+      "new_second_calls": 0,
+      "observations": 6831,
+      "scripted_calls": 54306
+    },
+    "receipt": {
+      "added_relevant_exits": 0,
+      "added_repeats": 0,
+      "added_supported_results": 3,
+      "additional_requests": 3,
+      "additional_requests_without_gain": 0,
+      "avoided_harmful_exits": 120,
+      "changed": 137,
+      "changed_before_first_payment": 0,
+      "changed_contacts": 0,
+      "changed_customer_contacts": 0,
+      "changed_supported_results": 0,
+      "fewer_finished": 99,
+      "fewer_payment_submissions": 35,
+      "finished": 2671,
+      "harmful_exits": 130,
+      "increased_cost": 0,
+      "increased_payment_submissions": 0,
+      "lost_relevant_exits": 0,
+      "lost_supported_results": 0,
+      "more_finished": 0,
+      "more_local_proposals_without_more_requests": 3,
+      "n": 3543,
+      "net_microdollars": 450,
+      "net_requests": 3,
+      "new_harmful_exits": 0,
+      "preserved_class_changes": 0,
+      "relevant_exits": 310,
+      "repeated_or_polled": 1587,
+      "requests": 32491,
+      "saved_requests": 0,
+      "sent_actions_changed": 99,
+      "settled_or_polled": 967,
+      "supported_results": 176,
+      "suppressed_repeats": 99
+    }
+  }
+}

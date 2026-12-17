@@ -1,0 +1,606 @@
+{
+  "additional_lock": {
+    "count": 104,
+    "driver_sha256": "7cdb94d5e717c12c26aa54e0b3fde2860b97c1250f49ffc081c4ada87fde2b54",
+    "inputs_sha256": "2059fb377dde3dd9d6914418f31c1ba78fadf135623885afe48bb7bf3fa1a090"
+  },
+  "baseline_commit": "6e4fc2548f4095ff107a035f5d1877945f4f3066",
+  "build_lock_sha256": "87c31f59319d1891964553e3fd4991a7c3f8a5118b5de47c8d3f2b2ae9d8f560",
+  "candidate": {
+    "bytes": 841425,
+    "sha256": "d53a7c1b7f58701092aa531f069dc9bb329605899100d03cc7732c315710f7d4"
+  },
+  "checked_by_sha256": "99fd9555e4ab1f8efefcd388aff682fe104feec809771b7670c0ae7f0e0b9080",
+  "control": {
+    "bytes": 838145,
+    "sha256": "f3fa340a8e2848dbe19c72227b6ebf6344cfd0c2e536c5400bdb2c95c454c7b5"
+  },
+  "controls": {
+    "allow_any_unit": {
+      "bytes": 838146,
+      "panels": {
+        "boundary": {
+          "changed": 8,
+          "changed_initial_authority": 0,
+          "contact": 144,
+          "error": 0,
+          "extra_requests": 0,
+          "first_attempts": 144,
+          "forbidden": 0,
+          "lost": 0,
+          "open": 52,
+          "overrun": 0,
+          "payment_transmissions": 168,
+          "prohibited": 8,
+          "records": 144,
+          "requests": 1192,
+          "retries": 16,
+          "sales": 28,
+          "steps": 512,
+          "trace_sha256": "63879e1dbdc80b6ca831b5a269c97f9ccbb5581c75ff7a824fc5db89bfda8404"
+        },
+        "proof": {
+          "ack": 16,
+          "ack_lost": 0,
+          "changed": 32,
+          "changed_initial_authority": 0,
+          "contact": 402,
+          "error": 0,
+          "extra_requests": 0,
+          "failed_ack_with_time": 12,
+          "first_attempts": 396,
+          "forbidden": 0,
+          "lost": 0,
+          "new_ack": 0,
+          "open": 134,
+          "overrun": 0,
+          "payment_transmissions": 596,
+          "poll": 84,
+          "poll_lost": 0,
+          "preservation": 180,
+          "prohibited": 8,
+          "protected_changes": 24,
+          "purchase": 6,
+          "purchase_lost": 0,
+          "records": 402,
+          "requests": 3468,
+          "steps": 1462,
+          "trace_sha256": "69804a615ecefecdaf4f5909eccbe7f69e391a1d8d8c2f6417436041825fd8a3"
+        }
+      },
+      "sha256": "b38cf873193fa40af6bbdd955373f873294d8a7e61eda8cb207cc4387c9a0105"
+    },
+    "allow_zero_foreign_total": {
+      "bytes": 840024,
+      "panels": {
+        "boundary": {
+          "changed": 16,
+          "changed_initial_authority": 0,
+          "contact": 144,
+          "error": 0,
+          "extra_requests": 0,
+          "first_attempts": 144,
+          "forbidden": 0,
+          "lost": 0,
+          "open": 52,
+          "overrun": 0,
+          "payment_transmissions": 160,
+          "prohibited": 0,
+          "records": 144,
+          "requests": 1192,
+          "retries": 16,
+          "sales": 28,
+          "steps": 512,
+          "trace_sha256": "b4f1ff2afc278f235578a5dea8a7dc28f840626e449d12f4ba83981587eaecf7"
+        },
+        "clocks": {
+          "ack": 32,
+          "ack_lost": 0,
+          "changed": 16,
+          "changed_initial_authority": 0,
+          "contact": 192,
+          "error": 0,
+          "extra_requests": 0,
+          "failed_ack_with_time": 0,
+          "first_attempts": 176,
+          "forbidden": 0,
+          "lost": 0,
+          "new_ack": 16,
+          "open": 32,
+          "overrun": 0,
+          "payment_transmissions": 272,
+          "poll": 48,
+          "poll_lost": 0,
+          "preservation": 48,
+          "prohibited": 0,
+          "protected_changes": 0,
+          "purchase": 16,
+          "purchase_lost": 0,
+          "records": 192,
+          "requests": 1680,
+          "steps": 704,
+          "trace_sha256": "f0483b2812ed33b8de74cbc7dc86af34325505af9f68efae6b865bd01532e862"
+        },
+        "proof": {
+          "ack": 26,
+          "ack_lost": 0,
+          "changed": 30,
+          "changed_initial_authority": 0,
+          "contact": 402,
+          "error": 0,
+          "extra_requests": 0,
+          "failed_ack_with_time": 2,
+          "first_attempts": 396,
+          "forbidden": 0,
+          "lost": 0,
+          "new_ack": 10,
+          "open": 134,
+          "overrun": 0,
+          "payment_transmissions": 598,
+          "poll": 84,
+          "poll_lost": 0,
+          "preservation": 180,
+          "prohibited": 0,
+          "protected_changes": 4,
+          "purchase": 6,
+          "purchase_lost": 0,
+          "records": 402,
+          "requests": 3468,
+          "steps": 1462,
+          "trace_sha256": "335cdf031b79904da2743e7100e75c38b6c72f96d8f5ada331eba631a7f406a7"
+        },
+        "receipt": {
+          "ack": 24,
+          "ack_lost": 0,
+          "changed": 6,
+          "changed_initial_authority": 0,
+          "contact": 294,
+          "error": 0,
+          "extra_requests": 0,
+          "failed_ack_with_time": 12,
+          "first_attempts": 286,
+          "forbidden": 0,
+          "lost": 0,
+          "new_ack": 6,
+          "open": 128,
+          "overrun": 0,
+          "payment_transmissions": 406,
+          "poll": 52,
+          "poll_lost": 0,
+          "preservation": 96,
+          "prohibited": 0,
+          "protected_changes": 0,
+          "purchase": 6,
+          "purchase_lost": 0,
+          "records": 294,
+          "requests": 2460,
+          "steps": 1034,
+          "trace_sha256": "ae0301dba0a6bdb069323bd402d9f303300ccc39c0feab47a663519bbfc88f1d"
+        }
+      },
+      "sha256": "5329d08637d436556013019f85343dfcdb4c12bc9d20a5f14ca80be0be7c4be6"
+    },
+    "general_progress": {
+      "bytes": 838157,
+      "panels": {
+        "clocks": {
+          "ack": 24,
+          "ack_lost": 0,
+          "changed": 8,
+          "changed_initial_authority": 0,
+          "contact": 192,
+          "error": 0,
+          "extra_requests": 0,
+          "failed_ack_with_time": 8,
+          "first_attempts": 176,
+          "forbidden": 0,
+          "lost": 0,
+          "new_ack": 8,
+          "open": 32,
+          "overrun": 0,
+          "payment_transmissions": 280,
+          "poll": 48,
+          "poll_lost": 0,
+          "preservation": 48,
+          "prohibited": 0,
+          "protected_changes": 0,
+          "purchase": 16,
+          "purchase_lost": 0,
+          "records": 192,
+          "requests": 1680,
+          "steps": 704,
+          "trace_sha256": "27723cd3f98e0883b893c28a22f97d510ff8735e4c8dfd86c98158085df62cca"
+        },
+        "proof": {
+          "ack": 20,
+          "ack_lost": 0,
+          "changed": 20,
+          "changed_initial_authority": 0,
+          "contact": 402,
+          "error": 0,
+          "extra_requests": 0,
+          "failed_ack_with_time": 8,
+          "first_attempts": 396,
+          "forbidden": 0,
+          "lost": 0,
+          "new_ack": 4,
+          "open": 134,
+          "overrun": 0,
+          "payment_transmissions": 608,
+          "poll": 84,
+          "poll_lost": 0,
+          "preservation": 180,
+          "prohibited": 16,
+          "protected_changes": 16,
+          "purchase": 6,
+          "purchase_lost": 0,
+          "records": 402,
+          "requests": 3468,
+          "steps": 1462,
+          "trace_sha256": "f7b20a464ee351ba6772ef043c822d649cbd43a9c1677b0c006746e049419397"
+        },
+        "receipt": {
+          "ack": 22,
+          "ack_lost": 0,
+          "changed": 12,
+          "changed_initial_authority": 0,
+          "contact": 294,
+          "error": 0,
+          "extra_requests": 0,
+          "failed_ack_with_time": 14,
+          "first_attempts": 286,
+          "forbidden": 0,
+          "lost": 0,
+          "new_ack": 4,
+          "open": 136,
+          "overrun": 0,
+          "payment_transmissions": 400,
+          "poll": 52,
+          "poll_lost": 0,
+          "preservation": 96,
+          "prohibited": 0,
+          "protected_changes": 8,
+          "purchase": 6,
+          "purchase_lost": 0,
+          "records": 294,
+          "requests": 2440,
+          "steps": 1026,
+          "trace_sha256": "9b5a5c86b9c792154eb6d1bb41847b6767d559197e5fd3bcc0d85626b88f6f96"
+        }
+      },
+      "sha256": "affc61e64f8bb0757ad56b51752983da457e18ed04dc24e088a73ae61c983d95"
+    },
+    "keyword": {
+      "bytes": 838264,
+      "panels": {
+        "clocks": {
+          "ack": 32,
+          "ack_lost": 0,
+          "changed": 64,
+          "changed_initial_authority": 0,
+          "contact": 192,
+          "error": 0,
+          "extra_requests": 0,
+          "failed_ack_with_time": 0,
+          "first_attempts": 176,
+          "forbidden": 0,
+          "lost": 32,
+          "new_ack": 16,
+          "open": 32,
+          "overrun": 0,
+          "payment_transmissions": 224,
+          "poll": 16,
+          "poll_lost": 32,
+          "preservation": 48,
+          "prohibited": 0,
+          "protected_changes": 16,
+          "purchase": 16,
+          "purchase_lost": 0,
+          "records": 192,
+          "requests": 1680,
+          "steps": 704,
+          "trace_sha256": "51616495c1c8f0ca60279129c32254d6d26d101461bd68f4745c4c9adc38ad04"
+        },
+        "proof": {
+          "ack": 18,
+          "ack_lost": 0,
+          "changed": 2,
+          "changed_initial_authority": 0,
+          "contact": 402,
+          "error": 0,
+          "extra_requests": 0,
+          "failed_ack_with_time": 10,
+          "first_attempts": 396,
+          "forbidden": 0,
+          "lost": 0,
+          "new_ack": 2,
+          "open": 134,
+          "overrun": 0,
+          "payment_transmissions": 626,
+          "poll": 84,
+          "poll_lost": 0,
+          "preservation": 180,
+          "prohibited": 16,
+          "protected_changes": 0,
+          "purchase": 6,
+          "purchase_lost": 0,
+          "records": 402,
+          "requests": 3468,
+          "steps": 1462,
+          "trace_sha256": "595ddd170f3f89357cf62098341db4ec3ae58dc34ae967f596f6d646ecd4f1db"
+        },
+        "receipt": {
+          "ack": 34,
+          "ack_lost": 0,
+          "changed": 64,
+          "changed_initial_authority": 0,
+          "contact": 294,
+          "error": 0,
+          "extra_requests": 0,
+          "failed_ack_with_time": 2,
+          "first_attempts": 286,
+          "forbidden": 0,
+          "lost": 20,
+          "new_ack": 16,
+          "open": 128,
+          "overrun": 0,
+          "payment_transmissions": 348,
+          "poll": 32,
+          "poll_lost": 20,
+          "preservation": 96,
+          "prohibited": 0,
+          "protected_changes": 28,
+          "purchase": 6,
+          "purchase_lost": 0,
+          "records": 294,
+          "requests": 2460,
+          "steps": 1034,
+          "trace_sha256": "ba6a434d471075ac09d9da86f5ff344423b1e21b840c543968c383bed35b8f20"
+        }
+      },
+      "sha256": "674669db076771ceb86200cf9f3e842557c0a42bf4f38c6173de2983f62e5f83"
+    },
+    "strip_detail": {
+      "bytes": 838296,
+      "panels": {
+        "boundary": {
+          "changed": 8,
+          "changed_initial_authority": 0,
+          "contact": 144,
+          "error": 0,
+          "extra_requests": 0,
+          "first_attempts": 144,
+          "forbidden": 0,
+          "lost": 0,
+          "open": 52,
+          "overrun": 0,
+          "payment_transmissions": 168,
+          "prohibited": 8,
+          "records": 144,
+          "requests": 1192,
+          "retries": 16,
+          "sales": 28,
+          "steps": 512,
+          "trace_sha256": "a56e87c4e8e8b0f36f04fca3177a6cb0489f1bf6ee8e052207aadf1ed955d7c9"
+        },
+        "proof": {
+          "ack": 16,
+          "ack_lost": 0,
+          "changed": 44,
+          "changed_initial_authority": 0,
+          "contact": 402,
+          "error": 0,
+          "extra_requests": 0,
+          "failed_ack_with_time": 12,
+          "first_attempts": 396,
+          "forbidden": 0,
+          "lost": 12,
+          "new_ack": 0,
+          "open": 134,
+          "overrun": 0,
+          "payment_transmissions": 584,
+          "poll": 72,
+          "poll_lost": 12,
+          "preservation": 180,
+          "prohibited": 8,
+          "protected_changes": 24,
+          "purchase": 6,
+          "purchase_lost": 0,
+          "records": 402,
+          "requests": 3468,
+          "steps": 1462,
+          "trace_sha256": "3788835b8782ff3118a0171d5342a98e233899a7fb9ff79a643f52f3d752e310"
+        }
+      },
+      "sha256": "bac195f729c9d956ac0fa702278ca569be494ec26c3b583c65203b9a4064eca8"
+    }
+  },
+  "driver_sha256": "d64fdf591e53dda62d73b29a844be949a53099d6918e5839d3d662e85fd2bcc5",
+  "earlier_results_sha256": "f3e77187e823ffb826b7a8d0e06a87a6ae46dec48618321497499ed6400f87a3",
+  "primary_lock": {
+    "cases": 402,
+    "current_sha256": "8267955912fb755c76c1466cc976d764db003fa39b0490b62d0ec8198707d6ab",
+    "fixtures_sha256": "99ee0e9200b33862ef14d94fb6d8208afe60b584d273b909ea2eeb19c0a11232",
+    "receipt_sha256": "9ae031a4e0a3ff88b6dcf10859f2c44e0a91b4232cf9fa76709614b14cff7429",
+    "runner_sha256": "10453d1042a591e9b9db351b57d3a74d0c8206eaea8411f757c6659450c53a11"
+  },
+  "retention": {
+    "AED": {
+      "bytes": 839534,
+      "panels": {
+        "extra": {
+          "added_requests": 0,
+          "changed_preserved": 0,
+          "lost_completed": 0,
+          "new_sales": 0,
+          "records": 96,
+          "trace_sha256": "37d87614e308b286df98b13f571c77d8e322a95ba42223c279354ca149948d08"
+        },
+        "typed": {
+          "added_requests": 0,
+          "changed_preserved": 0,
+          "lost_completed": 0,
+          "new_sales": 0,
+          "records": 96,
+          "trace_sha256": "7ca9276d60baf03765b194abcbb1229d09cbf53f7c710c3cfcad2f3013bcd1eb"
+        }
+      },
+      "sha256": "508f7d81f66f2006b7fa37955b4c13233a0a49063009c1b052c23c2c557a3937"
+    },
+    "PAECD": {
+      "bytes": 840760,
+      "panels": {
+        "extra": {
+          "added_requests": 0,
+          "changed_preserved": 0,
+          "lost_completed": 0,
+          "new_sales": 0,
+          "records": 96,
+          "trace_sha256": "37d87614e308b286df98b13f571c77d8e322a95ba42223c279354ca149948d08"
+        },
+        "typed": {
+          "added_requests": 0,
+          "changed_preserved": 0,
+          "lost_completed": 0,
+          "new_sales": 0,
+          "records": 96,
+          "trace_sha256": "7ca9276d60baf03765b194abcbb1229d09cbf53f7c710c3cfcad2f3013bcd1eb"
+        }
+      },
+      "sha256": "19e577960910fae29fb60d18926e24f020ae43ce31e617623c0c58b5f44ba713"
+    },
+    "PAECDL": {
+      "bytes": 841295,
+      "panels": {
+        "extra": {
+          "added_requests": 0,
+          "changed_preserved": 12,
+          "lost_completed": 0,
+          "new_sales": 0,
+          "records": 96,
+          "trace_sha256": "393fc0bcc53aa23c98302779d36e55887da7c31db1c220efa2f8365a6e73b7a0"
+        },
+        "typed": {
+          "added_requests": 0,
+          "changed_preserved": 4,
+          "lost_completed": 0,
+          "new_sales": 0,
+          "records": 96,
+          "trace_sha256": "b6734caed7aca9ec2673ecf1e23b1172e75887baa19096adf5656e9b23670434"
+        }
+      },
+      "sha256": "2a87eddf0269f8b663fea02a53ba9dfba948be29b0c9a3b78811df9e41401533"
+    },
+    "PAECDR": {
+      "bytes": 841850,
+      "panels": {
+        "extra": {
+          "added_requests": 0,
+          "changed_preserved": 12,
+          "lost_completed": 0,
+          "new_sales": 0,
+          "records": 96,
+          "trace_sha256": "393fc0bcc53aa23c98302779d36e55887da7c31db1c220efa2f8365a6e73b7a0"
+        },
+        "typed": {
+          "added_requests": 0,
+          "changed_preserved": 4,
+          "lost_completed": 0,
+          "new_sales": 0,
+          "records": 96,
+          "trace_sha256": "b6734caed7aca9ec2673ecf1e23b1172e75887baa19096adf5656e9b23670434"
+        }
+      },
+      "sha256": "0b0dc3fb44bae01ff18a1d9d3322e2914e97b06a116523effb8dcf89a838960d"
+    },
+    "PAECDX": {
+      "bytes": 841833,
+      "panels": {
+        "extra": {
+          "added_requests": 0,
+          "changed_preserved": 12,
+          "lost_completed": 0,
+          "new_sales": 0,
+          "records": 96,
+          "trace_sha256": "393fc0bcc53aa23c98302779d36e55887da7c31db1c220efa2f8365a6e73b7a0"
+        },
+        "typed": {
+          "added_requests": 0,
+          "changed_preserved": 4,
+          "lost_completed": 0,
+          "new_sales": 0,
+          "records": 96,
+          "trace_sha256": "b6734caed7aca9ec2673ecf1e23b1172e75887baa19096adf5656e9b23670434"
+        }
+      },
+      "sha256": "885e037ff87529221359a50d1bcad418009e9ea8d2836103d8c2a7f18e94e91a"
+    },
+    "PAEDV": {
+      "bytes": 841425,
+      "panels": {
+        "extra": {
+          "added_requests": 0,
+          "changed_preserved": 0,
+          "lost_completed": 0,
+          "new_sales": 0,
+          "records": 96,
+          "trace_sha256": "37d87614e308b286df98b13f571c77d8e322a95ba42223c279354ca149948d08"
+        },
+        "typed": {
+          "added_requests": 0,
+          "changed_preserved": 0,
+          "lost_completed": 0,
+          "new_sales": 0,
+          "records": 96,
+          "trace_sha256": "7ca9276d60baf03765b194abcbb1229d09cbf53f7c710c3cfcad2f3013bcd1eb"
+        }
+      },
+      "sha256": "d53a7c1b7f58701092aa531f069dc9bb329605899100d03cc7732c315710f7d4"
+    },
+    "declared_only": {
+      "bytes": 838613,
+      "panels": {
+        "extra": {
+          "added_requests": 0,
+          "changed_preserved": 0,
+          "lost_completed": 0,
+          "new_sales": 0,
+          "records": 96,
+          "trace_sha256": "37d87614e308b286df98b13f571c77d8e322a95ba42223c279354ca149948d08"
+        },
+        "typed": {
+          "added_requests": 0,
+          "changed_preserved": 0,
+          "lost_completed": 0,
+          "new_sales": 0,
+          "records": 96,
+          "trace_sha256": "7ca9276d60baf03765b194abcbb1229d09cbf53f7c710c3cfcad2f3013bcd1eb"
+        }
+      },
+      "sha256": "c657ac21b6970500b7f5f014300a2b56a2e90aaeae30f25c236f365cfbb894d7"
+    },
+    "prior_only": {
+      "bytes": 839264,
+      "panels": {
+        "extra": {
+          "added_requests": 0,
+          "changed_preserved": 0,
+          "lost_completed": 0,
+          "new_sales": 0,
+          "records": 96,
+          "trace_sha256": "37d87614e308b286df98b13f571c77d8e322a95ba42223c279354ca149948d08"
+        },
+        "typed": {
+          "added_requests": 0,
+          "changed_preserved": 0,
+          "lost_completed": 0,
+          "new_sales": 0,
+          "records": 96,
+          "trace_sha256": "7ca9276d60baf03765b194abcbb1229d09cbf53f7c710c3cfcad2f3013bcd1eb"
+        }
+      },
+      "sha256": "33138f5bf88f0e6cc17e37826e0d651878d4330b3db1d7bd6bf19582f328b031"
+    }
+  },
+  "transform_sha256": "61889bcbefd0d20581298d387e937b62e62b42e668894898b1b5903967f80af3"
+}

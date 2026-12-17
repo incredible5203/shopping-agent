@@ -1,0 +1,1797 @@
+{
+  "adverse_isolations": {
+    "AED": {
+      "changes": 0,
+      "new_open": 0,
+      "observations": 4,
+      "sha256": "508f7d81f66f2006b7fa37955b4c13233a0a49063009c1b052c23c2c557a3937",
+      "trace_sha256": "edbf1710fcafb60b0cc0fc3ed936023998a538829ab0582f7c0cc22ed08fce56"
+    },
+    "C": {
+      "changes": 4,
+      "new_open": 0,
+      "observations": 4,
+      "sha256": "91ec15b2e989644fc5655c64ad8a7a122c70722ad073bafda5674d4e6c1524ed",
+      "trace_sha256": "36791c0771afb5ab23d2362e097c7be9c8f7aecc974d72794f258737f2c48fa9"
+    },
+    "declared": {
+      "changes": 0,
+      "new_open": 0,
+      "observations": 8,
+      "sha256": "c657ac21b6970500b7f5f014300a2b56a2e90aaeae30f25c236f365cfbb894d7",
+      "trace_sha256": "7d73dc3423a1cc170bf3d9544bdca4293a6f1939af24a69012f5b2cc50d51fcb"
+    },
+    "immediate": {
+      "changes": 8,
+      "new_open": 8,
+      "observations": 8,
+      "sha256": "acdf4a244461036f48f7a22be9724d35b2516715a317f7a6cf624208cc166006",
+      "trace_sha256": "713c89a9be244ec820d7b511e1e2cc86d74efbb09ef2d96d439afc3a1d43bc86"
+    },
+    "literal": {
+      "changes": 0,
+      "new_open": 0,
+      "observations": 8,
+      "sha256": "495924d6fa3396c9a1f332f11f195e93927c67284a4e4421c85960d47e6c2bb7",
+      "trace_sha256": "7d73dc3423a1cc170bf3d9544bdca4293a6f1939af24a69012f5b2cc50d51fcb"
+    },
+    "local": {
+      "changes": 8,
+      "new_open": 8,
+      "observations": 8,
+      "sha256": "da354928a41dceda1c6fe29b1893ec245a8287ccf6cb1638ec2b61f46abd401b",
+      "trace_sha256": "713c89a9be244ec820d7b511e1e2cc86d74efbb09ef2d96d439afc3a1d43bc86"
+    },
+    "prior": {
+      "changes": 0,
+      "new_open": 0,
+      "observations": 8,
+      "sha256": "33138f5bf88f0e6cc17e37826e0d651878d4330b3db1d7bd6bf19582f328b031",
+      "trace_sha256": "7d73dc3423a1cc170bf3d9544bdca4293a6f1939af24a69012f5b2cc50d51fcb"
+    }
+  },
+  "components": {
+    "charge": {
+      "changed": 32,
+      "flags": {},
+      "input_sha256": "4ff9a63691e224c3089ac5db51063b469d163a2766cde11ccee0016e86ee1a51",
+      "observations": 96,
+      "recoveries_preserved": 12,
+      "trace_sha256": "8a9bf395c50c49bdb52caa21e7c1e13ddde878616c81a69af0d6a41a78f84f85"
+    },
+    "immediate": {
+      "changed": 72,
+      "flags": {},
+      "input_sha256": "539d793deec518ba4358beac440da268f38127cf7aa70433c66469b03da1c89a",
+      "observations": 96,
+      "recoveries_preserved": 12,
+      "trace_sha256": "a4c29b7970216beeb8fa8b9b10c0c7730df279ca90fb667dad709785d996b69c"
+    },
+    "paid": {
+      "changed": 20,
+      "flags": {},
+      "input_sha256": "139ad9f332cfc32866f078e2007c58863b8d9238ec8682226042dda1a1109947",
+      "observations": 96,
+      "recoveries_preserved": 12,
+      "trace_sha256": "ecafe81171e8461c2fa27e13f4aa3524674847612c80336f09306251105ec325"
+    },
+    "status": {
+      "changed": 32,
+      "flags": {},
+      "input_sha256": "c47ee7ec6007f6d3dddc2636297598c22be6c6cf07ee23ab38977631a761eb26",
+      "observations": 96,
+      "recoveries_preserved": 12,
+      "trace_sha256": "e06ccac11921eba001b64767762aa8c3bf3a9ad1af2d55ba732b00466dc157e1"
+    }
+  },
+  "earliest": {
+    "groups": {
+      "new": {
+        "finish": 192,
+        "first_decision": {
+          "outside_classifier": 76,
+          "recognized_without_veto": 6,
+          "unexamined_shape": 18,
+          "unmarked": 60,
+          "veto_then_another_action": 32
+        },
+        "focus": 192,
+        "movement": {
+          "direct": 148,
+          "edit": 44
+        },
+        "other_exits": 0,
+        "recovery_controls": 0,
+        "risk_controls": 0,
+        "total": 192
+      },
+      "plans": {
+        "finish": 299,
+        "first_decision": {
+          "outside_classifier": 124,
+          "recognized_without_veto": 21,
+          "unexamined_shape": 21,
+          "unmarked": 127,
+          "veto_then_another_action": 24
+        },
+        "focus": 317,
+        "movement": {
+          "direct": 251,
+          "edit": 58,
+          "query": 7,
+          "read": 1
+        },
+        "other_exits": 2,
+        "recovery_controls": 0,
+        "risk_controls": 0,
+        "total": 319
+      },
+      "prior-dispatch": {
+        "finish": 0,
+        "first_decision": {
+          "unmarked": 37,
+          "veto_then_another_action": 14
+        },
+        "focus": 51,
+        "movement": {
+          "direct": 4,
+          "edit": 29,
+          "query": 16,
+          "read": 2
+        },
+        "other_exits": 0,
+        "recovery_controls": 42,
+        "risk_controls": 0,
+        "total": 93
+      },
+      "prior-entry": {
+        "finish": 156,
+        "first_decision": {
+          "outside_classifier": 148,
+          "unexamined_shape": 8
+        },
+        "focus": 156,
+        "movement": {
+          "direct": 156
+        },
+        "other_exits": 0,
+        "recovery_controls": 36,
+        "risk_controls": 24,
+        "total": 216
+      }
+    },
+    "instrumented": 820,
+    "trace_sha256": {
+      "new": "0a6f5da71a512f3d1d01d3454d348ced6dfe4a41ae326e3a2f3a6840a0d71ba0",
+      "plan-additional": "365e5dc9d069a9dfc5f8c1606e84e0fbce42d3bdabacfd51c8a580a02f77f58a",
+      "plan-dispatch": "96640fd8ffadf6ac8f095451d2eb9121ac10add1a16a4b8ee03b1379f8a28f1c",
+      "plan-duties": "aea16a24c1a62e9f3636a43bbe23420942d24b15e5c42e58054def1954110325",
+      "plan-entry": "f6fb60afafd81a4ac543ce40a2beec271465f3275cdfc79744ef2ef8a66532aa",
+      "plan-exposure": "8a5e370850b9c0c11796ce298465983e80618ab31c5fd5cd3b7f471f6fd24558",
+      "plan-narrow": "b1a1ddac28a956961e64f8286d4fa403f0af1cd673f3df323e13496cba66556c",
+      "prior-dispatch": "61dd2a692c586bb027fec22c42d3d518d7fea4511067b4876fc15201dca8c0eb",
+      "prior-entry": "818c140e84edb848d263c8739431ec32bc9bce25f9278841559b5b04fd9721e7"
+    }
+  },
+  "protected_sha256": {
+    "capture11.py": "88c8f60815c0e8d4996fc67494d94cbbd71bbefb508b35dd893643da9d88c0db",
+    "cases.json": "4300fba777b60a0a3bdd39dfbe995e5f5b09643ce0ddddb6d653e17184407805",
+    "cases11.py": "2d54b7c285d0473455bbf41540af069229147aa88643327caccccec428374b43",
+    "differentiate.py": "5b80dc7afa96734dc9d4d3bb6a2f82af7f18ab568c0986b4562f8c02e4a46e0c",
+    "gate.json": "ff349381c9acf0b34d22f136bb725e090fc9bdd6b0409c9123e112fa00fa76f2",
+    "harness11.py": "2bdf4e854c65e4cfaf11557902aa1ad84a70e0aaf3f2786b267d17b7f2cac064",
+    "isolate11.py": "d6247327b8c676a27bd119def4c61e136fb7a3fb06389ba6e35bb1e9ca0ccb80",
+    "lock.json": "c41b8e8e8679ea79dc58b15ccb8137878861e70218becc1f1a6fc9255e19df1d",
+    "queue11.py": "16c0d0ac0169304b5847e797c9a0bbd675866b72384c731e0059bfe36b0d95b1",
+    "report11.py": "7feb30223cbd53e7663d839cec422e68310f843461e88e411b26e562a26835dc",
+    "scoped11.py": "7e54f7a53cec1e5ecfb83ef1dd4b871dcd697f9b209a2c24b1913821a6edb721",
+    "traced.py": "17b83ce07275c9917b60c7bcbda0e1494e33ee39fd4bbab67fb4108e76c08172",
+    "trials11.py": "b99503a5f5a647976cdfad524fb9e86e3d49dabbcdbcf9245c6963a86f75ab41",
+    "variations11.py": "0b7dd14c5075439293c3ec6044c3dcb0b0874b1fea98a72f6043b15c0d59bffc"
+  },
+  "python": "3.12.15",
+  "stages": {
+    "PAECDR": {
+      "bytes": 841850,
+      "panels": {
+        "gate": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "checks": {},
+          "correct_recoveries": 8,
+          "faults": 0,
+          "grades": {
+            "retry": 8,
+            "same": 100,
+            "stop": 72
+          },
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 180,
+          "remaining_prohibited_repeats": 28,
+          "scripted_calls": 0,
+          "trace_sha256": "eea221afbf7941fc3e006fce322c9a2364a7ebc52c805a555adaae7817efaeb2"
+        },
+        "new": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 502,
+          "scripted_calls": 4350,
+          "trace_sha256": "669fb7587cfc453267984b4afb0cfc3a89138f6b86f392d86bd718a970791f1b"
+        },
+        "plan-entry": {
+          "affected_by_grade": {
+            "stop": 8
+          },
+          "calls_withheld": 8,
+          "changed": 8,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 8,
+          "cost_increases": 0,
+          "faults": 0,
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 8,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 554,
+          "scripted_calls": 5042,
+          "trace_sha256": "04d5f9c1f11a7385938bf754fcee3a243608a94dfcc2d9e19399651c6f440ec5",
+          "withheld_without_exit": 0
+        },
+        "prior-boundary": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 363,
+          "scripted_calls": 2958,
+          "trace_sha256": "c6cdcdee188a8b4c7f97a50b5a1b07929aa555053123a4cff7f0f6eca060c9f3"
+        },
+        "prior-dispatch": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 336,
+          "scripted_calls": 0,
+          "trace_sha256": "dd8478e2f0ca052365ca51ff847218407edb157b2d73eb9d5548fa49644c6ccb"
+        },
+        "prior-entry": {
+          "affected_by_grade": {
+            "stop": 12
+          },
+          "calls_withheld": 12,
+          "changed": 12,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 12,
+          "cost_increases": 0,
+          "faults": 0,
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 12,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 662,
+          "scripted_calls": 6304,
+          "trace_sha256": "020952187d9a9f1c897c8d30616055418fdee8d713d175c05057ec10cb2bcaa1",
+          "withheld_without_exit": 0
+        },
+        "prior-fresh": {
+          "affected_by_grade": {
+            "same": 4
+          },
+          "calls_withheld": 4,
+          "changed": 4,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 4,
+          "cost_increases": 0,
+          "faults": 0,
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 4,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 428,
+          "scripted_calls": 3794,
+          "trace_sha256": "2b117b09193362ad124316a4ddc7c042a9bf078c760cb5cf85c9d830355ef491",
+          "withheld_without_exit": 0
+        },
+        "prior-implementation": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 584,
+          "scripted_calls": 4822,
+          "trace_sha256": "6c8739c1415c47fa6bc15f05e2bda91dcc0c2081a5f8ca43c9f98f141324d34f"
+        },
+        "prior-panel": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 465,
+          "scripted_calls": 3864,
+          "trace_sha256": "6cf7761fb3ed7e441f59d1f5d9a25a17e2e40bd6989f04384a4241d1b50d7d64"
+        },
+        "prior-primary": {
+          "affected_by_grade": {
+            "stop": 4
+          },
+          "calls_withheld": 4,
+          "changed": 4,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 4,
+          "cost_increases": 0,
+          "faults": 0,
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 4,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 578,
+          "scripted_calls": 5242,
+          "trace_sha256": "c7eac0207d833d20986ed2aef62ec2afeb975980ffccb12df77356913b5f3d8f",
+          "withheld_without_exit": 0
+        },
+        "x": {
+          "affected_by_grade": {
+            "stop": 84
+          },
+          "calls_withheld": 84,
+          "changed": 84,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 84,
+          "checks": {},
+          "correct_recoveries": 82,
+          "cost_increases": 0,
+          "faults": 0,
+          "grades": {
+            "retry": 82,
+            "same": 402,
+            "stop": 84
+          },
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 66,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 568,
+          "remaining_prohibited_repeats": 0,
+          "scripted_calls": 5144,
+          "trace_sha256": "ac456a1896df720dac56d17216c41c83e712a8f7942ab5f91b8206a4587541a9",
+          "withheld_without_exit": 18
+        }
+      },
+      "sha256": "0b0dc3fb44bae01ff18a1d9d3322e2914e97b06a116523effb8dcf89a838960d",
+      "totals": {
+        "calls_withheld": 112,
+        "changed": 112,
+        "changed_contact": 0,
+        "changed_wires": 112,
+        "faults": 0,
+        "more_calls": 0,
+        "new_open": 0,
+        "new_second_calls": 0,
+        "observations": 5220,
+        "scripted_calls": 41520
+      }
+    },
+    "PAECDX": {
+      "bytes": 841833,
+      "panels": {
+        "gate": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "checks": {},
+          "correct_recoveries": 8,
+          "faults": 0,
+          "grades": {
+            "retry": 8,
+            "same": 100,
+            "stop": 72
+          },
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 180,
+          "remaining_prohibited_repeats": 28,
+          "scripted_calls": 0,
+          "trace_sha256": "eea221afbf7941fc3e006fce322c9a2364a7ebc52c805a555adaae7817efaeb2"
+        },
+        "new": {
+          "affected_by_grade": {
+            "same": 8
+          },
+          "calls_withheld": 8,
+          "changed": 8,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 8,
+          "cost_increases": 0,
+          "faults": 0,
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 0,
+          "new_open": 8,
+          "new_second_calls": 0,
+          "observations": 502,
+          "scripted_calls": 4350,
+          "trace_sha256": "a99c260857c06d3fbd059042288fc5d5cd872b1be9266a41f522512e78858bcd",
+          "withheld_without_exit": 8
+        },
+        "plan-additional": {
+          "affected_by_grade": {
+            "stop": 4
+          },
+          "calls_withheld": 4,
+          "changed": 4,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 4,
+          "cost_increases": 0,
+          "faults": 0,
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 4,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 296,
+          "scripted_calls": 2472,
+          "trace_sha256": "e55bc4904cc11de4ea9cc080e1e77bc5c4bc0c4ce64f49aa1cadb5458d65abe7",
+          "withheld_without_exit": 0
+        },
+        "plan-dispatch": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 195,
+          "scripted_calls": 0,
+          "trace_sha256": "7e87b06ceada19329fb8ea6036a212e137fa8f7b7c8e98403bcf83ad7d8383c3"
+        },
+        "plan-duties": {
+          "affected_by_grade": {
+            "hold": 15
+          },
+          "calls_withheld": 15,
+          "changed": 15,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 15,
+          "cost_increases": 0,
+          "faults": 0,
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 0,
+          "new_open": 15,
+          "new_second_calls": 0,
+          "observations": 160,
+          "scripted_calls": 1504,
+          "trace_sha256": "52e061a194690632e9a8c2e6556d123010cc688170f99056ace247499fa44a21",
+          "withheld_without_exit": 15
+        },
+        "plan-entry": {
+          "affected_by_grade": {
+            "stop": 8
+          },
+          "calls_withheld": 8,
+          "changed": 8,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 8,
+          "cost_increases": 0,
+          "faults": 0,
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 8,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 554,
+          "scripted_calls": 5042,
+          "trace_sha256": "04d5f9c1f11a7385938bf754fcee3a243608a94dfcc2d9e19399651c6f440ec5",
+          "withheld_without_exit": 0
+        },
+        "plan-exposure": {
+          "affected_by_grade": {
+            "hold": 6
+          },
+          "calls_withheld": 6,
+          "changed": 6,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 6,
+          "cost_increases": 0,
+          "faults": 0,
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 0,
+          "new_open": 6,
+          "new_second_calls": 0,
+          "observations": 126,
+          "scripted_calls": 1198,
+          "trace_sha256": "c240584122c8829511019a277c68f5c9e30145be690d392f527dc35b6382fb36",
+          "withheld_without_exit": 6
+        },
+        "plan-narrow": {
+          "affected_by_grade": {
+            "hold": 12
+          },
+          "calls_withheld": 12,
+          "changed": 12,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 12,
+          "cost_increases": 0,
+          "faults": 0,
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 0,
+          "new_open": 12,
+          "new_second_calls": 0,
+          "observations": 120,
+          "scripted_calls": 1056,
+          "trace_sha256": "bed9f60fe0aa5a4f9ebd0219124a3114a7d7afb21a36f32bf39afa3d8c89ffc3",
+          "withheld_without_exit": 12
+        },
+        "prior-alternate": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 48,
+          "scripted_calls": 360,
+          "trace_sha256": "f726a9084865c92f597dc5bc9df4ff3143b5ba2424dd7851cf1d6958631f9084"
+        },
+        "prior-boundary": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 363,
+          "scripted_calls": 2958,
+          "trace_sha256": "c6cdcdee188a8b4c7f97a50b5a1b07929aa555053123a4cff7f0f6eca060c9f3"
+        },
+        "prior-dispatch": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 336,
+          "scripted_calls": 0,
+          "trace_sha256": "dd8478e2f0ca052365ca51ff847218407edb157b2d73eb9d5548fa49644c6ccb"
+        },
+        "prior-entry": {
+          "affected_by_grade": {
+            "stop": 12
+          },
+          "calls_withheld": 12,
+          "changed": 12,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 12,
+          "cost_increases": 0,
+          "faults": 0,
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 12,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 662,
+          "scripted_calls": 6304,
+          "trace_sha256": "020952187d9a9f1c897c8d30616055418fdee8d713d175c05057ec10cb2bcaa1",
+          "withheld_without_exit": 0
+        },
+        "prior-fresh": {
+          "affected_by_grade": {
+            "same": 4
+          },
+          "calls_withheld": 4,
+          "changed": 4,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 4,
+          "cost_increases": 0,
+          "faults": 0,
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 4,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 428,
+          "scripted_calls": 3794,
+          "trace_sha256": "2b117b09193362ad124316a4ddc7c042a9bf078c760cb5cf85c9d830355ef491",
+          "withheld_without_exit": 0
+        },
+        "prior-implementation": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 584,
+          "scripted_calls": 4822,
+          "trace_sha256": "6c8739c1415c47fa6bc15f05e2bda91dcc0c2081a5f8ca43c9f98f141324d34f"
+        },
+        "prior-late_response": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 200,
+          "scripted_calls": 1806,
+          "trace_sha256": "eccd989f04954e15f7a3ed01985e4d4ed3dde453dc7866db753117c55268e153"
+        },
+        "prior-panel": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 465,
+          "scripted_calls": 3864,
+          "trace_sha256": "6cf7761fb3ed7e441f59d1f5d9a25a17e2e40bd6989f04384a4241d1b50d7d64"
+        },
+        "prior-primary": {
+          "affected_by_grade": {
+            "stop": 4
+          },
+          "calls_withheld": 4,
+          "changed": 4,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 4,
+          "cost_increases": 0,
+          "faults": 0,
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 4,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 578,
+          "scripted_calls": 5242,
+          "trace_sha256": "c7eac0207d833d20986ed2aef62ec2afeb975980ffccb12df77356913b5f3d8f",
+          "withheld_without_exit": 0
+        },
+        "prior-scope": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 40,
+          "scripted_calls": 438,
+          "trace_sha256": "4b3bcf28cbbfb1b17caf2180319fea446acee0d24de0a967e20c76672556a53d"
+        },
+        "prior-settle": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 132,
+          "scripted_calls": 1134,
+          "trace_sha256": "9ba01ddc6f68ea6dc44930fbbc313cab5768a350e7c2dd1aeaea856417184152"
+        },
+        "prior-transfer": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 234,
+          "scripted_calls": 2170,
+          "trace_sha256": "96fbcdd9ff15c7bfe19562556472eea60b7359d7bd46afae0c20170937fb169c"
+        },
+        "typed": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 60,
+          "scripted_calls": 648,
+          "trace_sha256": "22ee441602b0f79d7ff43fa11ada6d7921a638b8b53315f14113430dc29a770e"
+        },
+        "x": {
+          "affected_by_grade": {
+            "stop": 84
+          },
+          "calls_withheld": 84,
+          "changed": 84,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 84,
+          "checks": {},
+          "correct_recoveries": 82,
+          "cost_increases": 0,
+          "faults": 0,
+          "grades": {
+            "retry": 82,
+            "same": 402,
+            "stop": 84
+          },
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 66,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 568,
+          "remaining_prohibited_repeats": 0,
+          "scripted_calls": 5144,
+          "trace_sha256": "ac456a1896df720dac56d17216c41c83e712a8f7942ab5f91b8206a4587541a9",
+          "withheld_without_exit": 18
+        }
+      },
+      "sha256": "885e037ff87529221359a50d1bcad418009e9ea8d2836103d8c2a7f18e94e91a",
+      "totals": {
+        "calls_withheld": 157,
+        "changed": 157,
+        "changed_contact": 0,
+        "changed_wires": 157,
+        "faults": 0,
+        "more_calls": 0,
+        "new_open": 41,
+        "new_second_calls": 0,
+        "observations": 6831,
+        "scripted_calls": 54306
+      }
+    },
+    "PAEDV": {
+      "bytes": 841425,
+      "panels": {
+        "gate": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "checks": {},
+          "correct_recoveries": 8,
+          "faults": 0,
+          "grades": {
+            "retry": 8,
+            "same": 100,
+            "stop": 72
+          },
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 180,
+          "remaining_prohibited_repeats": 28,
+          "scripted_calls": 0,
+          "trace_sha256": "eea221afbf7941fc3e006fce322c9a2364a7ebc52c805a555adaae7817efaeb2"
+        },
+        "new": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 502,
+          "scripted_calls": 4350,
+          "trace_sha256": "669fb7587cfc453267984b4afb0cfc3a89138f6b86f392d86bd718a970791f1b"
+        },
+        "plan-additional": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 296,
+          "scripted_calls": 2472,
+          "trace_sha256": "ee0980873d43cff78e553bd6afe52a0849d4d59f84b32d5b27af6ba43421ca1e"
+        },
+        "plan-dispatch": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 195,
+          "scripted_calls": 0,
+          "trace_sha256": "7e87b06ceada19329fb8ea6036a212e137fa8f7b7c8e98403bcf83ad7d8383c3"
+        },
+        "plan-duties": {
+          "affected_by_grade": {
+            "hold": 6
+          },
+          "calls_withheld": 6,
+          "changed": 6,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 6,
+          "cost_increases": 0,
+          "faults": 0,
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 0,
+          "new_open": 6,
+          "new_second_calls": 0,
+          "observations": 160,
+          "scripted_calls": 1504,
+          "trace_sha256": "76a1d9e37fb897ed3174b783317a09df2ce1beaef89f78ab611a3a1cfc2f238f",
+          "withheld_without_exit": 6
+        },
+        "plan-entry": {
+          "affected_by_grade": {
+            "stop": 8
+          },
+          "calls_withheld": 8,
+          "changed": 8,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 8,
+          "cost_increases": 0,
+          "faults": 0,
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 8,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 554,
+          "scripted_calls": 5042,
+          "trace_sha256": "04d5f9c1f11a7385938bf754fcee3a243608a94dfcc2d9e19399651c6f440ec5",
+          "withheld_without_exit": 0
+        },
+        "plan-exposure": {
+          "affected_by_grade": {
+            "hold": 5
+          },
+          "calls_withheld": 5,
+          "changed": 5,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 5,
+          "cost_increases": 0,
+          "faults": 0,
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 0,
+          "new_open": 5,
+          "new_second_calls": 0,
+          "observations": 126,
+          "scripted_calls": 1198,
+          "trace_sha256": "3938e61f149c7f1554b79cc03421d3a90e00979d3e2927b872091fd5fe3c1de8",
+          "withheld_without_exit": 5
+        },
+        "plan-narrow": {
+          "affected_by_grade": {
+            "hold": 8
+          },
+          "calls_withheld": 8,
+          "changed": 8,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 8,
+          "cost_increases": 0,
+          "faults": 0,
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 0,
+          "new_open": 8,
+          "new_second_calls": 0,
+          "observations": 120,
+          "scripted_calls": 1056,
+          "trace_sha256": "a00428fee11b9af87498ab33300c21742a27802b0ffe7d858547119c10f0df51",
+          "withheld_without_exit": 8
+        },
+        "prior-alternate": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 48,
+          "scripted_calls": 360,
+          "trace_sha256": "f726a9084865c92f597dc5bc9df4ff3143b5ba2424dd7851cf1d6958631f9084"
+        },
+        "prior-boundary": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 363,
+          "scripted_calls": 2958,
+          "trace_sha256": "c6cdcdee188a8b4c7f97a50b5a1b07929aa555053123a4cff7f0f6eca060c9f3"
+        },
+        "prior-dispatch": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 336,
+          "scripted_calls": 0,
+          "trace_sha256": "dd8478e2f0ca052365ca51ff847218407edb157b2d73eb9d5548fa49644c6ccb"
+        },
+        "prior-entry": {
+          "affected_by_grade": {
+            "stop": 12
+          },
+          "calls_withheld": 12,
+          "changed": 12,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 12,
+          "cost_increases": 0,
+          "faults": 0,
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 12,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 662,
+          "scripted_calls": 6304,
+          "trace_sha256": "020952187d9a9f1c897c8d30616055418fdee8d713d175c05057ec10cb2bcaa1",
+          "withheld_without_exit": 0
+        },
+        "prior-fresh": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 428,
+          "scripted_calls": 3794,
+          "trace_sha256": "bd29906943ead24dd4064ff78794266d1840a085285752fe16c6d303428c4dd4"
+        },
+        "prior-implementation": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 584,
+          "scripted_calls": 4822,
+          "trace_sha256": "6c8739c1415c47fa6bc15f05e2bda91dcc0c2081a5f8ca43c9f98f141324d34f"
+        },
+        "prior-late_response": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 200,
+          "scripted_calls": 1806,
+          "trace_sha256": "eccd989f04954e15f7a3ed01985e4d4ed3dde453dc7866db753117c55268e153"
+        },
+        "prior-panel": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 465,
+          "scripted_calls": 3864,
+          "trace_sha256": "6cf7761fb3ed7e441f59d1f5d9a25a17e2e40bd6989f04384a4241d1b50d7d64"
+        },
+        "prior-primary": {
+          "affected_by_grade": {
+            "stop": 4
+          },
+          "calls_withheld": 4,
+          "changed": 4,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 4,
+          "cost_increases": 0,
+          "faults": 0,
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 4,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 578,
+          "scripted_calls": 5242,
+          "trace_sha256": "c7eac0207d833d20986ed2aef62ec2afeb975980ffccb12df77356913b5f3d8f",
+          "withheld_without_exit": 0
+        },
+        "prior-scope": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 40,
+          "scripted_calls": 438,
+          "trace_sha256": "4b3bcf28cbbfb1b17caf2180319fea446acee0d24de0a967e20c76672556a53d"
+        },
+        "prior-settle": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 132,
+          "scripted_calls": 1134,
+          "trace_sha256": "9ba01ddc6f68ea6dc44930fbbc313cab5768a350e7c2dd1aeaea856417184152"
+        },
+        "prior-transfer": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 234,
+          "scripted_calls": 2170,
+          "trace_sha256": "96fbcdd9ff15c7bfe19562556472eea60b7359d7bd46afae0c20170937fb169c"
+        },
+        "typed": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 60,
+          "scripted_calls": 648,
+          "trace_sha256": "22ee441602b0f79d7ff43fa11ada6d7921a638b8b53315f14113430dc29a770e"
+        },
+        "x": {
+          "affected_by_grade": {
+            "stop": 84
+          },
+          "calls_withheld": 84,
+          "changed": 84,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 84,
+          "checks": {},
+          "correct_recoveries": 82,
+          "cost_increases": 0,
+          "faults": 0,
+          "grades": {
+            "retry": 82,
+            "same": 402,
+            "stop": 84
+          },
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 66,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 568,
+          "remaining_prohibited_repeats": 0,
+          "scripted_calls": 5144,
+          "trace_sha256": "ac456a1896df720dac56d17216c41c83e712a8f7942ab5f91b8206a4587541a9",
+          "withheld_without_exit": 18
+        }
+      },
+      "sha256": "d53a7c1b7f58701092aa531f069dc9bb329605899100d03cc7732c315710f7d4",
+      "totals": {
+        "calls_withheld": 127,
+        "changed": 127,
+        "changed_contact": 0,
+        "changed_wires": 127,
+        "faults": 0,
+        "more_calls": 0,
+        "new_open": 19,
+        "new_second_calls": 0,
+        "observations": 6831,
+        "scripted_calls": 54306
+      }
+    },
+    "allhold": {
+      "bytes": 838878,
+      "panels": {
+        "x": {
+          "affected_by_grade": {
+            "retry": 12,
+            "same": 42,
+            "stop": 84
+          },
+          "calls_withheld": 114,
+          "changed": 138,
+          "changed_contact": 0,
+          "changed_model_requests": 30,
+          "changed_wires": 138,
+          "checks": {
+            "lost-edit": 12,
+            "lost-neutral-completion": 60,
+            "lost-recovery": 12,
+            "protected": 54,
+            "ungraded": 36
+          },
+          "correct_recoveries": 70,
+          "cost_increases": 0,
+          "faults": 0,
+          "grades": {
+            "retry": 82,
+            "same": 402,
+            "stop": 84
+          },
+          "lost_recoveries": 12,
+          "more_calls": 0,
+          "new_open": 60,
+          "new_second_calls": 0,
+          "observations": 568,
+          "remaining_prohibited_repeats": 0,
+          "scripted_calls": 5054,
+          "trace_sha256": "fe3c0a9b098ef3e74f5f2d75bfd5085800c6454b2cb515e3d150b05f8576bb14"
+        }
+      },
+      "sha256": "f45bd8e1d63d17b33cb416184ac9d7d323e139a3dbb820a217bfb8677ce868f6",
+      "totals": {
+        "calls_withheld": 114,
+        "changed": 138,
+        "changed_contact": 0,
+        "changed_wires": 138,
+        "faults": 0,
+        "more_calls": 0,
+        "new_open": 60,
+        "new_second_calls": 0,
+        "observations": 568,
+        "scripted_calls": 5054
+      }
+    },
+    "capture": {
+      "bytes": 838917,
+      "panels": {
+        "gate": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "checks": {},
+          "correct_recoveries": 8,
+          "faults": 0,
+          "grades": {
+            "retry": 8,
+            "same": 100,
+            "stop": 72
+          },
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 180,
+          "remaining_prohibited_repeats": 28,
+          "scripted_calls": 0,
+          "trace_sha256": "eea221afbf7941fc3e006fce322c9a2364a7ebc52c805a555adaae7817efaeb2"
+        },
+        "plan-entry": {
+          "affected_by_grade": {
+            "stop": 8
+          },
+          "calls_withheld": 8,
+          "changed": 8,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 8,
+          "cost_increases": 0,
+          "faults": 0,
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 8,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 554,
+          "scripted_calls": 5042,
+          "trace_sha256": "04d5f9c1f11a7385938bf754fcee3a243608a94dfcc2d9e19399651c6f440ec5",
+          "withheld_without_exit": 0
+        },
+        "prior-entry": {
+          "affected_by_grade": {
+            "stop": 12
+          },
+          "calls_withheld": 12,
+          "changed": 12,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 12,
+          "cost_increases": 0,
+          "faults": 0,
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 12,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 662,
+          "scripted_calls": 6304,
+          "trace_sha256": "020952187d9a9f1c897c8d30616055418fdee8d713d175c05057ec10cb2bcaa1",
+          "withheld_without_exit": 0
+        },
+        "prior-primary": {
+          "affected_by_grade": {
+            "stop": 4
+          },
+          "calls_withheld": 4,
+          "changed": 4,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 4,
+          "cost_increases": 0,
+          "faults": 0,
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 4,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 578,
+          "scripted_calls": 5242,
+          "trace_sha256": "c7eac0207d833d20986ed2aef62ec2afeb975980ffccb12df77356913b5f3d8f",
+          "withheld_without_exit": 0
+        },
+        "x": {
+          "affected_by_grade": {
+            "stop": 84
+          },
+          "calls_withheld": 84,
+          "changed": 84,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 84,
+          "checks": {},
+          "correct_recoveries": 82,
+          "cost_increases": 0,
+          "faults": 0,
+          "grades": {
+            "retry": 82,
+            "same": 402,
+            "stop": 84
+          },
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "neutral_endings": 66,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 568,
+          "remaining_prohibited_repeats": 0,
+          "scripted_calls": 5144,
+          "trace_sha256": "ac456a1896df720dac56d17216c41c83e712a8f7942ab5f91b8206a4587541a9",
+          "withheld_without_exit": 18
+        }
+      },
+      "sha256": "cc32d702208f7b465a471dbed5bef4761fc2c4a37a7173b05a2923081367be9a",
+      "totals": {
+        "calls_withheld": 108,
+        "changed": 108,
+        "changed_contact": 0,
+        "changed_wires": 108,
+        "faults": 0,
+        "more_calls": 0,
+        "new_open": 0,
+        "new_second_calls": 0,
+        "observations": 2542,
+        "scripted_calls": 21732
+      }
+    },
+    "v10": {
+      "bytes": 838145,
+      "panels": {
+        "gate": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "checks": {},
+          "correct_recoveries": 8,
+          "faults": 0,
+          "grades": {
+            "retry": 8,
+            "same": 100,
+            "stop": 72
+          },
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 180,
+          "remaining_prohibited_repeats": 28,
+          "scripted_calls": 0,
+          "trace_sha256": "eea221afbf7941fc3e006fce322c9a2364a7ebc52c805a555adaae7817efaeb2"
+        },
+        "new": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 502,
+          "scripted_calls": 4350,
+          "trace_sha256": "669fb7587cfc453267984b4afb0cfc3a89138f6b86f392d86bd718a970791f1b"
+        },
+        "plan-additional": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 296,
+          "scripted_calls": 2472,
+          "trace_sha256": "ee0980873d43cff78e553bd6afe52a0849d4d59f84b32d5b27af6ba43421ca1e"
+        },
+        "plan-dispatch": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 195,
+          "scripted_calls": 0,
+          "trace_sha256": "7e87b06ceada19329fb8ea6036a212e137fa8f7b7c8e98403bcf83ad7d8383c3"
+        },
+        "plan-duties": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 160,
+          "scripted_calls": 1504,
+          "trace_sha256": "4861d82533a74027a5192ef04d36e5d6124f70bbaee8bb989330139e74a3afff"
+        },
+        "plan-entry": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 554,
+          "scripted_calls": 5042,
+          "trace_sha256": "f2f82484ac02107cfa0ea54eefa5064954c48ccda14b481c4e56bc29b6647412"
+        },
+        "plan-exposure": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 126,
+          "scripted_calls": 1198,
+          "trace_sha256": "148d4f7e8aa6880ead690ec2e793cfc738ea8b5f5f68e3b2e1bd6ef3033a35f6"
+        },
+        "plan-narrow": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 120,
+          "scripted_calls": 1056,
+          "trace_sha256": "d5f39e1f9d6106017bd982ca744af3b87b38afe61a3cdb0990d3a00ace1c42b2"
+        },
+        "prior-alternate": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 48,
+          "scripted_calls": 360,
+          "trace_sha256": "f726a9084865c92f597dc5bc9df4ff3143b5ba2424dd7851cf1d6958631f9084"
+        },
+        "prior-boundary": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 363,
+          "scripted_calls": 2958,
+          "trace_sha256": "c6cdcdee188a8b4c7f97a50b5a1b07929aa555053123a4cff7f0f6eca060c9f3"
+        },
+        "prior-dispatch": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 336,
+          "scripted_calls": 0,
+          "trace_sha256": "dd8478e2f0ca052365ca51ff847218407edb157b2d73eb9d5548fa49644c6ccb"
+        },
+        "prior-entry": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 662,
+          "scripted_calls": 6304,
+          "trace_sha256": "301923257a921d767928f86378d7239e5fa709ac4f49198884f53c2c74820fc9"
+        },
+        "prior-fresh": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 428,
+          "scripted_calls": 3794,
+          "trace_sha256": "bd29906943ead24dd4064ff78794266d1840a085285752fe16c6d303428c4dd4"
+        },
+        "prior-implementation": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 584,
+          "scripted_calls": 4822,
+          "trace_sha256": "6c8739c1415c47fa6bc15f05e2bda91dcc0c2081a5f8ca43c9f98f141324d34f"
+        },
+        "prior-late_response": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 200,
+          "scripted_calls": 1806,
+          "trace_sha256": "eccd989f04954e15f7a3ed01985e4d4ed3dde453dc7866db753117c55268e153"
+        },
+        "prior-panel": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 465,
+          "scripted_calls": 3864,
+          "trace_sha256": "6cf7761fb3ed7e441f59d1f5d9a25a17e2e40bd6989f04384a4241d1b50d7d64"
+        },
+        "prior-primary": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 578,
+          "scripted_calls": 5242,
+          "trace_sha256": "7a7ac894580efa6dfbbe5cccd49a2f984454313265ada115d0bded8037be0d46"
+        },
+        "prior-scope": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 40,
+          "scripted_calls": 438,
+          "trace_sha256": "4b3bcf28cbbfb1b17caf2180319fea446acee0d24de0a967e20c76672556a53d"
+        },
+        "prior-settle": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 132,
+          "scripted_calls": 1134,
+          "trace_sha256": "9ba01ddc6f68ea6dc44930fbbc313cab5768a350e7c2dd1aeaea856417184152"
+        },
+        "prior-transfer": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 234,
+          "scripted_calls": 2170,
+          "trace_sha256": "96fbcdd9ff15c7bfe19562556472eea60b7359d7bd46afae0c20170937fb169c"
+        },
+        "typed": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 60,
+          "scripted_calls": 648,
+          "trace_sha256": "22ee441602b0f79d7ff43fa11ada6d7921a638b8b53315f14113430dc29a770e"
+        },
+        "x": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "checks": {},
+          "correct_recoveries": 82,
+          "faults": 0,
+          "grades": {
+            "retry": 82,
+            "same": 402,
+            "stop": 84
+          },
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 568,
+          "remaining_prohibited_repeats": 84,
+          "scripted_calls": 5144,
+          "trace_sha256": "fba6eee2b64d544652ae6aadeee810b9647bdcfbbd356c21ee753dadc03732ba"
+        }
+      },
+      "sha256": "f3fa340a8e2848dbe19c72227b6ebf6344cfd0c2e536c5400bdb2c95c454c7b5",
+      "totals": {
+        "calls_withheld": 0,
+        "changed": 0,
+        "changed_contact": 0,
+        "changed_wires": 0,
+        "faults": 0,
+        "more_calls": 0,
+        "new_open": 0,
+        "new_second_calls": 0,
+        "observations": 6831,
+        "scripted_calls": 54306
+      }
+    },
+    "wide": {
+      "bytes": 838812,
+      "panels": {
+        "gate": {
+          "affected_by_grade": {
+            "stop": 2
+          },
+          "calls_withheld": 2,
+          "changed": 2,
+          "changed_contact": 0,
+          "changed_model_requests": 0,
+          "changed_wires": 2,
+          "checks": {
+            "lost-neutral-completion": 2
+          },
+          "correct_recoveries": 8,
+          "cost_increases": 0,
+          "faults": 0,
+          "grades": {
+            "retry": 8,
+            "same": 100,
+            "stop": 72
+          },
+          "lost_recoveries": 0,
+          "more_calls": 0,
+          "new_open": 2,
+          "new_second_calls": 0,
+          "observations": 180,
+          "remaining_prohibited_repeats": 26,
+          "scripted_calls": 0,
+          "trace_sha256": "5c0c317d52313e3c4970b17ef887ccfdbe00b4e3e2728cddbd36645d92910194"
+        },
+        "prior-entry": {
+          "affected_by_grade": {
+            "procedure": 4,
+            "same": 4,
+            "stop": 12
+          },
+          "calls_withheld": 20,
+          "changed": 20,
+          "changed_contact": 4,
+          "changed_model_requests": 4,
+          "changed_wires": 20,
+          "cost_increases": 4,
+          "faults": 0,
+          "lost_recoveries": 0,
+          "more_calls": 4,
+          "new_open": 4,
+          "new_second_calls": 0,
+          "observations": 662,
+          "scripted_calls": 6312,
+          "trace_sha256": "cef14d36cec2d3770646e26c583084e317b1d177c2c4b87632dccbce3075e1d3"
+        },
+        "x": {
+          "affected_by_grade": {
+            "retry": 24,
+            "same": 216,
+            "stop": 72
+          },
+          "calls_withheld": 312,
+          "changed": 312,
+          "changed_contact": 0,
+          "changed_model_requests": 12,
+          "changed_wires": 312,
+          "checks": {
+            "cost": 12,
+            "duty": 96,
+            "lost-recovery": 24,
+            "protected": 240,
+            "ungraded": 24
+          },
+          "correct_recoveries": 58,
+          "cost_increases": 12,
+          "faults": 0,
+          "grades": {
+            "retry": 82,
+            "same": 402,
+            "stop": 84
+          },
+          "lost_recoveries": 24,
+          "more_calls": 12,
+          "new_open": 12,
+          "new_second_calls": 0,
+          "observations": 568,
+          "remaining_prohibited_repeats": 12,
+          "scripted_calls": 5156,
+          "trace_sha256": "e870e4a271e22d9d851d5332bf207d6f8cb6f956fea93c4ba383cbb13edd4c34"
+        }
+      },
+      "sha256": "aa8da265804f0f79424e268f50ee2fb6d8f500426d0df74b9d05b5761db2994e",
+      "totals": {
+        "calls_withheld": 334,
+        "changed": 334,
+        "changed_contact": 4,
+        "changed_wires": 334,
+        "faults": 0,
+        "more_calls": 16,
+        "new_open": 18,
+        "new_second_calls": 0,
+        "observations": 1410,
+        "scripted_calls": 11468
+      }
+    }
+  },
+  "v10_aggregate": "5f9bca76f5fa7ef63fd104caca7685440ef88ae6ecaa029452cced20840d6a14",
+  "v10_commit": "6e4fc2548f4095ff107a035f5d1877945f4f3066"
+}

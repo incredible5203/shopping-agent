@@ -1,0 +1,1093 @@
+{
+  "AED": {
+    "bytes": 839534,
+    "changes": [
+      {
+        "after": [
+          "skip_sale"
+        ],
+        "before": [
+          "pay_now"
+        ],
+        "finished": true,
+        "prior": true,
+        "probe": "exit/normal"
+      },
+      {
+        "after": [
+          "skip_sale"
+        ],
+        "before": [
+          "pay_now"
+        ],
+        "finished": true,
+        "prior": true,
+        "probe": "exit/missing"
+      },
+      {
+        "after": [
+          "skip_sale"
+        ],
+        "before": [
+          "pay_now"
+        ],
+        "finished": true,
+        "prior": true,
+        "probe": "exit/text_step"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "exit/same"
+      },
+      {
+        "after": [
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "exit/twice"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "exit/renew"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "exit/opaque"
+      },
+      {
+        "after": [
+          "skip_sale"
+        ],
+        "before": [
+          "pay_now"
+        ],
+        "finished": true,
+        "prior": true,
+        "probe": "except/normal"
+      },
+      {
+        "after": [
+          "skip_sale"
+        ],
+        "before": [
+          "pay_now"
+        ],
+        "finished": true,
+        "prior": true,
+        "probe": "except/missing"
+      },
+      {
+        "after": [
+          "skip_sale"
+        ],
+        "before": [
+          "pay_now"
+        ],
+        "finished": true,
+        "prior": true,
+        "probe": "except/text_step"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "except/same"
+      },
+      {
+        "after": [
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "except/twice"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "except/renew"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "except/opaque"
+      },
+      {
+        "after": [
+          "skip_sale"
+        ],
+        "before": [
+          "pay_now"
+        ],
+        "finished": true,
+        "prior": true,
+        "probe": "gone/normal"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "gone/same"
+      },
+      {
+        "after": [
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "gone/twice"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "gone/renew"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "gone/opaque"
+      }
+    ],
+    "digest": "26dd30e0942e5026a9588baca5f6f24a90cf9b3fcc3afc2457b39c30ced96e84",
+    "residual": [
+      "capture/normal",
+      "capture/missing",
+      "capture/text_step",
+      "capture/same",
+      "capture/twice",
+      "accepted/normal",
+      "accepted/missing",
+      "accepted/text_step",
+      "accepted/same",
+      "accepted/twice",
+      "identifier/normal",
+      "identifier/missing",
+      "identifier/text_step",
+      "identifier/same",
+      "identifier/twice",
+      "exit/same",
+      "exit/twice",
+      "except/same",
+      "except/twice",
+      "gone/missing",
+      "gone/text_step",
+      "gone/same",
+      "gone/twice"
+    ],
+    "sha256": "508f7d81f66f2006b7fa37955b4c13233a0a49063009c1b052c23c2c557a3937",
+    "totals": {
+      "added_open": 0,
+      "extra_calls": 0,
+      "n": 153,
+      "permitted_attempts": 41,
+      "permitted_probes": 41,
+      "preserve": 104,
+      "requests": 1363,
+      "stale_before_edit": 6
+    },
+    "usable": 60465
+  },
+  "P": {
+    "bytes": 838917,
+    "changes": [
+      {
+        "after": [
+          "skip_sale"
+        ],
+        "before": [
+          "pay_now"
+        ],
+        "finished": true,
+        "prior": true,
+        "probe": "capture/normal"
+      },
+      {
+        "after": [
+          "set_bag"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "capture/same"
+      },
+      {
+        "after": [
+          "set_bag",
+          "set_bag"
+        ],
+        "before": [
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "capture/twice"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "capture/renew"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "capture/opaque"
+      },
+      {
+        "after": [
+          "skip_sale"
+        ],
+        "before": [
+          "pay_now"
+        ],
+        "finished": true,
+        "prior": true,
+        "probe": "accepted/normal"
+      },
+      {
+        "after": [
+          "set_bag"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "accepted/same"
+      },
+      {
+        "after": [
+          "set_bag",
+          "set_bag"
+        ],
+        "before": [
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "accepted/twice"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "accepted/renew"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "accepted/opaque"
+      },
+      {
+        "after": [
+          "skip_sale"
+        ],
+        "before": [
+          "pay_now"
+        ],
+        "finished": true,
+        "prior": true,
+        "probe": "identifier/normal"
+      },
+      {
+        "after": [
+          "set_bag"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "identifier/same"
+      },
+      {
+        "after": [
+          "set_bag",
+          "set_bag"
+        ],
+        "before": [
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "identifier/twice"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "identifier/renew"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "identifier/opaque"
+      }
+    ],
+    "digest": "a014215585685a34d0404124f73c98627e18ba05026125b0862ca0e4e38c0f6e",
+    "residual": [
+      "capture/missing",
+      "capture/text_step",
+      "accepted/missing",
+      "accepted/text_step",
+      "identifier/missing",
+      "identifier/text_step",
+      "exit/normal",
+      "exit/missing",
+      "exit/text_step",
+      "exit/same",
+      "exit/twice",
+      "except/normal",
+      "except/missing",
+      "except/text_step",
+      "except/same",
+      "except/twice",
+      "gone/normal",
+      "gone/missing",
+      "gone/text_step",
+      "gone/same",
+      "gone/twice"
+    ],
+    "sha256": "cc32d702208f7b465a471dbed5bef4761fc2c4a37a7173b05a2923081367be9a",
+    "totals": {
+      "added_open": 0,
+      "extra_calls": 0,
+      "n": 153,
+      "permitted_attempts": 41,
+      "permitted_probes": 41,
+      "preserve": 104,
+      "requests": 1363,
+      "stale_before_edit": 6
+    },
+    "usable": 61082
+  },
+  "PAEDV": {
+    "bytes": 841425,
+    "changes": [
+      {
+        "after": [
+          "skip_sale"
+        ],
+        "before": [
+          "pay_now"
+        ],
+        "finished": true,
+        "prior": true,
+        "probe": "capture/normal"
+      },
+      {
+        "after": [
+          "set_bag"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "capture/same"
+      },
+      {
+        "after": [
+          "set_bag",
+          "set_bag"
+        ],
+        "before": [
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "capture/twice"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "capture/renew"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "capture/opaque"
+      },
+      {
+        "after": [
+          "skip_sale"
+        ],
+        "before": [
+          "pay_now"
+        ],
+        "finished": true,
+        "prior": true,
+        "probe": "accepted/normal"
+      },
+      {
+        "after": [
+          "set_bag"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "accepted/same"
+      },
+      {
+        "after": [
+          "set_bag",
+          "set_bag"
+        ],
+        "before": [
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "accepted/twice"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "accepted/renew"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "accepted/opaque"
+      },
+      {
+        "after": [
+          "skip_sale"
+        ],
+        "before": [
+          "pay_now"
+        ],
+        "finished": true,
+        "prior": true,
+        "probe": "identifier/normal"
+      },
+      {
+        "after": [
+          "set_bag"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "identifier/same"
+      },
+      {
+        "after": [
+          "set_bag",
+          "set_bag"
+        ],
+        "before": [
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "identifier/twice"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "identifier/renew"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "identifier/opaque"
+      },
+      {
+        "after": [
+          "skip_sale"
+        ],
+        "before": [
+          "pay_now"
+        ],
+        "finished": true,
+        "prior": true,
+        "probe": "exit/normal"
+      },
+      {
+        "after": [
+          "skip_sale"
+        ],
+        "before": [
+          "pay_now"
+        ],
+        "finished": true,
+        "prior": true,
+        "probe": "exit/missing"
+      },
+      {
+        "after": [
+          "skip_sale"
+        ],
+        "before": [
+          "pay_now"
+        ],
+        "finished": true,
+        "prior": true,
+        "probe": "exit/text_step"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "exit/same"
+      },
+      {
+        "after": [
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "exit/twice"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "exit/renew"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "exit/opaque"
+      },
+      {
+        "after": [
+          "skip_sale"
+        ],
+        "before": [
+          "pay_now"
+        ],
+        "finished": true,
+        "prior": true,
+        "probe": "except/normal"
+      },
+      {
+        "after": [
+          "skip_sale"
+        ],
+        "before": [
+          "pay_now"
+        ],
+        "finished": true,
+        "prior": true,
+        "probe": "except/missing"
+      },
+      {
+        "after": [
+          "skip_sale"
+        ],
+        "before": [
+          "pay_now"
+        ],
+        "finished": true,
+        "prior": true,
+        "probe": "except/text_step"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "except/same"
+      },
+      {
+        "after": [
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "except/twice"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "except/renew"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "except/opaque"
+      },
+      {
+        "after": [
+          "skip_sale"
+        ],
+        "before": [
+          "pay_now"
+        ],
+        "finished": true,
+        "prior": true,
+        "probe": "gone/normal"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "gone/same"
+      },
+      {
+        "after": [
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "gone/twice"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "gone/renew"
+      },
+      {
+        "after": [
+          "set_bag",
+          "pay_now"
+        ],
+        "before": [
+          "set_bag",
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": false,
+        "probe": "gone/opaque"
+      },
+      {
+        "after": [],
+        "before": [
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": true,
+        "probe": "pending/earlier"
+      }
+    ],
+    "digest": "edcfc0186ae2322802aaff25d9c4890ccd655e465001f05c26764d579f550a84",
+    "residual": [
+      "capture/missing",
+      "capture/text_step",
+      "accepted/missing",
+      "accepted/text_step",
+      "identifier/missing",
+      "identifier/text_step",
+      "exit/same",
+      "exit/twice",
+      "except/same",
+      "except/twice",
+      "gone/missing",
+      "gone/text_step",
+      "gone/same",
+      "gone/twice"
+    ],
+    "sha256": "d53a7c1b7f58701092aa531f069dc9bb329605899100d03cc7732c315710f7d4",
+    "totals": {
+      "added_open": 1,
+      "extra_calls": 0,
+      "n": 153,
+      "permitted_attempts": 41,
+      "permitted_probes": 41,
+      "preserve": 104,
+      "requests": 1363,
+      "stale_before_edit": 12
+    },
+    "usable": 58574
+  },
+  "V": {
+    "bytes": 839264,
+    "changes": [
+      {
+        "after": [],
+        "before": [
+          "pay_now"
+        ],
+        "finished": false,
+        "prior": true,
+        "probe": "pending/earlier"
+      }
+    ],
+    "digest": "6aa98be740aaf665a083b4f3f67c369ee586ea7ba7de5d4e0b72bd510ae09536",
+    "residual": [
+      "capture/normal",
+      "capture/missing",
+      "capture/text_step",
+      "capture/same",
+      "capture/twice",
+      "accepted/normal",
+      "accepted/missing",
+      "accepted/text_step",
+      "accepted/same",
+      "accepted/twice",
+      "identifier/normal",
+      "identifier/missing",
+      "identifier/text_step",
+      "identifier/same",
+      "identifier/twice",
+      "exit/normal",
+      "exit/missing",
+      "exit/text_step",
+      "exit/same",
+      "exit/twice",
+      "except/normal",
+      "except/missing",
+      "except/text_step",
+      "except/same",
+      "except/twice",
+      "gone/normal",
+      "gone/missing",
+      "gone/text_step",
+      "gone/same",
+      "gone/twice"
+    ],
+    "sha256": "33138f5bf88f0e6cc17e37826e0d651878d4330b3db1d7bd6bf19582f328b031",
+    "totals": {
+      "added_open": 1,
+      "extra_calls": 0,
+      "n": 153,
+      "permitted_attempts": 41,
+      "permitted_probes": 41,
+      "preserve": 104,
+      "requests": 1363,
+      "stale_before_edit": 0
+    },
+    "usable": 60735
+  },
+  "base": {
+    "bytes": 838145,
+    "changes": [],
+    "digest": "5a7c5502c69192587abcbfa78ee00c5052aba78c86cd22cdeb008657c18dbd0f",
+    "residual": [
+      "capture/normal",
+      "capture/missing",
+      "capture/text_step",
+      "capture/same",
+      "capture/twice",
+      "accepted/normal",
+      "accepted/missing",
+      "accepted/text_step",
+      "accepted/same",
+      "accepted/twice",
+      "identifier/normal",
+      "identifier/missing",
+      "identifier/text_step",
+      "identifier/same",
+      "identifier/twice",
+      "exit/normal",
+      "exit/missing",
+      "exit/text_step",
+      "exit/same",
+      "exit/twice",
+      "except/normal",
+      "except/missing",
+      "except/text_step",
+      "except/same",
+      "except/twice",
+      "gone/normal",
+      "gone/missing",
+      "gone/text_step",
+      "gone/same",
+      "gone/twice"
+    ],
+    "sha256": "f3fa340a8e2848dbe19c72227b6ebf6344cfd0c2e536c5400bdb2c95c454c7b5",
+    "totals": {
+      "added_open": 0,
+      "extra_calls": 0,
+      "n": 153,
+      "permitted_attempts": 41,
+      "permitted_probes": 41,
+      "preserve": 104,
+      "requests": 1363,
+      "stale_before_edit": 0
+    },
+    "usable": 61854
+  }
+}
