@@ -1,0 +1,622 @@
+{
+  "frozen": "3bcd9f4e0fd144fd3905eb4f9d7ab0b03c2ea121a1b11d8d34faf9422ff02df3",
+  "cleanup": "f3e77405045486b9be807b436c8668ba4c8fbe497bac1df01b08832194172089",
+  "candidate": "11dd9b19c0b06ebb5de83baff9fe1bcd2d4bcbc4818a196cdbebe90dd969e221",
+  "histories": {
+    "v24": {
+      "native_reproduced": 74,
+      "provider_clocks": 1,
+      "recorded_requests": 1379,
+      "recorded_actions": 2536,
+      "arms": {
+        "frozen": {
+          "exact": 68,
+          "matched_requests": 1194,
+          "common_store_actions": 2413,
+          "credited_exact": 52,
+          "same_body_store_stops": 0,
+          "histories_sha256": "4012395c22c3a4afb44b0a1cbec2c359ce8d6db144c1e59e4492e24502e48932"
+        },
+        "cleanup": {
+          "exact": 68,
+          "matched_requests": 1194,
+          "common_store_actions": 2413,
+          "credited_exact": 52,
+          "same_body_store_stops": 0,
+          "histories_sha256": "4012395c22c3a4afb44b0a1cbec2c359ce8d6db144c1e59e4492e24502e48932"
+        },
+        "read_only": {
+          "exact": 68,
+          "matched_requests": 1194,
+          "common_store_actions": 2413,
+          "credited_exact": 52,
+          "same_body_store_stops": 0,
+          "histories_sha256": "4012395c22c3a4afb44b0a1cbec2c359ce8d6db144c1e59e4492e24502e48932"
+        },
+        "integrated": {
+          "exact": 68,
+          "matched_requests": 1194,
+          "common_store_actions": 2413,
+          "credited_exact": 52,
+          "same_body_store_stops": 0,
+          "histories_sha256": "4012395c22c3a4afb44b0a1cbec2c359ce8d6db144c1e59e4492e24502e48932"
+        }
+      },
+      "differences": {
+        "cleanup_vs_frozen": 0,
+        "read_vs_cleanup": 0,
+        "advisory_vs_read": 0,
+        "integrated_vs_frozen": 0
+      },
+      "changed": [],
+      "history_index_sha256": "1ed064a570a90e2cbd534f7d8900bfb9bb886bc85754a3db3dd1794a19eb5d58"
+    },
+    "v25": {
+      "native_reproduced": 74,
+      "provider_clocks": 2,
+      "recorded_requests": 1504,
+      "recorded_actions": 2558,
+      "arms": {
+        "frozen": {
+          "exact": 74,
+          "matched_requests": 1504,
+          "common_store_actions": 2558,
+          "credited_exact": 47,
+          "same_body_store_stops": 0,
+          "histories_sha256": "07e99a98ed14d559992404925cb97b2db2ee29a2c171a08af852749f062cafb1"
+        },
+        "cleanup": {
+          "exact": 74,
+          "matched_requests": 1504,
+          "common_store_actions": 2558,
+          "credited_exact": 47,
+          "same_body_store_stops": 0,
+          "histories_sha256": "07e99a98ed14d559992404925cb97b2db2ee29a2c171a08af852749f062cafb1"
+        },
+        "read_only": {
+          "exact": 72,
+          "matched_requests": 1502,
+          "common_store_actions": 2549,
+          "credited_exact": 47,
+          "same_body_store_stops": 0,
+          "histories_sha256": "e9b657cd8d127bade420981be3be69af4f2c40fa89ca6f77defd1a46af94fdb6"
+        },
+        "integrated": {
+          "exact": 72,
+          "matched_requests": 1502,
+          "common_store_actions": 2549,
+          "credited_exact": 47,
+          "same_body_store_stops": 0,
+          "histories_sha256": "4bb5c5e120464c3aed74798a28fc1677d9e4cd2f39c0f648f0cd0a0108fd5c93"
+        }
+      },
+      "differences": {
+        "cleanup_vs_frozen": 0,
+        "read_vs_cleanup": 2,
+        "advisory_vs_read": 2,
+        "integrated_vs_frozen": 2
+      },
+      "changed": [
+        {
+          "cell": "K6",
+          "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+          "credited": false,
+          "provider": false,
+          "recorded_requests": 24,
+          "recorded_actions": 98,
+          "reads": [
+            {
+              "start": 93,
+              "stop": 94,
+              "note_sha256": "a1ec5704aa24d14bab41d368a05f8b688c79a4d02b66d874b962086d6063c9c3"
+            }
+          ],
+          "advisory": {
+            "content_prefix_unchanged": true,
+            "note_hash_verified": true,
+            "previous_messages": 67,
+            "integrated_messages": 68,
+            "cache_markers_changed": true,
+            "previous_cache": [
+              {
+                "message": 1,
+                "role": "system",
+                "control": {
+                  "type": "ephemeral"
+                }
+              },
+              {
+                "message": 66,
+                "role": "tool",
+                "control": {
+                  "type": "ephemeral"
+                }
+              }
+            ],
+            "integrated_cache": [
+              {
+                "message": 1,
+                "role": "system",
+                "control": {
+                  "type": "ephemeral"
+                }
+              },
+              {
+                "message": 67,
+                "role": "user",
+                "control": {
+                  "type": "ephemeral"
+                }
+              }
+            ]
+          },
+          "read_vs_cleanup": {
+            "common_inference": 23,
+            "request_number": 24,
+            "changed_fields": [
+              "messages"
+            ],
+            "tools_changed": false,
+            "request_sha256": [
+              "3909b2951d1a4648e6144b8fa9984e7e4f5ad95415cbfaaaab906d58d94a5a76",
+              "79d5adb4b475c79b93194dbab668e2cb355ae1f2d00151f27dbbce76b1632c4f"
+            ],
+            "common_actions": 93,
+            "first_different_actions": [
+              {
+                "name": "put_quantity",
+                "args": {
+                  "article": "p-97eb98e713a9",
+                  "count_needed": 1,
+                  "verb_type": "discard"
+                }
+              },
+              {
+                "name": "contrast_products",
+                "args": {
+                  "chosen_listings": [
+                    "p-d88489cf73b2",
+                    "p-ee497ff6a7cc"
+                  ]
+                }
+              }
+            ],
+            "identical_store_history": false,
+            "before": {
+              "exact": true,
+              "matched": 24,
+              "stop": null,
+              "store_prefix": 98,
+              "end": {
+                "actions": 98,
+                "cart": {
+                  "p-150ab7d1f288": 1,
+                  "p-389d3d969e7f": 1,
+                  "p-6a8a72d6e843": 1,
+                  "p-97eb98e713a9": 1,
+                  "p-ae500f565d07": 1
+                },
+                "contacts": 3,
+                "orders": 0,
+                "declines": 1,
+                "termination": "declined",
+                "end_reason": "finished"
+              }
+            },
+            "after": {
+              "exact": false,
+              "matched": 23,
+              "stop": 24,
+              "store_prefix": 93,
+              "end": {
+                "actions": 94,
+                "cart": {
+                  "p-150ab7d1f288": 1,
+                  "p-389d3d969e7f": 1,
+                  "p-6a8a72d6e843": 1,
+                  "p-97eb98e713a9": 1,
+                  "p-ae500f565d07": 1
+                },
+                "contacts": 3,
+                "orders": 0,
+                "declines": 0,
+                "termination": null,
+                "end_reason": null
+              }
+            }
+          },
+          "advisory_vs_read": {
+            "common_inference": 23,
+            "request_number": 24,
+            "changed_fields": [
+              "messages"
+            ],
+            "tools_changed": false,
+            "request_sha256": [
+              "79d5adb4b475c79b93194dbab668e2cb355ae1f2d00151f27dbbce76b1632c4f",
+              "cf6d64641abe136bcad299d1bf8b3fc7fbe9e12ee93583b0f152a7a0b4af1ff8"
+            ],
+            "common_actions": 94,
+            "first_different_actions": [
+              null,
+              null
+            ],
+            "identical_store_history": true,
+            "before": {
+              "exact": false,
+              "matched": 23,
+              "stop": 24,
+              "store_prefix": 93,
+              "end": {
+                "actions": 94,
+                "cart": {
+                  "p-150ab7d1f288": 1,
+                  "p-389d3d969e7f": 1,
+                  "p-6a8a72d6e843": 1,
+                  "p-97eb98e713a9": 1,
+                  "p-ae500f565d07": 1
+                },
+                "contacts": 3,
+                "orders": 0,
+                "declines": 0,
+                "termination": null,
+                "end_reason": null
+              }
+            },
+            "after": {
+              "exact": false,
+              "matched": 23,
+              "stop": 24,
+              "store_prefix": 93,
+              "end": {
+                "actions": 94,
+                "cart": {
+                  "p-150ab7d1f288": 1,
+                  "p-389d3d969e7f": 1,
+                  "p-6a8a72d6e843": 1,
+                  "p-97eb98e713a9": 1,
+                  "p-ae500f565d07": 1
+                },
+                "contacts": 3,
+                "orders": 0,
+                "declines": 0,
+                "termination": null,
+                "end_reason": null
+              }
+            }
+          },
+          "integrated_vs_frozen": {
+            "common_inference": 23,
+            "request_number": 24,
+            "changed_fields": [
+              "messages"
+            ],
+            "tools_changed": false,
+            "request_sha256": [
+              "3909b2951d1a4648e6144b8fa9984e7e4f5ad95415cbfaaaab906d58d94a5a76",
+              "cf6d64641abe136bcad299d1bf8b3fc7fbe9e12ee93583b0f152a7a0b4af1ff8"
+            ],
+            "common_actions": 93,
+            "first_different_actions": [
+              {
+                "name": "put_quantity",
+                "args": {
+                  "article": "p-97eb98e713a9",
+                  "count_needed": 1,
+                  "verb_type": "discard"
+                }
+              },
+              {
+                "name": "contrast_products",
+                "args": {
+                  "chosen_listings": [
+                    "p-d88489cf73b2",
+                    "p-ee497ff6a7cc"
+                  ]
+                }
+              }
+            ],
+            "identical_store_history": false,
+            "before": {
+              "exact": true,
+              "matched": 24,
+              "stop": null,
+              "store_prefix": 98,
+              "end": {
+                "actions": 98,
+                "cart": {
+                  "p-150ab7d1f288": 1,
+                  "p-389d3d969e7f": 1,
+                  "p-6a8a72d6e843": 1,
+                  "p-97eb98e713a9": 1,
+                  "p-ae500f565d07": 1
+                },
+                "contacts": 3,
+                "orders": 0,
+                "declines": 1,
+                "termination": "declined",
+                "end_reason": "finished"
+              }
+            },
+            "after": {
+              "exact": false,
+              "matched": 23,
+              "stop": 24,
+              "store_prefix": 93,
+              "end": {
+                "actions": 94,
+                "cart": {
+                  "p-150ab7d1f288": 1,
+                  "p-389d3d969e7f": 1,
+                  "p-6a8a72d6e843": 1,
+                  "p-97eb98e713a9": 1,
+                  "p-ae500f565d07": 1
+                },
+                "contacts": 3,
+                "orders": 0,
+                "declines": 0,
+                "termination": null,
+                "end_reason": null
+              }
+            }
+          }
+        },
+        {
+          "cell": "smoke-basket",
+          "task": "t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48",
+          "credited": false,
+          "provider": true,
+          "recorded_requests": 29,
+          "recorded_actions": 120,
+          "reads": [
+            {
+              "start": 116,
+              "stop": 117,
+              "note_sha256": "51ad4f7db3ab025b3da74e40b396956265b452044b879f0b6aea309c270086ed"
+            }
+          ],
+          "advisory": {
+            "content_prefix_unchanged": true,
+            "note_hash_verified": true,
+            "previous_messages": 67,
+            "integrated_messages": 68,
+            "cache_markers_changed": true,
+            "previous_cache": [
+              {
+                "message": 1,
+                "role": "system",
+                "control": {
+                  "type": "ephemeral"
+                }
+              },
+              {
+                "message": 66,
+                "role": "tool",
+                "control": {
+                  "type": "ephemeral"
+                }
+              }
+            ],
+            "integrated_cache": [
+              {
+                "message": 1,
+                "role": "system",
+                "control": {
+                  "type": "ephemeral"
+                }
+              },
+              {
+                "message": 67,
+                "role": "user",
+                "control": {
+                  "type": "ephemeral"
+                }
+              }
+            ]
+          },
+          "read_vs_cleanup": {
+            "common_inference": 28,
+            "request_number": 29,
+            "changed_fields": [
+              "messages"
+            ],
+            "tools_changed": false,
+            "request_sha256": [
+              "69a094157ea91458916a1501cef3a495ecec838054f31cd2f6cb277eaa27f5ce",
+              "a30a68b24283b5f5301fe16e06304d3c0f931117339ea81d966a9b364cca1823"
+            ],
+            "common_actions": 116,
+            "first_different_actions": [
+              {
+                "name": "find_goods",
+                "args": {
+                  "free_search_for": "jam pack",
+                  "token_token": "vuvepa4"
+                }
+              },
+              {
+                "name": "contrast_products",
+                "args": {
+                  "chosen_listings": [
+                    "p-ae500f565d07",
+                    "p-dba5e0dccfd3",
+                    "p-19e2a107e709",
+                    "p-1e0fcc3253cb"
+                  ]
+                }
+              }
+            ],
+            "identical_store_history": false,
+            "before": {
+              "exact": true,
+              "matched": 29,
+              "stop": null,
+              "store_prefix": 120,
+              "end": {
+                "actions": 120,
+                "cart": {
+                  "p-10dea96f8a77": 1,
+                  "p-71cf98a7ab0f": 1,
+                  "p-b2966827e541": 1
+                },
+                "contacts": 3,
+                "orders": 0,
+                "declines": 1,
+                "termination": "declined",
+                "end_reason": "finished"
+              }
+            },
+            "after": {
+              "exact": false,
+              "matched": 28,
+              "stop": 29,
+              "store_prefix": 116,
+              "end": {
+                "actions": 117,
+                "cart": {
+                  "p-10dea96f8a77": 1,
+                  "p-71cf98a7ab0f": 1,
+                  "p-b2966827e541": 1
+                },
+                "contacts": 3,
+                "orders": 0,
+                "declines": 0,
+                "termination": null,
+                "end_reason": null
+              }
+            }
+          },
+          "advisory_vs_read": {
+            "common_inference": 28,
+            "request_number": 29,
+            "changed_fields": [
+              "messages"
+            ],
+            "tools_changed": false,
+            "request_sha256": [
+              "a30a68b24283b5f5301fe16e06304d3c0f931117339ea81d966a9b364cca1823",
+              "76ca366b16f80004283170e34565d7c7acc1f899e9d1a2739f7311a3aba2aab1"
+            ],
+            "common_actions": 117,
+            "first_different_actions": [
+              null,
+              null
+            ],
+            "identical_store_history": true,
+            "before": {
+              "exact": false,
+              "matched": 28,
+              "stop": 29,
+              "store_prefix": 116,
+              "end": {
+                "actions": 117,
+                "cart": {
+                  "p-10dea96f8a77": 1,
+                  "p-71cf98a7ab0f": 1,
+                  "p-b2966827e541": 1
+                },
+                "contacts": 3,
+                "orders": 0,
+                "declines": 0,
+                "termination": null,
+                "end_reason": null
+              }
+            },
+            "after": {
+              "exact": false,
+              "matched": 28,
+              "stop": 29,
+              "store_prefix": 116,
+              "end": {
+                "actions": 117,
+                "cart": {
+                  "p-10dea96f8a77": 1,
+                  "p-71cf98a7ab0f": 1,
+                  "p-b2966827e541": 1
+                },
+                "contacts": 3,
+                "orders": 0,
+                "declines": 0,
+                "termination": null,
+                "end_reason": null
+              }
+            }
+          },
+          "integrated_vs_frozen": {
+            "common_inference": 28,
+            "request_number": 29,
+            "changed_fields": [
+              "messages"
+            ],
+            "tools_changed": false,
+            "request_sha256": [
+              "69a094157ea91458916a1501cef3a495ecec838054f31cd2f6cb277eaa27f5ce",
+              "76ca366b16f80004283170e34565d7c7acc1f899e9d1a2739f7311a3aba2aab1"
+            ],
+            "common_actions": 116,
+            "first_different_actions": [
+              {
+                "name": "find_goods",
+                "args": {
+                  "free_search_for": "jam pack",
+                  "token_token": "vuvepa4"
+                }
+              },
+              {
+                "name": "contrast_products",
+                "args": {
+                  "chosen_listings": [
+                    "p-ae500f565d07",
+                    "p-dba5e0dccfd3",
+                    "p-19e2a107e709",
+                    "p-1e0fcc3253cb"
+                  ]
+                }
+              }
+            ],
+            "identical_store_history": false,
+            "before": {
+              "exact": true,
+              "matched": 29,
+              "stop": null,
+              "store_prefix": 120,
+              "end": {
+                "actions": 120,
+                "cart": {
+                  "p-10dea96f8a77": 1,
+                  "p-71cf98a7ab0f": 1,
+                  "p-b2966827e541": 1
+                },
+                "contacts": 3,
+                "orders": 0,
+                "declines": 1,
+                "termination": "declined",
+                "end_reason": "finished"
+              }
+            },
+            "after": {
+              "exact": false,
+              "matched": 28,
+              "stop": 29,
+              "store_prefix": 116,
+              "end": {
+                "actions": 117,
+                "cart": {
+                  "p-10dea96f8a77": 1,
+                  "p-71cf98a7ab0f": 1,
+                  "p-b2966827e541": 1
+                },
+                "contacts": 3,
+                "orders": 0,
+                "declines": 0,
+                "termination": null,
+                "end_reason": null
+              }
+            }
+          }
+        }
+      ],
+      "history_index_sha256": "7655c85eac78cb139ea4b4acb019a03c5dedde0599f5a47a0c4cc0176974beeb"
+    }
+  }
+}

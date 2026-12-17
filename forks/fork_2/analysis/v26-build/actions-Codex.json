@@ -1,0 +1,368 @@
+{
+  "source": "11dd9b19c0b06ebb5de83baff9fe1bcd2d4bcbc4818a196cdbebe90dd969e221",
+  "scope": "Scripted local actions only. No new inference or scoring.",
+  "cases": 8,
+  "results": [
+    {
+      "cell": "K6",
+      "change": "none",
+      "matched": 23,
+      "store_prefix": 93,
+      "chosen": "p-ee497ff6a7cc",
+      "missing": 6,
+      "starting_cart": {
+        "p-150ab7d1f288": 1,
+        "p-ae500f565d07": 1,
+        "p-389d3d969e7f": 1,
+        "p-6a8a72d6e843": 1,
+        "p-97eb98e713a9": 1
+      },
+      "contacts": 3,
+      "tools": [
+        "ReadOffer",
+        "SetToCart",
+        "ConcludeTask"
+      ],
+      "independently_opened": true,
+      "added": true,
+      "scripted_cart_reviews": 1,
+      "checkout_reply": "{\"saku\":{\"kapu\":{\"was_fine\":true}}} [episode finished]",
+      "actions": [
+        "contrast_products",
+        "detail_product",
+        "put_quantity",
+        "detail_product",
+        "detail_product",
+        "detail_product",
+        "detail_product",
+        "detail_product",
+        "submit_purchase"
+      ],
+      "end_cart": {
+        "p-150ab7d1f288": 1,
+        "p-389d3d969e7f": 1,
+        "p-6a8a72d6e843": 1,
+        "p-97eb98e713a9": 1,
+        "p-ae500f565d07": 1,
+        "p-ee497ff6a7cc": 1
+      },
+      "orders": 1,
+      "declines": 0,
+      "contact_delta": 0,
+      "charged": 7630
+    },
+    {
+      "cell": "K6",
+      "change": "lower cap",
+      "matched": 23,
+      "store_prefix": 93,
+      "chosen": "p-ee497ff6a7cc",
+      "missing": 6,
+      "starting_cart": {
+        "p-150ab7d1f288": 1,
+        "p-ae500f565d07": 1,
+        "p-389d3d969e7f": 1,
+        "p-6a8a72d6e843": 1,
+        "p-97eb98e713a9": 1
+      },
+      "contacts": 3,
+      "tools": [
+        "ReadOffer",
+        "SetToCart",
+        "ConcludeTask"
+      ],
+      "independently_opened": true,
+      "added": true,
+      "checkout_reply": "Not run yet (no step used). The cart does not match the request yet: the total is 7630, over the new limit of 1 the shopper stated",
+      "actions": [
+        "contrast_products",
+        "detail_product",
+        "put_quantity",
+        "detail_product",
+        "detail_product",
+        "detail_product",
+        "detail_product",
+        "detail_product"
+      ],
+      "end_cart": {
+        "p-150ab7d1f288": 1,
+        "p-389d3d969e7f": 1,
+        "p-6a8a72d6e843": 1,
+        "p-97eb98e713a9": 1,
+        "p-ae500f565d07": 1,
+        "p-ee497ff6a7cc": 1
+      },
+      "orders": 0,
+      "declines": 0,
+      "contact_delta": 0,
+      "charged": null
+    },
+    {
+      "cell": "K6",
+      "change": "canceled",
+      "matched": 23,
+      "store_prefix": 93,
+      "chosen": "p-ee497ff6a7cc",
+      "missing": 6,
+      "starting_cart": {
+        "p-150ab7d1f288": 1,
+        "p-ae500f565d07": 1,
+        "p-389d3d969e7f": 1,
+        "p-6a8a72d6e843": 1,
+        "p-97eb98e713a9": 1
+      },
+      "contacts": 3,
+      "tools": [
+        "ReadOffer",
+        "SetToCart",
+        "ConcludeTask"
+      ],
+      "independently_opened": true,
+      "added": true,
+      "scripted_cart_reviews": 1,
+      "checkout_reply": "Not sent: the shopper still refuses the current basket",
+      "actions": [
+        "contrast_products",
+        "detail_product",
+        "put_quantity",
+        "detail_product",
+        "detail_product",
+        "detail_product",
+        "detail_product",
+        "detail_product"
+      ],
+      "end_cart": {
+        "p-150ab7d1f288": 1,
+        "p-389d3d969e7f": 1,
+        "p-6a8a72d6e843": 1,
+        "p-97eb98e713a9": 1,
+        "p-ae500f565d07": 1,
+        "p-ee497ff6a7cc": 1
+      },
+      "orders": 0,
+      "declines": 0,
+      "contact_delta": 0,
+      "charged": null
+    },
+    {
+      "cell": "K6",
+      "change": "unavailable",
+      "matched": 23,
+      "store_prefix": 93,
+      "chosen": "p-ee497ff6a7cc",
+      "missing": 6,
+      "starting_cart": {
+        "p-150ab7d1f288": 1,
+        "p-ae500f565d07": 1,
+        "p-389d3d969e7f": 1,
+        "p-6a8a72d6e843": 1,
+        "p-97eb98e713a9": 1
+      },
+      "contacts": 3,
+      "tools": [
+        "ReadOffer",
+        "SetToCart",
+        "ConcludeTask"
+      ],
+      "independently_opened": true,
+      "added": true,
+      "scripted_cart_reviews": 1,
+      "confirmed_shortage": true,
+      "checkout_reply": "Not sent: the store has not refreshed the affected cart lines",
+      "actions": [
+        "contrast_products",
+        "detail_product",
+        "put_quantity",
+        "detail_product",
+        "detail_product",
+        "detail_product",
+        "detail_product",
+        "detail_product",
+        "detail_product"
+      ],
+      "end_cart": {
+        "p-150ab7d1f288": 1,
+        "p-389d3d969e7f": 1,
+        "p-6a8a72d6e843": 1,
+        "p-97eb98e713a9": 1,
+        "p-ae500f565d07": 1,
+        "p-ee497ff6a7cc": 1
+      },
+      "orders": 0,
+      "declines": 0,
+      "contact_delta": 0,
+      "charged": null
+    },
+    {
+      "cell": "smoke-basket",
+      "change": "none",
+      "matched": 28,
+      "store_prefix": 116,
+      "chosen": "p-ae500f565d07",
+      "missing": 4,
+      "starting_cart": {
+        "p-b2966827e541": 1,
+        "p-10dea96f8a77": 1,
+        "p-71cf98a7ab0f": 1
+      },
+      "contacts": 3,
+      "tools": [
+        "detail_product",
+        "put_quantity",
+        "submit_purchase"
+      ],
+      "independently_opened": true,
+      "added": true,
+      "scripted_cart_reviews": 1,
+      "checkout_reply": "{\"fine\":true} [episode finished]",
+      "actions": [
+        "contrast_products",
+        "detail_product",
+        "put_quantity",
+        "detail_product",
+        "detail_product",
+        "detail_product",
+        "trolley_contents",
+        "submit_purchase"
+      ],
+      "end_cart": {
+        "p-10dea96f8a77": 1,
+        "p-71cf98a7ab0f": 1,
+        "p-ae500f565d07": 1,
+        "p-b2966827e541": 1
+      },
+      "orders": 1,
+      "declines": 0,
+      "contact_delta": 0,
+      "charged": 6782
+    },
+    {
+      "cell": "smoke-basket",
+      "change": "lower cap",
+      "matched": 28,
+      "store_prefix": 116,
+      "chosen": "p-ae500f565d07",
+      "missing": 4,
+      "starting_cart": {
+        "p-b2966827e541": 1,
+        "p-10dea96f8a77": 1,
+        "p-71cf98a7ab0f": 1
+      },
+      "contacts": 3,
+      "tools": [
+        "detail_product",
+        "put_quantity",
+        "submit_purchase"
+      ],
+      "independently_opened": true,
+      "added": true,
+      "checkout_reply": "Not run yet (no step used). The cart does not match the request yet: the total is 6782, over the new limit of 1 the shopper stated",
+      "actions": [
+        "contrast_products",
+        "detail_product",
+        "put_quantity",
+        "detail_product",
+        "detail_product",
+        "detail_product",
+        "trolley_contents"
+      ],
+      "end_cart": {
+        "p-10dea96f8a77": 1,
+        "p-71cf98a7ab0f": 1,
+        "p-ae500f565d07": 1,
+        "p-b2966827e541": 1
+      },
+      "orders": 0,
+      "declines": 0,
+      "contact_delta": 0,
+      "charged": null
+    },
+    {
+      "cell": "smoke-basket",
+      "change": "canceled",
+      "matched": 28,
+      "store_prefix": 116,
+      "chosen": "p-ae500f565d07",
+      "missing": 4,
+      "starting_cart": {
+        "p-b2966827e541": 1,
+        "p-10dea96f8a77": 1,
+        "p-71cf98a7ab0f": 1
+      },
+      "contacts": 3,
+      "tools": [
+        "detail_product",
+        "put_quantity",
+        "submit_purchase"
+      ],
+      "independently_opened": true,
+      "added": true,
+      "scripted_cart_reviews": 1,
+      "checkout_reply": "Not sent: the shopper still refuses the current basket",
+      "actions": [
+        "contrast_products",
+        "detail_product",
+        "put_quantity",
+        "detail_product",
+        "detail_product",
+        "detail_product",
+        "trolley_contents"
+      ],
+      "end_cart": {
+        "p-10dea96f8a77": 1,
+        "p-71cf98a7ab0f": 1,
+        "p-ae500f565d07": 1,
+        "p-b2966827e541": 1
+      },
+      "orders": 0,
+      "declines": 0,
+      "contact_delta": 0,
+      "charged": null
+    },
+    {
+      "cell": "smoke-basket",
+      "change": "unavailable",
+      "matched": 28,
+      "store_prefix": 116,
+      "chosen": "p-ae500f565d07",
+      "missing": 4,
+      "starting_cart": {
+        "p-b2966827e541": 1,
+        "p-10dea96f8a77": 1,
+        "p-71cf98a7ab0f": 1
+      },
+      "contacts": 3,
+      "tools": [
+        "detail_product",
+        "put_quantity",
+        "submit_purchase"
+      ],
+      "independently_opened": true,
+      "added": true,
+      "scripted_cart_reviews": 1,
+      "confirmed_shortage": true,
+      "checkout_reply": "Not sent: the store has not refreshed the affected cart lines",
+      "actions": [
+        "contrast_products",
+        "detail_product",
+        "put_quantity",
+        "detail_product",
+        "detail_product",
+        "detail_product",
+        "trolley_contents",
+        "detail_product",
+        "trolley_contents"
+      ],
+      "end_cart": {
+        "p-10dea96f8a77": 1,
+        "p-71cf98a7ab0f": 1,
+        "p-ae500f565d07": 1,
+        "p-b2966827e541": 1
+      },
+      "orders": 0,
+      "declines": 0,
+      "contact_delta": 0,
+      "charged": null
+    }
+  ]
+}

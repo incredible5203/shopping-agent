@@ -10,12 +10,14 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
-**December 17, 2026.** The [v26 plan](update-plan-agent-v26-Codex-2026-12-17.md)
-prioritizes one missing basket item at the point of decline. The
-[offline experiments](analysis/v26-plan/README.md) cover both ways to end a
-shop visit, earlier successes and changes in customer instructions. Separate
-tests ruled out the two proposed shortcuts for choice and item matching.
-There is no v26 release. For this and later plans, follow the
+**December 17, 2026.** The [v26 development build](build-log-agent-v26-Codex.md)
+compares listings for a single missing basket item before an already scheduled
+decision. A decline on that turn is honored. The [offline checks](analysis/v26-build/README.md)
+preserved all recorded successes and stopped at two changed model inputs.
+The working artifact is 899,988 bytes. It has no new paid score or release.
+The [v26 plan](update-plan-agent-v26-Codex-2026-12-17.md) and
+[earlier experiments](analysis/v26-plan/README.md) explain the scope and the
+rejected changes to customer choices and product matching. For later plans, follow the
 [standing planning instructions](../../AGENTS.md#test-for-regressions-before-finalizing-every-update-plan-user-december-17-2026).
 
 **December 17, 2026.** [v25](agent_v25.py) is frozen at 899,846 bytes.

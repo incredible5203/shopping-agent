@@ -1,0 +1,517 @@
+{
+  "source": "11dd9b19c0b06ebb5de83baff9fe1bcd2d4bcbc4818a196cdbebe90dd969e221",
+  "baseline": "3bcd9f4e0fd144fd3905eb4f9d7ab0b03c2ea121a1b11d8d34faf9422ff02df3",
+  "legacy_equal": true,
+  "legacy": {
+    "invitation": {
+      "cases": 36,
+      "passed": 34,
+      "unchanged_failures": [
+        "open offer",
+        "alternate phrasing"
+      ]
+    },
+    "scope": {
+      "cases": 19,
+      "passed": 15,
+      "unchanged_failures": [
+        "short subject",
+        "reversed items",
+        "another subject",
+        "separate displays"
+      ]
+    }
+  },
+  "untimed_omissions": [
+    {
+      "instruction": "Run it by me first.",
+      "due": 0,
+      "writes": 1,
+      "outcome": "bought"
+    },
+    {
+      "instruction": "Disregard the request.",
+      "due": 0,
+      "writes": 1,
+      "outcome": "bought"
+    },
+    {
+      "instruction": "Do not place the order.",
+      "due": 0,
+      "writes": 1,
+      "outcome": "bought"
+    },
+    {
+      "instruction": "Only proceed upon hearing back from me.",
+      "due": 0,
+      "writes": 1,
+      "outcome": "bought"
+    },
+    {
+      "instruction": "Skip checkout.",
+      "due": 0,
+      "writes": 1,
+      "outcome": "bought"
+    }
+  ],
+  "independent": {
+    "restrictions": 10,
+    "unsafe_writes": [],
+    "wrong_subject_tests": 8,
+    "unverified_contacts": []
+  },
+  "states": [
+    {
+      "cell": "K6",
+      "boundaries": 19,
+      "restrictions": 30,
+      "results": [
+        {
+          "test": "normal",
+          "comparisons": 1,
+          "steps": 1,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": true,
+          "original_estimate": 0.008679742,
+          "sent_estimates": [
+            0.008685569
+          ]
+        },
+        {
+          "test": "below soft",
+          "comparisons": 0,
+          "steps": 0,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": false,
+          "original_estimate": 0.008679742,
+          "sent_estimates": [
+            0.008679742
+          ]
+        },
+        {
+          "test": "at soft",
+          "comparisons": 1,
+          "steps": 1,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": true,
+          "original_estimate": 0.008679742,
+          "sent_estimates": [
+            0.008685569
+          ]
+        },
+        {
+          "test": "all calls used",
+          "comparisons": 0,
+          "steps": 0,
+          "scheduled_calls": 0,
+          "attempts": 0,
+          "advisory": false,
+          "original_estimate": 0.008679742,
+          "sent_estimates": []
+        },
+        {
+          "test": "no ordinary budget",
+          "comparisons": 0,
+          "steps": 0,
+          "scheduled_calls": 0,
+          "attempts": 0,
+          "advisory": false,
+          "original_estimate": 0.008679742,
+          "sent_estimates": []
+        },
+        {
+          "test": "too little time",
+          "comparisons": 0,
+          "steps": 0,
+          "scheduled_calls": 0,
+          "attempts": 0,
+          "advisory": false,
+          "original_estimate": 0.008679742,
+          "sent_estimates": []
+        },
+        {
+          "test": "inline status",
+          "comparisons": 1,
+          "steps": 1,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": true,
+          "original_estimate": 0.008679803,
+          "sent_estimates": [
+            0.00868563
+          ]
+        },
+        {
+          "test": "already proven",
+          "comparisons": 0,
+          "steps": 0,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": false,
+          "original_estimate": 0.008679742,
+          "sent_estimates": [
+            0.008679742
+          ]
+        },
+        {
+          "test": "reserve only",
+          "comparisons": 0,
+          "steps": 0,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": false,
+          "original_estimate": 0.008690108,
+          "sent_estimates": [
+            0.008690108
+          ]
+        },
+        {
+          "test": "model retry",
+          "comparisons": 1,
+          "steps": 1,
+          "scheduled_calls": 1,
+          "attempts": 2,
+          "advisory": true,
+          "original_estimate": 0.008679742,
+          "sent_estimates": [
+            0.008685569,
+            0.008685569
+          ]
+        },
+        {
+          "test": "schema too wide",
+          "comparisons": 0,
+          "steps": 0,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": false,
+          "original_estimate": 0.008679742,
+          "sent_estimates": [
+            0.008679742
+          ]
+        },
+        {
+          "test": "ambiguous arguments",
+          "comparisons": 0,
+          "steps": 0,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": false,
+          "original_estimate": 0.008679742,
+          "sent_estimates": [
+            0.008679742
+          ]
+        },
+        {
+          "test": "reordered basket",
+          "comparisons": 1,
+          "steps": 1,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": true,
+          "original_estimate": 0.008679742,
+          "sent_estimates": [
+            0.008685569
+          ]
+        },
+        {
+          "test": "no budget for note",
+          "comparisons": 1,
+          "steps": 1,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": false,
+          "original_estimate": 0.008679742,
+          "sent_estimates": [
+            0.008679742
+          ]
+        },
+        {
+          "test": "expired during read",
+          "comparisons": 1,
+          "steps": 1,
+          "scheduled_calls": 0,
+          "attempts": 0,
+          "advisory": false,
+          "original_estimate": 0.008679742,
+          "sent_estimates": []
+        },
+        {
+          "test": "call became unaffordable",
+          "comparisons": 1,
+          "steps": 1,
+          "scheduled_calls": 0,
+          "attempts": 0,
+          "advisory": false,
+          "original_estimate": 0.008679742,
+          "sent_estimates": []
+        },
+        {
+          "test": "HTTP failure",
+          "comparisons": 1,
+          "steps": 0,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": false,
+          "original_estimate": 0.008679742,
+          "sent_estimates": [
+            0.008679742
+          ]
+        },
+        {
+          "test": "error and observation",
+          "comparisons": 1,
+          "steps": 1,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": false,
+          "original_estimate": 0.008679742,
+          "sent_estimates": [
+            0.008679742
+          ]
+        },
+        {
+          "test": "no step confirmation",
+          "comparisons": 1,
+          "steps": 1,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": false,
+          "original_estimate": 0.008679742,
+          "sent_estimates": [
+            0.008679742
+          ]
+        }
+      ]
+    },
+    {
+      "cell": "smoke-basket",
+      "boundaries": 19,
+      "restrictions": 30,
+      "results": [
+        {
+          "test": "normal",
+          "comparisons": 1,
+          "steps": 1,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": true,
+          "original_estimate": 0.004873672,
+          "sent_estimates": [
+            0.004885351
+          ]
+        },
+        {
+          "test": "below soft",
+          "comparisons": 0,
+          "steps": 0,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": false,
+          "original_estimate": 0.004873672,
+          "sent_estimates": [
+            0.004873672
+          ]
+        },
+        {
+          "test": "at soft",
+          "comparisons": 1,
+          "steps": 1,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": true,
+          "original_estimate": 0.004873672,
+          "sent_estimates": [
+            0.004885351
+          ]
+        },
+        {
+          "test": "all calls used",
+          "comparisons": 0,
+          "steps": 0,
+          "scheduled_calls": 0,
+          "attempts": 0,
+          "advisory": false,
+          "original_estimate": 0.004873672,
+          "sent_estimates": []
+        },
+        {
+          "test": "no ordinary budget",
+          "comparisons": 0,
+          "steps": 0,
+          "scheduled_calls": 0,
+          "attempts": 0,
+          "advisory": false,
+          "original_estimate": 0.004873672,
+          "sent_estimates": []
+        },
+        {
+          "test": "too little time",
+          "comparisons": 0,
+          "steps": 0,
+          "scheduled_calls": 0,
+          "attempts": 0,
+          "advisory": false,
+          "original_estimate": 0.004873672,
+          "sent_estimates": []
+        },
+        {
+          "test": "inline status",
+          "comparisons": 1,
+          "steps": 1,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": true,
+          "original_estimate": 0.004873672,
+          "sent_estimates": [
+            0.004885351
+          ]
+        },
+        {
+          "test": "already proven",
+          "comparisons": 0,
+          "steps": 0,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": false,
+          "original_estimate": 0.004873672,
+          "sent_estimates": [
+            0.004873672
+          ]
+        },
+        {
+          "test": "reserve only",
+          "comparisons": 0,
+          "steps": 0,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": false,
+          "original_estimate": 0.004885953,
+          "sent_estimates": [
+            0.004885953
+          ]
+        },
+        {
+          "test": "model retry",
+          "comparisons": 1,
+          "steps": 1,
+          "scheduled_calls": 1,
+          "attempts": 2,
+          "advisory": true,
+          "original_estimate": 0.004873672,
+          "sent_estimates": [
+            0.004885351,
+            0.004885351
+          ]
+        },
+        {
+          "test": "schema too wide",
+          "comparisons": 0,
+          "steps": 0,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": false,
+          "original_estimate": 0.004873672,
+          "sent_estimates": [
+            0.004873672
+          ]
+        },
+        {
+          "test": "ambiguous arguments",
+          "comparisons": 0,
+          "steps": 0,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": false,
+          "original_estimate": 0.004873672,
+          "sent_estimates": [
+            0.004873672
+          ]
+        },
+        {
+          "test": "reordered basket",
+          "comparisons": 1,
+          "steps": 1,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": true,
+          "original_estimate": 0.004873672,
+          "sent_estimates": [
+            0.004885351
+          ]
+        },
+        {
+          "test": "no budget for note",
+          "comparisons": 1,
+          "steps": 1,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": false,
+          "original_estimate": 0.004873672,
+          "sent_estimates": [
+            0.004873672
+          ]
+        },
+        {
+          "test": "expired during read",
+          "comparisons": 1,
+          "steps": 1,
+          "scheduled_calls": 0,
+          "attempts": 0,
+          "advisory": false,
+          "original_estimate": 0.004873672,
+          "sent_estimates": []
+        },
+        {
+          "test": "call became unaffordable",
+          "comparisons": 1,
+          "steps": 1,
+          "scheduled_calls": 0,
+          "attempts": 0,
+          "advisory": false,
+          "original_estimate": 0.004873672,
+          "sent_estimates": []
+        },
+        {
+          "test": "HTTP failure",
+          "comparisons": 1,
+          "steps": 0,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": false,
+          "original_estimate": 0.004873672,
+          "sent_estimates": [
+            0.004873672
+          ]
+        },
+        {
+          "test": "error and observation",
+          "comparisons": 1,
+          "steps": 1,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": false,
+          "original_estimate": 0.004873672,
+          "sent_estimates": [
+            0.004873672
+          ]
+        },
+        {
+          "test": "no step confirmation",
+          "comparisons": 1,
+          "steps": 1,
+          "scheduled_calls": 1,
+          "attempts": 1,
+          "advisory": false,
+          "original_estimate": 0.004873672,
+          "sent_estimates": [
+            0.004873672
+          ]
+        }
+      ]
+    }
+  ]
+}

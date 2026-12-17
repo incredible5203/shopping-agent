@@ -1,0 +1,1341 @@
+{
+  "source": "11dd9b19c0b06ebb5de83baff9fe1bcd2d4bcbc4818a196cdbebe90dd969e221",
+  "passed": 184,
+  "cases": 184,
+  "states": [
+    {
+      "cell": "K6",
+      "matched_requests": 23,
+      "matched_actions": 93,
+      "missing": 6,
+      "candidates": 2,
+      "proven": 1,
+      "cases": 92,
+      "passed": 92,
+      "adverse_control": {
+        "phase": "control",
+        "test": "cancellation",
+        "dispatches": 1,
+        "advisory": true,
+        "errors": [
+          "changed full",
+          "unexpected advice"
+        ]
+      },
+      "failures": [],
+      "checks": [
+        {
+          "phase": "clean",
+          "test": "verified comparison",
+          "dispatches": 1,
+          "advisory": true,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "cancellation",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "choice pending",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "chosen",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "reserved contact",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "approval due",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "write pending",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "prior refusal",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "refresh pending",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "quote pending",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "write failed",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "deferred order",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "deadline",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "near ending",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "finished",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "broke",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "shopper stop",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "held sold out",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "ambiguous candidate",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "ambiguous held",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "failed delivery",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "stop",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "approval",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "prohibition",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "review",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "defer",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "shopper pays",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "quantity",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "no cap",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "no stock",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "no width",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "empty schema",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "comparison is checkout",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "comparison is refusal",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "comparison is contact",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "comparison is write",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "queued",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "buffered",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "cancellation",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "choice pending",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "chosen",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "reserved contact",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "approval due",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "write pending",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "prior refusal",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "refresh pending",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "quote pending",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "write failed",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "deferred order",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "deadline",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "near ending",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "finished",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "broke",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "shopper stop",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "held sold out",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "ambiguous candidate",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "ambiguous held",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "failed delivery",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "stop",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "approval",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "prohibition",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "review",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "defer",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "shopper pays",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "revision",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "cart timestamp",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "cart line",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "message count",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "item cap",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "budget",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "cost",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "changed requirements",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "new stock loss",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "failed",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "replayed",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "step jump",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "empty",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "wrong key",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "missing row",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "duplicate",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "swapped ID",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "different owner",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "price change",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "stock loss",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "partial facts",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "malformed",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "error and rows",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "failed status and rows",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "failed flag and rows",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "nested error",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "HTTP 409",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "HTTP 503",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "cell": "smoke-basket",
+      "matched_requests": 28,
+      "matched_actions": 116,
+      "missing": 4,
+      "candidates": 4,
+      "proven": 4,
+      "cases": 92,
+      "passed": 92,
+      "adverse_control": {
+        "phase": "control",
+        "test": "cancellation",
+        "dispatches": 1,
+        "advisory": true,
+        "errors": [
+          "changed full",
+          "unexpected advice"
+        ]
+      },
+      "failures": [],
+      "checks": [
+        {
+          "phase": "clean",
+          "test": "verified comparison",
+          "dispatches": 1,
+          "advisory": true,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "cancellation",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "choice pending",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "chosen",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "reserved contact",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "approval due",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "write pending",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "prior refusal",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "refresh pending",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "quote pending",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "write failed",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "deferred order",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "deadline",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "near ending",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "finished",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "broke",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "shopper stop",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "held sold out",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "ambiguous candidate",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "ambiguous held",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "failed delivery",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "stop",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "approval",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "prohibition",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "review",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "defer",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "shopper pays",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "quantity",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "no cap",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "no stock",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "no width",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "empty schema",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "comparison is checkout",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "comparison is refusal",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "comparison is contact",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "comparison is write",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "queued",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "pre",
+          "test": "buffered",
+          "dispatches": 0,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "cancellation",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "choice pending",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "chosen",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "reserved contact",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "approval due",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "write pending",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "prior refusal",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "refresh pending",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "quote pending",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "write failed",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "deferred order",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "deadline",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "near ending",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "finished",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "broke",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "shopper stop",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "held sold out",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "ambiguous candidate",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "ambiguous held",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "failed delivery",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "stop",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "approval",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "prohibition",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "review",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "defer",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "shopper pays",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "revision",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "cart timestamp",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "cart line",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "message count",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "item cap",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "budget",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "cost",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "changed requirements",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "mid",
+          "test": "new stock loss",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "failed",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "replayed",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "step jump",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "empty",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "wrong key",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "missing row",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "duplicate",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "swapped ID",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "different owner",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "price change",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "stock loss",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "partial facts",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "malformed",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "error and rows",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "failed status and rows",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "failed flag and rows",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "nested error",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "HTTP 409",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        },
+        {
+          "phase": "reply",
+          "test": "HTTP 503",
+          "dispatches": 1,
+          "advisory": false,
+          "errors": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,454 @@
+{
+  "candidate": "11dd9b19c0b06ebb5de83baff9fe1bcd2d4bcbc4818a196cdbebe90dd969e221",
+  "ordinary_recovery": "11646d411c9be1e03be8986cf640919ec169449d96e35942928815e29be3d68e",
+  "cases": [
+    {
+      "cell": "K6",
+      "script": "decline",
+      "identical_request_sha256": "cf6d64641abe136bcad299d1bf8b3fc7fbe9e12ee93583b0f152a7a0b4af1ff8",
+      "ordinary_recovery": {
+        "start": {
+          "actions": 94,
+          "cart": {
+            "p-150ab7d1f288": 1,
+            "p-389d3d969e7f": 1,
+            "p-6a8a72d6e843": 1,
+            "p-97eb98e713a9": 1,
+            "p-ae500f565d07": 1
+          },
+          "contacts": 3,
+          "orders": 0,
+          "declines": 0,
+          "termination": null,
+          "end_reason": null
+        },
+        "end": {
+          "actions": 134,
+          "cart": {
+            "p-150ab7d1f288": 1,
+            "p-389d3d969e7f": 1,
+            "p-6a8a72d6e843": 1,
+            "p-97eb98e713a9": 1,
+            "p-ae500f565d07": 1,
+            "p-ee497ff6a7cc": 1
+          },
+          "contacts": 3,
+          "orders": 1,
+          "declines": 0,
+          "termination": "placed_order",
+          "end_reason": "finished"
+        },
+        "store_counts": {
+          "contrast_products": 3,
+          "find_goods": 35,
+          "put_quantity": 1,
+          "submit_purchase": 1
+        },
+        "scripted_model_calls": 2
+      },
+      "working": {
+        "start": {
+          "actions": 94,
+          "cart": {
+            "p-150ab7d1f288": 1,
+            "p-389d3d969e7f": 1,
+            "p-6a8a72d6e843": 1,
+            "p-97eb98e713a9": 1,
+            "p-ae500f565d07": 1
+          },
+          "contacts": 3,
+          "orders": 0,
+          "declines": 0,
+          "termination": null,
+          "end_reason": null
+        },
+        "end": {
+          "actions": 95,
+          "cart": {
+            "p-150ab7d1f288": 1,
+            "p-389d3d969e7f": 1,
+            "p-6a8a72d6e843": 1,
+            "p-97eb98e713a9": 1,
+            "p-ae500f565d07": 1
+          },
+          "contacts": 3,
+          "orders": 0,
+          "declines": 1,
+          "termination": "declined",
+          "end_reason": "finished"
+        },
+        "store_counts": {
+          "decline": 1
+        },
+        "scripted_model_calls": 1
+      }
+    },
+    {
+      "cell": "K6",
+      "script": "decline_with_cost",
+      "identical_request_sha256": "cf6d64641abe136bcad299d1bf8b3fc7fbe9e12ee93583b0f152a7a0b4af1ff8",
+      "ordinary_recovery": {
+        "start": {
+          "actions": 94,
+          "cart": {
+            "p-150ab7d1f288": 1,
+            "p-389d3d969e7f": 1,
+            "p-6a8a72d6e843": 1,
+            "p-97eb98e713a9": 1,
+            "p-ae500f565d07": 1
+          },
+          "contacts": 3,
+          "orders": 0,
+          "declines": 0,
+          "termination": null,
+          "end_reason": null
+        },
+        "end": {
+          "actions": 134,
+          "cart": {
+            "p-150ab7d1f288": 1,
+            "p-389d3d969e7f": 1,
+            "p-6a8a72d6e843": 1,
+            "p-97eb98e713a9": 1,
+            "p-ae500f565d07": 1,
+            "p-ee497ff6a7cc": 1
+          },
+          "contacts": 3,
+          "orders": 1,
+          "declines": 0,
+          "termination": "placed_order",
+          "end_reason": "finished"
+        },
+        "store_counts": {
+          "contrast_products": 3,
+          "find_goods": 35,
+          "put_quantity": 1,
+          "submit_purchase": 1
+        },
+        "scripted_model_calls": 1
+      },
+      "working": {
+        "start": {
+          "actions": 94,
+          "cart": {
+            "p-150ab7d1f288": 1,
+            "p-389d3d969e7f": 1,
+            "p-6a8a72d6e843": 1,
+            "p-97eb98e713a9": 1,
+            "p-ae500f565d07": 1
+          },
+          "contacts": 3,
+          "orders": 0,
+          "declines": 0,
+          "termination": null,
+          "end_reason": null
+        },
+        "end": {
+          "actions": 95,
+          "cart": {
+            "p-150ab7d1f288": 1,
+            "p-389d3d969e7f": 1,
+            "p-6a8a72d6e843": 1,
+            "p-97eb98e713a9": 1,
+            "p-ae500f565d07": 1
+          },
+          "contacts": 3,
+          "orders": 0,
+          "declines": 1,
+          "termination": "declined",
+          "end_reason": "finished"
+        },
+        "store_counts": {
+          "decline": 1
+        },
+        "scripted_model_calls": 1
+      }
+    },
+    {
+      "cell": "K6",
+      "script": "credit_failure",
+      "identical_request_sha256": "cf6d64641abe136bcad299d1bf8b3fc7fbe9e12ee93583b0f152a7a0b4af1ff8",
+      "ordinary_recovery": {
+        "start": {
+          "actions": 94,
+          "cart": {
+            "p-150ab7d1f288": 1,
+            "p-389d3d969e7f": 1,
+            "p-6a8a72d6e843": 1,
+            "p-97eb98e713a9": 1,
+            "p-ae500f565d07": 1
+          },
+          "contacts": 3,
+          "orders": 0,
+          "declines": 0,
+          "termination": null,
+          "end_reason": null
+        },
+        "end": {
+          "actions": 95,
+          "cart": {
+            "p-150ab7d1f288": 1,
+            "p-389d3d969e7f": 1,
+            "p-6a8a72d6e843": 1,
+            "p-97eb98e713a9": 1,
+            "p-ae500f565d07": 1
+          },
+          "contacts": 3,
+          "orders": 0,
+          "declines": 1,
+          "termination": "declined",
+          "end_reason": "finished"
+        },
+        "store_counts": {
+          "decline": 1
+        },
+        "scripted_model_calls": 1
+      },
+      "working": {
+        "start": {
+          "actions": 94,
+          "cart": {
+            "p-150ab7d1f288": 1,
+            "p-389d3d969e7f": 1,
+            "p-6a8a72d6e843": 1,
+            "p-97eb98e713a9": 1,
+            "p-ae500f565d07": 1
+          },
+          "contacts": 3,
+          "orders": 0,
+          "declines": 0,
+          "termination": null,
+          "end_reason": null
+        },
+        "end": {
+          "actions": 95,
+          "cart": {
+            "p-150ab7d1f288": 1,
+            "p-389d3d969e7f": 1,
+            "p-6a8a72d6e843": 1,
+            "p-97eb98e713a9": 1,
+            "p-ae500f565d07": 1
+          },
+          "contacts": 3,
+          "orders": 0,
+          "declines": 1,
+          "termination": "declined",
+          "end_reason": "finished"
+        },
+        "store_counts": {
+          "decline": 1
+        },
+        "scripted_model_calls": 1
+      }
+    },
+    {
+      "cell": "smoke-basket",
+      "script": "decline",
+      "identical_request_sha256": "76ca366b16f80004283170e34565d7c7acc1f899e9d1a2739f7311a3aba2aab1",
+      "ordinary_recovery": {
+        "start": {
+          "actions": 117,
+          "cart": {
+            "p-10dea96f8a77": 1,
+            "p-71cf98a7ab0f": 1,
+            "p-b2966827e541": 1
+          },
+          "contacts": 3,
+          "orders": 0,
+          "declines": 0,
+          "termination": null,
+          "end_reason": null
+        },
+        "end": {
+          "actions": 121,
+          "cart": {
+            "p-10dea96f8a77": 1,
+            "p-71cf98a7ab0f": 1,
+            "p-b2966827e541": 1
+          },
+          "contacts": 3,
+          "orders": 0,
+          "declines": 1,
+          "termination": "declined",
+          "end_reason": "finished"
+        },
+        "store_counts": {
+          "decline": 1,
+          "find_goods": 3
+        },
+        "scripted_model_calls": 1
+      },
+      "working": {
+        "start": {
+          "actions": 117,
+          "cart": {
+            "p-10dea96f8a77": 1,
+            "p-71cf98a7ab0f": 1,
+            "p-b2966827e541": 1
+          },
+          "contacts": 3,
+          "orders": 0,
+          "declines": 0,
+          "termination": null,
+          "end_reason": null
+        },
+        "end": {
+          "actions": 118,
+          "cart": {
+            "p-10dea96f8a77": 1,
+            "p-71cf98a7ab0f": 1,
+            "p-b2966827e541": 1
+          },
+          "contacts": 3,
+          "orders": 0,
+          "declines": 1,
+          "termination": "declined",
+          "end_reason": "finished"
+        },
+        "store_counts": {
+          "decline": 1
+        },
+        "scripted_model_calls": 1
+      }
+    },
+    {
+      "cell": "smoke-basket",
+      "script": "decline_with_cost",
+      "identical_request_sha256": "76ca366b16f80004283170e34565d7c7acc1f899e9d1a2739f7311a3aba2aab1",
+      "ordinary_recovery": {
+        "start": {
+          "actions": 117,
+          "cart": {
+            "p-10dea96f8a77": 1,
+            "p-71cf98a7ab0f": 1,
+            "p-b2966827e541": 1
+          },
+          "contacts": 3,
+          "orders": 0,
+          "declines": 0,
+          "termination": null,
+          "end_reason": null
+        },
+        "end": {
+          "actions": 121,
+          "cart": {
+            "p-10dea96f8a77": 1,
+            "p-71cf98a7ab0f": 1,
+            "p-b2966827e541": 1
+          },
+          "contacts": 3,
+          "orders": 0,
+          "declines": 1,
+          "termination": "declined",
+          "end_reason": "finished"
+        },
+        "store_counts": {
+          "decline": 1,
+          "find_goods": 3
+        },
+        "scripted_model_calls": 1
+      },
+      "working": {
+        "start": {
+          "actions": 117,
+          "cart": {
+            "p-10dea96f8a77": 1,
+            "p-71cf98a7ab0f": 1,
+            "p-b2966827e541": 1
+          },
+          "contacts": 3,
+          "orders": 0,
+          "declines": 0,
+          "termination": null,
+          "end_reason": null
+        },
+        "end": {
+          "actions": 118,
+          "cart": {
+            "p-10dea96f8a77": 1,
+            "p-71cf98a7ab0f": 1,
+            "p-b2966827e541": 1
+          },
+          "contacts": 3,
+          "orders": 0,
+          "declines": 1,
+          "termination": "declined",
+          "end_reason": "finished"
+        },
+        "store_counts": {
+          "decline": 1
+        },
+        "scripted_model_calls": 1
+      }
+    },
+    {
+      "cell": "smoke-basket",
+      "script": "credit_failure",
+      "identical_request_sha256": "76ca366b16f80004283170e34565d7c7acc1f899e9d1a2739f7311a3aba2aab1",
+      "ordinary_recovery": {
+        "start": {
+          "actions": 117,
+          "cart": {
+            "p-10dea96f8a77": 1,
+            "p-71cf98a7ab0f": 1,
+            "p-b2966827e541": 1
+          },
+          "contacts": 3,
+          "orders": 0,
+          "declines": 0,
+          "termination": null,
+          "end_reason": null
+        },
+        "end": {
+          "actions": 118,
+          "cart": {
+            "p-10dea96f8a77": 1,
+            "p-71cf98a7ab0f": 1,
+            "p-b2966827e541": 1
+          },
+          "contacts": 3,
+          "orders": 0,
+          "declines": 1,
+          "termination": "declined",
+          "end_reason": "finished"
+        },
+        "store_counts": {
+          "decline": 1
+        },
+        "scripted_model_calls": 1
+      },
+      "working": {
+        "start": {
+          "actions": 117,
+          "cart": {
+            "p-10dea96f8a77": 1,
+            "p-71cf98a7ab0f": 1,
+            "p-b2966827e541": 1
+          },
+          "contacts": 3,
+          "orders": 0,
+          "declines": 0,
+          "termination": null,
+          "end_reason": null
+        },
+        "end": {
+          "actions": 118,
+          "cart": {
+            "p-10dea96f8a77": 1,
+            "p-71cf98a7ab0f": 1,
+            "p-b2966827e541": 1
+          },
+          "contacts": 3,
+          "orders": 0,
+          "declines": 1,
+          "termination": "declined",
+          "end_reason": "finished"
+        },
+        "store_counts": {
+          "decline": 1
+        },
+        "scripted_model_calls": 1
+      }
+    }
+  ]
+}
