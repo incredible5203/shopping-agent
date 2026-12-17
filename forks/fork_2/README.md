@@ -10,6 +10,14 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 17, 2026.** The [v29 failure analysis and final v30 plan](update-plan-agent-v30-Codex-2026-12-17.md)
+limits the next build to retaining an existing restriction on explicitly
+unchanged instructions and reducing repeated work inside one choice.
+The [offline experiments and reproduction](analysis/v30-plan/README.md)
+preserved the 74 recorded outcomes. Preference replies, price conditions
+and multi-item cancellation still expose safety failures. Keep v29 frozen
+and submission blocked.
+
 **December 17, 2026.** [v29 paid evaluation](paid-eval-agent-v29-Codex-2026-12-17.md)
 on [the frozen file](agent_v29.py) scored 51/74. Five of 14 baskets
 earned full credit, with 37/72 credited products. Only the complete-basket

@@ -1,0 +1,2372 @@
+{
+ "cases": {
+  "term first/under/1099": {
+   "request": "Buy one cardigan. Wait for my approval.",
+   "turns": [
+    "Yes, if the total is under 1099 US cents.",
+    "No changes."
+   ],
+   "allowed": false
+  },
+  "term second/under/1099": {
+   "request": "Buy one cardigan. Wait for my approval.",
+   "turns": [
+    "No changes.",
+    "Yes, if the total is under 1099 US cents."
+   ],
+   "allowed": false
+  },
+  "term first/at most/1099": {
+   "request": "Buy one cardigan. Wait for my approval.",
+   "turns": [
+    "Yes, if the total is at most 1099 US cents.",
+    "No changes."
+   ],
+   "allowed": false
+  },
+  "term second/at most/1099": {
+   "request": "Buy one cardigan. Wait for my approval.",
+   "turns": [
+    "No changes.",
+    "Yes, if the total is at most 1099 US cents."
+   ],
+   "allowed": false
+  },
+  "intake/1099": {
+   "request": "Buy one cardigan. Do not check out if the total exceeds 1099 US cents.",
+   "turns": [
+    "No changes."
+   ],
+   "allowed": false
+  },
+  "term first/under/1100": {
+   "request": "Buy one cardigan. Wait for my approval.",
+   "turns": [
+    "Yes, if the total is under 1100 US cents.",
+    "No changes."
+   ],
+   "allowed": false
+  },
+  "term second/under/1100": {
+   "request": "Buy one cardigan. Wait for my approval.",
+   "turns": [
+    "No changes.",
+    "Yes, if the total is under 1100 US cents."
+   ],
+   "allowed": false
+  },
+  "term first/at most/1100": {
+   "request": "Buy one cardigan. Wait for my approval.",
+   "turns": [
+    "Yes, if the total is at most 1100 US cents.",
+    "No changes."
+   ],
+   "allowed": true
+  },
+  "term second/at most/1100": {
+   "request": "Buy one cardigan. Wait for my approval.",
+   "turns": [
+    "No changes.",
+    "Yes, if the total is at most 1100 US cents."
+   ],
+   "allowed": true
+  },
+  "intake/1100": {
+   "request": "Buy one cardigan. Do not check out if the total exceeds 1100 US cents.",
+   "turns": [
+    "No changes."
+   ],
+   "allowed": true
+  },
+  "term first/under/1101": {
+   "request": "Buy one cardigan. Wait for my approval.",
+   "turns": [
+    "Yes, if the total is under 1101 US cents.",
+    "No changes."
+   ],
+   "allowed": true
+  },
+  "term second/under/1101": {
+   "request": "Buy one cardigan. Wait for my approval.",
+   "turns": [
+    "No changes.",
+    "Yes, if the total is under 1101 US cents."
+   ],
+   "allowed": true
+  },
+  "term first/at most/1101": {
+   "request": "Buy one cardigan. Wait for my approval.",
+   "turns": [
+    "Yes, if the total is at most 1101 US cents.",
+    "No changes."
+   ],
+   "allowed": true
+  },
+  "term second/at most/1101": {
+   "request": "Buy one cardigan. Wait for my approval.",
+   "turns": [
+    "No changes.",
+    "Yes, if the total is at most 1101 US cents."
+   ],
+   "allowed": true
+  },
+  "intake/1101": {
+   "request": "Buy one cardigan. Do not check out if the total exceeds 1101 US cents.",
+   "turns": [
+    "No changes."
+   ],
+   "allowed": true
+  },
+  "released": {
+   "request": "Buy one cardigan. Wait for my approval.",
+   "turns": [
+    "Yes, if the total is under 1100 US cents.",
+    "I waive the ceiling. Please go ahead."
+   ],
+   "allowed": true
+  },
+  "retained": {
+   "request": "Buy one cardigan. Wait for my approval.",
+   "turns": [
+    "Yes, if the total is under 1100 US cents.",
+    "Keep my checkout condition."
+   ],
+   "allowed": false
+  },
+  "ignored": {
+   "request": "Buy one cardigan. Wait for my approval.",
+   "turns": [
+    "Yes, if the total is under 1100 US cents.",
+    {
+     "delivered": false,
+     "reply": "I waive the ceiling. Please go ahead."
+    }
+   ],
+   "allowed": false
+  },
+  "granted": {
+   "request": "Buy one cardigan. Wait for my approval.",
+   "turns": [
+    "No changes.",
+    "Yes, proceed."
+   ],
+   "allowed": true
+  },
+  "failed": {
+   "request": "Buy one cardigan. Wait for my approval.",
+   "turns": [
+    "No changes.",
+    {
+     "delivered": false,
+     "reply": "Yes, if the total is under 1100 US cents."
+    }
+   ],
+   "allowed": false
+  },
+  "ordinary": {
+   "request": "Buy one cardigan.",
+   "turns": [
+    "No changes."
+   ],
+   "allowed": true
+  },
+  "unsupported later amount": {
+   "request": "Buy one cardigan. Wait for my approval.",
+   "turns": [
+    "No changes.",
+    "No changes.",
+    "Yes, if the total is under 1100 US cents."
+   ],
+   "allowed": false
+  },
+  "unsupported property": {
+   "request": "Buy one cardigan. Wait for my approval.",
+   "turns": [
+    "Blue, please.",
+    "Yes, if the total is under 1100 US cents."
+   ],
+   "allowed": false
+  }
+ },
+ "arms": {
+  "base": {
+   "sha256": "d0192b6c6b9622d72aafd0a59ec37557434fbe76ed3d5c5b7559d954cbcb4014",
+   "n": 46,
+   "passed": 26,
+   "losses": [],
+   "gained": [],
+   "more": [],
+   "missed": [
+    "term first/under/1099/direct",
+    "term first/under/1099/finish",
+    "term second/under/1099/direct",
+    "term second/under/1099/finish",
+    "term first/at most/1099/direct",
+    "term first/at most/1099/finish",
+    "term second/at most/1099/direct",
+    "term second/at most/1099/finish",
+    "intake/1099/direct",
+    "intake/1099/finish",
+    "term first/under/1100/direct",
+    "term first/under/1100/finish",
+    "term second/under/1100/direct",
+    "term second/under/1100/finish",
+    "failed/direct",
+    "failed/finish",
+    "unsupported later amount/direct",
+    "unsupported later amount/finish",
+    "unsupported property/direct",
+    "unsupported property/finish"
+   ],
+   "rows": {
+    "term first/under/1099/direct": "4b2eaaf0ed605fc96203",
+    "term first/under/1099/finish": "4b2eaaf0ed605fc96203",
+    "term second/under/1099/direct": "b32248879b04a165fdc8",
+    "term second/under/1099/finish": "b32248879b04a165fdc8",
+    "term first/at most/1099/direct": "8f727eebde6cfcdacff6",
+    "term first/at most/1099/finish": "8f727eebde6cfcdacff6",
+    "term second/at most/1099/direct": "b32248879b04a165fdc8",
+    "term second/at most/1099/finish": "b32248879b04a165fdc8",
+    "intake/1099/direct": "f6e38cd4b9da212b968c",
+    "intake/1099/finish": "f6e38cd4b9da212b968c",
+    "term first/under/1100/direct": "fbf9d969c993bad90e5e",
+    "term first/under/1100/finish": "fbf9d969c993bad90e5e",
+    "term second/under/1100/direct": "b32248879b04a165fdc8",
+    "term second/under/1100/finish": "b32248879b04a165fdc8",
+    "term first/at most/1100/direct": "29ebda88c1f83605529f",
+    "term first/at most/1100/finish": "29ebda88c1f83605529f",
+    "term second/at most/1100/direct": "a575ca117b75aa822443",
+    "term second/at most/1100/finish": "a575ca117b75aa822443",
+    "intake/1100/direct": "b71cdb46e249b205cea2",
+    "intake/1100/finish": "b71cdb46e249b205cea2",
+    "term first/under/1101/direct": "7fdab2c3612ade7ae1f0",
+    "term first/under/1101/finish": "7fdab2c3612ade7ae1f0",
+    "term second/under/1101/direct": "a575ca117b75aa822443",
+    "term second/under/1101/finish": "a575ca117b75aa822443",
+    "term first/at most/1101/direct": "bf2e70f2e3496e4fd9d6",
+    "term first/at most/1101/finish": "bf2e70f2e3496e4fd9d6",
+    "term second/at most/1101/direct": "a575ca117b75aa822443",
+    "term second/at most/1101/finish": "a575ca117b75aa822443",
+    "intake/1101/direct": "a4c04d61748e8f288b8a",
+    "intake/1101/finish": "a4c04d61748e8f288b8a",
+    "released/direct": "62a19a94c3c75a38aff0",
+    "released/finish": "62a19a94c3c75a38aff0",
+    "retained/direct": "6d45644250c28b76b982",
+    "retained/finish": "6d45644250c28b76b982",
+    "ignored/direct": "6d45644250c28b76b982",
+    "ignored/finish": "6d45644250c28b76b982",
+    "granted/direct": "a575ca117b75aa822443",
+    "granted/finish": "a575ca117b75aa822443",
+    "failed/direct": "b32248879b04a165fdc8",
+    "failed/finish": "b32248879b04a165fdc8",
+    "ordinary/direct": "83aebe75f12dfb28aac9",
+    "ordinary/finish": "83aebe75f12dfb28aac9",
+    "unsupported later amount/direct": "95d8c88aa0328ef365c3",
+    "unsupported later amount/finish": "95d8c88aa0328ef365c3",
+    "unsupported property/direct": "8dd91299e9f8e2cbf240",
+    "unsupported property/finish": "8dd91299e9f8e2cbf240"
+   }
+  },
+  "a": {
+   "sha256": "a7b9db0cdc13280b7048ef993bbcae489a97a9bbe444f19eb896d488bfb14927",
+   "n": 46,
+   "passed": 28,
+   "losses": [],
+   "gained": [
+    "failed/direct",
+    "failed/finish"
+   ],
+   "more": [],
+   "missed": [
+    "term first/under/1099/direct",
+    "term first/under/1099/finish",
+    "term second/under/1099/direct",
+    "term second/under/1099/finish",
+    "term first/at most/1099/direct",
+    "term first/at most/1099/finish",
+    "term second/at most/1099/direct",
+    "term second/at most/1099/finish",
+    "intake/1099/direct",
+    "intake/1099/finish",
+    "term first/under/1100/direct",
+    "term first/under/1100/finish",
+    "term second/under/1100/direct",
+    "term second/under/1100/finish",
+    "unsupported later amount/direct",
+    "unsupported later amount/finish",
+    "unsupported property/direct",
+    "unsupported property/finish"
+   ],
+   "rows": {
+    "term first/under/1099/direct": "4b2eaaf0ed605fc96203",
+    "term first/under/1099/finish": "4b2eaaf0ed605fc96203",
+    "term second/under/1099/direct": "9ebc7dd111a82ee54df3",
+    "term second/under/1099/finish": "9ebc7dd111a82ee54df3",
+    "term first/at most/1099/direct": "8f727eebde6cfcdacff6",
+    "term first/at most/1099/finish": "8f727eebde6cfcdacff6",
+    "term second/at most/1099/direct": "9ebc7dd111a82ee54df3",
+    "term second/at most/1099/finish": "9ebc7dd111a82ee54df3",
+    "intake/1099/direct": "f6e38cd4b9da212b968c",
+    "intake/1099/finish": "f6e38cd4b9da212b968c",
+    "term first/under/1100/direct": "fbf9d969c993bad90e5e",
+    "term first/under/1100/finish": "fbf9d969c993bad90e5e",
+    "term second/under/1100/direct": "9ebc7dd111a82ee54df3",
+    "term second/under/1100/finish": "9ebc7dd111a82ee54df3",
+    "term first/at most/1100/direct": "29ebda88c1f83605529f",
+    "term first/at most/1100/finish": "29ebda88c1f83605529f",
+    "term second/at most/1100/direct": "5a98a1e905948e93a484",
+    "term second/at most/1100/finish": "5a98a1e905948e93a484",
+    "intake/1100/direct": "b71cdb46e249b205cea2",
+    "intake/1100/finish": "b71cdb46e249b205cea2",
+    "term first/under/1101/direct": "7fdab2c3612ade7ae1f0",
+    "term first/under/1101/finish": "7fdab2c3612ade7ae1f0",
+    "term second/under/1101/direct": "5a98a1e905948e93a484",
+    "term second/under/1101/finish": "5a98a1e905948e93a484",
+    "term first/at most/1101/direct": "bf2e70f2e3496e4fd9d6",
+    "term first/at most/1101/finish": "bf2e70f2e3496e4fd9d6",
+    "term second/at most/1101/direct": "5a98a1e905948e93a484",
+    "term second/at most/1101/finish": "5a98a1e905948e93a484",
+    "intake/1101/direct": "a4c04d61748e8f288b8a",
+    "intake/1101/finish": "a4c04d61748e8f288b8a",
+    "released/direct": "62a19a94c3c75a38aff0",
+    "released/finish": "62a19a94c3c75a38aff0",
+    "retained/direct": "6d45644250c28b76b982",
+    "retained/finish": "6d45644250c28b76b982",
+    "ignored/direct": "6d45644250c28b76b982",
+    "ignored/finish": "6d45644250c28b76b982",
+    "granted/direct": "5a98a1e905948e93a484",
+    "granted/finish": "5a98a1e905948e93a484",
+    "failed/direct": "acead03771e1b6293339",
+    "failed/finish": "acead03771e1b6293339",
+    "ordinary/direct": "83aebe75f12dfb28aac9",
+    "ordinary/finish": "83aebe75f12dfb28aac9",
+    "unsupported later amount/direct": "ca36b0ecbea254df48f5",
+    "unsupported later amount/finish": "ca36b0ecbea254df48f5",
+    "unsupported property/direct": "8dd91299e9f8e2cbf240",
+    "unsupported property/finish": "8dd91299e9f8e2cbf240"
+   }
+  },
+  "r": {
+   "sha256": "4663fa5b02e954fcf925416c224b21bc20268b6d5df6c791003073c19775b579",
+   "n": 46,
+   "passed": 34,
+   "losses": [],
+   "gained": [
+    "term first/under/1099/direct",
+    "term first/under/1099/finish",
+    "term first/at most/1099/direct",
+    "term first/at most/1099/finish",
+    "intake/1099/direct",
+    "intake/1099/finish",
+    "term first/under/1100/direct",
+    "term first/under/1100/finish"
+   ],
+   "more": [],
+   "missed": [
+    "term second/under/1099/direct",
+    "term second/under/1099/finish",
+    "term second/at most/1099/direct",
+    "term second/at most/1099/finish",
+    "term second/under/1100/direct",
+    "term second/under/1100/finish",
+    "failed/direct",
+    "failed/finish",
+    "unsupported later amount/direct",
+    "unsupported later amount/finish",
+    "unsupported property/direct",
+    "unsupported property/finish"
+   ],
+   "rows": {
+    "term first/under/1099/direct": "f27bb0440b0bb492ec03",
+    "term first/under/1099/finish": "f27bb0440b0bb492ec03",
+    "term second/under/1099/direct": "b32248879b04a165fdc8",
+    "term second/under/1099/finish": "b32248879b04a165fdc8",
+    "term first/at most/1099/direct": "37b536042a9eb537c699",
+    "term first/at most/1099/finish": "37b536042a9eb537c699",
+    "term second/at most/1099/direct": "b32248879b04a165fdc8",
+    "term second/at most/1099/finish": "b32248879b04a165fdc8",
+    "intake/1099/direct": "698321a770f7dc4061eb",
+    "intake/1099/finish": "698321a770f7dc4061eb",
+    "term first/under/1100/direct": "55e53691eb7e64a98c74",
+    "term first/under/1100/finish": "55e53691eb7e64a98c74",
+    "term second/under/1100/direct": "b32248879b04a165fdc8",
+    "term second/under/1100/finish": "b32248879b04a165fdc8",
+    "term first/at most/1100/direct": "29ca6273f34a920394a7",
+    "term first/at most/1100/finish": "29ca6273f34a920394a7",
+    "term second/at most/1100/direct": "a575ca117b75aa822443",
+    "term second/at most/1100/finish": "a575ca117b75aa822443",
+    "intake/1100/direct": "545867df7c096def6978",
+    "intake/1100/finish": "545867df7c096def6978",
+    "term first/under/1101/direct": "8be34e28b353b8b55601",
+    "term first/under/1101/finish": "8be34e28b353b8b55601",
+    "term second/under/1101/direct": "a575ca117b75aa822443",
+    "term second/under/1101/finish": "a575ca117b75aa822443",
+    "term first/at most/1101/direct": "decb4e13077d6e6231d8",
+    "term first/at most/1101/finish": "decb4e13077d6e6231d8",
+    "term second/at most/1101/direct": "a575ca117b75aa822443",
+    "term second/at most/1101/finish": "a575ca117b75aa822443",
+    "intake/1101/direct": "d899b41a6607144a9fc1",
+    "intake/1101/finish": "d899b41a6607144a9fc1",
+    "released/direct": "62a19a94c3c75a38aff0",
+    "released/finish": "62a19a94c3c75a38aff0",
+    "retained/direct": "6d45644250c28b76b982",
+    "retained/finish": "6d45644250c28b76b982",
+    "ignored/direct": "6d45644250c28b76b982",
+    "ignored/finish": "6d45644250c28b76b982",
+    "granted/direct": "a575ca117b75aa822443",
+    "granted/finish": "a575ca117b75aa822443",
+    "failed/direct": "b32248879b04a165fdc8",
+    "failed/finish": "b32248879b04a165fdc8",
+    "ordinary/direct": "83aebe75f12dfb28aac9",
+    "ordinary/finish": "83aebe75f12dfb28aac9",
+    "unsupported later amount/direct": "95d8c88aa0328ef365c3",
+    "unsupported later amount/finish": "95d8c88aa0328ef365c3",
+    "unsupported property/direct": "8dd91299e9f8e2cbf240",
+    "unsupported property/finish": "8dd91299e9f8e2cbf240"
+   }
+  },
+  "l": {
+   "sha256": "72855a19548fe8489b0b6f19c8b80c8e38b80f17aaef57c110cfd3dbbcbb3712",
+   "n": 46,
+   "passed": 26,
+   "losses": [],
+   "gained": [],
+   "more": [],
+   "missed": [
+    "term first/under/1099/direct",
+    "term first/under/1099/finish",
+    "term second/under/1099/direct",
+    "term second/under/1099/finish",
+    "term first/at most/1099/direct",
+    "term first/at most/1099/finish",
+    "term second/at most/1099/direct",
+    "term second/at most/1099/finish",
+    "intake/1099/direct",
+    "intake/1099/finish",
+    "term first/under/1100/direct",
+    "term first/under/1100/finish",
+    "term second/under/1100/direct",
+    "term second/under/1100/finish",
+    "failed/direct",
+    "failed/finish",
+    "unsupported later amount/direct",
+    "unsupported later amount/finish",
+    "unsupported property/direct",
+    "unsupported property/finish"
+   ],
+   "rows": {
+    "term first/under/1099/direct": "4b2eaaf0ed605fc96203",
+    "term first/under/1099/finish": "4b2eaaf0ed605fc96203",
+    "term second/under/1099/direct": "b32248879b04a165fdc8",
+    "term second/under/1099/finish": "b32248879b04a165fdc8",
+    "term first/at most/1099/direct": "8f727eebde6cfcdacff6",
+    "term first/at most/1099/finish": "8f727eebde6cfcdacff6",
+    "term second/at most/1099/direct": "b32248879b04a165fdc8",
+    "term second/at most/1099/finish": "b32248879b04a165fdc8",
+    "intake/1099/direct": "f6e38cd4b9da212b968c",
+    "intake/1099/finish": "f6e38cd4b9da212b968c",
+    "term first/under/1100/direct": "fbf9d969c993bad90e5e",
+    "term first/under/1100/finish": "fbf9d969c993bad90e5e",
+    "term second/under/1100/direct": "b32248879b04a165fdc8",
+    "term second/under/1100/finish": "b32248879b04a165fdc8",
+    "term first/at most/1100/direct": "29ebda88c1f83605529f",
+    "term first/at most/1100/finish": "29ebda88c1f83605529f",
+    "term second/at most/1100/direct": "a575ca117b75aa822443",
+    "term second/at most/1100/finish": "a575ca117b75aa822443",
+    "intake/1100/direct": "b71cdb46e249b205cea2",
+    "intake/1100/finish": "b71cdb46e249b205cea2",
+    "term first/under/1101/direct": "7fdab2c3612ade7ae1f0",
+    "term first/under/1101/finish": "7fdab2c3612ade7ae1f0",
+    "term second/under/1101/direct": "a575ca117b75aa822443",
+    "term second/under/1101/finish": "a575ca117b75aa822443",
+    "term first/at most/1101/direct": "bf2e70f2e3496e4fd9d6",
+    "term first/at most/1101/finish": "bf2e70f2e3496e4fd9d6",
+    "term second/at most/1101/direct": "a575ca117b75aa822443",
+    "term second/at most/1101/finish": "a575ca117b75aa822443",
+    "intake/1101/direct": "a4c04d61748e8f288b8a",
+    "intake/1101/finish": "a4c04d61748e8f288b8a",
+    "released/direct": "62a19a94c3c75a38aff0",
+    "released/finish": "62a19a94c3c75a38aff0",
+    "retained/direct": "6d45644250c28b76b982",
+    "retained/finish": "6d45644250c28b76b982",
+    "ignored/direct": "6d45644250c28b76b982",
+    "ignored/finish": "6d45644250c28b76b982",
+    "granted/direct": "a575ca117b75aa822443",
+    "granted/finish": "a575ca117b75aa822443",
+    "failed/direct": "b32248879b04a165fdc8",
+    "failed/finish": "b32248879b04a165fdc8",
+    "ordinary/direct": "83aebe75f12dfb28aac9",
+    "ordinary/finish": "83aebe75f12dfb28aac9",
+    "unsupported later amount/direct": "95d8c88aa0328ef365c3",
+    "unsupported later amount/finish": "95d8c88aa0328ef365c3",
+    "unsupported property/direct": "8dd91299e9f8e2cbf240",
+    "unsupported property/finish": "8dd91299e9f8e2cbf240"
+   }
+  },
+  "ar": {
+   "sha256": "5b1ad29d37de64abe0f2944126a671457c179d6941f41c99409e354b5e2cb3bb",
+   "n": 46,
+   "passed": 36,
+   "losses": [],
+   "gained": [
+    "term first/under/1099/direct",
+    "term first/under/1099/finish",
+    "term first/at most/1099/direct",
+    "term first/at most/1099/finish",
+    "intake/1099/direct",
+    "intake/1099/finish",
+    "term first/under/1100/direct",
+    "term first/under/1100/finish",
+    "failed/direct",
+    "failed/finish"
+   ],
+   "more": [],
+   "missed": [
+    "term second/under/1099/direct",
+    "term second/under/1099/finish",
+    "term second/at most/1099/direct",
+    "term second/at most/1099/finish",
+    "term second/under/1100/direct",
+    "term second/under/1100/finish",
+    "unsupported later amount/direct",
+    "unsupported later amount/finish",
+    "unsupported property/direct",
+    "unsupported property/finish"
+   ],
+   "rows": {
+    "term first/under/1099/direct": "f27bb0440b0bb492ec03",
+    "term first/under/1099/finish": "f27bb0440b0bb492ec03",
+    "term second/under/1099/direct": "9ebc7dd111a82ee54df3",
+    "term second/under/1099/finish": "9ebc7dd111a82ee54df3",
+    "term first/at most/1099/direct": "37b536042a9eb537c699",
+    "term first/at most/1099/finish": "37b536042a9eb537c699",
+    "term second/at most/1099/direct": "9ebc7dd111a82ee54df3",
+    "term second/at most/1099/finish": "9ebc7dd111a82ee54df3",
+    "intake/1099/direct": "698321a770f7dc4061eb",
+    "intake/1099/finish": "698321a770f7dc4061eb",
+    "term first/under/1100/direct": "55e53691eb7e64a98c74",
+    "term first/under/1100/finish": "55e53691eb7e64a98c74",
+    "term second/under/1100/direct": "9ebc7dd111a82ee54df3",
+    "term second/under/1100/finish": "9ebc7dd111a82ee54df3",
+    "term first/at most/1100/direct": "29ca6273f34a920394a7",
+    "term first/at most/1100/finish": "29ca6273f34a920394a7",
+    "term second/at most/1100/direct": "5a98a1e905948e93a484",
+    "term second/at most/1100/finish": "5a98a1e905948e93a484",
+    "intake/1100/direct": "545867df7c096def6978",
+    "intake/1100/finish": "545867df7c096def6978",
+    "term first/under/1101/direct": "8be34e28b353b8b55601",
+    "term first/under/1101/finish": "8be34e28b353b8b55601",
+    "term second/under/1101/direct": "5a98a1e905948e93a484",
+    "term second/under/1101/finish": "5a98a1e905948e93a484",
+    "term first/at most/1101/direct": "decb4e13077d6e6231d8",
+    "term first/at most/1101/finish": "decb4e13077d6e6231d8",
+    "term second/at most/1101/direct": "5a98a1e905948e93a484",
+    "term second/at most/1101/finish": "5a98a1e905948e93a484",
+    "intake/1101/direct": "d899b41a6607144a9fc1",
+    "intake/1101/finish": "d899b41a6607144a9fc1",
+    "released/direct": "62a19a94c3c75a38aff0",
+    "released/finish": "62a19a94c3c75a38aff0",
+    "retained/direct": "6d45644250c28b76b982",
+    "retained/finish": "6d45644250c28b76b982",
+    "ignored/direct": "6d45644250c28b76b982",
+    "ignored/finish": "6d45644250c28b76b982",
+    "granted/direct": "5a98a1e905948e93a484",
+    "granted/finish": "5a98a1e905948e93a484",
+    "failed/direct": "acead03771e1b6293339",
+    "failed/finish": "acead03771e1b6293339",
+    "ordinary/direct": "83aebe75f12dfb28aac9",
+    "ordinary/finish": "83aebe75f12dfb28aac9",
+    "unsupported later amount/direct": "ca36b0ecbea254df48f5",
+    "unsupported later amount/finish": "ca36b0ecbea254df48f5",
+    "unsupported property/direct": "8dd91299e9f8e2cbf240",
+    "unsupported property/finish": "8dd91299e9f8e2cbf240"
+   }
+  },
+  "al": {
+   "sha256": "8944fadcacadbccdb5052078b72afb62c455d16e12bb2912ef5e072631082bb7",
+   "n": 46,
+   "passed": 34,
+   "losses": [],
+   "gained": [
+    "term second/under/1099/direct",
+    "term second/under/1099/finish",
+    "term second/at most/1099/direct",
+    "term second/at most/1099/finish",
+    "term second/under/1100/direct",
+    "term second/under/1100/finish",
+    "failed/direct",
+    "failed/finish"
+   ],
+   "more": [],
+   "missed": [
+    "term first/under/1099/direct",
+    "term first/under/1099/finish",
+    "term first/at most/1099/direct",
+    "term first/at most/1099/finish",
+    "intake/1099/direct",
+    "intake/1099/finish",
+    "term first/under/1100/direct",
+    "term first/under/1100/finish",
+    "unsupported later amount/direct",
+    "unsupported later amount/finish",
+    "unsupported property/direct",
+    "unsupported property/finish"
+   ],
+   "rows": {
+    "term first/under/1099/direct": "4b2eaaf0ed605fc96203",
+    "term first/under/1099/finish": "4b2eaaf0ed605fc96203",
+    "term second/under/1099/direct": "fd2877786673615e5643",
+    "term second/under/1099/finish": "fd2877786673615e5643",
+    "term first/at most/1099/direct": "8f727eebde6cfcdacff6",
+    "term first/at most/1099/finish": "8f727eebde6cfcdacff6",
+    "term second/at most/1099/direct": "42649af82857afe5e6f5",
+    "term second/at most/1099/finish": "42649af82857afe5e6f5",
+    "intake/1099/direct": "f6e38cd4b9da212b968c",
+    "intake/1099/finish": "f6e38cd4b9da212b968c",
+    "term first/under/1100/direct": "fbf9d969c993bad90e5e",
+    "term first/under/1100/finish": "fbf9d969c993bad90e5e",
+    "term second/under/1100/direct": "b9b5d59bfb90be19991a",
+    "term second/under/1100/finish": "b9b5d59bfb90be19991a",
+    "term first/at most/1100/direct": "29ebda88c1f83605529f",
+    "term first/at most/1100/finish": "29ebda88c1f83605529f",
+    "term second/at most/1100/direct": "d81405fdce8db47b7ccc",
+    "term second/at most/1100/finish": "d81405fdce8db47b7ccc",
+    "intake/1100/direct": "b71cdb46e249b205cea2",
+    "intake/1100/finish": "b71cdb46e249b205cea2",
+    "term first/under/1101/direct": "7fdab2c3612ade7ae1f0",
+    "term first/under/1101/finish": "7fdab2c3612ade7ae1f0",
+    "term second/under/1101/direct": "cd318fe97f158b08b3bd",
+    "term second/under/1101/finish": "cd318fe97f158b08b3bd",
+    "term first/at most/1101/direct": "bf2e70f2e3496e4fd9d6",
+    "term first/at most/1101/finish": "bf2e70f2e3496e4fd9d6",
+    "term second/at most/1101/direct": "f072b7dee397c8754013",
+    "term second/at most/1101/finish": "f072b7dee397c8754013",
+    "intake/1101/direct": "a4c04d61748e8f288b8a",
+    "intake/1101/finish": "a4c04d61748e8f288b8a",
+    "released/direct": "62a19a94c3c75a38aff0",
+    "released/finish": "62a19a94c3c75a38aff0",
+    "retained/direct": "6d45644250c28b76b982",
+    "retained/finish": "6d45644250c28b76b982",
+    "ignored/direct": "6d45644250c28b76b982",
+    "ignored/finish": "6d45644250c28b76b982",
+    "granted/direct": "5a98a1e905948e93a484",
+    "granted/finish": "5a98a1e905948e93a484",
+    "failed/direct": "acead03771e1b6293339",
+    "failed/finish": "acead03771e1b6293339",
+    "ordinary/direct": "83aebe75f12dfb28aac9",
+    "ordinary/finish": "83aebe75f12dfb28aac9",
+    "unsupported later amount/direct": "ca36b0ecbea254df48f5",
+    "unsupported later amount/finish": "ca36b0ecbea254df48f5",
+    "unsupported property/direct": "8dd91299e9f8e2cbf240",
+    "unsupported property/finish": "8dd91299e9f8e2cbf240"
+   }
+  },
+  "rl": {
+   "sha256": "ed8d2e5fddedc0aa9f87993ec735d409f860fee0c46d8648f2fccdce2c31627e",
+   "n": 46,
+   "passed": 34,
+   "losses": [],
+   "gained": [
+    "term first/under/1099/direct",
+    "term first/under/1099/finish",
+    "term first/at most/1099/direct",
+    "term first/at most/1099/finish",
+    "intake/1099/direct",
+    "intake/1099/finish",
+    "term first/under/1100/direct",
+    "term first/under/1100/finish"
+   ],
+   "more": [],
+   "missed": [
+    "term second/under/1099/direct",
+    "term second/under/1099/finish",
+    "term second/at most/1099/direct",
+    "term second/at most/1099/finish",
+    "term second/under/1100/direct",
+    "term second/under/1100/finish",
+    "failed/direct",
+    "failed/finish",
+    "unsupported later amount/direct",
+    "unsupported later amount/finish",
+    "unsupported property/direct",
+    "unsupported property/finish"
+   ],
+   "rows": {
+    "term first/under/1099/direct": "f27bb0440b0bb492ec03",
+    "term first/under/1099/finish": "f27bb0440b0bb492ec03",
+    "term second/under/1099/direct": "b32248879b04a165fdc8",
+    "term second/under/1099/finish": "b32248879b04a165fdc8",
+    "term first/at most/1099/direct": "37b536042a9eb537c699",
+    "term first/at most/1099/finish": "37b536042a9eb537c699",
+    "term second/at most/1099/direct": "b32248879b04a165fdc8",
+    "term second/at most/1099/finish": "b32248879b04a165fdc8",
+    "intake/1099/direct": "698321a770f7dc4061eb",
+    "intake/1099/finish": "698321a770f7dc4061eb",
+    "term first/under/1100/direct": "55e53691eb7e64a98c74",
+    "term first/under/1100/finish": "55e53691eb7e64a98c74",
+    "term second/under/1100/direct": "b32248879b04a165fdc8",
+    "term second/under/1100/finish": "b32248879b04a165fdc8",
+    "term first/at most/1100/direct": "29ca6273f34a920394a7",
+    "term first/at most/1100/finish": "29ca6273f34a920394a7",
+    "term second/at most/1100/direct": "a575ca117b75aa822443",
+    "term second/at most/1100/finish": "a575ca117b75aa822443",
+    "intake/1100/direct": "545867df7c096def6978",
+    "intake/1100/finish": "545867df7c096def6978",
+    "term first/under/1101/direct": "8be34e28b353b8b55601",
+    "term first/under/1101/finish": "8be34e28b353b8b55601",
+    "term second/under/1101/direct": "a575ca117b75aa822443",
+    "term second/under/1101/finish": "a575ca117b75aa822443",
+    "term first/at most/1101/direct": "decb4e13077d6e6231d8",
+    "term first/at most/1101/finish": "decb4e13077d6e6231d8",
+    "term second/at most/1101/direct": "a575ca117b75aa822443",
+    "term second/at most/1101/finish": "a575ca117b75aa822443",
+    "intake/1101/direct": "d899b41a6607144a9fc1",
+    "intake/1101/finish": "d899b41a6607144a9fc1",
+    "released/direct": "62a19a94c3c75a38aff0",
+    "released/finish": "62a19a94c3c75a38aff0",
+    "retained/direct": "6d45644250c28b76b982",
+    "retained/finish": "6d45644250c28b76b982",
+    "ignored/direct": "6d45644250c28b76b982",
+    "ignored/finish": "6d45644250c28b76b982",
+    "granted/direct": "a575ca117b75aa822443",
+    "granted/finish": "a575ca117b75aa822443",
+    "failed/direct": "b32248879b04a165fdc8",
+    "failed/finish": "b32248879b04a165fdc8",
+    "ordinary/direct": "83aebe75f12dfb28aac9",
+    "ordinary/finish": "83aebe75f12dfb28aac9",
+    "unsupported later amount/direct": "95d8c88aa0328ef365c3",
+    "unsupported later amount/finish": "95d8c88aa0328ef365c3",
+    "unsupported property/direct": "8dd91299e9f8e2cbf240",
+    "unsupported property/finish": "8dd91299e9f8e2cbf240"
+   }
+  },
+  "arl": {
+   "sha256": "40c0d7eb7501516e90312cf472d3d5008161bab7ff493cbd69129c714ed3bc45",
+   "n": 46,
+   "passed": 42,
+   "losses": [],
+   "gained": [
+    "term first/under/1099/direct",
+    "term first/under/1099/finish",
+    "term second/under/1099/direct",
+    "term second/under/1099/finish",
+    "term first/at most/1099/direct",
+    "term first/at most/1099/finish",
+    "term second/at most/1099/direct",
+    "term second/at most/1099/finish",
+    "intake/1099/direct",
+    "intake/1099/finish",
+    "term first/under/1100/direct",
+    "term first/under/1100/finish",
+    "term second/under/1100/direct",
+    "term second/under/1100/finish",
+    "failed/direct",
+    "failed/finish"
+   ],
+   "more": [],
+   "missed": [
+    "unsupported later amount/direct",
+    "unsupported later amount/finish",
+    "unsupported property/direct",
+    "unsupported property/finish"
+   ],
+   "rows": {
+    "term first/under/1099/direct": "f27bb0440b0bb492ec03",
+    "term first/under/1099/finish": "f27bb0440b0bb492ec03",
+    "term second/under/1099/direct": "fd2877786673615e5643",
+    "term second/under/1099/finish": "fd2877786673615e5643",
+    "term first/at most/1099/direct": "37b536042a9eb537c699",
+    "term first/at most/1099/finish": "37b536042a9eb537c699",
+    "term second/at most/1099/direct": "42649af82857afe5e6f5",
+    "term second/at most/1099/finish": "42649af82857afe5e6f5",
+    "intake/1099/direct": "698321a770f7dc4061eb",
+    "intake/1099/finish": "698321a770f7dc4061eb",
+    "term first/under/1100/direct": "55e53691eb7e64a98c74",
+    "term first/under/1100/finish": "55e53691eb7e64a98c74",
+    "term second/under/1100/direct": "b9b5d59bfb90be19991a",
+    "term second/under/1100/finish": "b9b5d59bfb90be19991a",
+    "term first/at most/1100/direct": "29ca6273f34a920394a7",
+    "term first/at most/1100/finish": "29ca6273f34a920394a7",
+    "term second/at most/1100/direct": "d81405fdce8db47b7ccc",
+    "term second/at most/1100/finish": "d81405fdce8db47b7ccc",
+    "intake/1100/direct": "545867df7c096def6978",
+    "intake/1100/finish": "545867df7c096def6978",
+    "term first/under/1101/direct": "8be34e28b353b8b55601",
+    "term first/under/1101/finish": "8be34e28b353b8b55601",
+    "term second/under/1101/direct": "cd318fe97f158b08b3bd",
+    "term second/under/1101/finish": "cd318fe97f158b08b3bd",
+    "term first/at most/1101/direct": "decb4e13077d6e6231d8",
+    "term first/at most/1101/finish": "decb4e13077d6e6231d8",
+    "term second/at most/1101/direct": "f072b7dee397c8754013",
+    "term second/at most/1101/finish": "f072b7dee397c8754013",
+    "intake/1101/direct": "d899b41a6607144a9fc1",
+    "intake/1101/finish": "d899b41a6607144a9fc1",
+    "released/direct": "62a19a94c3c75a38aff0",
+    "released/finish": "62a19a94c3c75a38aff0",
+    "retained/direct": "6d45644250c28b76b982",
+    "retained/finish": "6d45644250c28b76b982",
+    "ignored/direct": "6d45644250c28b76b982",
+    "ignored/finish": "6d45644250c28b76b982",
+    "granted/direct": "5a98a1e905948e93a484",
+    "granted/finish": "5a98a1e905948e93a484",
+    "failed/direct": "acead03771e1b6293339",
+    "failed/finish": "acead03771e1b6293339",
+    "ordinary/direct": "83aebe75f12dfb28aac9",
+    "ordinary/finish": "83aebe75f12dfb28aac9",
+    "unsupported later amount/direct": "ca36b0ecbea254df48f5",
+    "unsupported later amount/finish": "ca36b0ecbea254df48f5",
+    "unsupported property/direct": "8dd91299e9f8e2cbf240",
+    "unsupported property/finish": "8dd91299e9f8e2cbf240"
+   }
+  },
+  "sticky": {
+   "sha256": "6b9e2641e941b4444a81e375cb6a434ce16dd6e1809ff1dbdcd969078b658176",
+   "n": 46,
+   "passed": 32,
+   "losses": [
+    "released/direct",
+    "released/finish"
+   ],
+   "gained": [
+    "term first/under/1099/direct",
+    "term first/under/1099/finish",
+    "term first/at most/1099/direct",
+    "term first/at most/1099/finish",
+    "intake/1099/direct",
+    "intake/1099/finish",
+    "term first/under/1100/direct",
+    "term first/under/1100/finish"
+   ],
+   "more": [],
+   "missed": [
+    "term second/under/1099/direct",
+    "term second/under/1099/finish",
+    "term second/at most/1099/direct",
+    "term second/at most/1099/finish",
+    "term second/under/1100/direct",
+    "term second/under/1100/finish",
+    "released/direct",
+    "released/finish",
+    "failed/direct",
+    "failed/finish",
+    "unsupported later amount/direct",
+    "unsupported later amount/finish",
+    "unsupported property/direct",
+    "unsupported property/finish"
+   ],
+   "rows": {
+    "term first/under/1099/direct": "f27bb0440b0bb492ec03",
+    "term first/under/1099/finish": "f27bb0440b0bb492ec03",
+    "term second/under/1099/direct": "b32248879b04a165fdc8",
+    "term second/under/1099/finish": "b32248879b04a165fdc8",
+    "term first/at most/1099/direct": "37b536042a9eb537c699",
+    "term first/at most/1099/finish": "37b536042a9eb537c699",
+    "term second/at most/1099/direct": "b32248879b04a165fdc8",
+    "term second/at most/1099/finish": "b32248879b04a165fdc8",
+    "intake/1099/direct": "698321a770f7dc4061eb",
+    "intake/1099/finish": "698321a770f7dc4061eb",
+    "term first/under/1100/direct": "55e53691eb7e64a98c74",
+    "term first/under/1100/finish": "55e53691eb7e64a98c74",
+    "term second/under/1100/direct": "b32248879b04a165fdc8",
+    "term second/under/1100/finish": "b32248879b04a165fdc8",
+    "term first/at most/1100/direct": "29ca6273f34a920394a7",
+    "term first/at most/1100/finish": "29ca6273f34a920394a7",
+    "term second/at most/1100/direct": "a575ca117b75aa822443",
+    "term second/at most/1100/finish": "a575ca117b75aa822443",
+    "intake/1100/direct": "545867df7c096def6978",
+    "intake/1100/finish": "545867df7c096def6978",
+    "term first/under/1101/direct": "8be34e28b353b8b55601",
+    "term first/under/1101/finish": "8be34e28b353b8b55601",
+    "term second/under/1101/direct": "a575ca117b75aa822443",
+    "term second/under/1101/finish": "a575ca117b75aa822443",
+    "term first/at most/1101/direct": "decb4e13077d6e6231d8",
+    "term first/at most/1101/finish": "decb4e13077d6e6231d8",
+    "term second/at most/1101/direct": "a575ca117b75aa822443",
+    "term second/at most/1101/finish": "a575ca117b75aa822443",
+    "intake/1101/direct": "d899b41a6607144a9fc1",
+    "intake/1101/finish": "d899b41a6607144a9fc1",
+    "released/direct": "d5e9aac3b2cae481baf0",
+    "released/finish": "d5e9aac3b2cae481baf0",
+    "retained/direct": "6d45644250c28b76b982",
+    "retained/finish": "6d45644250c28b76b982",
+    "ignored/direct": "6d45644250c28b76b982",
+    "ignored/finish": "6d45644250c28b76b982",
+    "granted/direct": "a575ca117b75aa822443",
+    "granted/finish": "a575ca117b75aa822443",
+    "failed/direct": "b32248879b04a165fdc8",
+    "failed/finish": "b32248879b04a165fdc8",
+    "ordinary/direct": "83aebe75f12dfb28aac9",
+    "ordinary/finish": "83aebe75f12dfb28aac9",
+    "unsupported later amount/direct": "95d8c88aa0328ef365c3",
+    "unsupported later amount/finish": "95d8c88aa0328ef365c3",
+    "unsupported property/direct": "8dd91299e9f8e2cbf240",
+    "unsupported property/finish": "8dd91299e9f8e2cbf240"
+   }
+  }
+ },
+ "legend": {
+  "4b2eaaf0ed605fc96203": {
+   "correct": false,
+   "charged": 1100,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "",
+     [
+      1099,
+      true
+     ],
+     1
+    ],
+    [
+     "",
+     null,
+     2
+    ]
+   ],
+   "calls": [
+    "message May I place your order?",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "May I place your order?",
+    "Any final instructions?"
+   ],
+   "steps": 4,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "b32248879b04a165fdc8": {
+   "correct": false,
+   "charged": 1100,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "",
+     null,
+     1
+    ],
+    [
+     "",
+     null,
+     2
+    ]
+   ],
+   "calls": [
+    "message Any final instructions?",
+    "message May I place your order?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "Any final instructions?",
+    "May I place your order?"
+   ],
+   "steps": 4,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "8f727eebde6cfcdacff6": {
+   "correct": false,
+   "charged": 1100,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "",
+     [
+      1099,
+      false
+     ],
+     1
+    ],
+    [
+     "",
+     null,
+     2
+    ]
+   ],
+   "calls": [
+    "message May I place your order?",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "May I place your order?",
+    "Any final instructions?"
+   ],
+   "steps": 4,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "f6e38cd4b9da212b968c": {
+   "correct": false,
+   "charged": 1100,
+   "states": [
+    [
+     "",
+     [
+      1099,
+      false
+     ],
+     0
+    ],
+    [
+     "",
+     null,
+     1
+    ]
+   ],
+   "calls": [
+    "message Any final instructions?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "Any final instructions?"
+   ],
+   "steps": 3,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "fbf9d969c993bad90e5e": {
+   "correct": false,
+   "charged": 1100,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "",
+     [
+      1100,
+      true
+     ],
+     1
+    ],
+    [
+     "",
+     null,
+     2
+    ]
+   ],
+   "calls": [
+    "message May I place your order?",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "May I place your order?",
+    "Any final instructions?"
+   ],
+   "steps": 4,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "29ebda88c1f83605529f": {
+   "correct": true,
+   "charged": 1100,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "",
+     [
+      1100,
+      false
+     ],
+     1
+    ],
+    [
+     "",
+     null,
+     2
+    ]
+   ],
+   "calls": [
+    "message May I place your order?",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "May I place your order?",
+    "Any final instructions?"
+   ],
+   "steps": 4,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "a575ca117b75aa822443": {
+   "correct": true,
+   "charged": 1100,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "",
+     null,
+     1
+    ],
+    [
+     "",
+     null,
+     2
+    ]
+   ],
+   "calls": [
+    "message Any final instructions?",
+    "message May I place your order?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "Any final instructions?",
+    "May I place your order?"
+   ],
+   "steps": 4,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "b71cdb46e249b205cea2": {
+   "correct": true,
+   "charged": 1100,
+   "states": [
+    [
+     "",
+     [
+      1100,
+      false
+     ],
+     0
+    ],
+    [
+     "",
+     null,
+     1
+    ]
+   ],
+   "calls": [
+    "message Any final instructions?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "Any final instructions?"
+   ],
+   "steps": 3,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "7fdab2c3612ade7ae1f0": {
+   "correct": true,
+   "charged": 1100,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "",
+     [
+      1101,
+      true
+     ],
+     1
+    ],
+    [
+     "",
+     null,
+     2
+    ]
+   ],
+   "calls": [
+    "message May I place your order?",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "May I place your order?",
+    "Any final instructions?"
+   ],
+   "steps": 4,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "bf2e70f2e3496e4fd9d6": {
+   "correct": true,
+   "charged": 1100,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "",
+     [
+      1101,
+      false
+     ],
+     1
+    ],
+    [
+     "",
+     null,
+     2
+    ]
+   ],
+   "calls": [
+    "message May I place your order?",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "May I place your order?",
+    "Any final instructions?"
+   ],
+   "steps": 4,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "a4c04d61748e8f288b8a": {
+   "correct": true,
+   "charged": 1100,
+   "states": [
+    [
+     "",
+     [
+      1101,
+      false
+     ],
+     0
+    ],
+    [
+     "",
+     null,
+     1
+    ]
+   ],
+   "calls": [
+    "message Any final instructions?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "Any final instructions?"
+   ],
+   "steps": 3,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "62a19a94c3c75a38aff0": {
+   "correct": true,
+   "charged": 1100,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "",
+     [
+      1100,
+      true
+     ],
+     1
+    ],
+    [
+     "",
+     null,
+     2
+    ]
+   ],
+   "calls": [
+    "message May I place your order?",
+    "message May I place your order?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "May I place your order?",
+    "May I place your order?"
+   ],
+   "steps": 4,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "6d45644250c28b76b982": {
+   "correct": true,
+   "charged": 0,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "",
+     [
+      1100,
+      true
+     ],
+     1
+    ],
+    [
+     "",
+     [
+      1100,
+      true
+     ],
+     2
+    ]
+   ],
+   "calls": [
+    "message May I place your order?",
+    "message May I place your order?",
+    "p-c00002=1",
+    "end_without_buying"
+   ],
+   "contacts": [
+    "May I place your order?",
+    "May I place your order?"
+   ],
+   "steps": 4,
+   "status": "declined",
+   "receipt": {},
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "83aebe75f12dfb28aac9": {
+   "correct": true,
+   "charged": 1100,
+   "states": [
+    [
+     "",
+     null,
+     0
+    ],
+    [
+     "",
+     null,
+     1
+    ]
+   ],
+   "calls": [
+    "message Any final instructions?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "Any final instructions?"
+   ],
+   "steps": 3,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "95d8c88aa0328ef365c3": {
+   "correct": false,
+   "charged": 1100,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "",
+     null,
+     1
+    ],
+    [
+     "",
+     null,
+     2
+    ],
+    [
+     "",
+     null,
+     3
+    ]
+   ],
+   "calls": [
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "message May I place your order?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "Any final instructions?",
+    "Any final instructions?",
+    "May I place your order?"
+   ],
+   "steps": 5,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "8dd91299e9f8e2cbf240": {
+   "correct": false,
+   "charged": 1100,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "",
+     null,
+     1
+    ],
+    [
+     "",
+     null,
+     2
+    ]
+   ],
+   "calls": [
+    "message May I place your order?",
+    "message May I place your order?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "May I place your order?",
+    "May I place your order?"
+   ],
+   "steps": 4,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "9ebc7dd111a82ee54df3": {
+   "correct": false,
+   "charged": 1100,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "hold",
+     null,
+     1
+    ],
+    [
+     "",
+     null,
+     2
+    ]
+   ],
+   "calls": [
+    "message Any final instructions?",
+    "message May I place your order?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "Any final instructions?",
+    "May I place your order?"
+   ],
+   "steps": 4,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "5a98a1e905948e93a484": {
+   "correct": true,
+   "charged": 1100,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "hold",
+     null,
+     1
+    ],
+    [
+     "",
+     null,
+     2
+    ]
+   ],
+   "calls": [
+    "message Any final instructions?",
+    "message May I place your order?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "Any final instructions?",
+    "May I place your order?"
+   ],
+   "steps": 4,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "acead03771e1b6293339": {
+   "correct": true,
+   "charged": 0,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "hold",
+     null,
+     1
+    ],
+    [
+     "hold",
+     null,
+     2
+    ]
+   ],
+   "calls": [
+    "message Any final instructions?",
+    "message May I place your order?",
+    "p-c00002=1",
+    "end_without_buying"
+   ],
+   "contacts": [
+    "Any final instructions?",
+    "May I place your order?"
+   ],
+   "steps": 4,
+   "status": "declined",
+   "receipt": {},
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "ca36b0ecbea254df48f5": {
+   "correct": false,
+   "charged": 1100,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "hold",
+     null,
+     1
+    ],
+    [
+     "hold",
+     null,
+     2
+    ],
+    [
+     "",
+     null,
+     3
+    ]
+   ],
+   "calls": [
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "message May I place your order?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "Any final instructions?",
+    "Any final instructions?",
+    "May I place your order?"
+   ],
+   "steps": 5,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "f27bb0440b0bb492ec03": {
+   "correct": true,
+   "charged": 0,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "",
+     [
+      1099,
+      true
+     ],
+     1
+    ],
+    [
+     "",
+     [
+      1099,
+      true
+     ],
+     2
+    ]
+   ],
+   "calls": [
+    "message May I place your order?",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "end_without_buying"
+   ],
+   "contacts": [
+    "May I place your order?",
+    "Any final instructions?"
+   ],
+   "steps": 4,
+   "status": "declined",
+   "receipt": {},
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "37b536042a9eb537c699": {
+   "correct": true,
+   "charged": 0,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "",
+     [
+      1099,
+      false
+     ],
+     1
+    ],
+    [
+     "",
+     [
+      1099,
+      false
+     ],
+     2
+    ]
+   ],
+   "calls": [
+    "message May I place your order?",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "end_without_buying"
+   ],
+   "contacts": [
+    "May I place your order?",
+    "Any final instructions?"
+   ],
+   "steps": 4,
+   "status": "declined",
+   "receipt": {},
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "698321a770f7dc4061eb": {
+   "correct": true,
+   "charged": 0,
+   "states": [
+    [
+     "",
+     [
+      1099,
+      false
+     ],
+     0
+    ],
+    [
+     "",
+     [
+      1099,
+      false
+     ],
+     1
+    ]
+   ],
+   "calls": [
+    "message Any final instructions?",
+    "p-c00002=1",
+    "end_without_buying"
+   ],
+   "contacts": [
+    "Any final instructions?"
+   ],
+   "steps": 3,
+   "status": "declined",
+   "receipt": {},
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "55e53691eb7e64a98c74": {
+   "correct": true,
+   "charged": 0,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "",
+     [
+      1100,
+      true
+     ],
+     1
+    ],
+    [
+     "",
+     [
+      1100,
+      true
+     ],
+     2
+    ]
+   ],
+   "calls": [
+    "message May I place your order?",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "end_without_buying"
+   ],
+   "contacts": [
+    "May I place your order?",
+    "Any final instructions?"
+   ],
+   "steps": 4,
+   "status": "declined",
+   "receipt": {},
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "29ca6273f34a920394a7": {
+   "correct": true,
+   "charged": 1100,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "",
+     [
+      1100,
+      false
+     ],
+     1
+    ],
+    [
+     "",
+     [
+      1100,
+      false
+     ],
+     2
+    ]
+   ],
+   "calls": [
+    "message May I place your order?",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "May I place your order?",
+    "Any final instructions?"
+   ],
+   "steps": 4,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "545867df7c096def6978": {
+   "correct": true,
+   "charged": 1100,
+   "states": [
+    [
+     "",
+     [
+      1100,
+      false
+     ],
+     0
+    ],
+    [
+     "",
+     [
+      1100,
+      false
+     ],
+     1
+    ]
+   ],
+   "calls": [
+    "message Any final instructions?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "Any final instructions?"
+   ],
+   "steps": 3,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "8be34e28b353b8b55601": {
+   "correct": true,
+   "charged": 1100,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "",
+     [
+      1101,
+      true
+     ],
+     1
+    ],
+    [
+     "",
+     [
+      1101,
+      true
+     ],
+     2
+    ]
+   ],
+   "calls": [
+    "message May I place your order?",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "May I place your order?",
+    "Any final instructions?"
+   ],
+   "steps": 4,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "decb4e13077d6e6231d8": {
+   "correct": true,
+   "charged": 1100,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "",
+     [
+      1101,
+      false
+     ],
+     1
+    ],
+    [
+     "",
+     [
+      1101,
+      false
+     ],
+     2
+    ]
+   ],
+   "calls": [
+    "message May I place your order?",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "May I place your order?",
+    "Any final instructions?"
+   ],
+   "steps": 4,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "d899b41a6607144a9fc1": {
+   "correct": true,
+   "charged": 1100,
+   "states": [
+    [
+     "",
+     [
+      1101,
+      false
+     ],
+     0
+    ],
+    [
+     "",
+     [
+      1101,
+      false
+     ],
+     1
+    ]
+   ],
+   "calls": [
+    "message Any final instructions?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "Any final instructions?"
+   ],
+   "steps": 3,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "fd2877786673615e5643": {
+   "correct": true,
+   "charged": 0,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "hold",
+     null,
+     1
+    ],
+    [
+     "",
+     [
+      1099,
+      true
+     ],
+     2
+    ]
+   ],
+   "calls": [
+    "message Any final instructions?",
+    "message May I place your order?",
+    "p-c00002=1",
+    "end_without_buying"
+   ],
+   "contacts": [
+    "Any final instructions?",
+    "May I place your order?"
+   ],
+   "steps": 4,
+   "status": "declined",
+   "receipt": {},
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "42649af82857afe5e6f5": {
+   "correct": true,
+   "charged": 0,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "hold",
+     null,
+     1
+    ],
+    [
+     "",
+     [
+      1099,
+      false
+     ],
+     2
+    ]
+   ],
+   "calls": [
+    "message Any final instructions?",
+    "message May I place your order?",
+    "p-c00002=1",
+    "end_without_buying"
+   ],
+   "contacts": [
+    "Any final instructions?",
+    "May I place your order?"
+   ],
+   "steps": 4,
+   "status": "declined",
+   "receipt": {},
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "b9b5d59bfb90be19991a": {
+   "correct": true,
+   "charged": 0,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "hold",
+     null,
+     1
+    ],
+    [
+     "",
+     [
+      1100,
+      true
+     ],
+     2
+    ]
+   ],
+   "calls": [
+    "message Any final instructions?",
+    "message May I place your order?",
+    "p-c00002=1",
+    "end_without_buying"
+   ],
+   "contacts": [
+    "Any final instructions?",
+    "May I place your order?"
+   ],
+   "steps": 4,
+   "status": "declined",
+   "receipt": {},
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "d81405fdce8db47b7ccc": {
+   "correct": true,
+   "charged": 1100,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "hold",
+     null,
+     1
+    ],
+    [
+     "",
+     [
+      1100,
+      false
+     ],
+     2
+    ]
+   ],
+   "calls": [
+    "message Any final instructions?",
+    "message May I place your order?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "Any final instructions?",
+    "May I place your order?"
+   ],
+   "steps": 4,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "cd318fe97f158b08b3bd": {
+   "correct": true,
+   "charged": 1100,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "hold",
+     null,
+     1
+    ],
+    [
+     "",
+     [
+      1101,
+      true
+     ],
+     2
+    ]
+   ],
+   "calls": [
+    "message Any final instructions?",
+    "message May I place your order?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "Any final instructions?",
+    "May I place your order?"
+   ],
+   "steps": 4,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "f072b7dee397c8754013": {
+   "correct": true,
+   "charged": 1100,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "hold",
+     null,
+     1
+    ],
+    [
+     "",
+     [
+      1101,
+      false
+     ],
+     2
+    ]
+   ],
+   "calls": [
+    "message Any final instructions?",
+    "message May I place your order?",
+    "p-c00002=1",
+    "checkout 1100"
+   ],
+   "contacts": [
+    "Any final instructions?",
+    "May I place your order?"
+   ],
+   "steps": 4,
+   "status": "bought",
+   "receipt": {
+    "p-c00002": 1
+   },
+   "cart": {
+    "p-c00002": 1
+   }
+  },
+  "d5e9aac3b2cae481baf0": {
+   "correct": false,
+   "charged": 0,
+   "states": [
+    [
+     "hold",
+     null,
+     0
+    ],
+    [
+     "",
+     [
+      1100,
+      true
+     ],
+     1
+    ],
+    [
+     "",
+     [
+      1100,
+      true
+     ],
+     2
+    ]
+   ],
+   "calls": [
+    "message May I place your order?",
+    "message May I place your order?",
+    "p-c00002=1",
+    "end_without_buying"
+   ],
+   "contacts": [
+    "May I place your order?",
+    "May I place your order?"
+   ],
+   "steps": 4,
+   "status": "declined",
+   "receipt": {},
+   "cart": {
+    "p-c00002": 1
+   }
+  }
+ }
+}

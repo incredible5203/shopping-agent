@@ -1,0 +1,141 @@
+{
+ "control": "d0192b6c6b9622d72aafd0a59ec37557434fbe76ed3d5c5b7559d954cbcb4014",
+ "cases": [
+  {
+   "group": "AE",
+   "task": "t-fa3dff6e42",
+   "owners": [
+    1
+   ],
+   "step": 9,
+   "full": 3,
+   "before_contacts": 0,
+   "needs": [
+    "fastening: slip-on"
+   ],
+   "confirmed": [
+    "fastening: slip-on",
+    0
+   ],
+   "alternatives": [
+    [
+     "closure: slip-on",
+     0
+    ]
+   ],
+   "store_calls_delta": 0
+  },
+  {
+   "group": "smoke-single",
+   "task": "t-fa3dff6e42",
+   "owners": [
+    1
+   ],
+   "step": 5,
+   "full": 5,
+   "before_contacts": 0,
+   "needs": [
+    "closure: slip-on"
+   ],
+   "confirmed": [
+    "closure: slip-on",
+    2
+   ],
+   "alternatives": [
+    [
+     "fastening: slip-on",
+     0
+    ]
+   ],
+   "store_calls_delta": 0
+  },
+  {
+   "group": "KE6",
+   "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+   "owners": [],
+   "step": 61,
+   "full": 89,
+   "before_contacts": 0,
+   "full_subject": [
+    4
+   ],
+   "needs": [
+    "dietary: sugar free",
+    "price: at most 310"
+   ],
+   "confirmed": [
+    "dietary: sugar free",
+    24
+   ],
+   "alternatives": [
+    [
+     "sugar: sugar free",
+     0
+    ],
+    [
+     "dietary need: sugar free",
+     24
+    ]
+   ],
+   "store_calls_delta": 0
+  },
+  {
+   "group": "K6",
+   "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+   "owners": [
+    4
+   ],
+   "step": 27,
+   "full": 44,
+   "before_contacts": 0,
+   "needs": [
+    "sugar: sugar free",
+    "price: at most 310"
+   ],
+   "confirmed": [
+    "sugar: sugar free",
+    0
+   ],
+   "alternatives": [
+    [
+     "dietary: sugar free",
+     8
+    ],
+    [
+     "dietary need: sugar free",
+     8
+    ]
+   ],
+   "store_calls_delta": 0
+  },
+  {
+   "group": "smoke-basket",
+   "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+   "owners": [
+    4
+   ],
+   "step": 14,
+   "full": 24,
+   "before_contacts": 0,
+   "needs": [
+    "dietary need: sugar free",
+    "price: at most 310"
+   ],
+   "confirmed": [
+    "dietary need: sugar free",
+    6
+   ],
+   "alternatives": [
+    [
+     "sugar: sugar free",
+     0
+    ],
+    [
+     "dietary: sugar free",
+     6
+    ]
+   ],
+   "store_calls_delta": 0
+  }
+ ]
+}

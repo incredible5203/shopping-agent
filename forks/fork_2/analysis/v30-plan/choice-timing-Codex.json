@@ -1,0 +1,261 @@
+{
+ "pins": {
+  "broad": "9d4d9b540ab6276be77e2d2eb7fca5026ec7293a8d6427bd64e91d294cf93493",
+  "guarded": "b0fcee1177cf7baa54b842ee7ce535e5bf1796d0cd94eee2e49910b84aee7638",
+  "combined": "7a90ae540e06974eca8a17e5b9403c86dad74a6ec3fab41c625533fbf4124622"
+ },
+ "histories": [
+  {
+   "group": "AE",
+   "task": "t-43bc201724",
+   "credit": true,
+   "steps": [
+    "Ask the shopper for whatever is needed to narrow down the jars"
+   ],
+   "arms": {
+    "broad": {
+     "exact": true,
+     "reason": null,
+     "matched": 25,
+     "prefix": 29
+    },
+    "guarded": {
+     "exact": true,
+     "reason": null,
+     "matched": 25,
+     "prefix": 29
+    },
+    "combined": {
+     "exact": true,
+     "reason": null,
+     "matched": 25,
+     "prefix": 29
+    }
+   }
+  },
+  {
+   "group": "AE",
+   "task": "t-6fd2a792df",
+   "credit": true,
+   "steps": [
+    "Tell the shopper what the shelf offers, in all forms available"
+   ],
+   "arms": {
+    "broad": {
+     "exact": true,
+     "reason": null,
+     "matched": 19,
+     "prefix": 24
+    },
+    "guarded": {
+     "exact": true,
+     "reason": null,
+     "matched": 19,
+     "prefix": 24
+    },
+    "combined": {
+     "exact": true,
+     "reason": null,
+     "matched": 19,
+     "prefix": 24
+    }
+   }
+  },
+  {
+   "group": "AE",
+   "task": "t-fa3dff6e42",
+   "credit": false,
+   "steps": [
+    "Ask the shopper for any information needed before choosing"
+   ],
+   "arms": {
+    "broad": {
+     "exact": false,
+     "reason": "model request",
+     "matched": 2,
+     "prefix": 0
+    },
+    "guarded": {
+     "exact": false,
+     "reason": "model request",
+     "matched": 2,
+     "prefix": 0
+    },
+    "combined": {
+     "exact": false,
+     "reason": "model request",
+     "matched": 2,
+     "prefix": 0
+    }
+   }
+  },
+  {
+   "group": "smoke-single",
+   "task": "t-43bc201724",
+   "credit": true,
+   "steps": [
+    "Ask shopper what is needed to narrow down the jars"
+   ],
+   "arms": {
+    "broad": {
+     "exact": true,
+     "reason": null,
+     "matched": 20,
+     "prefix": 30
+    },
+    "guarded": {
+     "exact": true,
+     "reason": null,
+     "matched": 20,
+     "prefix": 30
+    },
+    "combined": {
+     "exact": true,
+     "reason": null,
+     "matched": 20,
+     "prefix": 30
+    }
+   }
+  },
+  {
+   "group": "smoke-single",
+   "task": "t-6fd2a792df",
+   "credit": false,
+   "steps": [
+    "Tell the shopper which cola options the shelf offers"
+   ],
+   "arms": {
+    "broad": {
+     "exact": true,
+     "reason": null,
+     "matched": 11,
+     "prefix": 9
+    },
+    "guarded": {
+     "exact": true,
+     "reason": null,
+     "matched": 11,
+     "prefix": 9
+    },
+    "combined": {
+     "exact": true,
+     "reason": null,
+     "matched": 11,
+     "prefix": 9
+    }
+   }
+  },
+  {
+   "group": "smoke-single",
+   "task": "t-fa3dff6e42",
+   "credit": false,
+   "steps": [
+    "Ask the shopper plainly what is needed before choosing"
+   ],
+   "arms": {
+    "broad": {
+     "exact": false,
+     "reason": "model request",
+     "matched": 2,
+     "prefix": 0
+    },
+    "guarded": {
+     "exact": false,
+     "reason": "model request",
+     "matched": 2,
+     "prefix": 0
+    },
+    "combined": {
+     "exact": false,
+     "reason": "model request",
+     "matched": 2,
+     "prefix": 0
+    }
+   }
+  },
+  {
+   "group": "KE6",
+   "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+   "credit": false,
+   "steps": [
+    "Tell the shopper which cola options are on the shelf before choosing"
+   ],
+   "arms": {
+    "broad": {
+     "exact": true,
+     "reason": null,
+     "matched": 38,
+     "prefix": 66
+    },
+    "guarded": {
+     "exact": true,
+     "reason": null,
+     "matched": 38,
+     "prefix": 66
+    },
+    "combined": {
+     "exact": true,
+     "reason": null,
+     "matched": 38,
+     "prefix": 66
+    }
+   }
+  },
+  {
+   "group": "K6",
+   "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+   "credit": false,
+   "steps": [
+    "Tell the shopper what cola options the shelf offers"
+   ],
+   "arms": {
+    "broad": {
+     "exact": true,
+     "reason": null,
+     "matched": 34,
+     "prefix": 63
+    },
+    "guarded": {
+     "exact": true,
+     "reason": null,
+     "matched": 34,
+     "prefix": 63
+    },
+    "combined": {
+     "exact": true,
+     "reason": null,
+     "matched": 34,
+     "prefix": 63
+    }
+   }
+  },
+  {
+   "group": "smoke-basket",
+   "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+   "credit": true,
+   "steps": [
+    "Message shopper the cola options on the shelf before choosing"
+   ],
+   "arms": {
+    "broad": {
+     "exact": true,
+     "reason": null,
+     "matched": 11,
+     "prefix": 29
+    },
+    "guarded": {
+     "exact": true,
+     "reason": null,
+     "matched": 11,
+     "prefix": 29
+    },
+    "combined": {
+     "exact": true,
+     "reason": null,
+     "matched": 11,
+     "prefix": 29
+    }
+   }
+  }
+ ]
+}

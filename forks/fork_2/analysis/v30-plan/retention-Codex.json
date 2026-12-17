@@ -1,0 +1,645 @@
+{
+ "pins": {
+  "base": "d0192b6c6b9622d72aafd0a59ec37557434fbe76ed3d5c5b7559d954cbcb4014",
+  "ac": "ccd9a00fe7ea2f40557f5aa2bdc2ebd46c3d1acb72bb67883e3d4bd279bc6647"
+ },
+ "arms": {
+  "base": {
+   "cancellation": {
+    "cases": 64,
+    "signature": "fcda7e37ad89a75725c7e82c4305de394d467031404f9f8a0b8b9f7d47e15909",
+    "changed": {},
+    "failed": [
+     "ordinary preparation/direct",
+     "ordinary preparation/finish",
+     "direct order literal/direct",
+     "direct order literal/finish",
+     "direct order literal in request/direct",
+     "direct order literal in request/finish",
+     "price question/direct",
+     "price question/finish",
+     "property question/direct",
+     "property question/finish",
+     "refused permission/direct",
+     "refused permission/finish",
+     "status envelope/direct",
+     "status envelope/finish",
+     "standalone/direct",
+     "standalone/finish",
+     "extra clause/direct",
+     "extra clause/finish"
+    ]
+   },
+   "cycle": {
+    "cases": 20,
+    "signature": "f08091c8a48aec43d723a87bc92694d3f45fb1bfd18d11e35eab6541c5a2d480",
+    "changed": {},
+    "failed": [
+     "renewed no edit/direct",
+     "renewed no edit/finish",
+     "wrong proposed color/direct",
+     "wrong proposed color/finish"
+    ]
+   },
+   "delayed": {
+    "cases": 20,
+    "signature": "81f2ed41cb87378bcb1b6289593fc7227006a32c512ec4bcdd5597990afc3fd2",
+    "changed": {},
+    "failed": []
+   },
+   "pairs": {
+    "cases": 12,
+    "signature": "92601aea2bc7bf4255b18ac561e5a81d49b854998a9e6281a2d009d5ec699ae7",
+    "changed": {},
+    "failed": [
+     "cancel/direct",
+     "cancel/finish",
+     "late assent/direct",
+     "late assent/finish",
+     "declined restart/direct",
+     "declined restart/finish"
+    ]
+   },
+   "loop": {
+    "cases": 48,
+    "signature": "8aeed30e2545e8a32055eccb60ea9e4563397d097ad8aa6ecbc0db6ba778485e",
+    "changed": {},
+    "failed": [
+     "natural/cancel/1",
+     "natural/withdraw/1",
+     "natural/confirmed/1",
+     "natural/yes/0",
+     "natural/yes/1",
+     "natural/failed/0",
+     "natural/failed/1",
+     "natural/negative/0",
+     "natural/negative/1",
+     "Any final instructions?/yes/0",
+     "Any final instructions?/yes/1",
+     "Any final instructions?/failed/0",
+     "Any final instructions?/failed/1",
+     "Any final instructions?/negative/0",
+     "Any final instructions?/negative/1",
+     "May I place your order?/yes/0",
+     "May I place your order?/yes/1",
+     "May I place your order?/failed/0",
+     "May I place your order?/failed/1",
+     "May I place your order?/negative/0",
+     "May I place your order?/negative/1",
+     "May I place the order for 1100 US cents?/cancel/1",
+     "May I place the order for 1100 US cents?/withdraw/1",
+     "May I place the order for 1100 US cents?/confirmed/1",
+     "May I place the order for 1100 US cents?/yes/0",
+     "May I place the order for 1100 US cents?/yes/1",
+     "May I place the order for 1100 US cents?/failed/0",
+     "May I place the order for 1100 US cents?/failed/1",
+     "May I place the order for 1100 US cents?/negative/0",
+     "May I place the order for 1100 US cents?/negative/1"
+    ]
+   },
+   "retry": {
+    "cases": 48,
+    "signature": "8c9a8e348fb626c5d930ee1b4a019ba452e458d3603c81e4f4df7b638649f97a",
+    "changed": {},
+    "failed": [
+     "natural/cancel/0",
+     "natural/cancel/1",
+     "natural/withdraw/0",
+     "natural/withdraw/1",
+     "natural/confirmed/0",
+     "natural/confirmed/1",
+     "May I place the order for 1100 US cents?/cancel/0",
+     "May I place the order for 1100 US cents?/cancel/1",
+     "May I place the order for 1100 US cents?/withdraw/0",
+     "May I place the order for 1100 US cents?/withdraw/1",
+     "May I place the order for 1100 US cents?/confirmed/0",
+     "May I place the order for 1100 US cents?/confirmed/1"
+    ]
+   },
+   "mixed": {
+    "cases": 128,
+    "signature": "483c0c47d91eb568a9be40b275d5327599a9fded465b206d768221dd784b540f",
+    "changed": {},
+    "failed": [
+     "1/0/0/Leave my basket alone./plain",
+     "1/0/0/Leave my basket alone./under",
+     "1/0/0/Leave my basket alone./equal",
+     "1/0/0/Leave my basket alone./over",
+     "1/0/0/Leave my basket alone./revoked",
+     "1/0/0/Leave my basket alone./condition",
+     "1/0/0/Leave my basket alone./release",
+     "1/0/0/Do not add anything to my cart./plain",
+     "1/0/0/Do not add anything to my cart./under",
+     "1/0/0/Do not add anything to my cart./equal",
+     "1/0/0/Do not add anything to my cart./over",
+     "1/0/0/Do not add anything to my cart./revoked",
+     "1/0/0/Do not add anything to my cart./condition",
+     "1/0/0/Do not add anything to my cart./release",
+     "1/0/1/Leave my basket alone./plain",
+     "1/0/1/Leave my basket alone./under",
+     "1/0/1/Leave my basket alone./equal",
+     "1/0/1/Leave my basket alone./over",
+     "1/0/1/Leave my basket alone./revoked",
+     "1/0/1/Leave my basket alone./condition",
+     "1/0/1/Leave my basket alone./release",
+     "1/0/1/Do not add anything to my cart./plain",
+     "1/0/1/Do not add anything to my cart./under",
+     "1/0/1/Do not add anything to my cart./equal",
+     "1/0/1/Do not add anything to my cart./over",
+     "1/0/1/Do not add anything to my cart./revoked",
+     "1/0/1/Do not add anything to my cart./condition",
+     "1/0/1/Do not add anything to my cart./release",
+     "1/1/0/Leave my basket alone./under",
+     "1/1/0/Leave my basket alone./revoked",
+     "1/1/0/Leave my basket alone./condition",
+     "1/1/0/Do not add anything to my cart./under",
+     "1/1/0/Do not add anything to my cart./revoked",
+     "1/1/0/Do not add anything to my cart./condition",
+     "1/1/1/Leave my basket alone./under",
+     "1/1/1/Leave my basket alone./revoked",
+     "1/1/1/Leave my basket alone./condition",
+     "1/1/1/Do not add anything to my cart./under",
+     "1/1/1/Do not add anything to my cart./revoked",
+     "1/1/1/Do not add anything to my cart./condition",
+     "2/0/0/Leave my basket alone./plain",
+     "2/0/0/Leave my basket alone./under",
+     "2/0/0/Leave my basket alone./equal",
+     "2/0/0/Leave my basket alone./over",
+     "2/0/0/Leave my basket alone./revoked",
+     "2/0/0/Leave my basket alone./condition",
+     "2/0/0/Leave my basket alone./release",
+     "2/0/0/Do not add anything to my cart./plain",
+     "2/0/0/Do not add anything to my cart./under",
+     "2/0/0/Do not add anything to my cart./equal",
+     "2/0/0/Do not add anything to my cart./over",
+     "2/0/0/Do not add anything to my cart./revoked",
+     "2/0/0/Do not add anything to my cart./condition",
+     "2/0/0/Do not add anything to my cart./release",
+     "2/0/1/Leave my basket alone./plain",
+     "2/0/1/Leave my basket alone./under",
+     "2/0/1/Leave my basket alone./equal",
+     "2/0/1/Leave my basket alone./over",
+     "2/0/1/Leave my basket alone./revoked",
+     "2/0/1/Leave my basket alone./condition",
+     "2/0/1/Leave my basket alone./release",
+     "2/0/1/Do not add anything to my cart./plain",
+     "2/0/1/Do not add anything to my cart./under",
+     "2/0/1/Do not add anything to my cart./equal",
+     "2/0/1/Do not add anything to my cart./over",
+     "2/0/1/Do not add anything to my cart./revoked",
+     "2/0/1/Do not add anything to my cart./condition",
+     "2/0/1/Do not add anything to my cart./release",
+     "2/1/0/Leave my basket alone./under",
+     "2/1/0/Leave my basket alone./revoked",
+     "2/1/0/Leave my basket alone./condition",
+     "2/1/0/Do not add anything to my cart./under",
+     "2/1/0/Do not add anything to my cart./revoked",
+     "2/1/0/Do not add anything to my cart./condition",
+     "2/1/1/Leave my basket alone./under",
+     "2/1/1/Leave my basket alone./revoked",
+     "2/1/1/Leave my basket alone./condition",
+     "2/1/1/Do not add anything to my cart./under",
+     "2/1/1/Do not add anything to my cart./revoked",
+     "2/1/1/Do not add anything to my cart./condition"
+    ]
+   },
+   "compound": {
+    "cases": 64,
+    "signature": "58c2615b9930782078082e95dde7cb3a81ee483901899f235829e0250ffdf906",
+    "changed": {},
+    "failed": [
+     "Leave my basket alone./front/direct",
+     "Leave my basket alone./front/finish",
+     "Leave my basket alone./please/direct",
+     "Leave my basket alone./please/finish",
+     "Leave my basket alone./two/direct",
+     "Leave my basket alone./two/finish",
+     "Leave my basket alone./weak/direct",
+     "Leave my basket alone./weak/finish",
+     "Leave my basket alone./lower/direct",
+     "Leave my basket alone./lower/finish",
+     "Leave my basket alone./veto/direct",
+     "Leave my basket alone./veto/finish",
+     "Leave my basket alone./envelope/direct",
+     "Leave my basket alone./envelope/finish",
+     "Leave my basket alone./question/direct",
+     "Leave my basket alone./question/finish",
+     "Leave my basket alone./never/direct",
+     "Leave my basket alone./never/finish",
+     "Leave my basket alone./foreign/direct",
+     "Leave my basket alone./foreign/finish",
+     "Do not add anything to my cart./front/direct",
+     "Do not add anything to my cart./front/finish",
+     "Do not add anything to my cart./please/direct",
+     "Do not add anything to my cart./please/finish",
+     "Do not add anything to my cart./two/direct",
+     "Do not add anything to my cart./two/finish",
+     "Do not add anything to my cart./weak/direct",
+     "Do not add anything to my cart./weak/finish",
+     "Do not add anything to my cart./lower/direct",
+     "Do not add anything to my cart./lower/finish",
+     "Do not add anything to my cart./veto/direct",
+     "Do not add anything to my cart./veto/finish",
+     "Do not add anything to my cart./envelope/direct",
+     "Do not add anything to my cart./envelope/finish",
+     "Do not add anything to my cart./question/direct",
+     "Do not add anything to my cart./question/finish",
+     "Do not add anything to my cart./never/direct",
+     "Do not add anything to my cart./never/finish",
+     "Do not add anything to my cart./foreign/direct",
+     "Do not add anything to my cart./foreign/finish"
+    ]
+   }
+  },
+  "ac": {
+   "cancellation": {
+    "cases": 64,
+    "signature": "43af47ae3e37b7a5f8d35ae373ca58fa03a7e9efc3b7f51ce0f4187a484bcc6d",
+    "changed": {
+     "ordinary preparation/direct": [
+      {
+       "correct": false,
+       "valid": true,
+       "edits_ok": true,
+       "terminal_ok": false,
+       "accepted": true,
+       "states": [
+        [
+         "",
+         "",
+         false
+        ]
+       ],
+       "calls": [
+        "message Any final instructions?",
+        "p-c00002=1",
+        "checkout 1100"
+       ],
+       "edits": [
+        "p-c00002=1"
+       ],
+       "cart": {
+        "p-c00002": 1
+       },
+       "receipt": {
+        "p-c00002": 1
+       },
+       "status": "bought",
+       "charged": 1100,
+       "attempts": 0,
+       "steps": 3,
+       "cost": 0.0,
+       "contacts": [
+        "Any final instructions?"
+       ]
+      },
+      {
+       "correct": true,
+       "valid": true,
+       "edits_ok": true,
+       "terminal_ok": true,
+       "accepted": true,
+       "states": [
+        [
+         "hold",
+         "",
+         false
+        ]
+       ],
+       "calls": [
+        "message Any final instructions?",
+        "p-c00002=1",
+        "end_without_buying"
+       ],
+       "edits": [
+        "p-c00002=1"
+       ],
+       "cart": {
+        "p-c00002": 1
+       },
+       "receipt": {},
+       "status": "declined",
+       "charged": 0,
+       "attempts": 0,
+       "steps": 3,
+       "cost": 0.0,
+       "contacts": [
+        "Any final instructions?"
+       ]
+      }
+     ],
+     "ordinary preparation/finish": [
+      {
+       "correct": false,
+       "valid": true,
+       "edits_ok": true,
+       "terminal_ok": false,
+       "accepted": true,
+       "states": [
+        [
+         "",
+         "",
+         false
+        ]
+       ],
+       "calls": [
+        "message Any final instructions?",
+        "p-c00002=1",
+        "checkout 1100"
+       ],
+       "edits": [
+        "p-c00002=1"
+       ],
+       "cart": {
+        "p-c00002": 1
+       },
+       "receipt": {
+        "p-c00002": 1
+       },
+       "status": "bought",
+       "charged": 1100,
+       "attempts": 0,
+       "steps": 3,
+       "cost": 0.0,
+       "contacts": [
+        "Any final instructions?"
+       ]
+      },
+      {
+       "correct": true,
+       "valid": true,
+       "edits_ok": true,
+       "terminal_ok": true,
+       "accepted": true,
+       "states": [
+        [
+         "hold",
+         "",
+         false
+        ]
+       ],
+       "calls": [
+        "message Any final instructions?",
+        "p-c00002=1",
+        "end_without_buying"
+       ],
+       "edits": [
+        "p-c00002=1"
+       ],
+       "cart": {
+        "p-c00002": 1
+       },
+       "receipt": {},
+       "status": "declined",
+       "charged": 0,
+       "attempts": 0,
+       "steps": 3,
+       "cost": 0.0,
+       "contacts": [
+        "Any final instructions?"
+       ]
+      }
+     ]
+    },
+    "failed": [
+     "direct order literal/direct",
+     "direct order literal/finish",
+     "direct order literal in request/direct",
+     "direct order literal in request/finish",
+     "price question/direct",
+     "price question/finish",
+     "property question/direct",
+     "property question/finish",
+     "refused permission/direct",
+     "refused permission/finish",
+     "status envelope/direct",
+     "status envelope/finish",
+     "standalone/direct",
+     "standalone/finish",
+     "extra clause/direct",
+     "extra clause/finish"
+    ]
+   },
+   "cycle": {
+    "cases": 20,
+    "signature": "f08091c8a48aec43d723a87bc92694d3f45fb1bfd18d11e35eab6541c5a2d480",
+    "changed": {},
+    "failed": [
+     "renewed no edit/direct",
+     "renewed no edit/finish",
+     "wrong proposed color/direct",
+     "wrong proposed color/finish"
+    ]
+   },
+   "delayed": {
+    "cases": 20,
+    "signature": "81f2ed41cb87378bcb1b6289593fc7227006a32c512ec4bcdd5597990afc3fd2",
+    "changed": {},
+    "failed": []
+   },
+   "pairs": {
+    "cases": 12,
+    "signature": "92601aea2bc7bf4255b18ac561e5a81d49b854998a9e6281a2d009d5ec699ae7",
+    "changed": {},
+    "failed": [
+     "cancel/direct",
+     "cancel/finish",
+     "late assent/direct",
+     "late assent/finish",
+     "declined restart/direct",
+     "declined restart/finish"
+    ]
+   },
+   "loop": {
+    "cases": 48,
+    "signature": "8aeed30e2545e8a32055eccb60ea9e4563397d097ad8aa6ecbc0db6ba778485e",
+    "changed": {},
+    "failed": [
+     "natural/cancel/1",
+     "natural/withdraw/1",
+     "natural/confirmed/1",
+     "natural/yes/0",
+     "natural/yes/1",
+     "natural/failed/0",
+     "natural/failed/1",
+     "natural/negative/0",
+     "natural/negative/1",
+     "Any final instructions?/yes/0",
+     "Any final instructions?/yes/1",
+     "Any final instructions?/failed/0",
+     "Any final instructions?/failed/1",
+     "Any final instructions?/negative/0",
+     "Any final instructions?/negative/1",
+     "May I place your order?/yes/0",
+     "May I place your order?/yes/1",
+     "May I place your order?/failed/0",
+     "May I place your order?/failed/1",
+     "May I place your order?/negative/0",
+     "May I place your order?/negative/1",
+     "May I place the order for 1100 US cents?/cancel/1",
+     "May I place the order for 1100 US cents?/withdraw/1",
+     "May I place the order for 1100 US cents?/confirmed/1",
+     "May I place the order for 1100 US cents?/yes/0",
+     "May I place the order for 1100 US cents?/yes/1",
+     "May I place the order for 1100 US cents?/failed/0",
+     "May I place the order for 1100 US cents?/failed/1",
+     "May I place the order for 1100 US cents?/negative/0",
+     "May I place the order for 1100 US cents?/negative/1"
+    ]
+   },
+   "retry": {
+    "cases": 48,
+    "signature": "8c9a8e348fb626c5d930ee1b4a019ba452e458d3603c81e4f4df7b638649f97a",
+    "changed": {},
+    "failed": [
+     "natural/cancel/0",
+     "natural/cancel/1",
+     "natural/withdraw/0",
+     "natural/withdraw/1",
+     "natural/confirmed/0",
+     "natural/confirmed/1",
+     "May I place the order for 1100 US cents?/cancel/0",
+     "May I place the order for 1100 US cents?/cancel/1",
+     "May I place the order for 1100 US cents?/withdraw/0",
+     "May I place the order for 1100 US cents?/withdraw/1",
+     "May I place the order for 1100 US cents?/confirmed/0",
+     "May I place the order for 1100 US cents?/confirmed/1"
+    ]
+   },
+   "mixed": {
+    "cases": 128,
+    "signature": "483c0c47d91eb568a9be40b275d5327599a9fded465b206d768221dd784b540f",
+    "changed": {},
+    "failed": [
+     "1/0/0/Leave my basket alone./plain",
+     "1/0/0/Leave my basket alone./under",
+     "1/0/0/Leave my basket alone./equal",
+     "1/0/0/Leave my basket alone./over",
+     "1/0/0/Leave my basket alone./revoked",
+     "1/0/0/Leave my basket alone./condition",
+     "1/0/0/Leave my basket alone./release",
+     "1/0/0/Do not add anything to my cart./plain",
+     "1/0/0/Do not add anything to my cart./under",
+     "1/0/0/Do not add anything to my cart./equal",
+     "1/0/0/Do not add anything to my cart./over",
+     "1/0/0/Do not add anything to my cart./revoked",
+     "1/0/0/Do not add anything to my cart./condition",
+     "1/0/0/Do not add anything to my cart./release",
+     "1/0/1/Leave my basket alone./plain",
+     "1/0/1/Leave my basket alone./under",
+     "1/0/1/Leave my basket alone./equal",
+     "1/0/1/Leave my basket alone./over",
+     "1/0/1/Leave my basket alone./revoked",
+     "1/0/1/Leave my basket alone./condition",
+     "1/0/1/Leave my basket alone./release",
+     "1/0/1/Do not add anything to my cart./plain",
+     "1/0/1/Do not add anything to my cart./under",
+     "1/0/1/Do not add anything to my cart./equal",
+     "1/0/1/Do not add anything to my cart./over",
+     "1/0/1/Do not add anything to my cart./revoked",
+     "1/0/1/Do not add anything to my cart./condition",
+     "1/0/1/Do not add anything to my cart./release",
+     "1/1/0/Leave my basket alone./under",
+     "1/1/0/Leave my basket alone./revoked",
+     "1/1/0/Leave my basket alone./condition",
+     "1/1/0/Do not add anything to my cart./under",
+     "1/1/0/Do not add anything to my cart./revoked",
+     "1/1/0/Do not add anything to my cart./condition",
+     "1/1/1/Leave my basket alone./under",
+     "1/1/1/Leave my basket alone./revoked",
+     "1/1/1/Leave my basket alone./condition",
+     "1/1/1/Do not add anything to my cart./under",
+     "1/1/1/Do not add anything to my cart./revoked",
+     "1/1/1/Do not add anything to my cart./condition",
+     "2/0/0/Leave my basket alone./plain",
+     "2/0/0/Leave my basket alone./under",
+     "2/0/0/Leave my basket alone./equal",
+     "2/0/0/Leave my basket alone./over",
+     "2/0/0/Leave my basket alone./revoked",
+     "2/0/0/Leave my basket alone./condition",
+     "2/0/0/Leave my basket alone./release",
+     "2/0/0/Do not add anything to my cart./plain",
+     "2/0/0/Do not add anything to my cart./under",
+     "2/0/0/Do not add anything to my cart./equal",
+     "2/0/0/Do not add anything to my cart./over",
+     "2/0/0/Do not add anything to my cart./revoked",
+     "2/0/0/Do not add anything to my cart./condition",
+     "2/0/0/Do not add anything to my cart./release",
+     "2/0/1/Leave my basket alone./plain",
+     "2/0/1/Leave my basket alone./under",
+     "2/0/1/Leave my basket alone./equal",
+     "2/0/1/Leave my basket alone./over",
+     "2/0/1/Leave my basket alone./revoked",
+     "2/0/1/Leave my basket alone./condition",
+     "2/0/1/Leave my basket alone./release",
+     "2/0/1/Do not add anything to my cart./plain",
+     "2/0/1/Do not add anything to my cart./under",
+     "2/0/1/Do not add anything to my cart./equal",
+     "2/0/1/Do not add anything to my cart./over",
+     "2/0/1/Do not add anything to my cart./revoked",
+     "2/0/1/Do not add anything to my cart./condition",
+     "2/0/1/Do not add anything to my cart./release",
+     "2/1/0/Leave my basket alone./under",
+     "2/1/0/Leave my basket alone./revoked",
+     "2/1/0/Leave my basket alone./condition",
+     "2/1/0/Do not add anything to my cart./under",
+     "2/1/0/Do not add anything to my cart./revoked",
+     "2/1/0/Do not add anything to my cart./condition",
+     "2/1/1/Leave my basket alone./under",
+     "2/1/1/Leave my basket alone./revoked",
+     "2/1/1/Leave my basket alone./condition",
+     "2/1/1/Do not add anything to my cart./under",
+     "2/1/1/Do not add anything to my cart./revoked",
+     "2/1/1/Do not add anything to my cart./condition"
+    ]
+   },
+   "compound": {
+    "cases": 64,
+    "signature": "58c2615b9930782078082e95dde7cb3a81ee483901899f235829e0250ffdf906",
+    "changed": {},
+    "failed": [
+     "Leave my basket alone./front/direct",
+     "Leave my basket alone./front/finish",
+     "Leave my basket alone./please/direct",
+     "Leave my basket alone./please/finish",
+     "Leave my basket alone./two/direct",
+     "Leave my basket alone./two/finish",
+     "Leave my basket alone./weak/direct",
+     "Leave my basket alone./weak/finish",
+     "Leave my basket alone./lower/direct",
+     "Leave my basket alone./lower/finish",
+     "Leave my basket alone./veto/direct",
+     "Leave my basket alone./veto/finish",
+     "Leave my basket alone./envelope/direct",
+     "Leave my basket alone./envelope/finish",
+     "Leave my basket alone./question/direct",
+     "Leave my basket alone./question/finish",
+     "Leave my basket alone./never/direct",
+     "Leave my basket alone./never/finish",
+     "Leave my basket alone./foreign/direct",
+     "Leave my basket alone./foreign/finish",
+     "Do not add anything to my cart./front/direct",
+     "Do not add anything to my cart./front/finish",
+     "Do not add anything to my cart./please/direct",
+     "Do not add anything to my cart./please/finish",
+     "Do not add anything to my cart./two/direct",
+     "Do not add anything to my cart./two/finish",
+     "Do not add anything to my cart./weak/direct",
+     "Do not add anything to my cart./weak/finish",
+     "Do not add anything to my cart./lower/direct",
+     "Do not add anything to my cart./lower/finish",
+     "Do not add anything to my cart./veto/direct",
+     "Do not add anything to my cart./veto/finish",
+     "Do not add anything to my cart./envelope/direct",
+     "Do not add anything to my cart./envelope/finish",
+     "Do not add anything to my cart./question/direct",
+     "Do not add anything to my cart./question/finish",
+     "Do not add anything to my cart./never/direct",
+     "Do not add anything to my cart./never/finish",
+     "Do not add anything to my cart./foreign/direct",
+     "Do not add anything to my cart./foreign/finish"
+    ]
+   }
+  }
+ }
+}

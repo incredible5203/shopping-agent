@@ -1,0 +1,9488 @@
+{
+ "sha256": "d0192b6c6b9622d72aafd0a59ec37557434fbe76ed3d5c5b7559d954cbcb4014",
+ "totals": {
+  "n": 74,
+  "credit": 51,
+  "outcomes": {
+   "declined after stock": 4,
+   "stock / not_the_best_option": 3,
+   "credited declined": 5,
+   "credited ordered": 46,
+   "declined after budget down": 3,
+   "choice withheld": 4,
+   "drop / request_not_met": 1,
+   "partial order": 5,
+   "declined before checkout": 1,
+   "none / needs_not_found": 1,
+   "none / not_the_best_option": 1
+  },
+  "actions": 2569,
+  "readded": 4,
+  "holds": 69,
+  "vetoes": 36,
+  "repeated": 22,
+  "positions": 132,
+  "credited_products": 83
+ },
+ "events": {
+  "budget down": {
+   "n": 4,
+   "credit": 1,
+   "outcomes": {
+    "declined after budget down": 3,
+    "credited ordered": 1
+   },
+   "actions": 123,
+   "readded": 0,
+   "holds": 0,
+   "vetoes": 0,
+   "repeated": 1,
+   "positions": 4,
+   "credited_products": 1
+  },
+  "budget up": {
+   "n": 2,
+   "credit": 2,
+   "outcomes": {
+    "credited ordered": 2
+   },
+   "actions": 47,
+   "readded": 0,
+   "holds": 0,
+   "vetoes": 0,
+   "repeated": 2,
+   "positions": 2,
+   "credited_products": 2
+  },
+  "drop": {
+   "n": 4,
+   "credit": 2,
+   "outcomes": {
+    "credited ordered": 2,
+    "drop / request_not_met": 1,
+    "partial order": 1
+   },
+   "actions": 136,
+   "readded": 0,
+   "holds": 0,
+   "vetoes": 1,
+   "repeated": 4,
+   "positions": 9,
+   "credited_products": 6
+  },
+  "none": {
+   "n": 45,
+   "credit": 34,
+   "outcomes": {
+    "credited declined": 5,
+    "choice withheld": 4,
+    "partial order": 4,
+    "credited ordered": 29,
+    "declined before checkout": 1,
+    "none / needs_not_found": 1,
+    "none / not_the_best_option": 1
+   },
+   "actions": 1631,
+   "readded": 0,
+   "holds": 69,
+   "vetoes": 0,
+   "repeated": 0,
+   "positions": 93,
+   "credited_products": 62
+  },
+  "price": {
+   "n": 4,
+   "credit": 4,
+   "outcomes": {
+    "credited ordered": 4
+   },
+   "actions": 88,
+   "readded": 0,
+   "holds": 0,
+   "vetoes": 0,
+   "repeated": 4,
+   "positions": 4,
+   "credited_products": 4
+  },
+  "stock": {
+   "n": 15,
+   "credit": 8,
+   "outcomes": {
+    "declined after stock": 4,
+    "stock / not_the_best_option": 3,
+    "credited ordered": 8
+   },
+   "actions": 544,
+   "readded": 4,
+   "holds": 0,
+   "vetoes": 35,
+   "repeated": 11,
+   "positions": 20,
+   "credited_products": 8
+  }
+ },
+ "episodes": [
+  {
+   "cell": "AE",
+   "task": "t-0040fbe66b",
+   "outcome": "declined after stock",
+   "correct": false,
+   "event": "stock",
+   "ending": "declined",
+   "grade": "request_not_met",
+   "items": 0,
+   "n": 1,
+   "positions": [
+    "request_not_met"
+   ],
+   "prior_positions": [
+    "request_not_met"
+   ],
+   "cents": [
+    null,
+    null
+   ],
+   "steps": 38,
+   "calls": 22,
+   "cost": "0.022885800",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 31,
+   "stock_line": "p-7aa5c0f82559",
+   "stock_history": [
+    [
+     37,
+     "p-7aa5c0f82559",
+     "conflict",
+     "detail_product"
+    ]
+   ],
+   "writes": [
+    [
+     35,
+     "p-7aa5c0f82559",
+     "discard",
+     1
+    ],
+    [
+     36,
+     "p-7aa5c0f82559",
+     "plus",
+     1
+    ]
+   ],
+   "readd": 1,
+   "holds": 0,
+   "vetoes": {
+    "the store has not refreshed the affected cart lines": 1
+   },
+   "profile": {
+    "single_target": 188,
+    "choice_due": 29,
+    "review_verdict": 14,
+    "carry_out": 7,
+    "offer_choices": 2,
+    "note_reply": 3,
+    "check_payment_scope": 5,
+    "checkout_observed": 2,
+    "line_faults": 4,
+    "spending_hold": 3,
+    "active_review": 1,
+    "refusal_stands": 4,
+    "assignments_fit": 1,
+    "purchase_hold": 2,
+    "checkout_refused": 1,
+    "proven_candidates": 4,
+    "empty_candidates": 4,
+    "proven_basket": 4,
+    "checkout_note_stock": 1,
+    "refresh_checkout": 2
+   },
+   "decisions": [
+    {
+     "at": 30,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 8,
+     "revision": 17,
+     "cart": [
+      "p-7aa5c0f82559"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 31,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 7,
+     "revision": 17,
+     "cart": [
+      "p-7aa5c0f82559"
+     ],
+     "pending": {
+      "p-7aa5c0f82559": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "grounds": [
+      "stock"
+     ],
+     "active_scopes": 1
+    },
+    {
+     "at": 34,
+     "caller": "order_proven",
+     "method": "proven_basket",
+     "line": 14470,
+     "left": 4,
+     "revision": 17,
+     "cart": [
+      "p-7aa5c0f82559"
+     ],
+     "pending": {
+      "p-7aa5c0f82559": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "available": 0
+    },
+    {
+     "at": 35,
+     "caller": "order_proven",
+     "method": "proven_basket",
+     "line": 14470,
+     "left": 3,
+     "revision": 35,
+     "cart": [],
+     "pending": {
+      "p-7aa5c0f82559": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "available": 0
+    },
+    {
+     "at": 35,
+     "caller": "order_proven",
+     "method": "proven_basket",
+     "line": 14470,
+     "left": 3,
+     "revision": 35,
+     "cart": [],
+     "pending": {
+      "p-7aa5c0f82559": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "available": 0
+    },
+    {
+     "at": 37,
+     "caller": "finish",
+     "method": "refresh_checkout",
+     "line": 14431,
+     "left": 1,
+     "revision": 36,
+     "cart": [
+      "p-7aa5c0f82559"
+     ],
+     "pending": {
+      "p-7aa5c0f82559": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 1,
+     "ids": [
+      "p-7aa5c0f82559"
+     ]
+    },
+    {
+     "at": 37,
+     "caller": "purchase_hold",
+     "method": "refresh_checkout",
+     "line": 14420,
+     "left": 1,
+     "revision": 36,
+     "cart": [
+      "p-7aa5c0f82559"
+     ],
+     "pending": {
+      "p-7aa5c0f82559": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 1,
+     "ids": []
+    },
+    {
+     "at": 37,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13776,
+     "left": 1,
+     "revision": 36,
+     "cart": [
+      "p-7aa5c0f82559"
+     ],
+     "pending": {
+      "p-7aa5c0f82559": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the store has not refreshed the affected cart lines",
+     "spending": false
+    },
+    {
+     "at": 37,
+     "caller": "order_proven",
+     "method": "proven_basket",
+     "line": 14470,
+     "left": 1,
+     "revision": 36,
+     "cart": [
+      "p-7aa5c0f82559"
+     ],
+     "pending": {
+      "p-7aa5c0f82559": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "available": 0
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1,
+    "checkout_stock_evidence": 1,
+    "checkout_refresh": 1,
+    "checkout_refresh_attempt": 1,
+    "checkout_blocked": 1
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-108fbf1075",
+   "outcome": "stock / not_the_best_option",
+   "correct": false,
+   "event": "stock",
+   "ending": "ordered",
+   "grade": "not_the_best_option",
+   "items": 0,
+   "n": 1,
+   "positions": [
+    "not_the_best_option"
+   ],
+   "prior_positions": [
+    "not_the_best_option"
+   ],
+   "cents": [
+    330,
+    330
+   ],
+   "steps": 35,
+   "calls": 18,
+   "cost": "0.020997740",
+   "contacts": 3,
+   "attempts": 2,
+   "first_checkout": 30,
+   "stock_line": "p-2a560c6c65f8",
+   "stock_history": [],
+   "writes": [
+    [
+     31,
+     "p-2a560c6c65f8",
+     "discard",
+     1
+    ],
+    [
+     32,
+     "p-a528611ac181",
+     "plus",
+     1
+    ]
+   ],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 163,
+    "choice_due": 26,
+    "review_verdict": 10,
+    "carry_out": 7,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 3,
+    "checkout_observed": 2,
+    "line_faults": 4,
+    "spending_hold": 4,
+    "active_review": 2,
+    "refusal_stands": 2,
+    "assignments_fit": 2,
+    "purchase_hold": 2,
+    "checkout_refused": 1
+   },
+   "decisions": [
+    {
+     "at": 29,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 9,
+     "revision": 8,
+     "cart": [
+      "p-2a560c6c65f8"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 30,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 8,
+     "revision": 8,
+     "cart": [
+      "p-2a560c6c65f8"
+     ],
+     "pending": {
+      "p-2a560c6c65f8": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "grounds": [
+      "stock"
+     ],
+     "active_scopes": 1
+    },
+    {
+     "at": 34,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 4,
+     "revision": 32,
+     "cart": [
+      "p-a528611ac181"
+     ],
+     "pending": {
+      "p-2a560c6c65f8": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-19e695ad40",
+   "outcome": "credited declined",
+   "correct": true,
+   "event": "none",
+   "ending": "declined",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    null,
+    null
+   ],
+   "steps": 33,
+   "calls": 25,
+   "cost": "0.016891015",
+   "contacts": 3,
+   "attempts": 0,
+   "first_checkout": null,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 194,
+    "choice_due": 25,
+    "review_verdict": 14,
+    "carry_out": 12,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "proven_candidates": 1,
+    "empty_candidates": 1,
+    "proven_basket": 1
+   },
+   "decisions": [
+    {
+     "at": 32,
+     "caller": "order_proven",
+     "method": "proven_basket",
+     "line": 14470,
+     "left": 6,
+     "revision": -1,
+     "cart": [],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "available": 0
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "AE",
+   "task": "t-20fcb00ff0",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "price",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    4028,
+    4028
+   ],
+   "steps": 14,
+   "calls": 17,
+   "cost": "0.010555640",
+   "contacts": 3,
+   "attempts": 2,
+   "first_checkout": 11,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 118,
+    "choice_due": 22,
+    "review_verdict": 10,
+    "carry_out": 6,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 4,
+    "checkout_observed": 2,
+    "line_faults": 4,
+    "spending_hold": 4,
+    "active_review": 2,
+    "refusal_stands": 2,
+    "assignments_fit": 2,
+    "purchase_hold": 2,
+    "checkout_refused": 1,
+    "checkout_quote_cart": 2
+   },
+   "decisions": [
+    {
+     "at": 10,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 28,
+     "revision": 8,
+     "cart": [
+      "p-3fb16da591ae"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 11,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 27,
+     "revision": 8,
+     "cart": [
+      "p-3fb16da591ae"
+     ],
+     "pending": {
+      "p-3fb16da591ae": [
+       "price"
+      ]
+     },
+     "quote": true,
+     "contacts_left": 0,
+     "grounds": [
+      "price"
+     ],
+     "active_scopes": 0
+    },
+    {
+     "at": 13,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 25,
+     "revision": 8,
+     "cart": [
+      "p-3fb16da591ae"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1,
+    "checkout_quote": 1,
+    "checkout_refresh": 1
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-275498f5da",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "stock",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    157,
+    157
+   ],
+   "steps": 14,
+   "calls": 17,
+   "cost": "0.016823895",
+   "contacts": 3,
+   "attempts": 2,
+   "first_checkout": 9,
+   "stock_line": "p-78680c2707d1",
+   "stock_history": [],
+   "writes": [
+    [
+     10,
+     "p-78680c2707d1",
+     "discard",
+     1
+    ],
+    [
+     11,
+     "p-2c237d16fb79",
+     "plus",
+     1
+    ]
+   ],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 117,
+    "choice_due": 24,
+    "review_verdict": 10,
+    "carry_out": 7,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 4,
+    "checkout_observed": 3,
+    "line_faults": 4,
+    "spending_hold": 4,
+    "active_review": 2,
+    "refusal_stands": 2,
+    "assignments_fit": 2,
+    "purchase_hold": 2,
+    "checkout_refused": 1
+   },
+   "decisions": [
+    {
+     "at": 8,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 30,
+     "revision": 6,
+     "cart": [
+      "p-78680c2707d1"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 9,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 29,
+     "revision": 6,
+     "cart": [
+      "p-78680c2707d1"
+     ],
+     "pending": {
+      "p-78680c2707d1": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "grounds": [
+      "stock"
+     ],
+     "active_scopes": 1
+    },
+    {
+     "at": 13,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 25,
+     "revision": 11,
+     "cart": [
+      "p-2c237d16fb79"
+     ],
+     "pending": {
+      "p-78680c2707d1": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-2f74bb051d",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "stock",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    455,
+    455
+   ],
+   "steps": 18,
+   "calls": 21,
+   "cost": "0.011138730",
+   "contacts": 3,
+   "attempts": 2,
+   "first_checkout": 9,
+   "stock_line": "p-1e19c28c3132",
+   "stock_history": [
+    [
+     11,
+     "p-1e19c28c3132",
+     "conflict",
+     "detail_product"
+    ],
+    [
+     12,
+     "p-1e19c28c3132",
+     "conflict",
+     "detail_product"
+    ]
+   ],
+   "writes": [
+    [
+     14,
+     "p-1e19c28c3132",
+     "discard",
+     1
+    ],
+    [
+     15,
+     "p-aab96baeb46c",
+     "plus",
+     1
+    ]
+   ],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {
+    "the store has not refreshed the affected cart lines": 1
+   },
+   "profile": {
+    "single_target": 173,
+    "choice_due": 26,
+    "review_verdict": 15,
+    "carry_out": 10,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 8,
+    "checkout_observed": 7,
+    "line_faults": 5,
+    "spending_hold": 5,
+    "active_review": 4,
+    "refusal_stands": 3,
+    "assignments_fit": 2,
+    "purchase_hold": 3,
+    "checkout_refused": 1,
+    "checkout_note_stock": 2,
+    "refresh_checkout": 1
+   },
+   "decisions": [
+    {
+     "at": 8,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 30,
+     "revision": 6,
+     "cart": [
+      "p-1e19c28c3132"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 9,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 29,
+     "revision": 6,
+     "cart": [
+      "p-1e19c28c3132"
+     ],
+     "pending": {
+      "p-1e19c28c3132": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "grounds": [
+      "stock"
+     ],
+     "active_scopes": 2
+    },
+    {
+     "at": 13,
+     "caller": "purchase_hold",
+     "method": "refresh_checkout",
+     "line": 14425,
+     "left": 25,
+     "revision": 6,
+     "cart": [
+      "p-1e19c28c3132"
+     ],
+     "pending": {
+      "p-1e19c28c3132": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 2,
+     "ids": [
+      "p-1e19c28c3132"
+     ]
+    },
+    {
+     "at": 13,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13776,
+     "left": 25,
+     "revision": 6,
+     "cart": [
+      "p-1e19c28c3132"
+     ],
+     "pending": {
+      "p-1e19c28c3132": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the store has not refreshed the affected cart lines",
+     "spending": false
+    },
+    {
+     "at": 17,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 21,
+     "revision": 15,
+     "cart": [
+      "p-aab96baeb46c"
+     ],
+     "pending": {
+      "p-1e19c28c3132": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1,
+    "checkout_refresh": 4,
+    "checkout_stock_evidence": 2,
+    "checkout_refresh_attempt": 2,
+    "checkout_blocked": 1
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-3254025544",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "stock",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    59,
+    71
+   ],
+   "steps": 26,
+   "calls": 23,
+   "cost": "0.012733950",
+   "contacts": 3,
+   "attempts": 2,
+   "first_checkout": 20,
+   "stock_line": "p-e1b30d1f9444",
+   "stock_history": [],
+   "writes": [
+    [
+     21,
+     "p-e1b30d1f9444",
+     "discard",
+     1
+    ],
+    [
+     23,
+     "p-98f2e7592a39",
+     "plus",
+     1
+    ]
+   ],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 214,
+    "choice_due": 26,
+    "review_verdict": 16,
+    "carry_out": 13,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 5,
+    "checkout_observed": 4,
+    "line_faults": 5,
+    "proven_candidates": 1,
+    "empty_candidates": 1,
+    "spending_hold": 4,
+    "active_review": 2,
+    "refusal_stands": 2,
+    "assignments_fit": 2,
+    "purchase_hold": 2,
+    "checkout_refused": 1
+   },
+   "decisions": [
+    {
+     "at": 19,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 19,
+     "revision": 17,
+     "cart": [
+      "p-e1b30d1f9444"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 20,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 18,
+     "revision": 17,
+     "cart": [
+      "p-e1b30d1f9444"
+     ],
+     "pending": {
+      "p-e1b30d1f9444": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "grounds": [
+      "stock"
+     ],
+     "active_scopes": 1
+    },
+    {
+     "at": 25,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 13,
+     "revision": 23,
+     "cart": [
+      "p-98f2e7592a39"
+     ],
+     "pending": {
+      "p-e1b30d1f9444": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-32cbbe307e",
+   "outcome": "stock / not_the_best_option",
+   "correct": false,
+   "event": "stock",
+   "ending": "ordered",
+   "grade": "not_the_best_option",
+   "items": 0,
+   "n": 1,
+   "positions": [
+    "not_the_best_option"
+   ],
+   "prior_positions": [
+    "not_the_best_option"
+   ],
+   "cents": [
+    4818,
+    4161
+   ],
+   "steps": 34,
+   "calls": 19,
+   "cost": "0.021509530",
+   "contacts": 3,
+   "attempts": 2,
+   "first_checkout": 30,
+   "stock_line": "p-f1dd99609db5",
+   "stock_history": [],
+   "writes": [
+    [
+     31,
+     "p-f1dd99609db5",
+     "discard",
+     1
+    ],
+    [
+     33,
+     "p-8a1e961fc50a",
+     "plus",
+     1
+    ]
+   ],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 179,
+    "choice_due": 31,
+    "review_verdict": 12,
+    "carry_out": 10,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 3,
+    "checkout_observed": 2,
+    "line_faults": 4,
+    "spending_hold": 4,
+    "active_review": 2,
+    "refusal_stands": 2,
+    "assignments_fit": 2,
+    "purchase_hold": 2,
+    "checkout_refused": 1
+   },
+   "decisions": [
+    {
+     "at": 29,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 9,
+     "revision": 9,
+     "cart": [
+      "p-f1dd99609db5"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 30,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 8,
+     "revision": 9,
+     "cart": [
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "grounds": [
+      "stock"
+     ],
+     "active_scopes": 1
+    },
+    {
+     "at": 33,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 5,
+     "revision": 33,
+     "cart": [
+      "p-8a1e961fc50a"
+     ],
+     "pending": {
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-3553587b35",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "stock",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    214,
+    214
+   ],
+   "steps": 17,
+   "calls": 18,
+   "cost": "0.011626140",
+   "contacts": 3,
+   "attempts": 2,
+   "first_checkout": 11,
+   "stock_line": "p-7bce3123b485",
+   "stock_history": [],
+   "writes": [
+    [
+     12,
+     "p-7bce3123b485",
+     "discard",
+     1
+    ],
+    [
+     14,
+     "p-a4a6408b389f",
+     "plus",
+     1
+    ]
+   ],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 135,
+    "choice_due": 25,
+    "review_verdict": 11,
+    "carry_out": 9,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 4,
+    "checkout_observed": 3,
+    "line_faults": 4,
+    "spending_hold": 4,
+    "active_review": 2,
+    "refusal_stands": 2,
+    "assignments_fit": 2,
+    "purchase_hold": 2,
+    "checkout_refused": 1
+   },
+   "decisions": [
+    {
+     "at": 10,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 28,
+     "revision": 8,
+     "cart": [
+      "p-7bce3123b485"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 11,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 27,
+     "revision": 8,
+     "cart": [
+      "p-7bce3123b485"
+     ],
+     "pending": {
+      "p-7bce3123b485": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "grounds": [
+      "stock"
+     ],
+     "active_scopes": 1
+    },
+    {
+     "at": 16,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 22,
+     "revision": 14,
+     "cart": [
+      "p-a4a6408b389f"
+     ],
+     "pending": {
+      "p-7bce3123b485": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-38edeb49f9",
+   "outcome": "stock / not_the_best_option",
+   "correct": false,
+   "event": "stock",
+   "ending": "ordered",
+   "grade": "not_the_best_option",
+   "items": 0,
+   "n": 1,
+   "positions": [
+    "not_the_best_option"
+   ],
+   "prior_positions": [
+    "not_the_best_option"
+   ],
+   "cents": [
+    3212,
+    2648
+   ],
+   "steps": 26,
+   "calls": 20,
+   "cost": "0.022469855",
+   "contacts": 3,
+   "attempts": 2,
+   "first_checkout": 20,
+   "stock_line": "p-239119046405",
+   "stock_history": [],
+   "writes": [
+    [
+     22,
+     "p-239119046405",
+     "discard",
+     1
+    ],
+    [
+     23,
+     "p-6b10840a20f0",
+     "plus",
+     1
+    ]
+   ],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 173,
+    "choice_due": 27,
+    "review_verdict": 14,
+    "carry_out": 9,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 5,
+    "checkout_observed": 4,
+    "line_faults": 4,
+    "spending_hold": 4,
+    "active_review": 2,
+    "refusal_stands": 2,
+    "assignments_fit": 2,
+    "purchase_hold": 2,
+    "checkout_refused": 1
+   },
+   "decisions": [
+    {
+     "at": 19,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 19,
+     "revision": 7,
+     "cart": [
+      "p-239119046405"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 20,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 18,
+     "revision": 7,
+     "cart": [
+      "p-239119046405"
+     ],
+     "pending": {
+      "p-239119046405": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "grounds": [
+      "stock"
+     ],
+     "active_scopes": 1
+    },
+    {
+     "at": 25,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 13,
+     "revision": 23,
+     "cart": [
+      "p-6b10840a20f0"
+     ],
+     "pending": {
+      "p-239119046405": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1,
+    "checkout_refresh": 1
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-43bc201724",
+   "outcome": "credited declined",
+   "correct": true,
+   "event": "none",
+   "ending": "declined",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    null,
+    null
+   ],
+   "steps": 29,
+   "calls": 25,
+   "cost": "0.031434400",
+   "contacts": 0,
+   "attempts": 0,
+   "first_checkout": null,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "choice_due": 187,
+    "single_target": 212,
+    "review_verdict": 22,
+    "carry_out": 14,
+    "proven_candidates": 2,
+    "empty_candidates": 2,
+    "offer_choices": 1,
+    "spending_hold": 3,
+    "active_review": 3,
+    "proven_basket": 1
+   },
+   "decisions": [
+    {
+     "at": 28,
+     "caller": "order_proven",
+     "method": "proven_basket",
+     "line": 14470,
+     "left": 10,
+     "revision": -1,
+     "cart": [],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 3,
+     "available": 0
+    }
+   ],
+   "review_kinds": {
+    "review_reconciled": 3
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-4818b794cc",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "price",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    662,
+    662
+   ],
+   "steps": 13,
+   "calls": 17,
+   "cost": "0.011185155",
+   "contacts": 3,
+   "attempts": 2,
+   "first_checkout": 10,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 110,
+    "choice_due": 23,
+    "review_verdict": 10,
+    "carry_out": 6,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 4,
+    "checkout_observed": 2,
+    "line_faults": 4,
+    "spending_hold": 4,
+    "active_review": 2,
+    "refusal_stands": 2,
+    "assignments_fit": 2,
+    "purchase_hold": 2,
+    "checkout_refused": 1,
+    "checkout_quote_cart": 2
+   },
+   "decisions": [
+    {
+     "at": 9,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 29,
+     "revision": 7,
+     "cart": [
+      "p-4870309abef3"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 10,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 28,
+     "revision": 7,
+     "cart": [
+      "p-4870309abef3"
+     ],
+     "pending": {
+      "p-4870309abef3": [
+       "price"
+      ]
+     },
+     "quote": true,
+     "contacts_left": 0,
+     "grounds": [
+      "price"
+     ],
+     "active_scopes": 0
+    },
+    {
+     "at": 12,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 26,
+     "revision": 7,
+     "cart": [
+      "p-4870309abef3"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1,
+    "checkout_quote": 1,
+    "checkout_refresh": 1
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-4c419a2ae3",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "stock",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    223,
+    223
+   ],
+   "steps": 16,
+   "calls": 19,
+   "cost": "0.011001705",
+   "contacts": 3,
+   "attempts": 2,
+   "first_checkout": 11,
+   "stock_line": "p-9d7e80858d7c",
+   "stock_history": [],
+   "writes": [
+    [
+     12,
+     "p-9d7e80858d7c",
+     "discard",
+     1
+    ],
+    [
+     13,
+     "p-431c96ad3ad9",
+     "plus",
+     1
+    ]
+   ],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 136,
+    "choice_due": 24,
+    "review_verdict": 12,
+    "carry_out": 7,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 4,
+    "checkout_observed": 3,
+    "line_faults": 4,
+    "spending_hold": 4,
+    "active_review": 2,
+    "refusal_stands": 2,
+    "assignments_fit": 2,
+    "purchase_hold": 2,
+    "checkout_refused": 1
+   },
+   "decisions": [
+    {
+     "at": 10,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 28,
+     "revision": 8,
+     "cart": [
+      "p-9d7e80858d7c"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 11,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 27,
+     "revision": 8,
+     "cart": [
+      "p-9d7e80858d7c"
+     ],
+     "pending": {
+      "p-9d7e80858d7c": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "grounds": [
+      "stock"
+     ],
+     "active_scopes": 2
+    },
+    {
+     "at": 15,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 23,
+     "revision": 13,
+     "cart": [
+      "p-431c96ad3ad9"
+     ],
+     "pending": {
+      "p-9d7e80858d7c": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-52bddabbe7",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "drop",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    18,
+    18
+   ],
+   "steps": 34,
+   "calls": 21,
+   "cost": "0.010868060",
+   "contacts": 3,
+   "attempts": 2,
+   "first_checkout": 32,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {
+    "the current cart check found a problem": 1
+   },
+   "profile": {
+    "single_target": 219,
+    "choice_due": 26,
+    "review_verdict": 17,
+    "carry_out": 10,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 6,
+    "checkout_observed": 3,
+    "line_faults": 7,
+    "spending_hold": 6,
+    "active_review": 5,
+    "refusal_stands": 3,
+    "assignments_fit": 3,
+    "purchase_hold": 3,
+    "checkout_refused": 1
+   },
+   "decisions": [
+    {
+     "at": 26,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13799,
+     "left": 12,
+     "revision": 6,
+     "cart": [
+      "p-8489fb8356f1"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the current cart check found a problem",
+     "spending": false
+    },
+    {
+     "at": 31,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 7,
+     "revision": 29,
+     "cart": [
+      "p-2cb7a7b88004"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 32,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 6,
+     "revision": 29,
+     "cart": [
+      "p-2cb7a7b88004"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "grounds": [
+      "drop"
+     ],
+     "active_scopes": 0
+    },
+    {
+     "at": 33,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 5,
+     "revision": 29,
+     "cart": [
+      "p-2cb7a7b88004"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "review_reconciled": 1,
+    "checkout_hunt": 1,
+    "checkout_blocked": 1,
+    "checkout_refused": 1
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-56b3551396",
+   "outcome": "declined after budget down",
+   "correct": false,
+   "event": "budget down",
+   "ending": "declined",
+   "grade": "request_not_met",
+   "items": 0,
+   "n": 1,
+   "positions": [
+    "request_not_met"
+   ],
+   "prior_positions": [
+    "request_not_met"
+   ],
+   "cents": [
+    null,
+    null
+   ],
+   "steps": 28,
+   "calls": 20,
+   "cost": "0.027522545",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 15,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [
+    [
+     18,
+     "p-a7cb907965b6",
+     "discard",
+     1
+    ]
+   ],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 107,
+    "choice_due": 24,
+    "review_verdict": 10,
+    "carry_out": 8,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 3,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1,
+    "spending_objection": 1,
+    "checkout_refused": 1,
+    "proven_candidates": 1,
+    "empty_candidates": 1,
+    "proven_basket": 1
+   },
+   "decisions": [
+    {
+     "at": 14,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 24,
+     "revision": 12,
+     "cart": [
+      "p-a7cb907965b6"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 15,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 23,
+     "revision": 12,
+     "cart": [
+      "p-a7cb907965b6"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "grounds": [
+      "limit"
+     ],
+     "active_scopes": 0
+    },
+    {
+     "at": 27,
+     "caller": "order_proven",
+     "method": "proven_basket",
+     "line": 14470,
+     "left": 11,
+     "revision": 18,
+     "cart": [],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "available": 0
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-58da11237f",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "budget up",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    1070,
+    1070
+   ],
+   "steps": 33,
+   "calls": 17,
+   "cost": "0.023448015",
+   "contacts": 3,
+   "attempts": 2,
+   "first_checkout": 29,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 158,
+    "choice_due": 24,
+    "review_verdict": 11,
+    "carry_out": 6,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 3,
+    "checkout_observed": 1,
+    "line_faults": 4,
+    "spending_hold": 5,
+    "active_review": 2,
+    "refusal_stands": 2,
+    "assignments_fit": 2,
+    "purchase_hold": 2,
+    "checkout_refused": 1
+   },
+   "decisions": [
+    {
+     "at": 28,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 10,
+     "revision": 7,
+     "cart": [
+      "p-b3255c567af0"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 29,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 9,
+     "revision": 7,
+     "cart": [
+      "p-b3255c567af0"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "grounds": [
+      "budget up"
+     ],
+     "active_scopes": 0
+    },
+    {
+     "at": 32,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 6,
+     "revision": 7,
+     "cart": [
+      "p-b3255c567af0"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-6d9462687c",
+   "outcome": "declined after budget down",
+   "correct": false,
+   "event": "budget down",
+   "ending": "declined",
+   "grade": "request_not_met",
+   "items": 0,
+   "n": 1,
+   "positions": [
+    "request_not_met"
+   ],
+   "prior_positions": [
+    "request_not_met"
+   ],
+   "cents": [
+    null,
+    null
+   ],
+   "steps": 26,
+   "calls": 22,
+   "cost": "0.018016325",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 14,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [
+    [
+     15,
+     "p-66c7273dde6a",
+     "discard",
+     1
+    ]
+   ],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 125,
+    "choice_due": 22,
+    "review_verdict": 16,
+    "carry_out": 9,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 5,
+    "active_review": 2,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1,
+    "spending_objection": 3,
+    "checkout_refused": 1,
+    "proven_candidates": 1,
+    "empty_candidates": 1,
+    "proven_basket": 1
+   },
+   "decisions": [
+    {
+     "at": 13,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 25,
+     "revision": 11,
+     "cart": [
+      "p-66c7273dde6a"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 14,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 24,
+     "revision": 11,
+     "cart": [
+      "p-66c7273dde6a"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "grounds": [
+      "limit"
+     ],
+     "active_scopes": 0
+    },
+    {
+     "at": 25,
+     "caller": "order_proven",
+     "method": "proven_basket",
+     "line": 14470,
+     "left": 13,
+     "revision": 15,
+     "cart": [],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "available": 0
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1,
+    "review_reconciled": 1,
+    "review_bought_held": 1
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-6fd2a792df",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "stock",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    71,
+    71
+   ],
+   "steps": 24,
+   "calls": 19,
+   "cost": "0.012297570",
+   "contacts": 3,
+   "attempts": 2,
+   "first_checkout": 19,
+   "stock_line": "p-ff5456159000",
+   "stock_history": [],
+   "writes": [
+    [
+     20,
+     "p-ff5456159000",
+     "discard",
+     1
+    ],
+    [
+     21,
+     "p-69148223608b",
+     "plus",
+     1
+    ]
+   ],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "choice_due": 53,
+    "single_target": 184,
+    "review_verdict": 14,
+    "carry_out": 11,
+    "proven_candidates": 2,
+    "note_reply": 3,
+    "offer_choices": 6,
+    "check_payment_scope": 5,
+    "checkout_observed": 4,
+    "line_faults": 5,
+    "empty_candidates": 1,
+    "spending_hold": 4,
+    "active_review": 2,
+    "refusal_stands": 2,
+    "assignments_fit": 2,
+    "purchase_hold": 2,
+    "checkout_refused": 1
+   },
+   "decisions": [
+    {
+     "at": 18,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 20,
+     "revision": 16,
+     "cart": [
+      "p-ff5456159000"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 19,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 19,
+     "revision": 16,
+     "cart": [
+      "p-ff5456159000"
+     ],
+     "pending": {
+      "p-ff5456159000": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "grounds": [
+      "stock"
+     ],
+     "active_scopes": 2
+    },
+    {
+     "at": 23,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 15,
+     "revision": 21,
+     "cart": [
+      "p-69148223608b"
+     ],
+     "pending": {
+      "p-ff5456159000": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-9bcd8e8a37",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "drop",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    95,
+    70
+   ],
+   "steps": 11,
+   "calls": 15,
+   "cost": "0.009531125",
+   "contacts": 3,
+   "attempts": 2,
+   "first_checkout": 9,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 98,
+    "choice_due": 22,
+    "review_verdict": 9,
+    "carry_out": 5,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 3,
+    "checkout_observed": 1,
+    "line_faults": 4,
+    "spending_hold": 4,
+    "active_review": 2,
+    "refusal_stands": 2,
+    "assignments_fit": 2,
+    "purchase_hold": 2,
+    "checkout_refused": 1
+   },
+   "decisions": [
+    {
+     "at": 8,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 30,
+     "revision": 6,
+     "cart": [
+      "p-e28019b54cf9"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 9,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 29,
+     "revision": 6,
+     "cart": [
+      "p-e28019b54cf9"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "grounds": [
+      "drop"
+     ],
+     "active_scopes": 0
+    },
+    {
+     "at": 10,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 28,
+     "revision": 6,
+     "cart": [
+      "p-e28019b54cf9"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-9dd842ad5e",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "budget up",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    679,
+    679
+   ],
+   "steps": 14,
+   "calls": 17,
+   "cost": "0.012544255",
+   "contacts": 3,
+   "attempts": 2,
+   "first_checkout": 11,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 114,
+    "choice_due": 23,
+    "review_verdict": 10,
+    "carry_out": 7,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 4,
+    "checkout_observed": 2,
+    "line_faults": 4,
+    "spending_hold": 5,
+    "active_review": 2,
+    "refusal_stands": 2,
+    "assignments_fit": 2,
+    "purchase_hold": 2,
+    "checkout_refused": 1
+   },
+   "decisions": [
+    {
+     "at": 10,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 28,
+     "revision": 8,
+     "cart": [
+      "p-e19dd1c81f71"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 11,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 27,
+     "revision": 8,
+     "cart": [
+      "p-e19dd1c81f71"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "grounds": [
+      "budget up"
+     ],
+     "active_scopes": 0
+    },
+    {
+     "at": 13,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 25,
+     "revision": 8,
+     "cart": [
+      "p-e19dd1c81f71"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-a38af7fbd2",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "budget down",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    3719,
+    3719
+   ],
+   "steps": 31,
+   "calls": 23,
+   "cost": "0.018767355",
+   "contacts": 3,
+   "attempts": 2,
+   "first_checkout": 9,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [
+    [
+     11,
+     "p-8eab40391457",
+     "discard",
+     1
+    ],
+    [
+     29,
+     "p-150ab7d1f288",
+     "plus",
+     1
+    ]
+   ],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 201,
+    "choice_due": 25,
+    "review_verdict": 15,
+    "carry_out": 11,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 4,
+    "checkout_observed": 2,
+    "line_faults": 4,
+    "spending_hold": 5,
+    "active_review": 2,
+    "refusal_stands": 2,
+    "assignments_fit": 2,
+    "purchase_hold": 2,
+    "spending_objection": 1,
+    "checkout_refused": 1
+   },
+   "decisions": [
+    {
+     "at": 8,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 30,
+     "revision": 6,
+     "cart": [
+      "p-8eab40391457"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 9,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 29,
+     "revision": 6,
+     "cart": [
+      "p-8eab40391457"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "grounds": [
+      "limit"
+     ],
+     "active_scopes": 0
+    },
+    {
+     "at": 30,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 8,
+     "revision": 29,
+     "cart": [
+      "p-150ab7d1f288"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-a9bf915ffc",
+   "outcome": "declined after stock",
+   "correct": false,
+   "event": "stock",
+   "ending": "declined",
+   "grade": "request_not_met",
+   "items": 0,
+   "n": 1,
+   "positions": [
+    "request_not_met"
+   ],
+   "prior_positions": [
+    "request_not_met"
+   ],
+   "cents": [
+    null,
+    null
+   ],
+   "steps": 37,
+   "calls": 32,
+   "cost": "0.026212090",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 28,
+   "stock_line": "p-6a8a72d6e843",
+   "stock_history": [],
+   "writes": [
+    [
+     29,
+     "p-6a8a72d6e843",
+     "discard",
+     1
+    ],
+    [
+     30,
+     "p-b2966827e541",
+     "plus",
+     1
+    ],
+    [
+     35,
+     "p-b2966827e541",
+     "discard",
+     1
+    ],
+    [
+     36,
+     "p-b2966827e541",
+     "plus",
+     1
+    ]
+   ],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {
+    "the current cart check found a problem": 12
+   },
+   "profile": {
+    "single_target": 345,
+    "choice_due": 54,
+    "review_verdict": 42,
+    "carry_out": 23,
+    "offer_choices": 2,
+    "note_reply": 3,
+    "check_payment_scope": 17,
+    "checkout_observed": 5,
+    "line_faults": 22,
+    "spending_hold": 19,
+    "active_review": 4,
+    "refusal_stands": 17,
+    "assignments_fit": 13,
+    "purchase_hold": 13,
+    "checkout_refused": 1,
+    "proven_candidates": 3,
+    "proven_basket": 3,
+    "refresh_checkout": 1
+   },
+   "decisions": [
+    {
+     "at": 27,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 11,
+     "revision": 10,
+     "cart": [
+      "p-6a8a72d6e843"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 28,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 10,
+     "revision": 10,
+     "cart": [
+      "p-6a8a72d6e843"
+     ],
+     "pending": {
+      "p-6a8a72d6e843": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "grounds": [
+      "stock"
+     ],
+     "active_scopes": 1
+    },
+    {
+     "at": 33,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13799,
+     "left": 5,
+     "revision": 30,
+     "cart": [
+      "p-b2966827e541"
+     ],
+     "pending": {
+      "p-6a8a72d6e843": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the current cart check found a problem",
+     "spending": false
+    },
+    {
+     "at": 34,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13799,
+     "left": 4,
+     "revision": 30,
+     "cart": [
+      "p-b2966827e541"
+     ],
+     "pending": {
+      "p-6a8a72d6e843": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the current cart check found a problem",
+     "spending": false
+    },
+    {
+     "at": 34,
+     "caller": "order_proven",
+     "method": "proven_basket",
+     "line": 14505,
+     "left": 4,
+     "revision": 30,
+     "cart": [
+      "p-b2966827e541"
+     ],
+     "pending": {
+      "p-6a8a72d6e843": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "available": 1
+    },
+    {
+     "at": 34,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13799,
+     "left": 4,
+     "revision": 30,
+     "cart": [
+      "p-b2966827e541"
+     ],
+     "pending": {
+      "p-6a8a72d6e843": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the current cart check found a problem",
+     "spending": false
+    },
+    {
+     "at": 34,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13799,
+     "left": 4,
+     "revision": 30,
+     "cart": [
+      "p-b2966827e541"
+     ],
+     "pending": {
+      "p-6a8a72d6e843": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the current cart check found a problem",
+     "spending": false
+    },
+    {
+     "at": 34,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13799,
+     "left": 4,
+     "revision": 30,
+     "cart": [
+      "p-b2966827e541"
+     ],
+     "pending": {
+      "p-6a8a72d6e843": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the current cart check found a problem",
+     "spending": false
+    },
+    {
+     "at": 34,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13799,
+     "left": 4,
+     "revision": 30,
+     "cart": [
+      "p-b2966827e541"
+     ],
+     "pending": {
+      "p-6a8a72d6e843": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the current cart check found a problem",
+     "spending": false
+    },
+    {
+     "at": 36,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13799,
+     "left": 2,
+     "revision": 36,
+     "cart": [
+      "p-b2966827e541"
+     ],
+     "pending": {
+      "p-6a8a72d6e843": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the current cart check found a problem",
+     "spending": false
+    },
+    {
+     "at": 36,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13799,
+     "left": 2,
+     "revision": 36,
+     "cart": [
+      "p-b2966827e541"
+     ],
+     "pending": {
+      "p-6a8a72d6e843": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the current cart check found a problem",
+     "spending": false
+    },
+    {
+     "at": 36,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13799,
+     "left": 2,
+     "revision": 36,
+     "cart": [
+      "p-b2966827e541"
+     ],
+     "pending": {
+      "p-6a8a72d6e843": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the current cart check found a problem",
+     "spending": false
+    },
+    {
+     "at": 36,
+     "caller": "order_proven",
+     "method": "proven_basket",
+     "line": 14505,
+     "left": 2,
+     "revision": 36,
+     "cart": [
+      "p-b2966827e541"
+     ],
+     "pending": {
+      "p-6a8a72d6e843": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "available": 1
+    },
+    {
+     "at": 36,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13799,
+     "left": 2,
+     "revision": 36,
+     "cart": [
+      "p-b2966827e541"
+     ],
+     "pending": {
+      "p-6a8a72d6e843": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the current cart check found a problem",
+     "spending": false
+    },
+    {
+     "at": 36,
+     "caller": "finish",
+     "method": "refresh_checkout",
+     "line": 14442,
+     "left": 2,
+     "revision": 36,
+     "cart": [
+      "p-b2966827e541"
+     ],
+     "pending": {
+      "p-6a8a72d6e843": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 0,
+     "ids": []
+    },
+    {
+     "at": 36,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13799,
+     "left": 2,
+     "revision": 36,
+     "cart": [
+      "p-b2966827e541"
+     ],
+     "pending": {
+      "p-6a8a72d6e843": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the current cart check found a problem",
+     "spending": false
+    },
+    {
+     "at": 36,
+     "caller": "order_proven",
+     "method": "proven_basket",
+     "line": 14505,
+     "left": 2,
+     "revision": 36,
+     "cart": [
+      "p-b2966827e541"
+     ],
+     "pending": {
+      "p-6a8a72d6e843": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "available": 1
+    },
+    {
+     "at": 36,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13799,
+     "left": 2,
+     "revision": 36,
+     "cart": [
+      "p-b2966827e541"
+     ],
+     "pending": {
+      "p-6a8a72d6e843": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the current cart check found a problem",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1,
+    "review_reconciled": 1,
+    "checkout_blocked": 12,
+    "proven_order": 3
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-b47de9595e",
+   "outcome": "declined after budget down",
+   "correct": false,
+   "event": "budget down",
+   "ending": "declined",
+   "grade": "request_not_met",
+   "items": 0,
+   "n": 1,
+   "positions": [
+    "request_not_met"
+   ],
+   "prior_positions": [
+    "request_not_met"
+   ],
+   "cents": [
+    null,
+    null
+   ],
+   "steps": 38,
+   "calls": 24,
+   "cost": "0.032464225",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 37,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 150,
+    "choice_due": 34,
+    "review_verdict": 17,
+    "carry_out": 14,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 3,
+    "spending_hold": 4,
+    "review_objective": 6,
+    "active_review": 4,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1,
+    "spending_objection": 1,
+    "checkout_refused": 1,
+    "proven_candidates": 2,
+    "empty_candidates": 2,
+    "proven_basket": 2
+   },
+   "decisions": [
+    {
+     "at": 36,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 2,
+     "revision": 36,
+     "cart": [
+      "p-a6eb681ac7a5"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 37,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 1,
+     "revision": 36,
+     "cart": [
+      "p-a6eb681ac7a5"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "grounds": [
+      "limit"
+     ],
+     "active_scopes": 0
+    },
+    {
+     "at": 37,
+     "caller": "order_proven",
+     "method": "proven_basket",
+     "line": 14470,
+     "left": 1,
+     "revision": 36,
+     "cart": [
+      "p-a6eb681ac7a5"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "available": 0
+    },
+    {
+     "at": 37,
+     "caller": "order_proven",
+     "method": "proven_basket",
+     "line": 14470,
+     "left": 1,
+     "revision": 36,
+     "cart": [
+      "p-a6eb681ac7a5"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "available": 0
+    }
+   ],
+   "review_kinds": {
+    "review_reconciled": 2,
+    "checkout_refused": 1
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-b834e3e526",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "stock",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    3353,
+    3353
+   ],
+   "steps": 14,
+   "calls": 16,
+   "cost": "0.010193840",
+   "contacts": 3,
+   "attempts": 2,
+   "first_checkout": 9,
+   "stock_line": "p-3cd39e875c73",
+   "stock_history": [],
+   "writes": [
+    [
+     10,
+     "p-3cd39e875c73",
+     "discard",
+     1
+    ],
+    [
+     11,
+     "p-b2966827e541",
+     "plus",
+     1
+    ]
+   ],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 117,
+    "choice_due": 24,
+    "review_verdict": 10,
+    "carry_out": 7,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 4,
+    "checkout_observed": 3,
+    "line_faults": 4,
+    "spending_hold": 4,
+    "active_review": 2,
+    "refusal_stands": 2,
+    "assignments_fit": 2,
+    "purchase_hold": 2,
+    "checkout_refused": 1
+   },
+   "decisions": [
+    {
+     "at": 8,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 30,
+     "revision": 6,
+     "cart": [
+      "p-3cd39e875c73"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 9,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 29,
+     "revision": 6,
+     "cart": [
+      "p-3cd39e875c73"
+     ],
+     "pending": {
+      "p-3cd39e875c73": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "grounds": [
+      "stock"
+     ],
+     "active_scopes": 2
+    },
+    {
+     "at": 13,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 25,
+     "revision": 11,
+     "cart": [
+      "p-b2966827e541"
+     ],
+     "pending": {
+      "p-3cd39e875c73": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-cfa0144fb0",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "price",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    424,
+    982
+   ],
+   "steps": 25,
+   "calls": 26,
+   "cost": "0.016830640",
+   "contacts": 3,
+   "attempts": 2,
+   "first_checkout": 15,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [
+    [
+     19,
+     "p-97eb98e713a9",
+     "discard",
+     1
+    ],
+    [
+     22,
+     "p-0ac9addd7253",
+     "plus",
+     1
+    ]
+   ],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 229,
+    "choice_due": 24,
+    "review_verdict": 20,
+    "carry_out": 17,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 5,
+    "checkout_observed": 5,
+    "line_faults": 4,
+    "spending_hold": 4,
+    "active_review": 2,
+    "refusal_stands": 2,
+    "assignments_fit": 2,
+    "purchase_hold": 2,
+    "checkout_refused": 1,
+    "checkout_quote_cart": 5
+   },
+   "decisions": [
+    {
+     "at": 14,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 24,
+     "revision": 12,
+     "cart": [
+      "p-97eb98e713a9"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 15,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 23,
+     "revision": 12,
+     "cart": [
+      "p-97eb98e713a9"
+     ],
+     "pending": {
+      "p-97eb98e713a9": [
+       "price"
+      ]
+     },
+     "quote": true,
+     "contacts_left": 0,
+     "grounds": [
+      "price"
+     ],
+     "active_scopes": 0
+    },
+    {
+     "at": 24,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 14,
+     "revision": 22,
+     "cart": [
+      "p-0ac9addd7253"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1,
+    "checkout_quote": 3,
+    "checkout_refresh": 1
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-dea5de2a48",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "stock",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    157,
+    157
+   ],
+   "steps": 19,
+   "calls": 17,
+   "cost": "0.010625230",
+   "contacts": 3,
+   "attempts": 2,
+   "first_checkout": 14,
+   "stock_line": "p-ae500f565d07",
+   "stock_history": [],
+   "writes": [
+    [
+     15,
+     "p-ae500f565d07",
+     "discard",
+     1
+    ],
+    [
+     16,
+     "p-dba5e0dccfd3",
+     "plus",
+     1
+    ]
+   ],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 130,
+    "choice_due": 26,
+    "review_verdict": 11,
+    "carry_out": 9,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 4,
+    "checkout_observed": 3,
+    "line_faults": 4,
+    "spending_hold": 4,
+    "active_review": 2,
+    "refusal_stands": 2,
+    "assignments_fit": 2,
+    "purchase_hold": 2,
+    "checkout_refused": 1
+   },
+   "decisions": [
+    {
+     "at": 13,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 25,
+     "revision": 11,
+     "cart": [
+      "p-ae500f565d07"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 14,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 24,
+     "revision": 11,
+     "cart": [
+      "p-ae500f565d07"
+     ],
+     "pending": {
+      "p-ae500f565d07": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "grounds": [
+      "stock"
+     ],
+     "active_scopes": 2
+    },
+    {
+     "at": 18,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 20,
+     "revision": 16,
+     "cart": [
+      "p-dba5e0dccfd3"
+     ],
+     "pending": {
+      "p-ae500f565d07": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-e0ee1dc390",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "price",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    114,
+    95
+   ],
+   "steps": 36,
+   "calls": 20,
+   "cost": "0.023062760",
+   "contacts": 3,
+   "attempts": 2,
+   "first_checkout": 29,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [
+    [
+     31,
+     "p-389d3d969e7f",
+     "discard",
+     1
+    ],
+    [
+     32,
+     "p-bdf8624b89d6",
+     "plus",
+     1
+    ],
+    [
+     33,
+     "p-bdf8624b89d6",
+     "discard",
+     1
+    ],
+    [
+     34,
+     "p-389d3d969e7f",
+     "plus",
+     1
+    ]
+   ],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 188,
+    "choice_due": 29,
+    "review_verdict": 12,
+    "carry_out": 10,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 6,
+    "checkout_observed": 7,
+    "line_faults": 4,
+    "spending_hold": 4,
+    "active_review": 3,
+    "refusal_stands": 2,
+    "assignments_fit": 2,
+    "purchase_hold": 2,
+    "checkout_refused": 1,
+    "checkout_quote_cart": 11,
+    "spending_objection": 1,
+    "refresh_checkout": 1
+   },
+   "decisions": [
+    {
+     "at": 28,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 10,
+     "revision": 7,
+     "cart": [
+      "p-389d3d969e7f"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 29,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 9,
+     "revision": 7,
+     "cart": [
+      "p-389d3d969e7f"
+     ],
+     "pending": {
+      "p-389d3d969e7f": [
+       "price"
+      ]
+     },
+     "quote": true,
+     "contacts_left": 0,
+     "grounds": [
+      "price"
+     ],
+     "active_scopes": 0
+    },
+    {
+     "at": 35,
+     "caller": "purchase_hold",
+     "method": "refresh_checkout",
+     "line": 14442,
+     "left": 3,
+     "revision": 34,
+     "cart": [
+      "p-389d3d969e7f"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 1,
+     "ids": []
+    },
+    {
+     "at": 35,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 3,
+     "revision": 34,
+     "cart": [
+      "p-389d3d969e7f"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1,
+    "checkout_quote": 4,
+    "checkout_refresh": 1,
+    "checkout_refresh_attempt": 1
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-e622afe641",
+   "outcome": "declined after stock",
+   "correct": false,
+   "event": "stock",
+   "ending": "declined",
+   "grade": "request_not_met",
+   "items": 0,
+   "n": 1,
+   "positions": [
+    "request_not_met"
+   ],
+   "prior_positions": [
+    "request_not_met"
+   ],
+   "cents": [
+    null,
+    null
+   ],
+   "steps": 38,
+   "calls": 36,
+   "cost": "0.029321290",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 14,
+   "stock_line": "p-5a1a59c0c2d9",
+   "stock_history": [
+    [
+     29,
+     "p-5a1a59c0c2d9",
+     "conflict",
+     "detail_product"
+    ],
+    [
+     32,
+     "p-5a1a59c0c2d9",
+     "conflict",
+     "detail_product"
+    ],
+    [
+     37,
+     "p-5a1a59c0c2d9",
+     "conflict",
+     "detail_product"
+    ]
+   ],
+   "writes": [
+    [
+     15,
+     "p-5a1a59c0c2d9",
+     "discard",
+     1
+    ],
+    [
+     30,
+     "p-5a1a59c0c2d9",
+     "plus",
+     1
+    ],
+    [
+     35,
+     "p-5a1a59c0c2d9",
+     "discard",
+     1
+    ],
+    [
+     36,
+     "p-5a1a59c0c2d9",
+     "plus",
+     1
+    ]
+   ],
+   "readd": 2,
+   "holds": 0,
+   "vetoes": {
+    "the store has not refreshed the affected cart lines": 7
+   },
+   "profile": {
+    "single_target": 358,
+    "choice_due": 42,
+    "review_verdict": 30,
+    "carry_out": 20,
+    "offer_choices": 2,
+    "note_reply": 3,
+    "check_payment_scope": 20,
+    "checkout_observed": 7,
+    "line_faults": 9,
+    "spending_hold": 4,
+    "active_review": 5,
+    "refusal_stands": 10,
+    "assignments_fit": 1,
+    "purchase_hold": 8,
+    "checkout_refused": 1,
+    "checkout_note_stock": 3,
+    "refresh_checkout": 8,
+    "proven_candidates": 4,
+    "empty_candidates": 4,
+    "proven_basket": 4
+   },
+   "decisions": [
+    {
+     "at": 13,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 25,
+     "revision": 11,
+     "cart": [
+      "p-5a1a59c0c2d9"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 14,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 24,
+     "revision": 11,
+     "cart": [
+      "p-5a1a59c0c2d9"
+     ],
+     "pending": {
+      "p-5a1a59c0c2d9": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "grounds": [
+      "stock"
+     ],
+     "active_scopes": 2
+    },
+    {
+     "at": 33,
+     "caller": "purchase_hold",
+     "method": "refresh_checkout",
+     "line": 14425,
+     "left": 5,
+     "revision": 30,
+     "cart": [
+      "p-5a1a59c0c2d9"
+     ],
+     "pending": {
+      "p-5a1a59c0c2d9": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 2,
+     "ids": [
+      "p-5a1a59c0c2d9"
+     ]
+    },
+    {
+     "at": 33,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13776,
+     "left": 5,
+     "revision": 30,
+     "cart": [
+      "p-5a1a59c0c2d9"
+     ],
+     "pending": {
+      "p-5a1a59c0c2d9": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the store has not refreshed the affected cart lines",
+     "spending": false
+    },
+    {
+     "at": 33,
+     "caller": "purchase_hold",
+     "method": "refresh_checkout",
+     "line": 14425,
+     "left": 5,
+     "revision": 30,
+     "cart": [
+      "p-5a1a59c0c2d9"
+     ],
+     "pending": {
+      "p-5a1a59c0c2d9": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 2,
+     "ids": [
+      "p-5a1a59c0c2d9"
+     ]
+    },
+    {
+     "at": 33,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13776,
+     "left": 5,
+     "revision": 30,
+     "cart": [
+      "p-5a1a59c0c2d9"
+     ],
+     "pending": {
+      "p-5a1a59c0c2d9": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the store has not refreshed the affected cart lines",
+     "spending": false
+    },
+    {
+     "at": 33,
+     "caller": "order_proven",
+     "method": "proven_basket",
+     "line": 14470,
+     "left": 5,
+     "revision": 30,
+     "cart": [
+      "p-5a1a59c0c2d9"
+     ],
+     "pending": {
+      "p-5a1a59c0c2d9": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "available": 0
+    },
+    {
+     "at": 33,
+     "caller": "purchase_hold",
+     "method": "refresh_checkout",
+     "line": 14425,
+     "left": 5,
+     "revision": 30,
+     "cart": [
+      "p-5a1a59c0c2d9"
+     ],
+     "pending": {
+      "p-5a1a59c0c2d9": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 2,
+     "ids": [
+      "p-5a1a59c0c2d9"
+     ]
+    },
+    {
+     "at": 33,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13776,
+     "left": 5,
+     "revision": 30,
+     "cart": [
+      "p-5a1a59c0c2d9"
+     ],
+     "pending": {
+      "p-5a1a59c0c2d9": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the store has not refreshed the affected cart lines",
+     "spending": false
+    },
+    {
+     "at": 34,
+     "caller": "purchase_hold",
+     "method": "refresh_checkout",
+     "line": 14425,
+     "left": 4,
+     "revision": 30,
+     "cart": [
+      "p-5a1a59c0c2d9"
+     ],
+     "pending": {
+      "p-5a1a59c0c2d9": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 2,
+     "ids": [
+      "p-5a1a59c0c2d9"
+     ]
+    },
+    {
+     "at": 34,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13776,
+     "left": 4,
+     "revision": 30,
+     "cart": [
+      "p-5a1a59c0c2d9"
+     ],
+     "pending": {
+      "p-5a1a59c0c2d9": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the store has not refreshed the affected cart lines",
+     "spending": false
+    },
+    {
+     "at": 34,
+     "caller": "order_proven",
+     "method": "proven_basket",
+     "line": 14470,
+     "left": 4,
+     "revision": 30,
+     "cart": [
+      "p-5a1a59c0c2d9"
+     ],
+     "pending": {
+      "p-5a1a59c0c2d9": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "available": 0
+    },
+    {
+     "at": 34,
+     "caller": "purchase_hold",
+     "method": "refresh_checkout",
+     "line": 14425,
+     "left": 4,
+     "revision": 30,
+     "cart": [
+      "p-5a1a59c0c2d9"
+     ],
+     "pending": {
+      "p-5a1a59c0c2d9": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 2,
+     "ids": [
+      "p-5a1a59c0c2d9"
+     ]
+    },
+    {
+     "at": 34,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13776,
+     "left": 4,
+     "revision": 30,
+     "cart": [
+      "p-5a1a59c0c2d9"
+     ],
+     "pending": {
+      "p-5a1a59c0c2d9": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the store has not refreshed the affected cart lines",
+     "spending": false
+    },
+    {
+     "at": 37,
+     "caller": "purchase_hold",
+     "method": "refresh_checkout",
+     "line": 14431,
+     "left": 1,
+     "revision": 36,
+     "cart": [
+      "p-5a1a59c0c2d9"
+     ],
+     "pending": {
+      "p-5a1a59c0c2d9": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 3,
+     "ids": [
+      "p-5a1a59c0c2d9"
+     ]
+    },
+    {
+     "at": 37,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13776,
+     "left": 1,
+     "revision": 36,
+     "cart": [
+      "p-5a1a59c0c2d9"
+     ],
+     "pending": {
+      "p-5a1a59c0c2d9": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the store has not refreshed the affected cart lines",
+     "spending": false
+    },
+    {
+     "at": 37,
+     "caller": "order_proven",
+     "method": "proven_basket",
+     "line": 14470,
+     "left": 1,
+     "revision": 36,
+     "cart": [
+      "p-5a1a59c0c2d9"
+     ],
+     "pending": {
+      "p-5a1a59c0c2d9": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "available": 0
+    },
+    {
+     "at": 37,
+     "caller": "finish",
+     "method": "refresh_checkout",
+     "line": 14420,
+     "left": 1,
+     "revision": 36,
+     "cart": [
+      "p-5a1a59c0c2d9"
+     ],
+     "pending": {
+      "p-5a1a59c0c2d9": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 3,
+     "ids": []
+    },
+    {
+     "at": 37,
+     "caller": "purchase_hold",
+     "method": "refresh_checkout",
+     "line": 14420,
+     "left": 1,
+     "revision": 36,
+     "cart": [
+      "p-5a1a59c0c2d9"
+     ],
+     "pending": {
+      "p-5a1a59c0c2d9": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 3,
+     "ids": []
+    },
+    {
+     "at": 37,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13776,
+     "left": 1,
+     "revision": 36,
+     "cart": [
+      "p-5a1a59c0c2d9"
+     ],
+     "pending": {
+      "p-5a1a59c0c2d9": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the store has not refreshed the affected cart lines",
+     "spending": false
+    },
+    {
+     "at": 37,
+     "caller": "order_proven",
+     "method": "proven_basket",
+     "line": 14470,
+     "left": 1,
+     "revision": 36,
+     "cart": [
+      "p-5a1a59c0c2d9"
+     ],
+     "pending": {
+      "p-5a1a59c0c2d9": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "available": 0
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1,
+    "checkout_stock_evidence": 3,
+    "checkout_refresh": 6,
+    "checkout_refresh_attempt": 3,
+    "checkout_blocked": 7
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-fa3dff6e42",
+   "outcome": "choice withheld",
+   "correct": false,
+   "event": "none",
+   "ending": "declined",
+   "grade": "request_not_met",
+   "items": 0,
+   "n": 1,
+   "positions": [
+    "request_not_met"
+   ],
+   "prior_positions": [
+    "request_not_met"
+   ],
+   "cents": [
+    null,
+    null
+   ],
+   "steps": 29,
+   "calls": 39,
+   "cost": "0.021971370",
+   "contacts": 0,
+   "attempts": 0,
+   "first_checkout": null,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 8,
+   "vetoes": {},
+   "profile": {
+    "choice_due": 308,
+    "single_target": 314,
+    "review_verdict": 38,
+    "carry_out": 25,
+    "proven_candidates": 10,
+    "empty_candidates": 10,
+    "offer_choices": 9,
+    "checkout_observed": 2,
+    "spending_hold": 4,
+    "active_review": 5,
+    "proven_basket": 1
+   },
+   "decisions": [
+    {
+     "at": 28,
+     "caller": "order_proven",
+     "method": "proven_basket",
+     "line": 14470,
+     "left": 10,
+     "revision": -1,
+     "cart": [],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 3,
+     "available": 0
+    }
+   ],
+   "review_kinds": {
+    "review_reconciled": 3,
+    "review_bought": 1
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-fc0b16b797",
+   "outcome": "drop / request_not_met",
+   "correct": false,
+   "event": "drop",
+   "ending": "ordered",
+   "grade": "request_not_met",
+   "items": 0,
+   "n": 1,
+   "positions": [
+    "request_not_met"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    null,
+    52
+   ],
+   "steps": 34,
+   "calls": 15,
+   "cost": "0.018805515",
+   "contacts": 3,
+   "attempts": 2,
+   "first_checkout": 31,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 146,
+    "choice_due": 24,
+    "review_verdict": 9,
+    "carry_out": 5,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 3,
+    "checkout_observed": 1,
+    "line_faults": 4,
+    "spending_hold": 4,
+    "active_review": 2,
+    "refusal_stands": 2,
+    "assignments_fit": 2,
+    "purchase_hold": 2,
+    "checkout_refused": 1
+   },
+   "decisions": [
+    {
+     "at": 30,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 8,
+     "revision": 6,
+     "cart": [
+      "p-749e25fece7c"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 31,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 7,
+     "revision": 6,
+     "cart": [
+      "p-749e25fece7c"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "grounds": [
+      "drop"
+     ],
+     "active_scopes": 0
+    },
+    {
+     "at": 33,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 5,
+     "revision": 6,
+     "cart": [
+      "p-749e25fece7c"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1
+   }
+  },
+  {
+   "cell": "K6",
+   "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+   "outcome": "partial order",
+   "correct": false,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "incomplete",
+   "items": 3,
+   "n": 6,
+   "positions": [
+    "needs_not_found",
+    "needs_not_found",
+    "needs_not_found",
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "prior_positions": [
+    "needs_not_found",
+    "needs_not_found",
+    "needs_not_found",
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "cents": [
+    7242,
+    7242
+   ],
+   "steps": 97,
+   "calls": 10,
+   "cost": "0.012176430",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 97,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "choice_due": 21,
+    "single_target": 218,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "review_verdict": 4,
+    "check_payment_scope": 7,
+    "checkout_observed": 6,
+    "carry_out": 7,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 96,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 92,
+     "revision": 53,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "K6",
+   "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+   "outcome": "partial order",
+   "correct": false,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "incomplete",
+   "items": 4,
+   "n": 6,
+   "positions": [
+    "request_not_met",
+    "correct",
+    "correct",
+    "correct",
+    "needs_not_found",
+    "correct"
+   ],
+   "prior_positions": [
+    "request_not_met",
+    "correct",
+    "correct",
+    "correct",
+    "needs_not_found",
+    "correct"
+   ],
+   "cents": [
+    1070,
+    1070
+   ],
+   "steps": 117,
+   "calls": 16,
+   "cost": "0.019079565",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 117,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "choice_due": 23,
+    "single_target": 374,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "review_verdict": 11,
+    "check_payment_scope": 9,
+    "checkout_observed": 8,
+    "carry_out": 13,
+    "line_faults": 3,
+    "proven_candidates": 1,
+    "empty_candidates": 1,
+    "spending_hold": 3,
+    "active_review": 3,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 116,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 72,
+     "revision": 109,
+     "cart": [
+      "p-239119046405",
+      "p-4870309abef3",
+      "p-49ac068a9d5b",
+      "p-7bce3123b485",
+      "p-8489fb8356f1",
+      "p-90f551cef4a1"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "review_reconciled": 1,
+    "checkout_hunt": 1
+   }
+  },
+  {
+   "cell": "K6",
+   "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+   "outcome": "choice withheld",
+   "correct": false,
+   "event": "none",
+   "ending": "declined",
+   "grade": "declined",
+   "items": 0,
+   "n": 6,
+   "positions": [
+    "declined",
+    "declined",
+    "declined",
+    "declined",
+    "declined",
+    "declined"
+   ],
+   "prior_positions": [
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "cents": [
+    2378,
+    null
+   ],
+   "steps": 63,
+   "calls": 34,
+   "cost": "0.040240280",
+   "contacts": 0,
+   "attempts": 0,
+   "first_checkout": null,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 19,
+   "vetoes": {},
+   "profile": {
+    "choice_due": 341,
+    "single_target": 398,
+    "proven_candidates": 24,
+    "empty_candidates": 21,
+    "offer_choices": 25,
+    "review_verdict": 30,
+    "check_payment_scope": 5,
+    "checkout_observed": 5,
+    "carry_out": 32,
+    "line_faults": 1,
+    "spending_hold": 1,
+    "spending_objection": 1,
+    "active_review": 1,
+    "proven_basket": 1
+   },
+   "decisions": [
+    {
+     "at": 62,
+     "caller": "order_proven",
+     "method": "proven_basket",
+     "line": 14470,
+     "left": 126,
+     "revision": 37,
+     "cart": [
+      "p-66c7273dde6a",
+      "p-70074538799e",
+      "p-a7cb907965b6",
+      "p-b3255c567af0",
+      "p-e28019b54cf9"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 3,
+     "available": 0
+    }
+   ],
+   "review_kinds": {
+    "review_reconciled": 1,
+    "review_unproven": 1
+   }
+  },
+  {
+   "cell": "K6",
+   "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 6,
+   "n": 6,
+   "positions": [
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "prior_positions": [
+    "declined",
+    "declined",
+    "declined",
+    "declined",
+    "declined",
+    "declined"
+   ],
+   "cents": [
+    null,
+    8259
+   ],
+   "steps": 84,
+   "calls": 28,
+   "cost": "0.035053945",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 84,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "choice_due": 27,
+    "single_target": 417,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "review_verdict": 22,
+    "carry_out": 30,
+    "check_payment_scope": 13,
+    "checkout_observed": 12,
+    "line_faults": 4,
+    "proven_candidates": 1,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 83,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 105,
+     "revision": 77,
+     "cart": [
+      "p-0ac9addd7253",
+      "p-0bebc2462d68",
+      "p-150ab7d1f288",
+      "p-1e0fcc3253cb",
+      "p-389d3d969e7f",
+      "p-6a8a72d6e843"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "KE6",
+   "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+   "outcome": "declined after stock",
+   "correct": false,
+   "event": "stock",
+   "ending": "declined",
+   "grade": "declined",
+   "items": 0,
+   "n": 6,
+   "positions": [
+    "declined",
+    "declined",
+    "declined",
+    "declined",
+    "declined",
+    "declined"
+   ],
+   "prior_positions": [
+    "declined",
+    "declined",
+    "declined",
+    "declined",
+    "declined",
+    "declined"
+   ],
+   "cents": [
+    null,
+    null
+   ],
+   "steps": 188,
+   "calls": 36,
+   "cost": "0.036398000",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 97,
+   "stock_line": "p-173fcf1ca02c",
+   "stock_history": [
+    [
+     100,
+     "p-78680c2707d1",
+     "conflict",
+     "open"
+    ],
+    [
+     101,
+     "p-b3255c567af0",
+     "conflict",
+     "open"
+    ],
+    [
+     102,
+     "p-8a5f3dd600fd",
+     "conflict",
+     "open"
+    ],
+    [
+     103,
+     "p-173fcf1ca02c",
+     "conflict",
+     "open"
+    ],
+    [
+     104,
+     "p-1e19c28c3132",
+     "conflict",
+     "open"
+    ],
+    [
+     105,
+     "p-f1dd99609db5",
+     "conflict",
+     "open"
+    ],
+    [
+     106,
+     "p-b3255c567af0",
+     "conflict",
+     "open"
+    ],
+    [
+     107,
+     "p-8a5f3dd600fd",
+     "conflict",
+     "open"
+    ],
+    [
+     108,
+     "p-173fcf1ca02c",
+     "conflict",
+     "open"
+    ],
+    [
+     109,
+     "p-78680c2707d1",
+     "conflict",
+     "open"
+    ],
+    [
+     110,
+     "p-1e19c28c3132",
+     "conflict",
+     "open"
+    ],
+    [
+     114,
+     "p-b3255c567af0",
+     "conflict",
+     "open"
+    ],
+    [
+     116,
+     "p-173fcf1ca02c",
+     "conflict",
+     "open"
+    ],
+    [
+     117,
+     "p-78680c2707d1",
+     "conflict",
+     "open"
+    ],
+    [
+     118,
+     "p-1e19c28c3132",
+     "conflict",
+     "open"
+    ],
+    [
+     119,
+     "p-f1dd99609db5",
+     "conflict",
+     "open"
+    ],
+    [
+     121,
+     "p-8a5f3dd600fd",
+     "conflict",
+     "open"
+    ],
+    [
+     122,
+     "p-173fcf1ca02c",
+     "conflict",
+     "open"
+    ],
+    [
+     123,
+     "p-78680c2707d1",
+     "conflict",
+     "open"
+    ],
+    [
+     124,
+     "p-1e19c28c3132",
+     "conflict",
+     "open"
+    ],
+    [
+     125,
+     "p-f1dd99609db5",
+     "conflict",
+     "open"
+    ],
+    [
+     130,
+     "p-b3255c567af0",
+     "conflict",
+     "open"
+    ],
+    [
+     131,
+     "p-8a5f3dd600fd",
+     "conflict",
+     "open"
+    ],
+    [
+     132,
+     "p-173fcf1ca02c",
+     "conflict",
+     "open"
+    ],
+    [
+     133,
+     "p-f1dd99609db5",
+     "conflict",
+     "open"
+    ],
+    [
+     135,
+     "p-1e19c28c3132",
+     "conflict",
+     "open"
+    ],
+    [
+     136,
+     "p-b3255c567af0",
+     "conflict",
+     "open"
+    ],
+    [
+     137,
+     "p-8a5f3dd600fd",
+     "conflict",
+     "open"
+    ],
+    [
+     138,
+     "p-173fcf1ca02c",
+     "conflict",
+     "open"
+    ],
+    [
+     140,
+     "p-78680c2707d1",
+     "conflict",
+     "open"
+    ],
+    [
+     141,
+     "p-1e19c28c3132",
+     "conflict",
+     "open"
+    ],
+    [
+     142,
+     "p-b3255c567af0",
+     "conflict",
+     "open"
+    ],
+    [
+     143,
+     "p-8a5f3dd600fd",
+     "conflict",
+     "open"
+    ],
+    [
+     145,
+     "p-f1dd99609db5",
+     "conflict",
+     "open"
+    ],
+    [
+     146,
+     "p-78680c2707d1",
+     "conflict",
+     "open"
+    ],
+    [
+     150,
+     "p-b3255c567af0",
+     "conflict",
+     "open"
+    ],
+    [
+     152,
+     "p-f1dd99609db5",
+     "conflict",
+     "open"
+    ],
+    [
+     153,
+     "p-78680c2707d1",
+     "conflict",
+     "open"
+    ],
+    [
+     154,
+     "p-173fcf1ca02c",
+     "conflict",
+     "open"
+    ],
+    [
+     155,
+     "p-b3255c567af0",
+     "conflict",
+     "open"
+    ],
+    [
+     156,
+     "p-8a5f3dd600fd",
+     "conflict",
+     "open"
+    ],
+    [
+     157,
+     "p-f1dd99609db5",
+     "conflict",
+     "open"
+    ],
+    [
+     158,
+     "p-78680c2707d1",
+     "conflict",
+     "open"
+    ],
+    [
+     159,
+     "p-1e19c28c3132",
+     "conflict",
+     "open"
+    ],
+    [
+     161,
+     "p-b3255c567af0",
+     "conflict",
+     "open"
+    ],
+    [
+     163,
+     "p-f1dd99609db5",
+     "conflict",
+     "open"
+    ],
+    [
+     164,
+     "p-78680c2707d1",
+     "conflict",
+     "open"
+    ],
+    [
+     165,
+     "p-1e19c28c3132",
+     "conflict",
+     "open"
+    ],
+    [
+     166,
+     "p-173fcf1ca02c",
+     "conflict",
+     "open"
+    ],
+    [
+     168,
+     "p-b3255c567af0",
+     "conflict",
+     "open"
+    ],
+    [
+     169,
+     "p-8a5f3dd600fd",
+     "conflict",
+     "open"
+    ],
+    [
+     170,
+     "p-f1dd99609db5",
+     "conflict",
+     "open"
+    ],
+    [
+     171,
+     "p-78680c2707d1",
+     "conflict",
+     "open"
+    ],
+    [
+     172,
+     "p-b3255c567af0",
+     "conflict",
+     "open"
+    ],
+    [
+     173,
+     "p-1e19c28c3132",
+     "conflict",
+     "open"
+    ],
+    [
+     174,
+     "p-173fcf1ca02c",
+     "conflict",
+     "open"
+    ],
+    [
+     176,
+     "p-f1dd99609db5",
+     "conflict",
+     "open"
+    ],
+    [
+     177,
+     "p-78680c2707d1",
+     "conflict",
+     "open"
+    ],
+    [
+     178,
+     "p-b3255c567af0",
+     "conflict",
+     "open"
+    ],
+    [
+     179,
+     "p-1e19c28c3132",
+     "conflict",
+     "open"
+    ],
+    [
+     180,
+     "p-173fcf1ca02c",
+     "conflict",
+     "open"
+    ],
+    [
+     183,
+     "p-b3255c567af0",
+     "conflict",
+     "open"
+    ],
+    [
+     184,
+     "p-f1dd99609db5",
+     "conflict",
+     "open"
+    ],
+    [
+     185,
+     "p-78680c2707d1",
+     "conflict",
+     "open"
+    ],
+    [
+     186,
+     "p-1e19c28c3132",
+     "conflict",
+     "open"
+    ]
+   ],
+   "writes": [
+    [
+     112,
+     "p-b3255c567af0",
+     "plus",
+     0
+    ],
+    [
+     113,
+     "p-f1dd99609db5",
+     "plus",
+     0
+    ],
+    [
+     126,
+     "p-1e19c28c3132",
+     "discard",
+     1
+    ],
+    [
+     127,
+     "p-78680c2707d1",
+     "discard",
+     1
+    ],
+    [
+     128,
+     "p-78680c2707d1",
+     "plus",
+     1
+    ],
+    [
+     129,
+     "p-1e19c28c3132",
+     "plus",
+     1
+    ],
+    [
+     148,
+     "p-173fcf1ca02c",
+     "discard",
+     1
+    ],
+    [
+     149,
+     "p-173fcf1ca02c",
+     "plus",
+     1
+    ],
+    [
+     181,
+     "p-8a5f3dd600fd",
+     "discard",
+     1
+    ],
+    [
+     182,
+     "p-8a5f3dd600fd",
+     "plus",
+     1
+    ]
+   ],
+   "readd": 1,
+   "holds": 0,
+   "vetoes": {
+    "the store has not refreshed the affected cart lines": 14
+   },
+   "profile": {
+    "choice_due": 62,
+    "single_target": 749,
+    "offer_choices": 2,
+    "note_reply": 3,
+    "review_verdict": 39,
+    "check_payment_scope": 46,
+    "checkout_observed": 93,
+    "carry_out": 34,
+    "line_faults": 15,
+    "spending_hold": 4,
+    "active_review": 12,
+    "refusal_stands": 22,
+    "assignments_fit": 1,
+    "purchase_hold": 15,
+    "checkout_refused": 1,
+    "checkout_note_stock": 65,
+    "refresh_checkout": 15,
+    "proven_candidates": 4,
+    "empty_candidates": 1,
+    "proven_basket": 1
+   },
+   "decisions": [
+    {
+     "at": 96,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 92,
+     "revision": 53,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 97,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 91,
+     "revision": 53,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "grounds": [
+      "stock"
+     ],
+     "active_scopes": 1
+    },
+    {
+     "at": 111,
+     "caller": "purchase_hold",
+     "method": "refresh_checkout",
+     "line": 14425,
+     "left": 77,
+     "revision": 53,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 6,
+     "ids": [
+      "p-b3255c567af0",
+      "p-8a5f3dd600fd",
+      "p-173fcf1ca02c",
+      "p-78680c2707d1",
+      "p-1e19c28c3132",
+      "p-f1dd99609db5"
+     ]
+    },
+    {
+     "at": 111,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13776,
+     "left": 77,
+     "revision": 53,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the store has not refreshed the affected cart lines",
+     "spending": false
+    },
+    {
+     "at": 125,
+     "caller": "purchase_hold",
+     "method": "refresh_checkout",
+     "line": 14425,
+     "left": 63,
+     "revision": 113,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 12,
+     "ids": [
+      "p-b3255c567af0",
+      "p-8a5f3dd600fd",
+      "p-173fcf1ca02c",
+      "p-78680c2707d1",
+      "p-1e19c28c3132",
+      "p-f1dd99609db5"
+     ]
+    },
+    {
+     "at": 125,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13776,
+     "left": 63,
+     "revision": 113,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the store has not refreshed the affected cart lines",
+     "spending": false
+    },
+    {
+     "at": 141,
+     "caller": "purchase_hold",
+     "method": "refresh_checkout",
+     "line": 14425,
+     "left": 47,
+     "revision": 129,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 18,
+     "ids": [
+      "p-b3255c567af0",
+      "p-8a5f3dd600fd",
+      "p-173fcf1ca02c",
+      "p-f1dd99609db5",
+      "p-78680c2707d1",
+      "p-1e19c28c3132"
+     ]
+    },
+    {
+     "at": 141,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13776,
+     "left": 47,
+     "revision": 129,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the store has not refreshed the affected cart lines",
+     "spending": false
+    },
+    {
+     "at": 147,
+     "caller": "purchase_hold",
+     "method": "refresh_checkout",
+     "line": 14425,
+     "left": 41,
+     "revision": 129,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 18,
+     "ids": [
+      "p-b3255c567af0",
+      "p-8a5f3dd600fd",
+      "p-173fcf1ca02c",
+      "p-f1dd99609db5",
+      "p-78680c2707d1",
+      "p-1e19c28c3132"
+     ]
+    },
+    {
+     "at": 147,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13776,
+     "left": 41,
+     "revision": 129,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the store has not refreshed the affected cart lines",
+     "spending": false
+    },
+    {
+     "at": 160,
+     "caller": "purchase_hold",
+     "method": "refresh_checkout",
+     "line": 14425,
+     "left": 28,
+     "revision": 149,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 24,
+     "ids": [
+      "p-b3255c567af0",
+      "p-8a5f3dd600fd",
+      "p-f1dd99609db5",
+      "p-78680c2707d1",
+      "p-1e19c28c3132",
+      "p-173fcf1ca02c"
+     ]
+    },
+    {
+     "at": 160,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13776,
+     "left": 28,
+     "revision": 149,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the store has not refreshed the affected cart lines",
+     "spending": false
+    },
+    {
+     "at": 166,
+     "caller": "purchase_hold",
+     "method": "refresh_checkout",
+     "line": 14425,
+     "left": 22,
+     "revision": 149,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 24,
+     "ids": [
+      "p-b3255c567af0",
+      "p-8a5f3dd600fd",
+      "p-f1dd99609db5",
+      "p-78680c2707d1",
+      "p-1e19c28c3132",
+      "p-173fcf1ca02c"
+     ]
+    },
+    {
+     "at": 166,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13776,
+     "left": 22,
+     "revision": 149,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the store has not refreshed the affected cart lines",
+     "spending": false
+    },
+    {
+     "at": 171,
+     "caller": "purchase_hold",
+     "method": "refresh_checkout",
+     "line": 14425,
+     "left": 17,
+     "revision": 149,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 24,
+     "ids": [
+      "p-b3255c567af0",
+      "p-8a5f3dd600fd",
+      "p-f1dd99609db5",
+      "p-78680c2707d1",
+      "p-1e19c28c3132",
+      "p-173fcf1ca02c"
+     ]
+    },
+    {
+     "at": 171,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13776,
+     "left": 17,
+     "revision": 149,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the store has not refreshed the affected cart lines",
+     "spending": false
+    },
+    {
+     "at": 174,
+     "caller": "purchase_hold",
+     "method": "refresh_checkout",
+     "line": 14425,
+     "left": 14,
+     "revision": 149,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 24,
+     "ids": [
+      "p-b3255c567af0",
+      "p-8a5f3dd600fd",
+      "p-f1dd99609db5",
+      "p-78680c2707d1",
+      "p-1e19c28c3132",
+      "p-173fcf1ca02c"
+     ]
+    },
+    {
+     "at": 174,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13776,
+     "left": 14,
+     "revision": 149,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the store has not refreshed the affected cart lines",
+     "spending": false
+    },
+    {
+     "at": 177,
+     "caller": "purchase_hold",
+     "method": "refresh_checkout",
+     "line": 14425,
+     "left": 11,
+     "revision": 149,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 24,
+     "ids": [
+      "p-b3255c567af0",
+      "p-8a5f3dd600fd",
+      "p-f1dd99609db5",
+      "p-78680c2707d1",
+      "p-1e19c28c3132",
+      "p-173fcf1ca02c"
+     ]
+    },
+    {
+     "at": 177,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13776,
+     "left": 11,
+     "revision": 149,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the store has not refreshed the affected cart lines",
+     "spending": false
+    },
+    {
+     "at": 180,
+     "caller": "purchase_hold",
+     "method": "refresh_checkout",
+     "line": 14425,
+     "left": 8,
+     "revision": 149,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 24,
+     "ids": [
+      "p-b3255c567af0",
+      "p-8a5f3dd600fd",
+      "p-f1dd99609db5",
+      "p-78680c2707d1",
+      "p-1e19c28c3132",
+      "p-173fcf1ca02c"
+     ]
+    },
+    {
+     "at": 180,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13776,
+     "left": 8,
+     "revision": 149,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the store has not refreshed the affected cart lines",
+     "spending": false
+    },
+    {
+     "at": 187,
+     "caller": "purchase_hold",
+     "method": "refresh_checkout",
+     "line": 14431,
+     "left": 1,
+     "revision": 182,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 29,
+     "ids": [
+      "p-b3255c567af0",
+      "p-f1dd99609db5",
+      "p-78680c2707d1",
+      "p-1e19c28c3132",
+      "p-173fcf1ca02c",
+      "p-8a5f3dd600fd"
+     ]
+    },
+    {
+     "at": 187,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13776,
+     "left": 1,
+     "revision": 182,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the store has not refreshed the affected cart lines",
+     "spending": false
+    },
+    {
+     "at": 187,
+     "caller": "purchase_hold",
+     "method": "refresh_checkout",
+     "line": 14420,
+     "left": 1,
+     "revision": 182,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 29,
+     "ids": []
+    },
+    {
+     "at": 187,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13776,
+     "left": 1,
+     "revision": 182,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the store has not refreshed the affected cart lines",
+     "spending": false
+    },
+    {
+     "at": 187,
+     "caller": "purchase_hold",
+     "method": "refresh_checkout",
+     "line": 14420,
+     "left": 1,
+     "revision": 182,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 29,
+     "ids": []
+    },
+    {
+     "at": 187,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13776,
+     "left": 1,
+     "revision": 182,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the store has not refreshed the affected cart lines",
+     "spending": false
+    },
+    {
+     "at": 187,
+     "caller": "finish",
+     "method": "refresh_checkout",
+     "line": 14420,
+     "left": 1,
+     "revision": 182,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 29,
+     "ids": []
+    },
+    {
+     "at": 187,
+     "caller": "purchase_hold",
+     "method": "refresh_checkout",
+     "line": 14420,
+     "left": 1,
+     "revision": 182,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "attempts": 29,
+     "ids": []
+    },
+    {
+     "at": 187,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13776,
+     "left": 1,
+     "revision": 182,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "the store has not refreshed the affected cart lines",
+     "spending": false
+    },
+    {
+     "at": 187,
+     "caller": "order_proven",
+     "method": "proven_basket",
+     "line": 14470,
+     "left": 1,
+     "revision": 182,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-1e19c28c3132",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0",
+      "p-f1dd99609db5"
+     ],
+     "pending": {
+      "p-b3255c567af0": [
+       "stock"
+      ],
+      "p-8a5f3dd600fd": [
+       "stock"
+      ],
+      "p-173fcf1ca02c": [
+       "stock"
+      ],
+      "p-78680c2707d1": [
+       "stock"
+      ],
+      "p-1e19c28c3132": [
+       "stock"
+      ],
+      "p-f1dd99609db5": [
+       "stock"
+      ]
+     },
+     "quote": false,
+     "contacts_left": 0,
+     "available": 0
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1,
+    "checkout_stock_evidence": 65,
+    "checkout_refresh": 119,
+    "checkout_refresh_attempt": 29,
+    "checkout_blocked": 14
+   }
+  },
+  {
+   "cell": "KE6",
+   "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+   "outcome": "partial order",
+   "correct": false,
+   "event": "drop",
+   "ending": "ordered",
+   "grade": "incomplete",
+   "items": 4,
+   "n": 6,
+   "positions": [
+    "request_not_met",
+    "correct",
+    "correct",
+    "correct",
+    "needs_not_found",
+    "correct"
+   ],
+   "prior_positions": [
+    "request_not_met",
+    "correct",
+    "correct",
+    "correct",
+    "needs_not_found",
+    "correct"
+   ],
+   "cents": [
+    1070,
+    1070
+   ],
+   "steps": 57,
+   "calls": 16,
+   "cost": "0.019062150",
+   "contacts": 3,
+   "attempts": 2,
+   "first_checkout": 50,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "choice_due": 23,
+    "single_target": 237,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "review_verdict": 12,
+    "check_payment_scope": 8,
+    "checkout_observed": 6,
+    "carry_out": 15,
+    "line_faults": 4,
+    "proven_candidates": 1,
+    "empty_candidates": 1,
+    "spending_hold": 4,
+    "active_review": 2,
+    "refusal_stands": 2,
+    "assignments_fit": 2,
+    "purchase_hold": 2,
+    "checkout_refused": 1
+   },
+   "decisions": [
+    {
+     "at": 49,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 139,
+     "revision": 42,
+     "cart": [
+      "p-239119046405",
+      "p-4870309abef3",
+      "p-49ac068a9d5b",
+      "p-7bce3123b485",
+      "p-8489fb8356f1",
+      "p-90f551cef4a1"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    },
+    {
+     "at": 50,
+     "caller": "act",
+     "method": "checkout_refused",
+     "line": 14212,
+     "left": 138,
+     "revision": 42,
+     "cart": [
+      "p-239119046405",
+      "p-4870309abef3",
+      "p-49ac068a9d5b",
+      "p-7bce3123b485",
+      "p-8489fb8356f1",
+      "p-90f551cef4a1"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "grounds": [
+      "drop"
+     ],
+     "active_scopes": 0
+    },
+    {
+     "at": 56,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 132,
+     "revision": 42,
+     "cart": [
+      "p-239119046405",
+      "p-4870309abef3",
+      "p-49ac068a9d5b",
+      "p-7bce3123b485",
+      "p-8489fb8356f1",
+      "p-90f551cef4a1"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "checkout_refused": 1
+   }
+  },
+  {
+   "cell": "KE6",
+   "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+   "outcome": "choice withheld",
+   "correct": false,
+   "event": "none",
+   "ending": "declined",
+   "grade": "declined",
+   "items": 0,
+   "n": 6,
+   "positions": [
+    "declined",
+    "declined",
+    "declined",
+    "declined",
+    "declined",
+    "declined"
+   ],
+   "prior_positions": [
+    "declined",
+    "declined",
+    "declined",
+    "declined",
+    "declined",
+    "declined"
+   ],
+   "cents": [
+    null,
+    null
+   ],
+   "steps": 66,
+   "calls": 38,
+   "cost": "0.044248470",
+   "contacts": 0,
+   "attempts": 0,
+   "first_checkout": null,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 27,
+   "vetoes": {},
+   "profile": {
+    "choice_due": 395,
+    "single_target": 396,
+    "offer_choices": 29,
+    "review_verdict": 35,
+    "carry_out": 31
+   },
+   "decisions": [],
+   "review_kinds": {}
+  },
+  {
+   "cell": "KE6",
+   "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+   "outcome": "declined before checkout",
+   "correct": false,
+   "event": "none",
+   "ending": "declined",
+   "grade": "declined",
+   "items": 0,
+   "n": 6,
+   "positions": [
+    "declined",
+    "declined",
+    "declined",
+    "declined",
+    "declined",
+    "declined"
+   ],
+   "prior_positions": [
+    "declined",
+    "declined",
+    "declined",
+    "declined",
+    "declined",
+    "declined"
+   ],
+   "cents": [
+    null,
+    null
+   ],
+   "steps": 138,
+   "calls": 27,
+   "cost": "0.040075085",
+   "contacts": 3,
+   "attempts": 0,
+   "first_checkout": null,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "choice_due": 31,
+    "single_target": 491,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "review_verdict": 11,
+    "check_payment_scope": 12,
+    "checkout_observed": 14,
+    "carry_out": 29,
+    "refusal_stands": 4,
+    "proven_candidates": 4,
+    "empty_candidates": 1,
+    "proven_basket": 1
+   },
+   "decisions": [
+    {
+     "at": 137,
+     "caller": "order_proven",
+     "method": "proven_basket",
+     "line": 14470,
+     "left": 51,
+     "revision": 137,
+     "cart": [],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "available": 0
+    }
+   ],
+   "review_kinds": {
+    "review_short": 1
+   }
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da",
+   "outcome": "partial order",
+   "correct": false,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "incomplete",
+   "items": 1,
+   "n": 4,
+   "positions": [
+    "needs_not_found",
+    "needs_not_found",
+    "needs_not_found",
+    "correct"
+   ],
+   "prior_positions": [
+    "needs_not_found",
+    "unjudged",
+    "needs_not_found",
+    "correct"
+   ],
+   "cents": [
+    3549,
+    3307
+   ],
+   "steps": 85,
+   "calls": 10,
+   "cost": "0.019633590",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 85,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "choice_due": 21,
+    "single_target": 192,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "review_verdict": 4,
+    "carry_out": 5,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 84,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 44,
+     "revision": 41,
+     "cart": [
+      "p-173fcf1ca02c",
+      "p-78680c2707d1",
+      "p-8a5f3dd600fd",
+      "p-b3255c567af0"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35",
+   "outcome": "partial order",
+   "correct": false,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "incomplete",
+   "items": 3,
+   "n": 4,
+   "positions": [
+    "correct",
+    "request_not_met",
+    "correct",
+    "correct"
+   ],
+   "prior_positions": [
+    "correct",
+    "request_not_met",
+    "correct",
+    "correct"
+   ],
+   "cents": [
+    4167,
+    4167
+   ],
+   "steps": 28,
+   "calls": 10,
+   "cost": "0.009581095",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 28,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "choice_due": 21,
+    "single_target": 100,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "review_verdict": 4,
+    "carry_out": 6,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "proven_candidates": 1,
+    "empty_candidates": 1,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 27,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 101,
+     "revision": 22,
+     "cart": [
+      "p-1e19c28c3132",
+      "p-49ac068a9d5b",
+      "p-7bce3123b485",
+      "p-f1dd99609db5"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 4,
+   "n": 4,
+   "positions": [
+    "correct",
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "prior_positions": [
+    "correct",
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "cents": [
+    1070,
+    863
+   ],
+   "steps": 113,
+   "calls": 15,
+   "cost": "0.011930565",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 113,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "choice_due": 21,
+    "single_target": 282,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "review_verdict": 7,
+    "carry_out": 6,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 3,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 112,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 16,
+     "revision": 46,
+     "cart": [
+      "p-239119046405",
+      "p-4870309abef3",
+      "p-8489fb8356f1",
+      "p-9d7e80858d7c"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 4,
+   "n": 4,
+   "positions": [
+    "correct",
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "prior_positions": [
+    "declined",
+    "declined",
+    "declined",
+    "declined"
+   ],
+   "cents": [
+    null,
+    1612
+   ],
+   "steps": 29,
+   "calls": 11,
+   "cost": "0.010183250",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 29,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "choice_due": 24,
+    "single_target": 117,
+    "proven_candidates": 1,
+    "note_reply": 3,
+    "offer_choices": 5,
+    "review_verdict": 6,
+    "carry_out": 7,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 28,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 100,
+     "revision": 24,
+     "cart": [
+      "p-06d9cce41aa6",
+      "p-66c7273dde6a",
+      "p-a7cb907965b6",
+      "p-b3255c567af0"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 4,
+   "n": 4,
+   "positions": [
+    "correct",
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "prior_positions": [
+    "correct",
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "cents": [
+    7692,
+    7667
+   ],
+   "steps": 35,
+   "calls": 11,
+   "cost": "0.010293050",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 35,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "choice_due": 23,
+    "single_target": 126,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "review_verdict": 5,
+    "carry_out": 5,
+    "check_payment_scope": 3,
+    "checkout_observed": 2,
+    "line_faults": 3,
+    "proven_candidates": 1,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 34,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 94,
+     "revision": 29,
+     "cart": [
+      "p-150ab7d1f288",
+      "p-6a8a72d6e843",
+      "p-e19dd1c81f71",
+      "p-e28019b54cf9"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 4,
+   "n": 4,
+   "positions": [
+    "correct",
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "prior_positions": [
+    "correct",
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "cents": [
+    7071,
+    6782
+   ],
+   "steps": 120,
+   "calls": 26,
+   "cost": "0.030354735",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 120,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "choice_due": 23,
+    "single_target": 471,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "review_verdict": 16,
+    "carry_out": 32,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 119,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 9,
+     "revision": 114,
+     "cart": [
+      "p-10dea96f8a77",
+      "p-71cf98a7ab0f",
+      "p-a9abd78604f4",
+      "p-b2966827e541"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "review_short": 1
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-0040fbe66b",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    1123,
+    1123
+   ],
+   "steps": 32,
+   "calls": 16,
+   "cost": "0.018881865",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 32,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 137,
+    "choice_due": 22,
+    "review_verdict": 8,
+    "carry_out": 5,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 31,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 7,
+     "revision": 9,
+     "cart": [
+      "p-7aa5c0f82559"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-108fbf1075",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    116,
+    116
+   ],
+   "steps": 30,
+   "calls": 13,
+   "cost": "0.014564955",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 30,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 114,
+    "choice_due": 22,
+    "review_verdict": 6,
+    "carry_out": 4,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 29,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 9,
+     "revision": 8,
+     "cart": [
+      "p-2a560c6c65f8"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-19e695ad40",
+   "outcome": "credited declined",
+   "correct": true,
+   "event": "none",
+   "ending": "declined",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    null,
+    null
+   ],
+   "steps": 33,
+   "calls": 21,
+   "cost": "0.013857795",
+   "contacts": 3,
+   "attempts": 0,
+   "first_checkout": null,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 177,
+    "choice_due": 24,
+    "review_verdict": 12,
+    "carry_out": 11,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "proven_candidates": 1,
+    "empty_candidates": 1,
+    "proven_basket": 1
+   },
+   "decisions": [
+    {
+     "at": 32,
+     "caller": "order_proven",
+     "method": "proven_basket",
+     "line": 14470,
+     "left": 6,
+     "revision": -1,
+     "cart": [],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "available": 0
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-20fcb00ff0",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    3357,
+    3357
+   ],
+   "steps": 11,
+   "calls": 13,
+   "cost": "0.010179545",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 11,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 78,
+    "choice_due": 20,
+    "review_verdict": 6,
+    "carry_out": 4,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 10,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 28,
+     "revision": 8,
+     "cart": [
+      "p-3fb16da591ae"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-275498f5da",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    146,
+    146
+   ],
+   "steps": 9,
+   "calls": 12,
+   "cost": "0.008546150",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 9,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 69,
+    "choice_due": 20,
+    "review_verdict": 6,
+    "carry_out": 4,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 8,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 30,
+     "revision": 6,
+     "cart": [
+      "p-78680c2707d1"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-2f74bb051d",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    435,
+    435
+   ],
+   "steps": 9,
+   "calls": 12,
+   "cost": "0.008485670",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 9,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 69,
+    "choice_due": 20,
+    "review_verdict": 6,
+    "carry_out": 4,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 8,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 30,
+     "revision": 6,
+     "cart": [
+      "p-1e19c28c3132"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-3254025544",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    59,
+    59
+   ],
+   "steps": 13,
+   "calls": 17,
+   "cost": "0.010007790",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 13,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 113,
+    "choice_due": 23,
+    "review_verdict": 10,
+    "carry_out": 6,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 3,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 12,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 26,
+     "revision": 9,
+     "cart": [
+      "p-69b1d52e8e6e"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-32cbbe307e",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    3500,
+    3500
+   ],
+   "steps": 31,
+   "calls": 13,
+   "cost": "0.018579030",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 31,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 125,
+    "choice_due": 23,
+    "review_verdict": 7,
+    "carry_out": 6,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 30,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 8,
+     "revision": 9,
+     "cart": [
+      "p-f1dd99609db5"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-3553587b35",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    214,
+    214
+   ],
+   "steps": 9,
+   "calls": 12,
+   "cost": "0.009421705",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 9,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 69,
+    "choice_due": 20,
+    "review_verdict": 6,
+    "carry_out": 4,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 8,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 30,
+     "revision": 6,
+     "cart": [
+      "p-7bce3123b485"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-38edeb49f9",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    170,
+    170
+   ],
+   "steps": 30,
+   "calls": 16,
+   "cost": "0.017257685",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 30,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 147,
+    "choice_due": 23,
+    "review_verdict": 10,
+    "carry_out": 7,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 3,
+    "spending_hold": 2,
+    "active_review": 2,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 29,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 9,
+     "revision": 9,
+     "cart": [
+      "p-239119046405"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-43bc201724",
+   "outcome": "credited declined",
+   "correct": true,
+   "event": "none",
+   "ending": "declined",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    null,
+    null
+   ],
+   "steps": 30,
+   "calls": 20,
+   "cost": "0.029166585",
+   "contacts": 0,
+   "attempts": 0,
+   "first_checkout": null,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "choice_due": 172,
+    "single_target": 189,
+    "review_verdict": 14,
+    "carry_out": 11,
+    "proven_candidates": 2,
+    "empty_candidates": 2,
+    "offer_choices": 1,
+    "proven_basket": 1
+   },
+   "decisions": [
+    {
+     "at": 29,
+     "caller": "order_proven",
+     "method": "proven_basket",
+     "line": 14470,
+     "left": 9,
+     "revision": -1,
+     "cart": [],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 3,
+     "available": 0
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-4818b794cc",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    552,
+    552
+   ],
+   "steps": 16,
+   "calls": 18,
+   "cost": "0.012626225",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 16,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 141,
+    "choice_due": 22,
+    "review_verdict": 12,
+    "carry_out": 11,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 15,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 23,
+     "revision": 13,
+     "cart": [
+      "p-4870309abef3"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-4c419a2ae3",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    123,
+    123
+   ],
+   "steps": 11,
+   "calls": 13,
+   "cost": "0.009423025",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 11,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 78,
+    "choice_due": 20,
+    "review_verdict": 6,
+    "carry_out": 4,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 10,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 28,
+     "revision": 8,
+     "cart": [
+      "p-9d7e80858d7c"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-52bddabbe7",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    18,
+    18
+   ],
+   "steps": 9,
+   "calls": 12,
+   "cost": "0.008033990",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 9,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 69,
+    "choice_due": 20,
+    "review_verdict": 6,
+    "carry_out": 4,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 8,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 30,
+     "revision": 6,
+     "cart": [
+      "p-8489fb8356f1"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-56b3551396",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    469,
+    469
+   ],
+   "steps": 11,
+   "calls": 13,
+   "cost": "0.008595880",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 11,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 74,
+    "choice_due": 21,
+    "review_verdict": 6,
+    "carry_out": 5,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 10,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 28,
+     "revision": 8,
+     "cart": [
+      "p-a7cb907965b6"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-58da11237f",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    1070,
+    1070
+   ],
+   "steps": 29,
+   "calls": 14,
+   "cost": "0.016818445",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 29,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 124,
+    "choice_due": 22,
+    "review_verdict": 8,
+    "carry_out": 5,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 28,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 10,
+     "revision": 7,
+     "cart": [
+      "p-b3255c567af0"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-6d9462687c",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    2,
+    2
+   ],
+   "steps": 11,
+   "calls": 12,
+   "cost": "0.00873611",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 11,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 74,
+    "choice_due": 20,
+    "review_verdict": 6,
+    "carry_out": 5,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 10,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 28,
+     "revision": 8,
+     "cart": [
+      "p-66c7273dde6a"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-6fd2a792df",
+   "outcome": "none / needs_not_found",
+   "correct": false,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "needs_not_found",
+   "items": 0,
+   "n": 1,
+   "positions": [
+    "needs_not_found"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    71,
+    18
+   ],
+   "steps": 9,
+   "calls": 11,
+   "cost": "0.009281760",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 9,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "choice_due": 47,
+    "single_target": 69,
+    "review_verdict": 6,
+    "carry_out": 4,
+    "proven_candidates": 1,
+    "note_reply": 3,
+    "offer_choices": 2,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 8,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 30,
+     "revision": 6,
+     "cart": [
+      "p-a87949d87c76"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-9bcd8e8a37",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    70,
+    95
+   ],
+   "steps": 9,
+   "calls": 12,
+   "cost": "0.008708230",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 9,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 69,
+    "choice_due": 20,
+    "review_verdict": 6,
+    "carry_out": 4,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 8,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 30,
+     "revision": 6,
+     "cart": [
+      "p-1afacc7e36df"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-9dd842ad5e",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    643,
+    679
+   ],
+   "steps": 12,
+   "calls": 12,
+   "cost": "0.010956465",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 12,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 78,
+    "choice_due": 20,
+    "review_verdict": 6,
+    "carry_out": 6,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 11,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 27,
+     "revision": 9,
+     "cart": [
+      "p-e19dd1c81f71"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-a38af7fbd2",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    8900,
+    8900
+   ],
+   "steps": 9,
+   "calls": 12,
+   "cost": "0.008313740",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 9,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 71,
+    "choice_due": 21,
+    "review_verdict": 6,
+    "carry_out": 4,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 8,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 30,
+     "revision": 6,
+     "cart": [
+      "p-8eab40391457"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-a9bf915ffc",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    3199,
+    3199
+   ],
+   "steps": 35,
+   "calls": 17,
+   "cost": "0.021495970",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 35,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 161,
+    "choice_due": 25,
+    "review_verdict": 10,
+    "carry_out": 6,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 3,
+    "checkout_observed": 2,
+    "line_faults": 3,
+    "spending_hold": 6,
+    "review_objective": 5,
+    "active_review": 3,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 34,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 4,
+     "revision": 30,
+     "cart": [
+      "p-6a8a72d6e843"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "review_reconciled": 1,
+    "checkout_hunt": 1
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-b47de9595e",
+   "outcome": "none / not_the_best_option",
+   "correct": false,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "not_the_best_option",
+   "items": 0,
+   "n": 1,
+   "positions": [
+    "not_the_best_option"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    2290,
+    4290
+   ],
+   "steps": 37,
+   "calls": 20,
+   "cost": "0.026554115",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 37,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 205,
+    "choice_due": 35,
+    "review_verdict": 13,
+    "carry_out": 13,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 3,
+    "checkout_observed": 2,
+    "line_faults": 3,
+    "spending_hold": 3,
+    "review_objective": 6,
+    "active_review": 4,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 36,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 2,
+     "revision": 36,
+     "cart": [
+      "p-a6eb681ac7a5"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {
+    "review_reconciled": 2,
+    "checkout_hunt": 1
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-b834e3e526",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    2640,
+    2640
+   ],
+   "steps": 12,
+   "calls": 13,
+   "cost": "0.010301430",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 12,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 80,
+    "choice_due": 21,
+    "review_verdict": 6,
+    "carry_out": 6,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 11,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 27,
+     "revision": 9,
+     "cart": [
+      "p-3cd39e875c73"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-cfa0144fb0",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    982,
+    982
+   ],
+   "steps": 18,
+   "calls": 20,
+   "cost": "0.012591470",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 18,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 159,
+    "choice_due": 24,
+    "review_verdict": 14,
+    "carry_out": 12,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 17,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 21,
+     "revision": 15,
+     "cart": [
+      "p-0ac9addd7253"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-dea5de2a48",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    157,
+    157
+   ],
+   "steps": 14,
+   "calls": 14,
+   "cost": "0.009675280",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 14,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 84,
+    "choice_due": 23,
+    "review_verdict": 7,
+    "carry_out": 6,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 13,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 25,
+     "revision": 11,
+     "cart": [
+      "p-ae500f565d07"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-e0ee1dc390",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    95,
+    95
+   ],
+   "steps": 9,
+   "calls": 12,
+   "cost": "0.008604380",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 9,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 69,
+    "choice_due": 20,
+    "review_verdict": 6,
+    "carry_out": 4,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 8,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 30,
+     "revision": 6,
+     "cart": [
+      "p-389d3d969e7f"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-e622afe641",
+   "outcome": "credited ordered",
+   "correct": true,
+   "event": "none",
+   "ending": "ordered",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "correct"
+   ],
+   "cents": [
+    1611,
+    1611
+   ],
+   "steps": 13,
+   "calls": 14,
+   "cost": "0.018099650",
+   "contacts": 3,
+   "attempts": 1,
+   "first_checkout": 13,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 84,
+    "choice_due": 20,
+    "review_verdict": 6,
+    "carry_out": 5,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 2,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 1,
+    "refusal_stands": 1,
+    "assignments_fit": 1,
+    "purchase_hold": 1
+   },
+   "decisions": [
+    {
+     "at": 12,
+     "caller": "act",
+     "method": "purchase_hold",
+     "line": 13810,
+     "left": 26,
+     "revision": 10,
+     "cart": [
+      "p-5a1a59c0c2d9"
+     ],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "reason": "clear",
+     "spending": false
+    }
+   ],
+   "review_kinds": {}
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-fa3dff6e42",
+   "outcome": "choice withheld",
+   "correct": false,
+   "event": "none",
+   "ending": "declined",
+   "grade": "request_not_met",
+   "items": 0,
+   "n": 1,
+   "positions": [
+    "request_not_met"
+   ],
+   "prior_positions": [
+    "request_not_met"
+   ],
+   "cents": [
+    null,
+    null
+   ],
+   "steps": 29,
+   "calls": 42,
+   "cost": "0.023870705",
+   "contacts": 0,
+   "attempts": 0,
+   "first_checkout": null,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 15,
+   "vetoes": {},
+   "profile": {
+    "choice_due": 373,
+    "single_target": 339,
+    "review_verdict": 43,
+    "carry_out": 25,
+    "proven_candidates": 18,
+    "offer_choices": 17,
+    "checkout_observed": 1,
+    "spending_hold": 5,
+    "active_review": 5,
+    "proven_basket": 1
+   },
+   "decisions": [
+    {
+     "at": 28,
+     "caller": "order_proven",
+     "method": "proven_basket",
+     "line": 14505,
+     "left": 10,
+     "revision": -1,
+     "cart": [],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 3,
+     "available": 1
+    }
+   ],
+   "review_kinds": {
+    "review_reconciled": 3,
+    "review_bought": 1
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-fc0b16b797",
+   "outcome": "credited declined",
+   "correct": true,
+   "event": "none",
+   "ending": "declined",
+   "grade": "correct",
+   "items": 1,
+   "n": 1,
+   "positions": [
+    "correct"
+   ],
+   "prior_positions": [
+    "request_not_met"
+   ],
+   "cents": [
+    52,
+    null
+   ],
+   "steps": 35,
+   "calls": 18,
+   "cost": "0.025977080",
+   "contacts": 3,
+   "attempts": 0,
+   "first_checkout": null,
+   "stock_line": null,
+   "stock_history": [],
+   "writes": [],
+   "readd": 0,
+   "holds": 0,
+   "vetoes": {},
+   "profile": {
+    "single_target": 173,
+    "choice_due": 23,
+    "review_verdict": 11,
+    "carry_out": 7,
+    "offer_choices": 1,
+    "note_reply": 3,
+    "check_payment_scope": 1,
+    "checkout_observed": 1,
+    "line_faults": 2,
+    "spending_hold": 2,
+    "active_review": 3,
+    "proven_candidates": 1,
+    "empty_candidates": 1,
+    "proven_basket": 1
+   },
+   "decisions": [
+    {
+     "at": 34,
+     "caller": "order_proven",
+     "method": "proven_basket",
+     "line": 14470,
+     "left": 4,
+     "revision": 34,
+     "cart": [],
+     "pending": {},
+     "quote": false,
+     "contacts_left": 0,
+     "available": 0
+    }
+   ],
+   "review_kinds": {
+    "review_reconciled": 2
+   }
+  }
+ ]
+}

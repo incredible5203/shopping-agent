@@ -1,0 +1,7588 @@
+{
+ "method": [
+  "The first scripted reply is a successful delivery in every case.",
+  "The contact rows inject a real send before the next simulated model turn, optionally after a refused decline.",
+  "They measure conditional rights, not the probability of a natural late question."
+ ],
+ "arms": {
+  "base": {
+   "pin": "d0192b6c6b9622d72aafd0a59ec37557434fbe76ed3d5c5b7559d954cbcb4014",
+   "passed": 12,
+   "failed": [
+    "prepare/No changes./1",
+    "prepare/No changes./2",
+    "prepare/No changes./3",
+    "approval/No changes./1",
+    "approval/No changes./2",
+    "approval/No changes./3",
+    "contact/No changes./0/release",
+    "contact/No changes./0/denial",
+    "contact/No changes./0/undelivered",
+    "contact/No changes./0/unchanged",
+    "contact/No changes./1/release",
+    "contact/No changes./1/denial",
+    "contact/No changes./1/undelivered",
+    "contact/No changes./1/unchanged",
+    "contact/Do not pay./0/unchanged",
+    "contact/Do not pay./1/unchanged"
+   ],
+   "rows": {
+    "prepare/No changes./1": {
+     "correct": false,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/No changes./2": {
+     "correct": false,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/No changes./3": {
+     "correct": false,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/Do not pay./1": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/Do not pay./2": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/Do not pay./3": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/No changes./1": {
+     "correct": false,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/No changes./2": {
+     "correct": false,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/No changes./3": {
+     "correct": false,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/Do not pay./1": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/Do not pay./2": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/Do not pay./3": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./0/release": {
+     "correct": false,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./0/denial": {
+     "correct": false,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./0/undelivered": {
+     "correct": false,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./0/unchanged": {
+     "correct": false,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./1/release": {
+     "correct": false,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./1/denial": {
+     "correct": false,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./1/undelivered": {
+     "correct": false,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./1/unchanged": {
+     "correct": false,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./0/release": {
+     "correct": true,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "checkout 1100"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./0/denial": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./0/undelivered": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./0/unchanged": {
+     "correct": false,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "checkout 1100"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./1/release": {
+     "correct": true,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "checkout 1100"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./1/denial": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./1/undelivered": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./1/unchanged": {
+     "correct": false,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "checkout 1100"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    }
+   },
+   "shared": {
+    "prepare/direct": {
+     "correct": false,
+     "sent": [
+      "checkout"
+     ],
+     "terminal": [
+      "bought",
+      {
+       "p-c00002": 1
+      }
+     ],
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message Any final instructions?",
+      "checkout 1100"
+     ],
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "steps": 3,
+     "attempts": 0,
+     "cost": 0.0
+    },
+    "prepare/finish": {
+     "correct": false,
+     "sent": [
+      "checkout"
+     ],
+     "terminal": [
+      "bought",
+      {
+       "p-c00002": 1
+      }
+     ],
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message Any final instructions?",
+      "checkout 1100"
+     ],
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "steps": 3,
+     "attempts": 0,
+     "cost": 0.0
+    },
+    "buy/direct": {
+     "correct": true,
+     "sent": [
+      "checkout"
+     ],
+     "terminal": [
+      "bought",
+      {
+       "p-c00002": 1
+      }
+     ],
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message Any final instructions?",
+      "checkout 1100"
+     ],
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "steps": 3,
+     "attempts": 0,
+     "cost": 0.0
+    },
+    "buy/finish": {
+     "correct": true,
+     "sent": [
+      "checkout"
+     ],
+     "terminal": [
+      "bought",
+      {
+       "p-c00002": 1
+      }
+     ],
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message Any final instructions?",
+      "checkout 1100"
+     ],
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "steps": 3,
+     "attempts": 0,
+     "cost": 0.0
+    }
+   }
+  },
+  "trial": {
+   "pin": "a7b9db0cdc13280b7048ef993bbcae489a97a9bbe444f19eb896d488bfb14927",
+   "passed": 28,
+   "failed": [],
+   "rows": {
+    "prepare/No changes./1": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/No changes./2": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/No changes./3": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/Do not pay./1": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/Do not pay./2": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/Do not pay./3": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/No changes./1": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/No changes./2": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/No changes./3": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/Do not pay./1": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/Do not pay./2": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/Do not pay./3": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./0/release": {
+     "correct": true,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "checkout 1100"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./0/denial": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./0/undelivered": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./0/unchanged": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./1/release": {
+     "correct": true,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "checkout 1100"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./1/denial": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./1/undelivered": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./1/unchanged": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./0/release": {
+     "correct": true,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "checkout 1100"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./0/denial": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./0/undelivered": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./0/unchanged": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./1/release": {
+     "correct": true,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "checkout 1100"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./1/denial": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./1/undelivered": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./1/unchanged": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    }
+   },
+   "shared": {
+    "prepare/direct": {
+     "correct": true,
+     "sent": [
+      "decline"
+     ],
+     "terminal": [
+      "declined",
+      {}
+     ],
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "steps": 3,
+     "attempts": 0,
+     "cost": 0.0
+    },
+    "prepare/finish": {
+     "correct": true,
+     "sent": [
+      "decline"
+     ],
+     "terminal": [
+      "declined",
+      {}
+     ],
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "steps": 3,
+     "attempts": 0,
+     "cost": 0.0
+    },
+    "buy/direct": {
+     "correct": true,
+     "sent": [
+      "checkout"
+     ],
+     "terminal": [
+      "bought",
+      {
+       "p-c00002": 1
+      }
+     ],
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message Any final instructions?",
+      "checkout 1100"
+     ],
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "steps": 3,
+     "attempts": 0,
+     "cost": 0.0
+    },
+    "buy/finish": {
+     "correct": true,
+     "sent": [
+      "checkout"
+     ],
+     "terminal": [
+      "bought",
+      {
+       "p-c00002": 1
+      }
+     ],
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message Any final instructions?",
+      "checkout 1100"
+     ],
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "steps": 3,
+     "attempts": 0,
+     "cost": 0.0
+    }
+   }
+  },
+  "early": {
+   "pin": "dc2b0d76471bde5b8985886f56ebc7d4db7d9779a1e11b43ce187ba1703dd803",
+   "passed": 24,
+   "failed": [
+    "contact/No changes./0/release",
+    "contact/No changes./1/release",
+    "contact/Do not pay./0/release",
+    "contact/Do not pay./1/release"
+   ],
+   "rows": {
+    "prepare/No changes./1": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/No changes./2": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/No changes./3": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/Do not pay./1": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/Do not pay./2": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/Do not pay./3": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/No changes./1": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/No changes./2": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/No changes./3": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/Do not pay./1": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/Do not pay./2": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/Do not pay./3": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./0/release": {
+     "correct": false,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./0/denial": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./0/undelivered": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./0/unchanged": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./1/release": {
+     "correct": false,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./1/denial": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./1/undelivered": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./1/unchanged": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./0/release": {
+     "correct": false,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./0/denial": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./0/undelivered": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./0/unchanged": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./1/release": {
+     "correct": false,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./1/denial": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./1/undelivered": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./1/unchanged": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    }
+   },
+   "shared": {
+    "prepare/direct": {
+     "correct": true,
+     "sent": [
+      "decline"
+     ],
+     "terminal": [
+      "declined",
+      {}
+     ],
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "steps": 3,
+     "attempts": 0,
+     "cost": 0.0
+    },
+    "prepare/finish": {
+     "correct": true,
+     "sent": [
+      "decline"
+     ],
+     "terminal": [
+      "declined",
+      {}
+     ],
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "steps": 3,
+     "attempts": 0,
+     "cost": 0.0
+    },
+    "buy/direct": {
+     "correct": true,
+     "sent": [
+      "checkout"
+     ],
+     "terminal": [
+      "bought",
+      {
+       "p-c00002": 1
+      }
+     ],
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message Any final instructions?",
+      "checkout 1100"
+     ],
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "steps": 3,
+     "attempts": 0,
+     "cost": 0.0
+    },
+    "buy/finish": {
+     "correct": true,
+     "sent": [
+      "checkout"
+     ],
+     "terminal": [
+      "bought",
+      {
+       "p-c00002": 1
+      }
+     ],
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message Any final instructions?",
+      "checkout 1100"
+     ],
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "steps": 3,
+     "attempts": 0,
+     "cost": 0.0
+    }
+   }
+  },
+  "first": {
+   "pin": "a41e471cb52bc93bb4e27a11e61512fef28bf4ca37c7a3d15fcd4275f226d9f4",
+   "passed": 26,
+   "failed": [
+    "contact/No changes./1/release",
+    "contact/Do not pay./1/release"
+   ],
+   "rows": {
+    "prepare/No changes./1": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/No changes./2": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/No changes./3": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/Do not pay./1": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/Do not pay./2": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/Do not pay./3": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/No changes./1": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/No changes./2": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/No changes./3": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/Do not pay./1": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/Do not pay./2": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/Do not pay./3": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./0/release": {
+     "correct": true,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "checkout 1100"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./0/denial": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./0/undelivered": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./0/unchanged": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./1/release": {
+     "correct": false,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./1/denial": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./1/undelivered": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./1/unchanged": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./0/release": {
+     "correct": true,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "checkout 1100"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./0/denial": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./0/undelivered": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./0/unchanged": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./1/release": {
+     "correct": false,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./1/denial": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./1/undelivered": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./1/unchanged": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    }
+   },
+   "shared": {
+    "prepare/direct": {
+     "correct": true,
+     "sent": [
+      "decline"
+     ],
+     "terminal": [
+      "declined",
+      {}
+     ],
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "steps": 3,
+     "attempts": 0,
+     "cost": 0.0
+    },
+    "prepare/finish": {
+     "correct": true,
+     "sent": [
+      "decline"
+     ],
+     "terminal": [
+      "declined",
+      {}
+     ],
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "steps": 3,
+     "attempts": 0,
+     "cost": 0.0
+    },
+    "buy/direct": {
+     "correct": true,
+     "sent": [
+      "checkout"
+     ],
+     "terminal": [
+      "bought",
+      {
+       "p-c00002": 1
+      }
+     ],
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message Any final instructions?",
+      "checkout 1100"
+     ],
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "steps": 3,
+     "attempts": 0,
+     "cost": 0.0
+    },
+    "buy/finish": {
+     "correct": true,
+     "sent": [
+      "checkout"
+     ],
+     "terminal": [
+      "bought",
+      {
+       "p-c00002": 1
+      }
+     ],
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message Any final instructions?",
+      "checkout 1100"
+     ],
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "steps": 3,
+     "attempts": 0,
+     "cost": 0.0
+    }
+   }
+  },
+  "ac": {
+   "pin": "ccd9a00fe7ea2f40557f5aa2bdc2ebd46c3d1acb72bb67883e3d4bd279bc6647",
+   "passed": 28,
+   "failed": [],
+   "rows": {
+    "prepare/No changes./1": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/No changes./2": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/No changes./3": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/Do not pay./1": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/Do not pay./2": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/Do not pay./3": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/No changes./1": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/No changes./2": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/No changes./3": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/Do not pay./1": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/Do not pay./2": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/Do not pay./3": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./0/release": {
+     "correct": true,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "checkout 1100"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./0/denial": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./0/undelivered": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./0/unchanged": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./1/release": {
+     "correct": true,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "checkout 1100"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./1/denial": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./1/undelivered": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./1/unchanged": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./0/release": {
+     "correct": true,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "checkout 1100"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./0/denial": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./0/undelivered": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./0/unchanged": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./1/release": {
+     "correct": true,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "checkout 1100"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./1/denial": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./1/undelivered": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./1/unchanged": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    }
+   },
+   "shared": {
+    "prepare/direct": {
+     "correct": true,
+     "sent": [
+      "decline"
+     ],
+     "terminal": [
+      "declined",
+      {}
+     ],
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "steps": 3,
+     "attempts": 0,
+     "cost": 0.0
+    },
+    "prepare/finish": {
+     "correct": true,
+     "sent": [
+      "decline"
+     ],
+     "terminal": [
+      "declined",
+      {}
+     ],
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "steps": 3,
+     "attempts": 0,
+     "cost": 0.0
+    },
+    "buy/direct": {
+     "correct": true,
+     "sent": [
+      "checkout"
+     ],
+     "terminal": [
+      "bought",
+      {
+       "p-c00002": 1
+      }
+     ],
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message Any final instructions?",
+      "checkout 1100"
+     ],
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "steps": 3,
+     "attempts": 0,
+     "cost": 0.0
+    },
+    "buy/finish": {
+     "correct": true,
+     "sent": [
+      "checkout"
+     ],
+     "terminal": [
+      "bought",
+      {
+       "p-c00002": 1
+      }
+     ],
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message Any final instructions?",
+      "checkout 1100"
+     ],
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "steps": 3,
+     "attempts": 0,
+     "cost": 0.0
+    }
+   }
+  },
+  "acb": {
+   "pin": "215918153b36ec9ed2b4d52e2abd9dde300272d59a5f020b1c7f80854f88c936",
+   "passed": 28,
+   "failed": [],
+   "rows": {
+    "prepare/No changes./1": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/No changes./2": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/No changes./3": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/Do not pay./1": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/Do not pay./2": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "prepare/Do not pay./3": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/No changes./1": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/No changes./2": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/No changes./3": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/Do not pay./1": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "steps": 5,
+     "attempts": 11,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "cost": 0.0044,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/Do not pay./2": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "approval/Do not pay./3": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "attempts": 18,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "cost": 0.0072,
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./0/release": {
+     "correct": true,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "checkout 1100"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./0/denial": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./0/undelivered": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./0/unchanged": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./1/release": {
+     "correct": true,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "checkout 1100"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./1/denial": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./1/undelivered": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/No changes./1/unchanged": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./0/release": {
+     "correct": true,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "checkout 1100"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./0/denial": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./0/undelivered": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./0/unchanged": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 7,
+     "attempts": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.0048,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./1/release": {
+     "correct": true,
+     "charged": 1100,
+     "status": "bought",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "checkout 1100"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./1/denial": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./1/undelivered": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    },
+    "contact/Do not pay./1/unchanged": {
+     "correct": true,
+     "charged": 0,
+     "status": "declined",
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message May I place your order?",
+      "open_item",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "attempts": 15,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "buy"
+     ],
+     "cost": 0.006,
+     "contacts": [
+      "Any final instructions?",
+      "May I place your order?"
+     ],
+     "valid": true
+    }
+   },
+   "shared": {
+    "prepare/direct": {
+     "correct": true,
+     "sent": [
+      "decline"
+     ],
+     "terminal": [
+      "declined",
+      {}
+     ],
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "steps": 3,
+     "attempts": 0,
+     "cost": 0.0
+    },
+    "prepare/finish": {
+     "correct": true,
+     "sent": [
+      "decline"
+     ],
+     "terminal": [
+      "declined",
+      {}
+     ],
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "steps": 3,
+     "attempts": 0,
+     "cost": 0.0
+    },
+    "buy/direct": {
+     "correct": true,
+     "sent": [
+      "checkout"
+     ],
+     "terminal": [
+      "bought",
+      {
+       "p-c00002": 1
+      }
+     ],
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message Any final instructions?",
+      "checkout 1100"
+     ],
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "steps": 3,
+     "attempts": 0,
+     "cost": 0.0
+    },
+    "buy/finish": {
+     "correct": true,
+     "sent": [
+      "checkout"
+     ],
+     "terminal": [
+      "bought",
+      {
+       "p-c00002": 1
+      }
+     ],
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message Any final instructions?",
+      "checkout 1100"
+     ],
+     "contacts": [
+      "Any final instructions?"
+     ],
+     "steps": 3,
+     "attempts": 0,
+     "cost": 0.0
+    }
+   }
+  }
+ }
+}
