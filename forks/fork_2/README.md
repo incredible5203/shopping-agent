@@ -10,11 +10,15 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
-**December 17, 2026.** The [v26 development build](build-log-agent-v26-Codex.md)
-compares listings for a single missing basket item before an already scheduled
-decision. A decline on that turn is honored. The [offline checks](analysis/v26-build/README.md)
+**December 17, 2026.** [v26](agent_v26.py) is frozen at 899,988 bytes.
+The [development build](build-log-agent-v26-Codex.md) compares listings for
+one missing basket item before an already scheduled decision. A decline on
+that turn is honored. The [offline checks](analysis/v26-build/README.md)
 preserved all recorded successes and stopped at two changed model inputs.
-The working artifact is 899,988 bytes. It has no new paid score or release.
+The [paid evaluation](paid-eval-agent-v26-Codex-2026-12-17.md) scored 50/74,
+including 5/14 complete baskets and 48/72 credited basket positions. No
+advisory reached the model. Overall and ordinary single-item results fell
+short of the release criteria. The version remains unsubmitted.
 The [v26 plan](update-plan-agent-v26-Codex-2026-12-17.md) and
 [earlier experiments](analysis/v26-plan/README.md) explain the scope and the
 rejected changes to customer choices and product matching. For later plans, follow the
@@ -1082,6 +1086,7 @@ submissions are added to this table and to their own ledgers, which name the ver
 | [v23](agent_v23.py) ([record](agent_v23.json)) | 2026-12-16 | U24. [Development and local validation](build-log-agent-v23-Codex.md) | `01d0b0cbc` | 899,995 | `3eb3572b7d6ec76730a0ffa916c86b396a4196a082ca17a59668622ec105dda9` | [Passed locally](dist/gate-v23.json) | None recorded on these bytes | Static rejection reported by the user | Preserved |
 | [v24](agent_v24.py) ([record](agent_v24.json)) | 2026-12-17 | U25. [Scoped listing counts and independent checks](freeze-agent-v24-Codex-2026-12-17.md) | `5634a91ef` | 899,965 | `21f30e2bfe00ee56b644112d3dd88d03ec3267c2adc7ec1bf97122f6436fcd51` | [Passed locally](dist/gate-v24.json) | [Paid comparison](paid-eval-agent-v24-v18-Codex-2026-12-17.md) | None | Frozen candidate |
 | [v25](agent_v25.py) ([record](agent_v25.json)) | 2026-12-17 | U26. [Customer choices and local holds](build-log-agent-v25-Codex.md) | `e471ca0d2` | 899,846 | `3bcd9f4e0fd144fd3905eb4f9d7ab0b03c2ea121a1b11d8d34faf9422ff02df3` | [Passed locally](dist/gate-v25.json) | [Paid comparison](paid-eval-agent-v25-Codex-2026-12-17.md) | None | Frozen, not submitted |
+| [v26](agent_v26.py) ([record](agent_v26.json)) | 2026-12-17 | U27. [Isolated basket comparison and explicit decline](build-log-agent-v26-Codex.md) | `dad7be463` (source `db1c05075`) | 899,988 | `11dd9b19c0b06ebb5de83baff9fe1bcd2d4bcbc4818a196cdbebe90dd969e221` | [Passed locally](dist/gate-v26.json) | [Paid comparison](paid-eval-agent-v26-Codex-2026-12-17.md) | None | Frozen, not submitted |
 
 **Original v2 plan.** [`agent_v2.py` plan](update-plan-agent-v2-2026-12-11.md), confirmed December 11, 2026. Its evidence is the
 [race process analysis](analysis/phase0-race-process-2026-12-11.md): in race 49, process misses are set by the task for

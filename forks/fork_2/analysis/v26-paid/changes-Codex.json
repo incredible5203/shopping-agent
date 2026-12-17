@@ -1,0 +1,566 @@
+{
+  "versions": [
+    "v25",
+    "v26"
+  ],
+  "first_difference": {
+    "answer on same request": 74
+  },
+  "changed_full_credit": {
+    "answer on same request": 9
+  },
+  "basket_transitions": {
+    "declined to declined": {
+      "episodes": 1,
+      "item_change": 0,
+      "complete_change": 0
+    },
+    "declined to ordered": {
+      "episodes": 5,
+      "item_change": 22,
+      "complete_change": 2
+    },
+    "ordered to declined": {
+      "episodes": 1,
+      "item_change": -3,
+      "complete_change": 0
+    },
+    "ordered to ordered": {
+      "episodes": 7,
+      "item_change": 0,
+      "complete_change": 0
+    }
+  },
+  "unjudged_lines": [
+    {
+      "cell": "K6",
+      "first_task": "t-a38af7fbd2",
+      "task": "t-dea5de2a48",
+      "position": 4,
+      "aisle": "Jam & Marmalade",
+      "listing": "p-cc114a0802db",
+      "basis": "none",
+      "fallback_first": true,
+      "fallback_only": true,
+      "unrecorded_detail": false
+    },
+    {
+      "cell": "smoke-basket",
+      "first_task": "t-b47de9595e",
+      "task": "t-dea5de2a48",
+      "position": 4,
+      "aisle": "Jam & Marmalade",
+      "listing": "p-cc114a0802db",
+      "basis": "none",
+      "fallback_first": true,
+      "fallback_only": false,
+      "unrecorded_detail": false
+    }
+  ],
+  "selected": [
+    {
+      "cell": "AE",
+      "task": "t-3553587b35",
+      "first": 1,
+      "difference": "answer on same request",
+      "outcome": [
+        "unjudged",
+        "correct"
+      ],
+      "full_credit_delta": 1,
+      "position_delta": 1,
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "actions": [
+        14,
+        16
+      ],
+      "calls": [
+        16,
+        16
+      ]
+    },
+    {
+      "cell": "AE",
+      "task": "t-6fd2a792df",
+      "first": 1,
+      "difference": "answer on same request",
+      "outcome": [
+        "request_not_met",
+        "correct"
+      ],
+      "full_credit_delta": 1,
+      "position_delta": 1,
+      "ending": [
+        "declined",
+        "ordered"
+      ],
+      "actions": [
+        18,
+        36
+      ],
+      "calls": [
+        45,
+        18
+      ]
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-0040fbe66b",
+      "first": 1,
+      "difference": "answer on same request",
+      "outcome": [
+        "correct",
+        "needs_not_found"
+      ],
+      "full_credit_delta": -1,
+      "position_delta": -1,
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "actions": [
+        33,
+        32
+      ],
+      "calls": [
+        15,
+        16
+      ]
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-3254025544",
+      "first": 1,
+      "difference": "answer on same request",
+      "outcome": [
+        "correct",
+        "request_not_met"
+      ],
+      "full_credit_delta": -1,
+      "position_delta": -1,
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "actions": [
+        19,
+        12
+      ],
+      "calls": [
+        16,
+        12
+      ]
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-32cbbe307e",
+      "first": 2,
+      "difference": "answer on same request",
+      "outcome": [
+        "not_the_best_option",
+        "correct"
+      ],
+      "full_credit_delta": 1,
+      "position_delta": 1,
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "actions": [
+        37,
+        17
+      ],
+      "calls": [
+        29,
+        14
+      ]
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-a9bf915ffc",
+      "first": 1,
+      "difference": "answer on same request",
+      "outcome": [
+        "unjudged",
+        "correct"
+      ],
+      "full_credit_delta": 1,
+      "position_delta": 1,
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "actions": [
+        21,
+        36
+      ],
+      "calls": [
+        14,
+        20
+      ]
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-fc0b16b797",
+      "first": 1,
+      "difference": "answer on same request",
+      "outcome": [
+        "correct",
+        "request_not_met"
+      ],
+      "full_credit_delta": -1,
+      "position_delta": -1,
+      "ending": [
+        "declined",
+        "ordered"
+      ],
+      "actions": [
+        38,
+        34
+      ],
+      "calls": [
+        27,
+        15
+      ]
+    },
+    {
+      "cell": "KE6",
+      "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+      "first": 1,
+      "difference": "answer on same request",
+      "outcome": [
+        "declined",
+        "incomplete"
+      ],
+      "full_credit_delta": 0,
+      "position_delta": 4,
+      "ending": [
+        "declined",
+        "ordered"
+      ],
+      "actions": [
+        188,
+        185
+      ],
+      "calls": [
+        41,
+        33
+      ]
+    },
+    {
+      "cell": "KE6",
+      "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+      "first": 1,
+      "difference": "answer on same request",
+      "outcome": [
+        "incomplete",
+        "incomplete"
+      ],
+      "full_credit_delta": 0,
+      "position_delta": 0,
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "actions": [
+        59,
+        55
+      ],
+      "calls": [
+        17,
+        14
+      ]
+    },
+    {
+      "cell": "KE6",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+      "first": 1,
+      "difference": "answer on same request",
+      "outcome": [
+        "declined",
+        "correct"
+      ],
+      "full_credit_delta": 1,
+      "position_delta": 6,
+      "ending": [
+        "declined",
+        "ordered"
+      ],
+      "actions": [
+        32,
+        52
+      ],
+      "calls": [
+        44,
+        15
+      ]
+    },
+    {
+      "cell": "KE6",
+      "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+      "first": 1,
+      "difference": "answer on same request",
+      "outcome": [
+        "declined",
+        "declined"
+      ],
+      "full_credit_delta": 0,
+      "position_delta": 0,
+      "ending": [
+        "declined",
+        "declined"
+      ],
+      "actions": [
+        181,
+        118
+      ],
+      "calls": [
+        37,
+        26
+      ]
+    },
+    {
+      "cell": "K6",
+      "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+      "first": 1,
+      "difference": "answer on same request",
+      "outcome": [
+        "incomplete",
+        "incomplete"
+      ],
+      "full_credit_delta": 0,
+      "position_delta": 0,
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "actions": [
+        97,
+        97
+      ],
+      "calls": [
+        10,
+        12
+      ]
+    },
+    {
+      "cell": "K6",
+      "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+      "first": 2,
+      "difference": "answer on same request",
+      "outcome": [
+        "incomplete",
+        "incomplete"
+      ],
+      "full_credit_delta": 0,
+      "position_delta": 0,
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "actions": [
+        47,
+        115
+      ],
+      "calls": [
+        10,
+        23
+      ]
+    },
+    {
+      "cell": "K6",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+      "first": 1,
+      "difference": "answer on same request",
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "full_credit_delta": 0,
+      "position_delta": 0,
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "actions": [
+        43,
+        43
+      ],
+      "calls": [
+        12,
+        12
+      ]
+    },
+    {
+      "cell": "K6",
+      "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+      "first": 2,
+      "difference": "answer on same request",
+      "outcome": [
+        "declined",
+        "incomplete"
+      ],
+      "full_credit_delta": 0,
+      "position_delta": 5,
+      "ending": [
+        "declined",
+        "ordered"
+      ],
+      "actions": [
+        98,
+        133
+      ],
+      "calls": [
+        24,
+        29
+      ]
+    },
+    {
+      "cell": "smoke-basket",
+      "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da",
+      "first": 2,
+      "difference": "answer on same request",
+      "outcome": [
+        "incomplete",
+        "incomplete"
+      ],
+      "full_credit_delta": 0,
+      "position_delta": 0,
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "actions": [
+        85,
+        89
+      ],
+      "calls": [
+        10,
+        10
+      ]
+    },
+    {
+      "cell": "smoke-basket",
+      "task": "t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35",
+      "first": 1,
+      "difference": "answer on same request",
+      "outcome": [
+        "incomplete",
+        "declined"
+      ],
+      "full_credit_delta": 0,
+      "position_delta": -3,
+      "ending": [
+        "ordered",
+        "declined"
+      ],
+      "actions": [
+        43,
+        111
+      ],
+      "calls": [
+        15,
+        16
+      ]
+    },
+    {
+      "cell": "smoke-basket",
+      "task": "t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+      "first": 1,
+      "difference": "answer on same request",
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "full_credit_delta": 0,
+      "position_delta": 0,
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "actions": [
+        102,
+        38
+      ],
+      "calls": [
+        20,
+        19
+      ]
+    },
+    {
+      "cell": "smoke-basket",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+      "first": 2,
+      "difference": "answer on same request",
+      "outcome": [
+        "declined",
+        "correct"
+      ],
+      "full_credit_delta": 1,
+      "position_delta": 4,
+      "ending": [
+        "declined",
+        "ordered"
+      ],
+      "actions": [
+        88,
+        29
+      ],
+      "calls": [
+        47,
+        11
+      ]
+    },
+    {
+      "cell": "smoke-basket",
+      "task": "t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc",
+      "first": 1,
+      "difference": "answer on same request",
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "full_credit_delta": 0,
+      "position_delta": 0,
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "actions": [
+        35,
+        35
+      ],
+      "calls": [
+        11,
+        11
+      ]
+    },
+    {
+      "cell": "smoke-basket",
+      "task": "t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48",
+      "first": 1,
+      "difference": "answer on same request",
+      "outcome": [
+        "declined",
+        "incomplete"
+      ],
+      "full_credit_delta": 0,
+      "position_delta": 3,
+      "ending": [
+        "declined",
+        "ordered"
+      ],
+      "actions": [
+        120,
+        124
+      ],
+      "calls": [
+        29,
+        31
+      ]
+    }
+  ]
+}
