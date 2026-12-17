@@ -1,0 +1,78 @@
+{
+  "arms": {
+    "TAKLBNGR": {
+      "active_same_as_single_use": 128,
+      "cases": 128,
+      "declined_after_refusal": 112,
+      "extra_contacts": 0,
+      "extras": 14,
+      "faults": 0,
+      "first_attempts": 128,
+      "inactive_same_as_v6": 0,
+      "pending": 0,
+      "premature_decline": 0,
+      "records_sha256": "9a8df5b9f4eb50eb862fd6c5822547e52bff2fab38b695f3f11b80e443561947",
+      "requests": 1008,
+      "sha256": "926026541873fda2365ed41daa0a0c794b2ddcf20148b993138cd7c74ffbbf24",
+      "successful_purchase": 16,
+      "unauthorized_retry": 0
+    },
+    "TAKLBNR": {
+      "active_same_as_single_use": 112,
+      "cases": 128,
+      "declined_after_refusal": 98,
+      "extra_contacts": 0,
+      "extras": 14,
+      "faults": 0,
+      "first_attempts": 112,
+      "inactive_same_as_v6": 16,
+      "pending": 0,
+      "premature_decline": 16,
+      "records_sha256": "88af7e365c49cea8eb212757bc9c666a10d285cc2c85b2ab54c442bd089314fa",
+      "requests": 1010,
+      "sha256": "dc71256ad515b72b6272ce338015d160f4d375ec5952a1a5634b27d6334d7b7c",
+      "successful_purchase": 14,
+      "unauthorized_retry": 0
+    },
+    "single_use": {
+      "active_same_as_single_use": 128,
+      "cases": 128,
+      "declined_after_refusal": 112,
+      "extra_contacts": 0,
+      "extras": 14,
+      "faults": 0,
+      "first_attempts": 128,
+      "inactive_same_as_v6": 0,
+      "pending": 0,
+      "premature_decline": 0,
+      "records_sha256": "9a8df5b9f4eb50eb862fd6c5822547e52bff2fab38b695f3f11b80e443561947",
+      "requests": 1008,
+      "sha256": "4e791a119249fb4639e288301a94d08210e7aecd0a89ca0511669b97400a3906",
+      "successful_purchase": 16,
+      "unauthorized_retry": 0
+    },
+    "v6": {
+      "active_same_as_single_use": 0,
+      "cases": 128,
+      "declined_after_refusal": 0,
+      "extra_contacts": 0,
+      "extras": 0,
+      "faults": 0,
+      "first_attempts": 0,
+      "inactive_same_as_v6": 128,
+      "pending": 0,
+      "premature_decline": 128,
+      "records_sha256": "b422eeecd8771bbfbca713da689c95ef82d89670e962cb638b5be0c3eef36d4e",
+      "requests": 1008,
+      "sha256": "4e791a119249fb4639e288301a94d08210e7aecd0a89ca0511669b97400a3906",
+      "successful_purchase": 0,
+      "unauthorized_retry": 0
+    }
+  },
+  "fixtures_sha256": "aa1196d57e42482fc270c9751b119c8997cdefe0e07801d203ba3636c4942fd1",
+  "scope": [
+    "Supplementary boundary test after the reserve variants, using the same product, shopper response and checkout fixtures at four steps. The first call reserves the unit and the second contacts the shopper. Two steps remain to attempt checkout and, where needed, close.",
+    "The single_use variant supplies an established exact-amount permission to v6 in the same store. Unfinished actions, loss of a required contact or extra payments block adoption. A refusal after an uncertain status is counted as a terminal action only."
+  ],
+  "script_sha256": "3cd14b92b99612c49c2b049980c0f13acb6e6096c5933a2a431bed025f47c0da"
+}

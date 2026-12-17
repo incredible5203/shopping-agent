@@ -1,0 +1,2427 @@
+{
+  "fields": {
+    "_once": {
+      "read": {
+        "CartGate.grants@9967": [
+          9989
+        ],
+        "Runtime.act@2125": [
+          2156
+        ]
+      },
+      "write": {
+        "CartGate.grants@9967": [
+          9988
+        ],
+        "CartGate.limited@9938": [
+          9964
+        ],
+        "Runtime.act@2125": [
+          2156
+        ]
+      }
+    },
+    "cancel_at": {
+      "read": {
+        "CartGate.message_evidence@10098": [
+          10110,
+          10118
+        ],
+        "CartGate.stopped@9838": [
+          9839
+        ],
+        "HrCore.check_duties@16737": [
+          16755
+        ]
+      },
+      "write": {
+        "CartGate.message_evidence@10098": [
+          10110
+        ]
+      }
+    },
+    "cancelled": {
+      "read": {
+        "CartGate.forbids_message@9855": [
+          9856
+        ],
+        "CartGate.stopped@9838": [
+          9839
+        ],
+        "CartGate.withdrawn@10085": [
+          10092
+        ],
+        "Ending.finish@12056": [
+          12060,
+          12074
+        ],
+        "Ending.quiet@12006": [
+          12016
+        ],
+        "HrCore.hr_turn_finish@16322": [
+          16324
+        ],
+        "Loom.turns@12557": [
+          12613
+        ],
+        "Runtime.act@2125": [
+          2147
+        ],
+        "Runtime.can_model@1974": [
+          1975
+        ]
+      },
+      "write": {
+        "CartGate._state@9814": [
+          9816
+        ],
+        "CartGate.withdrawn@10085": [
+          10087,
+          10091
+        ]
+      }
+    },
+    "cart_lines": {
+      "read": {
+        "CartFill.early_line@11551": [
+          11553
+        ],
+        "CartFill.fill_empty_cart@11527": [
+          11528
+        ],
+        "CartFill.fill_short_cart@11506": [
+          11512,
+          11514
+        ],
+        "CartGate.amend@10019": [
+          10066
+        ],
+        "CartGate.cart_mark@9832": [
+          9833
+        ],
+        "CartGate.cart_total@10158": [
+          10159,
+          10161,
+          10163
+        ],
+        "CartGate.currency_ok@9891": [
+          9892
+        ],
+        "CartGate.grants@9967": [
+          9972,
+          9979,
+          9980,
+          9995
+        ],
+        "CartGate.limited@9938": [
+          9947,
+          9950
+        ],
+        "CartGate.message_evidence@10098": [
+          10111,
+          10112,
+          10123
+        ],
+        "CartGate.send_allowed@9862": [
+          9875
+        ],
+        "CartGate.withdrawn@10085": [
+          10096
+        ],
+        "CartLines.basket_effect@10476": [
+          10489,
+          10531
+        ],
+        "CartLines.basket_key@10472": [
+          10473
+        ],
+        "CartLines.basket_ok@10618": [
+          10619,
+          10623,
+          10632,
+          10658,
+          10659,
+          10660
+        ],
+        "CartLines.basket_ready@10693": [
+          10700,
+          10701
+        ],
+        "CartLines.cart_calls@10376": [
+          10393
+        ],
+        "CartLines.cart_ids@10279": [
+          10280
+        ],
+        "CartLines.cart_text@10224": [
+          10227
+        ],
+        "CartLines.held_units@10276": [
+          10277
+        ],
+        "CartLines.set_cart@10322": [
+          10333
+        ],
+        "CartLines.sole_owner_lines@10347": [
+          10349
+        ],
+        "CartLines.whole_removal@10459": [
+          10463
+        ],
+        "CatalogNotes.take_note@3718": [
+          3734
+        ],
+        "Ending.bare_finish@12038": [
+          12042
+        ],
+        "Ending.cart_holding@12092": [
+          12094,
+          12097
+        ],
+        "HrCore.hr_turn_targets@16248": [
+          16256
+        ],
+        "HrEndgame.carry_out@15778": [
+          15780,
+          15782
+        ],
+        "HrEndgame.hr_cart_agrees@15802": [
+          15804
+        ],
+        "HrEndgame.hr_complete_basket@15806": [
+          15820,
+          15824
+        ],
+        "HrEndgame.hr_endgame@15759": [
+          15764
+        ],
+        "HrEndgame.hr_fill_short@15785": [
+          15791,
+          15793,
+          15796
+        ],
+        "HrNotice.hr_sold_swap@15257": [
+          15304
+        ],
+        "HrUpgrade.hr_do_swap@14783": [
+          14804,
+          14813
+        ],
+        "HvBestEffort.hv_effort_fill@14357": [
+          14358
+        ],
+        "HvRepick.hv_repick@14924": [
+          14966
+        ],
+        "HwLedger.hw_all_fit@13106": [
+          13110
+        ],
+        "HxDeclineNote.carry_out@15416": [
+          15419,
+          15430
+        ],
+        "HxDeclineNote.hx_decline_note@15432": [
+          15435,
+          15464,
+          15465,
+          15466
+        ],
+        "Loom.late_swap@12417": [
+          12423,
+          12424,
+          12438
+        ],
+        "Loom.recovery_spent@12517": [
+          12520
+        ],
+        "Loom.turns@12557": [
+          12561
+        ],
+        "Runtime.act@2125": [
+          2143,
+          2177
+        ],
+        "build@11689": [
+          11694
+        ]
+      },
+      "write": {
+        "CartLines._state@10211": [
+          10216
+        ],
+        "CartLines.basket_effect@10476": [
+          10577
+        ]
+      }
+    },
+    "cart_seen_at": {
+      "read": {
+        "CartGate.limited@9938": [
+          9955
+        ],
+        "CatalogNotes.take_note@3718": [
+          3734
+        ],
+        "HrCore.hr_hold_view@16411": [
+          16417
+        ],
+        "HrCore.hr_turn_targets@16248": [
+          16254
+        ],
+        "HwLedger.hw_all_fit@13106": [
+          13110
+        ],
+        "Runtime.recent_view@1802": [
+          1803
+        ]
+      },
+      "write": {
+        "CartLines._state@10211": [
+          10214
+        ],
+        "CartLines.basket_effect@10476": [
+          10584
+        ],
+        "HrCore.hr_carry_books@16641": [
+          16650
+        ],
+        "HrCore.hr_hold_view@16411": [
+          16426
+        ]
+      }
+    },
+    "cart_view": {
+      "read": {
+        "CartGate.limited@9938": [
+          9955,
+          9963
+        ],
+        "CartLines.cart_text@10224": [
+          10226
+        ],
+        "HrCore.hr_hold_view@16411": [
+          16427
+        ],
+        "HrCore.hr_turn_targets@16248": [
+          16254
+        ],
+        "Runtime.recent_view@1802": [
+          1803
+        ]
+      },
+      "write": {
+        "CartLines._state@10211": [
+          10215
+        ],
+        "CartLines.basket_effect@10476": [
+          10584
+        ],
+        "HrCore.hr_carry_books@16641": [
+          16649
+        ],
+        "HrCore.hr_hold_view@16411": [
+          16425
+        ]
+      }
+    },
+    "charges": {
+      "read": {
+        "CartGate.cart_total@10158": [
+          10163
+        ],
+        "CartLines.basket_effect@10476": [
+          10604
+        ]
+      },
+      "write": {
+        "CartLines._state@10211": [
+          10220
+        ],
+        "CartLines.basket_effect@10476": [
+          10593,
+          10604
+        ]
+      }
+    },
+    "consent": {
+      "read": {
+        "CartGate.amend@10019": [
+          10058
+        ],
+        "CartGate.approved_note@10192": [
+          10193
+        ],
+        "CartGate.due@10134": [
+          10143
+        ],
+        "Ending.plain_decline@12021": [
+          12026
+        ],
+        "HrUpgrade.hr_swap_ok@14755": [
+          14760
+        ],
+        "Loom.recovery_spent@12517": [
+          12518
+        ]
+      },
+      "write": {
+        "CartGate._state@9814": [
+          9817
+        ],
+        "CartGate.amend@10019": [
+          10080
+        ],
+        "CartGate.message_evidence@10098": [
+          10119,
+          10128,
+          10130
+        ],
+        "CartGate.withdrawn@10085": [
+          10093
+        ],
+        "Runtime.act@2125": [
+          2156
+        ]
+      }
+    },
+    "denied_key": {
+      "read": {
+        "CartGate.stopped@9838": [
+          9839
+        ]
+      },
+      "write": {
+        "CartGate._state@9814": [
+          9817
+        ],
+        "CartGate.message_evidence@10098": [
+          10128,
+          10132
+        ],
+        "CartGate.withdrawn@10085": [
+          10094
+        ],
+        "HrCore.check_duties@16737": [
+          16772
+        ]
+      }
+    },
+    "direct_edit": {
+      "read": {
+        "CartGate.limited@9938": [
+          9958
+        ]
+      },
+      "write": {
+        "Runtime.act@2125": [
+          2171
+        ]
+      }
+    },
+    "gate_stage": {
+      "read": {
+        "CartGate.evidence_line@9841": [
+          9843
+        ],
+        "CartGate.message_evidence@10098": [
+          10110,
+          10122
+        ],
+        "CartGate.send_allowed@9862": [
+          9873
+        ],
+        "Runtime.act@2125": [
+          2134,
+          2181
+        ],
+        "Runtime.funds_due@1977": [
+          1981
+        ],
+        "Runtime.remaining_sends@1903": [
+          1912
+        ]
+      },
+      "write": {
+        "CartGate._state@9814": [
+          9815
+        ],
+        "HrCore.gate@16722": [
+          16731,
+          16735
+        ]
+      }
+    },
+    "lanes": {
+      "mutate": {
+        "HrPairFollow.hr_reorder@15894": [
+          15906,
+          15908
+        ],
+        "HwReach.settle@12849": [
+          12865
+        ]
+      },
+      "read": {
+        "HrPairFollow.hr_reorder@15894": [
+          15900,
+          15906,
+          15908
+        ],
+        "HwReach.settle@12849": [
+          12865
+        ],
+        "Interview.ask_late@7291": [
+          7294
+        ],
+        "Interview.ask_next@7512": [
+          7518
+        ],
+        "Interview.choice_fields@7365": [
+          7377
+        ],
+        "Interview.late_item@7339": [
+          7343
+        ],
+        "make@13244": [
+          13245
+        ]
+      },
+      "write": {
+        "HrLanes.set_lanes@15928": [
+          15949
+        ],
+        "Interview._state@7169": [
+          7173
+        ]
+      }
+    },
+    "money": {
+      "read": {
+        "CartGate.currency_ok@9891": [
+          9892
+        ],
+        "CartGate.grants@9967": [
+          9988
+        ],
+        "CartGate.limited@9938": [
+          9955
+        ],
+        "CartGate.message_evidence@10098": [
+          10115
+        ],
+        "CartLines.basket_effect@10476": [
+          10585
+        ],
+        "CartLines.basket_key@10472": [
+          10473
+        ],
+        "CartLines.basket_ok@10618": [
+          10638
+        ]
+      },
+      "write": {
+        "CartLines._state@10211": [
+          10221
+        ],
+        "CartLines.basket_effect@10476": [
+          10498,
+          10585
+        ]
+      }
+    },
+    "msg_limit": {
+      "read": {
+        "CartGate.approved_note@10192": [
+          10195
+        ],
+        "CartGate.gate_prompt@10188": [
+          10189
+        ],
+        "CartGate.grants@9967": [
+          9979
+        ],
+        "CartGate.limited@9938": [
+          9947
+        ],
+        "CartGate.send_allowed@9862": [
+          9877
+        ],
+        "CartGate.tell_total@10168": [
+          10169
+        ],
+        "CartLines.swap_room@10690": [
+          10691
+        ],
+        "HrCore.gate@16722": [
+          16729
+        ],
+        "HrEndgame.hr_complete_basket@15806": [
+          15812
+        ],
+        "HrKeepTold.hr_keep_told@16130": [
+          16140
+        ],
+        "HrNotice.hr_sold_swap@15257": [
+          15264
+        ],
+        "HrUpgrade.hr_swap_ok@14755": [
+          14760
+        ],
+        "HvRepick.hv_repick@14924": [
+          14931
+        ],
+        "Interview.interview@7235": [
+          7241
+        ],
+        "Interview.late_question@7265": [
+          7266,
+          7276
+        ],
+        "Interview.send@7701": [
+          7705
+        ],
+        "Loom.recovery_spent@12517": [
+          12518
+        ],
+        "Request.keep_messages@2331": [
+          2333,
+          2335
+        ],
+        "Runtime.act@2125": [
+          2151
+        ],
+        "Runtime.msgs_free@1921": [
+          1922
+        ],
+        "Runtime.tail@1924": [
+          1925
+        ]
+      },
+      "write": {
+        "Request._state@2244": [
+          2249
+        ],
+        "Request.read_limits@2294": [
+          2298,
+          2300
+        ]
+      }
+    },
+    "msg_used": {
+      "read": {
+        "CartGate.approved_note@10192": [
+          10195
+        ],
+        "CartGate.direct_order@9915": [
+          9916
+        ],
+        "CartGate.gate_prompt@10188": [
+          10189
+        ],
+        "CartGate.grants@9967": [
+          9979
+        ],
+        "CartGate.limited@9938": [
+          9947
+        ],
+        "CartGate.message_evidence@10098": [
+          10110,
+          10116
+        ],
+        "CartGate.send_allowed@9862": [
+          9877
+        ],
+        "CartGate.tell_total@10168": [
+          10169
+        ],
+        "CartLines.swap_room@10690": [
+          10691
+        ],
+        "Ending.quiet@12006": [
+          12016
+        ],
+        "HrCore.check_duties@16737": [
+          16755
+        ],
+        "HrCore.gate@16722": [
+          16729
+        ],
+        "HrEndgame.hr_complete_basket@15806": [
+          15812
+        ],
+        "HrKeepTold.hr_keep_told@16130": [
+          16140
+        ],
+        "HrNotice.hr_sold_swap@15257": [
+          15264
+        ],
+        "HrUpgrade.hr_swap_ok@14755": [
+          14760
+        ],
+        "HvRepick.hv_repick@14924": [
+          14931
+        ],
+        "Interview.interview@7235": [
+          7241
+        ],
+        "Interview.late_question@7265": [
+          7266,
+          7276
+        ],
+        "Interview.probe_first@7464": [
+          7465
+        ],
+        "Interview.send@7701": [
+          7705
+        ],
+        "Loom.recovery_spent@12517": [
+          12518
+        ],
+        "Runtime.act@2125": [
+          2151,
+          2166
+        ],
+        "Runtime.msgs_free@1921": [
+          1922
+        ],
+        "Runtime.tail@1924": [
+          1925
+        ]
+      },
+      "write": {
+        "Request._state@2244": [
+          2250
+        ],
+        "Runtime.act@2125": [
+          2166
+        ]
+      }
+    },
+    "no_credit": {
+      "read": {
+        "CartCheck.judged_check@11324": [
+          11331
+        ],
+        "Ending.dear_review@11940": [
+          11941
+        ],
+        "HrTidy.hr_hear_again@13753": [
+          13755
+        ],
+        "Interview.hear_again@7766": [
+          7767
+        ],
+        "Loom.check_swaps@12394": [
+          12397
+        ],
+        "Loom.end_episode@12527": [
+          12530
+        ],
+        "Loom.turns@12557": [
+          12578
+        ],
+        "Request.ask_brief@2374": [
+          2384
+        ],
+        "Request.reread_brief@2401": [
+          2402,
+          2404
+        ],
+        "Request.start_forbid@2410": [
+          2411
+        ],
+        "Request.untested_to_wishes@2624": [
+          2629
+        ],
+        "Runtime.ask_models@2105": [
+          2117
+        ],
+        "Runtime.can_model@1974": [
+          1975
+        ],
+        "Runtime.think@1944": [
+          1959
+        ]
+      },
+      "write": {
+        "Runtime.check_bill@2028": [
+          2043
+        ],
+        "Runtime.start_counts@1857": [
+          1859
+        ]
+      }
+    },
+    "options": {
+      "read": {
+        "CartGate.grants@9967": [
+          9986
+        ],
+        "CartGate.limited@9938": [
+          9953
+        ],
+        "CartLines.basket_effect@10476": [
+          10563,
+          10578
+        ],
+        "CartLines.basket_key@10472": [
+          10473
+        ],
+        "CartLines.basket_ok@10618": [
+          10649
+        ]
+      },
+      "write": {
+        "CartLines._state@10211": [
+          10219
+        ],
+        "CartLines.basket_effect@10476": [
+          10578
+        ]
+      }
+    },
+    "payable": {
+      "read": {
+        "CartGate.cart_total@10158": [
+          10164
+        ],
+        "CartGate.limited@9938": [
+          9955
+        ],
+        "CartLines.basket_effect@10476": [
+          10598,
+          10606
+        ]
+      },
+      "write": {
+        "CartLines._state@10211": [
+          10221
+        ],
+        "CartLines.basket_effect@10476": [
+          10496,
+          10591,
+          10597
+        ]
+      }
+    },
+    "pending_us": {
+      "read": {
+        "Runtime.account@2045": [
+          2050
+        ],
+        "Runtime.issue@2003": [
+          2006,
+          2022
+        ]
+      },
+      "write": {
+        "Runtime.account@2045": [
+          2050
+        ],
+        "Runtime.issue@2003": [
+          2022
+        ],
+        "Runtime.start_counts@1857": [
+          1863
+        ]
+      }
+    },
+    "process": {
+      "mutate": {
+        "Request.read_process@2319": [
+          2323,
+          2326,
+          2329
+        ]
+      },
+      "read": {
+        "CartGate.approval_due@9849": [
+          9850
+        ],
+        "CartGate.direct_order@9915": [
+          9916
+        ],
+        "CartGate.due@10134": [
+          10135,
+          10138
+        ],
+        "CartGate.grants@9967": [
+          9979
+        ],
+        "CartGate.limited@9938": [
+          9947
+        ],
+        "Ending.quiet@12006": [
+          12016
+        ],
+        "HrUpgrade.hr_swap_ok@14755": [
+          14759
+        ],
+        "Interview.choice_due@7384": [
+          7385
+        ],
+        "Interview.late_question@7265": [
+          7268
+        ],
+        "Interview.next_ask@7471": [
+          7476
+        ],
+        "Loom.recovery_spent@12517": [
+          12518
+        ],
+        "Request.keep_messages@2331": [
+          2334
+        ],
+        "Request.ledger@2652": [
+          2660
+        ],
+        "Request.read_process@2319": [
+          2323,
+          2326,
+          2328,
+          2329
+        ],
+        "Runtime.act@2125": [
+          2181
+        ],
+        "Runtime.ordered_steps@1782": [
+          1783
+        ]
+      },
+      "write": {
+        "Request._state@2244": [
+          2251
+        ]
+      }
+    },
+    "proven": {
+      "mutate": {
+        "HrCore.check_duties@16737": [
+          16758
+        ],
+        "HrCore.verify_lines@16798": [
+          16825
+        ]
+      },
+      "read": {
+        "CartGate.due@10134": [
+          10148
+        ],
+        "HrCore.check_duties@16737": [
+          16758
+        ],
+        "HrCore.verify_lines@16798": [
+          16825
+        ]
+      },
+      "write": {
+        "CartGate._state@9814": [
+          9823
+        ]
+      }
+    },
+    "request": {
+      "read": {
+        "CartCheck.check_prompt@11303": [
+          11304
+        ],
+        "CartCheck.swap_prompt@11484": [
+          11485
+        ],
+        "CartGate.direct_order@9915": [
+          9917
+        ],
+        "CartGate.gate_prompt@10188": [
+          10189
+        ],
+        "CartGate.simple_view@9932": [
+          9933
+        ],
+        "CartLines.basket_ok@10618": [
+          10655,
+          10657
+        ],
+        "Chains.trail_prompt@8118": [
+          8121,
+          8122
+        ],
+        "Ending.audit_prompt@11885": [
+          11897
+        ],
+        "HrBriefWords.hr_brief_words@14268": [
+          14269
+        ],
+        "Interview.ask_for_plan@7602": [
+          7603
+        ],
+        "Loom.intro_text@12507": [
+          12508
+        ],
+        "Request._state@2244": [
+          2253,
+          2254,
+          2255
+        ],
+        "Request.ask_unmix@2535": [
+          2536
+        ],
+        "Request.brief_prompt@2391": [
+          2396
+        ],
+        "Request.read_forbidden@2420": [
+          2421
+        ],
+        "Request.read_process@2319": [
+          2325,
+          2328
+        ],
+        "Request.start_forbid@2410": [
+          2413
+        ],
+        "Request.weigh_need@2641": [
+          2643
+        ],
+        "Request.written_quantity@2473": [
+          2475
+        ]
+      },
+      "write": {
+        "Runtime.__init__@1837": [
+          1840
+        ]
+      }
+    },
+    "rows": {
+      "mutate": {
+        "walk@2865": [
+          2873
+        ]
+      },
+      "read": {
+        "CartCheck.check_cart@11272": [
+          11297
+        ],
+        "CartCheck.note_offer_change@11416": [
+          11420
+        ],
+        "CartCheck.replacements@11463": [
+          11470
+        ],
+        "CartCheck.reread_offers@11389": [
+          11406
+        ],
+        "CartCheck.take_fit@11490": [
+          11493
+        ],
+        "CartFit.fit_text@10734": [
+          10735
+        ],
+        "CartFit.label_holding@11055": [
+          11056
+        ],
+        "CartFit.label_worded@11067": [
+          11070
+        ],
+        "CartFit.line_kinds@11112": [
+          11113,
+          11114
+        ],
+        "CartFit.named_ids@11028": [
+          11031
+        ],
+        "CartFit.named_label@11058": [
+          11064
+        ],
+        "CartFit.unheld_kinds@11015": [
+          11016,
+          11017
+        ],
+        "CartGate.amend@10019": [
+          10071,
+          10074
+        ],
+        "CartGate.currency_ok@9891": [
+          9892
+        ],
+        "CartGate.grants@9967": [
+          9972,
+          9983,
+          9988
+        ],
+        "CartGate.limited@9938": [
+          9951
+        ],
+        "CartGate.message_evidence@10098": [
+          10114
+        ],
+        "CartLines.basket_effect@10476": [
+          10492,
+          10494,
+          10523,
+          10539,
+          10580,
+          10582
+        ],
+        "CartLines.basket_key@10472": [
+          10473
+        ],
+        "CartLines.basket_ok@10618": [
+          10633
+        ],
+        "CartLines.basket_owners@10611": [
+          10612
+        ],
+        "CartLines.basket_price@10468": [
+          10469
+        ],
+        "CartLines.line_owners@10260": [
+          10262
+        ],
+        "CartLines.others@10302": [
+          10308
+        ],
+        "CartLines.sole_owner_lines@10347": [
+          10348,
+          10349
+        ],
+        "CatalogNotes.mark_gone@3748": [
+          3750,
+          3752
+        ],
+        "CatalogNotes.stated_in_title@3873": [
+          3875
+        ],
+        "CatalogOpens.fill_facts@3604": [
+          3610
+        ],
+        "CatalogOpens.record_of@3660": [
+          3661
+        ],
+        "CatalogRows.buyable@3087": [
+          3090
+        ],
+        "CatalogRows.category_key@2911": [
+          2917,
+          2922
+        ],
+        "CatalogRows.ident@2838": [
+          2847
+        ],
+        "CatalogRows.item_groups@3034": [
+          3038
+        ],
+        "CatalogRows.item_ids@3244": [
+          3247
+        ],
+        "CatalogRows.item_number@3117": [
+          3119
+        ],
+        "CatalogRows.part_shelves@3249": [
+          3251
+        ],
+        "CatalogRows.price_of@3075": [
+          3076
+        ],
+        "CatalogRows.row_ids@2816": [
+          2817
+        ],
+        "CatalogRows.row_kind@3060": [
+          3061
+        ],
+        "CatalogRows.rows_of_item@3183": [
+          3186
+        ],
+        "CatalogRows.text_fit@3126": [
+          3128
+        ],
+        "CatalogRows.text_totals@3165": [
+          3167
+        ],
+        "CatalogRows.title_ranked@3177": [
+          3178
+        ],
+        "CatalogRows.viewed@3122": [
+          3123
+        ],
+        "Chains.chain_hole@8005": [
+          8009
+        ],
+        "Chains.chain_mark@7908": [
+          7909
+        ],
+        "Chains.closed_or_lost@8024": [
+          8025
+        ],
+        "Chains.link_drops@8384": [
+          8386
+        ],
+        "Chains.link_known@8320": [
+          8325
+        ],
+        "Chains.link_values@8215": [
+          8216
+        ],
+        "Chains.name_fields@8194": [
+          8196
+        ],
+        "Chains.rows_block@8574": [
+          8576,
+          8582
+        ],
+        "Chains.same_amounts@8553": [
+          8554
+        ],
+        "Chains.search_values@8340": [
+          8342
+        ],
+        "Chains.trail_chains@7943": [
+          7957
+        ],
+        "Chains.trail_records@8136": [
+          8140,
+          8146,
+          8147
+        ],
+        "Chains.wider_tries@8507": [
+          8509
+        ],
+        "Ending.audit_judged@11874": [
+          11879
+        ],
+        "Ending.audit_record@11869": [
+          11871
+        ],
+        "Ending.items_off_cart@11864": [
+          11865
+        ],
+        "Ending.named_fits@11958": [
+          11959
+        ],
+        "Ending.plain_decline@12021": [
+          12023
+        ],
+        "Ending.quiet@12006": [
+          12016
+        ],
+        "Ending.records_shown@11916": [
+          11925
+        ],
+        "Ending.review_opened@11818": [
+          11820
+        ],
+        "Follow.ask_plan@9134": [
+          9138
+        ],
+        "Follow.label_words@8696": [
+          8698
+        ],
+        "Follow.listing_lines@8863": [
+          8868
+        ],
+        "Follow.note_unread@9246": [
+          9252
+        ],
+        "Follow.page_view@9088": [
+          9090
+        ],
+        "Follow.plain_names@8994": [
+          8997
+        ],
+        "Follow.row_rank@9129": [
+          9131
+        ],
+        "Follow.shop_ids@9010": [
+          9011
+        ],
+        "Follow.shop_word_sets@9159": [
+          9165
+        ],
+        "Follow.values_page@9433": [
+          9439
+        ],
+        "Follow.values_query@9372": [
+          9377
+        ],
+        "Follow.view_batch@9104": [
+          9107
+        ],
+        "HeBand.he_band_label@13481": [
+          13489,
+          13495
+        ],
+        "HrCore.hr_all_rows@16560": [
+          16562
+        ],
+        "HrCore.hr_carry_cart@16621": [
+          16631
+        ],
+        "HrCore.hr_carry_text@16656": [
+          16669
+        ],
+        "HrCore.hr_turn_targets@16248": [
+          16256
+        ],
+        "HrNotice.hr_cheaper_seen@15239": [
+          15241
+        ],
+        "HrProof.hr_record@14510": [
+          14511
+        ],
+        "HrTidy.hr_cache@13621": [
+          13623
+        ],
+        "HrTidy.hr_item_records@13630": [
+          13634
+        ],
+        "HvHop.hv_hop_probe@14186": [
+          14204
+        ],
+        "HvOwn.hv_own_shelf@14230": [
+          14241
+        ],
+        "HwLedger.hw_all_fit@13106": [
+          13107
+        ],
+        "HxDeadPage.act@12895": [
+          12899
+        ],
+        "HxDeadPage.hx_shelf_key@12975": [
+          12979
+        ],
+        "HxTwin.hx_twin_same_row@15210": [
+          15212
+        ],
+        "HxTwin.hx_twin_search@15100": [
+          15121
+        ],
+        "HxTwin.hx_twins@15178": [
+          15181,
+          15193,
+          15196
+        ],
+        "Interview.home_label@7345": [
+          7350
+        ],
+        "Interview.named_part@7681": [
+          7683
+        ],
+        "Interview.unstated_items@7325": [
+          7334
+        ],
+        "Loom.join_opens@12175": [
+          12187
+        ],
+        "Loom.late_fit@12360": [
+          12378
+        ],
+        "Loom.same_item@12265": [
+          12272
+        ],
+        "Loom.views_ahead@12207": [
+          12232
+        ],
+        "Request.unseen_proof@2606": [
+          2618
+        ],
+        "Request.unspelled@2264": [
+          2269
+        ],
+        "Runtime.shorten_older@2231": [
+          2237
+        ],
+        "SearchCaps.below_read@5206": [
+          5210
+        ],
+        "SearchCaps.describe_cover@5174": [
+          5175
+        ],
+        "SearchCaps.hold_low_cap@5279": [
+          5280
+        ],
+        "SearchCaps.list_below@5237": [
+          5246,
+          5251
+        ],
+        "SearchCaps.priced_lines@5254": [
+          5255
+        ],
+        "SearchCaps.prices_by_kind@5103": [
+          5105
+        ],
+        "SearchCaps.probe_shelf@4969": [
+          4973,
+          4976
+        ],
+        "SearchDepth.cheaper_new@4507": [
+          4513
+        ],
+        "SearchDepth.note_read_on@4781": [
+          4782,
+          4784
+        ],
+        "SearchDepth.open_hits@4318": [
+          4323
+        ],
+        "SearchDepth.read_next_pages@4432": [
+          4445
+        ],
+        "SearchDepth.read_to_reach@4877": [
+          4882,
+          4887
+        ],
+        "SearchDepth.row_meets@4481": [
+          4484
+        ],
+        "SearchDepth.row_name@4732": [
+          4733
+        ],
+        "SearchDepth.shelf_floor@4845": [
+          4846
+        ],
+        "SearchDepth.unread_pages@4762": [
+          4764
+        ],
+        "SearchDepth.walk_pages@4551": [
+          4572
+        ],
+        "SearchHunt.count_probe@6306": [
+          6316
+        ],
+        "SearchHunt.every_word_proof@5916": [
+          5929
+        ],
+        "SearchHunt.hunt_anew@6362": [
+          6365,
+          6369
+        ],
+        "SearchHunt.hunt_words@5805": [
+          5809
+        ],
+        "SearchHunt.items_to_hunt@6419": [
+          6421
+        ],
+        "SearchHunt.maker_misuse@5934": [
+          5939
+        ],
+        "SearchHunt.names_of_item@5816": [
+          5817
+        ],
+        "SearchHunt.open_best_rows@6440": [
+          6444,
+          6448
+        ],
+        "SearchHunt.rows_known_to_fit@6329": [
+          6332
+        ],
+        "SearchHunt.seen_prefix@6025": [
+          6028
+        ],
+        "SearchOpening.early_pages@6766": [
+          6775
+        ],
+        "SearchOpening.early_rows_line@6783": [
+          6786
+        ],
+        "SearchOpening.edge_line@6704": [
+          6707
+        ],
+        "SearchOpening.edge_pages@6658": [
+          6669
+        ],
+        "SearchOpening.opening_report@6641": [
+          6644
+        ],
+        "SearchOpening.widen_lanes@6871": [
+          6879
+        ],
+        "SearchOpening.widen_opening@6629": [
+          6630
+        ],
+        "SearchQuery.fields_by_use@6943": [
+          6944
+        ],
+        "SearchQuery.glued_forms@6995": [
+          6998
+        ],
+        "SearchQuery.kept_args@6948": [
+          6952
+        ],
+        "SearchQuery.rows_to_open@7133": [
+          7138,
+          7143
+        ],
+        "SearchRank.cheaper_picks@5406": [
+          5418
+        ],
+        "SearchRank.judge_rows@5451": [
+          5457
+        ],
+        "SearchRank.rank_claims@5309": [
+          5311
+        ],
+        "SearchRank.rows_prompt@5468": [
+          5470
+        ],
+        "SearchStore.rows_in_budget@4228": [
+          4233
+        ],
+        "SearchStore.rows_short@4113": [
+          4115,
+          4118
+        ],
+        "fix@10421": [
+          10422,
+          10427
+        ],
+        "known@2827": [
+          2828,
+          2831
+        ],
+        "owners@11906": [
+          11907
+        ],
+        "walk@12247": [
+          12252,
+          12258
+        ],
+        "walk@16070": [
+          16075
+        ],
+        "walk@2865": [
+          2871,
+          2873,
+          2874,
+          2880,
+          2882
+        ]
+      },
+      "write": {
+        "CatalogRows._state@2800": [
+          2803
+        ]
+      }
+    },
+    "schemas": {
+      "read": {
+        "CartCheck.reread_offers@11389": [
+          11403
+        ],
+        "CartFill.carry_plan@11727": [
+          11732
+        ],
+        "CartFill.cart_early_lines@11578": [
+          11583
+        ],
+        "CartGate.direct_order@9915": [
+          9922
+        ],
+        "CartGate.limited@9938": [
+          9949,
+          9959,
+          9963
+        ],
+        "CartLines.basket_ready@10693": [
+          10697
+        ],
+        "CartLines.cart_calls@10376": [
+          10378
+        ],
+        "CartLines.edit_kind@10452": [
+          10453
+        ],
+        "CartLines.fix_counts@10353": [
+          10358
+        ],
+        "CartLines.free_id_keys@10435": [
+          10436
+        ],
+        "CartLines.set_cart@10322": [
+          10329
+        ],
+        "CartLines.whole_removal@10459": [
+          10461
+        ],
+        "CatalogOpens.compare_room@3684": [
+          3685
+        ],
+        "CatalogOpens.compare_target@3670": [
+          3671
+        ],
+        "CatalogOpens.foresee@3540": [
+          3551
+        ],
+        "CatalogOpens.open_ids@3535": [
+          3537
+        ],
+        "CatalogOpens.pages_foreseen@3570": [
+          3581
+        ],
+        "CatalogPages.ask_shape@3321": [
+          3323
+        ],
+        "CatalogPages.call_mark@3423": [
+          3424
+        ],
+        "CatalogPages.next_page@3354": [
+          3359
+        ],
+        "CatalogPages.shape_named@3327": [
+          3329
+        ],
+        "CatalogRows.labels@2895": [
+          2907
+        ],
+        "CatalogRows.single_target@3045": [
+          3046
+        ],
+        "CatalogRows.titles_to_ids@2824": [
+          2825
+        ],
+        "Chains.link_query@8415": [
+          8421
+        ],
+        "Chains.show_links@7843": [
+          7857
+        ],
+        "Ending.bare_finish@12038": [
+          12047
+        ],
+        "Ending.can_refuse@12030": [
+          12035
+        ],
+        "Ending.decline_now@12112": [
+          12115
+        ],
+        "Ending.quiet@12006": [
+          12007
+        ],
+        "Follow.shop_search@9014": [
+          9020
+        ],
+        "HrCore.check_duties@16737": [
+          16779,
+          16782
+        ],
+        "HrCore.hr_carry_views@16599": [
+          16612
+        ],
+        "HrCore.hr_hold_view@16411": [
+          16421
+        ],
+        "HrCore.hr_turn_args@16211": [
+          16221
+        ],
+        "HrCore.hr_turn_entry@16192": [
+          16205
+        ],
+        "HrCore.verify_lines@16798": [
+          16820
+        ],
+        "HrUpgrade.hr_cart_call@14771": [
+          14773
+        ],
+        "HrUpgrade.hr_whole_basket@14766": [
+          14767
+        ],
+        "HvPage.hv_page_fix@14110": [
+          14123
+        ],
+        "HvPage.hv_page_role@14093": [
+          14097
+        ],
+        "HwPairMode.hw_pair_check@12807": [
+          12825
+        ],
+        "HwSame.hw_changed_field@14024": [
+          14029
+        ],
+        "HxDeadPage.hx_list_mark@12954": [
+          12955
+        ],
+        "HxTwin.hx_twin_search@15100": [
+          15126
+        ],
+        "Interview.message_args@7201": [
+          7203
+        ],
+        "Loom.cart_moves@12242": [
+          12243
+        ],
+        "Loom.late_swap@12417": [
+          12434
+        ],
+        "Loom.recovery_spent@12517": [
+          12525
+        ],
+        "Loom.views_ahead@12207": [
+          12222
+        ],
+        "Request.read_request@2431": [
+          2439
+        ],
+        "Request.split_ends@2457": [
+          2460
+        ],
+        "Request.tool_text@2752": [
+          2756
+        ],
+        "SearchCaps.cap_ignored@4900": [
+          4901
+        ],
+        "SearchCaps.cap_keys@5048": [
+          5051
+        ],
+        "SearchCaps.cap_modes@5079": [
+          5080
+        ],
+        "SearchCaps.cap_template@5002": [
+          5003
+        ],
+        "SearchCaps.describe_cover@5174": [
+          5185
+        ],
+        "SearchCaps.probe_shelf@4969": [
+          4979,
+          4989
+        ],
+        "SearchCaps.reach_rows@5194": [
+          5196
+        ],
+        "SearchCaps.shelf_by_use@4943": [
+          4944
+        ],
+        "SearchCaps.unsaid_hold@5260": [
+          5262
+        ],
+        "SearchCaps.unsaid_numbers@5065": [
+          5066
+        ],
+        "SearchDepth.category_size@4279": [
+          4290
+        ],
+        "SearchDepth.page_top@4476": [
+          4477
+        ],
+        "SearchDepth.read_next_pages@4432": [
+          4437
+        ],
+        "SearchDepth.walk_below@4788": [
+          4822
+        ],
+        "SearchHunt.cut_args@5863": [
+          5864
+        ],
+        "SearchHunt.hunt_fits@6374": [
+          6400
+        ],
+        "SearchHunt.query_call@6142": [
+          6149
+        ],
+        "SearchHunt.query_limit@5841": [
+          5842
+        ],
+        "SearchHunt.read_through@6086": [
+          6094
+        ],
+        "SearchHunt.search_code_alone@5884": [
+          5887
+        ],
+        "SearchOpening.first_look@6517": [
+          6521
+        ],
+        "SearchOpening.first_moves@6561": [
+          6582
+        ],
+        "SearchOpening.open_by_plan@6903": [
+          6907
+        ],
+        "SearchOpening.page_number_args@6494": [
+          6495
+        ],
+        "SearchOpening.reread_first_page@6499": [
+          6503
+        ],
+        "SearchOpening.search_shortened@6543": [
+          6545
+        ],
+        "SearchOpening.widen@6803": [
+          6805
+        ],
+        "SearchQuery.search_template@6920": [
+          6922
+        ],
+        "SearchQuery.told_search@7033": [
+          7036,
+          7037
+        ],
+        "SearchQuery.value_search@7059": [
+          7083
+        ],
+        "SearchQuery.value_template@7016": [
+          7021,
+          7027
+        ],
+        "SearchStore.judge_store@3962": [
+          3987
+        ],
+        "SearchStore.page_reach@3913": [
+          3914
+        ],
+        "SearchStore.single_moves@4053": [
+          4059
+        ],
+        "SearchStore.words_ahead@4042": [
+          4046
+        ],
+        "_buy_args@1756": [
+          1757
+        ]
+      },
+      "write": {
+        "Runtime.read_tools@1853": [
+          1855
+        ]
+      }
+    },
+    "stale_order": {
+      "read": {
+        "Runtime.act@2125": [
+          2143
+        ]
+      },
+      "write": {
+        "CatalogNotes._state@3699": [
+          3703
+        ],
+        "Runtime.act@2125": [
+          2155,
+          2177
+        ]
+      }
+    },
+    "step_rows": {
+      "mutate": {
+        "Runtime.act@2125": [
+          2163
+        ]
+      },
+      "read": {
+        "CartGate.grants@9967": [
+          9986
+        ],
+        "CartGate.limited@9938": [
+          9949,
+          9961
+        ],
+        "Runtime.act@2125": [
+          2163
+        ],
+        "Runtime.record@2203": [
+          2208,
+          2210
+        ]
+      },
+      "write": {
+        "Runtime.start_counts@1857": [
+          1876
+        ]
+      }
+    },
+    "stop_key": {
+      "read": {
+        "Ending.quiet@12006": [
+          12016
+        ]
+      },
+      "write": {
+        "CartGate.message_evidence@10098": [
+          10116
+        ]
+      }
+    },
+    "uncertain_terms": {
+      "read": {
+        "CartLines.basket_ok@10618": [
+          10619
+        ]
+      },
+      "write": {
+        "CartGate._state@9814": [
+          9819
+        ],
+        "CartGate.amend@10019": [
+          10030,
+          10059,
+          10064
+        ]
+      }
+    },
+    "view": {
+      "read": {
+        "CartGate.simple_view@9932": [
+          9933
+        ],
+        "Loom.run@12489": [
+          12494
+        ],
+        "Request.brief_prompt@2391": [
+          2397,
+          2398
+        ],
+        "Runtime.__init__@1837": [
+          1840,
+          1842,
+          1843,
+          1844,
+          1848
+        ],
+        "Runtime.read_tools@1853": [
+          1854
+        ]
+      },
+      "write": {
+        "Runtime.__init__@1837": [
+          1839
+        ]
+      }
+    }
+  },
+  "methods": {
+    "act": {
+      "callers": {
+        "CartCheck.reread_offers@11389": [
+          11407
+        ],
+        "CartFill.carry_plan@11727": [
+          11735,
+          11760
+        ],
+        "CartLines.basket_ready@10693": [
+          10699
+        ],
+        "CartLines.run_count_calls@10360": [
+          10367
+        ],
+        "CartLines.set_cart@10322": [
+          10330
+        ],
+        "CatalogOpens.see@3525": [
+          3526
+        ],
+        "Ending.bare_finish@12038": [
+          12050
+        ],
+        "Ending.decline_now@12112": [
+          12122
+        ],
+        "Ending.finish@12056": [
+          12081
+        ],
+        "HrCore.carry_out@16545": [
+          16549
+        ],
+        "HrCore.check_duties@16737": [
+          16791
+        ],
+        "HrCore.hr_hold_view@16411": [
+          16422
+        ],
+        "HrNotice.hr_recheckout@15346": [
+          15399
+        ],
+        "HrNotice.hr_sold_swap@15257": [
+          15332
+        ],
+        "HrUpgrade.hr_cart_call@14771": [
+          14774
+        ],
+        "HrVeto.hr_veto@14678": [
+          14702
+        ],
+        "HvBestEffort.hv_effort_veto@14415": [
+          14443
+        ],
+        "HvRepick.hv_repick@14924": [
+          14986
+        ],
+        "HwPairMode.hw_pair_check@12807": [
+          12831
+        ],
+        "HxDeclineNote.hx_decline_note@15432": [
+          15477
+        ],
+        "Interview.send@7701": [
+          7710
+        ],
+        "Loom.late_swap@12417": [
+          12437
+        ],
+        "Loom.swap_checkout@12444": [
+          12451
+        ],
+        "SearchDepth.read_next_pages@4432": [
+          4440
+        ],
+        "SearchHunt.read_through@6086": [
+          6112
+        ],
+        "SearchStore.judge_store@3962": [
+          3994
+        ],
+        "super via HwLedger.act@12997": [
+          13006
+        ],
+        "super via HxDeadPage.act@12895": [
+          12903
+        ]
+      },
+      "definitions": [
+        "Runtime.act@2125",
+        "HxDeadPage.act@12895",
+        "HwLedger.act@12997"
+      ]
+    },
+    "amend": {
+      "callers": {
+        "CartGate.withdrawn@10085": [
+          10096
+        ]
+      },
+      "definitions": [
+        "CartGate.amend@10019"
+      ]
+    },
+    "basket_effect": {
+      "callers": {
+        "Runtime.act@2125": [
+          2178
+        ]
+      },
+      "definitions": [
+        "CartLines.basket_effect@10476"
+      ]
+    },
+    "basket_key": {
+      "callers": {
+        "CartGate.order_key@9835": [
+          9836
+        ],
+        "CartLines.basket_effect@10476": [
+          10504,
+          10588,
+          10608
+        ]
+      },
+      "definitions": [
+        "CartLines.basket_key@10472"
+      ]
+    },
+    "basket_ok": {
+      "callers": {
+        "CartGate.send_allowed@9862": [
+          9866
+        ],
+        "CartLines.basket_ready@10693": [
+          10694,
+          10707
+        ],
+        "HrCore.check_duties@16737": [
+          16747
+        ],
+        "Loom.recovery_spent@12517": [
+          12525
+        ],
+        "Runtime.act@2125": [
+          2143
+        ]
+      },
+      "definitions": [
+        "CartLines.basket_ok@10618"
+      ]
+    },
+    "choice_due": {
+      "callers": {
+        "Interview.choice_ready@7392": [
+          7393
+        ],
+        "Interview.next_ask@7471": [
+          7472
+        ],
+        "Loom.turns@12557": [
+          12562
+        ]
+      },
+      "definitions": [
+        "Interview.choice_due@7384"
+      ]
+    },
+    "choice_fields": {
+      "callers": {
+        "CartGate.due@10134": [
+          10139
+        ],
+        "Interview.choice_due@7384": [
+          7386
+        ]
+      },
+      "definitions": [
+        "Interview.choice_fields@7365"
+      ]
+    },
+    "choice_ready": {
+      "callers": {
+        "HrCore.gate@16722": [
+          16725
+        ],
+        "Interview.ask_next@7512": [
+          7515
+        ],
+        "Interview.fit_ask@7499": [
+          7505
+        ],
+        "Interview.quiet_reply@7776": [
+          7777
+        ],
+        "Loom.turns@12557": [
+          12560
+        ],
+        "Runtime.act@2125": [
+          2143,
+          2147
+        ]
+      },
+      "definitions": [
+        "Interview.choice_ready@7392"
+      ]
+    },
+    "direct_order": {
+      "callers": {
+        "CartGate.limited@9938": [
+          9949
+        ],
+        "CartGate.message_evidence@10098": [
+          10115
+        ]
+      },
+      "definitions": [
+        "CartGate.direct_order@9915"
+      ]
+    },
+    "direct_result": {
+      "callers": {
+        "Runtime.act@2125": [
+          2168,
+          2171
+        ]
+      },
+      "definitions": [
+        "CartGate.direct_result@9935"
+      ]
+    },
+    "due": {
+      "callers": {
+        "CartGate.gate_due@10151": [
+          10152
+        ],
+        "CartGate.send_allowed@9862": [
+          9868,
+          9875
+        ],
+        "HrCore.check_duties@16737": [
+          16738
+        ],
+        "HrCore.gate@16722": [
+          16729
+        ],
+        "HrCore.verify_lines@16798": [
+          16800
+        ],
+        "Loom.recovery_spent@12517": [
+          12522
+        ],
+        "Runtime.funds_due@1977": [
+          1987
+        ],
+        "Runtime.remaining_sends@1903": [
+          1905
+        ],
+        "Runtime.tail@1924": [
+          1926
+        ]
+      },
+      "definitions": [
+        "CartGate.due@10134"
+      ]
+    },
+    "gate_due": {
+      "callers": {
+        "HrCore.check_duties@16737": [
+          16747,
+          16776,
+          16795
+        ],
+        "HrCore.gate@16722": [
+          16725,
+          16727
+        ],
+        "Runtime.act@2125": [
+          2134,
+          2143,
+          2145
+        ],
+        "Runtime.funds_due@1977": [
+          1985
+        ]
+      },
+      "definitions": [
+        "CartGate.gate_due@10151"
+      ]
+    },
+    "grants": {
+      "callers": {
+        "CartGate.message_evidence@10098": [
+          10127
+        ]
+      },
+      "definitions": [
+        "CartGate.grants@9967"
+      ]
+    },
+    "is_buy": {
+      "callers": {
+        "HrCore.hr_carry_books@16641": [
+          16651
+        ],
+        "HrCore.hr_carry_notes@16673": [
+          16682,
+          16684,
+          16686
+        ],
+        "HrCore.hr_turn_finish@16322": [
+          16328,
+          16354,
+          16359
+        ],
+        "HrCore.hr_turn_targets@16248": [
+          16259
+        ],
+        "HrNotice.carry_out@15222": [
+          15224
+        ],
+        "Runtime.act@2125": [
+          2140
+        ]
+      },
+      "definitions": [
+        "Ending.is_buy@11994"
+      ]
+    },
+    "is_refuse": {
+      "callers": {
+        "HrCore.hr_turn_finish@16322": [
+          16324,
+          16336,
+          16342,
+          16349
+        ],
+        "HrCore.hr_turn_late_decline@16366": [
+          16367
+        ],
+        "HrCore.hr_turn_targets@16248": [
+          16259
+        ],
+        "HxDeclineNote.carry_out@15416": [
+          15419
+        ],
+        "Runtime.act@2125": [
+          2140
+        ]
+      },
+      "definitions": [
+        "Ending.is_refuse@12000"
+      ]
+    },
+    "limited": {
+      "callers": {
+        "CartGate.message_evidence@10098": [
+          10127
+        ]
+      },
+      "definitions": [
+        "CartGate.limited@9938"
+      ]
+    },
+    "message_evidence": {
+      "callers": {
+        "Runtime.act@2125": [
+          2168
+        ]
+      },
+      "definitions": [
+        "CartGate.message_evidence@10098"
+      ]
+    },
+    "order_key": {
+      "callers": {
+        "CartGate.approved_note@10192": [
+          10193
+        ],
+        "CartGate.due@10134": [
+          10137
+        ],
+        "CartGate.evidence_line@9841": [
+          9843
+        ],
+        "CartGate.message_evidence@10098": [
+          10116,
+          10121
+        ],
+        "CartGate.send_allowed@9862": [
+          9869
+        ],
+        "CartGate.stopped@9838": [
+          9839
+        ],
+        "CartGate.tell_total@10168": [
+          10172,
+          10181
+        ],
+        "CartGate.withdrawn@10085": [
+          10094
+        ],
+        "Ending.plain_decline@12021": [
+          12026
+        ],
+        "Ending.quiet@12006": [
+          12016
+        ],
+        "HrCore.check_duties@16737": [
+          16758,
+          16772
+        ],
+        "HrCore.verify_lines@16798": [
+          16799
+        ],
+        "Runtime.remaining_sends@1903": [
+          1909,
+          1913
+        ]
+      },
+      "definitions": [
+        "CartGate.order_key@9835"
+      ]
+    },
+    "order_question": {
+      "callers": {
+        "CartGate.message_evidence@10098": [
+          10111,
+          10126
+        ],
+        "CartGate.send_allowed@9862": [
+          9865
+        ]
+      },
+      "definitions": [
+        "CartGate.order_question@9879"
+      ]
+    },
+    "quiet": {
+      "callers": {
+        "Ending.can_refuse@12030": [
+          12035
+        ],
+        "Ending.decline_now@12112": [
+          12115
+        ],
+        "HrCore.hr_turn_finish@16322": [
+          16325,
+          16353
+        ]
+      },
+      "definitions": [
+        "Ending.quiet@12006"
+      ]
+    },
+    "quote_matches": {
+      "callers": {
+        "CartGate.grants@9967": [
+          9968,
+          9986,
+          10006,
+          10010
+        ],
+        "CartGate.message_evidence@10098": [
+          10115,
+          10124
+        ],
+        "CartGate.send_allowed@9862": [
+          9866,
+          9876
+        ]
+      },
+      "definitions": [
+        "CartGate.quote_matches@9900"
+      ]
+    },
+    "simple_view": {
+      "callers": {
+        "CartGate.limited@9938": [
+          9960
+        ]
+      },
+      "definitions": [
+        "CartGate.simple_view@9932"
+      ]
+    },
+    "stopped": {
+      "callers": {
+        "CartGate.forbids_message@9855": [
+          9858
+        ],
+        "CartGate.limited@9938": [
+          9949
+        ],
+        "Ending.plain_decline@12021": [
+          12026
+        ],
+        "HrCore.check_duties@16737": [
+          16747,
+          16795
+        ],
+        "HrCore.gate@16722": [
+          16725
+        ],
+        "Runtime.act@2125": [
+          2143
+        ]
+      },
+      "definitions": [
+        "CartGate.stopped@9838"
+      ]
+    },
+    "unit_question": {
+      "callers": {
+        "CartGate.grants@9967": [
+          9984
+        ],
+        "CartGate.message_evidence@10098": [
+          10115
+        ]
+      },
+      "definitions": [
+        "CartGate.unit_question@9929"
+      ]
+    },
+    "withdrawn": {
+      "callers": {
+        "CartGate.message_evidence@10098": [
+          10118
+        ]
+      },
+      "definitions": [
+        "CartGate.withdrawn@10085"
+      ]
+    }
+  },
+  "sha256": "dc71256ad515b72b6272ce338015d160f4d375ec5952a1a5634b27d6334d7b7c"
+}
