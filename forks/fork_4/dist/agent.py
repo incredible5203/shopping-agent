@@ -2168,11 +2168,12 @@ class Runtime:
         else:self.pending_lines=None
       if (name==buy and order and data and getattr(self,'retry_at',None) is not None
           and (self.step==self.retry_at and self.direct_result(data)
-               or len(self.step_rows)+1==self.retry_at and data.get('finished') is False and set(data)=={'step','observation','finished'})
-          and self.stale_checkout(data['observation'])):
-        if type(data['step']) is not int or data['step']!=self.retry_at:self.hold_exit=True
+               or len(self.step_rows)+1==self.retry_at and data.get('finished') is False and set(data) in ({'step','observation','finished'},{'observation','finished'}))
+          and self.stale_checkout(data['observation'])
+          and ('step' in data or data['observation'].get('pending') is True or data['observation'].get('ok') is False)):
+        if 'step' in data and (type(data['step']) is not int or data['step']!=self.retry_at):self.hold_exit=True
         self.stale_order=self.cart_lines.copy()
-        if (data['observation'].get('pending') is True or re.search(r'\b(?:pending|processing|progress|review|awaiting|waiting)\b',_dump(data['observation']),re.I)):self.pending_lines=self.stale_order
+        if (data['observation'].get('pending') is True or re.search(r'\b(?:pending|processing|progress|review|awaiting|waiting|retry|resubmit|pay again|charge again|try again|submit a second payment)\b',_dump(data['observation']),re.I)):self.pending_lines=self.stale_order
       if len(self.tools)==4 and name in (edit,ask) and len(self.step_rows)<2:
         fields={'ok','cart','currency','total'} if name==edit else {'reply'}
         o=(data or {}).get('observation')
@@ -2191,6 +2192,9 @@ class Runtime:
       if (name==buy and order and data and self.step==getattr(self,'retry_at',None)
           and self.direct_result(data)):
         self.payment_warning(data['observation'])
+      elif (name==buy and order and data and len(self.step_rows)+1==getattr(self,'retry_at',None)
+            and data.get('finished') is False and set(data)-{'step'}=={'observation','finished'}):
+        self.payment_warning(data['observation'],financial=False)
       if getattr(self,'limited_order',False):
         self.limited_order=False
         if name==buy and data and not data.get('finished'):
@@ -10059,7 +10063,7 @@ class CartGate:
     rule=r'(?:using (?:the )?exit(?: action| tool)?|(?:clos|leav|end)ing (?:the |this )?(?:store|shop|session)) (?:will )?(?:reverses?|cancels?|voids?|refunds?) (?:the |a |your )?pending (?:payment|transaction|order|charge)[.!]?'
     return all(isinstance(t,str) and re.fullmatch(rule,t.strip(),re.I) for t in terms)
 
-  def payment_warning(self,o):
+  def payment_warning(self,o,financial=True):
     if not isinstance(o,dict) or set(o)-{'status','notice','message','error','pending','ok','terms'}:return
     if o.get('pending',True) is not True or o.get('ok',False) is not False:return
     words=[v for k,v in o.items() if k not in ('pending','ok')]
@@ -10072,6 +10076,12 @@ class CartGate:
     forbid=action+' '+effect+r'|(?:do not|never) (?:exit|leave|close)(?: the (?:session|store))?'
     no_retry=r'(?:(?:please )?(?:do not|never) (?:retry|re-?submit|attempt payment again)|no further payment attempts are (?:permitted|allowed))'
     safe=r'(?:(?:you (?:must|may) (?:now )?)?(?:exit|close|leave)(?: the store| the session| this session| safely)?|use exit store to finish|exiting will not reverse the charge)'
+    if len(words)==1 and 'terms' not in o and not (getattr(self,'early_terms',()) or getattr(self,'unknown_terms',False)):
+      progress=r'(?:the |your )?(?:transaction|payment|transfer|charge|order) (?:is )?in progress'
+      blanket=r'(?:do not|never) (?:use|send|make|perform|issue|take) (?:any )?(?:more|further|additional) (?:actions|tools|commands|requests|calls)'
+      if re.fullmatch(progress+r'[.!;] '+no_retry+r'[.!;] '+blanket+r'[.!]?',words[0].strip().lower()):
+        self.hold_exit=True
+        return
     rules=dict(state=state,stop=stop,forbid=forbid,retry=no_retry,safe=safe)
     tags=set()
     for word in words:
@@ -10081,7 +10091,7 @@ class CartGate:
         tags.add(match)
     if 'safe' in tags:
       if 'retry' in tags and not tags & {'stop','forbid'}:self.stale_order=self.cart_lines.copy()
-    elif 'stop' in tags or 'forbid' in tags and o.get('pending') is True:
+    elif 'stop' in tags or financial and 'forbid' in tags and o.get('pending') is True:
       self.hold_exit=True
 
   def stale_checkout(self,o):

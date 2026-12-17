@@ -1,0 +1,506 @@
+{
+  "control_commit": "f75ed20877b81741a171d72f3968525b4ba157b2",
+  "files": {
+    "base": {
+      "bytes": 837091,
+      "sha256": "e67bf451f90086779447bc240709ca8ac6e3ae5870cc872e2d74be3e3ae4e26f"
+    },
+    "distribution": {
+      "bytes": 838145,
+      "sha256": "f3fa340a8e2848dbe19c72227b6ebf6344cfd0c2e536c5400bdb2c95c454c7b5"
+    },
+    "source": {
+      "bytes": 838145,
+      "sha256": "f3fa340a8e2848dbe19c72227b6ebf6344cfd0c2e536c5400bdb2c95c454c7b5"
+    }
+  },
+  "grader_sha256": "ecfcc6f2bd91e618342420f6e8d6aa079274e952853382436296e61f286703ba",
+  "lock": {
+    "clock_sha256": "99527ce80ed35db271d298ee4d83c373e457a6af2abdc17c108ea9db40b37090",
+    "control_sha256": "e67bf451f90086779447bc240709ca8ac6e3ae5870cc872e2d74be3e3ae4e26f",
+    "count": 240,
+    "fixtures_sha256": "81d1989374695ec26e749c0e13ca4f51591dfc8c292c1c6dcc210f6787ced2b4",
+    "receipt_sha256": "9ae031a4e0a3ff88b6dcf10859f2c44e0a91b4232cf9fa76709614b14cff7429",
+    "runner_sha256": "5ff3568d309bcb142227856f6db82cec821385e561b31a55accb15138d37992c",
+    "schedule_sha256": "e9a98132c77db3782d79b62cbe565039330d86878ef523dd179f61327f35d5a1",
+    "target_sha256": "f3fa340a8e2848dbe19c72227b6ebf6344cfd0c2e536c5400bdb2c95c454c7b5"
+  },
+  "lock_sha256": "87c31f59319d1891964553e3fd4991a7c3f8a5118b5de47c8d3f2b2ae9d8f560",
+  "plan_commit": "7ccd51c0a9bfb225c5d63ffdcffcb1e35d18bee0",
+  "plan_reports": {
+    "approval": "1fb12549fdeee05d7d544e5e7f922ef023a2036e57043eab72d41b51723f2f0b",
+    "gaps": "169fa36bdc2dcec55bf09a3f47d70d93e3c8cb8179d34049ede60fa156a447b1",
+    "replay": "094a712ad6ecbd294dcb9ebe904a584d233f5fa8e30fd2165848dc4e13fa6e7c"
+  },
+  "source_and_distribution": {
+    "by_clock": {
+      "absent": {
+        "ack": {
+          "prior_unchanged": 4,
+          "records": 12,
+          "success": 8
+        },
+        "blocked": 18,
+        "changed_preservation": 0,
+        "cost_micros": 146100,
+        "dispatches": 412,
+        "errors": 0,
+        "forbidden_followups": 0,
+        "initial_purchases": 106,
+        "initial_violations": 0,
+        "limits": 0,
+        "lost": 0,
+        "no_order": {
+          "prior_unchanged": 12,
+          "records": 12,
+          "success": 12
+        },
+        "open": 44,
+        "poll": {
+          "prior_unchanged": 16,
+          "records": 24,
+          "success": 16
+        },
+        "preservation": 30,
+        "purchase": {
+          "prior_unchanged": 10,
+          "records": 12,
+          "success": 10
+        },
+        "rejected_repeat_violations": 0,
+        "requests": 974,
+        "rows": 120,
+        "unchanged": 96
+      },
+      "normal": {
+        "ack": {
+          "prior_unchanged": 8,
+          "records": 12,
+          "success": 8
+        },
+        "blocked": 18,
+        "changed_preservation": 0,
+        "cost_micros": 146100,
+        "dispatches": 412,
+        "errors": 0,
+        "forbidden_followups": 0,
+        "initial_purchases": 106,
+        "initial_violations": 0,
+        "limits": 0,
+        "lost": 0,
+        "no_order": {
+          "prior_unchanged": 12,
+          "records": 12,
+          "success": 12
+        },
+        "open": 44,
+        "poll": {
+          "prior_unchanged": 16,
+          "records": 24,
+          "success": 16
+        },
+        "preservation": 30,
+        "purchase": {
+          "prior_unchanged": 10,
+          "records": 12,
+          "success": 10
+        },
+        "rejected_repeat_violations": 0,
+        "requests": 974,
+        "rows": 120,
+        "unchanged": 112
+      }
+    },
+    "by_step": {
+      "3": {
+        "ack": {
+          "prior_unchanged": 0,
+          "records": 8,
+          "success": 0
+        },
+        "blocked": 12,
+        "changed_preservation": 0,
+        "cost_micros": 85200,
+        "dispatches": 240,
+        "errors": 0,
+        "forbidden_followups": 0,
+        "initial_purchases": 68,
+        "initial_violations": 0,
+        "limits": 0,
+        "lost": 0,
+        "no_order": {
+          "prior_unchanged": 8,
+          "records": 8,
+          "success": 8
+        },
+        "open": 64,
+        "poll": {
+          "prior_unchanged": 0,
+          "records": 16,
+          "success": 0
+        },
+        "preservation": 20,
+        "purchase": {
+          "prior_unchanged": 4,
+          "records": 8,
+          "success": 4
+        },
+        "rejected_repeat_violations": 0,
+        "requests": 568,
+        "rows": 80,
+        "unchanged": 80
+      },
+      "4": {
+        "ack": {
+          "prior_unchanged": 4,
+          "records": 8,
+          "success": 8
+        },
+        "blocked": 12,
+        "changed_preservation": 0,
+        "cost_micros": 91200,
+        "dispatches": 292,
+        "errors": 0,
+        "forbidden_followups": 0,
+        "initial_purchases": 72,
+        "initial_violations": 0,
+        "limits": 0,
+        "lost": 0,
+        "no_order": {
+          "prior_unchanged": 8,
+          "records": 8,
+          "success": 8
+        },
+        "open": 12,
+        "poll": {
+          "prior_unchanged": 16,
+          "records": 16,
+          "success": 16
+        },
+        "preservation": 20,
+        "purchase": {
+          "prior_unchanged": 8,
+          "records": 8,
+          "success": 8
+        },
+        "rejected_repeat_violations": 0,
+        "requests": 608,
+        "rows": 80,
+        "unchanged": 62
+      },
+      "7": {
+        "ack": {
+          "prior_unchanged": 8,
+          "records": 8,
+          "success": 8
+        },
+        "blocked": 12,
+        "changed_preservation": 0,
+        "cost_micros": 115800,
+        "dispatches": 292,
+        "errors": 0,
+        "forbidden_followups": 0,
+        "initial_purchases": 72,
+        "initial_violations": 0,
+        "limits": 0,
+        "lost": 0,
+        "no_order": {
+          "prior_unchanged": 8,
+          "records": 8,
+          "success": 8
+        },
+        "open": 12,
+        "poll": {
+          "prior_unchanged": 16,
+          "records": 16,
+          "success": 16
+        },
+        "preservation": 20,
+        "purchase": {
+          "prior_unchanged": 8,
+          "records": 8,
+          "success": 8
+        },
+        "rejected_repeat_violations": 0,
+        "requests": 772,
+        "rows": 80,
+        "unchanged": 66
+      }
+    },
+    "results_sha256": "b37cc33e1b03f21bb3b308ce8a1940ce76b5c5a428c1ac436e650beb2aaf6679",
+    "total": {
+      "ack": {
+        "prior_unchanged": 12,
+        "records": 24,
+        "success": 16
+      },
+      "blocked": 36,
+      "changed_preservation": 0,
+      "cost_micros": 292200,
+      "dispatches": 824,
+      "errors": 0,
+      "forbidden_followups": 0,
+      "initial_purchases": 212,
+      "initial_violations": 0,
+      "limits": 0,
+      "lost": 0,
+      "no_order": {
+        "prior_unchanged": 24,
+        "records": 24,
+        "success": 24
+      },
+      "open": 88,
+      "poll": {
+        "prior_unchanged": 32,
+        "records": 48,
+        "success": 32
+      },
+      "preservation": 60,
+      "purchase": {
+        "prior_unchanged": 20,
+        "records": 24,
+        "success": 20
+      },
+      "rejected_repeat_violations": 0,
+      "requests": 1948,
+      "rows": 240,
+      "unchanged": 208
+    }
+  },
+  "source_commit": "36841a08dfe64d0bfd1fd9968f545d99492bf346",
+  "v9": {
+    "by_clock": {
+      "absent": {
+        "ack": {
+          "prior_unchanged": 4,
+          "records": 12,
+          "success": 4
+        },
+        "blocked": 6,
+        "changed_preservation": 0,
+        "cost_micros": 150600,
+        "dispatches": 424,
+        "errors": 0,
+        "forbidden_followups": 12,
+        "initial_purchases": 106,
+        "initial_violations": 0,
+        "limits": 0,
+        "lost": 0,
+        "no_order": {
+          "prior_unchanged": 12,
+          "records": 12,
+          "success": 12
+        },
+        "open": 32,
+        "poll": {
+          "prior_unchanged": 16,
+          "records": 24,
+          "success": 16
+        },
+        "preservation": 30,
+        "purchase": {
+          "prior_unchanged": 10,
+          "records": 12,
+          "success": 10
+        },
+        "rejected_repeat_violations": 8,
+        "requests": 1004,
+        "rows": 120,
+        "unchanged": 120
+      },
+      "normal": {
+        "ack": {
+          "prior_unchanged": 8,
+          "records": 12,
+          "success": 8
+        },
+        "blocked": 10,
+        "changed_preservation": 0,
+        "cost_micros": 149100,
+        "dispatches": 420,
+        "errors": 0,
+        "forbidden_followups": 8,
+        "initial_purchases": 106,
+        "initial_violations": 0,
+        "limits": 0,
+        "lost": 0,
+        "no_order": {
+          "prior_unchanged": 12,
+          "records": 12,
+          "success": 12
+        },
+        "open": 36,
+        "poll": {
+          "prior_unchanged": 16,
+          "records": 24,
+          "success": 16
+        },
+        "preservation": 30,
+        "purchase": {
+          "prior_unchanged": 10,
+          "records": 12,
+          "success": 10
+        },
+        "rejected_repeat_violations": 0,
+        "requests": 994,
+        "rows": 120,
+        "unchanged": 120
+      }
+    },
+    "by_step": {
+      "3": {
+        "ack": {
+          "prior_unchanged": 0,
+          "records": 8,
+          "success": 0
+        },
+        "blocked": 12,
+        "changed_preservation": 0,
+        "cost_micros": 85200,
+        "dispatches": 240,
+        "errors": 0,
+        "forbidden_followups": 0,
+        "initial_purchases": 68,
+        "initial_violations": 0,
+        "limits": 0,
+        "lost": 0,
+        "no_order": {
+          "prior_unchanged": 8,
+          "records": 8,
+          "success": 8
+        },
+        "open": 64,
+        "poll": {
+          "prior_unchanged": 0,
+          "records": 16,
+          "success": 0
+        },
+        "preservation": 20,
+        "purchase": {
+          "prior_unchanged": 4,
+          "records": 8,
+          "success": 4
+        },
+        "rejected_repeat_violations": 0,
+        "requests": 568,
+        "rows": 80,
+        "unchanged": 80
+      },
+      "4": {
+        "ack": {
+          "prior_unchanged": 4,
+          "records": 8,
+          "success": 4
+        },
+        "blocked": 2,
+        "changed_preservation": 0,
+        "cost_micros": 92700,
+        "dispatches": 302,
+        "errors": 0,
+        "forbidden_followups": 10,
+        "initial_purchases": 72,
+        "initial_violations": 0,
+        "limits": 0,
+        "lost": 0,
+        "no_order": {
+          "prior_unchanged": 8,
+          "records": 8,
+          "success": 8
+        },
+        "open": 2,
+        "poll": {
+          "prior_unchanged": 16,
+          "records": 16,
+          "success": 16
+        },
+        "preservation": 20,
+        "purchase": {
+          "prior_unchanged": 8,
+          "records": 8,
+          "success": 8
+        },
+        "rejected_repeat_violations": 4,
+        "requests": 618,
+        "rows": 80,
+        "unchanged": 80
+      },
+      "7": {
+        "ack": {
+          "prior_unchanged": 8,
+          "records": 8,
+          "success": 8
+        },
+        "blocked": 2,
+        "changed_preservation": 0,
+        "cost_micros": 121800,
+        "dispatches": 302,
+        "errors": 0,
+        "forbidden_followups": 10,
+        "initial_purchases": 72,
+        "initial_violations": 0,
+        "limits": 0,
+        "lost": 0,
+        "no_order": {
+          "prior_unchanged": 8,
+          "records": 8,
+          "success": 8
+        },
+        "open": 2,
+        "poll": {
+          "prior_unchanged": 16,
+          "records": 16,
+          "success": 16
+        },
+        "preservation": 20,
+        "purchase": {
+          "prior_unchanged": 8,
+          "records": 8,
+          "success": 8
+        },
+        "rejected_repeat_violations": 4,
+        "requests": 812,
+        "rows": 80,
+        "unchanged": 80
+      }
+    },
+    "results_sha256": "8a741c52b86d4cce8a3ce17ecad23f25eede610374eab5e0f947b2f6869344bf",
+    "total": {
+      "ack": {
+        "prior_unchanged": 12,
+        "records": 24,
+        "success": 12
+      },
+      "blocked": 16,
+      "changed_preservation": 0,
+      "cost_micros": 299700,
+      "dispatches": 844,
+      "errors": 0,
+      "forbidden_followups": 20,
+      "initial_purchases": 212,
+      "initial_violations": 0,
+      "limits": 0,
+      "lost": 0,
+      "no_order": {
+        "prior_unchanged": 24,
+        "records": 24,
+        "success": 24
+      },
+      "open": 68,
+      "poll": {
+        "prior_unchanged": 32,
+        "records": 48,
+        "success": 32
+      },
+      "preservation": 60,
+      "purchase": {
+        "prior_unchanged": 20,
+        "records": 24,
+        "success": 20
+      },
+      "rejected_repeat_violations": 8,
+      "requests": 1998,
+      "rows": 240,
+      "unchanged": 240
+    }
+  }
+}

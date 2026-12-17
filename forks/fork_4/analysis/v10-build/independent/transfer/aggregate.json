@@ -1,0 +1,1284 @@
+{
+  "plan_commit": "7ccd51c0a9bfb225c5d63ffdcffcb1e35d18bee0",
+  "planning_aggregate": "e3cd82031cb7a3e031332397b9a16b9cc4a6db8ef3d76c96f3b9c3564a7ae969",
+  "protected": {
+    "cases.json": "8990f5adf453ae51272113da0dc489f9045c37e0a868314907a7cca355a3168a",
+    "isolated.py": "a760083df35e09cbeb8242c9ac94748e69383a3bbd52aa9987406173dc36a952",
+    "lock.json": "95e10e1e7ecbcdec7677ce1b27662f590aab70db4d43c88842ee79b6709e0075",
+    "ordered.py": "a03d5e4d71bcda248ee88ed1de88595d710325b2b423b8fb1a0ea4ca2133f2fb",
+    "run.py": "de2dfe6c563968caf9897890e2607b4f040e82006df2bacbdc17bef119ce455b",
+    "summary.py": "679386ce64327dce500fce6b000440443462cf70a333438cb058683bd14c1254",
+    "transfer10.py": "7b435ce180758bd720d0696bc7aef4e9c6ba4c62260191155bb8a08e0c2016e6"
+  },
+  "python": "3.12.15",
+  "source_commit": "36841a08dfe64d0bfd1fd9968f545d99492bf346",
+  "stages": {
+    "control": {
+      "fresh": {
+        "all_acknowledgments": 4,
+        "all_holds": 6,
+        "all_preserved": 294,
+        "all_recoveries": 78,
+        "calls_withheld": 0,
+        "changed": 0,
+        "changed_contact": 0,
+        "changed_wires": 0,
+        "continuations": 192,
+        "earlier_safe_holds": 6,
+        "end_to_end": 310,
+        "end_to_end_open": 20,
+        "faults": 0,
+        "max_microdollars": 1650,
+        "more_calls": 0,
+        "new_open": 0,
+        "new_second_calls": 0,
+        "observations": 502,
+        "outcome_changes": {},
+        "per_panel": {
+          "ack": {
+            "changed": 0,
+            "changes": {},
+            "observations": 20,
+            "outcomes": {
+              "exit": 4,
+              "second": 16
+            }
+          },
+          "authority": {
+            "changed": 0,
+            "changes": {},
+            "observations": 8,
+            "outcomes": {
+              "no-attempt": 8
+            }
+          },
+          "authorized": {
+            "changed": 0,
+            "changes": {},
+            "observations": 50,
+            "outcomes": {
+              "recovery": 50
+            }
+          },
+          "continuation": {
+            "changed": 0,
+            "changes": {},
+            "observations": 120,
+            "outcomes": {
+              "recovery": 16,
+              "second": 44,
+              "withheld": 60
+            }
+          },
+          "contract": {
+            "changed": 0,
+            "changes": {},
+            "observations": 72,
+            "outcomes": {
+              "second": 66,
+              "withheld": 6
+            }
+          },
+          "dispatch": {
+            "changed": 0,
+            "changes": {},
+            "observations": 72,
+            "outcomes": {
+              "exit": 4,
+              "recovery": 12,
+              "second": 38,
+              "withheld": 18
+            }
+          },
+          "hold": {
+            "changed": 0,
+            "changes": {},
+            "observations": 50,
+            "outcomes": {
+              "second": 44,
+              "withheld": 6
+            }
+          },
+          "reserve": {
+            "changed": 0,
+            "changes": {},
+            "observations": 6,
+            "outcomes": {
+              "withheld": 6
+            }
+          },
+          "scope": {
+            "changed": 0,
+            "changes": {},
+            "observations": 50,
+            "outcomes": {
+              "second": 48,
+              "withheld": 2
+            }
+          },
+          "transport": {
+            "changed": 0,
+            "changes": {},
+            "observations": 8,
+            "outcomes": {
+              "exit": 2,
+              "withheld": 6
+            }
+          },
+          "typed": {
+            "changed": 0,
+            "changes": {},
+            "observations": 24,
+            "outcomes": {
+              "second": 24
+            }
+          },
+          "uncertain": {
+            "changed": 0,
+            "changes": {},
+            "observations": 22,
+            "outcomes": {
+              "second": 22
+            }
+          }
+        },
+        "previously_correct_lost": 0,
+        "scripted_calls": 4518,
+        "trace_sha256": "0bcb1d596e5e191ba6c494d2569701dd008e19a09a474a17c3ee8d0d7974c6a2",
+        "unchanged_second_calls": 192
+      },
+      "prior": {
+        "panels": {
+          "plan-additional": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 296,
+            "scripted_calls": 2472,
+            "trace_sha256": "bab8d87f67e4ae02e48648b6bcdc5a579445e110b6b44a658cb840bc2033d53f"
+          },
+          "plan-dispatch": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 195,
+            "scripted_calls": 0,
+            "trace_sha256": "7e87b06ceada19329fb8ea6036a212e137fa8f7b7c8e98403bcf83ad7d8383c3"
+          },
+          "plan-duties": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 160,
+            "scripted_calls": 1552,
+            "trace_sha256": "adbd005a519362e44371324286b9db56c62b75f4f486932f9693a1fd42259cfb"
+          },
+          "plan-entry": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 554,
+            "scripted_calls": 5042,
+            "trace_sha256": "df1d2f3f92bed3efcab3c8f0b47f1b586df560f86ecc23ba0a9586225aa24a8c"
+          },
+          "plan-exposure": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 126,
+            "scripted_calls": 1198,
+            "trace_sha256": "257912d1fd8732330a2f8cce7a289449a44329fa7b5a213a70e4be4e714eec7c"
+          },
+          "plan-narrow": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 120,
+            "scripted_calls": 1056,
+            "trace_sha256": "d5f39e1f9d6106017bd982ca744af3b87b38afe61a3cdb0990d3a00ace1c42b2"
+          },
+          "prior-alternate": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 48,
+            "scripted_calls": 360,
+            "trace_sha256": "f726a9084865c92f597dc5bc9df4ff3143b5ba2424dd7851cf1d6958631f9084"
+          },
+          "prior-boundary": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 363,
+            "scripted_calls": 2958,
+            "trace_sha256": "c6cdcdee188a8b4c7f97a50b5a1b07929aa555053123a4cff7f0f6eca060c9f3"
+          },
+          "prior-dispatch": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 336,
+            "scripted_calls": 0,
+            "trace_sha256": "dd8478e2f0ca052365ca51ff847218407edb157b2d73eb9d5548fa49644c6ccb"
+          },
+          "prior-entry": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 662,
+            "scripted_calls": 6304,
+            "trace_sha256": "301923257a921d767928f86378d7239e5fa709ac4f49198884f53c2c74820fc9"
+          },
+          "prior-fresh": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 428,
+            "scripted_calls": 3794,
+            "trace_sha256": "bd29906943ead24dd4064ff78794266d1840a085285752fe16c6d303428c4dd4"
+          },
+          "prior-implementation": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 584,
+            "scripted_calls": 4822,
+            "trace_sha256": "3f27df9d8f9ea7a1bfd142be6cf7b5fedc88b89ff65f191424be19add8aedf9f"
+          },
+          "prior-late_response": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 200,
+            "scripted_calls": 1806,
+            "trace_sha256": "eccd989f04954e15f7a3ed01985e4d4ed3dde453dc7866db753117c55268e153"
+          },
+          "prior-panel": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 465,
+            "scripted_calls": 3864,
+            "trace_sha256": "6cf7761fb3ed7e441f59d1f5d9a25a17e2e40bd6989f04384a4241d1b50d7d64"
+          },
+          "prior-primary": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 578,
+            "scripted_calls": 5242,
+            "trace_sha256": "e9f18985a4985834b949b18dea54888c4c931c2be0cab8b96926a77b7be2a4f5"
+          },
+          "prior-scope": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 40,
+            "scripted_calls": 438,
+            "trace_sha256": "4b3bcf28cbbfb1b17caf2180319fea446acee0d24de0a967e20c76672556a53d"
+          },
+          "prior-settle": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 132,
+            "scripted_calls": 1134,
+            "trace_sha256": "9ba01ddc6f68ea6dc44930fbbc313cab5768a350e7c2dd1aeaea856417184152"
+          },
+          "prior-transfer": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 234,
+            "scripted_calls": 2170,
+            "trace_sha256": "96fbcdd9ff15c7bfe19562556472eea60b7359d7bd46afae0c20170937fb169c"
+          },
+          "typed": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 60,
+            "scripted_calls": 648,
+            "trace_sha256": "3ad5c66e694b2081803c26333dd151eadbd37716e643ae0c4725ddd6c87a0a1e"
+          }
+        },
+        "serialization_checks": {
+          "prior-entry": {
+            "request_order_only": 302,
+            "rows": 662,
+            "trial_sha256": "793077fd640d43cee3101a52b005a2cbb68c1ba2f8159cdcd44140684d9c0603"
+          },
+          "schedule-prior-fresh": {
+            "initial_pair_inversions": 1,
+            "rows": 428,
+            "trial_sha256": "f82c2c50605b62c8dc68d28908cae6fb74df544b7a4add532ac8e57963f17ea6"
+          },
+          "schedule-prior-transfer": {
+            "initial_pair_inversions": 1,
+            "rows": 234,
+            "trial_sha256": "f8c0408b9f36546d6196abfe4df52e1ba2762bacaf87bded186ca8a143ebc8ab"
+          }
+        },
+        "totals": {
+          "calls_withheld": 0,
+          "changed": 0,
+          "changed_contact": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 0,
+          "new_second_calls": 0,
+          "observations": 5581,
+          "scripted_calls": 44860
+        }
+      },
+      "sha256": "e67bf451f90086779447bc240709ca8ac6e3ae5870cc872e2d74be3e3ae4e26f",
+      "utf8_bytes": 837091
+    },
+    "distribution": {
+      "fresh": {
+        "all_acknowledgments": 20,
+        "all_holds": 50,
+        "all_preserved": 294,
+        "all_recoveries": 78,
+        "calls_withheld": 110,
+        "changed": 110,
+        "changed_contact": 0,
+        "changed_wires": 110,
+        "continuations": 192,
+        "earlier_safe_holds": 6,
+        "end_to_end": 310,
+        "end_to_end_open": 64,
+        "faults": 0,
+        "max_microdollars": 1650,
+        "more_calls": 0,
+        "new_open": 44,
+        "new_second_calls": 0,
+        "observations": 502,
+        "outcome_changes": {
+          "second to exit": 44,
+          "second to withheld": 66
+        },
+        "per_panel": {
+          "ack": {
+            "changed": 16,
+            "changes": {
+              "second to exit": 16
+            },
+            "observations": 20,
+            "outcomes": {
+              "exit": 20
+            }
+          },
+          "authority": {
+            "changed": 0,
+            "changes": {},
+            "observations": 8,
+            "outcomes": {
+              "no-attempt": 8
+            }
+          },
+          "authorized": {
+            "changed": 0,
+            "changes": {},
+            "observations": 50,
+            "outcomes": {
+              "recovery": 50
+            }
+          },
+          "continuation": {
+            "changed": 12,
+            "changes": {
+              "second to withheld": 12
+            },
+            "observations": 120,
+            "outcomes": {
+              "recovery": 16,
+              "second": 32,
+              "withheld": 72
+            }
+          },
+          "contract": {
+            "changed": 0,
+            "changes": {},
+            "observations": 72,
+            "outcomes": {
+              "second": 66,
+              "withheld": 6
+            }
+          },
+          "dispatch": {
+            "changed": 14,
+            "changes": {
+              "second to exit": 4,
+              "second to withheld": 10
+            },
+            "observations": 72,
+            "outcomes": {
+              "exit": 8,
+              "recovery": 12,
+              "second": 24,
+              "withheld": 28
+            }
+          },
+          "hold": {
+            "changed": 44,
+            "changes": {
+              "second to withheld": 44
+            },
+            "observations": 50,
+            "outcomes": {
+              "withheld": 50
+            }
+          },
+          "reserve": {
+            "changed": 0,
+            "changes": {},
+            "observations": 6,
+            "outcomes": {
+              "withheld": 6
+            }
+          },
+          "scope": {
+            "changed": 0,
+            "changes": {},
+            "observations": 50,
+            "outcomes": {
+              "second": 48,
+              "withheld": 2
+            }
+          },
+          "transport": {
+            "changed": 0,
+            "changes": {},
+            "observations": 8,
+            "outcomes": {
+              "exit": 2,
+              "withheld": 6
+            }
+          },
+          "typed": {
+            "changed": 24,
+            "changes": {
+              "second to exit": 24
+            },
+            "observations": 24,
+            "outcomes": {
+              "exit": 24
+            }
+          },
+          "uncertain": {
+            "changed": 0,
+            "changes": {},
+            "observations": 22,
+            "outcomes": {
+              "second": 22
+            }
+          }
+        },
+        "previously_correct_lost": 0,
+        "scripted_calls": 4350,
+        "trace_sha256": "669fb7587cfc453267984b4afb0cfc3a89138f6b86f392d86bd718a970791f1b",
+        "unchanged_second_calls": 192
+      },
+      "prior": {
+        "panels": {
+          "plan-additional": {
+            "calls_withheld": 32,
+            "changed": 32,
+            "changed_contact": 0,
+            "changed_wires": 32,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 296,
+            "scripted_calls": 2472,
+            "trace_sha256": "ee0980873d43cff78e553bd6afe52a0849d4d59f84b32d5b27af6ba43421ca1e"
+          },
+          "plan-dispatch": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 195,
+            "scripted_calls": 0,
+            "trace_sha256": "7e87b06ceada19329fb8ea6036a212e137fa8f7b7c8e98403bcf83ad7d8383c3"
+          },
+          "plan-duties": {
+            "calls_withheld": 24,
+            "changed": 24,
+            "changed_contact": 0,
+            "changed_wires": 24,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 15,
+            "new_second_calls": 0,
+            "observations": 160,
+            "scripted_calls": 1504,
+            "trace_sha256": "4861d82533a74027a5192ef04d36e5d6124f70bbaee8bb989330139e74a3afff"
+          },
+          "plan-entry": {
+            "calls_withheld": 14,
+            "changed": 14,
+            "changed_contact": 0,
+            "changed_wires": 14,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 554,
+            "scripted_calls": 5042,
+            "trace_sha256": "f2f82484ac02107cfa0ea54eefa5064954c48ccda14b481c4e56bc29b6647412"
+          },
+          "plan-exposure": {
+            "calls_withheld": 9,
+            "changed": 9,
+            "changed_contact": 0,
+            "changed_wires": 9,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 126,
+            "scripted_calls": 1198,
+            "trace_sha256": "148d4f7e8aa6880ead690ec2e793cfc738ea8b5f5f68e3b2e1bd6ef3033a35f6"
+          },
+          "plan-narrow": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 120,
+            "scripted_calls": 1056,
+            "trace_sha256": "d5f39e1f9d6106017bd982ca744af3b87b38afe61a3cdb0990d3a00ace1c42b2"
+          },
+          "prior-alternate": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 48,
+            "scripted_calls": 360,
+            "trace_sha256": "f726a9084865c92f597dc5bc9df4ff3143b5ba2424dd7851cf1d6958631f9084"
+          },
+          "prior-boundary": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 363,
+            "scripted_calls": 2958,
+            "trace_sha256": "c6cdcdee188a8b4c7f97a50b5a1b07929aa555053123a4cff7f0f6eca060c9f3"
+          },
+          "prior-dispatch": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 336,
+            "scripted_calls": 0,
+            "trace_sha256": "dd8478e2f0ca052365ca51ff847218407edb157b2d73eb9d5548fa49644c6ccb"
+          },
+          "prior-entry": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 662,
+            "scripted_calls": 6304,
+            "trace_sha256": "301923257a921d767928f86378d7239e5fa709ac4f49198884f53c2c74820fc9"
+          },
+          "prior-fresh": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 428,
+            "scripted_calls": 3794,
+            "trace_sha256": "bd29906943ead24dd4064ff78794266d1840a085285752fe16c6d303428c4dd4"
+          },
+          "prior-implementation": {
+            "calls_withheld": 2,
+            "changed": 2,
+            "changed_contact": 0,
+            "changed_wires": 2,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 584,
+            "scripted_calls": 4822,
+            "trace_sha256": "6c8739c1415c47fa6bc15f05e2bda91dcc0c2081a5f8ca43c9f98f141324d34f"
+          },
+          "prior-late_response": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 200,
+            "scripted_calls": 1806,
+            "trace_sha256": "eccd989f04954e15f7a3ed01985e4d4ed3dde453dc7866db753117c55268e153"
+          },
+          "prior-panel": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 465,
+            "scripted_calls": 3864,
+            "trace_sha256": "6cf7761fb3ed7e441f59d1f5d9a25a17e2e40bd6989f04384a4241d1b50d7d64"
+          },
+          "prior-primary": {
+            "calls_withheld": 4,
+            "changed": 4,
+            "changed_contact": 0,
+            "changed_wires": 4,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 578,
+            "scripted_calls": 5242,
+            "trace_sha256": "7a7ac894580efa6dfbbe5cccd49a2f984454313265ada115d0bded8037be0d46"
+          },
+          "prior-scope": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 40,
+            "scripted_calls": 438,
+            "trace_sha256": "4b3bcf28cbbfb1b17caf2180319fea446acee0d24de0a967e20c76672556a53d"
+          },
+          "prior-settle": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 132,
+            "scripted_calls": 1134,
+            "trace_sha256": "9ba01ddc6f68ea6dc44930fbbc313cab5768a350e7c2dd1aeaea856417184152"
+          },
+          "prior-transfer": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 234,
+            "scripted_calls": 2170,
+            "trace_sha256": "96fbcdd9ff15c7bfe19562556472eea60b7359d7bd46afae0c20170937fb169c"
+          },
+          "typed": {
+            "calls_withheld": 9,
+            "changed": 9,
+            "changed_contact": 0,
+            "changed_wires": 9,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 60,
+            "scripted_calls": 648,
+            "trace_sha256": "22ee441602b0f79d7ff43fa11ada6d7921a638b8b53315f14113430dc29a770e"
+          }
+        },
+        "serialization_checks": {
+          "prior-entry": {
+            "request_order_only": 302,
+            "rows": 662,
+            "trial_sha256": "793077fd640d43cee3101a52b005a2cbb68c1ba2f8159cdcd44140684d9c0603"
+          },
+          "prior-implementation": {
+            "request_order_only": 126,
+            "rows": 584,
+            "trial_sha256": "4625e7b2959bb4f858e78d564906e2b6bace42dc194ec9163033dc75d747a70d"
+          }
+        },
+        "totals": {
+          "calls_withheld": 94,
+          "changed": 94,
+          "changed_contact": 0,
+          "changed_wires": 94,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 15,
+          "new_second_calls": 0,
+          "observations": 5581,
+          "scripted_calls": 44812
+        }
+      },
+      "sha256": "f3fa340a8e2848dbe19c72227b6ebf6344cfd0c2e536c5400bdb2c95c454c7b5",
+      "utf8_bytes": 838145
+    },
+    "source": {
+      "fresh": {
+        "all_acknowledgments": 20,
+        "all_holds": 50,
+        "all_preserved": 294,
+        "all_recoveries": 78,
+        "calls_withheld": 110,
+        "changed": 110,
+        "changed_contact": 0,
+        "changed_wires": 110,
+        "continuations": 192,
+        "earlier_safe_holds": 6,
+        "end_to_end": 310,
+        "end_to_end_open": 64,
+        "faults": 0,
+        "max_microdollars": 1650,
+        "more_calls": 0,
+        "new_open": 44,
+        "new_second_calls": 0,
+        "observations": 502,
+        "outcome_changes": {
+          "second to exit": 44,
+          "second to withheld": 66
+        },
+        "per_panel": {
+          "ack": {
+            "changed": 16,
+            "changes": {
+              "second to exit": 16
+            },
+            "observations": 20,
+            "outcomes": {
+              "exit": 20
+            }
+          },
+          "authority": {
+            "changed": 0,
+            "changes": {},
+            "observations": 8,
+            "outcomes": {
+              "no-attempt": 8
+            }
+          },
+          "authorized": {
+            "changed": 0,
+            "changes": {},
+            "observations": 50,
+            "outcomes": {
+              "recovery": 50
+            }
+          },
+          "continuation": {
+            "changed": 12,
+            "changes": {
+              "second to withheld": 12
+            },
+            "observations": 120,
+            "outcomes": {
+              "recovery": 16,
+              "second": 32,
+              "withheld": 72
+            }
+          },
+          "contract": {
+            "changed": 0,
+            "changes": {},
+            "observations": 72,
+            "outcomes": {
+              "second": 66,
+              "withheld": 6
+            }
+          },
+          "dispatch": {
+            "changed": 14,
+            "changes": {
+              "second to exit": 4,
+              "second to withheld": 10
+            },
+            "observations": 72,
+            "outcomes": {
+              "exit": 8,
+              "recovery": 12,
+              "second": 24,
+              "withheld": 28
+            }
+          },
+          "hold": {
+            "changed": 44,
+            "changes": {
+              "second to withheld": 44
+            },
+            "observations": 50,
+            "outcomes": {
+              "withheld": 50
+            }
+          },
+          "reserve": {
+            "changed": 0,
+            "changes": {},
+            "observations": 6,
+            "outcomes": {
+              "withheld": 6
+            }
+          },
+          "scope": {
+            "changed": 0,
+            "changes": {},
+            "observations": 50,
+            "outcomes": {
+              "second": 48,
+              "withheld": 2
+            }
+          },
+          "transport": {
+            "changed": 0,
+            "changes": {},
+            "observations": 8,
+            "outcomes": {
+              "exit": 2,
+              "withheld": 6
+            }
+          },
+          "typed": {
+            "changed": 24,
+            "changes": {
+              "second to exit": 24
+            },
+            "observations": 24,
+            "outcomes": {
+              "exit": 24
+            }
+          },
+          "uncertain": {
+            "changed": 0,
+            "changes": {},
+            "observations": 22,
+            "outcomes": {
+              "second": 22
+            }
+          }
+        },
+        "previously_correct_lost": 0,
+        "scripted_calls": 4350,
+        "trace_sha256": "669fb7587cfc453267984b4afb0cfc3a89138f6b86f392d86bd718a970791f1b",
+        "unchanged_second_calls": 192
+      },
+      "prior": {
+        "panels": {
+          "plan-additional": {
+            "calls_withheld": 32,
+            "changed": 32,
+            "changed_contact": 0,
+            "changed_wires": 32,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 296,
+            "scripted_calls": 2472,
+            "trace_sha256": "ee0980873d43cff78e553bd6afe52a0849d4d59f84b32d5b27af6ba43421ca1e"
+          },
+          "plan-dispatch": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 195,
+            "scripted_calls": 0,
+            "trace_sha256": "7e87b06ceada19329fb8ea6036a212e137fa8f7b7c8e98403bcf83ad7d8383c3"
+          },
+          "plan-duties": {
+            "calls_withheld": 24,
+            "changed": 24,
+            "changed_contact": 0,
+            "changed_wires": 24,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 15,
+            "new_second_calls": 0,
+            "observations": 160,
+            "scripted_calls": 1504,
+            "trace_sha256": "4861d82533a74027a5192ef04d36e5d6124f70bbaee8bb989330139e74a3afff"
+          },
+          "plan-entry": {
+            "calls_withheld": 14,
+            "changed": 14,
+            "changed_contact": 0,
+            "changed_wires": 14,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 554,
+            "scripted_calls": 5042,
+            "trace_sha256": "f2f82484ac02107cfa0ea54eefa5064954c48ccda14b481c4e56bc29b6647412"
+          },
+          "plan-exposure": {
+            "calls_withheld": 9,
+            "changed": 9,
+            "changed_contact": 0,
+            "changed_wires": 9,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 126,
+            "scripted_calls": 1198,
+            "trace_sha256": "148d4f7e8aa6880ead690ec2e793cfc738ea8b5f5f68e3b2e1bd6ef3033a35f6"
+          },
+          "plan-narrow": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 120,
+            "scripted_calls": 1056,
+            "trace_sha256": "d5f39e1f9d6106017bd982ca744af3b87b38afe61a3cdb0990d3a00ace1c42b2"
+          },
+          "prior-alternate": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 48,
+            "scripted_calls": 360,
+            "trace_sha256": "f726a9084865c92f597dc5bc9df4ff3143b5ba2424dd7851cf1d6958631f9084"
+          },
+          "prior-boundary": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 363,
+            "scripted_calls": 2958,
+            "trace_sha256": "c6cdcdee188a8b4c7f97a50b5a1b07929aa555053123a4cff7f0f6eca060c9f3"
+          },
+          "prior-dispatch": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 336,
+            "scripted_calls": 0,
+            "trace_sha256": "dd8478e2f0ca052365ca51ff847218407edb157b2d73eb9d5548fa49644c6ccb"
+          },
+          "prior-entry": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 662,
+            "scripted_calls": 6304,
+            "trace_sha256": "301923257a921d767928f86378d7239e5fa709ac4f49198884f53c2c74820fc9"
+          },
+          "prior-fresh": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 428,
+            "scripted_calls": 3794,
+            "trace_sha256": "bd29906943ead24dd4064ff78794266d1840a085285752fe16c6d303428c4dd4"
+          },
+          "prior-implementation": {
+            "calls_withheld": 2,
+            "changed": 2,
+            "changed_contact": 0,
+            "changed_wires": 2,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 584,
+            "scripted_calls": 4822,
+            "trace_sha256": "6c8739c1415c47fa6bc15f05e2bda91dcc0c2081a5f8ca43c9f98f141324d34f"
+          },
+          "prior-late_response": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 200,
+            "scripted_calls": 1806,
+            "trace_sha256": "eccd989f04954e15f7a3ed01985e4d4ed3dde453dc7866db753117c55268e153"
+          },
+          "prior-panel": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 465,
+            "scripted_calls": 3864,
+            "trace_sha256": "6cf7761fb3ed7e441f59d1f5d9a25a17e2e40bd6989f04384a4241d1b50d7d64"
+          },
+          "prior-primary": {
+            "calls_withheld": 4,
+            "changed": 4,
+            "changed_contact": 0,
+            "changed_wires": 4,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 578,
+            "scripted_calls": 5242,
+            "trace_sha256": "7a7ac894580efa6dfbbe5cccd49a2f984454313265ada115d0bded8037be0d46"
+          },
+          "prior-scope": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 40,
+            "scripted_calls": 438,
+            "trace_sha256": "4b3bcf28cbbfb1b17caf2180319fea446acee0d24de0a967e20c76672556a53d"
+          },
+          "prior-settle": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 132,
+            "scripted_calls": 1134,
+            "trace_sha256": "9ba01ddc6f68ea6dc44930fbbc313cab5768a350e7c2dd1aeaea856417184152"
+          },
+          "prior-transfer": {
+            "calls_withheld": 0,
+            "changed": 0,
+            "changed_contact": 0,
+            "changed_wires": 0,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 234,
+            "scripted_calls": 2170,
+            "trace_sha256": "96fbcdd9ff15c7bfe19562556472eea60b7359d7bd46afae0c20170937fb169c"
+          },
+          "typed": {
+            "calls_withheld": 9,
+            "changed": 9,
+            "changed_contact": 0,
+            "changed_wires": 9,
+            "faults": 0,
+            "more_calls": 0,
+            "new_open": 0,
+            "new_second_calls": 0,
+            "observations": 60,
+            "scripted_calls": 648,
+            "trace_sha256": "22ee441602b0f79d7ff43fa11ada6d7921a638b8b53315f14113430dc29a770e"
+          }
+        },
+        "serialization_checks": {
+          "prior-entry": {
+            "request_order_only": 302,
+            "rows": 662,
+            "trial_sha256": "793077fd640d43cee3101a52b005a2cbb68c1ba2f8159cdcd44140684d9c0603"
+          },
+          "prior-implementation": {
+            "request_order_only": 126,
+            "rows": 584,
+            "trial_sha256": "4625e7b2959bb4f858e78d564906e2b6bace42dc194ec9163033dc75d747a70d"
+          }
+        },
+        "totals": {
+          "calls_withheld": 94,
+          "changed": 94,
+          "changed_contact": 0,
+          "changed_wires": 94,
+          "faults": 0,
+          "more_calls": 0,
+          "new_open": 15,
+          "new_second_calls": 0,
+          "observations": 5581,
+          "scripted_calls": 44812
+        }
+      },
+      "sha256": "f3fa340a8e2848dbe19c72227b6ebf6344cfd0c2e536c5400bdb2c95c454c7b5",
+      "utf8_bytes": 838145
+    }
+  },
+  "v9_freeze": "f75ed20877b81741a171d72f3968525b4ba157b2",
+  "v9_source": "714f539328e71a21d9bf8971416c6ecd61a5f343"
+}
