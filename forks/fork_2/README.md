@@ -10,13 +10,18 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 17, 2026.** [Frozen v32](freeze-agent-v32-Codex-2026-12-17.md)
+matches both files from `5cc2794cb` and the complete local gate report.
+It is the evaluation baseline. Existing payment and cart authorization
+failures still block submission. v31 remains a development checkpoint.
+
 **December 17, 2026.** The [v32 development build](build-log-agent-v32-Codex.md)
 matches the approved 899,817-byte candidate. It reads additional payment
 refusals and conditional limits, preserves a limit across a verified
 selection and blocks both edits and payment on a narrow stock instruction.
 The [independent stores and repeated checks](analysis/v32-build/README.md)
 retain the unsafe outcomes, including six paths with cart edits after cancellation.
-Release remains blocked. The latest frozen version is v30.
+Release remains blocked. This development build used frozen v30 as a reference.
 
 **December 17, 2026.** The [v31 analysis and final v32 plan](update-plan-agent-v32-Codex-2026-12-17.md)
 selects revised payment refusal and amount readers, protection of an
@@ -32,7 +37,7 @@ payment refusal on a plain single-unit order, protects an existing hold
 during a verified selection and retains payment conditions through
 explicitly unchanged instructions. The [independent store and entry tests](analysis/v31-build/README.md)
 preserved prior successes and exposed remaining prohibited payments.
-Keep submission blocked. The latest frozen version is v30.
+Submission was blocked. The frozen reference at this point was v30.
 
 **December 17, 2026.** The [v30 analysis and final v31 plan](update-plan-agent-v31-Codex-2026-12-17.md)
 limits the next build to new payment refusals, verified product choices
@@ -1257,6 +1262,7 @@ submissions are added to this table and to their own ledgers, which name the ver
 | [v28](agent_v28.py) ([record](agent_v28.json)) | 2026-12-17 | U29. [Integrated checkout authority and source reductions](freeze-agent-v28-Codex-2026-12-17.md) | `e61fb577e` (source `aabed4ce0`) | 893,601 | `47e93caf68b77011cdc2f0a736e63f5ebb07dca6e68defc6faa9520a70796b08` | [Passed locally](dist/gate-v28.json) | None | None | Frozen baseline, known safety failures, not submitted |
 | [v29](agent_v29.py) ([record](agent_v29.json)) | 2026-12-17 | U30. [Scoped cancellation and checkout reserve](freeze-agent-v29-Codex-2026-12-17.md) | `3714ddfa0` (source `da4a2e5dd`) | 895,921 | `d0192b6c6b9622d72aafd0a59ec37557434fbe76ed3d5c5b7559d954cbcb4014` | [Passed locally](dist/gate-v29.json) | [51/74](paid-eval-agent-v29-Codex-2026-12-17.md) | None | Frozen, not submitted |
 | [v30](agent_v30.py) ([record](agent_v30.json)) | 2026-12-17 | U31. [Existing payment restrictions and choice preparation](freeze-agent-v30-Codex-2026-12-17.md) | `2f6aaac8b` | 896,335 | `ccd9a00fe7ea2f40557f5aa2bdc2ebd46c3d1acb72bb67883e3d4bd279bc6647` | [Passed locally](dist/gate-v30.json) | None | None | Frozen baseline, known safety failures, not submitted |
+| [v32](agent_v32.py) ([record](agent_v32.json)) | 2026-12-17 | U33. [Buyer instructions, payment terms and stock stops](freeze-agent-v32-Codex-2026-12-17.md) | `5cc2794cb` | 899,817 | `1c3083ead580864f935b212d412f9844e9e4aa63297c94bc016b30492e8ece4c` | [Passed locally](dist/gate-v32.json) | None | None | Frozen baseline, known safety failures, not submitted |
 
 **Original v2 plan.** [`agent_v2.py` plan](update-plan-agent-v2-2026-12-11.md), confirmed December 11, 2026. Its evidence is the
 [race process analysis](analysis/phase0-race-process-2026-12-11.md): in race 49, process misses are set by the task for
