@@ -165,3 +165,7 @@ In [618 new transfer checks](analysis/v11-build/independent/transfer/README.md),
 The [v11 snapshot](agent_v11.json) matches the [verified build](analysis/v11-build/README.md), source and distribution byte for byte. The [full freeze check](dist/gate-v11.json) passed. This local freeze did not initiate a submission or an evaluation.
 
 The operator subsequently submitted the frozen v11 on ridge/hot2 as `fork4`. The [receipt](../../notes/submissions/fork4-v11-ridge-hot2-2026-12-17/receipt.json) confirms both qualifying evaluations succeeded and race 57 listed it as an active qualifier. The qualifying score was 0.7834. No race score was available at this check. The freeze record remains unchanged.
+
+## V12 plan · December 17, 2026
+
+The [v12 plan](update-plan-agent-v12-2026-12-17.md) selects six changes for implementation review on disposable copies. [The experiments](analysis/v12-plan/README.md) address missing payment indices, repeated financial terms and separate duties to stop, retry or close. In 3,735 service checks, harmful exits fell from 130 to 61. All 1,213 supported results and 340 relevant endings survived, with 97 additional open histories. Six old parity labels changed on a separate panel. Neither the 74 historical replay boundaries nor the seven earlier purchase gaps improved. The [verified candidate](analysis/v12-plan/out/verified.json) remains outside production. Keep the v11 snapshot and working pair unchanged until implementation is requested.
