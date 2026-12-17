@@ -10,20 +10,29 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 17, 2026.** The [v27 development build](build-log-agent-v27-Codex.md)
+is now in [agent.py](agent.py) and [dist/agent.py](dist/agent.py) at 899,961 bytes.
+It isolates temporary comparisons and checks a single listing for an
+insufficient measurement range when the shopper explicitly asks for coverage.
+The [build checks](analysis/v27-build/README.md) preserved all 149 recorded
+successes and improved 14 of 51 independent local outcomes without losing
+a success. Customer authority remains unresolved. v26 is still the latest
+frozen version.
+
 **December 17, 2026.** The [v27 follow-up](update-plan-agent-v27-followup-Codex-2026-12-17.md)
-adds a single-item measurement check at checkout to the earlier plan.
+proposed a single-item measurement check at checkout.
 The [899,816-byte trial](analysis/v27-followup/README.md) preserved all
 149 recorded successes and corrected 16 of 80 scripted outcomes without
 losing a success. The proposed payment veto lost valid purchases on quoted
-instructions and stays out. Customer authority still blocks release. The
-working version remains v26.
+instructions and stays out. Later tests on upper bounds and tolerances
+required the narrower check described in the development build.
 
 **December 17, 2026.** The [v27 plan](update-plan-agent-v27-Codex-2026-12-17.md)
 selects shared numeric checks and private copies of the comparison cache and
 trace. The disposable source measures 898,853 bytes. [Offline trials](analysis/v27-plan/README.md)
 preserved all 149 recorded successes across three waves. A fresh cache could
 recommend an example field, and broader approval and matching changes lost
-valid decisions. The working version remains v26.
+valid decisions. These experiments used v26 as the control.
 
 **December 17, 2026.** [v26](agent_v26.py) is frozen at 899,988 bytes.
 The [development build](build-log-agent-v26-Codex.md) compares listings for

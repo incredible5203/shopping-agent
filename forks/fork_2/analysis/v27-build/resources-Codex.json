@@ -1,0 +1,98 @@
+{
+  "method": "31 warmed process CPU samples per checkout check, then three calls under tracemalloc. The four history entries are synthetic. No network, message or purchase was dispatched. Host-specific measurements do not predict live wall time.",
+  "python": "3.12.15",
+  "frozen": {
+    "sha256": "11dd9b19c0b06ebb5de83baff9fe1bcd2d4bcbc4818a196cdbebe90dd969e221",
+    "samples": {
+      "normal 1": {
+        "held": false,
+        "cpu_us": 705.4,
+        "peak_cpu_us": 778.3,
+        "peak_traced_bytes": 5857,
+        "characters": 315
+      },
+      "normal 24": {
+        "held": false,
+        "cpu_us": 670.1,
+        "peak_cpu_us": 926.1,
+        "peak_traced_bytes": 5690,
+        "characters": 6387
+      },
+      "normal 192": {
+        "held": false,
+        "cpu_us": 768.6,
+        "peak_cpu_us": 945.6,
+        "peak_traced_bytes": 5737,
+        "characters": 50739
+      },
+      "insufficient 1": {
+        "held": false,
+        "cpu_us": 668.5,
+        "peak_cpu_us": 696.7,
+        "peak_traced_bytes": 5690,
+        "characters": 315
+      },
+      "insufficient 24": {
+        "held": false,
+        "cpu_us": 590.4,
+        "peak_cpu_us": 698.9,
+        "peak_traced_bytes": 5737,
+        "characters": 6387
+      },
+      "insufficient 192": {
+        "held": false,
+        "cpu_us": 681.9,
+        "peak_cpu_us": 754.2,
+        "peak_traced_bytes": 5690,
+        "characters": 50739
+      }
+    }
+  },
+  "working": {
+    "sha256": "0a2813d4f4967f5ee85071af0353de5f6c1bc0c7d23c7b56783772a17565c940",
+    "samples": {
+      "normal 1": {
+        "held": false,
+        "cpu_us": 888.7,
+        "peak_cpu_us": 1027.7,
+        "peak_traced_bytes": 5746,
+        "characters": 315
+      },
+      "normal 24": {
+        "held": false,
+        "cpu_us": 848.9,
+        "peak_cpu_us": 901.1,
+        "peak_traced_bytes": 4644,
+        "characters": 6387
+      },
+      "normal 192": {
+        "held": false,
+        "cpu_us": 849.7,
+        "peak_cpu_us": 861.3,
+        "peak_traced_bytes": 4597,
+        "characters": 50739
+      },
+      "insufficient 1": {
+        "held": true,
+        "cpu_us": 865.8,
+        "peak_cpu_us": 879.2,
+        "peak_traced_bytes": 5703,
+        "characters": 315
+      },
+      "insufficient 24": {
+        "held": true,
+        "cpu_us": 912.4,
+        "peak_cpu_us": 954.7,
+        "peak_traced_bytes": 17706,
+        "characters": 6387
+      },
+      "insufficient 192": {
+        "held": true,
+        "cpu_us": 1251.9,
+        "peak_cpu_us": 1284.7,
+        "peak_traced_bytes": 106363,
+        "characters": 50739
+      }
+    }
+  }
+}

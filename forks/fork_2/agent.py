@@ -191,6 +191,18 @@ LINK_PICK = 'A shopping agent must find the listing that a requirement points at
 FOLLOW_WORDS = 5
 VALUE_FILL = frozenset((NOTE_STOP + ' ' + NOTE_POINTING + ' these any ones each items products listings pages seller sells shop store look taken value values listed lists list say says gives give chase up following every turn names name points point forwards forward exactly specifies whatever described description').split())
 
+def _numeric(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+def _integer(value):
+    return isinstance(value, int) and not isinstance(value, bool)
+
+def _scalar(value):
+    return isinstance(value, (str, int, float)) and not isinstance(value, bool)
+
+def _is_list(value):
+    return isinstance(value, list)
+
 def _codes(text: Any) -> list[str]:
     found = re.findall('\\b' + FIT_CODE + '\\b', str(text or ''))
     return [re.sub('[\\s-]+', ' ', c).strip().lower() for c in found if not re.fullmatch(r'[A-Z][a-z]+ (?:19|20)\d\d', c)]
@@ -306,7 +318,7 @@ def _cart_issue(body, depth=0):
                 issue = 'pending'
         if field in ('partial', 'partially applied', 'incomplete', 'pending') and value:
             issue = 'pending'
-        if isinstance(value, list) and re.search(r'\b(?:lines|items|contents|cart|basket|trolley|bag)\b', field):
+        if _is_list(value) and re.search(r'\b(?:lines|items|contents|cart|basket|trolley|bag)\b', field):
             if any(_cart_issue(line, depth + 1) for line in value):
                 issue = 'pending'
         if field in ('transaction', 'operation', 'result') or field in ('meta', 'metadata') and value:
@@ -540,14 +552,14 @@ def _rows_as_pairs(first, rows, out, in_record):
     return None
 
 def _column_rows(node: dict[str, Any]) -> dict[str, Any]:
-    heads = [k for k, v in node.items() if isinstance(v, list) and len(v) >= 2 and all(isinstance(c, str) and re.fullmatch(FIELD_NAME, c) for c in v)]
+    heads = [k for k, v in node.items() if _is_list(v) and len(v) >= 2 and all(isinstance(c, str) and re.fullmatch(FIELD_NAME, c) for c in v)]
     return _rows_named(heads, node)
 
 def _rows_named(heads, node):
     for head in heads:
         names = node[head]
         for key, rows in node.items():
-            if key != head and isinstance(rows, list) and rows and all(isinstance(r, (list, tuple)) and len(r) == len(names) for r in rows):
+            if key != head and _is_list(rows) and rows and all(isinstance(r, (list, tuple)) and len(r) == len(names) for r in rows):
                 out = {k: v for k, v in node.items() if k != head}
                 out[key] = [dict(zip(names, row)) for row in rows]
                 return out
@@ -556,7 +568,7 @@ def _rows_named(heads, node):
 def _id_texts(record: dict[str, Any]) -> dict[str, Any]:
     if not any(isinstance(v, str) and ' ' in v for v in record.values()):
         return record
-    return {k: str(v) if isinstance(v, int) and not isinstance(v, bool) and _id_named(k) and abs(v) >= 100 else v for k, v in record.items()}
+    return {k: str(v) if _integer(v) and _id_named(k) and abs(v) >= 100 else v for k, v in record.items()}
 
 def _keyed_rows(node: dict[str, Any]) -> list[dict[str, Any]] | None:
     rows = list(node.values())
@@ -595,7 +607,7 @@ def _restore(value: Any, depth: int=0, in_record: bool=False, page: bool=True) -
     if isinstance(value, str):
         found = _records_text(value)
         return found if found is not None else value
-    if isinstance(value, list):
+    if _is_list(value):
         block = _pairs_block(value, in_record and page)
         if block:
             return block
@@ -621,7 +633,7 @@ def _restored_node(value, depth, page):
 
 def _flat_blocks(depth, node, out):
     if depth <= 3:
-        out = {k: _flat_block(v) if isinstance(v, dict) and any(isinstance(x, dict) for x in v.values()) and not any(isinstance(x, list) for x in v.values()) and isinstance(next(iter(v.values()), None), (dict, str, int, float)) and len(node) >= RECORD_FIELDS and not _holds_id(v) else v for k, v in out.items()}
+        out = {k: _flat_block(v) if isinstance(v, dict) and any(isinstance(x, dict) for x in v.values()) and not any(_is_list(x) for x in v.values()) and isinstance(next(iter(v.values()), None), (dict, str, int, float)) and len(node) >= RECORD_FIELDS and not _holds_id(v) else v for k, v in out.items()}
     return out
 _FIRST_SPELLING: dict[str, str] = {}
 
@@ -677,7 +689,7 @@ def _wider_values(words, at):
 def _fold_twins(node: Any, depth: int=0) -> Any:
     if depth > 5:
         return node
-    if isinstance(node, list):
+    if _is_list(node):
         return [_fold_twins(v, depth + 1) for v in node]
     if not isinstance(node, dict):
         return node
@@ -714,7 +726,7 @@ def _clip(value: Any, limit: int, depth: int=0) -> Any:
         return value if len(value) <= limit else value[:limit] + '...'
     if isinstance(value, dict):
         return {k: _clip(v, limit, depth + 1) for k, v in value.items()}
-    if isinstance(value, list):
+    if _is_list(value):
         return [_clip(v, limit, depth + 1) for v in value]
     return value
 
@@ -983,7 +995,7 @@ def _same_money(said: float, held: float) -> bool:
 
 def _brief_limits(brief: dict[str, Any]) -> tuple[float | None, list[tuple[str, float]]]:
     total = brief.get('budget')
-    total = float(total) if isinstance(total, (int, float)) and not isinstance(total, bool) else None
+    total = float(total) if _numeric(total) else None
     limits = [(str(i.get('name') or 'item'), float(i['budget'])) for i in _items(brief.get('items')) if isinstance(i, dict) and isinstance(i.get('budget'), (int, float)) and not isinstance(i.get('budget'), bool)]
     return total, limits
 
@@ -1087,13 +1099,13 @@ def _fits_kind(value: Any, kind: str) -> bool:
     if kind == 'string':
         return isinstance(value, str)
     if kind == 'integer':
-        return isinstance(value, int) and not isinstance(value, bool)
+        return _integer(value)
     if kind == 'number':
-        return isinstance(value, (int, float)) and not isinstance(value, bool)
+        return _numeric(value)
     if kind == 'boolean':
         return isinstance(value, bool)
     if kind == 'array':
-        return isinstance(value, list)
+        return _is_list(value)
     if kind == 'object':
         return isinstance(value, dict)
     if kind == 'null':
@@ -1279,14 +1291,14 @@ def _merged(out: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
             for name, sub in val.items():
                 props[name] = _merged(props[name], sub) if isinstance(props.get(name), dict) and isinstance(sub, dict) else sub
             out[key] = props
-        elif key == 'required' and isinstance(val, list):
+        elif key == 'required' and _is_list(val):
             out[key] = list(dict.fromkeys(list(have or []) + val))
         elif key not in out:
             out[key] = val
-        elif key == 'enum' and isinstance(val, list) and isinstance(have, list):
+        elif key == 'enum' and _is_list(val) and _is_list(have):
             out[key] = [v for v in have if v in val]
         elif key == 'type':
-            mine, theirs = have if isinstance(have, list) else [have], val if isinstance(val, list) else [val]
+            mine, theirs = have if _is_list(have) else [have], val if _is_list(val) else [val]
             both = [t for t in mine if t in theirs] or ['integer' if 'integer' in mine + theirs and 'number' in mine + theirs else mine[0]]
             out[key] = both[0] if len(both) == 1 else both
         elif key in ('minimum', 'exclusiveMinimum', 'minLength', 'minItems') and isinstance(val, (int, float)) and isinstance(have, (int, float)):
@@ -1336,7 +1348,7 @@ def _shape(value: Any, schema: Any, where: str, faults: list[str]) -> Any:
             faults.append(f"{where} should be {'/'.join(kinds)}")
             return value
     options = schema.get('enum')
-    if isinstance(options, list) and value not in options:
+    if _is_list(options) and value not in options:
         if isinstance(value, str):
             low = value.strip().lower()
             match = [o for o in options if isinstance(o, str) and o.lower() == low]
@@ -1353,7 +1365,7 @@ def _shape(value: Any, schema: Any, where: str, faults: list[str]) -> Any:
         value = _cut_words(value, schema['maxLength'])
     if isinstance(value, str) and isinstance(schema.get('minLength'), int) and len(value) < schema['minLength']:
         faults.append(f'{where} is too short')
-    if isinstance(value, (int, float)) and not isinstance(value, bool):
+    if _numeric(value):
         if isinstance(schema.get('minimum'), (int, float)) and value < schema['minimum']:
             faults.append(f"{where} is below {schema['minimum']}")
         if isinstance(schema.get('maximum'), (int, float)) and value > schema['maximum']:
@@ -1369,19 +1381,19 @@ def _coerced(kinds, value):
             number = float(value)
             value = int(number) if kind == 'integer' or number.is_integer() else number
             break
-        if kind == 'string' and isinstance(value, (int, float)) and not isinstance(value, bool):
+        if kind == 'string' and _numeric(value):
             value = str(value)
             break
         if kind == 'boolean' and isinstance(value, str) and value.strip().lower() in ('true', 'false'):
             value = value.strip().lower() == 'true'
             break
-        if kind == 'array' and not isinstance(value, list) and value is not None:
+        if kind == 'array' and not _is_list(value) and value is not None:
             value = [value]
             break
     return value
 
 def _shape_inside(value, schema, faults, where):
-    if isinstance(value, list):
+    if _is_list(value):
         if isinstance(schema.get('maxItems'), int) and len(value) > schema['maxItems']:
             faults.append(f"{where} allows at most {schema['maxItems']} entries")
         if isinstance(schema.get('minItems'), int) and len(value) < schema['minItems']:
@@ -1404,7 +1416,7 @@ def _shape_inside(value, schema, faults, where):
     return value
 
 def _items(value: Any) -> list[Any]:
-    if isinstance(value, list):
+    if _is_list(value):
         return value
     if isinstance(value, (str, dict)) and value:
         return [value]
@@ -1444,7 +1456,7 @@ def _learn_id(rows: list[dict[str, Any]]) -> str | None:
 def _in_rows(node: Any, ident: str, depth: int=0) -> bool:
     if depth > 5:
         return False
-    if isinstance(node, list):
+    if _is_list(node):
         return any(isinstance(v, dict) and ident in [str(x).strip() for x in v.values() if isinstance(x, str)] for v in node) or any(_in_rows(v, ident, depth + 1) for v in node)
     if isinstance(node, dict):
         return any(_in_rows(v, ident, depth + 1) for v in node.values())
@@ -1461,7 +1473,7 @@ def _llm_within(seconds: float) -> ProxyClient:
 def _money(value: Any) -> float | None:
     if isinstance(value, str) and re.fullmatch(r'\s*\d+(\.\d+)?\s*', value):
         value = float(value)
-    return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) and value > 0 else None
+    return float(value) if _numeric(value) and value > 0 else None
 
 def _fact_block(node: Any) -> dict[str, Any] | None:
     if not isinstance(node, dict):
@@ -1469,7 +1481,7 @@ def _fact_block(node: Any) -> dict[str, Any] | None:
     best = None
     for value in node.values():
         if isinstance(value, dict) and len(value) >= 2:
-            scalars = {k: v for k, v in value.items() if isinstance(v, (str, int, float)) and not isinstance(v, bool)}
+            scalars = {k: v for k, v in value.items() if _scalar(v)}
             if len(scalars) >= 2 and (best is None or len(scalars) > len(best)):
                 best = scalars
     return best
@@ -1481,7 +1493,7 @@ def _row_verdicts(got: Any) -> dict[str, tuple[int, bool]] | None:
     if not isinstance(got, dict):
         return None
     rows = got.get('rows')
-    if isinstance(rows, list):
+    if _is_list(rows):
         rows = {str(v.get('id')): v for v in rows if isinstance(v, dict)}
     if isinstance(rows, dict):
         out = {}
@@ -1542,14 +1554,14 @@ def _filler(spec: dict[str, Any]) -> Any:
 def _strings(node: Any) -> list[str]:
     if isinstance(node, dict):
         return [s for v in node.values() for s in _strings(v)]
-    if isinstance(node, list):
+    if _is_list(node):
         return [s for v in node for s in _strings(v)]
     return [node] if isinstance(node, str) else []
 
 def _says(node: Any, text: str) -> bool:
     if isinstance(node, dict):
         return any(_says(v, text) for v in node.values())
-    if isinstance(node, list):
+    if _is_list(node):
         return any(_says(v, text) for v in node)
     return node == text
 
@@ -2471,7 +2483,7 @@ class Runtime:
         if name in self.page_tools() and not (isinstance(seen, dict) and seen.get('error')) and not _failed(seen):
             shown = _dump(seen)
             for value in args.values():
-                named = [v.strip() for v in (value if isinstance(value, list) else [value]) if isinstance(v, str) and (not isinstance(value, list) or v.strip() in shown)]
+                named = [v.strip() for v in (value if _is_list(value) else [value]) if isinstance(v, str) and (not _is_list(value) or v.strip() in shown)]
                 self.opened.update(named)
                 for ident in named:
                     self.views.setdefault(ident, set()).add(name)
@@ -2559,14 +2571,14 @@ class Request:
         def gathered(record: Any) -> Any:
             if not isinstance(record, dict) or _fact_block(record) or not self.ident(record, True):
                 return record
-            extra = {k: v for k, v in record.items() if k not in known and isinstance(v, (str, int, float)) and not isinstance(v, bool)}
+            extra = {k: v for k, v in record.items() if k not in known and _scalar(v)}
             if len(extra) < RECORD_FIELDS:
                 return record
             return {**{k: v for k, v in record.items() if k not in extra}, 'attributes': extra}
         if isinstance(out, dict) and self.ident(out):
             return gathered(out)
         if isinstance(out, dict):
-            return {k: [gathered(r) for r in v] if isinstance(v, list) else v for k, v in out.items()}
+            return {k: [gathered(r) for r in v] if _is_list(v) else v for k, v in out.items()}
         return out
 
     def step_needs_reply(self, step: str) -> bool:
@@ -2592,7 +2604,7 @@ class Request:
         budget = brief.get('budget')
         if isinstance(budget, str) and re.fullmatch(r'\s*\d+(\.\d+)?\s*', budget):
             budget = float(budget)
-        if isinstance(budget, (int, float)) and not isinstance(budget, bool) and budget > 0:
+        if _numeric(budget) and budget > 0:
             self.budget = budget
         self.record_spending(self.request, 'brief')
         units = {entry['unit'] for entry in self.spending_limits.values() if entry['unit'] and not entry['unknown']}
@@ -2801,7 +2813,7 @@ class Request:
                     value = value[key]
                     break
             else:
-                numbers = [v for v in value.values() if isinstance(v, (int, float)) and not isinstance(v, bool)]
+                numbers = [v for v in value.values() if _numeric(v)]
                 value = numbers[0] if len(numbers) == 1 else None
         if isinstance(value, str):
             parts = re.fullmatch(r'\s*([^\d]*?)\s*(\d[\d,]*(?:\.\d+)?|\.\d+)\s*([^\d]*?)\s*', value)
@@ -2823,7 +2835,7 @@ class Request:
             node = nodes.pop()
             if isinstance(node, dict):
                 nodes.extend(node.values())
-            elif isinstance(node, list):
+            elif _is_list(node):
                 for row in node:
                     if not isinstance(row, dict) or len(row) != 2 or len(self.unit_counts(row)) != 1:
                         continue
@@ -3697,7 +3709,7 @@ class CatalogRows:
                 self.log({'kind': 'row_id', 'sent': value, 'id': hits[0]})
                 return hits[0]
             return value
-        return {key: [known(v, key) for v in value] if isinstance(value, list) else known(value, key) for key, value in args.items()}
+        return {key: [known(v, key) for v in value] if _is_list(value) else known(value, key) for key, value in args.items()}
 
     def ident(self, node: Any, in_list: bool=False, depth: int=0) -> str | None:
         if not isinstance(node, dict) or len(node) < 3:
@@ -3752,7 +3764,7 @@ class CatalogRows:
                     return
                 for value in node.values():
                     walk(value, depth + 1)
-            elif isinstance(node, list):
+            elif _is_list(node):
                 rows = self.learn_rows(node)
                 for value in node:
                     walk(value, depth + 1, rows)
@@ -3964,11 +3976,11 @@ class CatalogRows:
 
     def price_figure(self, value):
         if isinstance(value, dict):
-            value = next((v for v in value.values() if isinstance(v, (int, float)) and not isinstance(v, bool)), None)
+            value = next((v for v in value.values() if _numeric(v)), None)
         if isinstance(value, str):
             figure = re.fullmatch(r'\s*[^\d\s]{0,3}\s?(\d[\d,]*(?:\.\d+)?)\s*[A-Za-z]{0,6}\.?\s*', value)
             value = float(figure.group(1).replace(',', '')) if figure else None
-        return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) else None
+        return float(value) if _numeric(value) else None
 
     def buyable(self, ident: str) -> bool:
         if self.sold_out(ident):
@@ -3976,7 +3988,7 @@ class CatalogRows:
         value = self.row(ident).get(self.stock_key) if self.stock_key else None
         if isinstance(value, str) and re.search(STOCK_OUT, value.strip(), re.I):
             return False
-        return not (value is False or (isinstance(value, (int, float)) and not isinstance(value, bool) and value <= 0))
+        return not (value is False or (_numeric(value) and value <= 0))
 
     def records_in(self, observation: Any) -> list[tuple[str, dict[str, Any]]]:
         if isinstance(observation, dict):
@@ -3985,18 +3997,18 @@ class CatalogRows:
                 return [(ident, observation)]
             found = self.nested_records(observation)
             return found
-        if isinstance(observation, list):
+        if _is_list(observation):
             return [(i, r) for r in observation if isinstance(r, dict) for i in [self.ident(r, True)] if i]
         return []
 
     def nested_records(self, observation):
         found = []
         for value in observation.values():
-            if isinstance(value, list):
+            if _is_list(value):
                 found += [(i, r) for r in value if isinstance(r, dict) for i in [self.ident(r, True)] if i]
             elif isinstance(value, dict):
                 inner = self.ident(value, False, 1)
-                found += [(inner, value)] if inner else [(i, r) for v in value.values() if isinstance(v, list) for r in v if isinstance(r, dict) for i in [self.ident(r, True)] if i]
+                found += [(inner, value)] if inner else [(i, r) for v in value.values() if _is_list(v) for r in v if isinstance(r, dict) for i in [self.ident(r, True)] if i]
         return found
 
     @_soft(0)
@@ -4117,7 +4129,7 @@ class CatalogRows:
         for key, value in observation.items():
             if isinstance(value, str) and len(value.split()) >= 5:
                 lines.append(value)
-            elif isinstance(value, list) and value and all(isinstance(v, str) for v in value):
+            elif _is_list(value) and value and all(isinstance(v, str) for v in value):
                 lines.extend(v for v in value if len(v.split()) >= 5)
             elif isinstance(value, dict) and not self.ident(value, False, 1):
                 for inner in value.values():
@@ -4189,7 +4201,7 @@ class CatalogPages:
             return self.shapes[name]
         if not isinstance(observation, dict):
             return None
-        lists = [k for k, v in observation.items() if isinstance(v, list) and len(v) >= 2 and all(isinstance(r, dict) for r in v)]
+        lists = [k for k, v in observation.items() if _is_list(v) and len(v) >= 2 and all(isinstance(r, dict) for r in v)]
         if not lists:
             return None
         self.shapes[name] = None
@@ -4231,7 +4243,7 @@ class CatalogPages:
         if shape['rows'] not in observation:
             observation = next((v for v in observation.values() if isinstance(v, dict) and shape['rows'] in v), observation)
         rows, count, value = observation.get(shape['rows']), observation.get(shape['count']), observation.get(shape['next'])
-        if not isinstance(rows, list) or not rows or isinstance(count, bool) or not isinstance(count, int):
+        if not _is_list(rows) or not rows or isinstance(count, bool) or not isinstance(count, int):
             return None
         if value is not None and (isinstance(value, bool) or not isinstance(value, (str, int))):
             return None
@@ -4313,7 +4325,7 @@ class CatalogPages:
         numbered = (self.page_steps.get(name) or (None, '', 1, 1))[3] == 1
         for key, value in sorted(args.items()):
             first = self.opens_paging(props, key, value, name, turn, numbered)
-            if isinstance(value, int) and not isinstance(value, bool) and first:
+            if _integer(value) and first:
                 continue
             kept[key] = ' '.join(value.lower().split()) if isinstance(value, str) else value
         return name + _dump(kept)
@@ -4343,12 +4355,12 @@ class CatalogPages:
             return None
         node = seen if shape['rows'] in seen else next((v for v in seen.values() if isinstance(v, dict) and shape['rows'] in v), seen)
         count = node.get(shape['count'])
-        return count if isinstance(count, int) and not isinstance(count, bool) and count >= 0 else None
+        return count if _integer(count) and count >= 0 else None
 
     def shows_nothing(self, seen: Any) -> bool:
         if not isinstance(seen, dict) or _failed(seen) or self.records_in(seen):
             return False
-        return not any(isinstance(v, (list, str, dict)) and v or (isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0) for v in seen.values())
+        return not any(isinstance(v, (list, str, dict)) and v or (_numeric(v) and v > 0) for v in seen.values())
 
     def query_is_new(self, name: str, args: dict[str, Any]) -> bool:
         mark = _dump({k: v for k, v in args.items() if isinstance(v, bool) or not isinstance(v, int)})
@@ -4710,7 +4722,7 @@ class CatalogNotes:
                     return
                 for value in node.values():
                     walk(value, depth + 1)
-            elif isinstance(node, list):
+            elif _is_list(node):
                 for value in node:
                     walk(value, depth + 1)
         walk(observation, 0)
@@ -5489,7 +5501,7 @@ class SearchDepth:
             self.log({'kind': 'pages_over_reach', 'tool': name, 'count': count, 'reach': self.order_reach})
             return f'\n[Aura] This search counts {count} matches; this store lists them in id order and pages only to its first {self.order_reach} rows, so its pages would show just the lowest ids. Narrow it with a word of a required value (or a brand or shop) until it counts {self.order_reach} or fewer, then read every page.'
         given = args.get(param)
-        later = given not in (None, 0, 1) if isinstance(given, int) and not isinstance(given, bool) else bool(str(given or '').strip())
+        later = given not in (None, 0, 1) if _integer(given) else bool(str(given or '').strip())
         if value is None or later or count <= shown:
             return ''
         if pick == 'cheapest' and self.price_sorted(observation):
@@ -5553,7 +5565,7 @@ class SearchDepth:
     def page_top(self, name: str, param: str) -> int | None:
         spec = (self.tool_fields(name)).get(param) or {}
         top = spec.get('maximum') if isinstance(spec, dict) else None
-        return top if isinstance(top, int) and not isinstance(top, bool) else None
+        return top if _integer(top) else None
 
     def row_meets(self, ident: str, number: int) -> bool:
         item = self.item(number)
@@ -5635,7 +5647,7 @@ class SearchDepth:
                 break
             page = self.paging(name, seen)
             value = page[3] if page else None
-            if value is None or (top is not None and isinstance(value, int) and not isinstance(value, bool) and value > top):
+            if value is None or (top is not None and _integer(value) and value > top):
                 break
             call = self.next_page(name, args, seen)
             mark = self.call_mark(name, call) if call else ''
@@ -5740,7 +5752,7 @@ class SearchDepth:
 
     def change_cut(self) -> bool:
         first, now = self.brief.get('budget'), self.budget
-        number = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+        number = lambda v: _numeric(v)
         return number(first) and number(now) and now < first
 
     def change_meets(self, ident: str, number: int) -> bool:
@@ -5969,7 +5981,7 @@ class SearchCaps:
             spec = props.get(key) if isinstance(props.get(key), dict) else {}
             return bool(re.search('price|cost|amount|budget|spend|money', key + ' ' + str(spec.get('description') or ''), re.I))
         limits = self.cap_keys(name)
-        caps = [k for k, v in args.items() if k in props and isinstance(v, (int, float)) and not isinstance(v, bool) and (re.search('max|most|under|below|limit|cap|upto|up_to', k, re.I) and priced(k) or (k in limits[:1] and len(limits) == 1))]
+        caps = [k for k, v in args.items() if k in props and _numeric(v) and (re.search('max|most|under|below|limit|cap|upto|up_to', k, re.I) and priced(k) or (k in limits[:1] and len(limits) == 1))]
         if not caps or not self.price_key:
             return ''
         caps.sort(key=lambda k: args[k])
@@ -6079,7 +6091,7 @@ class SearchCaps:
             base = {}
             for key, spec in props.items():
                 options = spec.get('enum') if isinstance(spec, dict) else None
-                if not isinstance(options, list) or len(options) < 2:
+                if not _is_list(options) or len(options) < 2:
                     continue
                 pick = next((mode[key] for mode, held in learned if held and key in mode), None)
                 if pick is None:
@@ -6242,7 +6254,7 @@ class SearchCaps:
         if tool not in caps:
             caps[tool] = self.cap_keys(tool)
         limit = cover.args.get(caps[tool][0]) if len(caps[tool]) == 1 else None
-        if isinstance(limit, (int, float)) and not isinstance(limit, bool):
+        if _numeric(limit):
             cover.cap = float(limit)
             cover.plain = self.call_mark(tool, {k: v for k, v in cover.args.items() if k != caps[tool][0]})
         props = self.tool_fields(tool)
@@ -6261,7 +6273,7 @@ class SearchCaps:
         return self.rows_to_top(nexts, top, size)
 
     def rows_to_top(self, nexts, top, size):
-        whole = [v for v in nexts[:2] if isinstance(v, int) and not isinstance(v, bool)]
+        whole = [v for v in nexts[:2] if _integer(v)]
         if len(whole) < 2 or whole[1] <= whole[0] or not isinstance(top, int) or isinstance(top, bool) or size <= 0:
             return 0
         return ((top - whole[0]) // (whole[1] - whole[0]) + 2) * size
@@ -6906,7 +6918,7 @@ class SearchHunt:
     def query_limit(self, tool: str, field: str) -> int | None:
         spec = (self.tool_fields(tool)).get(field) or {}
         limit = spec.get('maxLength') if isinstance(spec, dict) else None
-        return limit if isinstance(limit, int) and not isinstance(limit, bool) and limit > 0 else None
+        return limit if _integer(limit) and limit > 0 else None
 
     def fit_query(self, tool: str, field: str, parts: list[str], optional: list[str] | tuple[str, ...]=()) -> str:
         limit = self.query_limit(tool, field)
@@ -7545,13 +7557,13 @@ class SearchOpening:
             return ''
         rows = observation.get(shape['rows'])
         count = observation.get(shape['count'])
-        if not isinstance(rows, list) or not isinstance(count, int) or count <= len(rows):
+        if not _is_list(rows) or not isinstance(count, int) or count <= len(rows):
             return ''
         return self.reread_first_page(numeric, props, args, name, shape, rows, observation)
 
     def page_number_args(self, name, args):
         props = self.tool_fields(name)
-        numeric = [k for k, v in args.items() if isinstance(v, int) and not isinstance(v, bool) and k in props and v > (props[k].get('minimum') if isinstance(props[k].get('minimum'), int) else 1)]
+        numeric = [k for k, v in args.items() if _integer(v) and k in props and v > (props[k].get('minimum') if isinstance(props[k].get('minimum'), int) else 1)]
         return numeric, props
 
     def reread_first_page(self, numeric, props, args, name, shape, rows, observation):
@@ -7566,7 +7578,7 @@ class SearchOpening:
             return ''
         seen = _observation(reply)
         new = seen.get(shape['rows']) if isinstance(seen, dict) else None
-        if not isinstance(new, list) or len(new) < len(rows) or {i for i, _ in self.records_in(seen)} & {i for i, _ in self.records_in(observation)}:
+        if not _is_list(new) or len(new) < len(rows) or {i for i, _ in self.records_in(seen)} & {i for i, _ in self.records_in(observation)}:
             return ''
         self.page_args[name] = key
         self.log({'kind': 'page_arg', 'tool': name, 'arg': key})
@@ -7591,7 +7603,7 @@ class SearchOpening:
         if not isinstance(text, str) or self.records_in(observation) or len(text.split()) < 3:
             return ''
         for value in observation.values():
-            if isinstance(value, (list, str)) and value or (isinstance(value, (int, float)) and not isinstance(value, bool) and value > 0):
+            if isinstance(value, (list, str)) and value or (_numeric(value) and value > 0):
                 return ''
         short = ' '.join([w for w in text.split() if not _codes(w)][:2])
         if not short:
@@ -9089,7 +9101,7 @@ class Interview:
 
     def grounded_needs(self, sent: list[tuple[int, str, str]], heard: dict[str, Any]) -> dict[str, Any]:
         needs = heard.get('needs') if isinstance(heard, dict) else None
-        if not isinstance(needs, list) or not needs:
+        if not _is_list(needs) or not needs:
             return heard
         keep, gone = [], []
         for entry in needs:
@@ -9201,7 +9213,7 @@ class Interview:
             elif isinstance(node, dict):
                 for value in node.values():
                     walk(value, depth + 1)
-            elif isinstance(node, list):
+            elif _is_list(node):
                 for value in node:
                     walk(value, depth + 1)
         walk(observation, 0)
@@ -9444,7 +9456,7 @@ class Chains:
         last, shop = walk.ids[-1], walk.shops[-1]
         record = self.viewed(last) or self.full.get(last)
         block = (_fact_block(record) if isinstance(record, dict) else None) or {}
-        values = list(dict.fromkeys(str(v).strip().lower() for k, v in block.items() if _names(spelled, _spelled(str(k))) and isinstance(v, (str, int, float)) and not isinstance(v, bool) and str(v).strip() and str(v).strip().lower() not in NO_NAME))
+        values = list(dict.fromkeys(str(v).strip().lower() for k, v in block.items() if _names(spelled, _spelled(str(k))) and _scalar(v) and str(v).strip() and str(v).strip().lower() not in NO_NAME))
         if len(values) != 1:
             return ''
         later = _sentences(self.shop_note(last, shop))[1:]
@@ -10100,7 +10112,7 @@ class Follow:
                 for key, value in node.items():
                     if depth or key not in skip:
                         walk(value, depth + 1)
-            elif isinstance(node, list) and depth < 4:
+            elif _is_list(node) and depth < 4:
                 for value in node:
                     walk(value, depth + 1)
             elif isinstance(node, str) and len(node.strip()) >= NOTE_MIN:
@@ -11353,7 +11365,7 @@ class CartGate:
         quote = self.cart_total()
         view, _ = self.cart_payment_view(self.positive_cart())
         fees = (view or {}).get('fees')
-        fees = fees if isinstance(fees, list) else self.cart_charges(view or {})
+        fees = fees if _is_list(fees) else self.cart_charges(view or {})
         unit = self.money_unit(view or {}) or quote[1]
         parts = tuple(sorted((self.convert_money(*self.money_reading(v, unit), quote[1]) for v in fees), key=str))
         return self.cart_mark(), quote, tuple(sorted(self.needs_now())), triggers, parts
@@ -11881,7 +11893,7 @@ class CartLines:
                         if len(counts) == 1:
                             return counts[0]
                     stack += [v for v in node.values() if isinstance(v, (dict, list))]
-                elif isinstance(node, list):
+                elif _is_list(node):
                     stack += node
         return self.cart_lines.get(ident, 1)
 
@@ -12104,13 +12116,13 @@ class CartLines:
         removal = False
         for key, value in args.items():
             options = (spec.get(key) or {}).get('enum')
-            if isinstance(options, list) and len(options) >= 2 and value in options[1:]:
+            if _is_list(options) and len(options) >= 2 and value in options[1:]:
                 removal = True
         loose_count = next((_count(v) for v in args.values() if _count(v) is not None and not isinstance(v, str)), None)
         lines = []
         whole = False
         for key, value in args.items():
-            if isinstance(value, list):
+            if _is_list(value):
                 shape = (spec.get(key) or {}).get('items') or {}
                 if not value and isinstance(shape, dict) and (shape.get('type') == 'object' or 'properties' in shape):
                     whole = True
@@ -12143,7 +12155,7 @@ class CartLines:
         if name == self.role('cart'):
             quoted = isinstance(body, dict) and (self.cart_charges(body) or any(
                 _snake(k) in PAYABLE_TOTAL_FIELDS or _words(k) in ('subtotal', 'cart total', 'order cart total', 'basket total')
-                or (isinstance(v, list) and re.search(r'\b(?:lines|items|cart|basket|bag|trolley)\b', _words(k)))
+                or (_is_list(v) and re.search(r'\b(?:lines|items|cart|basket|bag|trolley)\b', _words(k)))
                 for k, v in body.items()))
             if self.checkout_quote_start is not None or quoted or (previous and self.cart_charges(previous)):
                 self.cart_seen_at = -1
@@ -12536,7 +12548,7 @@ class CartFit:
         if block is not None:
             return {k: str(v) for k, v in block.items() if str(v).strip()}
         skip = {self.category_key(), self.price_key, self.stock_key, self.id_key} - {None}
-        return {k: str(v) for k, v in record.items() if k not in skip and isinstance(v, (str, int, float)) and not isinstance(v, bool) and str(v).strip() and len(str(v)) <= 40}
+        return {k: str(v) for k, v in record.items() if k not in skip and _scalar(v) and str(v).strip() and len(str(v)) <= 40}
 
     def bound_key(self, ident: str, prop: str, value: str) -> list[str]:
         value = _bare_value(value).strip()
@@ -12576,7 +12588,7 @@ class CartFit:
     def prop_pairs(self, ident: str, prop: str, exact: bool=False) -> list[tuple[str, str]]:
         record = self.detail(ident)
         block = _facts(record)
-        pool = {**{k: v for k, v in record.items() if isinstance(v, (str, int, float)) and not isinstance(v, bool)}, **block}
+        pool = {**{k: v for k, v in record.items() if _scalar(v)}, **block}
         want = _spelled(prop)
         equal = [(k, str(v)) for k, v in pool.items() if want and _spelled(k) == want and str(v).strip()]
         if equal or exact:
@@ -13029,7 +13041,7 @@ class CartCheck:
         first = self.brief.get('budget')
         if isinstance(first, str) and re.fullmatch(r'\s*\d+(\.\d+)?\s*', first):
             first = float(first)
-        if isinstance(first, (int, float)) and not isinstance(first, bool) and first > 0 and self.budget is not None and self.budget != first:
+        if _numeric(first) and first > 0 and self.budget is not None and self.budget != first:
             lines.append(f"budget: the REQUEST's {first:g} no longer holds; now " + self.budget_text())
         return lines
 
@@ -13113,7 +13125,7 @@ class CartCheck:
         return text
 
     def check_overruled(self, lines, owners, problems, about, proposed, better, payable):
-        aligned = about if isinstance(about, list) and len(about) == len(problems) else [None] * len(problems)
+        aligned = about if _is_list(about) and len(about) == len(problems) else [None] * len(problems)
         reasons = []
         for problem, said in zip(problems, aligned):
             evidence = self.review_problem(lines, owners, problem, said, proposed, better, payable)
@@ -13594,7 +13606,7 @@ class CartCheck:
         ident = str(entry.get('id') if isinstance(entry, dict) else entry)
         price = entry.get('price') if isinstance(entry, dict) else None
         if ident in self.rows and ident not in lost and ident not in self.gone and ident not in self.cart_ids() and ident not in [i for _, i in fits]:
-            fits.append((float(price) if isinstance(price, (int, float)) and not isinstance(price, bool) else float('inf'), ident))
+            fits.append((float(price) if _numeric(price) else float('inf'), ident))
         return ident
 
 class CartFill:
@@ -13766,7 +13778,7 @@ class CartFill:
         record = self.detail(ident)
         block = _facts(record)
         short = {k: v for k, v in record.items() if isinstance(v, str) and len(v) <= 80 and k not in ('title', 'name', 'description')}
-        return {**short, **{k: v for k, v in block.items() if isinstance(v, (str, int, float)) and not isinstance(v, bool)}}
+        return {**short, **{k: v for k, v in block.items() if _scalar(v)}}
 
     def twin_keys(self, number: int, prop: str) -> set[str]:
         want = _spelled(prop)
@@ -14311,6 +14323,26 @@ class Ending:
             re.escape(it.name) + r's?\b', self.request, re.I) for it in self.items)
         return _allocate(lines, demand, candidates, distinct, rules)
 
+    def short_range(self,ident):
+        unit = r'(?:±|\+\s*/\s*-)\s*([0-9]{1,9}(?:\.[0-9]{1,9})?)\s*([µmkM]?)(V|A|W|Pa|Hz|N|J|T|F|m|s)'
+        def scaled(m):
+            whole, _, part = m[1].partition('.')
+            scale = {'µ':1,'m':1000,'':10**6,'k':10**9,'M':10**12}
+            return int(whole+part.ljust(9,'0')) * scale[m[2]]
+        for _,need in self.needs_now():
+            prop, _, value = need.partition(':')
+            want = re.fullmatch(r'(?i:up to)\s*'+unit, value.strip())
+            if want and need not in self.ref_values and re.fullmatch(
+                    r'(?:measurement|measuring|instrument|sensor|input|detection) (?:range|span)',_words(prop)):
+                pairs = self.prop_pairs(ident,prop.strip(),True)
+                have = len(pairs)==1 and re.fullmatch(unit,pairs[0][1].strip())
+                if have and want[3]==have[3] and scaled(have)<scaled(want):
+                    text = '\n'.join([self.request]+self.shopper_words)
+                    hits = list(re.finditer(unit+r'(?=$|[\s.,!?;)])',text))
+                    return len(hits)==1 and hits[0].groups()==want.groups() and bool(re.search(
+                        r'\b(?:must (?:cover|support|measure|reach)|that measures|(?<!not )measuring) (?:up to )?$',text[:hits[0].start()],re.I))
+        return False
+
     def purchase_hold(self):
         if self.finished or self.left() <= 0:
             return 'the store episode has no remaining action'
@@ -14362,6 +14394,8 @@ class Ending:
                 self.log({'kind': 'review_reconciled', 'step': self.step, 'check_key': key,
                     'cart': lines, 'reasons': current, 'veto': True})
                 return CART_VETO
+        if len(self.items)==len(lines)==1 and self.short_range(next(iter(lines))):
+            return 'Insufficient measurement range'
         return self.purchase_duty_hold()
 
     def quiet(self, name: str, args: dict[str, Any]) -> dict[str, Any]:
@@ -14810,7 +14844,7 @@ class Ending:
 
     def checkout_stock_available(self, stock, qty):
         return (stock is True and qty == 1
-            or isinstance(stock, (int, float)) and not isinstance(stock, bool) and stock >= qty)
+            or _numeric(stock) and stock >= qty)
 
     def checkout_note_stock(self, ident, stock, qty, needed, tool, explicit_restock):
         scopes = [scope for scope in self.checkout_stock_scopes if ident in scope]
@@ -14861,7 +14895,7 @@ class Ending:
     def quote_lines(self, name, body, held, write):
         if not held or not isinstance(body, dict) or _cart_refused(body):
             return None
-        rows = [v for k, v in body.items() if isinstance(v, list)
+        rows = [v for k, v in body.items() if _is_list(v)
             and re.search(r'\b(?:lines|items|contents|cart|basket|trolley|bag)\b', _words(k))]
         if len(rows) != 1 or len(rows[0]) != len(held):
             return None
@@ -15331,6 +15365,8 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
             return
         trial = copy.copy(self)
         trial.full = {**self.full,**dict(pairs)}
+        trial.bindings = getattr(self,'bindings',{}).copy()
+        trial.trace = self.trace.copy()
         for i in ids:
             lines = {**held,i:1}
             if (trial.line_proven(i,n) and trial.assignments_fit(lines) and not trial.ruled_out(i,n)
@@ -15457,7 +15493,7 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
                         out.append((value.strip(), here))
                     elif isinstance(value, (dict, list)):
                         walk(value, here)
-            elif isinstance(node, list):
+            elif _is_list(node):
                 for value in node:
                     if isinstance(value, str) and value.strip() in self.rows:
                         out.append((value.strip(), off))
@@ -15971,7 +16007,7 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
             else:
                 self.compare_ok = max(self.compare_ok, len(args[many]))
         self.recent = (self.recent + [mark])[-3:]
-        self.id_args.update((name, k) for k, v in args.items() if (v if isinstance(v, list) else [v]) and all(isinstance(x, str) and x in self.rows for x in (v if isinstance(v, list) else [v])))
+        self.id_args.update((name, k) for k, v in args.items() if (v if _is_list(v) else [v]) and all(isinstance(x, str) and x in self.rows for x in (v if _is_list(v) else [v])))
         if name != self.role('cart') or not _cart_refused(observation):
             self.absorb(observation)
         if name == self.role('compare'):

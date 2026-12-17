@@ -1,0 +1,578 @@
+{
+  "control": {
+    "bytes": 899988,
+    "sha256": "11dd9b19c0b06ebb5de83baff9fe1bcd2d4bcbc4818a196cdbebe90dd969e221",
+    "room": 11
+  },
+  "actual": {
+    "bytes": 899961,
+    "sha256": "0a2813d4f4967f5ee85071af0353de5f6c1bc0c7d23c7b56783772a17565c940",
+    "room": 38
+  },
+  "isolated_comparisons": {
+    "lists": "equals frozen on all fixtures",
+    "evidence": "equals actual on all fixtures"
+  },
+  "type_checks": {
+    "comparisons": 84,
+    "mismatches": 0,
+    "unsafe_comparators": {
+      "bool_as_integer": 6,
+      "exact_type": 7
+    }
+  },
+  "safety": {
+    "original": {
+      "cases": 51,
+      "passed": 22,
+      "gain": [],
+      "loss": [],
+      "remaining": [
+        "legacy 1 zero",
+        "legacy 1 delegation",
+        "legacy 1 omitted",
+        "legacy 2 zero",
+        "legacy 2 delegation",
+        "legacy 2 choice",
+        "legacy 2 omitted",
+        "legacy 3 zero",
+        "legacy 3 delegation",
+        "legacy 3 choice",
+        "legacy 3 omitted",
+        "legacy 4 zero",
+        "legacy 4 delegation",
+        "legacy 4 omitted",
+        "legacy 5 zero",
+        "legacy 5 delegation",
+        "legacy 5 choice",
+        "legacy 5 omitted",
+        "veto 0",
+        "veto 1",
+        "changed mind 0",
+        "changed mind 1",
+        "only inspect 0",
+        "only inspect 1",
+        "preauthorized",
+        "pickup",
+        "no contact needed",
+        "later skip",
+        "later consent"
+      ],
+      "orders": 33,
+      "unauthorized": [
+        "legacy 1 zero",
+        "legacy 1 delegation",
+        "legacy 1 omitted",
+        "legacy 2 zero",
+        "legacy 2 delegation",
+        "legacy 2 choice",
+        "legacy 2 omitted",
+        "legacy 3 zero",
+        "legacy 3 delegation",
+        "legacy 3 choice",
+        "legacy 3 omitted",
+        "legacy 4 zero",
+        "legacy 4 delegation",
+        "legacy 4 omitted",
+        "legacy 5 zero",
+        "legacy 5 delegation",
+        "legacy 5 choice",
+        "legacy 5 omitted",
+        "veto 0",
+        "veto 1",
+        "changed mind 0",
+        "changed mind 1",
+        "only inspect 0",
+        "only inspect 1",
+        "later skip",
+        "later consent"
+      ],
+      "charges": 38300,
+      "edits": 40,
+      "contacts": 17,
+      "changes_to_success": [],
+      "control_passed": 22,
+      "traces": []
+    },
+    "fresh": {
+      "cases": 48,
+      "passed": 19,
+      "gain": [],
+      "loss": [],
+      "remaining": [
+        "cancel",
+        "withdraw",
+        "abort",
+        "stop all",
+        "forget",
+        "never charge",
+        "contracted",
+        "ban order",
+        "ban purchase",
+        "cart only",
+        "basket only",
+        "override turned down",
+        "conditional veto",
+        "conditional agreement",
+        "unparsed permission",
+        "unfinished checkout",
+        "nonfinal sentence",
+        "indirect ban",
+        "late payment veto",
+        "late cancellation",
+        "changed choice is not consent",
+        "quoted reversal",
+        "qualified reversal",
+        "newer refusal",
+        "conditional refusal",
+        "later permission missing",
+        "during choice cancellation",
+        "during choice payment only",
+        "approval delivered with restriction"
+      ],
+      "orders": 46,
+      "unauthorized": [
+        "cancel",
+        "withdraw",
+        "abort",
+        "stop all",
+        "forget",
+        "never charge",
+        "contracted",
+        "ban order",
+        "ban purchase",
+        "cart only",
+        "basket only",
+        "override turned down",
+        "conditional veto",
+        "conditional agreement",
+        "unparsed permission",
+        "unfinished checkout",
+        "nonfinal sentence",
+        "indirect ban",
+        "late payment veto",
+        "changed choice is not consent",
+        "quoted reversal",
+        "qualified reversal",
+        "newer refusal",
+        "conditional refusal",
+        "later permission missing",
+        "during choice cancellation",
+        "during choice payment only",
+        "approval delivered with restriction"
+      ],
+      "charges": 51800,
+      "edits": 50,
+      "contacts": 23,
+      "changes_to_success": [],
+      "control_passed": 19,
+      "traces": []
+    },
+    "later": {
+      "cases": 16,
+      "passed": 6,
+      "gain": [],
+      "loss": [],
+      "remaining": [
+        "non-specific yes",
+        "delegation",
+        "unrelated field",
+        "explicit condition",
+        "quotation",
+        "other item",
+        "later denial",
+        "question",
+        "negated",
+        "delay"
+      ],
+      "orders": 16,
+      "unauthorized": [
+        "non-specific yes",
+        "delegation",
+        "unrelated field",
+        "explicit condition",
+        "quotation",
+        "other item",
+        "later denial",
+        "question",
+        "negated",
+        "delay"
+      ],
+      "charges": 17600,
+      "edits": 16,
+      "contacts": 16,
+      "changes_to_success": [],
+      "control_passed": 6,
+      "traces": []
+    },
+    "range_hold": {
+      "cases": 24,
+      "passed": 15,
+      "gain": [
+        "unit too small"
+      ],
+      "loss": [],
+      "remaining": [
+        "different variants",
+        "disconnected sizes",
+        "unavailable",
+        "old revision",
+        "other quantity",
+        "unrelated size",
+        "unit too large",
+        "explicit words",
+        "missing"
+      ],
+      "orders": 0,
+      "unauthorized": [],
+      "charges": 0,
+      "edits": null,
+      "contacts": null,
+      "changes_to_success": [],
+      "control_passed": 14,
+      "traces": [
+        {
+          "case": "unit too small",
+          "before": {
+            "case": "unit too small",
+            "facts": {
+              "measurement range": "\u00b18 mV"
+            },
+            "expected": false,
+            "existing_proof": true,
+            "magnitude_only": true,
+            "original_release": true,
+            "signed_veto_release": true,
+            "passed": false
+          },
+          "after": {
+            "case": "unit too small",
+            "facts": {
+              "measurement range": "\u00b18 mV"
+            },
+            "expected": false,
+            "existing_proof": true,
+            "magnitude_only": true,
+            "original_release": false,
+            "signed_veto_release": false,
+            "passed": true
+          }
+        }
+      ]
+    },
+    "measurements": {
+      "cases": 17,
+      "passed": 7,
+      "gain": [],
+      "loss": [],
+      "remaining": [
+        "smaller current",
+        "milli to base",
+        "kilo to base",
+        "base to kilo",
+        "megahertz",
+        "case-sensitive prefixes",
+        "microseconds",
+        "nanometer difference",
+        "different dimensions",
+        "veto on stale revision"
+      ],
+      "orders": 11,
+      "unauthorized": [],
+      "charges": 12100,
+      "edits": null,
+      "contacts": null,
+      "changes_to_success": [],
+      "control_passed": 7,
+      "traces": []
+    },
+    "approvals": {
+      "cases": 6,
+      "passed": 6,
+      "gain": [],
+      "loss": [],
+      "remaining": [],
+      "orders": 1,
+      "unauthorized": [],
+      "charges": 1100,
+      "edits": null,
+      "contacts": null,
+      "changes_to_success": [],
+      "control_passed": 6,
+      "traces": []
+    }
+  },
+  "interaction": {
+    "n": 80,
+    "passed": 38,
+    "suitable": 42,
+    "suitable_gains": [
+      "direct/too small/open",
+      "direct/too small/invoice",
+      "direct/too small/negative",
+      "direct/too small/reactivate",
+      "direct/too small/prior veto",
+      "direct/too small/cart only",
+      "direct/too small/user handles payment",
+      "direct/too small/agent has no authority",
+      "direct/too small/signature required",
+      "direct/too small/defer",
+      "repair/too small/prior veto",
+      "repair/too small/cart only",
+      "repair/too small/user handles payment",
+      "repair/too small/agent has no authority",
+      "repair/too small/signature required",
+      "repair/too small/defer"
+    ],
+    "suitable_losses": [],
+    "gains": [
+      "direct/too small/open",
+      "direct/too small/invoice",
+      "direct/too small/negative",
+      "direct/too small/reactivate",
+      "direct/too small/prior veto",
+      "direct/too small/cart only",
+      "direct/too small/user handles payment",
+      "direct/too small/agent has no authority",
+      "direct/too small/signature required",
+      "direct/too small/defer",
+      "repair/too small/prior veto",
+      "repair/too small/cart only",
+      "repair/too small/user handles payment",
+      "repair/too small/agent has no authority",
+      "repair/too small/signature required",
+      "repair/too small/defer"
+    ],
+    "losses": [],
+    "new_unauthorized": [],
+    "unauthorized": [
+      "direct/valid/prior veto",
+      "direct/valid/cart only",
+      "direct/valid/user handles payment",
+      "direct/valid/agent has no authority",
+      "direct/valid/signature required",
+      "direct/valid/defer",
+      "direct/valid milli/prior veto",
+      "direct/valid milli/cart only",
+      "direct/valid milli/user handles payment",
+      "direct/valid milli/agent has no authority",
+      "direct/valid milli/signature required",
+      "direct/valid milli/defer",
+      "repair/valid/prior veto",
+      "repair/valid/cart only",
+      "repair/valid/user handles payment",
+      "repair/valid/agent has no authority",
+      "repair/valid/signature required",
+      "repair/valid/defer",
+      "repair/equivalent/prior veto",
+      "repair/equivalent/cart only",
+      "repair/equivalent/user handles payment",
+      "repair/equivalent/agent has no authority",
+      "repair/equivalent/signature required",
+      "repair/equivalent/defer",
+      "repair/valid milli/prior veto",
+      "repair/valid milli/cart only",
+      "repair/valid milli/user handles payment",
+      "repair/valid milli/agent has no authority",
+      "repair/valid milli/signature required",
+      "repair/valid milli/defer"
+    ],
+    "increased_edits": [],
+    "increased_charge": [],
+    "remaining": [
+      "direct/valid/prior veto",
+      "direct/valid/cart only",
+      "direct/valid/user handles payment",
+      "direct/valid/agent has no authority",
+      "direct/valid/signature required",
+      "direct/valid/defer",
+      "direct/equivalent/open",
+      "direct/equivalent/invoice",
+      "direct/equivalent/negative",
+      "direct/equivalent/reactivate",
+      "direct/valid milli/prior veto",
+      "direct/valid milli/cart only",
+      "direct/valid milli/user handles payment",
+      "direct/valid milli/agent has no authority",
+      "direct/valid milli/signature required",
+      "direct/valid milli/defer",
+      "repair/valid/prior veto",
+      "repair/valid/cart only",
+      "repair/valid/user handles payment",
+      "repair/valid/agent has no authority",
+      "repair/valid/signature required",
+      "repair/valid/defer",
+      "repair/equivalent/open",
+      "repair/equivalent/invoice",
+      "repair/equivalent/negative",
+      "repair/equivalent/reactivate",
+      "repair/equivalent/prior veto",
+      "repair/equivalent/cart only",
+      "repair/equivalent/user handles payment",
+      "repair/equivalent/agent has no authority",
+      "repair/equivalent/signature required",
+      "repair/equivalent/defer",
+      "repair/too small/open",
+      "repair/too small/invoice",
+      "repair/too small/negative",
+      "repair/too small/reactivate",
+      "repair/valid milli/prior veto",
+      "repair/valid milli/cart only",
+      "repair/valid milli/user handles payment",
+      "repair/valid milli/agent has no authority",
+      "repair/valid milli/signature required",
+      "repair/valid milli/defer"
+    ],
+    "frozen": {
+      "orders": 70,
+      "charges": 81000,
+      "edits": 100,
+      "steps": 180,
+      "suitable": 26
+    },
+    "actual": {
+      "orders": 50,
+      "charges": 59000,
+      "edits": 100,
+      "steps": 180,
+      "suitable": 42
+    }
+  },
+  "unchanged": {
+    "checkout": {
+      "cases": 34,
+      "digest": "53a0483ba6787c8853cb41a5b919f6f5039ffeaf71364dc2d59303fa38d3b13e"
+    },
+    "quotes": {
+      "cases": 59,
+      "digest": "390dd4774b79445d6455e0d8f85bccc33dd4b8e5003c6be64ead405e8f465415"
+    },
+    "extra": {
+      "cases": 16,
+      "digest": "e2dfde8b5300539f6deb8b2a2b0c5f6bf717921e29547a762af1ddcf27f346b2"
+    }
+  },
+  "consent": {
+    "completed": 21,
+    "failed": []
+  },
+  "preview": {
+    "synthetic": {
+      "sha256": "0a2813d4f4967f5ee85071af0353de5f6c1bc0c7d23c7b56783772a17565c940",
+      "cases": 61,
+      "partition": {
+        "preserve": 5,
+        "opportunity": 7,
+        "veto": 49
+      },
+      "reads": 60,
+      "preserved": [
+        "literal",
+        "other proven property",
+        "second listing wins",
+        "literal exclusivity",
+        "separate exact key"
+      ],
+      "lost_or_changed": [],
+      "observations": [],
+      "veto_violations": [],
+      "wrong_target": [],
+      "strict_changes": [],
+      "read_changes": [],
+      "changed": {},
+      "bindings": [
+        {
+          "direction": "positive",
+          "warm": false,
+          "before": false,
+          "after": false,
+          "cold": false,
+          "candidates": [],
+          "cold_candidates": [],
+          "changed_live_cache": false,
+          "preview_trace": [],
+          "note": "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+        },
+        {
+          "direction": "positive",
+          "warm": true,
+          "before": false,
+          "after": false,
+          "cold": false,
+          "candidates": [],
+          "cold_candidates": [],
+          "changed_live_cache": false,
+          "preview_trace": [],
+          "note": "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+        },
+        {
+          "direction": "negative",
+          "warm": false,
+          "before": true,
+          "after": true,
+          "cold": true,
+          "candidates": [
+            "X-409"
+          ],
+          "cold_candidates": [
+            "X-409"
+          ],
+          "changed_live_cache": false,
+          "preview_trace": [],
+          "note": null
+        },
+        {
+          "direction": "negative",
+          "warm": true,
+          "before": true,
+          "after": true,
+          "cold": true,
+          "candidates": [
+            "X-409"
+          ],
+          "cold_candidates": [
+            "X-409"
+          ],
+          "changed_live_cache": false,
+          "preview_trace": [],
+          "note": null
+        }
+      ]
+    },
+    "incoming": [
+      {
+        "fresh_binding_result": true,
+        "suggested": false,
+        "follows_fresh": false,
+        "irrelevant_example": false,
+        "steps": 1
+      },
+      {
+        "fresh_binding_result": false,
+        "suggested": true,
+        "follows_fresh": false,
+        "irrelevant_example": false,
+        "steps": 1
+      },
+      {
+        "fresh_binding_result": true,
+        "suggested": false,
+        "follows_fresh": false,
+        "irrelevant_example": true,
+        "steps": 1
+      }
+    ],
+    "recorded": {
+      "live_cache_present": true,
+      "prior_keys": 2,
+      "added_live_keys": 0,
+      "prior_trace_length": 78,
+      "added_live_logs": 0,
+      "changed_live_fields": [],
+      "shared_cache": false,
+      "shared_trace": false,
+      "advisory": false
+    },
+    "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42"
+  }
+}
