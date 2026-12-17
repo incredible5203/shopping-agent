@@ -1,0 +1,589 @@
+{
+  "sha256": "050a07efbd371cf12b466de93fbcfadd13c89fd1fbf5a4a308c9fc3f69ae4e8f",
+  "units": "micro USD",
+  "limit": 48900,
+  "synthetic_fee": 500,
+  "entry": [
+    {
+      "response_cost": 500,
+      "reply": "yes",
+      "steps": 3,
+      "actual_model_calls": 8,
+      "internal_calls": 7,
+      "final_counter": 4000,
+      "accounting_order": [
+        "brief",
+        "forbid",
+        "loop",
+        "loop",
+        "loop",
+        "loop",
+        "gate",
+        "gate"
+      ],
+      "calls_starting_at_or_above_limit": [],
+      "actions": [
+        "set_quantity",
+        "ask",
+        "checkout"
+      ]
+    },
+    {
+      "response_cost": 8150,
+      "reply": "yes",
+      "steps": 3,
+      "actual_model_calls": 8,
+      "internal_calls": 7,
+      "final_counter": 65200,
+      "accounting_order": [
+        "brief",
+        "forbid",
+        "loop",
+        "loop",
+        "loop",
+        "loop",
+        "gate",
+        "gate"
+      ],
+      "calls_starting_at_or_above_limit": [
+        "gate",
+        "gate"
+      ],
+      "actions": [
+        "set_quantity",
+        "ask",
+        "checkout"
+      ]
+    },
+    {
+      "response_cost": 9000,
+      "reply": "yes",
+      "steps": 3,
+      "actual_model_calls": 8,
+      "internal_calls": 7,
+      "final_counter": 72000,
+      "accounting_order": [
+        "brief",
+        "forbid",
+        "loop",
+        "loop",
+        "loop",
+        "loop",
+        "gate",
+        "gate"
+      ],
+      "calls_starting_at_or_above_limit": [
+        "gate",
+        "gate"
+      ],
+      "actions": [
+        "set_quantity",
+        "ask",
+        "checkout"
+      ]
+    },
+    {
+      "response_cost": 12000,
+      "reply": "yes",
+      "steps": 3,
+      "actual_model_calls": 8,
+      "internal_calls": 7,
+      "final_counter": 96000,
+      "accounting_order": [
+        "brief",
+        "forbid",
+        "loop",
+        "loop",
+        "loop",
+        "loop",
+        "gate",
+        "gate"
+      ],
+      "calls_starting_at_or_above_limit": [
+        "loop",
+        "gate",
+        "gate"
+      ],
+      "actions": [
+        "set_quantity",
+        "ask",
+        "checkout"
+      ]
+    },
+    {
+      "response_cost": 15000,
+      "reply": "yes",
+      "steps": 3,
+      "actual_model_calls": 7,
+      "internal_calls": 6,
+      "final_counter": 105000,
+      "accounting_order": [
+        "brief",
+        "forbid",
+        "loop",
+        "loop",
+        "loop",
+        "gate",
+        "gate"
+      ],
+      "calls_starting_at_or_above_limit": [
+        "loop",
+        "gate",
+        "gate"
+      ],
+      "actions": [
+        "set_quantity",
+        "ask",
+        "checkout"
+      ]
+    },
+    {
+      "response_cost": 9000,
+      "reply": "no",
+      "steps": 10,
+      "actual_model_calls": 10,
+      "internal_calls": 9,
+      "final_counter": 90000,
+      "accounting_order": [
+        "brief",
+        "forbid",
+        "loop",
+        "loop",
+        "loop",
+        "loop",
+        "gate",
+        "gate",
+        "loop",
+        "loop"
+      ],
+      "calls_starting_at_or_above_limit": [
+        "gate",
+        "gate",
+        "loop",
+        "loop"
+      ],
+      "actions": [
+        "set_quantity",
+        "ask",
+        "checkout"
+      ]
+    },
+    {
+      "response_cost": "tokens",
+      "reply": "yes",
+      "steps": 3,
+      "actual_model_calls": 8,
+      "internal_calls": 7,
+      "final_counter": 0,
+      "accounting_order": [
+        "brief",
+        "forbid",
+        "loop",
+        "loop",
+        "loop",
+        "loop",
+        "gate",
+        "gate"
+      ],
+      "calls_starting_at_or_above_limit": null,
+      "actions": [
+        "set_quantity",
+        "ask",
+        "checkout"
+      ]
+    }
+  ],
+  "thresholds": {
+    "pre_call_balance_by_route": [
+      {
+        "start": 0,
+        "loop": [
+          0
+        ],
+        "recovery_loop": [
+          0
+        ],
+        "approval": [
+          0,
+          500
+        ]
+      },
+      {
+        "start": 48400,
+        "loop": [
+          48400
+        ],
+        "recovery_loop": [
+          48400
+        ],
+        "approval": [
+          48400,
+          48900
+        ]
+      },
+      {
+        "start": 48401,
+        "loop": [
+          48401
+        ],
+        "recovery_loop": [
+          48401
+        ],
+        "approval": [
+          48401,
+          48901
+        ]
+      },
+      {
+        "start": 48855,
+        "loop": [
+          48855
+        ],
+        "recovery_loop": [
+          48855
+        ],
+        "approval": [
+          48855,
+          49355
+        ]
+      },
+      {
+        "start": 48856,
+        "loop": [
+          48856
+        ],
+        "recovery_loop": [
+          48856
+        ],
+        "approval": [
+          48856,
+          49356
+        ]
+      },
+      {
+        "start": 48899,
+        "loop": [
+          48899
+        ],
+        "recovery_loop": [
+          48899
+        ],
+        "approval": [
+          48899,
+          49399
+        ]
+      },
+      {
+        "start": 48900,
+        "loop": [
+          48900
+        ],
+        "recovery_loop": [
+          48900
+        ],
+        "approval": [
+          48900,
+          49400
+        ]
+      },
+      {
+        "start": 48901,
+        "loop": [
+          48901
+        ],
+        "recovery_loop": [
+          48901
+        ],
+        "approval": [
+          48901,
+          49401
+        ]
+      },
+      {
+        "start": 51999,
+        "loop": [
+          51999
+        ],
+        "recovery_loop": [
+          51999
+        ],
+        "approval": [
+          51999,
+          52499
+        ]
+      },
+      {
+        "start": 52000,
+        "loop": [
+          52000
+        ],
+        "recovery_loop": [
+          52000
+        ],
+        "approval": [
+          52000,
+          52500
+        ]
+      },
+      {
+        "start": 52001,
+        "loop": [
+          52001
+        ],
+        "recovery_loop": [
+          52001
+        ],
+        "approval": [
+          52001,
+          52501
+        ]
+      },
+      {
+        "start": 54999,
+        "loop": [
+          54999
+        ],
+        "recovery_loop": [
+          54999
+        ],
+        "approval": [
+          54999,
+          55499
+        ]
+      },
+      {
+        "start": 55000,
+        "loop": [
+          55000
+        ],
+        "recovery_loop": [
+          55000
+        ],
+        "approval": [
+          55000,
+          55500
+        ]
+      },
+      {
+        "start": 55001,
+        "loop": [
+          55001
+        ],
+        "recovery_loop": [
+          55001
+        ],
+        "approval": [
+          55001,
+          55501
+        ]
+      },
+      {
+        "start": 71999,
+        "loop": [
+          71999
+        ],
+        "recovery_loop": [
+          71999
+        ],
+        "approval": [
+          71999,
+          72499
+        ]
+      },
+      {
+        "start": 72000,
+        "loop": [],
+        "recovery_loop": [
+          72000
+        ],
+        "approval": [
+          72000,
+          72500
+        ]
+      },
+      {
+        "start": 72001,
+        "loop": [],
+        "recovery_loop": [
+          72001
+        ],
+        "approval": [
+          72001,
+          72501
+        ]
+      },
+      {
+        "start": 81999,
+        "loop": [],
+        "recovery_loop": [
+          81999
+        ],
+        "approval": [
+          81999,
+          82499
+        ]
+      },
+      {
+        "start": 82000,
+        "loop": [],
+        "recovery_loop": [],
+        "approval": [
+          82000,
+          82500
+        ]
+      },
+      {
+        "start": 82001,
+        "loop": [],
+        "recovery_loop": [],
+        "approval": [
+          82001,
+          82501
+        ]
+      }
+    ],
+    "counts_for_starts_at_or_above_limit": {
+      "loop": {
+        "cases_at_or_above": 14,
+        "admitted_cases": 9,
+        "calls_at_or_above": 9
+      },
+      "recovery_loop": {
+        "cases_at_or_above": 14,
+        "admitted_cases": 12,
+        "calls_at_or_above": 12
+      },
+      "approval": {
+        "cases_at_or_above": 14,
+        "admitted_cases": 14,
+        "calls_at_or_above": 28
+      }
+    }
+  },
+  "accounting": {
+    "usage": [
+      {
+        "case": "named_cost",
+        "cost_delta": 500
+      },
+      {
+        "case": "zero_cost",
+        "cost_delta": 0
+      },
+      {
+        "case": "usage_absent",
+        "cost_delta": 0
+      },
+      {
+        "case": "token_counts_only",
+        "cost_delta": 0
+      },
+      {
+        "case": "cost_null",
+        "cost_delta": 0
+      },
+      {
+        "case": "cost_string",
+        "cost_delta": 0
+      }
+    ],
+    "malformed_then_fallback": {
+      "pre_call": [
+        48800,
+        49300
+      ],
+      "final": 49800,
+      "repeated_prompt_additional_calls": 0
+    }
+  },
+  "repeated_errors": {
+    "persistent_single_model": [
+      {
+        "status": 402,
+        "body": "insufficient credits",
+        "internal_calls": 1,
+        "no_credit": true,
+        "max_tokens": [
+          6000,
+          6000,
+          6000,
+          6000
+        ],
+        "waited": 34
+      },
+      {
+        "status": 402,
+        "body": "can only afford 250 tokens",
+        "internal_calls": 1,
+        "no_credit": true,
+        "max_tokens": [
+          6000,
+          6000,
+          6000,
+          6000
+        ],
+        "waited": 34
+      },
+      {
+        "status": 402,
+        "body": "in-flight reservation",
+        "internal_calls": 1,
+        "no_credit": true,
+        "max_tokens": [
+          6000,
+          6000,
+          6000,
+          6000
+        ],
+        "waited": 34
+      },
+      {
+        "status": 403,
+        "body": "key limit exceeded",
+        "internal_calls": 1,
+        "no_credit": false,
+        "max_tokens": [
+          6000
+        ],
+        "waited": 0
+      },
+      {
+        "status": 429,
+        "body": "busy",
+        "internal_calls": 1,
+        "no_credit": false,
+        "max_tokens": [
+          6000,
+          6000,
+          6000,
+          6000
+        ],
+        "waited": 34
+      },
+      {
+        "status": 500,
+        "body": "server error",
+        "internal_calls": 1,
+        "no_credit": false,
+        "max_tokens": [
+          6000,
+          6000,
+          6000,
+          6000
+        ],
+        "waited": 34
+      }
+    ],
+    "default_loop_after_403": {
+      "attempts": 2,
+      "internal_calls": 2,
+      "no_credit": false,
+      "final": 500
+    }
+  },
+  "direct_think_controls": {
+    "call_count_full": 0,
+    "time_low": 0,
+    "no_credit": 1
+  }
+}

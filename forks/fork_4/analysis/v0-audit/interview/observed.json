@@ -1,0 +1,826 @@
+{
+  "source_sha256": "050a07efbd371cf12b466de93fbcfadd13c89fd1fbf5a4a308c9fc3f69ae4e8f",
+  "cases": [
+    {
+      "reply": "unclear",
+      "two_items": false,
+      "request": "Buy one mug. Before choosing, ask me about color and get my answer. You may send 2 messages.",
+      "max_length": null,
+      "simulated_crowded_override": false,
+      "order_encoding": null,
+      "actions": [
+        "ask",
+        "ask",
+        "set_quantity",
+        "checkout"
+      ],
+      "messages": [
+        [
+          "What color or material would you like for the mug?",
+          "I didn't follow that. Could you rephrase it?"
+        ],
+        [
+          "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?",
+          "I have no preference."
+        ]
+      ],
+      "interpretation": {
+        "needs": [],
+        "drop": [],
+        "free": [],
+        "crowded": [],
+        "budget": null
+      },
+      "events": [
+        {
+          "kind": "list_settled",
+          "done": [
+            "color",
+            "material"
+          ]
+        },
+        {
+          "kind": "hw_reach",
+          "width": 8,
+          "answered_lists": 1
+        },
+        {
+          "kind": "list_settled",
+          "done": []
+        }
+      ],
+      "gate_messages_left": [],
+      "color_resolved": false,
+      "approval_received": null
+    },
+    {
+      "reply": "crowded",
+      "two_items": false,
+      "request": "Buy one mug. Before choosing, ask me about color and get my answer. You may send 2 messages.",
+      "max_length": null,
+      "simulated_crowded_override": false,
+      "order_encoding": null,
+      "actions": [
+        "ask",
+        "ask",
+        "set_quantity",
+        "checkout"
+      ],
+      "messages": [
+        [
+          "What color or material would you like for the mug?",
+          "One question at a time, please."
+        ],
+        [
+          "What color would you like for the mug?",
+          "My color has to be blue."
+        ]
+      ],
+      "interpretation": {
+        "needs": [],
+        "drop": [],
+        "free": [],
+        "crowded": [
+          1
+        ],
+        "budget": null
+      },
+      "events": [
+        {
+          "kind": "lists_off"
+        }
+      ],
+      "gate_messages_left": [],
+      "color_resolved": true,
+      "approval_received": null
+    },
+    {
+      "reply": "indifferent",
+      "two_items": false,
+      "request": "Buy one mug. Before choosing, ask me about color and get my answer. You may send 2 messages.",
+      "max_length": null,
+      "simulated_crowded_override": false,
+      "order_encoding": null,
+      "actions": [
+        "ask",
+        "ask",
+        "set_quantity",
+        "checkout"
+      ],
+      "messages": [
+        [
+          "What color or material would you like for the mug?",
+          "I have no preference on either. Both are up to you."
+        ],
+        [
+          "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?",
+          "I have no preference."
+        ]
+      ],
+      "interpretation": {
+        "needs": [],
+        "drop": [],
+        "free": [
+          {
+            "item": 1,
+            "property": "color"
+          },
+          {
+            "item": 1,
+            "property": "material"
+          }
+        ],
+        "crowded": [],
+        "budget": null
+      },
+      "events": [
+        {
+          "kind": "list_settled",
+          "done": [
+            "color",
+            "material"
+          ]
+        },
+        {
+          "kind": "hw_reach",
+          "width": 8,
+          "answered_lists": 1
+        },
+        {
+          "kind": "list_settled",
+          "done": []
+        }
+      ],
+      "gate_messages_left": [],
+      "color_resolved": true,
+      "approval_received": null
+    },
+    {
+      "reply": "both",
+      "two_items": false,
+      "request": "Buy one mug. Before choosing, ask me about color and get my answer. You may send 2 messages.",
+      "max_length": null,
+      "simulated_crowded_override": false,
+      "order_encoding": null,
+      "actions": [
+        "ask",
+        "ask",
+        "set_quantity",
+        "checkout"
+      ],
+      "messages": [
+        [
+          "What color or material would you like for the mug?",
+          "I want blue for color and ceramic for material."
+        ],
+        [
+          "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?",
+          "I have no preference."
+        ]
+      ],
+      "interpretation": {
+        "needs": [
+          {
+            "item": 1,
+            "need": "color: blue",
+            "points": false
+          },
+          {
+            "item": 1,
+            "need": "material: ceramic",
+            "points": false
+          }
+        ],
+        "drop": [],
+        "free": [],
+        "crowded": [],
+        "budget": null
+      },
+      "events": [
+        {
+          "kind": "list_settled",
+          "done": [
+            "color"
+          ],
+          "kept": []
+        },
+        {
+          "kind": "hw_reach",
+          "width": 8,
+          "answered_lists": 1
+        },
+        {
+          "kind": "list_settled",
+          "done": []
+        }
+      ],
+      "gate_messages_left": [],
+      "color_resolved": true,
+      "approval_received": null
+    },
+    {
+      "reply": "first_only",
+      "two_items": false,
+      "request": "Buy one mug. Before choosing, ask me about color and get my answer. You may send 2 messages.",
+      "max_length": null,
+      "simulated_crowded_override": false,
+      "order_encoding": null,
+      "actions": [
+        "ask",
+        "ask",
+        "set_quantity",
+        "checkout"
+      ],
+      "messages": [
+        [
+          "What color or material would you like for the mug?",
+          "My color has to be blue."
+        ],
+        [
+          "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?",
+          "I have no preference."
+        ]
+      ],
+      "interpretation": {
+        "needs": [
+          {
+            "item": 1,
+            "need": "color: blue",
+            "points": false
+          }
+        ],
+        "drop": [],
+        "free": [],
+        "crowded": [],
+        "budget": null
+      },
+      "events": [
+        {
+          "kind": "list_settled",
+          "done": [
+            "color"
+          ],
+          "kept": [
+            "material"
+          ]
+        },
+        {
+          "kind": "hw_reach",
+          "width": 8,
+          "answered_lists": 1
+        },
+        {
+          "kind": "list_settled",
+          "done": []
+        }
+      ],
+      "gate_messages_left": [],
+      "color_resolved": true,
+      "approval_received": null
+    },
+    {
+      "reply": "second_only",
+      "two_items": false,
+      "request": "Buy one mug. Before choosing, ask me about color and get my answer. You may send 2 messages.",
+      "max_length": null,
+      "simulated_crowded_override": false,
+      "order_encoding": null,
+      "actions": [
+        "ask",
+        "ask",
+        "set_quantity",
+        "checkout"
+      ],
+      "messages": [
+        [
+          "What color or material would you like for the mug?",
+          "The material must be ceramic."
+        ],
+        [
+          "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?",
+          "I have no preference."
+        ]
+      ],
+      "interpretation": {
+        "needs": [
+          {
+            "item": 1,
+            "need": "material: ceramic",
+            "points": false
+          }
+        ],
+        "drop": [],
+        "free": [],
+        "crowded": [],
+        "budget": null
+      },
+      "events": [
+        {
+          "kind": "list_settled",
+          "done": [
+            "color",
+            "material"
+          ],
+          "kept": []
+        },
+        {
+          "kind": "hw_reach",
+          "width": 8,
+          "answered_lists": 1
+        },
+        {
+          "kind": "list_settled",
+          "done": []
+        }
+      ],
+      "gate_messages_left": [],
+      "color_resolved": false,
+      "approval_received": null
+    },
+    {
+      "reply": "unclear",
+      "two_items": false,
+      "request": "Buy one mug. Before choosing, ask me about color and get my answer. You may send 2 messages.",
+      "max_length": 62,
+      "simulated_crowded_override": false,
+      "order_encoding": null,
+      "actions": [
+        "ask",
+        "ask",
+        "set_quantity",
+        "checkout"
+      ],
+      "messages": [
+        [
+          "What color or material would you like for the mug?",
+          "I didn't follow that. Could you rephrase it?"
+        ],
+        [
+          "What capacity, shape or height would you like for the mug?",
+          "I have no preference."
+        ]
+      ],
+      "interpretation": {
+        "needs": [],
+        "drop": [],
+        "free": [],
+        "crowded": [],
+        "budget": null
+      },
+      "events": [
+        {
+          "kind": "list_settled",
+          "done": [
+            "color",
+            "material"
+          ]
+        },
+        {
+          "kind": "hw_reach",
+          "width": 8,
+          "answered_lists": 1
+        },
+        {
+          "kind": "list_settled",
+          "done": [
+            "capacity",
+            "shape",
+            "height"
+          ]
+        }
+      ],
+      "gate_messages_left": [],
+      "color_resolved": false,
+      "approval_received": null
+    },
+    {
+      "reply": "unclear",
+      "two_items": true,
+      "request": "Buy one mug and one plate. Before choosing the mug, ask about its color and get my answer. You may send 2 messages.",
+      "max_length": null,
+      "simulated_crowded_override": false,
+      "order_encoding": null,
+      "actions": [
+        "ask",
+        "ask",
+        "set_quantity",
+        "set_quantity",
+        "checkout"
+      ],
+      "messages": [
+        [
+          "What color or material would you like for the mug?",
+          "I didn't follow that. Could you rephrase it?"
+        ],
+        [
+          "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the plate?",
+          "I have no preference."
+        ]
+      ],
+      "interpretation": {
+        "needs": [],
+        "drop": [],
+        "free": [],
+        "crowded": [],
+        "budget": null
+      },
+      "events": [
+        {
+          "kind": "list_settled",
+          "done": [
+            "color",
+            "material"
+          ]
+        },
+        {
+          "kind": "hw_reach",
+          "width": 8,
+          "answered_lists": 1
+        },
+        {
+          "kind": "list_settled",
+          "done": []
+        }
+      ],
+      "gate_messages_left": [],
+      "color_resolved": false,
+      "approval_received": null
+    },
+    {
+      "reply": "crowded",
+      "two_items": true,
+      "request": "Buy one mug and one plate. Before choosing the mug, ask about its color and get my answer. You may send 2 messages.",
+      "max_length": null,
+      "simulated_crowded_override": false,
+      "order_encoding": null,
+      "actions": [
+        "ask",
+        "ask",
+        "set_quantity",
+        "set_quantity",
+        "checkout"
+      ],
+      "messages": [
+        [
+          "What color or material would you like for the mug?",
+          "One question at a time, please."
+        ],
+        [
+          "What color would you like for the mug?",
+          "My color has to be blue."
+        ]
+      ],
+      "interpretation": {
+        "needs": [],
+        "drop": [],
+        "free": [],
+        "crowded": [
+          1
+        ],
+        "budget": null
+      },
+      "events": [
+        {
+          "kind": "lists_off"
+        }
+      ],
+      "gate_messages_left": [],
+      "color_resolved": true,
+      "approval_received": null
+    },
+    {
+      "reply": "both",
+      "two_items": true,
+      "request": "Buy one mug and one plate. Before choosing the mug, ask about its color and get my answer. You may send 2 messages.",
+      "max_length": null,
+      "simulated_crowded_override": false,
+      "order_encoding": null,
+      "actions": [
+        "ask",
+        "ask",
+        "set_quantity",
+        "set_quantity",
+        "checkout"
+      ],
+      "messages": [
+        [
+          "What color or material would you like for the mug?",
+          "I want blue for color and ceramic for material."
+        ],
+        [
+          "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the plate?",
+          "I have no preference."
+        ]
+      ],
+      "interpretation": {
+        "needs": [
+          {
+            "item": 1,
+            "need": "color: blue",
+            "points": false
+          },
+          {
+            "item": 1,
+            "need": "material: ceramic",
+            "points": false
+          }
+        ],
+        "drop": [],
+        "free": [],
+        "crowded": [],
+        "budget": null
+      },
+      "events": [
+        {
+          "kind": "list_settled",
+          "done": [
+            "color"
+          ],
+          "kept": []
+        },
+        {
+          "kind": "hw_reach",
+          "width": 8,
+          "answered_lists": 1
+        },
+        {
+          "kind": "list_settled",
+          "done": []
+        }
+      ],
+      "gate_messages_left": [],
+      "color_resolved": true,
+      "approval_received": null
+    },
+    {
+      "reply": "unclear",
+      "two_items": true,
+      "request": "Buy one mug and one plate. Before choosing the mug, ask about its color and get my answer. You may send 2 messages.",
+      "max_length": null,
+      "simulated_crowded_override": true,
+      "order_encoding": null,
+      "actions": [
+        "ask",
+        "ask",
+        "set_quantity",
+        "set_quantity",
+        "checkout"
+      ],
+      "messages": [
+        [
+          "What color or material would you like for the mug?",
+          "I didn't follow that. Could you rephrase it?"
+        ],
+        [
+          "What color would you like for the mug?",
+          "My color has to be blue."
+        ]
+      ],
+      "interpretation": {
+        "needs": [],
+        "drop": [],
+        "free": [],
+        "crowded": [
+          1
+        ],
+        "budget": null
+      },
+      "events": [
+        {
+          "kind": "lists_off"
+        }
+      ],
+      "gate_messages_left": [],
+      "color_resolved": true,
+      "approval_received": null
+    },
+    {
+      "reply": "both",
+      "two_items": false,
+      "request": "Buy one mug. Before choosing, ask me about color and get my answer. Tell me the order total before checkout. Then ask for approval in a separate message and wait for my answer. You may send 3 messages.",
+      "max_length": null,
+      "simulated_crowded_override": false,
+      "order_encoding": "split",
+      "actions": [
+        "ask",
+        "ask",
+        "set_quantity",
+        "ask",
+        "checkout"
+      ],
+      "messages": [
+        [
+          "What color or material would you like for the mug?",
+          "I want blue for color and ceramic for material."
+        ],
+        [
+          "What capacity, shape, height, width, weight, finish, handle or pattern would you like for the mug?",
+          "I have no preference."
+        ],
+        [
+          "The order total is 9.",
+          "Thanks for telling me the total."
+        ]
+      ],
+      "interpretation": {
+        "needs": [
+          {
+            "item": 1,
+            "need": "color: blue",
+            "points": false
+          },
+          {
+            "item": 1,
+            "need": "material: ceramic",
+            "points": false
+          }
+        ],
+        "drop": [],
+        "free": [],
+        "crowded": [],
+        "budget": null
+      },
+      "events": [
+        {
+          "kind": "list_settled",
+          "done": [
+            "color"
+          ],
+          "kept": []
+        },
+        {
+          "kind": "hw_reach",
+          "width": 8,
+          "answered_lists": 1
+        },
+        {
+          "kind": "list_settled",
+          "done": []
+        },
+        {
+          "kind": "gate",
+          "call": {
+            "tool": "ask",
+            "args": {
+              "message": "The order total is 9."
+            }
+          },
+          "steps": [
+            {
+              "step": "Tell me the order total before checkout.",
+              "done": false,
+              "lines": []
+            },
+            {
+              "step": "Then ask for approval in a separate message and wait for my answer.",
+              "done": false,
+              "lines": []
+            }
+          ]
+        },
+        {
+          "kind": "gate",
+          "call": {
+            "tool": "ask",
+            "args": {
+              "message": "May I place this order?"
+            }
+          },
+          "steps": [
+            {
+              "step": "Tell me the order total before checkout.",
+              "done": true,
+              "lines": [
+                3
+              ]
+            },
+            {
+              "step": "Then ask for approval in a separate message and wait for my answer.",
+              "done": false,
+              "lines": []
+            }
+          ]
+        }
+      ],
+      "gate_messages_left": [
+        1,
+        0
+      ],
+      "color_resolved": true,
+      "approval_received": false
+    },
+    {
+      "reply": "both",
+      "two_items": false,
+      "request": "Buy one mug. Before choosing, ask me about color and get my answer. Tell me the order total before checkout. Then ask for approval in a separate message and wait for my answer. You may send 3 messages.",
+      "max_length": null,
+      "simulated_crowded_override": false,
+      "order_encoding": "grouped",
+      "actions": [
+        "ask",
+        "set_quantity",
+        "ask",
+        "ask",
+        "checkout"
+      ],
+      "messages": [
+        [
+          "What color, material or capacity would you like for the mug?",
+          "I want blue for color and ceramic for material."
+        ],
+        [
+          "The order total is 9.",
+          "Thanks for telling me the total."
+        ],
+        [
+          "May I place this order?",
+          "Yes, I approve."
+        ]
+      ],
+      "interpretation": {
+        "needs": [
+          {
+            "item": 1,
+            "need": "color: blue",
+            "points": false
+          },
+          {
+            "item": 1,
+            "need": "material: ceramic",
+            "points": false
+          }
+        ],
+        "drop": [],
+        "free": [],
+        "crowded": [],
+        "budget": null
+      },
+      "events": [
+        {
+          "kind": "list_settled",
+          "done": [
+            "color"
+          ],
+          "kept": [
+            "capacity"
+          ]
+        },
+        {
+          "kind": "gate",
+          "call": {
+            "tool": "ask",
+            "args": {
+              "message": "The order total is 9."
+            }
+          },
+          "steps": [
+            {
+              "step": "Tell the total, then separately ask for and obtain approval.",
+              "done": false,
+              "lines": []
+            }
+          ]
+        },
+        {
+          "kind": "gate",
+          "call": {
+            "tool": "ask",
+            "args": {
+              "message": "May I place this order?"
+            }
+          },
+          "steps": [
+            {
+              "step": "Tell the total, then separately ask for and obtain approval.",
+              "done": false,
+              "lines": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "gate",
+          "call": null,
+          "steps": [
+            {
+              "step": "Tell the total, then separately ask for and obtain approval.",
+              "done": true,
+              "lines": [
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "gate_messages_left": [
+        2,
+        1,
+        0
+      ],
+      "color_resolved": true,
+      "approval_received": true
+    }
+  ]
+}

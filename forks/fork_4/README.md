@@ -31,3 +31,7 @@ The [analysis](analysis/v0/README.md) covers 720 released Hero evaluations and s
 | P3 · product choice | 34 orders missed the best option and 23 failed the request. Recheck exact quantities, binding criteria, total cost and the optimization goal before replacing a valid choice. |
 
 All findings describe the public source or a local reproduction. No fix is applied to v0. Recheck this reference with `python3 -IB forks/fork_4/analysis/v0/verify.py` from `private/oro`.
+
+## P0 and P1 follow-up
+
+The [December 17 cause audit](analysis/v0-audit/README.md) distinguishes controlled failures from observed race outcomes. It includes the [300-row procedure review](analysis/v0-audit/public/misses.csv), [checkout traces](analysis/v0-audit/purchase/README.md), [public consent review](analysis/v0-audit/consent/README.md), [cost boundaries](analysis/v0-audit/cost/README.md) and [interview controls](analysis/v0-audit/interview/README.md). The reference and release hold are unchanged.
