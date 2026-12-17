@@ -10,13 +10,20 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 17, 2026.** The [v28 development build](build-log-agent-v28-Codex.md)
+is 899,974 bytes. It checks explicit customer restrictions even when the
+model omits an approval step. [Offline tests](analysis/v28-build/README.md)
+reduced unauthorized checkouts from 190 to 58 in 352 scripted branches
+and preserved 201 recorded wins. Remaining payment and cart-edit errors
+block release. v27 remains the last frozen version. There was no paid v28 run.
+
 **December 17, 2026.** The [v28 plan](update-plan-agent-v28-Codex-2026-12-17.md)
 groups all 22 v27 misses and prioritizes customer authority and complete
 baskets. The [offline experiments](analysis/v28-plan/README.md) found lost
 orders or unsupported charges in the proposed changes to selection, retries,
 payment and measurement checks. A reversible 1,447-byte saving preserved
-201 recorded wins but increased local CPU cost. Keep it in reserve and leave
-v27 unchanged. No v28 behavior change qualified for integration.
+201 recorded wins but increased local CPU cost. The planning review left
+that helper in reserve and the frozen v27 unchanged.
 
 **December 17, 2026.** [v27](agent_v27.py) is frozen at 899,961 bytes from
 build `1d129dc8d`. The [paid evaluation](paid-eval-agent-v27-Codex-2026-12-17.md)
