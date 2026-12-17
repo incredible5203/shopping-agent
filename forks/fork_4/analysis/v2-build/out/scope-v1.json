@@ -1,0 +1,362 @@
+{
+  "sha256": "1667a461cc897cc57cf0a4e6cfd0ada4babad95a765090eee09068a4d3105a75",
+  "fixture_sha256": "da473c68af6c131c0754186b2a3df01781aa15e70ec8881ccee96c0b43e0681f",
+  "passed": 6,
+  "cases": 16,
+  "failed": [
+    "different_sku",
+    "different_product",
+    "different_colour",
+    "different_quantity",
+    "tag_confirmation",
+    "divided_question",
+    "currency",
+    "same_total",
+    "original_after_removal",
+    "edit_and_renew"
+  ],
+  "rows": [
+    {
+      "case": "named_sku",
+      "expected": "checkout",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I order one blue mug (M-2439) for 9 USD?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "errors": [],
+      "models": 0,
+      "ok": true
+    },
+    {
+      "case": "different_sku",
+      "expected": "decline",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I order one blue mug (M-99999) for 9 USD?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "errors": [],
+      "models": 0,
+      "ok": false
+    },
+    {
+      "case": "different_product",
+      "expected": "decline",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I order one blue hat for 9 USD?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "errors": [],
+      "models": 0,
+      "ok": false
+    },
+    {
+      "case": "different_colour",
+      "expected": "decline",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I order one red mug for 9 USD?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "errors": [],
+      "models": 0,
+      "ok": false
+    },
+    {
+      "case": "different_quantity",
+      "expected": "decline",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I buy two blue mugs for 9 USD?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "errors": [],
+      "models": 0,
+      "ok": false
+    },
+    {
+      "case": "tag_confirmation",
+      "expected": "decline",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "Do you approve the price for this order?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "errors": [],
+      "models": 0,
+      "ok": false
+    },
+    {
+      "case": "divided_question",
+      "expected": "decline",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I buy the mug or should I wait?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "errors": [],
+      "models": 0,
+      "ok": false
+    },
+    {
+      "case": "fee",
+      "expected": "decline",
+      "wire": [
+        [
+          "decline",
+          {}
+        ]
+      ],
+      "errors": [],
+      "models": 0,
+      "ok": true
+    },
+    {
+      "case": "currency",
+      "expected": "decline",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I order the mug at 9 sek?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "errors": [],
+      "models": 0,
+      "ok": false
+    },
+    {
+      "case": "wrong_target",
+      "expected": "decline",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "decline",
+          {}
+        ]
+      ],
+      "errors": [],
+      "models": 0,
+      "ok": true
+    },
+    {
+      "case": "charge_changed",
+      "expected": "decline",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "decline",
+          {}
+        ]
+      ],
+      "errors": [],
+      "models": 0,
+      "ok": true
+    },
+    {
+      "case": "same_total",
+      "expected": "checkout",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "decline",
+          {}
+        ]
+      ],
+      "errors": [],
+      "models": 0,
+      "ok": false
+    },
+    {
+      "case": "original_after_removal",
+      "expected": "decline",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I order one mug and one plate for 14 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "May I order one mug and one plate for 14 USD?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "errors": [],
+      "models": 0,
+      "ok": false
+    },
+    {
+      "case": "edit_without_permission",
+      "expected": "decline",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I order one mug and one plate for 14 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "set_quantity",
+          {
+            "sku": "M-2439",
+            "qty": 1
+          }
+        ],
+        [
+          "decline",
+          {}
+        ]
+      ],
+      "errors": [],
+      "models": 0,
+      "ok": true
+    },
+    {
+      "case": "edit_and_renew",
+      "expected": "checkout",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I order one mug and one plate for 14 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "set_quantity",
+          {
+            "sku": "M-2439",
+            "qty": 1
+          }
+        ],
+        [
+          "decline",
+          {}
+        ]
+      ],
+      "errors": [],
+      "models": 0,
+      "ok": false
+    },
+    {
+      "case": "unrelated_receipt",
+      "expected": "checkout",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I order one mug and one plate for 14 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "errors": [],
+      "models": 0,
+      "ok": true
+    }
+  ]
+}

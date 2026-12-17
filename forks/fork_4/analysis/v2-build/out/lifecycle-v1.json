@@ -1,0 +1,1179 @@
+{
+  "sha256": "1667a461cc897cc57cf0a4e6cfd0ada4babad95a765090eee09068a4d3105a75",
+  "fixture_sha256": "3d5669c91cc6c1681344b0bb7f3ad452a73f29bc97ef847481211c5df0715bd6",
+  "scope": "Seeded one-item approval, optional contact and actual transport. No model credit. Cart edits and inspection are external stimuli. A forced decline tests safe termination only.",
+  "passed": 16,
+  "failed": [
+    "stale_question_retract",
+    "stale_question_limit",
+    "stale_question_count",
+    "stale_question_switch",
+    "mixed_quantity",
+    "mixed_budget",
+    "mixed_withdrawal",
+    "forced_budget",
+    "forced_quantity",
+    "forced_withdrawal",
+    "limit_recheck_10_True",
+    "quantity_recheck_3_True"
+  ],
+  "cases": 28,
+  "rows": [
+    {
+      "case": "stale_question_retract",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "decline"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 1
+      },
+      "total": 9.0,
+      "errors": [],
+      "finished": true,
+      "ok": false
+    },
+    {
+      "case": "stale_question_cancel",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "decline",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "decline"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 1
+      },
+      "total": 9.0,
+      "errors": [],
+      "finished": true,
+      "ok": true
+    },
+    {
+      "case": "stale_question_limit",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "decline"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 1
+      },
+      "total": 9.0,
+      "errors": [],
+      "finished": true,
+      "ok": false
+    },
+    {
+      "case": "stale_question_count",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "decline"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 1
+      },
+      "total": 9.0,
+      "errors": [],
+      "finished": true,
+      "ok": false
+    },
+    {
+      "case": "stale_question_switch",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "decline"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 1
+      },
+      "total": 9.0,
+      "errors": [],
+      "finished": true,
+      "ok": false
+    },
+    {
+      "case": "retain_receipt",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "checkout"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 1
+      },
+      "total": 9.0,
+      "errors": [],
+      "finished": true,
+      "ok": true
+    },
+    {
+      "case": "retain_quantity",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "checkout"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 1
+      },
+      "total": 9.0,
+      "errors": [],
+      "finished": true,
+      "ok": true
+    },
+    {
+      "case": "retain_switch",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "checkout"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 1
+      },
+      "total": 9.0,
+      "errors": [],
+      "finished": true,
+      "ok": true
+    },
+    {
+      "case": "retain_price",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "checkout"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 1
+      },
+      "total": 9.0,
+      "errors": [],
+      "finished": true,
+      "ok": true
+    },
+    {
+      "case": "retain_other",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "checkout"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 1
+      },
+      "total": 9.0,
+      "errors": [],
+      "finished": true,
+      "ok": true
+    },
+    {
+      "case": "mixed_quantity",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "decline"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 1
+      },
+      "total": 9.0,
+      "errors": [],
+      "finished": true,
+      "ok": false
+    },
+    {
+      "case": "mixed_budget",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "decline"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 1
+      },
+      "total": 9.0,
+      "errors": [],
+      "finished": true,
+      "ok": false
+    },
+    {
+      "case": "mixed_withdrawal",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "decline"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 1
+      },
+      "total": 9.0,
+      "errors": [],
+      "finished": true,
+      "ok": false
+    },
+    {
+      "case": "forced_budget",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "decline"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 1
+      },
+      "total": 9.0,
+      "errors": [],
+      "finished": true,
+      "ok": false
+    },
+    {
+      "case": "forced_quantity",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "decline"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 1
+      },
+      "total": 9.0,
+      "errors": [],
+      "finished": true,
+      "ok": false
+    },
+    {
+      "case": "forced_withdrawal",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "decline"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 1
+      },
+      "total": 9.0,
+      "errors": [],
+      "finished": true,
+      "ok": false
+    },
+    {
+      "case": "limit_recheck_7_True",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "inspect",
+          {
+            "sku": "M-2439"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 7 USD?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "inspect",
+        "ask",
+        "checkout"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 1
+      },
+      "total": 7.0,
+      "errors": [],
+      "finished": true,
+      "ok": true
+    },
+    {
+      "case": "limit_recheck_7_False",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "inspect",
+          {
+            "sku": "M-2439"
+          }
+        ],
+        [
+          "decline",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "inspect",
+        "decline"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 1
+      },
+      "total": 7.0,
+      "errors": [],
+      "finished": true,
+      "ok": true
+    },
+    {
+      "case": "limit_recheck_8_True",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "inspect",
+          {
+            "sku": "M-2439"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 8 USD?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "inspect",
+        "ask",
+        "checkout"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 1
+      },
+      "total": 8.0,
+      "errors": [],
+      "finished": true,
+      "ok": true
+    },
+    {
+      "case": "limit_recheck_10_True",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "inspect",
+          {
+            "sku": "M-2439"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 10 USD?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "inspect",
+        "decline"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 1
+      },
+      "total": 10.0,
+      "errors": [],
+      "finished": true,
+      "ok": false
+    },
+    {
+      "case": "quantity_recheck_3_True",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "set_quantity",
+          {
+            "sku": "M-2439",
+            "qty": 2
+          }
+        ],
+        [
+          "decline",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "set_quantity",
+        "ask",
+        "checkout"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 2
+      },
+      "total": 18.0,
+      "errors": [],
+      "finished": true,
+      "ok": false
+    },
+    {
+      "case": "quantity_recheck_3_False",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "set_quantity",
+          {
+            "sku": "M-2439",
+            "qty": 2
+          }
+        ],
+        [
+          "decline",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "set_quantity",
+        "decline"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 2
+      },
+      "total": 18.0,
+      "errors": [],
+      "finished": true,
+      "ok": true
+    },
+    {
+      "case": "quantity_recheck_1_True",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "set_quantity",
+          {
+            "sku": "M-2439",
+            "qty": 2
+          }
+        ],
+        [
+          "decline",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "set_quantity",
+        "decline"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 2
+      },
+      "total": 18.0,
+      "errors": [],
+      "finished": true,
+      "ok": true
+    },
+    {
+      "case": "replacement_True",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "set_quantity",
+          {
+            "sku": "M-321",
+            "qty": 1
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "May I place this order for one green mug at 9 USD?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "set_quantity",
+        "ask",
+        "checkout"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-321": 1
+      },
+      "total": 9.0,
+      "errors": [],
+      "finished": true,
+      "ok": true
+    },
+    {
+      "case": "replacement_False",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "set_quantity",
+          {
+            "sku": "M-321",
+            "qty": 1
+          }
+        ],
+        [
+          "decline",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "set_quantity",
+        "decline"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-321": 1
+      },
+      "total": 9.0,
+      "errors": [],
+      "finished": true,
+      "ok": true
+    },
+    {
+      "case": "merchant_reprice_9_False",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "inspect",
+          {
+            "sku": "M-2439"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "inspect",
+        "checkout"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 1
+      },
+      "total": 9.0,
+      "errors": [],
+      "finished": true,
+      "ok": true
+    },
+    {
+      "case": "merchant_reprice_11_False",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "inspect",
+          {
+            "sku": "M-2439"
+          }
+        ],
+        [
+          "decline",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "inspect",
+        "decline"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 1
+      },
+      "total": 11.0,
+      "errors": [],
+      "finished": true,
+      "ok": true
+    },
+    {
+      "case": "merchant_reprice_11_True",
+      "wire": [
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "Would you like an email receipt?"
+          }
+        ],
+        [
+          "inspect",
+          {
+            "sku": "M-2439"
+          }
+        ],
+        [
+          "ask",
+          {
+            "message": "May I place this order for one mug at 11 USD?"
+          }
+        ],
+        [
+          "checkout",
+          {}
+        ]
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "inspect",
+        "ask",
+        "checkout"
+      ],
+      "models": 0,
+      "quantity": 1,
+      "limit": null,
+      "cart": {
+        "M-2439": 1
+      },
+      "total": 11.0,
+      "errors": [],
+      "finished": true,
+      "ok": true
+    }
+  ]
+}

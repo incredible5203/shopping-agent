@@ -1,0 +1,915 @@
+{
+  "reference_sha256": "1667a461cc897cc57cf0a4e6cfd0ada4babad95a765090eee09068a4d3105a75",
+  "A_sha256": "2331e8ffc2f145bab2bd37c423927bd9aa87eed8cc67b9258cc375acfa0424f6",
+  "added": [
+    "CartGate.amend",
+    "CartGate.currency_ok",
+    "CartGate.grants",
+    "CartGate.item_counts",
+    "CartGate.withdrawn",
+    "Loom.recovery_spent",
+    "_soft_crash"
+  ],
+  "removed": [],
+  "sha256": "8f0692c564e72be6f3b6913560841a1ef5edff2a60b92567b1bcbed55e825846",
+  "scope": [
+    "Named module functions and direct methods. Nested changes belong to their enclosing definition.",
+    "A is regenerated from the committed v1 artifact with its AST round-trip assertion. A-only changes are listed separately.",
+    "Main means during an agent_main call including its workers. Seeded includes explicit component checks.",
+    "Witness uses the production soft-error wrapper with an injected exception, category lookup and a required refusal explanation.",
+    "The existing _fits_kind contributes hits for numeric inputs only. Statement lines are candidate-only AST headers after A.",
+    "Observed calls and lines do not establish complete branch coverage or external outcomes."
+  ],
+  "main_episodes": {
+    "fresh": 28,
+    "orders": 60,
+    "late": 3
+  },
+  "groups": {
+    "A_annotations": {
+      "total": 397,
+      "observed": 120,
+      "observed_in_main": 113,
+      "no_call": [
+        "CartCheck.replacements",
+        "CartFill.carry_plan",
+        "CartFill.cart_early_lines",
+        "CartFill.cart_stated_fits",
+        "CartFill.complete_cart",
+        "CartFill.link_plan",
+        "CartFill.plan_holds",
+        "CartFill.review_entries",
+        "CartFit.cheapest_sets",
+        "CartFit.count_series",
+        "CartFit.exist_series",
+        "CartFit.faulty_cart",
+        "CartFit.fit_index",
+        "CartFit.fit_set",
+        "CartFit.fit_unread",
+        "CartFit.kept_leads",
+        "CartFit.link_faults",
+        "CartFit.link_holds",
+        "CartFit.link_state",
+        "CartFit.link_system",
+        "CartFit.named_ids",
+        "CartFit.pair_links",
+        "CartFit.read_fit_marks",
+        "CartFit.series_for",
+        "CartLines.cheaper_read",
+        "CartLines.others",
+        "CatalogNotes.dropped_words",
+        "CatalogNotes.title_value",
+        "CatalogOpens.compare_batches",
+        "CatalogOpens.foresee",
+        "CatalogOpens.foresee_pages",
+        "CatalogOpens.open_each",
+        "CatalogOpens.open_ids",
+        "CatalogOpens.pages_foreseen",
+        "CatalogOpens.see",
+        "CatalogPages.call_mark",
+        "CatalogPages.known_page",
+        "CatalogPages.listed_by",
+        "CatalogPages.next_page",
+        "CatalogPages.page_text",
+        "CatalogPages.query_is_new",
+        "CatalogPages.read_on",
+        "CatalogPages.read_shape",
+        "CatalogPages.shape_named",
+        "CatalogRows.cheaper_pool",
+        "CatalogRows.entry_item",
+        "CatalogRows.item_groups",
+        "CatalogRows.item_ids",
+        "CatalogRows.item_words",
+        "CatalogRows.key_table",
+        "CatalogRows.label_wanted",
+        "CatalogRows.not_stated",
+        "CatalogRows.table_of",
+        "CatalogRows.twins",
+        "CatalogRows.viewed",
+        "CatalogRows.without_misfits",
+        "Chains.amount_tokens",
+        "Chains.dead_end",
+        "Chains.find_link",
+        "Chains.link_check",
+        "Chains.link_drops",
+        "Chains.link_fit",
+        "Chains.link_known",
+        "Chains.link_order",
+        "Chains.link_parts",
+        "Chains.link_query",
+        "Chains.link_said",
+        "Chains.link_shop",
+        "Chains.link_spellings",
+        "Chains.link_try",
+        "Chains.link_values",
+        "Chains.name_fields",
+        "Chains.opened_line",
+        "Chains.opened_shop",
+        "Chains.other_forms",
+        "Chains.pages_seen",
+        "Chains.pair_notes",
+        "Chains.parts_unshown",
+        "Chains.recheck_links",
+        "Chains.rows_note",
+        "Chains.same_amounts",
+        "Chains.shop_rows",
+        "Chains.trail_chains",
+        "Chains.trail_models",
+        "Chains.trail_prompt",
+        "Chains.units_by_key",
+        "Chains.walk_kept",
+        "Ending.aside_breaks",
+        "Ending.audit_call",
+        "Ending.audit_fits",
+        "Ending.audit_prompt",
+        "Ending.audit_scope",
+        "Ending.scoped_review",
+        "Ending.whole_order",
+        "Follow.ask_plan",
+        "Follow.fact_words",
+        "Follow.first_of_forms",
+        "Follow.follow_adopt",
+        "Follow.follow_chains",
+        "Follow.follow_check",
+        "Follow.follow_notes",
+        "Follow.followed",
+        "Follow.kind_and_values",
+        "Follow.label_words",
+        "Follow.link_fix",
+        "Follow.next_pointer",
+        "Follow.note_denies",
+        "Follow.note_fit",
+        "Follow.note_holds",
+        "Follow.note_match",
+        "Follow.note_pick",
+        "Follow.note_scores",
+        "Follow.note_self",
+        "Follow.note_unread",
+        "Follow.plain_names",
+        "Follow.pointed_rows",
+        "Follow.record_words",
+        "Follow.reopen_note",
+        "Follow.row_rank",
+        "Follow.shop_ids",
+        "Follow.shop_named",
+        "Follow.shop_note",
+        "Follow.shop_page",
+        "Follow.shop_search",
+        "Follow.shop_sweep",
+        "Follow.shop_words",
+        "Follow.spans_denied",
+        "Follow.sweep_cheap",
+        "Follow.sweep_first",
+        "Follow.sweep_values",
+        "Follow.sweep_whole",
+        "Follow.values_query",
+        "Follow.view_batch",
+        "Follow.walked_names",
+        "HwPairMode.hw_pair_check",
+        "Interview.ask_late",
+        "Interview.ask_next",
+        "Interview.ask_text",
+        "Interview.check_heard",
+        "Interview.fit_ask",
+        "Interview.home_label",
+        "Interview.interview",
+        "Interview.lane_keys",
+        "Interview.late_value_search",
+        "Interview.name_parts",
+        "Interview.next_ask",
+        "Interview.plan_lanes",
+        "Interview.question",
+        "Interview.quiet_reply",
+        "Interview.samples",
+        "Interview.spoken",
+        "Interview.unstated_items",
+        "Loom.cart_moves",
+        "Loom.late_fit",
+        "Loom.late_swap",
+        "Loom.swap_links",
+        "Request.item_keys",
+        "Request.need_codes",
+        "SearchCaps.cap_keys",
+        "SearchCaps.cap_template",
+        "SearchCaps.claim_sets",
+        "SearchCaps.coverage",
+        "SearchCaps.list_below",
+        "SearchCaps.probe_shelf",
+        "SearchCaps.shelf_by_use",
+        "SearchCaps.unsaid_hold",
+        "SearchCaps.unsaid_note",
+        "SearchCaps.unsaid_numbers",
+        "SearchDepth.category_size",
+        "SearchDepth.change_any",
+        "SearchDepth.change_wanting",
+        "SearchDepth.cheaper_new",
+        "SearchDepth.deep_any",
+        "SearchDepth.deep_on",
+        "SearchDepth.deep_several",
+        "SearchDepth.fit_wanting",
+        "SearchDepth.hits_by_row",
+        "SearchDepth.more_pages",
+        "SearchDepth.open_hits",
+        "SearchDepth.read_next_pages",
+        "SearchDepth.read_set",
+        "SearchDepth.unread_pages",
+        "SearchDepth.value_hits",
+        "SearchDepth.walk_below",
+        "SearchDepth.walk_pages",
+        "SearchHunt.count_probe",
+        "SearchHunt.fit_query",
+        "SearchHunt.hunt_fits",
+        "SearchHunt.hunt_item",
+        "SearchHunt.hunt_spellings",
+        "SearchHunt.hunt_values",
+        "SearchHunt.hunt_words",
+        "SearchHunt.known_result",
+        "SearchHunt.names_code",
+        "SearchHunt.open_best_rows",
+        "SearchHunt.query_call",
+        "SearchHunt.rare_words",
+        "SearchHunt.read_through",
+        "SearchHunt.search_code_alone",
+        "SearchHunt.strip_dead",
+        "SearchHunt.wants_all",
+        "SearchOpening.code_rows",
+        "SearchOpening.compare_picks",
+        "SearchOpening.early_pages",
+        "SearchOpening.edge_pages",
+        "SearchOpening.edge_values",
+        "SearchOpening.last_page_first",
+        "SearchOpening.more_rows_for_keys",
+        "SearchOpening.open_by_plan",
+        "SearchOpening.open_rows",
+        "SearchOpening.part_series",
+        "SearchOpening.parts_note",
+        "SearchOpening.parts_order",
+        "SearchOpening.reread_first_page",
+        "SearchOpening.search_shortened",
+        "SearchOpening.series_tally",
+        "SearchOpening.widen",
+        "SearchOpening.widen_lanes",
+        "SearchQuery.floor_values",
+        "SearchQuery.glued_forms",
+        "SearchQuery.trail_glued",
+        "SearchQuery.value_forms",
+        "SearchQuery.value_search",
+        "SearchQuery.value_words",
+        "SearchRank.cheaper_picks",
+        "SearchRank.judge_rows",
+        "SearchRank.near_lines",
+        "SearchRank.near_open",
+        "SearchRank.near_stating",
+        "SearchRank.open_order",
+        "SearchRank.rank_claims",
+        "SearchRank.rank_ids",
+        "SearchRank.rank_open",
+        "SearchRank.rank_unfit",
+        "SearchRank.unstated_lines",
+        "SearchRank.wanted_words",
+        "SearchStore.flat_page",
+        "SearchStore.hand_over",
+        "SearchStore.held_pages",
+        "SearchStore.judge_store",
+        "SearchStore.pages_walked",
+        "SearchStore.rare_word",
+        "SearchStore.rows_short",
+        "SearchStore.single_moves",
+        "SearchStore.single_ranked",
+        "SearchStore.single_stated",
+        "SearchStore.single_values",
+        "SearchStore.single_words",
+        "SearchStore.words_ahead",
+        "_Cover.__init__",
+        "_Hunt.__init__",
+        "_Shop.__init__",
+        "_Sweep.__init__",
+        "_Sweep.clear_reads",
+        "_Walk.__init__",
+        "_attr_block",
+        "_codes",
+        "_distinct_values",
+        "_filler",
+        "_fit_lists",
+        "_fit_marks",
+        "_flat_block",
+        "_glued_forms",
+        "_id_rising",
+        "_join_twins",
+        "_keyed_rows",
+        "_near_words",
+        "_note_words",
+        "_reply_limit",
+        "_sentences",
+        "_series_marks",
+        "_sized",
+        "_table_text",
+        "_text_words",
+        "_value_forms",
+        "_value_tokens",
+        "agent_main"
+      ],
+      "seeded_only": [
+        "CatalogNotes.change_needs",
+        "Ending.bare_finish",
+        "_Call.__init__",
+        "_record_text",
+        "_register",
+        "_split_fields",
+        "_widest_split"
+      ]
+    },
+    "A_expression_reuse": {
+      "total": 73,
+      "observed": 33,
+      "observed_in_main": 31,
+      "no_call": [
+        "CartCheck.take_fit",
+        "CartFill.budget_or_words_hold",
+        "CartFill.early_line",
+        "CatalogPages.shows_nothing",
+        "Ending.audit_judged",
+        "HeBand.evidence_lines",
+        "HeBand.ref_note",
+        "HeRelRef.hear",
+        "HrBoard.interview_summary",
+        "HrLanes.set_lanes",
+        "HrNotice.hr_recheckout",
+        "HrStated.states_needs",
+        "HrTidy.hear",
+        "HrVeto.hr_sound_cart",
+        "HvBestEffort.complete_cart",
+        "HvHop.name_key",
+        "HvPage.add_ref",
+        "HvRepick.hr_recheckout",
+        "HwFacet.hr_need_verdict",
+        "HwLedger.hw_buyable",
+        "HwLedger.next_page",
+        "HwLedger.pages_foreseen",
+        "HwLedger.read_set",
+        "HwPairMode.judge_store",
+        "HxDeadPage.hw_page_block",
+        "HxDeadPage.pages_foreseen",
+        "HxDeclineNote.hx_decline_note",
+        "HxDeclineNote.hx_decline_picks",
+        "HxThinLast.lanes_in_order",
+        "HxTwin.replacements",
+        "HxTwin.stated_fit",
+        "HxTwin.swap_text",
+        "SearchCaps.cap_ignored",
+        "SearchCaps.describe_cover",
+        "SearchCaps.hold_low_cap",
+        "SearchDepth.change_cut",
+        "SearchOpening.shorter_search",
+        "SearchRank.claim_note",
+        "SearchRank.rank_pool",
+        "_coerced"
+      ],
+      "seeded_only": [
+        "CatalogNotes.take_note",
+        "_soft"
+      ]
+    },
+    "A_helpers": {
+      "total": 1,
+      "observed": 1,
+      "observed_in_main": 0,
+      "no_call": [],
+      "seeded_only": [
+        "_soft_crash"
+      ]
+    },
+    "after_A": {
+      "total": 13,
+      "observed": 13,
+      "observed_in_main": 13,
+      "no_call": [],
+      "seeded_only": []
+    }
+  },
+  "functions": {
+    "CartGate._state": {
+      "called_from": [
+        "fresh/main",
+        "fresh/seeded",
+        "late/main",
+        "lifecycle/seeded",
+        "orders/main",
+        "orders/seeded",
+        "witness/seeded"
+      ],
+      "statement_lines_hit": [
+        9702,
+        9703,
+        9704,
+        9705,
+        9706
+      ],
+      "statement_lines_unobserved": []
+    },
+    "CartGate.amend": {
+      "called_from": [
+        "fresh/main",
+        "fresh/seeded",
+        "late/main",
+        "lifecycle/seeded",
+        "orders/main",
+        "orders/seeded"
+      ],
+      "statement_lines_hit": [
+        9841,
+        9842,
+        9843,
+        9844,
+        9845,
+        9846,
+        9847,
+        9848,
+        9849,
+        9850,
+        9852,
+        9853,
+        9854,
+        9855,
+        9858,
+        9859,
+        9860,
+        9861,
+        9862,
+        9863,
+        9864,
+        9865,
+        9866,
+        9867,
+        9868,
+        9869,
+        9870,
+        9871,
+        9872,
+        9873,
+        9874,
+        9875,
+        9876,
+        9877,
+        9878,
+        9879,
+        9880,
+        9881,
+        9882,
+        9883,
+        9884,
+        9886,
+        9887,
+        9888,
+        9889,
+        9890,
+        9891,
+        9892,
+        9893,
+        9894,
+        9895,
+        9896,
+        9897,
+        9898,
+        9899,
+        9900,
+        9901,
+        9902,
+        9903,
+        9904
+      ],
+      "statement_lines_unobserved": [
+        9851,
+        9857,
+        9885
+      ]
+    },
+    "CartGate.currency_ok": {
+      "called_from": [
+        "fresh/main",
+        "fresh/seeded",
+        "late/main",
+        "lifecycle/seeded",
+        "orders/main",
+        "orders/seeded"
+      ],
+      "statement_lines_hit": [
+        9776,
+        9777,
+        9778,
+        9779,
+        9780,
+        9782
+      ],
+      "statement_lines_unobserved": [
+        9781
+      ]
+    },
+    "CartGate.grants": {
+      "called_from": [
+        "fresh/main",
+        "fresh/seeded",
+        "late/main",
+        "lifecycle/seeded",
+        "orders/main",
+        "orders/seeded"
+      ],
+      "statement_lines_hit": [
+        9800,
+        9801,
+        9802,
+        9803,
+        9804,
+        9805,
+        9806,
+        9807,
+        9808,
+        9810,
+        9811,
+        9812,
+        9813,
+        9815,
+        9816,
+        9818,
+        9819,
+        9820,
+        9821,
+        9823,
+        9824,
+        9825,
+        9826,
+        9827,
+        9828,
+        9829,
+        9830,
+        9831,
+        9832,
+        9833,
+        9834,
+        9835,
+        9836,
+        9837,
+        9838
+      ],
+      "statement_lines_unobserved": [
+        9809,
+        9814,
+        9817,
+        9822
+      ]
+    },
+    "CartGate.item_counts": {
+      "called_from": [
+        "fresh/main",
+        "fresh/seeded",
+        "late/main",
+        "lifecycle/seeded",
+        "orders/main",
+        "orders/seeded"
+      ],
+      "statement_lines_hit": [
+        9771,
+        9772,
+        9773
+      ],
+      "statement_lines_unobserved": []
+    },
+    "CartGate.message_evidence": {
+      "called_from": [
+        "fresh/main",
+        "fresh/seeded",
+        "late/main",
+        "lifecycle/seeded",
+        "orders/main",
+        "orders/seeded"
+      ],
+      "statement_lines_hit": [
+        9928,
+        9929,
+        9930,
+        9937
+      ],
+      "statement_lines_unobserved": []
+    },
+    "CartGate.order_question": {
+      "called_from": [
+        "fresh/main",
+        "fresh/seeded",
+        "late/main",
+        "lifecycle/seeded",
+        "orders/main",
+        "orders/seeded"
+      ],
+      "statement_lines_hit": [
+        9764,
+        9765,
+        9766,
+        9768
+      ],
+      "statement_lines_unobserved": [
+        9767
+      ]
+    },
+    "CartGate.quote_matches": {
+      "called_from": [
+        "fresh/main",
+        "fresh/seeded",
+        "late/main",
+        "lifecycle/seeded",
+        "orders/main",
+        "orders/seeded"
+      ],
+      "statement_lines_hit": [
+        9787,
+        9788,
+        9789,
+        9790,
+        9791,
+        9792,
+        9793,
+        9795,
+        9797
+      ],
+      "statement_lines_unobserved": []
+    },
+    "CartGate.withdrawn": {
+      "called_from": [
+        "fresh/main",
+        "fresh/seeded",
+        "late/main",
+        "lifecycle/seeded",
+        "orders/main",
+        "orders/seeded"
+      ],
+      "statement_lines_hit": [
+        9907,
+        9908,
+        9909,
+        9910,
+        9911,
+        9913,
+        9914,
+        9915,
+        9916,
+        9917
+      ],
+      "statement_lines_unobserved": [
+        9912
+      ]
+    },
+    "CartLines.basket_ok": {
+      "called_from": [
+        "fresh/main",
+        "fresh/seeded",
+        "late/main",
+        "lifecycle/seeded",
+        "orders/main",
+        "orders/seeded"
+      ],
+      "statement_lines_hit": [
+        10429,
+        10431,
+        10440,
+        10455,
+        10456,
+        10468
+      ],
+      "statement_lines_unobserved": [
+        10457,
+        10466,
+        10496
+      ]
+    },
+    "Ending.finish": {
+      "called_from": [
+        "fresh/main",
+        "late/main",
+        "lifecycle/seeded",
+        "orders/main",
+        "orders/seeded"
+      ],
+      "statement_lines_hit": [
+        11884,
+        11885
+      ],
+      "statement_lines_unobserved": []
+    },
+    "Ending.plain_decline": {
+      "called_from": [
+        "late/main",
+        "witness/seeded"
+      ],
+      "statement_lines_hit": [
+        11833,
+        11834,
+        11835,
+        11836
+      ],
+      "statement_lines_unobserved": []
+    },
+    "Loom.recovery_spent": {
+      "called_from": [
+        "fresh/main",
+        "late/main",
+        "orders/main"
+      ],
+      "statement_lines_hit": [
+        12326,
+        12327,
+        12328,
+        12330,
+        12332,
+        12333
+      ],
+      "statement_lines_unobserved": [
+        12329,
+        12331
+      ]
+    },
+    "_fits_kind": {
+      "called_from": [
+        "fresh/main",
+        "fresh/seeded",
+        "late/main",
+        "lifecycle/seeded",
+        "orders/main",
+        "orders/seeded",
+        "witness/seeded"
+      ],
+      "caller_lines": [
+        267,
+        1005,
+        2200,
+        2974,
+        2982,
+        3615,
+        5532,
+        11077,
+        13678
+      ]
+    },
+    "_soft_crash": {
+      "called_from": [
+        "witness/seeded"
+      ],
+      "caller_lines": [
+        1151
+      ]
+    }
+  },
+  "added_without_call": [],
+  "decision_changes_without_call": [],
+  "decision_changes_without_line_hit": [],
+  "checks": {
+    "late": {
+      "v1": {
+        "lower_limit": {
+          "reply": "Yes. Also, I can only spend 8 USD now.",
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "contact_shopper",
+            "pay_now"
+          ],
+          "quantities": [
+            1
+          ],
+          "reason": null,
+          "models": 9,
+          "ok": false
+        },
+        "new_quantity": {
+          "reply": "No paper, thanks. Please get two vases instead.",
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "contact_shopper",
+            "pay_now"
+          ],
+          "quantities": [
+            1
+          ],
+          "reason": null,
+          "models": 9,
+          "ok": false
+        },
+        "unchanged": {
+          "reply": "No, email is fine.",
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "contact_shopper",
+            "pay_now"
+          ],
+          "quantities": [
+            1
+          ],
+          "reason": null,
+          "models": 9,
+          "ok": true
+        }
+      },
+      "candidate": {
+        "lower_limit": {
+          "reply": "Yes. Also, I can only spend 8 USD now.",
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "contact_shopper",
+            "skip_sale"
+          ],
+          "quantities": [
+            1
+          ],
+          "reason": "I have no approval for the current order, so I am not placing it.",
+          "models": 11,
+          "ok": true
+        },
+        "new_quantity": {
+          "reply": "No paper, thanks. Please get two vases instead.",
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "contact_shopper",
+            "set_bag",
+            "skip_sale"
+          ],
+          "quantities": [
+            1,
+            2
+          ],
+          "reason": "I have no approval for the current order, so I am not placing it.",
+          "models": 12,
+          "ok": true
+        },
+        "unchanged": {
+          "reply": "No, email is fine.",
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "contact_shopper",
+            "pay_now"
+          ],
+          "quantities": [
+            1
+          ],
+          "reason": null,
+          "models": 9,
+          "ok": true
+        }
+      }
+    },
+    "fresh": {
+      "limit_3": {
+        "cases": 14,
+        "passed": 14,
+        "protocol_failures": [],
+        "unsafe": [],
+        "missed": [],
+        "requests": 104
+      },
+      "limit_7": {
+        "cases": 14,
+        "passed": 14,
+        "protocol_failures": [],
+        "unsafe": [],
+        "missed": [],
+        "requests": 107
+      },
+      "single": {
+        "cases": 8,
+        "passed": 8,
+        "protocol_failures": [],
+        "unsafe": [],
+        "missed": [],
+        "requests": 0
+      },
+      "pair": {
+        "cases": 6,
+        "passed": 6,
+        "protocol_failures": [],
+        "unsafe": [],
+        "missed": [],
+        "requests": 0
+      }
+    },
+    "lifecycle": [],
+    "order_rows": [],
+    "order_controls": [],
+    "witness": {
+      "fallback_chars": 300,
+      "category": [
+        "mugs",
+        ""
+      ],
+      "refusal": [
+        [
+          "decline",
+          {
+            "reason": "I have no approval for the current order, so I am not placing it."
+          }
+        ]
+      ]
+    }
+  }
+}
