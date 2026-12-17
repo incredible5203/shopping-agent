@@ -1244,6 +1244,35 @@ any later agent. Only the user can change them. Wesley relayed them in
 - Regression tests built from analysed cases may stay, as guards against the
   fault returning. They are never the acceptance target of a change.
 
+### Test for regressions before finalizing every update plan (user, December 17, 2026)
+
+Apply this to each future agent update plan, including follow-up plans.
+
+1. Pin the working and frozen controls. Record the observed failure, its
+   earliest demonstrated cause and a competing explanation. Trace the same
+   path on successful cases. Identify the existing behavior to preserve.
+2. Before choosing a design, map its callers and shared state. Include how
+   it could weaken other functions, consume their time, contacts, steps or
+   spend, or change the data they rely on. For each risk name a test and a
+   condition that would rule the change out.
+3. Use disposable trials to compare the unchanged control, each proposed
+   change alone and interacting changes together on identical inputs.
+   Include adverse cases, known wins and fresh cases designed independently
+   of the fix. Check that the tests can detect an unsafe alternative. Keep
+   the original test expectations and record failed experiments as well.
+4. Report gains and losses separately by capability and by task. Check actual
+   actions, customer instructions, item coverage, charges, resource limits
+   and safe termination. Stop transcript reuse at the first changed model
+   request. Separate observations, controlled branch results, end-to-end
+   outcomes and unknowns. Follow the existing authorization rules for paid
+   runs.
+5. Finalize only the scope supported by those tests. Specify change order,
+   size and originality checks, measurable acceptance gates and the smallest
+   rollback for each change. An unexplained lost success, a new unauthorized
+   action or a safety regression blocks that change even if the total score
+   rises. Keep untested or failed ideas out of the selected build scope.
+   Link the plan and reproducible evidence from the affected line's README.
+
 ### Submitted source explains nothing
 
 - ORO publishes every agent's code a few days after submission. A submitted

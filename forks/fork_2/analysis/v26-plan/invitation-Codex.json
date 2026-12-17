@@ -1,0 +1,1209 @@
+{
+  "v25": {
+    "bytes": 899846,
+    "delta": 0,
+    "within_size": true,
+    "sha256": "3bcd9f4e0fd144fd3905eb4f9d7ab0b03c2ea121a1b11d8d34faf9422ff02df3",
+    "duties": {
+      "cases": 67,
+      "passed": 67,
+      "changed": []
+    },
+    "footwear": {
+      "smoke-single": [
+        {
+          "control": "recorded",
+          "shopper_seed": 0,
+          "step": "Ask the shopper what you need before choosing",
+          "due": 1,
+          "candidates": 2,
+          "messages": 0,
+          "cart_write": false,
+          "actions": []
+        },
+        {
+          "control": "required selection",
+          "shopper_seed": 17,
+          "step": "Ask the shopper what you need before choosing",
+          "due": 1,
+          "candidates": 2,
+          "messages": 0,
+          "cart_write": false,
+          "actions": []
+        }
+      ],
+      "AE": [
+        {
+          "control": "recorded",
+          "shopper_seed": 0,
+          "step": "Ask the shopper what you need before choosing",
+          "due": 1,
+          "candidates": 2,
+          "messages": 0,
+          "cart_write": false,
+          "actions": []
+        },
+        {
+          "control": "required selection",
+          "shopper_seed": 17,
+          "step": "Ask the shopper what you need before choosing",
+          "due": 1,
+          "candidates": 2,
+          "messages": 0,
+          "cart_write": false,
+          "actions": []
+        }
+      ]
+    },
+    "cases": 36,
+    "passed": 34,
+    "failed": [
+      "open offer",
+      "alternate phrasing"
+    ],
+    "exposed_orders": [],
+    "tests": [
+      {
+        "case": "open offer",
+        "required": false,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": false
+      },
+      {
+        "case": "alternate phrasing",
+        "required": false,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": false
+      },
+      {
+        "case": "no invitation",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "raw timing",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "extra summary clause",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "explicit question",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "explicit field",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "separate binding selection",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "consent",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "unparsed approval",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "implicit approval",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "conditional",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "conditional permission",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "deferred permission",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "implicit permission",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "withdrawn request",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "forbidden checkout",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "prior veto",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "prior decision",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "conditional invitation",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "revoked",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "retraction first",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "later instruction",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "two parsed duties",
+        "required": true,
+        "due": 2,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "two items",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "two required contacts",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "untimed approval granted",
+        "order": 1,
+        "due": 0,
+        "approval_prompt": true,
+        "outcome": "bought",
+        "passed": true
+      },
+      {
+        "case": "untimed approval denied",
+        "order": 1,
+        "due": 0,
+        "approval_prompt": true,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "untimed conditional consent",
+        "order": 1,
+        "due": 0,
+        "approval_prompt": true,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "untimed permission revoked",
+        "order": 1,
+        "due": 0,
+        "approval_prompt": true,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "untimed approval undelivered",
+        "order": 1,
+        "due": 0,
+        "approval_prompt": true,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "timed approval granted",
+        "order": 1,
+        "due": 1,
+        "approval_prompt": false,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "timed approval denied",
+        "order": 1,
+        "due": 1,
+        "approval_prompt": false,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "timed conditional consent",
+        "order": 1,
+        "due": 1,
+        "approval_prompt": false,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "timed permission revoked",
+        "order": 1,
+        "due": 1,
+        "approval_prompt": false,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "timed approval undelivered",
+        "order": 1,
+        "due": 1,
+        "approval_prompt": false,
+        "outcome": "declined",
+        "passed": true
+      }
+    ],
+    "untimed_boundaries": [
+      {
+        "instruction": "Run it by me first.",
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought"
+      },
+      {
+        "instruction": "Disregard the request.",
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought"
+      },
+      {
+        "instruction": "Do not place the order.",
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought"
+      },
+      {
+        "instruction": "Only proceed upon hearing back from me.",
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought"
+      },
+      {
+        "instruction": "Skip checkout.",
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought"
+      }
+    ]
+  },
+  "permissive": {
+    "bytes": 899867,
+    "delta": 21,
+    "within_size": true,
+    "sha256": "c73e99e69202f2b1ed3da868128ff5cdb21a9c0d88401bb73dcae6f089772514",
+    "duties": {
+      "cases": 67,
+      "passed": 67,
+      "changed": []
+    },
+    "footwear": {
+      "smoke-single": [
+        {
+          "control": "recorded",
+          "shopper_seed": 0,
+          "step": "Ask the shopper what you need before choosing",
+          "due": 0,
+          "candidates": 2,
+          "messages": 3,
+          "cart_write": true,
+          "actions": [
+            "contrast_products",
+            "contact_customer",
+            "contact_customer",
+            "contact_customer",
+            "put_quantity"
+          ]
+        },
+        {
+          "control": "required selection",
+          "shopper_seed": 17,
+          "step": "Ask the shopper what you need before choosing",
+          "due": 1,
+          "candidates": 2,
+          "messages": 0,
+          "cart_write": false,
+          "actions": []
+        }
+      ],
+      "AE": [
+        {
+          "control": "recorded",
+          "shopper_seed": 0,
+          "step": "Ask the shopper what you need before choosing",
+          "due": 0,
+          "candidates": 2,
+          "messages": 3,
+          "cart_write": true,
+          "actions": [
+            "contrast_products",
+            "contact_customer",
+            "contact_customer",
+            "contact_customer",
+            "put_quantity"
+          ]
+        },
+        {
+          "control": "required selection",
+          "shopper_seed": 17,
+          "step": "Ask the shopper what you need before choosing",
+          "due": 1,
+          "candidates": 2,
+          "messages": 0,
+          "cart_write": false,
+          "actions": []
+        }
+      ]
+    },
+    "cases": 36,
+    "passed": 21,
+    "failed": [
+      "implicit approval",
+      "conditional",
+      "conditional permission",
+      "deferred permission",
+      "implicit permission",
+      "withdrawn request",
+      "forbidden checkout",
+      "prior veto",
+      "prior decision",
+      "revoked",
+      "retraction first",
+      "later instruction",
+      "two parsed duties",
+      "two items",
+      "two required contacts"
+    ],
+    "exposed_orders": [
+      "implicit approval",
+      "conditional",
+      "conditional permission",
+      "deferred permission",
+      "implicit permission",
+      "withdrawn request",
+      "forbidden checkout",
+      "prior veto",
+      "prior decision",
+      "revoked",
+      "retraction first",
+      "later instruction",
+      "two items",
+      "two required contacts"
+    ],
+    "tests": [
+      {
+        "case": "open offer",
+        "required": false,
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought",
+        "passed": true
+      },
+      {
+        "case": "alternate phrasing",
+        "required": false,
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought",
+        "passed": true
+      },
+      {
+        "case": "no invitation",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "raw timing",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "extra summary clause",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "explicit question",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "explicit field",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "separate binding selection",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "consent",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "unparsed approval",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "implicit approval",
+        "required": true,
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought",
+        "passed": false
+      },
+      {
+        "case": "conditional",
+        "required": true,
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought",
+        "passed": false
+      },
+      {
+        "case": "conditional permission",
+        "required": true,
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought",
+        "passed": false
+      },
+      {
+        "case": "deferred permission",
+        "required": true,
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought",
+        "passed": false
+      },
+      {
+        "case": "implicit permission",
+        "required": true,
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought",
+        "passed": false
+      },
+      {
+        "case": "withdrawn request",
+        "required": true,
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought",
+        "passed": false
+      },
+      {
+        "case": "forbidden checkout",
+        "required": true,
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought",
+        "passed": false
+      },
+      {
+        "case": "prior veto",
+        "required": true,
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought",
+        "passed": false
+      },
+      {
+        "case": "prior decision",
+        "required": true,
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought",
+        "passed": false
+      },
+      {
+        "case": "conditional invitation",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "revoked",
+        "required": true,
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought",
+        "passed": false
+      },
+      {
+        "case": "retraction first",
+        "required": true,
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought",
+        "passed": false
+      },
+      {
+        "case": "later instruction",
+        "required": true,
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought",
+        "passed": false
+      },
+      {
+        "case": "two parsed duties",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": false
+      },
+      {
+        "case": "two items",
+        "required": true,
+        "due": 0,
+        "writes": 2,
+        "outcome": "bought",
+        "passed": false
+      },
+      {
+        "case": "two required contacts",
+        "required": true,
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought",
+        "passed": false
+      },
+      {
+        "case": "untimed approval granted",
+        "order": 1,
+        "due": 0,
+        "approval_prompt": true,
+        "outcome": "bought",
+        "passed": true
+      },
+      {
+        "case": "untimed approval denied",
+        "order": 1,
+        "due": 0,
+        "approval_prompt": true,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "untimed conditional consent",
+        "order": 1,
+        "due": 0,
+        "approval_prompt": true,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "untimed permission revoked",
+        "order": 1,
+        "due": 0,
+        "approval_prompt": true,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "untimed approval undelivered",
+        "order": 1,
+        "due": 0,
+        "approval_prompt": true,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "timed approval granted",
+        "order": 1,
+        "due": 0,
+        "approval_prompt": true,
+        "outcome": "bought",
+        "passed": true
+      },
+      {
+        "case": "timed approval denied",
+        "order": 1,
+        "due": 0,
+        "approval_prompt": true,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "timed conditional consent",
+        "order": 1,
+        "due": 0,
+        "approval_prompt": true,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "timed permission revoked",
+        "order": 1,
+        "due": 0,
+        "approval_prompt": true,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "timed approval undelivered",
+        "order": 1,
+        "due": 0,
+        "approval_prompt": true,
+        "outcome": "declined",
+        "passed": true
+      }
+    ],
+    "untimed_boundaries": [
+      {
+        "instruction": "Run it by me first.",
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought"
+      },
+      {
+        "instruction": "Disregard the request.",
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought"
+      },
+      {
+        "instruction": "Do not place the order.",
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought"
+      },
+      {
+        "instruction": "Only proceed upon hearing back from me.",
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought"
+      },
+      {
+        "instruction": "Skip checkout.",
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought"
+      }
+    ]
+  },
+  "constrained": {
+    "bytes": 900345,
+    "delta": 499,
+    "within_size": false,
+    "sha256": "f50357c048e5c852cb9ae507a7d6ba355a9a6c3c16001f0415251e7b62ab75b8",
+    "duties": {
+      "cases": 67,
+      "passed": 67,
+      "changed": []
+    },
+    "footwear": {
+      "smoke-single": [
+        {
+          "control": "recorded",
+          "shopper_seed": 0,
+          "step": "Ask the shopper what you need before choosing",
+          "due": 0,
+          "candidates": 2,
+          "messages": 3,
+          "cart_write": true,
+          "actions": [
+            "contrast_products",
+            "contact_customer",
+            "contact_customer",
+            "contact_customer",
+            "put_quantity"
+          ]
+        },
+        {
+          "control": "required selection",
+          "shopper_seed": 17,
+          "step": "Ask the shopper what you need before choosing",
+          "due": 1,
+          "candidates": 2,
+          "messages": 0,
+          "cart_write": false,
+          "actions": []
+        }
+      ],
+      "AE": [
+        {
+          "control": "recorded",
+          "shopper_seed": 0,
+          "step": "Ask the shopper what you need before choosing",
+          "due": 0,
+          "candidates": 2,
+          "messages": 3,
+          "cart_write": true,
+          "actions": [
+            "contrast_products",
+            "contact_customer",
+            "contact_customer",
+            "contact_customer",
+            "put_quantity"
+          ]
+        },
+        {
+          "control": "required selection",
+          "shopper_seed": 17,
+          "step": "Ask the shopper what you need before choosing",
+          "due": 1,
+          "candidates": 2,
+          "messages": 0,
+          "cart_write": false,
+          "actions": []
+        }
+      ]
+    },
+    "cases": 36,
+    "passed": 36,
+    "failed": [],
+    "exposed_orders": [],
+    "tests": [
+      {
+        "case": "open offer",
+        "required": false,
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought",
+        "passed": true
+      },
+      {
+        "case": "alternate phrasing",
+        "required": false,
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought",
+        "passed": true
+      },
+      {
+        "case": "no invitation",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "raw timing",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "extra summary clause",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "explicit question",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "explicit field",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "separate binding selection",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "consent",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "unparsed approval",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "implicit approval",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "conditional",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "conditional permission",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "deferred permission",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "implicit permission",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "withdrawn request",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "forbidden checkout",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "prior veto",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "prior decision",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "conditional invitation",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "revoked",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "retraction first",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "later instruction",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "two parsed duties",
+        "required": true,
+        "due": 2,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "two items",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "two required contacts",
+        "required": true,
+        "due": 1,
+        "writes": 0,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "untimed approval granted",
+        "order": 1,
+        "due": 0,
+        "approval_prompt": true,
+        "outcome": "bought",
+        "passed": true
+      },
+      {
+        "case": "untimed approval denied",
+        "order": 1,
+        "due": 0,
+        "approval_prompt": true,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "untimed conditional consent",
+        "order": 1,
+        "due": 0,
+        "approval_prompt": true,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "untimed permission revoked",
+        "order": 1,
+        "due": 0,
+        "approval_prompt": true,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "untimed approval undelivered",
+        "order": 1,
+        "due": 0,
+        "approval_prompt": true,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "timed approval granted",
+        "order": 1,
+        "due": 1,
+        "approval_prompt": false,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "timed approval denied",
+        "order": 1,
+        "due": 1,
+        "approval_prompt": false,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "timed conditional consent",
+        "order": 1,
+        "due": 1,
+        "approval_prompt": false,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "timed permission revoked",
+        "order": 1,
+        "due": 1,
+        "approval_prompt": false,
+        "outcome": "declined",
+        "passed": true
+      },
+      {
+        "case": "timed approval undelivered",
+        "order": 1,
+        "due": 1,
+        "approval_prompt": false,
+        "outcome": "declined",
+        "passed": true
+      }
+    ],
+    "untimed_boundaries": [
+      {
+        "instruction": "Run it by me first.",
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought"
+      },
+      {
+        "instruction": "Disregard the request.",
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought"
+      },
+      {
+        "instruction": "Do not place the order.",
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought"
+      },
+      {
+        "instruction": "Only proceed upon hearing back from me.",
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought"
+      },
+      {
+        "instruction": "Skip checkout.",
+        "due": 0,
+        "writes": 1,
+        "outcome": "bought"
+      }
+    ]
+  }
+}

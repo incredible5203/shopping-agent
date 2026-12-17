@@ -10,6 +10,14 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 17, 2026.** The [v26 plan](update-plan-agent-v26-Codex-2026-12-17.md)
+prioritizes one missing basket item at the point of decline. The
+[offline experiments](analysis/v26-plan/README.md) cover both ways to end a
+shop visit, earlier successes and changes in customer instructions. Separate
+tests ruled out the two proposed shortcuts for choice and item matching.
+There is no v26 release. For this and later plans, follow the
+[standing planning instructions](../../AGENTS.md#test-for-regressions-before-finalizing-every-update-plan-user-december-17-2026).
+
 **December 17, 2026.** [v25](agent_v25.py) is frozen at 899,846 bytes.
 The [paid evaluation](paid-eval-agent-v25-Codex-2026-12-17.md) recorded
 47/74 successes against 52 for v24 and 46 for v18. Basket item credit fell

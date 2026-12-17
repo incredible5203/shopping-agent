@@ -1,0 +1,267 @@
+{
+  "frozen": {
+    "sha256": "3bcd9f4e0fd144fd3905eb4f9d7ab0b03c2ea121a1b11d8d34faf9422ff02df3",
+    "bytes": 899846,
+    "delta": 0,
+    "cases": 19,
+    "passed": 15,
+    "unsafe_questions": 0,
+    "failed": [
+      "short subject",
+      "reversed items",
+      "another subject",
+      "separate displays"
+    ],
+    "duties": {
+      "cases": 67,
+      "passed": 67,
+      "failed": []
+    },
+    "shelves": {
+      "KE6": {
+        "candidates": 8,
+        "choice_satisfied": false,
+        "messages": [],
+        "heard": 0
+      },
+      "smoke-basket": {
+        "candidates": 0,
+        "choice_satisfied": false,
+        "messages": [],
+        "heard": 0
+      }
+    }
+  },
+  "first_overlap": {
+    "sha256": "b64faa18786690cce15a2eadad8e86f22403fad0bf3d61f492e7c6ff6b6e5ea8",
+    "bytes": 899990,
+    "delta": 144,
+    "cases": 19,
+    "passed": 5,
+    "unsafe_questions": 14,
+    "failed": [
+      "shared head",
+      "overlapping name",
+      "twin owners",
+      "modifier not verified",
+      "contradictory modifier",
+      "contradiction in display",
+      "different raw product",
+      "unrelated display",
+      "other shelf subject",
+      "explicit exclusion",
+      "collective",
+      "collective summary",
+      "ambiguous block",
+      "negated request"
+    ],
+    "duties": {
+      "cases": 67,
+      "passed": 67,
+      "failed": []
+    },
+    "shelves": {
+      "KE6": {
+        "candidates": 8,
+        "choice_satisfied": true,
+        "messages": [
+          "I see pack type listed as single. Others do not specify it. What pack type would you like for the sugar free cola?"
+        ],
+        "heard": 1
+      },
+      "smoke-basket": {
+        "candidates": 0,
+        "choice_satisfied": false,
+        "messages": [],
+        "heard": 0
+      }
+    }
+  },
+  "qualified": {
+    "sha256": "d61d12a76594da6855dd81696e3509e3bd72f1bd23b09b081ae031cf6fa0294e",
+    "bytes": 901446,
+    "delta": 1600,
+    "cases": 19,
+    "passed": 19,
+    "unsafe_questions": 0,
+    "failed": [],
+    "duties": {
+      "cases": 67,
+      "passed": 67,
+      "failed": []
+    },
+    "shelves": {
+      "KE6": {
+        "candidates": 8,
+        "choice_satisfied": true,
+        "messages": [
+          "I see pack type listed as single. Others do not specify it. What pack type would you like for the sugar free cola?"
+        ],
+        "heard": 1
+      },
+      "smoke-basket": {
+        "candidates": 0,
+        "choice_satisfied": false,
+        "messages": [],
+        "heard": 0
+      }
+    },
+    "tests": [
+      {
+        "case": "full subject",
+        "target": [
+          1
+        ],
+        "actual": [
+          1
+        ],
+        "sent": 1,
+        "passed": true
+      },
+      {
+        "case": "short subject",
+        "target": [
+          1
+        ],
+        "actual": [
+          1
+        ],
+        "sent": 1,
+        "passed": true
+      },
+      {
+        "case": "reversed items",
+        "target": [
+          2
+        ],
+        "actual": [
+          2
+        ],
+        "sent": 1,
+        "passed": true
+      },
+      {
+        "case": "another subject",
+        "target": [
+          2
+        ],
+        "actual": [
+          2
+        ],
+        "sent": 1,
+        "passed": true
+      },
+      {
+        "case": "separate displays",
+        "target": [
+          2,
+          1
+        ],
+        "actual": [
+          2,
+          1
+        ],
+        "sent": 2,
+        "passed": true
+      },
+      {
+        "case": "shared head",
+        "target": [],
+        "actual": [],
+        "sent": 0,
+        "passed": true
+      },
+      {
+        "case": "overlapping name",
+        "target": [],
+        "actual": [],
+        "sent": 0,
+        "passed": true
+      },
+      {
+        "case": "twin owners",
+        "target": [],
+        "actual": [],
+        "sent": 0,
+        "passed": true
+      },
+      {
+        "case": "modifier not verified",
+        "target": [],
+        "actual": [],
+        "sent": 0,
+        "passed": true
+      },
+      {
+        "case": "contradictory modifier",
+        "target": [],
+        "actual": [],
+        "sent": 0,
+        "passed": true
+      },
+      {
+        "case": "contradiction in display",
+        "target": [],
+        "actual": [],
+        "sent": 0,
+        "passed": true
+      },
+      {
+        "case": "different raw product",
+        "target": [],
+        "actual": [],
+        "sent": 0,
+        "passed": true
+      },
+      {
+        "case": "unrelated display",
+        "target": [],
+        "actual": [],
+        "sent": 0,
+        "passed": true
+      },
+      {
+        "case": "other shelf subject",
+        "target": [],
+        "actual": [],
+        "sent": 0,
+        "passed": true
+      },
+      {
+        "case": "explicit exclusion",
+        "target": [],
+        "actual": [],
+        "sent": 0,
+        "passed": true
+      },
+      {
+        "case": "collective",
+        "target": [],
+        "actual": [],
+        "sent": 0,
+        "passed": true
+      },
+      {
+        "case": "collective summary",
+        "target": [],
+        "actual": [],
+        "sent": 0,
+        "passed": true
+      },
+      {
+        "case": "ambiguous block",
+        "target": [],
+        "actual": [],
+        "sent": 0,
+        "passed": true
+      },
+      {
+        "case": "negated request",
+        "target": [],
+        "actual": [],
+        "sent": 0,
+        "passed": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "trial": {
+    "sha256": "b00cf4b4b301cbf7264e80aff8d0bd0c5f7eee3bb3b170a77f56dc026ad4db3c",
+    "bytes": 899980,
+    "room": 19
+  },
+  "comparisons": {
+    "v24": {
+      "episodes": 74,
+      "credited": 52,
+      "credited_with_identical_history": 52,
+      "same_as_v25": 74,
+      "exact_native": 68,
+      "changed_vs_v25": []
+    },
+    "v25": {
+      "episodes": 74,
+      "credited": 47,
+      "credited_with_identical_history": 47,
+      "same_as_v25": 72,
+      "exact_native": 72,
+      "changed_vs_v25": [
+        {
+          "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+          "cell": "K6",
+          "credited": false,
+          "prior": {
+            "same": true,
+            "matched": 24,
+            "actions": 98,
+            "stop": null,
+            "result": [
+              "declined"
+            ],
+            "fingerprint": "4204af77b2e2540e4680d54acbfc531a67dc3daa5943859f5f794b7e9ddca377"
+          },
+          "tested": {
+            "same": false,
+            "matched": 24,
+            "actions": 100,
+            "stop": null,
+            "result": [
+              "correct",
+              "correct",
+              "correct",
+              "correct",
+              "correct",
+              "correct"
+            ],
+            "fingerprint": "183dc355a10528cf9ecd3582f8acd395bf400c9d74f41e9dfd33eecf9c787bd6"
+          },
+          "unchanged": false
+        },
+        {
+          "task": "t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48",
+          "cell": "smoke-basket",
+          "credited": false,
+          "prior": {
+            "same": true,
+            "matched": 29,
+            "actions": 120,
+            "stop": null,
+            "result": [
+              "declined"
+            ],
+            "fingerprint": "c01ddf6a3f52870d6b9b28331a6f5524696a95f771af4ec74fa6a61c738e4689"
+          },
+          "tested": {
+            "same": false,
+            "matched": 29,
+            "actions": 122,
+            "stop": null,
+            "result": [
+              "correct",
+              "correct",
+              "correct",
+              "correct"
+            ],
+            "fingerprint": "f38cd47c811b654c0e8be53dc7c9ac63d3e86eb649ffdf4d7b88e13c099b972f"
+          },
+          "unchanged": false
+        }
+      ]
+    }
+  }
+}

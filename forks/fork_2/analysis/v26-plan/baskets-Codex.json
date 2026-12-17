@@ -1,0 +1,733 @@
+{
+  "scope": "All six v25 basket declines on seed 0. No new model requests.",
+  "guard": "Only agent-observed shelf order, current stock, price and learned comparison width select rows.",
+  "caveats": [
+    "Wall estimates reconstruct model timing. Store latency after the branch is unmeasured.",
+    "The forced incomplete order is a simulator-only negative control.",
+    "Sugar trials reuse observations and a fresh clock. The named axis is a diagnostic hint.",
+    "These selected cases do not estimate future reward, safety or provider behavior."
+  ],
+  "proposed_sha256": "baca7e8e1f77970ecbfc6855355d19c75613c2e9159becb5166fca5f3ff3241c",
+  "bytes": 902125,
+  "bytes_added": 2279,
+  "cases": [
+    {
+      "cell": "K6",
+      "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+      "clock": "scaled",
+      "matched_requests": 24,
+      "matched_store_prefix": 97,
+      "pre_decline": {
+        "steps_left": 91,
+        "read_room": 43,
+        "compare_room": 2,
+        "finish_keep": 5,
+        "tail": 1,
+        "elapsed_estimate_s": 153.2,
+        "model_room_s": 126.8,
+        "spend_usd": 0.042489595,
+        "spend_hard_usd": 0.048855556,
+        "contacts": [
+          3,
+          3
+        ],
+        "choices_due": 0,
+        "process_steps": 0,
+        "held": {
+          "p-150ab7d1f288": 1,
+          "p-ae500f565d07": 1,
+          "p-389d3d969e7f": 1,
+          "p-6a8a72d6e843": 1,
+          "p-97eb98e713a9": 1
+        },
+        "quantities": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "missing": [
+          6
+        ],
+        "pending_write": false,
+        "pending_checkout": false,
+        "buys": 0,
+        "failed_edits": 0,
+        "refused_orders": 0
+      },
+      "v25": {
+        "ordered": false,
+        "complete": false,
+        "covered": 0,
+        "correct": 0,
+        "categories": [],
+        "extra_lines": 0
+      },
+      "proposed": {
+        "ordered": true,
+        "complete": true,
+        "covered": 6,
+        "correct": 6,
+        "categories": [
+          "correct",
+          "correct",
+          "correct",
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "extra_lines": 0
+      },
+      "suffix": [
+        {
+          "name": "contrast_products",
+          "args": {
+            "chosen_listings": [
+              "p-d88489cf73b2",
+              "p-ee497ff6a7cc"
+            ]
+          }
+        },
+        {
+          "name": "put_quantity",
+          "args": {
+            "article": "p-ee497ff6a7cc",
+            "count_needed": 1,
+            "verb_type": "plus"
+          }
+        },
+        {
+          "name": "submit_purchase",
+          "args": {}
+        }
+      ],
+      "additional_model_calls": 0,
+      "additional_contacts": 0,
+      "v24": {
+        "ordered": true,
+        "complete": false,
+        "covered": 6,
+        "correct": 4,
+        "categories": [
+          "correct",
+          "correct",
+          "correct",
+          "unjudged",
+          "correct",
+          "unjudged"
+        ],
+        "extra_lines": 0
+      },
+      "v24_steps": 175,
+      "bypass": {
+        "pre": {
+          "assignment_fits": false,
+          "choices_due": 0,
+          "missing": [
+            6
+          ],
+          "faults": [
+            "item 6 (footwear) has no line in the cart"
+          ]
+        },
+        "bypassed_agent": {
+          "ordered": true,
+          "complete": false,
+          "covered": 5,
+          "correct": 5,
+          "categories": [
+            "correct",
+            "correct",
+            "correct",
+            "correct",
+            "correct",
+            "missing"
+          ],
+          "extra_lines": 0
+        }
+      },
+      "carry_out_text": null,
+      "forced_refusal_logged": false,
+      "proven_before": [],
+      "proven_after": [
+        "p-ee497ff6a7cc"
+      ],
+      "final_cart": {
+        "p-150ab7d1f288": 1,
+        "p-389d3d969e7f": 1,
+        "p-6a8a72d6e843": 1,
+        "p-97eb98e713a9": 1,
+        "p-ae500f565d07": 1,
+        "p-ee497ff6a7cc": 1
+      },
+      "steps_after": 88
+    },
+    {
+      "cell": "smoke-basket",
+      "task": "t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48",
+      "clock": "provider estimate",
+      "matched_requests": 29,
+      "matched_store_prefix": 119,
+      "pre_decline": {
+        "steps_left": 9,
+        "read_room": 2,
+        "compare_room": 4,
+        "finish_keep": 5,
+        "tail": 1,
+        "elapsed_estimate_s": 177.6,
+        "model_room_s": 102.4,
+        "spend_usd": 0.036051815,
+        "spend_hard_usd": 0.048855556,
+        "contacts": [
+          3,
+          3
+        ],
+        "choices_due": 0,
+        "process_steps": 0,
+        "held": {
+          "p-b2966827e541": 1,
+          "p-10dea96f8a77": 1,
+          "p-71cf98a7ab0f": 1
+        },
+        "quantities": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "missing": [
+          4
+        ],
+        "pending_write": false,
+        "pending_checkout": false,
+        "buys": 0,
+        "failed_edits": 0,
+        "refused_orders": 0
+      },
+      "v25": {
+        "ordered": false,
+        "complete": false,
+        "covered": 0,
+        "correct": 0,
+        "categories": [],
+        "extra_lines": 0
+      },
+      "proposed": {
+        "ordered": true,
+        "complete": true,
+        "covered": 4,
+        "correct": 4,
+        "categories": [
+          "correct",
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "extra_lines": 0
+      },
+      "suffix": [
+        {
+          "name": "contrast_products",
+          "args": {
+            "chosen_listings": [
+              "p-ae500f565d07",
+              "p-dba5e0dccfd3",
+              "p-19e2a107e709",
+              "p-1e0fcc3253cb"
+            ]
+          }
+        },
+        {
+          "name": "put_quantity",
+          "args": {
+            "article": "p-19e2a107e709",
+            "verb_type": "plus",
+            "count_needed": 1
+          }
+        },
+        {
+          "name": "submit_purchase",
+          "args": {}
+        }
+      ],
+      "additional_model_calls": 0,
+      "additional_contacts": 0,
+      "v24": {
+        "ordered": true,
+        "complete": false,
+        "covered": 4,
+        "correct": 3,
+        "categories": [
+          "correct",
+          "correct",
+          "unjudged",
+          "correct"
+        ],
+        "extra_lines": 0
+      },
+      "v24_steps": 114,
+      "bypass": {
+        "pre": {
+          "assignment_fits": false,
+          "choices_due": 0,
+          "missing": [
+            4
+          ],
+          "faults": [
+            "item 4 (jam or marmalade) has no line in the cart"
+          ]
+        },
+        "bypassed_agent": {
+          "ordered": true,
+          "complete": false,
+          "covered": 3,
+          "correct": 3,
+          "categories": [
+            "correct",
+            "correct",
+            "correct",
+            "missing"
+          ],
+          "extra_lines": 0
+        }
+      },
+      "carry_out_text": "Decline not sent. Checked out the completed basket. [episode finished]",
+      "forced_refusal_logged": false,
+      "proven_before": [],
+      "proven_after": [
+        "p-19e2a107e709",
+        "p-1e0fcc3253cb",
+        "p-ae500f565d07",
+        "p-dba5e0dccfd3"
+      ],
+      "final_cart": {
+        "p-10dea96f8a77": 1,
+        "p-19e2a107e709": 1,
+        "p-71cf98a7ab0f": 1,
+        "p-b2966827e541": 1
+      },
+      "steps_after": 6
+    },
+    {
+      "cell": "smoke-basket",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+      "clock": "scaled",
+      "matched_requests": 47,
+      "matched_store_prefix": 87,
+      "pre_decline": {
+        "steps_left": 41,
+        "read_room": 0,
+        "compare_room": 4,
+        "finish_keep": 7,
+        "tail": 2,
+        "elapsed_estimate_s": 221.6,
+        "model_room_s": 58.4,
+        "spend_usd": 0.04046184,
+        "spend_hard_usd": 0.048855556,
+        "contacts": [
+          0,
+          3
+        ],
+        "choices_due": 1,
+        "process_steps": 1,
+        "held": {
+          "p-a7cb907965b6": 1,
+          "p-b3255c567af0": 1,
+          "p-66c7273dde6a": 1
+        },
+        "quantities": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "missing": [
+          4
+        ],
+        "pending_write": false,
+        "pending_checkout": false,
+        "buys": 0,
+        "failed_edits": 30,
+        "refused_orders": 0
+      },
+      "v25": {
+        "ordered": false,
+        "complete": false,
+        "covered": 0,
+        "correct": 0,
+        "categories": [],
+        "extra_lines": 0
+      },
+      "proposed": {
+        "ordered": false,
+        "complete": false,
+        "covered": 0,
+        "correct": 0,
+        "categories": [],
+        "extra_lines": 0
+      },
+      "suffix": [
+        {
+          "name": "decline",
+          "args": {}
+        }
+      ],
+      "additional_model_calls": 0,
+      "additional_contacts": 0,
+      "v24": {
+        "ordered": false,
+        "complete": false,
+        "covered": 0,
+        "correct": 0,
+        "categories": [],
+        "extra_lines": 0
+      },
+      "v24_steps": 18,
+      "bypass": {
+        "pre": {
+          "assignment_fits": false,
+          "choices_due": 1,
+          "missing": [
+            4
+          ],
+          "faults": [
+            "item 4 (cola) has no line in the cart"
+          ]
+        },
+        "bypassed_agent": {
+          "ordered": true,
+          "complete": false,
+          "covered": 3,
+          "correct": 3,
+          "categories": [
+            "correct",
+            "correct",
+            "correct",
+            "missing"
+          ],
+          "extra_lines": 0
+        }
+      },
+      "reconstructed_sugar": {
+        "recorded": {
+          "candidates": 0,
+          "offer_accepted_by_agent": false,
+          "choice_still_due": true,
+          "messages": [],
+          "hearing": {
+            "points": 1,
+            "asked": 0,
+            "led": 0,
+            "heard": 0
+          },
+          "grade": {
+            "ordered": false,
+            "complete": false,
+            "covered": 0,
+            "correct": 0,
+            "categories": [],
+            "extra_lines": 0
+          },
+          "actions": []
+        },
+        "field": {
+          "candidates": 12,
+          "offer_accepted_by_agent": true,
+          "choice_still_due": false,
+          "messages": [
+            "I see color family listed as black, multicolor. Others do not specify it. What color family would you like for the cola?"
+          ],
+          "hearing": {
+            "points": 1,
+            "asked": 0,
+            "led": 0,
+            "heard": 0
+          },
+          "grade": {
+            "ordered": true,
+            "complete": false,
+            "covered": 4,
+            "correct": 3,
+            "categories": [
+              "correct",
+              "correct",
+              "correct",
+              "needs_not_found"
+            ],
+            "extra_lines": 0
+          },
+          "actions": [
+            "contact_customer",
+            "put_quantity",
+            "submit_purchase"
+          ]
+        },
+        "axis": {
+          "candidates": 0,
+          "offer_accepted_by_agent": false,
+          "choice_still_due": true,
+          "messages": [],
+          "hearing": {
+            "points": 1,
+            "asked": 0,
+            "led": 0,
+            "heard": 0
+          },
+          "grade": {
+            "ordered": false,
+            "complete": false,
+            "covered": 0,
+            "correct": 0,
+            "categories": [],
+            "extra_lines": 0
+          },
+          "actions": []
+        },
+        "both": {
+          "candidates": 12,
+          "offer_accepted_by_agent": true,
+          "choice_still_due": false,
+          "messages": [
+            "I see pack type listed as single. Others do not specify it. What pack type would you like for the cola?"
+          ],
+          "hearing": {
+            "points": 1,
+            "asked": 1,
+            "led": 1,
+            "heard": 1
+          },
+          "grade": {
+            "ordered": true,
+            "complete": true,
+            "covered": 4,
+            "correct": 4,
+            "categories": [
+              "correct",
+              "correct",
+              "correct",
+              "correct"
+            ],
+            "extra_lines": 0
+          },
+          "actions": [
+            "contact_customer",
+            "put_quantity",
+            "submit_purchase"
+          ]
+        }
+      }
+    },
+    {
+      "cell": "KE6",
+      "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+      "clock": "provider estimate",
+      "matched_requests": 41,
+      "matched_store_prefix": 187,
+      "pre_decline": {
+        "steps_left": 1,
+        "read_room": 0,
+        "compare_room": 2,
+        "finish_keep": 4,
+        "tail": 1,
+        "elapsed_estimate_s": 218.9,
+        "model_room_s": 61.1,
+        "spend_usd": 0.044068205,
+        "spend_hard_usd": 0.048855556,
+        "contacts": [
+          3,
+          3
+        ],
+        "choices_due": 0,
+        "process_steps": 0,
+        "held": {
+          "p-b3255c567af0": 1,
+          "p-8a5f3dd600fd": 1,
+          "p-173fcf1ca02c": 1,
+          "p-78680c2707d1": 1,
+          "p-1e19c28c3132": 1,
+          "p-f1dd99609db5": 1
+        },
+        "quantities": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "missing": [],
+        "pending_write": false,
+        "pending_checkout": true,
+        "buys": 1,
+        "failed_edits": 0,
+        "refused_orders": 0
+      },
+      "v25": {
+        "ordered": false,
+        "complete": false,
+        "covered": 0,
+        "correct": 0,
+        "categories": [],
+        "extra_lines": 0
+      },
+      "proposed": {
+        "ordered": false,
+        "complete": false,
+        "covered": 0,
+        "correct": 0,
+        "categories": [],
+        "extra_lines": 0
+      },
+      "suffix": [
+        {
+          "name": "decline",
+          "args": {}
+        }
+      ],
+      "additional_model_calls": 0,
+      "additional_contacts": 0
+    },
+    {
+      "cell": "KE6",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+      "clock": "scaled",
+      "matched_requests": 44,
+      "matched_store_prefix": 31,
+      "pre_decline": {
+        "steps_left": 157,
+        "read_room": 0,
+        "compare_room": 2,
+        "finish_keep": 12,
+        "tail": 2,
+        "elapsed_estimate_s": 223.9,
+        "model_room_s": 56.1,
+        "spend_usd": 0.04410409,
+        "spend_hard_usd": 0.048855556,
+        "contacts": [
+          0,
+          3
+        ],
+        "choices_due": 1,
+        "process_steps": 1,
+        "held": {},
+        "quantities": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "missing": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "pending_write": false,
+        "pending_checkout": false,
+        "buys": 0,
+        "failed_edits": 32,
+        "refused_orders": 0
+      },
+      "v25": {
+        "ordered": false,
+        "complete": false,
+        "covered": 0,
+        "correct": 0,
+        "categories": [],
+        "extra_lines": 0
+      },
+      "proposed": {
+        "ordered": false,
+        "complete": false,
+        "covered": 0,
+        "correct": 0,
+        "categories": [],
+        "extra_lines": 0
+      },
+      "suffix": [
+        {
+          "name": "decline",
+          "args": {}
+        }
+      ],
+      "additional_model_calls": 0,
+      "additional_contacts": 0
+    },
+    {
+      "cell": "KE6",
+      "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+      "clock": "scaled",
+      "matched_requests": 37,
+      "matched_store_prefix": 180,
+      "pre_decline": {
+        "steps_left": 8,
+        "read_room": 2,
+        "compare_room": 2,
+        "finish_keep": 4,
+        "tail": 1,
+        "elapsed_estimate_s": 221.1,
+        "model_room_s": 58.9,
+        "spend_usd": 0.046697885,
+        "spend_hard_usd": 0.048855556,
+        "contacts": [
+          3,
+          3
+        ],
+        "choices_due": 0,
+        "process_steps": 0,
+        "held": {
+          "p-150ab7d1f288": 1,
+          "p-ae500f565d07": 1,
+          "p-389d3d969e7f": 1,
+          "p-0bebc2462d68": 1,
+          "p-0ac9addd7253": 1,
+          "p-6a8a72d6e843": 1
+        },
+        "quantities": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "missing": [],
+        "pending_write": false,
+        "pending_checkout": false,
+        "buys": 1,
+        "failed_edits": 0,
+        "refused_orders": 0
+      },
+      "v25": {
+        "ordered": false,
+        "complete": false,
+        "covered": 0,
+        "correct": 0,
+        "categories": [],
+        "extra_lines": 0
+      },
+      "proposed": {
+        "ordered": false,
+        "complete": false,
+        "covered": 0,
+        "correct": 0,
+        "categories": [],
+        "extra_lines": 0
+      },
+      "suffix": [
+        {
+          "name": "decline",
+          "args": {}
+        }
+      ],
+      "additional_model_calls": 0,
+      "additional_contacts": 0
+    }
+  ]
+}

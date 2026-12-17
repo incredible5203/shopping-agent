@@ -1,0 +1,162 @@
+{
+  "sources": {
+    "frozen": {
+      "sha256": "3bcd9f4e0fd144fd3905eb4f9d7ab0b03c2ea121a1b11d8d34faf9422ff02df3",
+      "bytes": 899846,
+      "room": 153
+    },
+    "cleanup": {
+      "sha256": "dd8da19e26b3d6a1e9abe17d7b767755b521a3425718990880d975b832531313",
+      "bytes": 897636,
+      "room": 2363
+    },
+    "invitation": {
+      "sha256": "92b782357cc748e776baf0a4842ac2a72609b9df0651cff0b9a0bf186b5eea8e",
+      "bytes": 898135,
+      "room": 1864
+    },
+    "owner": {
+      "sha256": "5294bc746e91fb1a5faf30983134b56521a5359d531510d0df55ed55eba576da",
+      "bytes": 899236,
+      "room": 763
+    },
+    "both": {
+      "sha256": "912808a2a0eae6b9a4ce05cd2daa51a38b666f2e2af6e0f20fef8fb8f4a35805",
+      "bytes": 899735,
+      "room": 264
+    }
+  },
+  "histories": {
+    "v24": {
+      "native_reproduced": 74,
+      "provider_clock": 1,
+      "recorded_successes": 52,
+      "arms": {
+        "frozen": {
+          "full_history": 68,
+          "credited": 52,
+          "credited_repeat": 18,
+          "different_from_v25": []
+        },
+        "cleanup": {
+          "full_history": 68,
+          "credited": 52,
+          "credited_repeat": 18,
+          "different_from_v25": []
+        },
+        "invitation": {
+          "full_history": 68,
+          "credited": 52,
+          "credited_repeat": 18,
+          "different_from_v25": []
+        },
+        "owner": {
+          "full_history": 68,
+          "credited": 52,
+          "credited_repeat": 18,
+          "different_from_v25": []
+        },
+        "both": {
+          "full_history": 68,
+          "credited": 52,
+          "credited_repeat": 18,
+          "different_from_v25": []
+        }
+      }
+    },
+    "v25": {
+      "native_reproduced": 74,
+      "provider_clock": 2,
+      "recorded_successes": 47,
+      "arms": {
+        "frozen": {
+          "full_history": 74,
+          "credited": 47,
+          "credited_repeat": 15,
+          "different_from_v25": []
+        },
+        "cleanup": {
+          "full_history": 74,
+          "credited": 47,
+          "credited_repeat": 15,
+          "different_from_v25": []
+        },
+        "invitation": {
+          "full_history": 72,
+          "credited": 47,
+          "credited_repeat": 15,
+          "different_from_v25": [
+            {
+              "cell": "AE",
+              "task": "t-fa3dff6e42",
+              "credited": false,
+              "first_changed_request": 3,
+              "recorded_requests": 40,
+              "matched": 2,
+              "store_actions": 0
+            },
+            {
+              "cell": "smoke-single",
+              "task": "t-fa3dff6e42",
+              "credited": false,
+              "first_changed_request": 3,
+              "recorded_requests": 39,
+              "matched": 2,
+              "store_actions": 0
+            }
+          ]
+        },
+        "owner": {
+          "full_history": 73,
+          "credited": 47,
+          "credited_repeat": 15,
+          "different_from_v25": [
+            {
+              "cell": "KE6",
+              "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+              "credited": false,
+              "first_changed_request": 4,
+              "recorded_requests": 44,
+              "matched": 3,
+              "store_actions": 25
+            }
+          ]
+        },
+        "both": {
+          "full_history": 71,
+          "credited": 47,
+          "credited_repeat": 15,
+          "different_from_v25": [
+            {
+              "cell": "AE",
+              "task": "t-fa3dff6e42",
+              "credited": false,
+              "first_changed_request": 3,
+              "recorded_requests": 40,
+              "matched": 2,
+              "store_actions": 0
+            },
+            {
+              "cell": "smoke-single",
+              "task": "t-fa3dff6e42",
+              "credited": false,
+              "first_changed_request": 3,
+              "recorded_requests": 39,
+              "matched": 2,
+              "store_actions": 0
+            },
+            {
+              "cell": "KE6",
+              "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+              "credited": false,
+              "first_changed_request": 4,
+              "recorded_requests": 44,
+              "matched": 3,
+              "store_actions": 25
+            }
+          ]
+        }
+      }
+    }
+  }
+}
