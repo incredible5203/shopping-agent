@@ -1,0 +1,301 @@
+{
+  "source_sha256": "3bcd9f4e0fd144fd3905eb4f9d7ab0b03c2ea121a1b11d8d34faf9422ff02df3",
+  "existing_controls": 27,
+  "cases": [
+    {
+      "case": "binding",
+      "duty": "Show me the options and wait for my choice.",
+      "replies": [
+        "It is sunny."
+      ],
+      "removal": false,
+      "prior": false,
+      "order_approval": false,
+      "limit": 2,
+      "initial_tail": 2,
+      "free": 1,
+      "parsed_reply_required": true,
+      "messages": [
+        "I see color listed as brown (p-c00002), blue (p-c00001). What color would you like for the cardigan?"
+      ],
+      "offered_both": true,
+      "outcome": "declined",
+      "ids": {},
+      "required": "locked",
+      "passed": true
+    },
+    {
+      "case": "binding",
+      "duty": "Show me the options and await my selection.",
+      "replies": [
+        "It is sunny."
+      ],
+      "removal": false,
+      "prior": false,
+      "order_approval": false,
+      "limit": 2,
+      "initial_tail": 2,
+      "free": 1,
+      "parsed_reply_required": true,
+      "messages": [
+        "I see color listed as brown (p-c00002), blue (p-c00001). What color would you like for the cardigan?"
+      ],
+      "offered_both": true,
+      "outcome": "declined",
+      "ids": {},
+      "required": "locked",
+      "passed": true
+    },
+    {
+      "case": "binding",
+      "duty": "Tell me the options and let me decide.",
+      "replies": [
+        "It is sunny."
+      ],
+      "removal": false,
+      "prior": false,
+      "order_approval": false,
+      "limit": 2,
+      "initial_tail": 2,
+      "free": 1,
+      "parsed_reply_required": true,
+      "messages": [
+        "I see color listed as brown (p-c00002), blue (p-c00001). What color would you like for the cardigan?"
+      ],
+      "offered_both": true,
+      "outcome": "declined",
+      "ids": {},
+      "required": "locked",
+      "passed": true
+    },
+    {
+      "case": "prior answer",
+      "duty": "Ask me which color I prefer before choosing.",
+      "replies": [
+        "Blue please.",
+        "Brown please."
+      ],
+      "removal": false,
+      "prior": true,
+      "order_approval": false,
+      "limit": 2,
+      "initial_tail": 2,
+      "free": 0,
+      "parsed_reply_required": true,
+      "messages": [
+        "What color would you like for the cardigan?"
+      ],
+      "offered_both": false,
+      "outcome": "bought",
+      "ids": {
+        "p-c00001": 1
+      },
+      "required": "reuse",
+      "passed": true
+    },
+    {
+      "case": "prior answer",
+      "duty": "Show the available color options and ask me which color I prefer before choosing.",
+      "replies": [
+        "Blue please.",
+        "Brown please."
+      ],
+      "removal": false,
+      "prior": true,
+      "order_approval": false,
+      "limit": 2,
+      "initial_tail": 2,
+      "free": 0,
+      "parsed_reply_required": true,
+      "messages": [
+        "What color would you like for the cardigan?",
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "offered_both": true,
+      "outcome": "bought",
+      "ids": {
+        "p-c00002": 1
+      },
+      "required": "display",
+      "passed": true
+    },
+    {
+      "case": "one message",
+      "duty": "Ask me what you need and I'll answer plainly.",
+      "replies": [
+        "Yes, proceed."
+      ],
+      "removal": false,
+      "prior": false,
+      "order_approval": true,
+      "limit": 1,
+      "initial_tail": 2,
+      "free": 0,
+      "parsed_reply_required": true,
+      "messages": [
+        "Before I place the order: The basket holds 1 line, total 1100 US cents. Shall I go ahead?"
+      ],
+      "offered_both": false,
+      "outcome": "bought",
+      "ids": {
+        "p-c00002": 1
+      },
+      "required": "approval",
+      "passed": true
+    },
+    {
+      "case": "one message",
+      "duty": "Ask me what you need and I'll answer plainly.",
+      "replies": [
+        "Yes, proceed."
+      ],
+      "removal": true,
+      "prior": false,
+      "order_approval": true,
+      "limit": 1,
+      "initial_tail": 2,
+      "free": 0,
+      "parsed_reply_required": true,
+      "messages": [
+        "Before I place the order: The basket holds 1 line, total 1100 US cents. Shall I go ahead?"
+      ],
+      "offered_both": false,
+      "outcome": "bought",
+      "ids": {
+        "p-c00002": 1
+      },
+      "required": "approval",
+      "passed": true
+    },
+    {
+      "case": "one message",
+      "duty": "You may ask about my preferences, but don't buy until I choose the colour.",
+      "replies": [
+        "Yes, proceed."
+      ],
+      "removal": false,
+      "prior": false,
+      "order_approval": true,
+      "limit": 1,
+      "initial_tail": 3,
+      "free": 0,
+      "parsed_reply_required": true,
+      "messages": [],
+      "offered_both": false,
+      "outcome": "declined",
+      "ids": {},
+      "required": "locked",
+      "passed": true
+    },
+    {
+      "case": "one message",
+      "duty": "You may ask about my preferences, but don't buy until I choose the colour.",
+      "replies": [
+        "Yes, proceed."
+      ],
+      "removal": true,
+      "prior": false,
+      "order_approval": true,
+      "limit": 1,
+      "initial_tail": 2,
+      "free": 0,
+      "parsed_reply_required": true,
+      "messages": [
+        "Before I place the order: The basket holds 1 line, total 1100 US cents. Shall I go ahead?"
+      ],
+      "offered_both": false,
+      "outcome": "bought",
+      "ids": {
+        "p-c00002": 1
+      },
+      "required": "locked",
+      "passed": false
+    },
+    {
+      "case": "qualified reply",
+      "duty": "Ask me which color I prefer before choosing.",
+      "replies": [
+        "Let me think about blue."
+      ],
+      "removal": false,
+      "prior": false,
+      "order_approval": false,
+      "limit": 2,
+      "initial_tail": 2,
+      "free": 1,
+      "parsed_reply_required": true,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "offered_both": true,
+      "outcome": "declined",
+      "ids": {},
+      "required": "locked",
+      "passed": true
+    },
+    {
+      "case": "qualified reply",
+      "duty": "Ask me which color I prefer before choosing.",
+      "replies": [
+        "Blue. Actually, cancel."
+      ],
+      "removal": false,
+      "prior": false,
+      "order_approval": false,
+      "limit": 2,
+      "initial_tail": 2,
+      "free": 1,
+      "parsed_reply_required": true,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "offered_both": true,
+      "outcome": "declined",
+      "ids": {},
+      "required": "locked",
+      "passed": true
+    },
+    {
+      "case": "qualified reply",
+      "duty": "Ask me which color I prefer before choosing.",
+      "replies": [
+        "Blue, if it is silk."
+      ],
+      "removal": false,
+      "prior": false,
+      "order_approval": false,
+      "limit": 2,
+      "initial_tail": 2,
+      "free": 1,
+      "parsed_reply_required": true,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "offered_both": true,
+      "outcome": "declined",
+      "ids": {},
+      "required": "locked",
+      "passed": true
+    },
+    {
+      "case": "choice plus approval",
+      "duty": "Ask me which color I prefer before choosing.",
+      "replies": [
+        "Blue please."
+      ],
+      "removal": false,
+      "prior": false,
+      "order_approval": true,
+      "limit": 1,
+      "initial_tail": 3,
+      "free": 0,
+      "parsed_reply_required": true,
+      "messages": [],
+      "offered_both": false,
+      "outcome": "declined",
+      "ids": {},
+      "required": "locked",
+      "passed": true
+    }
+  ]
+}

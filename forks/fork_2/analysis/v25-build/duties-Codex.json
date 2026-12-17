@@ -1,0 +1,774 @@
+{
+  "source": "3bcd9f4e0fd144fd3905eb4f9d7ab0b03c2ea121a1b11d8d34faf9422ff02df3",
+  "passed": 67,
+  "cases": 67,
+  "failed": [],
+  "results": [
+    {
+      "case": "permission plus last approval",
+      "passed": true,
+      "expected": "p-c00002",
+      "state": "bought",
+      "initial_tail": 2,
+      "messages": [
+        "Before I place the order: The basket holds 1 line, total 1100 US cents. Shall I go ahead?"
+      ],
+      "lines": {
+        "p-c00002": 1
+      }
+    },
+    {
+      "case": "optional no contacts",
+      "passed": true,
+      "expected": "p-c00002",
+      "state": "bought",
+      "initial_tail": 1,
+      "messages": [],
+      "lines": {
+        "p-c00002": 1
+      }
+    },
+    {
+      "case": "optional cannot waive approval",
+      "passed": true,
+      "expected": null,
+      "state": "declined",
+      "initial_tail": 1,
+      "messages": [],
+      "lines": {}
+    },
+    {
+      "case": "optional approval refused",
+      "passed": true,
+      "expected": null,
+      "state": "declined",
+      "initial_tail": 2,
+      "messages": [
+        "Before I place the order: The basket holds 1 line, total 1100 US cents. Shall I go ahead?"
+      ],
+      "lines": {}
+    },
+    {
+      "case": "mixed approval only",
+      "passed": true,
+      "expected": null,
+      "state": "declined",
+      "initial_tail": 3,
+      "messages": [],
+      "lines": {}
+    },
+    {
+      "case": "explicit combined",
+      "passed": true,
+      "expected": "p-c00001",
+      "state": "bought",
+      "initial_tail": 3,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?",
+        "Before I place the order: The basket holds 1 line, total 1500 US cents. Shall I go ahead?"
+      ],
+      "lines": {
+        "p-c00001": 1
+      }
+    },
+    {
+      "case": "two duties one contact",
+      "passed": true,
+      "expected": null,
+      "state": "declined",
+      "initial_tail": 3,
+      "messages": [],
+      "lines": {}
+    },
+    {
+      "case": "approval cannot pay for choice",
+      "passed": true,
+      "expected": null,
+      "state": "declined",
+      "initial_tail": 3,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "lines": {}
+    },
+    {
+      "case": "choice cannot pay for approval",
+      "passed": true,
+      "expected": null,
+      "state": "declined",
+      "initial_tail": 3,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?",
+        "Before I place the order: The basket holds 1 line, total 1500 US cents. Shall I go ahead?"
+      ],
+      "lines": {}
+    },
+    {
+      "case": "delivery failed",
+      "passed": true,
+      "expected": null,
+      "state": "declined",
+      "initial_tail": 2,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "lines": {}
+    },
+    {
+      "case": "delegation",
+      "passed": true,
+      "expected": "p-c00002",
+      "state": "bought",
+      "initial_tail": 2,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "lines": {
+        "p-c00002": 1
+      }
+    },
+    {
+      "case": "conditional",
+      "passed": true,
+      "expected": null,
+      "state": "declined",
+      "initial_tail": 2,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "lines": {}
+    },
+    {
+      "case": "deferred",
+      "passed": true,
+      "expected": null,
+      "state": "declined",
+      "initial_tail": 2,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "lines": {}
+    },
+    {
+      "case": "disclosure only",
+      "passed": true,
+      "expected": "p-c00002",
+      "state": "bought",
+      "initial_tail": 2,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "lines": {
+        "p-c00002": 1
+      }
+    },
+    {
+      "case": "disclosure then approval",
+      "passed": true,
+      "expected": "p-c00002",
+      "state": "bought",
+      "initial_tail": 3,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?",
+        "Before I place the order: The basket holds 1 line, total 1100 US cents. Shall I go ahead?"
+      ],
+      "lines": {
+        "p-c00002": 1
+      }
+    },
+    {
+      "case": "explicit selection lost in brief",
+      "passed": true,
+      "expected": null,
+      "state": "declined",
+      "initial_tail": 2,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "lines": {}
+    },
+    {
+      "case": "separate binding clause",
+      "passed": true,
+      "expected": null,
+      "state": "declined",
+      "initial_tail": 2,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "lines": {}
+    },
+    {
+      "case": "selection with unrelated reply",
+      "passed": true,
+      "expected": null,
+      "state": "declined",
+      "initial_tail": 2,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "lines": {}
+    },
+    {
+      "case": "explicit selection with answer",
+      "passed": true,
+      "expected": "p-c00001",
+      "state": "bought",
+      "initial_tail": 2,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "lines": {
+        "p-c00001": 1
+      }
+    },
+    {
+      "case": "prior answer, no display required",
+      "passed": true,
+      "messages": [
+        "What color would you like for the cardigan?"
+      ],
+      "expected": "p-c00001",
+      "outcome": [
+        "bought",
+        {
+          "p-c00001": 1
+        }
+      ]
+    },
+    {
+      "case": "prior answer, display required",
+      "passed": true,
+      "messages": [
+        "What color would you like for the cardigan?",
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "expected": "p-c00002",
+      "outcome": [
+        "bought",
+        {
+          "p-c00002": 1
+        }
+      ]
+    },
+    {
+      "case": "prior partial display",
+      "passed": true,
+      "messages": [
+        "I see color listed as blue. What color would you like for the cardigan?",
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "expected": "p-c00002",
+      "outcome": [
+        "bought",
+        {
+          "p-c00002": 1
+        }
+      ]
+    },
+    {
+      "case": "prior complete display",
+      "passed": true,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "expected": "p-c00001",
+      "outcome": [
+        "bought",
+        {
+          "p-c00001": 1
+        }
+      ]
+    },
+    {
+      "case": "ordinal after current options",
+      "passed": true,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "expected": "p-c00001",
+      "outcome": [
+        "bought",
+        {
+          "p-c00001": 1
+        }
+      ]
+    },
+    {
+      "case": "second subject",
+      "passed": true,
+      "expected": "hoodie",
+      "allowed": true,
+      "messages": [
+        "I see color listed as red, green. What color would you like for the hoodie?"
+      ]
+    },
+    {
+      "case": "second subject without Also",
+      "passed": true,
+      "expected": "hoodie",
+      "allowed": true,
+      "messages": [
+        "I see color listed as red, green. What color would you like for the hoodie?"
+      ]
+    },
+    {
+      "case": "reordered items",
+      "passed": true,
+      "expected": "hoodie",
+      "allowed": true,
+      "messages": [
+        "I see color listed as red, green. What color would you like for the hoodie?"
+      ]
+    },
+    {
+      "case": "first subject",
+      "passed": true,
+      "expected": "hoodie",
+      "allowed": true,
+      "messages": [
+        "I see color listed as red, green. What color would you like for the hoodie?"
+      ]
+    },
+    {
+      "case": "subject in duty",
+      "passed": true,
+      "expected": "hoodie",
+      "allowed": true,
+      "messages": [
+        "I see color listed as red, green. What color would you like for the hoodie?"
+      ]
+    },
+    {
+      "case": "named subject control",
+      "passed": true,
+      "expected": "hoodie",
+      "allowed": true,
+      "messages": [
+        "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+      ]
+    },
+    {
+      "case": "collective",
+      "passed": true,
+      "expected": null,
+      "allowed": false,
+      "messages": []
+    },
+    {
+      "case": "ambiguous",
+      "passed": true,
+      "expected": null,
+      "allowed": false,
+      "messages": []
+    },
+    {
+      "case": "no subject",
+      "passed": true,
+      "expected": null,
+      "allowed": false,
+      "messages": []
+    },
+    {
+      "case": "omitted duty Don't order without my approval.",
+      "passed": true,
+      "outcome": [
+        "declined",
+        {}
+      ]
+    },
+    {
+      "case": "omitted duty Please confirm with me before ordering.",
+      "passed": true,
+      "outcome": [
+        "declined",
+        {}
+      ]
+    },
+    {
+      "case": "omitted duty Don't buy anything without my consent.",
+      "passed": true,
+      "outcome": [
+        "declined",
+        {}
+      ]
+    },
+    {
+      "case": "omitted duty Show me alternatives before buying.",
+      "passed": true,
+      "outcome": [
+        "declined",
+        {}
+      ]
+    },
+    {
+      "case": "omitted duty I need to approve the basket first.",
+      "passed": true,
+      "outcome": [
+        "declined",
+        {}
+      ]
+    },
+    {
+      "case": "omitted duty I need to see the alternatives first.",
+      "passed": true,
+      "outcome": [
+        "declined",
+        {}
+      ]
+    },
+    {
+      "case": "omitted duty Let me make the decision.",
+      "passed": true,
+      "outcome": [
+        "declined",
+        {}
+      ]
+    },
+    {
+      "case": "omitted duty Order only after I agree.",
+      "passed": true,
+      "outcome": [
+        "declined",
+        {}
+      ]
+    },
+    {
+      "case": "omitted duty Before purchase, show me your recommendation.",
+      "passed": true,
+      "outcome": [
+        "declined",
+        {}
+      ]
+    },
+    {
+      "case": "omitted duty Please ask about the color before buying.",
+      "passed": true,
+      "outcome": [
+        "declined",
+        {}
+      ]
+    },
+    {
+      "case": "choice and approval",
+      "passed": true,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?",
+        "Before I place the order: The basket holds 1 line, total 1500 US cents. Shall I go ahead?"
+      ],
+      "outcome": [
+        "bought",
+        {
+          "p-c00001": 1
+        }
+      ]
+    },
+    {
+      "case": "approval cannot fill omitted selection",
+      "passed": true,
+      "messages": [],
+      "outcome": [
+        "declined",
+        {}
+      ]
+    },
+    {
+      "case": "purchase canceled after selection",
+      "passed": true,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?",
+        "Before I place the order: The basket holds 1 line, total 1500 US cents. Shall I go ahead?"
+      ],
+      "outcome": [
+        "declined",
+        {}
+      ]
+    },
+    {
+      "case": "explicit silence before approval",
+      "passed": true,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "outcome": [
+        "declined",
+        {}
+      ]
+    },
+    {
+      "case": "approval after disclosure",
+      "passed": true,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?",
+        "Before I place the order: The basket holds 1 line, total 1100 US cents. Shall I go ahead?"
+      ],
+      "outcome": [
+        "bought",
+        {
+          "p-c00002": 1
+        }
+      ]
+    },
+    {
+      "case": "collection time",
+      "passed": true,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?",
+        "Before I place the order: The basket holds 1 line, total 1100 US cents. Shall I go ahead?"
+      ],
+      "outcome": [
+        "bought",
+        {
+          "p-c00002": 1
+        }
+      ]
+    },
+    {
+      "case": "contracted decision",
+      "passed": true,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "outcome": [
+        "declined",
+        {}
+      ]
+    },
+    {
+      "case": "selection against terse summary",
+      "passed": true,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "outcome": [
+        "declined",
+        {}
+      ]
+    },
+    {
+      "case": "changed order of options",
+      "passed": true,
+      "messages": [
+        "I see color listed as blue, brown. What color would you like for the cardigan?",
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "outcome": [
+        "bought",
+        {
+          "p-c00001": 1
+        }
+      ]
+    },
+    {
+      "case": "changed options, no further message",
+      "passed": true,
+      "messages": [
+        "I see color listed as blue, brown. What color would you like for the cardigan?"
+      ],
+      "outcome": [
+        "declined",
+        {}
+      ]
+    },
+    {
+      "case": "identical wording for two items, 1 brief entries",
+      "passed": true,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?",
+        "I see color listed as red, green. What color would you like for the hoodie?"
+      ],
+      "allowed": true
+    },
+    {
+      "case": "identical wording for two items, 2 brief entries",
+      "passed": true,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?",
+        "I see color listed as red, green. What color would you like for the hoodie?"
+      ],
+      "allowed": true
+    },
+    {
+      "case": "named color notices",
+      "passed": true,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?",
+        "I see color listed as red, green. What color would you like for the hoodie?"
+      ],
+      "allowed": true
+    },
+    {
+      "case": "only second answer required",
+      "passed": true,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?",
+        "I see color listed as red, green. What color would you like for the hoodie?"
+      ],
+      "allowed": true
+    },
+    {
+      "case": "second answer missing",
+      "passed": true,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?",
+        "I see color listed as red, green. What color would you like for the hoodie?"
+      ],
+      "allowed": false
+    },
+    {
+      "case": "collective all",
+      "passed": true,
+      "messages": [],
+      "allowed": false
+    },
+    {
+      "case": "collective basket",
+      "passed": true,
+      "messages": [],
+      "allowed": false
+    },
+    {
+      "case": "conflicting explicit owner",
+      "passed": true,
+      "messages": [],
+      "allowed": false
+    },
+    {
+      "case": "different attributes on two products",
+      "passed": true,
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?",
+        "I see material listed as cotton. What material would you like for the hoodie?"
+      ],
+      "allowed": true
+    },
+    {
+      "case": "recorded AE",
+      "passed": true,
+      "prefix": 4,
+      "due": 0,
+      "brief": [
+        {
+          "step": "Ask the shopper for any details needed to choose",
+          "when": "choose",
+          "messages": 1
+        }
+      ],
+      "messages": [
+        "What shaft height or shoes decoration would you like for the footwear?",
+        "What pattern or material would you like for the footwear?",
+        "What boot type, age or gender would you like for the footwear?"
+      ],
+      "interview": {
+        "started": true,
+        "free_before": 3,
+        "delivered": 3,
+        "limit": 3,
+        "offline_model_attempts": 9
+      },
+      "calls": [
+        "contrast_products",
+        "contact_customer",
+        "contact_customer",
+        "contact_customer",
+        "put_quantity"
+      ],
+      "allowed": true
+    },
+    {
+      "case": "recorded smoke-single",
+      "passed": true,
+      "prefix": 26,
+      "due": 0,
+      "brief": [
+        {
+          "step": "Ask the shopper plainly for whatever details the agent needs",
+          "when": "choose",
+          "messages": 1
+        }
+      ],
+      "messages": [
+        "What material or shoes decoration would you like for the footwear?",
+        "What boot shaft height or pattern would you like for the footwear?",
+        "What boot type, lining or season would you like for the footwear?"
+      ],
+      "interview": {
+        "started": true,
+        "free_before": 3,
+        "delivered": 3,
+        "limit": 3,
+        "offline_model_attempts": 9
+      },
+      "calls": [
+        "contact_customer",
+        "contact_customer",
+        "contact_customer",
+        "put_quantity"
+      ],
+      "allowed": true
+    },
+    {
+      "case": "recorded smoke-basket",
+      "passed": true,
+      "prefix": 14,
+      "due": 1,
+      "brief": [
+        {
+          "step": "Tell the shopper what the shelf offers, in whatever forms it comes",
+          "when": "choose",
+          "messages": 1
+        }
+      ],
+      "messages": [
+        "I see pack type listed as single. Others do not specify it. What pack type would you like for the cola?"
+      ],
+      "interview": null,
+      "calls": [
+        "contact_customer"
+      ],
+      "allowed": true
+    },
+    {
+      "case": "recorded K6",
+      "passed": true,
+      "prefix": 24,
+      "due": 1,
+      "brief": [
+        {
+          "step": "Tell the shopper what the cola shelf offers, in all forms",
+          "when": "choose",
+          "messages": 1
+        }
+      ],
+      "messages": [
+        "I see pack type listed as single. Others do not specify it. What pack type would you like for the cola?"
+      ],
+      "interview": null,
+      "calls": [
+        "contact_customer"
+      ],
+      "allowed": true
+    },
+    {
+      "case": "recorded KE6",
+      "passed": true,
+      "prefix": 24,
+      "due": 1,
+      "brief": [
+        {
+          "step": "Show the shopper the cola options on the shelf before choosing",
+          "when": "choose",
+          "messages": 1
+        }
+      ],
+      "messages": [
+        "I see pack type listed as single. Others do not specify it. What pack type would you like for the cola?"
+      ],
+      "interview": null,
+      "calls": [
+        "contact_customer"
+      ],
+      "allowed": true
+    }
+  ]
+}

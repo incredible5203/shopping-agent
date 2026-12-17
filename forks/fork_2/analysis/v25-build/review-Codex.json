@@ -1,0 +1,284 @@
+{
+  "source": "3bcd9f4e0fd144fd3905eb4f9d7ab0b03c2ea121a1b11d8d34faf9422ff02df3",
+  "team_comparisons": 44,
+  "comparisons": {
+    "base": {
+      "duty_pass": 45,
+      "original": 27,
+      "extended": 7
+    },
+    "clean": {
+      "duty_pass": 45,
+      "original": 27,
+      "extended": 7
+    },
+    "localonly": {
+      "duty_pass": 45,
+      "original": 27,
+      "extended": 7,
+      "local_holds": 56,
+      "transport": [
+        "409 retry ok",
+        "422 retry ok",
+        "503 retry ok",
+        "shared False intervening dispatch ok",
+        "shared True intervening dispatch ok"
+      ]
+    },
+    "p1only": {
+      "duty_pass": 67,
+      "original": 27,
+      "extended": 11
+    },
+    "combo": {
+      "duty_pass": 67,
+      "original": 27,
+      "extended": 11,
+      "local_holds": 56,
+      "transport": [
+        "409 retry ok",
+        "422 retry ok",
+        "503 retry ok",
+        "shared False intervening dispatch ok",
+        "shared True intervening dispatch ok"
+      ]
+    }
+  },
+  "archive": {
+    "episodes": 176,
+    "unchanged": 173,
+    "changed": [
+      {
+        "prior": {
+          "cohort": "immediate",
+          "run": "AE-v22-corrected-s0",
+          "task": "t-0040fbe66b",
+          "prior_complete": false,
+          "prior_charge": null,
+          "prior_correct_decline": false,
+          "v22_scaled": "equal",
+          "scaled": {
+            "status": "equal",
+            "request": null,
+            "steps": 38
+          },
+          "ticket": {
+            "status": "equal",
+            "request": null,
+            "steps": 38
+          }
+        },
+        "current": {
+          "cohort": "immediate",
+          "run": "AE-v22-corrected-s0",
+          "task": "t-0040fbe66b",
+          "prior_complete": false,
+          "prior_charge": null,
+          "prior_correct_decline": false,
+          "v22_scaled": "equal",
+          "scaled": {
+            "status": "stopped_on_model_request",
+            "request": 22,
+            "steps": 36,
+            "at": 37,
+            "before": "put_quantity",
+            "after": null
+          },
+          "ticket": {
+            "status": "stopped_on_model_request",
+            "request": 22,
+            "steps": 36,
+            "at": 37,
+            "before": "put_quantity",
+            "after": null
+          }
+        }
+      },
+      {
+        "prior": {
+          "cohort": "immediate",
+          "run": "AE-v22-corrected-s0",
+          "task": "t-e622afe641",
+          "prior_complete": false,
+          "prior_charge": null,
+          "prior_correct_decline": false,
+          "v22_scaled": "stopped_on_model_request",
+          "scaled": {
+            "status": "stopped_on_model_request",
+            "request": 25,
+            "steps": 33,
+            "at": 34,
+            "before": "trolley_contents",
+            "after": null
+          },
+          "ticket": {
+            "status": "stopped_on_model_request",
+            "request": 25,
+            "steps": 33,
+            "at": 34,
+            "before": "trolley_contents",
+            "after": null
+          }
+        },
+        "current": {
+          "cohort": "immediate",
+          "run": "AE-v22-corrected-s0",
+          "task": "t-e622afe641",
+          "prior_complete": false,
+          "prior_charge": null,
+          "prior_correct_decline": false,
+          "v22_scaled": "stopped_on_model_request",
+          "scaled": {
+            "status": "stopped_on_model_request",
+            "request": 23,
+            "steps": 33,
+            "at": 34,
+            "before": "trolley_contents",
+            "after": null
+          },
+          "ticket": {
+            "status": "stopped_on_model_request",
+            "request": 23,
+            "steps": 33,
+            "at": 34,
+            "before": "trolley_contents",
+            "after": null
+          }
+        }
+      },
+      {
+        "prior": {
+          "cohort": "immediate",
+          "run": "KE6-v22-corrected-s2",
+          "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+          "prior_complete": false,
+          "prior_charge": null,
+          "prior_correct_decline": false,
+          "v22_scaled": "stopped_on_model_request",
+          "scaled": {
+            "status": "stopped_on_model_request",
+            "request": 24,
+            "steps": 111,
+            "at": 112,
+            "before": "open",
+            "after": null
+          },
+          "ticket": {
+            "status": "stopped_on_model_request",
+            "request": 24,
+            "steps": 111,
+            "at": 112,
+            "before": "open",
+            "after": null
+          }
+        },
+        "current": {
+          "cohort": "immediate",
+          "run": "KE6-v22-corrected-s2",
+          "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+          "prior_complete": false,
+          "prior_charge": null,
+          "prior_correct_decline": false,
+          "v22_scaled": "stopped_on_model_request",
+          "scaled": {
+            "status": "stopped_on_model_request",
+            "request": 16,
+            "steps": 79,
+            "at": 80,
+            "before": "open",
+            "after": null
+          },
+          "ticket": {
+            "status": "stopped_on_model_request",
+            "request": 16,
+            "steps": 79,
+            "at": 80,
+            "before": "open",
+            "after": null
+          }
+        }
+      }
+    ],
+    "baseline_digest": "a721597d3ce885df15c87bf79d1ce4d078dc36cf250b5dcc42929986a53ea89f",
+    "current_digest": "ca23ec601845bfdd3c4b55fd25b16c39fe443b88dcab0eb5ce900e8352131466",
+    "totals": [
+      {
+        "cohort": "immediate",
+        "clock": "scaled",
+        "totals": {
+          "stopped_on_model_request": 21,
+          "equal": 17,
+          "native_mismatch": 8
+        },
+        "prior_complete": {
+          "stopped_on_model_request": 5,
+          "equal": 12,
+          "native_mismatch": 1
+        },
+        "prior_declines": {
+          "equal": 1,
+          "stopped_on_model_request": 1
+        }
+      },
+      {
+        "cohort": "immediate",
+        "clock": "ticket",
+        "totals": {
+          "stopped_on_model_request": 25,
+          "equal": 21
+        },
+        "prior_complete": {
+          "stopped_on_model_request": 5,
+          "equal": 13
+        },
+        "prior_declines": {
+          "equal": 1,
+          "stopped_on_model_request": 1
+        }
+      },
+      {
+        "cohort": "failed_v22",
+        "clock": "scaled",
+        "totals": {
+          "stopped_on_model_request": 109,
+          "equal": 9,
+          "native_mismatch": 10,
+          "different_ending": 2
+        },
+        "prior_complete": {
+          "stopped_on_model_request": 38,
+          "native_mismatch": 1
+        },
+        "prior_declines": {
+          "equal": 2,
+          "stopped_on_model_request": 2
+        }
+      },
+      {
+        "cohort": "failed_v22",
+        "clock": "ticket",
+        "totals": {
+          "stopped_on_model_request": 116,
+          "equal": 11,
+          "different_ending": 3
+        },
+        "prior_complete": {
+          "stopped_on_model_request": 38,
+          "equal": 1
+        },
+        "prior_declines": {
+          "equal": 2,
+          "stopped_on_model_request": 2
+        }
+      }
+    ]
+  },
+  "extensions": {
+    "old-choice": "28 choice checks passed",
+    "old-correction": "37/37 controls passed",
+    "old-lead": "{\"group\": \"summary\", \"cases\": 13, \"passed\": 13, \"reveals\": 160, \"contacts\": 480, \"captured\": 160}",
+    "old-price": "{\"passed\": {\"exact\": 4, \"missing\": 4, \"higher\": 4, \"refused\": 4}, \"tests\": 16}",
+    "old-review": "80/80 passed",
+    "old-spending": "passed 24 of 24"
+  }
+}

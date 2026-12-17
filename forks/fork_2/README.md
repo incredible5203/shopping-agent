@@ -10,6 +10,14 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 17, 2026.** The [v25 working build](build-log-agent-v25-Codex.md)
+uses 899,846 bytes. It separates optional questions from required customer
+selections, restores the subject of an item-specific disclosure and reports
+locally blocked actions. Two unchanged final-step checkout holds can return
+to the existing finish checks. The [plan](update-plan-agent-v25-Codex-2026-12-17.md)
+and [offline comparisons](analysis/v25-build/README.md) record the risks,
+retained safeguards and deferred basket work. v25 is under development.
+
 **December 17, 2026.** [v24](agent_v24.py) is frozen at 899,965 bytes
 from build `5634a91ef`. The [freeze review](freeze-agent-v24-Codex-2026-12-17.md)
 records the independent checks, excluded experiments and remaining limitations.
@@ -30,7 +38,8 @@ describe the starting point.
 [v22](agent_v22.py) remains available as the retained update candidate.
 The reported submission of [v23](agent_v23.py) failed the service's
 static review. Its [build record](build-log-agent-v23-Codex.md) and
-frozen bytes are preserved. v24 has only been evaluated offline.
+frozen bytes are preserved. The [v24 and v18 comparison](paid-eval-agent-v24-v18-Codex-2026-12-17.md)
+used paid inference and local shops. v25 has only been evaluated offline.
 
 **Initial status (2026-12-10, 02:30 UTC)** Re-based on the public `sasu_v8`
 ([plan section 10](plan-2026-12-09.md#10-re-base-on-the-public-sasu_v8-december-10-2026)). P-A, P-B and P-C are carried

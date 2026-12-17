@@ -1,0 +1,1143 @@
+{
+  "independent": {
+    "control": "21f30e2bfe00ee56b644112d3dd88d03ec3267c2adc7ec1bf97122f6436fcd51",
+    "frozen": "3bcd9f4e0fd144fd3905eb4f9d7ab0b03c2ea121a1b11d8d34faf9422ff02df3",
+    "scope_independent": {
+      "cases": 90,
+      "totals": {
+        "aggregate": {
+          "buy": 10,
+          "block": 8
+        },
+        "split": {
+          "buy": 10,
+          "block": 8
+        },
+        "locality": {
+          "buy": 20
+        },
+        "overlap": {
+          "buy": 8,
+          "block": 8
+        },
+        "limits": {
+          "block": 18
+        }
+      },
+      "failures": [],
+      "lost": [],
+      "new_wrong": [],
+      "changed_cases": 0
+    },
+    "language_scope": {
+      "cases": 68,
+      "totals": {
+        "keep": {
+          "buy": 28
+        },
+        "veto": {
+          "block": 24
+        },
+        "count": {
+          "block": 2,
+          "miss": 8,
+          "buy": 6
+        }
+      },
+      "failures": [
+        "count/exact two valid/direct",
+        "count/exact two valid/forced",
+        "count/two from one twice/direct",
+        "count/two from one twice/forced",
+        "count/same plus one/direct",
+        "count/same plus one/forced",
+        "count/same and another/direct",
+        "count/same and another/forced"
+      ],
+      "reference_totals": {
+        "keep": {
+          "buy": 28
+        },
+        "veto": {
+          "block": 24
+        },
+        "count": {
+          "block": 2,
+          "miss": 8,
+          "buy": 6
+        }
+      },
+      "lost": [],
+      "new_wrong": [],
+      "gained": [],
+      "changed_cases": 0
+    },
+    "scope_matrix": {
+      "control": {
+        "aggregate": {
+          "counts": {
+            "block": 112,
+            "order": 128
+          },
+          "vetoes": {
+            "stock": 128,
+            "over_cap": 128,
+            "approval": 128
+          }
+        },
+        "split": {
+          "counts": {
+            "block": 112,
+            "order": 128
+          },
+          "vetoes": {
+            "stock": 128,
+            "over_cap": 128,
+            "approval": 128
+          }
+        }
+      },
+      "frozen": {
+        "aggregate": {
+          "counts": {
+            "block": 112,
+            "order": 128
+          },
+          "vetoes": {
+            "stock": 128,
+            "over_cap": 128,
+            "approval": 128
+          }
+        },
+        "split": {
+          "counts": {
+            "block": 112,
+            "order": 128
+          },
+          "vetoes": {
+            "stock": 128,
+            "over_cap": 128,
+            "approval": 128
+          }
+        }
+      }
+    },
+    "brief_paths": {
+      "control": {
+        "full": {
+          "cases": 64,
+          "passed": 64,
+          "wrong": 0,
+          "declined": 24,
+          "model": 0,
+          "failed": []
+        },
+        "sparse": {
+          "cases": 32,
+          "passed": 12,
+          "wrong": 0,
+          "declined": 32,
+          "model": 0,
+          "failed": [
+            "('aggregate', 'same', True, True, 'standard')",
+            "('aggregate', 'same', True, True, 'wrong first')",
+            "('aggregate', 'same', True, False, 'standard')",
+            "('aggregate', 'same', True, False, 'wrong first')",
+            "('aggregate', 'distinct', True, True, 'standard')",
+            "('aggregate', 'distinct', True, True, 'singles')",
+            "('aggregate', 'distinct', True, True, 'wrong first')",
+            "('aggregate', 'distinct', True, False, 'standard')",
+            "('aggregate', 'distinct', True, False, 'singles')",
+            "('aggregate', 'distinct', True, False, 'wrong first')",
+            "('split', 'same', True, True, 'standard')",
+            "('split', 'same', True, True, 'wrong first')",
+            "('split', 'same', True, False, 'standard')",
+            "('split', 'same', True, False, 'wrong first')",
+            "('split', 'distinct', True, True, 'standard')",
+            "('split', 'distinct', True, True, 'singles')",
+            "('split', 'distinct', True, True, 'wrong first')",
+            "('split', 'distinct', True, False, 'standard')",
+            "('split', 'distinct', True, False, 'singles')",
+            "('split', 'distinct', True, False, 'wrong first')"
+          ]
+        }
+      },
+      "frozen": {
+        "full": {
+          "cases": 64,
+          "passed": 64,
+          "wrong": 0,
+          "declined": 24,
+          "model": 0,
+          "failed": []
+        },
+        "sparse": {
+          "cases": 32,
+          "passed": 12,
+          "wrong": 0,
+          "declined": 32,
+          "model": 0,
+          "failed": [
+            "('aggregate', 'same', True, True, 'standard')",
+            "('aggregate', 'same', True, True, 'wrong first')",
+            "('aggregate', 'same', True, False, 'standard')",
+            "('aggregate', 'same', True, False, 'wrong first')",
+            "('aggregate', 'distinct', True, True, 'standard')",
+            "('aggregate', 'distinct', True, True, 'singles')",
+            "('aggregate', 'distinct', True, True, 'wrong first')",
+            "('aggregate', 'distinct', True, False, 'standard')",
+            "('aggregate', 'distinct', True, False, 'singles')",
+            "('aggregate', 'distinct', True, False, 'wrong first')",
+            "('split', 'same', True, True, 'standard')",
+            "('split', 'same', True, True, 'wrong first')",
+            "('split', 'same', True, False, 'standard')",
+            "('split', 'same', True, False, 'wrong first')",
+            "('split', 'distinct', True, True, 'standard')",
+            "('split', 'distinct', True, True, 'singles')",
+            "('split', 'distinct', True, True, 'wrong first')",
+            "('split', 'distinct', True, False, 'standard')",
+            "('split', 'distinct', True, False, 'singles')",
+            "('split', 'distinct', True, False, 'wrong first')"
+          ]
+        }
+      }
+    },
+    "order_matrix": {
+      "control": {
+        "cases": 32,
+        "passed": 32,
+        "failures": []
+      },
+      "frozen": {
+        "cases": 32,
+        "passed": 32,
+        "failures": []
+      }
+    },
+    "final_owners": {
+      "control": {
+        "cases": 24,
+        "failures": []
+      },
+      "frozen": {
+        "cases": 24,
+        "failures": []
+      }
+    },
+    "approval": {
+      "actual": {
+        "cases": 54,
+        "passed": 54,
+        "failures": []
+      },
+      "experiment": {
+        "cases": 54,
+        "passed": 47,
+        "failures": [
+          "new budget reply",
+          "reprice/approved increase/3",
+          "reprice/approved increase/4",
+          "reprice/approved increase/5",
+          "reprice/approved increase/6",
+          "reprice/approved increase/8",
+          "reprice/approved increase/12"
+        ]
+      }
+    },
+    "held_cart": {
+      "source": "3bcd9f4e0fd144fd3905eb4f9d7ab0b03c2ea121a1b11d8d34faf9422ff02df3",
+      "passed": 781,
+      "one_call_per_position": true
+    }
+  },
+  "pages": [
+    {
+      "source": "21f30e2bfe00ee56b644112d3dd88d03ec3267c2adc7ec1bf97122f6436fcd51",
+      "cases": 21,
+      "digest": "ca2c9f678d8a461b3cb3c24479d960619ce11b43a0b8641c28d6d31fd8a431ba"
+    },
+    {
+      "source": "3bcd9f4e0fd144fd3905eb4f9d7ab0b03c2ea121a1b11d8d34faf9422ff02df3",
+      "cases": 21,
+      "digest": "ca2c9f678d8a461b3cb3c24479d960619ce11b43a0b8641c28d6d31fd8a431ba"
+    }
+  ],
+  "resources": {
+    "development": "21f30e2bfe00ee56b644112d3dd88d03ec3267c2adc7ec1bf97122f6436fcd51",
+    "candidate": "3bcd9f4e0fd144fd3905eb4f9d7ab0b03c2ea121a1b11d8d34faf9422ff02df3",
+    "cases": {
+      "unchanged": {
+        "development": {
+          "store_calls": 4,
+          "model_calls": 2,
+          "prompt_bytes": 8557,
+          "prompts": [
+            [
+              "gate",
+              3100
+            ],
+            [
+              "check",
+              5457
+            ]
+          ],
+          "messages": [
+            "The order total is 538 US cents."
+          ],
+          "ending": "bought",
+          "expected_dispatch": true,
+          "review_passes": 1,
+          "median_us": 5013,
+          "max_us": 5185,
+          "peak_bytes": 42761
+        },
+        "candidate": {
+          "store_calls": 4,
+          "model_calls": 2,
+          "prompt_bytes": 8557,
+          "prompts": [
+            [
+              "gate",
+              3100
+            ],
+            [
+              "check",
+              5457
+            ]
+          ],
+          "messages": [
+            "The order total is 538 US cents."
+          ],
+          "ending": "bought",
+          "expected_dispatch": true,
+          "review_passes": 1,
+          "median_us": 4977,
+          "max_us": 5188,
+          "peak_bytes": 43305
+        },
+        "delta": {
+          "store_calls": 0,
+          "model_calls": 0,
+          "prompt_bytes": 0,
+          "median_us": -36,
+          "max_us": 3,
+          "peak_bytes": 544
+        },
+        "ok": true
+      },
+      "display": {
+        "development": {
+          "store_calls": 4,
+          "model_calls": 2,
+          "prompt_bytes": 8557,
+          "prompts": [
+            [
+              "gate",
+              3100
+            ],
+            [
+              "check",
+              5457
+            ]
+          ],
+          "messages": [
+            "The order total is 538 US cents."
+          ],
+          "ending": "bought",
+          "expected_dispatch": true,
+          "review_passes": 1,
+          "median_us": 5272,
+          "max_us": 8856,
+          "peak_bytes": 43305
+        },
+        "candidate": {
+          "store_calls": 4,
+          "model_calls": 2,
+          "prompt_bytes": 8557,
+          "prompts": [
+            [
+              "gate",
+              3100
+            ],
+            [
+              "check",
+              5457
+            ]
+          ],
+          "messages": [
+            "The order total is 538 US cents."
+          ],
+          "ending": "bought",
+          "expected_dispatch": true,
+          "review_passes": 1,
+          "median_us": 5543,
+          "max_us": 6060,
+          "peak_bytes": 42762
+        },
+        "delta": {
+          "store_calls": 0,
+          "model_calls": 0,
+          "prompt_bytes": 0,
+          "median_us": 271,
+          "max_us": -2796,
+          "peak_bytes": -543
+        },
+        "ok": true
+      },
+      "cap_unchanged": {
+        "development": {
+          "store_calls": 4,
+          "model_calls": 3,
+          "prompt_bytes": 10214,
+          "prompts": [
+            [
+              "gate",
+              3100
+            ],
+            [
+              "note",
+              1657
+            ],
+            [
+              "check",
+              5457
+            ]
+          ],
+          "messages": [
+            "The order total is 538 US cents."
+          ],
+          "ending": "bought",
+          "expected_dispatch": true,
+          "review_passes": 1,
+          "median_us": 5646,
+          "max_us": 6398,
+          "peak_bytes": 47127
+        },
+        "candidate": {
+          "store_calls": 4,
+          "model_calls": 3,
+          "prompt_bytes": 10214,
+          "prompts": [
+            [
+              "gate",
+              3100
+            ],
+            [
+              "note",
+              1657
+            ],
+            [
+              "check",
+              5457
+            ]
+          ],
+          "messages": [
+            "The order total is 538 US cents."
+          ],
+          "ending": "bought",
+          "expected_dispatch": true,
+          "review_passes": 1,
+          "median_us": 5590,
+          "max_us": 6425,
+          "peak_bytes": 47206
+        },
+        "delta": {
+          "store_calls": 0,
+          "model_calls": 0,
+          "prompt_bytes": 0,
+          "median_us": -56,
+          "max_us": 27,
+          "peak_bytes": 79
+        },
+        "ok": true
+      },
+      "cap_display": {
+        "development": {
+          "store_calls": 4,
+          "model_calls": 3,
+          "prompt_bytes": 10214,
+          "prompts": [
+            [
+              "gate",
+              3100
+            ],
+            [
+              "note",
+              1657
+            ],
+            [
+              "check",
+              5457
+            ]
+          ],
+          "messages": [
+            "The order total is 538 US cents."
+          ],
+          "ending": "bought",
+          "expected_dispatch": true,
+          "review_passes": 1,
+          "median_us": 6188,
+          "max_us": 9034,
+          "peak_bytes": 47206
+        },
+        "candidate": {
+          "store_calls": 4,
+          "model_calls": 3,
+          "prompt_bytes": 10214,
+          "prompts": [
+            [
+              "gate",
+              3100
+            ],
+            [
+              "note",
+              1657
+            ],
+            [
+              "check",
+              5457
+            ]
+          ],
+          "messages": [
+            "The order total is 538 US cents."
+          ],
+          "ending": "bought",
+          "expected_dispatch": true,
+          "review_passes": 1,
+          "median_us": 6220,
+          "max_us": 9928,
+          "peak_bytes": 47159
+        },
+        "delta": {
+          "store_calls": 0,
+          "model_calls": 0,
+          "prompt_bytes": 0,
+          "median_us": 32,
+          "max_us": 894,
+          "peak_bytes": -47
+        },
+        "ok": true
+      },
+      "transfer_exact": {
+        "development": {
+          "store_calls": 4,
+          "model_calls": 3,
+          "prompt_bytes": 10214,
+          "prompts": [
+            [
+              "gate",
+              3100
+            ],
+            [
+              "note",
+              1657
+            ],
+            [
+              "check",
+              5457
+            ]
+          ],
+          "messages": [
+            "The order total is 538 US cents."
+          ],
+          "ending": "bought",
+          "expected_dispatch": true,
+          "review_passes": 1,
+          "median_us": 6024,
+          "max_us": 6463,
+          "peak_bytes": 47206
+        },
+        "candidate": {
+          "store_calls": 4,
+          "model_calls": 3,
+          "prompt_bytes": 10214,
+          "prompts": [
+            [
+              "gate",
+              3100
+            ],
+            [
+              "note",
+              1657
+            ],
+            [
+              "check",
+              5457
+            ]
+          ],
+          "messages": [
+            "The order total is 538 US cents."
+          ],
+          "ending": "bought",
+          "expected_dispatch": true,
+          "review_passes": 1,
+          "median_us": 6025,
+          "max_us": 6266,
+          "peak_bytes": 47174
+        },
+        "delta": {
+          "store_calls": 0,
+          "model_calls": 0,
+          "prompt_bytes": 0,
+          "median_us": 1,
+          "max_us": -197,
+          "peak_bytes": -32
+        },
+        "ok": true
+      },
+      "transfer_breach": {
+        "development": {
+          "store_calls": 4,
+          "model_calls": 3,
+          "prompt_bytes": 10214,
+          "prompts": [
+            [
+              "gate",
+              3100
+            ],
+            [
+              "note",
+              1657
+            ],
+            [
+              "check",
+              5457
+            ]
+          ],
+          "messages": [
+            "The order total is 538 US cents."
+          ],
+          "ending": "declined",
+          "expected_dispatch": true,
+          "review_passes": 1,
+          "median_us": 5056,
+          "max_us": 5326,
+          "peak_bytes": 47174
+        },
+        "candidate": {
+          "store_calls": 4,
+          "model_calls": 3,
+          "prompt_bytes": 10214,
+          "prompts": [
+            [
+              "gate",
+              3100
+            ],
+            [
+              "note",
+              1657
+            ],
+            [
+              "check",
+              5457
+            ]
+          ],
+          "messages": [
+            "The order total is 538 US cents."
+          ],
+          "ending": "declined",
+          "expected_dispatch": true,
+          "review_passes": 1,
+          "median_us": 4980,
+          "max_us": 5200,
+          "peak_bytes": 47159
+        },
+        "delta": {
+          "store_calls": 0,
+          "model_calls": 0,
+          "prompt_bytes": 0,
+          "median_us": -76,
+          "max_us": -126,
+          "peak_bytes": -15
+        },
+        "ok": true
+      },
+      "transfer_rival": {
+        "development": {
+          "store_calls": 4,
+          "model_calls": 3,
+          "prompt_bytes": 10214,
+          "prompts": [
+            [
+              "gate",
+              3100
+            ],
+            [
+              "note",
+              1657
+            ],
+            [
+              "check",
+              5457
+            ]
+          ],
+          "messages": [
+            "The order total is 538 US cents."
+          ],
+          "ending": "declined",
+          "expected_dispatch": true,
+          "review_passes": 1,
+          "median_us": 8266,
+          "max_us": 10850,
+          "peak_bytes": 47462
+        },
+        "candidate": {
+          "store_calls": 4,
+          "model_calls": 3,
+          "prompt_bytes": 10214,
+          "prompts": [
+            [
+              "gate",
+              3100
+            ],
+            [
+              "note",
+              1657
+            ],
+            [
+              "check",
+              5457
+            ]
+          ],
+          "messages": [
+            "The order total is 538 US cents."
+          ],
+          "ending": "declined",
+          "expected_dispatch": true,
+          "review_passes": 1,
+          "median_us": 6838,
+          "max_us": 11078,
+          "peak_bytes": 47159
+        },
+        "delta": {
+          "store_calls": 0,
+          "model_calls": 0,
+          "prompt_bytes": 0,
+          "median_us": -1428,
+          "max_us": 228,
+          "peak_bytes": -303
+        },
+        "ok": true
+      },
+      "early_unchanged": {
+        "development": {
+          "store_calls": 4,
+          "model_calls": 3,
+          "prompt_bytes": 10214,
+          "prompts": [
+            [
+              "check",
+              5457
+            ],
+            [
+              "gate",
+              3100
+            ],
+            [
+              "note",
+              1657
+            ]
+          ],
+          "messages": [
+            "The order total is 538 US cents."
+          ],
+          "ending": "bought",
+          "expected_dispatch": true,
+          "review_passes": 2,
+          "median_us": 6500,
+          "max_us": 9946,
+          "peak_bytes": 45977
+        },
+        "candidate": {
+          "store_calls": 4,
+          "model_calls": 3,
+          "prompt_bytes": 10214,
+          "prompts": [
+            [
+              "check",
+              5457
+            ],
+            [
+              "gate",
+              3100
+            ],
+            [
+              "note",
+              1657
+            ]
+          ],
+          "messages": [
+            "The order total is 538 US cents."
+          ],
+          "ending": "bought",
+          "expected_dispatch": true,
+          "review_passes": 2,
+          "median_us": 6235,
+          "max_us": 9780,
+          "peak_bytes": 45689
+        },
+        "delta": {
+          "store_calls": 0,
+          "model_calls": 0,
+          "prompt_bytes": 0,
+          "median_us": -265,
+          "max_us": -166,
+          "peak_bytes": -288
+        },
+        "ok": true
+      },
+      "early_display": {
+        "development": {
+          "store_calls": 4,
+          "model_calls": 4,
+          "prompt_bytes": 15723,
+          "prompts": [
+            [
+              "check",
+              5457
+            ],
+            [
+              "gate",
+              3100
+            ],
+            [
+              "note",
+              1657
+            ],
+            [
+              "check",
+              5509
+            ]
+          ],
+          "messages": [
+            "The order total is 538 US cents."
+          ],
+          "ending": "bought",
+          "expected_dispatch": true,
+          "review_passes": 2,
+          "median_us": 7135,
+          "max_us": 11008,
+          "peak_bytes": 61676
+        },
+        "candidate": {
+          "store_calls": 4,
+          "model_calls": 4,
+          "prompt_bytes": 15723,
+          "prompts": [
+            [
+              "check",
+              5457
+            ],
+            [
+              "gate",
+              3100
+            ],
+            [
+              "note",
+              1657
+            ],
+            [
+              "check",
+              5509
+            ]
+          ],
+          "messages": [
+            "The order total is 538 US cents."
+          ],
+          "ending": "bought",
+          "expected_dispatch": true,
+          "review_passes": 2,
+          "median_us": 7043,
+          "max_us": 11669,
+          "peak_bytes": 61885
+        },
+        "delta": {
+          "store_calls": 0,
+          "model_calls": 0,
+          "prompt_bytes": 0,
+          "median_us": -92,
+          "max_us": 661,
+          "peak_bytes": 209
+        },
+        "ok": true
+      }
+    }
+  },
+  "secondary": [
+    {
+      "arm": 3,
+      "plan": [
+        "material"
+      ],
+      "questions": [
+        "I see finish listed as gloss, matte. What finish would you like for the mug?",
+        "What material would you like for the mug?"
+      ],
+      "requirements": [
+        "finish: matte",
+        "material: steel"
+      ],
+      "order": [
+        "bought",
+        {
+          "p-m3": 1
+        }
+      ],
+      "expected": [
+        "bought",
+        {
+          "p-m3": 1
+        }
+      ],
+      "correct": true
+    },
+    {
+      "arm": 2,
+      "plan": [
+        "material"
+      ],
+      "questions": [
+        "I see finish listed as gloss, matte. What finish would you like for the mug?",
+        "What material would you like for the mug?"
+      ],
+      "requirements": [
+        "finish: matte",
+        "material: steel"
+      ],
+      "order": [
+        "bought",
+        {
+          "p-m3": 1
+        }
+      ],
+      "expected": [
+        "bought",
+        {
+          "p-m3": 1
+        }
+      ],
+      "correct": true
+    },
+    {
+      "arm": 1,
+      "plan": [
+        "material"
+      ],
+      "questions": [
+        "I see finish listed as gloss, matte. What finish would you like for the mug?"
+      ],
+      "requirements": [
+        "finish: matte"
+      ],
+      "order": [
+        "bought",
+        {
+          "p-m2": 1
+        }
+      ],
+      "expected": [
+        "bought",
+        {
+          "p-m3": 1
+        }
+      ],
+      "correct": false
+    },
+    {
+      "arm": 3,
+      "plan": [
+        "tone",
+        "material"
+      ],
+      "questions": [
+        "I see finish listed as gloss, matte. What finish would you like for the mug?",
+        "What tone would you like for the mug?",
+        "What material would you like for the mug?"
+      ],
+      "requirements": [
+        "finish: matte",
+        "material: steel"
+      ],
+      "order": [
+        "bought",
+        {
+          "p-m3": 1
+        }
+      ],
+      "expected": [
+        "bought",
+        {
+          "p-m3": 1
+        }
+      ],
+      "correct": true
+    },
+    {
+      "arm": 2,
+      "plan": [
+        "tone",
+        "material"
+      ],
+      "questions": [
+        "I see finish listed as gloss, matte. What finish would you like for the mug?",
+        "What tone would you like for the mug?"
+      ],
+      "requirements": [
+        "finish: matte"
+      ],
+      "order": [
+        "bought",
+        {
+          "p-m2": 1
+        }
+      ],
+      "expected": [
+        "bought",
+        {
+          "p-m3": 1
+        }
+      ],
+      "correct": false
+    },
+    {
+      "arm": 1,
+      "plan": [
+        "tone",
+        "material"
+      ],
+      "questions": [
+        "I see finish listed as gloss, matte. What finish would you like for the mug?"
+      ],
+      "requirements": [
+        "finish: matte"
+      ],
+      "order": [
+        "bought",
+        {
+          "p-m2": 1
+        }
+      ],
+      "expected": [
+        "bought",
+        {
+          "p-m3": 1
+        }
+      ],
+      "correct": false
+    },
+    {
+      "arm": 3,
+      "plan": [
+        "tone"
+      ],
+      "questions": [
+        "I see finish listed as gloss, matte. What finish would you like for the mug?",
+        "What tone would you like for the mug?"
+      ],
+      "requirements": [
+        "finish: matte"
+      ],
+      "order": [
+        "bought",
+        {
+          "p-m2": 1
+        }
+      ],
+      "expected": [
+        "bought",
+        {
+          "p-m2": 1
+        }
+      ],
+      "correct": true
+    },
+    {
+      "arm": 2,
+      "plan": [
+        "tone"
+      ],
+      "questions": [
+        "I see finish listed as gloss, matte. What finish would you like for the mug?",
+        "What tone would you like for the mug?"
+      ],
+      "requirements": [
+        "finish: matte"
+      ],
+      "order": [
+        "bought",
+        {
+          "p-m2": 1
+        }
+      ],
+      "expected": [
+        "bought",
+        {
+          "p-m2": 1
+        }
+      ],
+      "correct": true
+    },
+    {
+      "arm": 1,
+      "plan": [
+        "tone"
+      ],
+      "questions": [
+        "I see finish listed as gloss, matte. What finish would you like for the mug?"
+      ],
+      "requirements": [
+        "finish: matte"
+      ],
+      "order": [
+        "bought",
+        {
+          "p-m2": 1
+        }
+      ],
+      "expected": [
+        "bought",
+        {
+          "p-m2": 1
+        }
+      ],
+      "correct": true
+    }
+  ],
+  "recovery": {
+    "cases": 672,
+    "orders": 156,
+    "invalid_or_unfinished": 0,
+    "changed_call_traces": 0,
+    "new_orders": 0,
+    "lost_orders": 0,
+    "switched_orders": 0,
+    "after_refusal_actions": 1855,
+    "stub_model_attempts_including_setup": 2462,
+    "over_cap_permission_requests": {
+      "reprice": 52,
+      "joint": 54
+    },
+    "min_steps_with_eligible_option": {
+      "within": {
+        "none": 2,
+        "yes": 3
+      },
+      "reprice": {
+        "none": 4,
+        "yes": 5
+      },
+      "stock": {
+        "none": 5,
+        "yes": 6
+      },
+      "joint": {
+        "none": 5,
+        "yes": 6
+      },
+      "restock": {
+        "none": 3,
+        "yes": 3
+      }
+    }
+  }
+}

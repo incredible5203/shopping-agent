@@ -1,0 +1,158 @@
+{
+ "source_bytes": 899846,
+ "artifact": "forks/fork_2/dist/agent.py",
+ "artifact_bytes": 899846,
+ "artifact_sha256": "3bcd9f4e0fd144fd3905eb4f9d7ab0b03c2ea121a1b11d8d34faf9422ff02df3",
+ "limit_bytes": 900000,
+ "size_ok": true,
+ "agent_main": true,
+ "security_faults": [],
+ "identity_findings": [],
+ "explanatory_text": [],
+ "team_identity": [],
+ "identity_inherited_from_source": [
+  "identifier 'code_tally' matches 'tally'",
+  "identifier 'param' matches 'param'",
+  "identifier 'series_tally' matches 'tally'",
+  "identifier 'single' matches 'single'",
+  "identifier 'tally' matches 'tally'",
+  "identifier 'tally_order' matches 'tally'",
+  "identifier 'tally_text' matches 'tally'",
+  "string 's1' matches 's1'"
+ ],
+ "identity_collisions_accepted": [
+  "identifier 'free' matches 'free' (line 11974)",
+  "identifier 'free' matches 'free' (line 11975)",
+  "identifier 'free' matches 'free' (line 11990)",
+  "identifier 'free' matches 'free' (line 11994)",
+  "identifier 'free' matches 'free' (line 11995)",
+  "identifier 'free' matches 'free' (line 11997)",
+  "identifier 'free' matches 'free' (line 11999)",
+  "identifier 'free' matches 'free' (line 1576)",
+  "identifier 'free' matches 'free' (line 1937)",
+  "identifier 'free' matches 'free' (line 1947)",
+  "identifier 'free' matches 'free' (line 3151)",
+  "identifier 'free' matches 'free' (line 3154)",
+  "identifier 'free' matches 'free' (line 3157)",
+  "identifier 'free' matches 'free' (line 8661)",
+  "identifier 'free' matches 'free' (line 8662)",
+  "identifier 'free' matches 'free' (line 8663)",
+  "identifier 'free' matches 'free' (line 8664)",
+  "identifier 'free' matches 'free' (line 9007)",
+  "string 'free' matches 'free' (line 8516)",
+  "string 'free' matches 'free' (line 8518)",
+  "string 'free' matches 'free' (line 8664)",
+  "string 'free' matches 'free' (line 9003)",
+  "string 'single' matches 'single' (line 10663)",
+  "string 'single' matches 'single' (line 10673)",
+  "string 'single' matches 'single' (line 10693)",
+  "string 'single' matches 'single' (line 10736)",
+  "string 'single' matches 'single' (line 10737)",
+  "string 'single' matches 'single' (line 3529)",
+  "string 'single' matches 'single' (line 4741)",
+  "string 'single' matches 'single' (line 4816)",
+  "string 'single' matches 'single' (line 4835)",
+  "string 'single' matches 'single' (line 4840)",
+  "string 'single' matches 'single' (line 4924)",
+  "string 'single' matches 'single' (line 4996)",
+  "string 'single' matches 'single' (line 5257)",
+  "string 'single' matches 'single' (line 5329)",
+  "string 'single' matches 'single' (line 5386)",
+  "string 'single' matches 'single' (line 5414)",
+  "string 'single' matches 'single' (line 5625)",
+  "string 'single' matches 'single' (line 5664)",
+  "string 'single' matches 'single' (line 5771)",
+  "string 'single' matches 'single' (line 5778)",
+  "string 'single' matches 'single' (line 7160)",
+  "string 'single' matches 'single' (line 7426)",
+  "string 'single' matches 'single' (line 7568)",
+  "string 'single' matches 'single' (line 7584)",
+  "string 'single' matches 'single' (line 8068)",
+  "string 'single' matches 'single' (line 8101)",
+  "string 'single' matches 'single' (line 8141)",
+  "string 'single' matches 'single' (line 8542)",
+  "string 'single' matches 'single' (line 8547)"
+ ],
+ "compared": 26,
+ "similarity": [
+  {
+   "against": "source.sasu_v8",
+   "structural_jaccard": 0.530539,
+   "prompt_jaccard": 0.848319,
+   "identical_functions": 718
+  },
+  {
+   "against": "public.sasu_v1",
+   "structural_jaccard": 0.519994,
+   "prompt_jaccard": 0.855226,
+   "identical_functions": 708
+  },
+  {
+   "against": "other_fork.fork_4.dist",
+   "structural_jaccard": 0.419243,
+   "prompt_jaccard": 0.66251,
+   "identical_functions": 699
+  },
+  {
+   "against": "other_fork.fork_4.agent_v0",
+   "structural_jaccard": 0.419243,
+   "prompt_jaccard": 0.66251,
+   "identical_functions": 699
+  },
+  {
+   "against": "other_fork.fork_3.agent_v5",
+   "structural_jaccard": 0.062492,
+   "prompt_jaccard": 0.351621,
+   "identical_functions": 112
+  },
+  {
+   "against": "other_fork.fork_3.agent_v0",
+   "structural_jaccard": 0.062351,
+   "prompt_jaccard": 0.348891,
+   "identical_functions": 112
+  },
+  {
+   "against": "other_fork.fork_3.agent_v4",
+   "structural_jaccard": 0.062265,
+   "prompt_jaccard": 0.347964,
+   "identical_functions": 112
+  },
+  {
+   "against": "other_fork.fork_3.agent_v6",
+   "structural_jaccard": 0.061624,
+   "prompt_jaccard": 0.350186,
+   "identical_functions": 99
+  },
+  {
+   "against": "other_fork.fork_3.agent_v7",
+   "structural_jaccard": 0.061544,
+   "prompt_jaccard": 0.347913,
+   "identical_functions": 88
+  },
+  {
+   "against": "other_fork.fork_3.dist",
+   "structural_jaccard": 0.059896,
+   "prompt_jaccard": 0.347913,
+   "identical_functions": 82
+  },
+  {
+   "against": "team.mixed_adaptive.repaired_primary",
+   "structural_jaccard": 0.0123,
+   "prompt_jaccard": 0.0,
+   "identical_functions": 0
+  },
+  {
+   "against": "team.multi_optimizer.repaired_primary",
+   "structural_jaccard": 0.010879,
+   "prompt_jaccard": 0.0,
+   "identical_functions": 0
+  }
+ ],
+ "similarity_ceiling_scope": "unpublished artifacts only (the team's and the other forks'); source and public values are measured, not binding",
+ "similarity_worst_unpublished": {
+  "structural_jaccard": 0.419243,
+  "prompt_jaccard": 0.66251
+ },
+ "similarity_ok": true,
+ "ok": true
+}
