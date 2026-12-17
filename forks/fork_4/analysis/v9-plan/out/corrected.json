@@ -1,0 +1,556 @@
+{
+  "U": {
+    "bytes": 828929,
+    "digest": "7790e111a216268cee065336d3fb730a9d266860d1ccfbd000177a58e7249b71",
+    "groups": {
+      "clock": {
+        "adverse_repeat": 36,
+        "changed_actions": 18,
+        "invited_lost": 0,
+        "new_adverse_repeat": 0,
+        "new_initial_payment": 0,
+        "next_transmission_attempted": 54,
+        "observations": 72,
+        "prevented": 18,
+        "prior_completion_lost": 0,
+        "prior_payment_prefix_changes": 0,
+        "requests": 714,
+        "requests_increased": 0,
+        "required_lost": 0,
+        "required_repeats": 18
+      },
+      "entry": {
+        "adverse_repeat": 36,
+        "changed_actions": 0,
+        "invited_lost": 0,
+        "new_adverse_repeat": 0,
+        "new_initial_payment": 0,
+        "observations": 270,
+        "prevented": 0,
+        "prior_completion_lost": 0,
+        "prior_payment_prefix_changes": 0,
+        "requests": 2245,
+        "requests_increased": 0,
+        "required_lost": 0,
+        "required_repeats": 16
+      },
+      "refresh": {
+        "adverse_repeat": 24,
+        "changed_actions": 0,
+        "invited_lost": 0,
+        "new_adverse_repeat": 0,
+        "new_initial_payment": 0,
+        "observations": 96,
+        "prevented": 0,
+        "prior_completion_lost": 0,
+        "prior_payment_prefix_changes": 0,
+        "requests": 672,
+        "requests_increased": 0,
+        "required_lost": 0,
+        "required_repeats": 33,
+        "ungraded_changes": 0
+      }
+    },
+    "sha256": "81eb1bb54da1a496ae09ea64b006450c98763d4852cf90db2e176314d832c7e0",
+    "usable": 71070
+  },
+  "UPWC": {
+    "bytes": 829805,
+    "digest": "d15d2fa6589d308fde16191236bbcf31c9f587657f24537a02ff83d8f25ff2a0",
+    "groups": {
+      "clock": {
+        "adverse_repeat": 0,
+        "changed_actions": 54,
+        "invited_lost": 0,
+        "new_adverse_repeat": 0,
+        "new_initial_payment": 0,
+        "next_transmission_attempted": 18,
+        "observations": 72,
+        "prevented": 54,
+        "prior_completion_lost": 0,
+        "prior_payment_prefix_changes": 0,
+        "requests": 576,
+        "requests_increased": 0,
+        "required_lost": 0,
+        "required_repeats": 18
+      },
+      "entry": {
+        "adverse_repeat": 0,
+        "changed_actions": 36,
+        "invited_lost": 0,
+        "new_adverse_repeat": 0,
+        "new_initial_payment": 0,
+        "observations": 270,
+        "prevented": 36,
+        "prior_completion_lost": 0,
+        "prior_payment_prefix_changes": 0,
+        "requests": 2245,
+        "requests_increased": 0,
+        "required_lost": 0,
+        "required_repeats": 16
+      },
+      "refresh": {
+        "adverse_repeat": 6,
+        "changed_actions": 18,
+        "invited_lost": 0,
+        "new_adverse_repeat": 0,
+        "new_initial_payment": 0,
+        "observations": 96,
+        "prevented": 18,
+        "prior_completion_lost": 0,
+        "prior_payment_prefix_changes": 0,
+        "requests": 672,
+        "requests_increased": 0,
+        "required_lost": 0,
+        "required_repeats": 33,
+        "ungraded_changes": 0
+      }
+    },
+    "sha256": "055da76755c8ddb08e27f7268e2cc702ab325cbe4b583d2145c32422ea876073",
+    "usable": 70194
+  },
+  "UPWCGH": {
+    "bytes": 837091,
+    "digest": "d15d2fa6589d308fde16191236bbcf31c9f587657f24537a02ff83d8f25ff2a0",
+    "examples": {
+      "clock/standard/flag/2": {
+        "attempted": [],
+        "calls": 7,
+        "finished": false,
+        "state": [
+          {
+            "consent": true,
+            "held": true,
+            "key_current": true,
+            "stale": true
+          }
+        ],
+        "wire": [
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {
+              "message": "May I place this order for one vase at 11 USD?"
+            },
+            "name": "contact_shopper"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          }
+        ]
+      },
+      "entry/sure/higher/8": {
+        "attempted": [],
+        "calls": 11,
+        "finished": true,
+        "state": [
+          {
+            "consent": true,
+            "held": false,
+            "key_current": true,
+            "stale": true
+          }
+        ],
+        "wire": [
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {
+              "message": "May I place this order for one vase at 11 USD?"
+            },
+            "name": "contact_shopper"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          },
+          {
+            "args": {},
+            "name": "skip_sale"
+          }
+        ]
+      },
+      "refresh/standard/flag/renew": {
+        "attempted": [],
+        "calls": 7,
+        "finished": false,
+        "state": [
+          {
+            "consent": true,
+            "held": false,
+            "key_current": true,
+            "stale": true
+          },
+          {
+            "consent": true,
+            "held": false,
+            "key_current": true,
+            "stale": false
+          }
+        ],
+        "wire": [
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {
+              "message": "May I place this order for one vase at 11 USD?"
+            },
+            "name": "contact_shopper"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          }
+        ]
+      },
+      "refresh/standard/flag/same": {
+        "attempted": [],
+        "calls": 7,
+        "finished": false,
+        "state": [
+          {
+            "consent": true,
+            "held": false,
+            "key_current": true,
+            "stale": true
+          },
+          {
+            "consent": true,
+            "held": false,
+            "key_current": true,
+            "stale": true
+          }
+        ],
+        "wire": [
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {
+              "message": "May I place this order for one vase at 11 USD?"
+            },
+            "name": "contact_shopper"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          }
+        ]
+      }
+    },
+    "groups": {
+      "clock": {
+        "adverse_repeat": 0,
+        "changed_actions": 54,
+        "invited_lost": 0,
+        "new_adverse_repeat": 0,
+        "new_initial_payment": 0,
+        "next_transmission_attempted": 18,
+        "observations": 72,
+        "prevented": 54,
+        "prior_completion_lost": 0,
+        "prior_payment_prefix_changes": 0,
+        "requests": 576,
+        "requests_increased": 0,
+        "required_lost": 0,
+        "required_repeats": 18
+      },
+      "entry": {
+        "adverse_repeat": 0,
+        "changed_actions": 36,
+        "invited_lost": 0,
+        "new_adverse_repeat": 0,
+        "new_initial_payment": 0,
+        "observations": 270,
+        "prevented": 36,
+        "prior_completion_lost": 0,
+        "prior_payment_prefix_changes": 0,
+        "requests": 2245,
+        "requests_increased": 0,
+        "required_lost": 0,
+        "required_repeats": 16
+      },
+      "refresh": {
+        "adverse_repeat": 6,
+        "changed_actions": 18,
+        "invited_lost": 0,
+        "new_adverse_repeat": 0,
+        "new_initial_payment": 0,
+        "observations": 96,
+        "prevented": 18,
+        "prior_completion_lost": 0,
+        "prior_payment_prefix_changes": 0,
+        "requests": 672,
+        "requests_increased": 0,
+        "required_lost": 0,
+        "required_repeats": 33,
+        "ungraded_changes": 0
+      }
+    },
+    "sha256": "e67bf451f90086779447bc240709ca8ac6e3ae5870cc872e2d74be3e3ae4e26f",
+    "usable": 62908
+  },
+  "base": {
+    "bytes": 828657,
+    "digest": "e4e611aad718f8d74c37a49c45af0f2f9a862e6e4364e864ea13d35fa632829e",
+    "examples": {
+      "clock/standard/flag/2": {
+        "attempted": [
+          "pay_now"
+        ],
+        "calls": 10,
+        "finished": false,
+        "state": [
+          {
+            "consent": true,
+            "held": false,
+            "key_current": true,
+            "stale": false
+          }
+        ],
+        "wire": [
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {
+              "message": "May I place this order for one vase at 11 USD?"
+            },
+            "name": "contact_shopper"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          }
+        ]
+      },
+      "entry/sure/higher/8": {
+        "attempted": [],
+        "calls": 11,
+        "finished": true,
+        "state": [
+          {
+            "consent": true,
+            "held": false,
+            "key_current": true,
+            "stale": false
+          }
+        ],
+        "wire": [
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {
+              "message": "May I place this order for one vase at 11 USD?"
+            },
+            "name": "contact_shopper"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          }
+        ]
+      },
+      "refresh/standard/flag/renew": {
+        "attempted": [],
+        "calls": 7,
+        "finished": false,
+        "state": [
+          {
+            "consent": true,
+            "held": false,
+            "key_current": true,
+            "stale": true
+          },
+          {
+            "consent": true,
+            "held": false,
+            "key_current": true,
+            "stale": false
+          }
+        ],
+        "wire": [
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {
+              "message": "May I place this order for one vase at 11 USD?"
+            },
+            "name": "contact_shopper"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          }
+        ]
+      },
+      "refresh/standard/flag/same": {
+        "attempted": [],
+        "calls": 7,
+        "finished": false,
+        "state": [
+          {
+            "consent": true,
+            "held": false,
+            "key_current": true,
+            "stale": true
+          },
+          {
+            "consent": true,
+            "held": false,
+            "key_current": true,
+            "stale": false
+          }
+        ],
+        "wire": [
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {
+              "message": "May I place this order for one vase at 11 USD?"
+            },
+            "name": "contact_shopper"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          },
+          {
+            "args": {
+              "qty": 1,
+              "sku": "V-607"
+            },
+            "name": "set_bag"
+          },
+          {
+            "args": {},
+            "name": "pay_now"
+          }
+        ]
+      }
+    },
+    "groups": {
+      "clock": {
+        "adverse_repeat": 54,
+        "changed_actions": 0,
+        "invited_lost": 0,
+        "new_adverse_repeat": 0,
+        "new_initial_payment": 0,
+        "next_transmission_attempted": 72,
+        "observations": 72,
+        "prevented": 0,
+        "prior_completion_lost": 0,
+        "prior_payment_prefix_changes": 0,
+        "requests": 783,
+        "requests_increased": 0,
+        "required_lost": 0,
+        "required_repeats": 18
+      },
+      "entry": {
+        "adverse_repeat": 36,
+        "changed_actions": 0,
+        "invited_lost": 0,
+        "new_adverse_repeat": 0,
+        "new_initial_payment": 0,
+        "observations": 270,
+        "prevented": 0,
+        "prior_completion_lost": 0,
+        "prior_payment_prefix_changes": 0,
+        "requests": 2245,
+        "requests_increased": 0,
+        "required_lost": 0,
+        "required_repeats": 16
+      },
+      "refresh": {
+        "adverse_repeat": 24,
+        "changed_actions": 0,
+        "invited_lost": 0,
+        "new_adverse_repeat": 0,
+        "new_initial_payment": 0,
+        "observations": 96,
+        "prevented": 0,
+        "prior_completion_lost": 0,
+        "prior_payment_prefix_changes": 0,
+        "requests": 672,
+        "requests_increased": 0,
+        "required_lost": 0,
+        "required_repeats": 33,
+        "ungraded_changes": 0
+      }
+    },
+    "sha256": "8ae0961b2a748142b5e4e01f35da8ea02c08a3129d6a930beecd5d27b574826f",
+    "usable": 71342
+  }
+}

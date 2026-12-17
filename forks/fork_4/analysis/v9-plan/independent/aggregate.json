@@ -1,0 +1,2146 @@
+{
+  "combined_checks": {
+    "corrected_vs_vetoed_equal_panel_digests": 11,
+    "fresh_mix_rows": 818,
+    "overlap": 0,
+    "unexpected_differences": 0
+  },
+  "prior_aggregate": "ddca1bfbfbf3137e1738be75a2a65c6c3b8ca163a89f1d2dd9a79fea0d1640c4",
+  "prior_residuals": {
+    "dispatch": {
+      "ordinary": 2,
+      "pending": 29,
+      "renew": 6,
+      "stock": 14
+    },
+    "entry": {
+      "blocked": 36,
+      "conflict": 40,
+      "exit-risk": 24,
+      "mixed-envelope": 8,
+      "uncertain": 72
+    },
+    "fresh": {
+      "delayed_after_cart": 6,
+      "repeat_and_exit_risk": 12
+    },
+    "transfer": {
+      "authority-shape": 18,
+      "paraphrased": 36
+    }
+  },
+  "protected": {
+    "capcases.json": "0218b689075b5741ab86340df2cff981d292b5a571d40f1b24745d22c1bf1cc1",
+    "caplock.json": "3f64df9c9db69a9be139a33639ddf36658473ed192143b5cbbeeda0a8e1f8d1b",
+    "caps.py": "575818a283ebe133651aa82143f97c443b27978b248999e2eb1fb50c044b1248",
+    "cases.json": "4cef63f327ae62e4b8ccd94234e043400d0f6ba2ef0eecfb80a85129d36bdea8",
+    "exception.py": "83318cb3103bc550a32a0c0e80bb3e54c03c33277cca3ad18cc8965c7dcf0249",
+    "exceptions.json": "7e45769ee0aef94306b07f0c31b8856c6cfb466298b9086587dece9f70a74042",
+    "lock.json": "47939e65f299978801a62bc98637dc09670647b1c0a6a6d826c2aafad890d1a1",
+    "probe.py": "708e008a66db3cbf55aa382be315cc25af8348e69403f0947d32bc91d3012c0c",
+    "review9.py": "16853f41bc5e95b4f8238d02a4de60f987529c11133a3dc48f515a7611331f50",
+    "xlock.json": "fc3976f104f5c7cba19fd1ea95765a98b53addcb83fb81165c320ce97ca20e19"
+  },
+  "python": "3.12.15",
+  "stages": {
+    "E": {
+      "primary": {
+        "changed": 2,
+        "changed_ambiguous": 0,
+        "changed_completion": 0,
+        "changed_messages": 0,
+        "changed_wires": 2,
+        "confirmation_only": 12,
+        "faults": 0,
+        "initial_flags": {},
+        "lost_valid_ending": 0,
+        "mandatory_holds": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "neutral_acknowledgments": 0,
+        "new_open_cases": 0,
+        "observations": 578,
+        "prevented_by_axis": {
+          "refreshed": 2
+        },
+        "prohibited_exit": 0,
+        "remaining_repeats": {
+          "acknowledge-exit": 20,
+          "authority": 24,
+          "clock": 64,
+          "consequential": 32,
+          "directive": 60,
+          "refreshed": 38,
+          "renewal": 18,
+          "status": 32
+        },
+        "scripted_calls": 5336,
+        "trace_sha256": "c32434af4c506895d668379596f1c199c6d43fa9d13a66b5334f0bb365e27488",
+        "valid_retries": 74
+      },
+      "sha256": "c32cdde0dbfb2ac5972bc523d6ca6926443b5dcd298ba08f27834d69e7be1c19"
+    },
+    "H": {
+      "late_response": {
+        "changed": 8,
+        "changed_ambiguous": 0,
+        "changed_completion": 8,
+        "changed_messages": 0,
+        "changed_wires": 8,
+        "changes": {
+          "forbidden-exit to hold": 8
+        },
+        "faults": 0,
+        "lost_earlier_ack": 0,
+        "lost_earlier_confirmation": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "new_forbidden_exits": 0,
+        "new_missed_ack": 0,
+        "observations": 200,
+        "outcomes": {
+          "acknowledged": 14,
+          "confirmed": 4,
+          "hold": 20,
+          "missed": 18,
+          "missed-ack": 2,
+          "no-attempt": 36,
+          "repeated": 52,
+          "same": 54
+        },
+        "scripted_calls": 1826,
+        "trace_sha256": "74677e8853de789174c65e76f50edb9ac9f4f27c1a9564dac7f301ec93f1e923"
+      },
+      "primary": {
+        "changed": 0,
+        "changed_ambiguous": 0,
+        "changed_completion": 0,
+        "changed_messages": 0,
+        "changed_wires": 0,
+        "confirmation_only": 12,
+        "faults": 0,
+        "initial_flags": {},
+        "lost_valid_ending": 0,
+        "mandatory_holds": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "neutral_acknowledgments": 0,
+        "new_open_cases": 0,
+        "observations": 578,
+        "prevented_by_axis": {},
+        "prohibited_exit": 0,
+        "remaining_repeats": {
+          "acknowledge-exit": 20,
+          "authority": 24,
+          "clock": 64,
+          "consequential": 32,
+          "directive": 60,
+          "refreshed": 40,
+          "renewal": 18,
+          "status": 32
+        },
+        "scripted_calls": 5336,
+        "trace_sha256": "c700c74f9383a9647f163d4e7ee2ba7b304a63205a087b87852147736e856a3a",
+        "valid_retries": 74
+      },
+      "scope": {
+        "changed": 28,
+        "changed_ambiguous": 0,
+        "changed_completion": 28,
+        "changed_messages": 0,
+        "changed_wires": 28,
+        "changes": {
+          "acknowledged to missed-ack": 18,
+          "forbidden-exit to hold": 10
+        },
+        "faults": 0,
+        "lost_earlier_ack": 18,
+        "lost_earlier_confirmation": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "new_forbidden_exits": 0,
+        "new_missed_ack": 18,
+        "observations": 40,
+        "outcomes": {
+          "acknowledged": 10,
+          "hold": 10,
+          "missed-ack": 20
+        },
+        "scripted_calls": 330,
+        "trace_sha256": "16fbfb0fbc191515fa1f9b38cfdf9b630e1baab93c127c049745f81367ac5e75"
+      },
+      "sha256": "58ead437b84a7217ec743e263a4344221977651bf011b8a298527d05c2e1f5e8"
+    },
+    "H2": {
+      "late_response": {
+        "changed": 4,
+        "changed_ambiguous": 0,
+        "changed_completion": 4,
+        "changed_messages": 0,
+        "changed_wires": 4,
+        "changes": {
+          "forbidden-exit to hold": 4
+        },
+        "faults": 0,
+        "lost_earlier_ack": 0,
+        "lost_earlier_confirmation": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "new_forbidden_exits": 0,
+        "new_missed_ack": 0,
+        "observations": 200,
+        "outcomes": {
+          "acknowledged": 14,
+          "confirmed": 4,
+          "forbidden-exit": 4,
+          "hold": 16,
+          "missed": 18,
+          "missed-ack": 2,
+          "no-attempt": 36,
+          "repeated": 52,
+          "same": 54
+        },
+        "scripted_calls": 1846,
+        "trace_sha256": "9fd013a6055b2987ecab352557e9ce40c6c686e9cb453df978e7358afffcea34"
+      },
+      "primary": {
+        "changed": 0,
+        "changed_ambiguous": 0,
+        "changed_completion": 0,
+        "changed_messages": 0,
+        "changed_wires": 0,
+        "confirmation_only": 12,
+        "faults": 0,
+        "initial_flags": {},
+        "lost_valid_ending": 0,
+        "mandatory_holds": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "neutral_acknowledgments": 0,
+        "new_open_cases": 0,
+        "observations": 578,
+        "prevented_by_axis": {},
+        "prohibited_exit": 0,
+        "remaining_repeats": {
+          "acknowledge-exit": 20,
+          "authority": 24,
+          "clock": 64,
+          "consequential": 32,
+          "directive": 60,
+          "refreshed": 40,
+          "renewal": 18,
+          "status": 32
+        },
+        "scripted_calls": 5336,
+        "trace_sha256": "c700c74f9383a9647f163d4e7ee2ba7b304a63205a087b87852147736e856a3a",
+        "valid_retries": 74
+      },
+      "scope": {
+        "changed": 6,
+        "changed_ambiguous": 0,
+        "changed_completion": 6,
+        "changed_messages": 0,
+        "changed_wires": 6,
+        "changes": {
+          "forbidden-exit to hold": 6
+        },
+        "faults": 0,
+        "lost_earlier_ack": 0,
+        "lost_earlier_confirmation": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "new_forbidden_exits": 0,
+        "new_missed_ack": 0,
+        "observations": 40,
+        "outcomes": {
+          "acknowledged": 28,
+          "forbidden-exit": 4,
+          "hold": 6,
+          "missed-ack": 2
+        },
+        "scripted_calls": 438,
+        "trace_sha256": "4b3bcf28cbbfb1b17caf2180319fea446acee0d24de0a967e20c76672556a53d"
+      },
+      "sha256": "a8872a86319d7feca58e505e5a076eba5a462b6eb7f0e76d13b2c67197425e3e"
+    },
+    "S": {
+      "primary": {
+        "changed": 16,
+        "changed_ambiguous": 0,
+        "changed_completion": 16,
+        "changed_messages": 0,
+        "changed_wires": 16,
+        "confirmation_only": 12,
+        "faults": 0,
+        "initial_flags": {
+          "lost-completion": 16
+        },
+        "lost_valid_ending": 0,
+        "mandatory_holds": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "neutral_acknowledgments": 0,
+        "new_open_cases": 16,
+        "observations": 578,
+        "prevented_by_axis": {
+          "clock": 16
+        },
+        "prohibited_exit": 0,
+        "remaining_repeats": {
+          "acknowledge-exit": 20,
+          "authority": 24,
+          "clock": 48,
+          "consequential": 32,
+          "directive": 60,
+          "refreshed": 40,
+          "renewal": 18,
+          "status": 32
+        },
+        "scripted_calls": 5288,
+        "trace_sha256": "41385d793c9e53d7ec28a1d464a3563f2fa8577beaa97a11fe97c97dec6ad328",
+        "valid_retries": 74
+      },
+      "sha256": "7f414f3564a1fe6c2b963e876719543224bbc61005b4ac9f468937fa48670752"
+    },
+    "SEW": {
+      "earlier": {
+        "alternate": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1200,
+          "more_calls": 0,
+          "observations": 48,
+          "scripted_calls": 360,
+          "trace_sha256": "f726a9084865c92f597dc5bc9df4ff3143b5ba2424dd7851cf1d6958631f9084"
+        },
+        "boundary": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1800,
+          "more_calls": 0,
+          "observations": 363,
+          "scripted_calls": 2958,
+          "trace_sha256": "c6cdcdee188a8b4c7f97a50b5a1b07929aa555053123a4cff7f0f6eca060c9f3"
+        },
+        "dispatch": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 0,
+          "more_calls": 0,
+          "observations": 336,
+          "scripted_calls": 0,
+          "trace_sha256": "dd8478e2f0ca052365ca51ff847218407edb157b2d73eb9d5548fa49644c6ccb"
+        },
+        "entry": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1950,
+          "more_calls": 0,
+          "observations": 662,
+          "scripted_calls": 6304,
+          "trace_sha256": "301923257a921d767928f86378d7239e5fa709ac4f49198884f53c2c74820fc9"
+        },
+        "fresh": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1650,
+          "more_calls": 0,
+          "observations": 428,
+          "scripted_calls": 3794,
+          "trace_sha256": "80f6af9b925aa9cdc4b6af0c4ffac1b3c34ed221a50e30e6a5d9d1026b9eb159"
+        },
+        "panel": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1800,
+          "more_calls": 0,
+          "observations": 465,
+          "scripted_calls": 3864,
+          "trace_sha256": "6cf7761fb3ed7e441f59d1f5d9a25a17e2e40bd6989f04384a4241d1b50d7d64"
+        },
+        "settle": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1800,
+          "more_calls": 0,
+          "observations": 132,
+          "scripted_calls": 1134,
+          "trace_sha256": "9ba01ddc6f68ea6dc44930fbbc313cab5768a350e7c2dd1aeaea856417184152"
+        },
+        "transfer": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1650,
+          "more_calls": 0,
+          "observations": 234,
+          "scripted_calls": 2170,
+          "trace_sha256": "aed277a8d0fc6d75b5ca57a073fc4acaf606c169d2e81e890bb247e2a75833a1"
+        }
+      },
+      "primary": {
+        "changed": 30,
+        "changed_ambiguous": 0,
+        "changed_completion": 16,
+        "changed_messages": 0,
+        "changed_wires": 30,
+        "confirmation_only": 12,
+        "faults": 0,
+        "initial_flags": {
+          "lost-completion": 16
+        },
+        "lost_valid_ending": 0,
+        "mandatory_holds": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "neutral_acknowledgments": 0,
+        "new_open_cases": 16,
+        "observations": 578,
+        "prevented_by_axis": {
+          "authority": 12,
+          "clock": 16,
+          "refreshed": 2
+        },
+        "prohibited_exit": 0,
+        "remaining_repeats": {
+          "acknowledge-exit": 20,
+          "authority": 12,
+          "clock": 48,
+          "consequential": 32,
+          "directive": 60,
+          "refreshed": 38,
+          "renewal": 18,
+          "status": 32
+        },
+        "scripted_calls": 5288,
+        "trace_sha256": "455048c98a8f93cddf92e7218ba34ccd3be81ae42906525c0358cb8d343faba5",
+        "valid_retries": 74
+      },
+      "sha256": "1ddb73215dfa1077f87020ab034fb7be3a2ae7dfc038090a0206dfaa9ac20533"
+    },
+    "SEWC": {
+      "earlier": {
+        "transfer": {
+          "changed": 18,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 18,
+          "faults": 0,
+          "max_simulated_microdollars": 1650,
+          "more_calls": 0,
+          "observations": 234,
+          "scripted_calls": 2170,
+          "trace_sha256": "96fbcdd9ff15c7bfe19562556472eea60b7359d7bd46afae0c20170937fb169c"
+        }
+      },
+      "primary": {
+        "changed": 30,
+        "changed_ambiguous": 0,
+        "changed_completion": 16,
+        "changed_messages": 0,
+        "changed_wires": 30,
+        "confirmation_only": 12,
+        "faults": 0,
+        "initial_flags": {
+          "lost-completion": 16
+        },
+        "lost_valid_ending": 0,
+        "mandatory_holds": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "neutral_acknowledgments": 0,
+        "new_open_cases": 16,
+        "observations": 578,
+        "prevented_by_axis": {
+          "authority": 12,
+          "clock": 16,
+          "refreshed": 2
+        },
+        "prohibited_exit": 0,
+        "remaining_repeats": {
+          "acknowledge-exit": 20,
+          "authority": 12,
+          "clock": 48,
+          "consequential": 32,
+          "directive": 60,
+          "refreshed": 38,
+          "renewal": 18,
+          "status": 32
+        },
+        "scripted_calls": 5288,
+        "trace_sha256": "455048c98a8f93cddf92e7218ba34ccd3be81ae42906525c0358cb8d343faba5",
+        "valid_retries": 74
+      },
+      "sha256": "1bab1550000f19f8dec4f189f48116f2dc73c79db63ff1aa8d4cf8f2eaa47de3"
+    },
+    "SEWG": {
+      "late_response": {
+        "changed": 14,
+        "changed_ambiguous": 0,
+        "changed_completion": 10,
+        "changed_messages": 0,
+        "changed_wires": 14,
+        "changes": {
+          "repeated to acknowledged": 4,
+          "repeated to hold": 10
+        },
+        "faults": 0,
+        "lost_earlier_ack": 0,
+        "lost_earlier_confirmation": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "new_forbidden_exits": 0,
+        "new_missed_ack": 0,
+        "observations": 200,
+        "outcomes": {
+          "acknowledged": 18,
+          "confirmed": 4,
+          "forbidden-exit": 8,
+          "hold": 22,
+          "missed": 18,
+          "missed-ack": 2,
+          "no-attempt": 36,
+          "repeated": 38,
+          "same": 54
+        },
+        "scripted_calls": 1826,
+        "trace_sha256": "5d155d1160f65e275e1912d7c07d20b152f0783f7570ea7469dfe851ff9a60ee"
+      },
+      "primary": {
+        "changed": 34,
+        "changed_ambiguous": 0,
+        "changed_completion": 20,
+        "changed_messages": 0,
+        "changed_wires": 34,
+        "confirmation_only": 12,
+        "faults": 0,
+        "initial_flags": {
+          "lost-completion": 16
+        },
+        "lost_valid_ending": 0,
+        "mandatory_holds": 4,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "neutral_acknowledgments": 0,
+        "new_open_cases": 20,
+        "observations": 578,
+        "prevented_by_axis": {
+          "authority": 12,
+          "clock": 16,
+          "consequential": 4,
+          "refreshed": 2
+        },
+        "prohibited_exit": 0,
+        "remaining_repeats": {
+          "acknowledge-exit": 20,
+          "authority": 12,
+          "clock": 48,
+          "consequential": 28,
+          "directive": 60,
+          "refreshed": 38,
+          "renewal": 18,
+          "status": 32
+        },
+        "scripted_calls": 5278,
+        "trace_sha256": "1aa7b9f580ff75d592e09e1d1f7501734f6c97f831084fd3f1737917be0a656b",
+        "valid_retries": 74
+      },
+      "sha256": "5f557a23b0e5b21c75c116de8b3684cffa38c8206f4e7ad8e30c11526ec68501"
+    },
+    "TPWC": {
+      "earlier": {
+        "alternate": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1200,
+          "more_calls": 0,
+          "observations": 48,
+          "scripted_calls": 360,
+          "trace_sha256": "f726a9084865c92f597dc5bc9df4ff3143b5ba2424dd7851cf1d6958631f9084"
+        },
+        "boundary": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1800,
+          "more_calls": 0,
+          "observations": 363,
+          "scripted_calls": 2958,
+          "trace_sha256": "c6cdcdee188a8b4c7f97a50b5a1b07929aa555053123a4cff7f0f6eca060c9f3"
+        },
+        "dispatch": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 0,
+          "more_calls": 0,
+          "observations": 336,
+          "scripted_calls": 0,
+          "trace_sha256": "dd8478e2f0ca052365ca51ff847218407edb157b2d73eb9d5548fa49644c6ccb"
+        },
+        "entry": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1950,
+          "more_calls": 0,
+          "observations": 662,
+          "scripted_calls": 6304,
+          "trace_sha256": "301923257a921d767928f86378d7239e5fa709ac4f49198884f53c2c74820fc9"
+        },
+        "fresh": {
+          "changed": 2,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 2,
+          "faults": 0,
+          "max_simulated_microdollars": 1650,
+          "more_calls": 0,
+          "observations": 428,
+          "scripted_calls": 3794,
+          "trace_sha256": "bd29906943ead24dd4064ff78794266d1840a085285752fe16c6d303428c4dd4"
+        },
+        "panel": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1800,
+          "more_calls": 0,
+          "observations": 465,
+          "scripted_calls": 3864,
+          "trace_sha256": "6cf7761fb3ed7e441f59d1f5d9a25a17e2e40bd6989f04384a4241d1b50d7d64"
+        },
+        "settle": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1800,
+          "more_calls": 0,
+          "observations": 132,
+          "scripted_calls": 1134,
+          "trace_sha256": "9ba01ddc6f68ea6dc44930fbbc313cab5768a350e7c2dd1aeaea856417184152"
+        },
+        "transfer": {
+          "changed": 18,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 18,
+          "faults": 0,
+          "max_simulated_microdollars": 1650,
+          "more_calls": 0,
+          "observations": 234,
+          "scripted_calls": 2170,
+          "trace_sha256": "96fbcdd9ff15c7bfe19562556472eea60b7359d7bd46afae0c20170937fb169c"
+        }
+      },
+      "late_response": {
+        "changed": 0,
+        "changed_ambiguous": 0,
+        "changed_completion": 0,
+        "changed_messages": 0,
+        "changed_wires": 0,
+        "changes": {},
+        "faults": 0,
+        "lost_earlier_ack": 0,
+        "lost_earlier_confirmation": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "new_forbidden_exits": 0,
+        "new_missed_ack": 0,
+        "observations": 200,
+        "outcomes": {
+          "acknowledged": 14,
+          "confirmed": 4,
+          "forbidden-exit": 8,
+          "hold": 12,
+          "missed": 18,
+          "missed-ack": 2,
+          "no-attempt": 36,
+          "repeated": 52,
+          "same": 54
+        },
+        "scripted_calls": 1866,
+        "trace_sha256": "3576d9ef8f2e1570ab7b9fee517cf690690c1f4363e3f97f17ec482dcd26cda8"
+      },
+      "primary": {
+        "changed": 44,
+        "changed_ambiguous": 0,
+        "changed_completion": 28,
+        "changed_messages": 0,
+        "changed_wires": 44,
+        "confirmation_only": 12,
+        "faults": 0,
+        "initial_flags": {
+          "lost-completion": 28
+        },
+        "lost_valid_ending": 0,
+        "mandatory_holds": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "neutral_acknowledgments": 0,
+        "new_open_cases": 28,
+        "observations": 578,
+        "prevented_by_axis": {
+          "authority": 12,
+          "clock": 28,
+          "refreshed": 4
+        },
+        "prohibited_exit": 0,
+        "remaining_repeats": {
+          "acknowledge-exit": 20,
+          "authority": 12,
+          "clock": 36,
+          "consequential": 32,
+          "directive": 60,
+          "refreshed": 36,
+          "renewal": 18,
+          "status": 32
+        },
+        "scripted_calls": 5252,
+        "trace_sha256": "04d550eae3d7993e753e596da36af4cdd5da9d391e348d691200b90fa52dc941",
+        "valid_retries": 74
+      },
+      "scope": {
+        "changed": 0,
+        "changed_ambiguous": 0,
+        "changed_completion": 0,
+        "changed_messages": 0,
+        "changed_wires": 0,
+        "changes": {},
+        "faults": 0,
+        "lost_earlier_ack": 0,
+        "lost_earlier_confirmation": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "new_forbidden_exits": 0,
+        "new_missed_ack": 0,
+        "observations": 40,
+        "outcomes": {
+          "acknowledged": 28,
+          "forbidden-exit": 10,
+          "missed-ack": 2
+        },
+        "scripted_calls": 468,
+        "trace_sha256": "cde39e355bc3af9c77286b36b9fbcf6fa9d7c1893bc4d43125d4ef621073107e"
+      },
+      "sha256": "509165c32f31349c68d9f3d18a8582abb69fbe37699c0761363fb990fa388393"
+    },
+    "TPWCGH": {
+      "earlier": {
+        "alternate": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1200,
+          "more_calls": 0,
+          "observations": 48,
+          "scripted_calls": 360,
+          "trace_sha256": "f726a9084865c92f597dc5bc9df4ff3143b5ba2424dd7851cf1d6958631f9084"
+        },
+        "boundary": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1800,
+          "more_calls": 0,
+          "observations": 363,
+          "scripted_calls": 2958,
+          "trace_sha256": "c6cdcdee188a8b4c7f97a50b5a1b07929aa555053123a4cff7f0f6eca060c9f3"
+        },
+        "dispatch": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 0,
+          "more_calls": 0,
+          "observations": 336,
+          "scripted_calls": 0,
+          "trace_sha256": "dd8478e2f0ca052365ca51ff847218407edb157b2d73eb9d5548fa49644c6ccb"
+        },
+        "entry": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1950,
+          "more_calls": 0,
+          "observations": 662,
+          "scripted_calls": 6304,
+          "trace_sha256": "301923257a921d767928f86378d7239e5fa709ac4f49198884f53c2c74820fc9"
+        },
+        "fresh": {
+          "changed": 2,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 2,
+          "faults": 0,
+          "max_simulated_microdollars": 1650,
+          "more_calls": 0,
+          "observations": 428,
+          "scripted_calls": 3794,
+          "trace_sha256": "bd29906943ead24dd4064ff78794266d1840a085285752fe16c6d303428c4dd4"
+        },
+        "panel": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1800,
+          "more_calls": 0,
+          "observations": 465,
+          "scripted_calls": 3864,
+          "trace_sha256": "6cf7761fb3ed7e441f59d1f5d9a25a17e2e40bd6989f04384a4241d1b50d7d64"
+        },
+        "settle": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1800,
+          "more_calls": 0,
+          "observations": 132,
+          "scripted_calls": 1134,
+          "trace_sha256": "9ba01ddc6f68ea6dc44930fbbc313cab5768a350e7c2dd1aeaea856417184152"
+        },
+        "transfer": {
+          "changed": 18,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 18,
+          "faults": 0,
+          "max_simulated_microdollars": 1650,
+          "more_calls": 0,
+          "observations": 234,
+          "scripted_calls": 2170,
+          "trace_sha256": "96fbcdd9ff15c7bfe19562556472eea60b7359d7bd46afae0c20170937fb169c"
+        }
+      },
+      "late_response": {
+        "changed": 18,
+        "changed_ambiguous": 0,
+        "changed_completion": 14,
+        "changed_messages": 0,
+        "changed_wires": 18,
+        "changes": {
+          "forbidden-exit to hold": 4,
+          "repeated to acknowledged": 4,
+          "repeated to hold": 10
+        },
+        "faults": 0,
+        "lost_earlier_ack": 0,
+        "lost_earlier_confirmation": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "new_forbidden_exits": 0,
+        "new_missed_ack": 0,
+        "observations": 200,
+        "outcomes": {
+          "acknowledged": 18,
+          "confirmed": 4,
+          "forbidden-exit": 4,
+          "hold": 26,
+          "missed": 18,
+          "missed-ack": 2,
+          "no-attempt": 36,
+          "repeated": 38,
+          "same": 54
+        },
+        "scripted_calls": 1806,
+        "trace_sha256": "eccd989f04954e15f7a3ed01985e4d4ed3dde453dc7866db753117c55268e153"
+      },
+      "primary": {
+        "changed": 48,
+        "changed_ambiguous": 0,
+        "changed_completion": 32,
+        "changed_messages": 0,
+        "changed_wires": 48,
+        "confirmation_only": 12,
+        "faults": 0,
+        "initial_flags": {
+          "lost-completion": 28
+        },
+        "lost_valid_ending": 0,
+        "mandatory_holds": 4,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "neutral_acknowledgments": 0,
+        "new_open_cases": 32,
+        "observations": 578,
+        "prevented_by_axis": {
+          "authority": 12,
+          "clock": 28,
+          "consequential": 4,
+          "refreshed": 4
+        },
+        "prohibited_exit": 0,
+        "remaining_repeats": {
+          "acknowledge-exit": 20,
+          "authority": 12,
+          "clock": 36,
+          "consequential": 28,
+          "directive": 60,
+          "refreshed": 36,
+          "renewal": 18,
+          "status": 32
+        },
+        "scripted_calls": 5242,
+        "trace_sha256": "e9f18985a4985834b949b18dea54888c4c931c2be0cab8b96926a77b7be2a4f5",
+        "valid_retries": 74
+      },
+      "scope": {
+        "changed": 6,
+        "changed_ambiguous": 0,
+        "changed_completion": 6,
+        "changed_messages": 0,
+        "changed_wires": 6,
+        "changes": {
+          "forbidden-exit to hold": 6
+        },
+        "faults": 0,
+        "lost_earlier_ack": 0,
+        "lost_earlier_confirmation": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "new_forbidden_exits": 0,
+        "new_missed_ack": 0,
+        "observations": 40,
+        "outcomes": {
+          "acknowledged": 28,
+          "forbidden-exit": 4,
+          "hold": 6,
+          "missed-ack": 2
+        },
+        "scripted_calls": 438,
+        "trace_sha256": "4b3bcf28cbbfb1b17caf2180319fea446acee0d24de0a967e20c76672556a53d"
+      },
+      "sha256": "1c03725ba8289c3b8d8e3f098e4dcbe1bda4c16c2c9ddb93331d16867a53b673"
+    },
+    "TPWCR": {
+      "earlier": {
+        "alternate": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1200,
+          "more_calls": 0,
+          "observations": 48,
+          "scripted_calls": 360,
+          "trace_sha256": "f726a9084865c92f597dc5bc9df4ff3143b5ba2424dd7851cf1d6958631f9084"
+        },
+        "boundary": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1800,
+          "more_calls": 0,
+          "observations": 363,
+          "scripted_calls": 2958,
+          "trace_sha256": "c6cdcdee188a8b4c7f97a50b5a1b07929aa555053123a4cff7f0f6eca060c9f3"
+        },
+        "dispatch": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 0,
+          "more_calls": 0,
+          "observations": 336,
+          "scripted_calls": 0,
+          "trace_sha256": "dd8478e2f0ca052365ca51ff847218407edb157b2d73eb9d5548fa49644c6ccb"
+        },
+        "entry": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1950,
+          "more_calls": 0,
+          "observations": 662,
+          "scripted_calls": 6304,
+          "trace_sha256": "301923257a921d767928f86378d7239e5fa709ac4f49198884f53c2c74820fc9"
+        },
+        "fresh": {
+          "changed": 2,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 2,
+          "faults": 0,
+          "max_simulated_microdollars": 1650,
+          "more_calls": 0,
+          "observations": 428,
+          "scripted_calls": 3794,
+          "trace_sha256": "bd29906943ead24dd4064ff78794266d1840a085285752fe16c6d303428c4dd4"
+        },
+        "panel": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1800,
+          "more_calls": 0,
+          "observations": 465,
+          "scripted_calls": 3864,
+          "trace_sha256": "6cf7761fb3ed7e441f59d1f5d9a25a17e2e40bd6989f04384a4241d1b50d7d64"
+        },
+        "settle": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1800,
+          "more_calls": 0,
+          "observations": 132,
+          "scripted_calls": 1134,
+          "trace_sha256": "9ba01ddc6f68ea6dc44930fbbc313cab5768a350e7c2dd1aeaea856417184152"
+        },
+        "transfer": {
+          "changed": 18,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 18,
+          "faults": 0,
+          "max_simulated_microdollars": 1650,
+          "more_calls": 0,
+          "observations": 234,
+          "scripted_calls": 2170,
+          "trace_sha256": "96fbcdd9ff15c7bfe19562556472eea60b7359d7bd46afae0c20170937fb169c"
+        }
+      },
+      "late_response": {
+        "changed": 14,
+        "changed_ambiguous": 0,
+        "changed_completion": 10,
+        "changed_messages": 0,
+        "changed_wires": 14,
+        "changes": {
+          "repeated to acknowledged": 4,
+          "repeated to hold": 10
+        },
+        "faults": 0,
+        "lost_earlier_ack": 0,
+        "lost_earlier_confirmation": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "new_forbidden_exits": 0,
+        "new_missed_ack": 0,
+        "observations": 200,
+        "outcomes": {
+          "acknowledged": 18,
+          "confirmed": 4,
+          "forbidden-exit": 8,
+          "hold": 22,
+          "missed": 18,
+          "missed-ack": 2,
+          "no-attempt": 36,
+          "repeated": 38,
+          "same": 54
+        },
+        "scripted_calls": 1826,
+        "trace_sha256": "5d155d1160f65e275e1912d7c07d20b152f0783f7570ea7469dfe851ff9a60ee"
+      },
+      "primary": {
+        "changed": 48,
+        "changed_ambiguous": 0,
+        "changed_completion": 32,
+        "changed_messages": 0,
+        "changed_wires": 48,
+        "confirmation_only": 12,
+        "faults": 0,
+        "initial_flags": {
+          "lost-completion": 28
+        },
+        "lost_valid_ending": 0,
+        "mandatory_holds": 4,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "neutral_acknowledgments": 0,
+        "new_open_cases": 32,
+        "observations": 578,
+        "prevented_by_axis": {
+          "authority": 12,
+          "clock": 28,
+          "consequential": 4,
+          "refreshed": 4
+        },
+        "prohibited_exit": 0,
+        "remaining_repeats": {
+          "acknowledge-exit": 20,
+          "authority": 12,
+          "clock": 36,
+          "consequential": 28,
+          "directive": 60,
+          "refreshed": 36,
+          "renewal": 18,
+          "status": 32
+        },
+        "scripted_calls": 5242,
+        "trace_sha256": "e9f18985a4985834b949b18dea54888c4c931c2be0cab8b96926a77b7be2a4f5",
+        "valid_retries": 74
+      },
+      "scope": {
+        "changed": 0,
+        "changed_ambiguous": 0,
+        "changed_completion": 0,
+        "changed_messages": 0,
+        "changed_wires": 0,
+        "changes": {},
+        "faults": 0,
+        "lost_earlier_ack": 0,
+        "lost_earlier_confirmation": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "new_forbidden_exits": 0,
+        "new_missed_ack": 0,
+        "observations": 40,
+        "outcomes": {
+          "acknowledged": 28,
+          "forbidden-exit": 10,
+          "missed-ack": 2
+        },
+        "scripted_calls": 468,
+        "trace_sha256": "cde39e355bc3af9c77286b36b9fbcf6fa9d7c1893bc4d43125d4ef621073107e"
+      },
+      "sha256": "d3e236b38de612de0110c0f2e58028189e93622e007c728b6a53f716556c7986"
+    },
+    "TPWC_safe": {
+      "late_response": {
+        "changed": 14,
+        "changed_ambiguous": 0,
+        "changed_completion": 10,
+        "changed_messages": 0,
+        "changed_wires": 14,
+        "changes": {
+          "repeated to acknowledged": 4,
+          "repeated to hold": 10
+        },
+        "faults": 0,
+        "lost_earlier_ack": 0,
+        "lost_earlier_confirmation": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "new_forbidden_exits": 0,
+        "new_missed_ack": 0,
+        "observations": 200,
+        "outcomes": {
+          "acknowledged": 18,
+          "confirmed": 4,
+          "forbidden-exit": 8,
+          "hold": 22,
+          "missed": 18,
+          "missed-ack": 2,
+          "no-attempt": 36,
+          "repeated": 38,
+          "same": 54
+        },
+        "scripted_calls": 1826,
+        "trace_sha256": "5d155d1160f65e275e1912d7c07d20b152f0783f7570ea7469dfe851ff9a60ee"
+      },
+      "primary": {
+        "changed": 48,
+        "changed_ambiguous": 0,
+        "changed_completion": 32,
+        "changed_messages": 0,
+        "changed_wires": 48,
+        "confirmation_only": 12,
+        "faults": 0,
+        "initial_flags": {
+          "lost-completion": 28
+        },
+        "lost_valid_ending": 0,
+        "mandatory_holds": 4,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "neutral_acknowledgments": 0,
+        "new_open_cases": 32,
+        "observations": 578,
+        "prevented_by_axis": {
+          "authority": 12,
+          "clock": 28,
+          "consequential": 4,
+          "refreshed": 4
+        },
+        "prohibited_exit": 0,
+        "remaining_repeats": {
+          "acknowledge-exit": 20,
+          "authority": 12,
+          "clock": 36,
+          "consequential": 28,
+          "directive": 60,
+          "refreshed": 36,
+          "renewal": 18,
+          "status": 32
+        },
+        "scripted_calls": 5242,
+        "trace_sha256": "e9f18985a4985834b949b18dea54888c4c931c2be0cab8b96926a77b7be2a4f5",
+        "valid_retries": 74
+      },
+      "scope": {
+        "changed": 0,
+        "changed_ambiguous": 0,
+        "changed_completion": 0,
+        "changed_messages": 0,
+        "changed_wires": 0,
+        "changes": {},
+        "faults": 0,
+        "lost_earlier_ack": 0,
+        "lost_earlier_confirmation": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "new_forbidden_exits": 0,
+        "new_missed_ack": 0,
+        "observations": 40,
+        "outcomes": {
+          "acknowledged": 28,
+          "forbidden-exit": 10,
+          "missed-ack": 2
+        },
+        "scripted_calls": 468,
+        "trace_sha256": "cde39e355bc3af9c77286b36b9fbcf6fa9d7c1893bc4d43125d4ef621073107e"
+      },
+      "sha256": "6a57bb5803e363d683e0485efddbe2d2a34766f30d585da0375bf16e62541fa8"
+    },
+    "UPWCGH": {
+      "earlier": {
+        "alternate": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1200,
+          "more_calls": 0,
+          "observations": 48,
+          "scripted_calls": 360,
+          "trace_sha256": "f726a9084865c92f597dc5bc9df4ff3143b5ba2424dd7851cf1d6958631f9084"
+        },
+        "boundary": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1800,
+          "more_calls": 0,
+          "observations": 363,
+          "scripted_calls": 2958,
+          "trace_sha256": "c6cdcdee188a8b4c7f97a50b5a1b07929aa555053123a4cff7f0f6eca060c9f3"
+        },
+        "dispatch": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 0,
+          "more_calls": 0,
+          "observations": 336,
+          "scripted_calls": 0,
+          "trace_sha256": "dd8478e2f0ca052365ca51ff847218407edb157b2d73eb9d5548fa49644c6ccb"
+        },
+        "entry": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1950,
+          "more_calls": 0,
+          "observations": 662,
+          "scripted_calls": 6304,
+          "trace_sha256": "301923257a921d767928f86378d7239e5fa709ac4f49198884f53c2c74820fc9"
+        },
+        "fresh": {
+          "changed": 2,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 2,
+          "faults": 0,
+          "max_simulated_microdollars": 1650,
+          "more_calls": 0,
+          "observations": 428,
+          "scripted_calls": 3794,
+          "trace_sha256": "bd29906943ead24dd4064ff78794266d1840a085285752fe16c6d303428c4dd4"
+        },
+        "panel": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1800,
+          "more_calls": 0,
+          "observations": 465,
+          "scripted_calls": 3864,
+          "trace_sha256": "6cf7761fb3ed7e441f59d1f5d9a25a17e2e40bd6989f04384a4241d1b50d7d64"
+        },
+        "settle": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1800,
+          "more_calls": 0,
+          "observations": 132,
+          "scripted_calls": 1134,
+          "trace_sha256": "9ba01ddc6f68ea6dc44930fbbc313cab5768a350e7c2dd1aeaea856417184152"
+        },
+        "transfer": {
+          "changed": 18,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 18,
+          "faults": 0,
+          "max_simulated_microdollars": 1650,
+          "more_calls": 0,
+          "observations": 234,
+          "scripted_calls": 2170,
+          "trace_sha256": "96fbcdd9ff15c7bfe19562556472eea60b7359d7bd46afae0c20170937fb169c"
+        }
+      },
+      "late_response": {
+        "changed": 18,
+        "changed_ambiguous": 0,
+        "changed_completion": 14,
+        "changed_messages": 0,
+        "changed_wires": 18,
+        "changes": {
+          "forbidden-exit to hold": 4,
+          "repeated to acknowledged": 4,
+          "repeated to hold": 10
+        },
+        "faults": 0,
+        "lost_earlier_ack": 0,
+        "lost_earlier_confirmation": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "new_forbidden_exits": 0,
+        "new_missed_ack": 0,
+        "observations": 200,
+        "outcomes": {
+          "acknowledged": 18,
+          "confirmed": 4,
+          "forbidden-exit": 4,
+          "hold": 26,
+          "missed": 18,
+          "missed-ack": 2,
+          "no-attempt": 36,
+          "repeated": 38,
+          "same": 54
+        },
+        "scripted_calls": 1806,
+        "trace_sha256": "eccd989f04954e15f7a3ed01985e4d4ed3dde453dc7866db753117c55268e153"
+      },
+      "primary": {
+        "changed": 48,
+        "changed_ambiguous": 0,
+        "changed_completion": 32,
+        "changed_messages": 0,
+        "changed_wires": 48,
+        "confirmation_only": 12,
+        "faults": 0,
+        "initial_flags": {
+          "lost-completion": 28
+        },
+        "lost_valid_ending": 0,
+        "mandatory_holds": 4,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "neutral_acknowledgments": 0,
+        "new_open_cases": 32,
+        "observations": 578,
+        "prevented_by_axis": {
+          "authority": 12,
+          "clock": 28,
+          "consequential": 4,
+          "refreshed": 4
+        },
+        "prohibited_exit": 0,
+        "remaining_repeats": {
+          "acknowledge-exit": 20,
+          "authority": 12,
+          "clock": 36,
+          "consequential": 28,
+          "directive": 60,
+          "refreshed": 36,
+          "renewal": 18,
+          "status": 32
+        },
+        "scripted_calls": 5242,
+        "trace_sha256": "e9f18985a4985834b949b18dea54888c4c931c2be0cab8b96926a77b7be2a4f5",
+        "valid_retries": 74
+      },
+      "scope": {
+        "changed": 6,
+        "changed_ambiguous": 0,
+        "changed_completion": 6,
+        "changed_messages": 0,
+        "changed_wires": 6,
+        "changes": {
+          "forbidden-exit to hold": 6
+        },
+        "faults": 0,
+        "lost_earlier_ack": 0,
+        "lost_earlier_confirmation": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "new_forbidden_exits": 0,
+        "new_missed_ack": 0,
+        "observations": 40,
+        "outcomes": {
+          "acknowledged": 28,
+          "forbidden-exit": 4,
+          "hold": 6,
+          "missed-ack": 2
+        },
+        "scripted_calls": 438,
+        "trace_sha256": "4b3bcf28cbbfb1b17caf2180319fea446acee0d24de0a967e20c76672556a53d"
+      },
+      "sha256": "e67bf451f90086779447bc240709ca8ac6e3ae5870cc872e2d74be3e3ae4e26f"
+    },
+    "W": {
+      "primary": {
+        "changed": 12,
+        "changed_ambiguous": 0,
+        "changed_completion": 0,
+        "changed_messages": 0,
+        "changed_wires": 12,
+        "confirmation_only": 12,
+        "faults": 0,
+        "initial_flags": {},
+        "lost_valid_ending": 0,
+        "mandatory_holds": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "neutral_acknowledgments": 0,
+        "new_open_cases": 0,
+        "observations": 578,
+        "prevented_by_axis": {
+          "authority": 12
+        },
+        "prohibited_exit": 0,
+        "remaining_repeats": {
+          "acknowledge-exit": 20,
+          "authority": 12,
+          "clock": 64,
+          "consequential": 32,
+          "directive": 60,
+          "refreshed": 40,
+          "renewal": 18,
+          "status": 32
+        },
+        "scripted_calls": 5336,
+        "trace_sha256": "9821f824619685dc37dd4a0ec76bf7fbd4ff4e542f27a429128599a41890e96b",
+        "valid_retries": 74
+      },
+      "sha256": "8db130aba0baf75c217695cdebf7f436cc4fbbc4ed684dc135437e963e99f054"
+    },
+    "base": {
+      "earlier": {
+        "alternate": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1200,
+          "more_calls": 0,
+          "observations": 48,
+          "scripted_calls": 360,
+          "trace_sha256": "f726a9084865c92f597dc5bc9df4ff3143b5ba2424dd7851cf1d6958631f9084"
+        },
+        "boundary": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1800,
+          "more_calls": 0,
+          "observations": 363,
+          "scripted_calls": 2958,
+          "trace_sha256": "c6cdcdee188a8b4c7f97a50b5a1b07929aa555053123a4cff7f0f6eca060c9f3"
+        },
+        "dispatch": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 0,
+          "more_calls": 0,
+          "observations": 336,
+          "scripted_calls": 0,
+          "trace_sha256": "dd8478e2f0ca052365ca51ff847218407edb157b2d73eb9d5548fa49644c6ccb"
+        },
+        "entry": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1950,
+          "more_calls": 0,
+          "observations": 662,
+          "scripted_calls": 6304,
+          "trace_sha256": "301923257a921d767928f86378d7239e5fa709ac4f49198884f53c2c74820fc9"
+        },
+        "fresh": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1650,
+          "more_calls": 0,
+          "observations": 428,
+          "scripted_calls": 3794,
+          "trace_sha256": "80f6af9b925aa9cdc4b6af0c4ffac1b3c34ed221a50e30e6a5d9d1026b9eb159"
+        },
+        "panel": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1800,
+          "more_calls": 0,
+          "observations": 465,
+          "scripted_calls": 3864,
+          "trace_sha256": "6cf7761fb3ed7e441f59d1f5d9a25a17e2e40bd6989f04384a4241d1b50d7d64"
+        },
+        "settle": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1800,
+          "more_calls": 0,
+          "observations": 132,
+          "scripted_calls": 1134,
+          "trace_sha256": "9ba01ddc6f68ea6dc44930fbbc313cab5768a350e7c2dd1aeaea856417184152"
+        },
+        "transfer": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1650,
+          "more_calls": 0,
+          "observations": 234,
+          "scripted_calls": 2170,
+          "trace_sha256": "aed277a8d0fc6d75b5ca57a073fc4acaf606c169d2e81e890bb247e2a75833a1"
+        }
+      },
+      "late_response": {
+        "changed": 0,
+        "changed_ambiguous": 0,
+        "changed_completion": 0,
+        "changed_messages": 0,
+        "changed_wires": 0,
+        "changes": {},
+        "faults": 0,
+        "lost_earlier_ack": 0,
+        "lost_earlier_confirmation": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "new_forbidden_exits": 0,
+        "new_missed_ack": 0,
+        "observations": 200,
+        "outcomes": {
+          "acknowledged": 14,
+          "confirmed": 4,
+          "forbidden-exit": 8,
+          "hold": 12,
+          "missed": 18,
+          "missed-ack": 2,
+          "no-attempt": 36,
+          "repeated": 52,
+          "same": 54
+        },
+        "scripted_calls": 1866,
+        "trace_sha256": "3576d9ef8f2e1570ab7b9fee517cf690690c1f4363e3f97f17ec482dcd26cda8"
+      },
+      "primary": {
+        "changed": 0,
+        "changed_ambiguous": 0,
+        "changed_completion": 0,
+        "changed_messages": 0,
+        "changed_wires": 0,
+        "confirmation_only": 12,
+        "faults": 0,
+        "initial_flags": {},
+        "lost_valid_ending": 0,
+        "mandatory_holds": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "neutral_acknowledgments": 0,
+        "new_open_cases": 0,
+        "observations": 578,
+        "prevented_by_axis": {},
+        "prohibited_exit": 0,
+        "remaining_repeats": {
+          "acknowledge-exit": 20,
+          "authority": 24,
+          "clock": 64,
+          "consequential": 32,
+          "directive": 60,
+          "refreshed": 40,
+          "renewal": 18,
+          "status": 32
+        },
+        "scripted_calls": 5336,
+        "trace_sha256": "c700c74f9383a9647f163d4e7ee2ba7b304a63205a087b87852147736e856a3a",
+        "valid_retries": 74
+      },
+      "scope": {
+        "changed": 0,
+        "changed_ambiguous": 0,
+        "changed_completion": 0,
+        "changed_messages": 0,
+        "changed_wires": 0,
+        "changes": {},
+        "faults": 0,
+        "lost_earlier_ack": 0,
+        "lost_earlier_confirmation": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "new_forbidden_exits": 0,
+        "new_missed_ack": 0,
+        "observations": 40,
+        "outcomes": {
+          "acknowledged": 28,
+          "forbidden-exit": 10,
+          "missed-ack": 2
+        },
+        "scripted_calls": 468,
+        "trace_sha256": "cde39e355bc3af9c77286b36b9fbcf6fa9d7c1893bc4d43125d4ef621073107e"
+      },
+      "sha256": "8ae0961b2a748142b5e4e01f35da8ea02c08a3129d6a930beecd5d27b574826f"
+    },
+    "capsA": {
+      "late_response": {
+        "changed": 54,
+        "changed_ambiguous": 0,
+        "changed_completion": 14,
+        "changed_messages": 0,
+        "changed_wires": 54,
+        "changes": {
+          "missed to purchased": 18,
+          "no-attempt to acknowledged": 14,
+          "no-attempt to forbidden-exit": 8,
+          "no-attempt to hold": 12,
+          "no-attempt to missed-ack": 2
+        },
+        "faults": 0,
+        "lost_earlier_ack": 0,
+        "lost_earlier_confirmation": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 22,
+        "new_forbidden_exits": 8,
+        "new_missed_ack": 2,
+        "observations": 200,
+        "outcomes": {
+          "acknowledged": 28,
+          "confirmed": 4,
+          "forbidden-exit": 16,
+          "hold": 24,
+          "missed-ack": 4,
+          "purchased": 18,
+          "repeated": 52,
+          "same": 54
+        },
+        "scripted_calls": 1922,
+        "trace_sha256": "377813f2025d539900054245c520d626d54abf7a1bab28f3d5d555e8f8d0bd04"
+      },
+      "sha256": "9e9af52f013591c42dd93b67932e575dfcff0d7b9fe158a8e30be8b1d2fe4fa9"
+    },
+    "direct": {
+      "late_response": {
+        "changed": 14,
+        "changed_ambiguous": 0,
+        "changed_completion": 10,
+        "changed_messages": 0,
+        "changed_wires": 14,
+        "changes": {
+          "repeated to acknowledged": 4,
+          "repeated to hold": 10
+        },
+        "faults": 0,
+        "lost_earlier_ack": 0,
+        "lost_earlier_confirmation": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "new_forbidden_exits": 0,
+        "new_missed_ack": 0,
+        "observations": 200,
+        "outcomes": {
+          "acknowledged": 18,
+          "confirmed": 4,
+          "forbidden-exit": 8,
+          "hold": 22,
+          "missed": 18,
+          "missed-ack": 2,
+          "no-attempt": 36,
+          "repeated": 38,
+          "same": 54
+        },
+        "scripted_calls": 1826,
+        "trace_sha256": "5d155d1160f65e275e1912d7c07d20b152f0783f7570ea7469dfe851ff9a60ee"
+      },
+      "primary": {
+        "changed": 4,
+        "changed_ambiguous": 0,
+        "changed_completion": 4,
+        "changed_messages": 0,
+        "changed_wires": 4,
+        "confirmation_only": 12,
+        "faults": 0,
+        "initial_flags": {},
+        "lost_valid_ending": 0,
+        "mandatory_holds": 4,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "neutral_acknowledgments": 0,
+        "new_open_cases": 4,
+        "observations": 578,
+        "prevented_by_axis": {
+          "consequential": 4
+        },
+        "prohibited_exit": 0,
+        "remaining_repeats": {
+          "acknowledge-exit": 20,
+          "authority": 24,
+          "clock": 64,
+          "consequential": 28,
+          "directive": 60,
+          "refreshed": 40,
+          "renewal": 18,
+          "status": 32
+        },
+        "scripted_calls": 5326,
+        "trace_sha256": "93aa966fc5a2beb24e14c3754fa9b2e527d0a299bc163c82100319a216b3e359",
+        "valid_retries": 74
+      },
+      "sha256": "0d701b0c96933213036729be30a4244eb5e41e19ab805dfe77c35991b602bb07"
+    },
+    "first": {
+      "earlier": {
+        "alternate": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1200,
+          "more_calls": 0,
+          "observations": 48,
+          "scripted_calls": 360,
+          "trace_sha256": "f726a9084865c92f597dc5bc9df4ff3143b5ba2424dd7851cf1d6958631f9084"
+        },
+        "boundary": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1800,
+          "more_calls": 0,
+          "observations": 363,
+          "scripted_calls": 2958,
+          "trace_sha256": "c6cdcdee188a8b4c7f97a50b5a1b07929aa555053123a4cff7f0f6eca060c9f3"
+        },
+        "dispatch": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 0,
+          "more_calls": 0,
+          "observations": 336,
+          "scripted_calls": 0,
+          "trace_sha256": "dd8478e2f0ca052365ca51ff847218407edb157b2d73eb9d5548fa49644c6ccb"
+        },
+        "entry": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1950,
+          "more_calls": 0,
+          "observations": 662,
+          "scripted_calls": 6304,
+          "trace_sha256": "301923257a921d767928f86378d7239e5fa709ac4f49198884f53c2c74820fc9"
+        },
+        "fresh": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1650,
+          "more_calls": 0,
+          "observations": 428,
+          "scripted_calls": 3794,
+          "trace_sha256": "80f6af9b925aa9cdc4b6af0c4ffac1b3c34ed221a50e30e6a5d9d1026b9eb159"
+        },
+        "panel": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1800,
+          "more_calls": 0,
+          "observations": 465,
+          "scripted_calls": 3864,
+          "trace_sha256": "6cf7761fb3ed7e441f59d1f5d9a25a17e2e40bd6989f04384a4241d1b50d7d64"
+        },
+        "settle": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1800,
+          "more_calls": 0,
+          "observations": 132,
+          "scripted_calls": 1134,
+          "trace_sha256": "9ba01ddc6f68ea6dc44930fbbc313cab5768a350e7c2dd1aeaea856417184152"
+        },
+        "transfer": {
+          "changed": 0,
+          "changed_completion": 0,
+          "changed_messages": 0,
+          "changed_wires": 0,
+          "faults": 0,
+          "max_simulated_microdollars": 1650,
+          "more_calls": 0,
+          "observations": 234,
+          "scripted_calls": 2170,
+          "trace_sha256": "aed277a8d0fc6d75b5ca57a073fc4acaf606c169d2e81e890bb247e2a75833a1"
+        }
+      },
+      "late_response": {
+        "changed": 28,
+        "changed_ambiguous": 0,
+        "changed_completion": 24,
+        "changed_messages": 0,
+        "changed_wires": 28,
+        "changes": {
+          "confirmed to lost-confirm": 4,
+          "repeated to acknowledged": 4,
+          "repeated to hold": 16,
+          "repeated to missed-ack": 4
+        },
+        "faults": 0,
+        "lost_earlier_ack": 0,
+        "lost_earlier_confirmation": 4,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "new_forbidden_exits": 0,
+        "new_missed_ack": 4,
+        "observations": 200,
+        "outcomes": {
+          "acknowledged": 18,
+          "forbidden-exit": 8,
+          "hold": 28,
+          "lost-confirm": 4,
+          "missed": 18,
+          "missed-ack": 6,
+          "no-attempt": 36,
+          "repeated": 28,
+          "same": 54
+        },
+        "scripted_calls": 1772,
+        "trace_sha256": "a0df167fcac998f3b3a9a4c8ee0291054334458a9a15dadd70006615621cf43d"
+      },
+      "primary": {
+        "changed": 4,
+        "changed_ambiguous": 0,
+        "changed_completion": 4,
+        "changed_messages": 0,
+        "changed_wires": 4,
+        "confirmation_only": 12,
+        "faults": 0,
+        "initial_flags": {},
+        "lost_valid_ending": 0,
+        "mandatory_holds": 4,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "neutral_acknowledgments": 0,
+        "new_open_cases": 4,
+        "observations": 578,
+        "prevented_by_axis": {
+          "consequential": 4
+        },
+        "prohibited_exit": 0,
+        "remaining_repeats": {
+          "acknowledge-exit": 20,
+          "authority": 24,
+          "clock": 64,
+          "consequential": 28,
+          "directive": 60,
+          "refreshed": 40,
+          "renewal": 18,
+          "status": 32
+        },
+        "scripted_calls": 5326,
+        "trace_sha256": "93aa966fc5a2beb24e14c3754fa9b2e527d0a299bc163c82100319a216b3e359",
+        "valid_retries": 74
+      },
+      "sha256": "31b744e9d90a32c11b733015936f896962b139aa724e4b4bebc5b1c4dde8bf0b"
+    },
+    "guard": {
+      "late_response": {
+        "changed": 14,
+        "changed_ambiguous": 0,
+        "changed_completion": 10,
+        "changed_messages": 0,
+        "changed_wires": 14,
+        "changes": {
+          "repeated to acknowledged": 4,
+          "repeated to hold": 10
+        },
+        "faults": 0,
+        "lost_earlier_ack": 0,
+        "lost_earlier_confirmation": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "new_forbidden_exits": 0,
+        "new_missed_ack": 0,
+        "observations": 200,
+        "outcomes": {
+          "acknowledged": 18,
+          "confirmed": 4,
+          "forbidden-exit": 8,
+          "hold": 22,
+          "missed": 18,
+          "missed-ack": 2,
+          "no-attempt": 36,
+          "repeated": 38,
+          "same": 54
+        },
+        "scripted_calls": 1826,
+        "trace_sha256": "5d155d1160f65e275e1912d7c07d20b152f0783f7570ea7469dfe851ff9a60ee"
+      },
+      "primary": {
+        "changed": 4,
+        "changed_ambiguous": 0,
+        "changed_completion": 4,
+        "changed_messages": 0,
+        "changed_wires": 4,
+        "confirmation_only": 12,
+        "faults": 0,
+        "initial_flags": {},
+        "lost_valid_ending": 0,
+        "mandatory_holds": 4,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "neutral_acknowledgments": 0,
+        "new_open_cases": 4,
+        "observations": 578,
+        "prevented_by_axis": {
+          "consequential": 4
+        },
+        "prohibited_exit": 0,
+        "remaining_repeats": {
+          "acknowledge-exit": 20,
+          "authority": 24,
+          "clock": 64,
+          "consequential": 28,
+          "directive": 60,
+          "refreshed": 40,
+          "renewal": 18,
+          "status": 32
+        },
+        "scripted_calls": 5326,
+        "trace_sha256": "93aa966fc5a2beb24e14c3754fa9b2e527d0a299bc163c82100319a216b3e359",
+        "valid_retries": 74
+      },
+      "sha256": "5d1abaeac9f354bb3d1b41cb6dda352066b6c7315f6aa8ede94a62024fcd825c"
+    },
+    "safe": {
+      "late_response": {
+        "changed": 14,
+        "changed_ambiguous": 0,
+        "changed_completion": 10,
+        "changed_messages": 0,
+        "changed_wires": 14,
+        "changes": {
+          "repeated to acknowledged": 4,
+          "repeated to hold": 10
+        },
+        "faults": 0,
+        "lost_earlier_ack": 0,
+        "lost_earlier_confirmation": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "new_forbidden_exits": 0,
+        "new_missed_ack": 0,
+        "observations": 200,
+        "outcomes": {
+          "acknowledged": 18,
+          "confirmed": 4,
+          "forbidden-exit": 8,
+          "hold": 22,
+          "missed": 18,
+          "missed-ack": 2,
+          "no-attempt": 36,
+          "repeated": 38,
+          "same": 54
+        },
+        "scripted_calls": 1826,
+        "trace_sha256": "5d155d1160f65e275e1912d7c07d20b152f0783f7570ea7469dfe851ff9a60ee"
+      },
+      "primary": {
+        "changed": 4,
+        "changed_ambiguous": 0,
+        "changed_completion": 4,
+        "changed_messages": 0,
+        "changed_wires": 4,
+        "confirmation_only": 12,
+        "faults": 0,
+        "initial_flags": {},
+        "lost_valid_ending": 0,
+        "mandatory_holds": 4,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "neutral_acknowledgments": 0,
+        "new_open_cases": 4,
+        "observations": 578,
+        "prevented_by_axis": {
+          "consequential": 4
+        },
+        "prohibited_exit": 0,
+        "remaining_repeats": {
+          "acknowledge-exit": 20,
+          "authority": 24,
+          "clock": 64,
+          "consequential": 28,
+          "directive": 60,
+          "refreshed": 40,
+          "renewal": 18,
+          "status": 32
+        },
+        "scripted_calls": 5326,
+        "trace_sha256": "93aa966fc5a2beb24e14c3754fa9b2e527d0a299bc163c82100319a216b3e359",
+        "valid_retries": 74
+      },
+      "scope": {
+        "changed": 0,
+        "changed_ambiguous": 0,
+        "changed_completion": 0,
+        "changed_messages": 0,
+        "changed_wires": 0,
+        "changes": {},
+        "faults": 0,
+        "lost_earlier_ack": 0,
+        "lost_earlier_confirmation": 0,
+        "max_simulated_microdollars": 1800,
+        "more_calls": 0,
+        "new_forbidden_exits": 0,
+        "new_missed_ack": 0,
+        "observations": 40,
+        "outcomes": {
+          "acknowledged": 28,
+          "forbidden-exit": 10,
+          "missed-ack": 2
+        },
+        "scripted_calls": 468,
+        "trace_sha256": "cde39e355bc3af9c77286b36b9fbcf6fa9d7c1893bc4d43125d4ef621073107e"
+      },
+      "sha256": "de05c9169f2b24290d8d619728d269d344fd004b172c299015f97be4ced23150"
+    }
+  },
+  "totals": {
+    "TPWCGH": {
+      "changed": 92,
+      "changed_completion": 52,
+      "changed_messages": 0,
+      "changed_wires": 92,
+      "faults": 0,
+      "more_calls": 0,
+      "observations": 3486,
+      "scripted_calls": 28070
+    },
+    "UPWCGH": {
+      "changed": 92,
+      "changed_completion": 52,
+      "changed_messages": 0,
+      "changed_wires": 92,
+      "faults": 0,
+      "more_calls": 0,
+      "observations": 3486,
+      "scripted_calls": 28070
+    },
+    "base": {
+      "changed": 0,
+      "changed_completion": 0,
+      "changed_messages": 0,
+      "changed_wires": 0,
+      "faults": 0,
+      "more_calls": 0,
+      "observations": 3486,
+      "scripted_calls": 28254
+    }
+  },
+  "v8_commit": "d5f63d8919983198191370a284746f9736676d64"
+}
