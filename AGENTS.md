@@ -5,6 +5,9 @@ All miner development for this workspace belongs in `private/oro`. Keep
 downloaded source, metadata, checksums and competition analyses belong in
 `private/oro/winners`.
 
+After each Codex task that changes this repository, verify and commit the
+task's changes. Leave unrelated work from other sessions untouched.
+
 The miner must initially inspect a few relevant products and infer the nature
 of the simulated store from those observations. Use that provisional profile
 to steer search, product inspection, question selection and comparison. Keep
