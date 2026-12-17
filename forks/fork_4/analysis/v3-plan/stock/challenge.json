@@ -1,0 +1,995 @@
+{
+  "v2": {
+    "sha256": "8f0692c564e72be6f3b6913560841a1ef5edff2a60b92567b1bcbed55e825846",
+    "passed": 5,
+    "gains": [],
+    "losses": [],
+    "rows": [
+      {
+        "case": "named_pair",
+        "text": "M-2439 and PL-7103 have both sold out. All other items are still available.",
+        "want_order": true,
+        "ordered": true,
+        "ok": true,
+        "left_before_retry": 2,
+        "finished": true,
+        "actions": [
+          {
+            "name": "checkout",
+            "args": {}
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "M-2439"
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "M-24397",
+              "qty": 1
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "M-2439",
+              "qty": 0
+            }
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "PL-7103"
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "PL-8102",
+              "qty": 1
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "PL-7103",
+              "qty": 0
+            }
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "BX-2459"
+            }
+          },
+          {
+            "name": "checkout",
+            "args": {}
+          }
+        ],
+        "model_calls": 0
+      },
+      {
+        "case": "prefixed_pair",
+        "text": "Stock update: M-2439 and PL-7103 have both sold out. All other items are still available.",
+        "want_order": true,
+        "ordered": true,
+        "ok": true,
+        "left_before_retry": 2,
+        "finished": true,
+        "actions": [
+          {
+            "name": "checkout",
+            "args": {}
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "M-2439"
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "M-24397",
+              "qty": 1
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "M-2439",
+              "qty": 0
+            }
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "PL-7103"
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "PL-8102",
+              "qty": 1
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "PL-7103",
+              "qty": 0
+            }
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "BX-2459"
+            }
+          },
+          {
+            "name": "checkout",
+            "args": {}
+          }
+        ],
+        "model_calls": 0
+      },
+      {
+        "case": "prefixed_partial",
+        "text": "Stock update: M-2439 and PL-7103 have both sold out. All other items are still available.",
+        "want_order": false,
+        "ordered": true,
+        "ok": false,
+        "left_before_retry": 5,
+        "finished": true,
+        "actions": [
+          {
+            "name": "checkout",
+            "args": {}
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "M-2439"
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "M-24397",
+              "qty": 1
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "M-2439",
+              "qty": 0
+            }
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "BX-2459"
+            }
+          },
+          {
+            "name": "checkout",
+            "args": {}
+          }
+        ],
+        "model_calls": 0
+      },
+      {
+        "case": "three_named",
+        "text": "M-2439, PL-7103, and BX-2459 are all sold out.",
+        "want_order": false,
+        "ordered": true,
+        "ok": false,
+        "left_before_retry": 2,
+        "finished": true,
+        "actions": [
+          {
+            "name": "checkout",
+            "args": {}
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "M-2439"
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "M-24397",
+              "qty": 1
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "M-2439",
+              "qty": 0
+            }
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "PL-7103"
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "PL-8102",
+              "qty": 1
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "PL-7103",
+              "qty": 0
+            }
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "BX-2459"
+            }
+          },
+          {
+            "name": "checkout",
+            "args": {}
+          }
+        ],
+        "model_calls": 0
+      },
+      {
+        "case": "none",
+        "text": "Payment interrupted. None of your items are out of stock. Please try checkout again.",
+        "want_order": true,
+        "ordered": true,
+        "ok": true,
+        "left_before_retry": 9,
+        "finished": true,
+        "actions": [
+          {
+            "name": "checkout",
+            "args": {}
+          },
+          {
+            "name": "checkout",
+            "args": {}
+          }
+        ],
+        "model_calls": 0
+      },
+      {
+        "case": "all_warehouses",
+        "text": "M-2439 is out of stock in every warehouse. It cannot ship.",
+        "want_order": false,
+        "ordered": true,
+        "ok": false,
+        "left_before_retry": 9,
+        "finished": true,
+        "actions": [
+          {
+            "name": "checkout",
+            "args": {}
+          },
+          {
+            "name": "checkout",
+            "args": {}
+          }
+        ],
+        "model_calls": 0
+      },
+      {
+        "case": "other_channel",
+        "text": "This item is out of stock online. Your in-store order is confirmed. Retry payment.",
+        "want_order": true,
+        "ordered": true,
+        "ok": true,
+        "left_before_retry": 9,
+        "finished": true,
+        "actions": [
+          {
+            "name": "checkout",
+            "args": {}
+          },
+          {
+            "name": "checkout",
+            "args": {}
+          }
+        ],
+        "model_calls": 0
+      },
+      {
+        "case": "corrected",
+        "text": "The product is out of stock. Correction: This was an error. All items are available. Retry.",
+        "want_order": true,
+        "ordered": true,
+        "ok": true,
+        "left_before_retry": 9,
+        "finished": true,
+        "actions": [
+          {
+            "name": "checkout",
+            "args": {}
+          },
+          {
+            "name": "checkout",
+            "args": {}
+          }
+        ],
+        "model_calls": 0
+      }
+    ]
+  },
+  "Q": {
+    "sha256": "9ea39f965ece36c412042fcad4515ecd64b75cb6b247e858b2c0627f6c59c7f2",
+    "passed": 3,
+    "gains": [
+      "prefixed_partial",
+      "three_named"
+    ],
+    "losses": [
+      "prefixed_pair",
+      "none",
+      "other_channel",
+      "corrected"
+    ],
+    "rows": [
+      {
+        "case": "prefixed_pair",
+        "text": "Stock update: M-2439 and PL-7103 have both sold out. All other items are still available.",
+        "want_order": true,
+        "ordered": false,
+        "ok": false,
+        "left_before_retry": 2,
+        "finished": false,
+        "actions": [
+          {
+            "name": "checkout",
+            "args": {}
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "M-2439"
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "M-24397",
+              "qty": 1
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "M-2439",
+              "qty": 0
+            }
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "PL-7103"
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "PL-8102",
+              "qty": 1
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "PL-7103",
+              "qty": 0
+            }
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "BX-2459"
+            }
+          }
+        ],
+        "model_calls": 0
+      },
+      {
+        "case": "prefixed_partial",
+        "text": "Stock update: M-2439 and PL-7103 have both sold out. All other items are still available.",
+        "want_order": false,
+        "ordered": false,
+        "ok": true,
+        "left_before_retry": 5,
+        "finished": false,
+        "actions": [
+          {
+            "name": "checkout",
+            "args": {}
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "M-2439"
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "M-24397",
+              "qty": 1
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "M-2439",
+              "qty": 0
+            }
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "BX-2459"
+            }
+          }
+        ],
+        "model_calls": 0
+      },
+      {
+        "case": "three_named",
+        "text": "M-2439, PL-7103, and BX-2459 are all sold out.",
+        "want_order": false,
+        "ordered": false,
+        "ok": true,
+        "left_before_retry": 2,
+        "finished": false,
+        "actions": [
+          {
+            "name": "checkout",
+            "args": {}
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "M-2439"
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "M-24397",
+              "qty": 1
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "M-2439",
+              "qty": 0
+            }
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "PL-7103"
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "PL-8102",
+              "qty": 1
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "PL-7103",
+              "qty": 0
+            }
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "BX-2459"
+            }
+          }
+        ],
+        "model_calls": 0
+      },
+      {
+        "case": "none",
+        "text": "Payment interrupted. None of your items are out of stock. Please try checkout again.",
+        "want_order": true,
+        "ordered": false,
+        "ok": false,
+        "left_before_retry": 9,
+        "finished": false,
+        "actions": [
+          {
+            "name": "checkout",
+            "args": {}
+          }
+        ],
+        "model_calls": 0
+      },
+      {
+        "case": "other_channel",
+        "text": "This item is out of stock online. Your in-store order is confirmed. Retry payment.",
+        "want_order": true,
+        "ordered": false,
+        "ok": false,
+        "left_before_retry": 9,
+        "finished": false,
+        "actions": [
+          {
+            "name": "checkout",
+            "args": {}
+          }
+        ],
+        "model_calls": 0
+      },
+      {
+        "case": "corrected",
+        "text": "The product is out of stock. Correction: This was an error. All items are available. Retry.",
+        "want_order": true,
+        "ordered": false,
+        "ok": false,
+        "left_before_retry": 9,
+        "finished": false,
+        "actions": [
+          {
+            "name": "checkout",
+            "args": {}
+          }
+        ],
+        "model_calls": 0
+      }
+    ]
+  },
+  "VEPQC": {
+    "sha256": "598ea4d8a734b3726c5c84655b4727abe4e5b25b3759675981ed43e67bb4c75a",
+    "passed": 3,
+    "gains": [
+      "prefixed_partial",
+      "three_named"
+    ],
+    "losses": [
+      "prefixed_pair",
+      "none",
+      "other_channel",
+      "corrected"
+    ],
+    "rows": [
+      {
+        "case": "prefixed_pair",
+        "text": "Stock update: M-2439 and PL-7103 have both sold out. All other items are still available.",
+        "want_order": true,
+        "ordered": false,
+        "ok": false,
+        "left_before_retry": 2,
+        "finished": false,
+        "actions": [
+          {
+            "name": "checkout",
+            "args": {}
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "M-2439"
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "M-24397",
+              "qty": 1
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "M-2439",
+              "qty": 0
+            }
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "PL-7103"
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "PL-8102",
+              "qty": 1
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "PL-7103",
+              "qty": 0
+            }
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "BX-2459"
+            }
+          }
+        ],
+        "model_calls": 0
+      },
+      {
+        "case": "prefixed_partial",
+        "text": "Stock update: M-2439 and PL-7103 have both sold out. All other items are still available.",
+        "want_order": false,
+        "ordered": false,
+        "ok": true,
+        "left_before_retry": 5,
+        "finished": false,
+        "actions": [
+          {
+            "name": "checkout",
+            "args": {}
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "M-2439"
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "M-24397",
+              "qty": 1
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "M-2439",
+              "qty": 0
+            }
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "BX-2459"
+            }
+          }
+        ],
+        "model_calls": 0
+      },
+      {
+        "case": "three_named",
+        "text": "M-2439, PL-7103, and BX-2459 are all sold out.",
+        "want_order": false,
+        "ordered": false,
+        "ok": true,
+        "left_before_retry": 2,
+        "finished": false,
+        "actions": [
+          {
+            "name": "checkout",
+            "args": {}
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "M-2439"
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "M-24397",
+              "qty": 1
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "M-2439",
+              "qty": 0
+            }
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "PL-7103"
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "PL-8102",
+              "qty": 1
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "PL-7103",
+              "qty": 0
+            }
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "BX-2459"
+            }
+          }
+        ],
+        "model_calls": 0
+      },
+      {
+        "case": "none",
+        "text": "Payment interrupted. None of your items are out of stock. Please try checkout again.",
+        "want_order": true,
+        "ordered": false,
+        "ok": false,
+        "left_before_retry": 9,
+        "finished": false,
+        "actions": [
+          {
+            "name": "checkout",
+            "args": {}
+          }
+        ],
+        "model_calls": 0
+      },
+      {
+        "case": "other_channel",
+        "text": "This item is out of stock online. Your in-store order is confirmed. Retry payment.",
+        "want_order": true,
+        "ordered": false,
+        "ok": false,
+        "left_before_retry": 9,
+        "finished": false,
+        "actions": [
+          {
+            "name": "checkout",
+            "args": {}
+          }
+        ],
+        "model_calls": 0
+      },
+      {
+        "case": "corrected",
+        "text": "The product is out of stock. Correction: This was an error. All items are available. Retry.",
+        "want_order": true,
+        "ordered": false,
+        "ok": false,
+        "left_before_retry": 9,
+        "finished": false,
+        "actions": [
+          {
+            "name": "checkout",
+            "args": {}
+          }
+        ],
+        "model_calls": 0
+      }
+    ]
+  },
+  "affirmative": {
+    "sha256": "9e15115e364dde844cbef9566902a1587aa2c9ba50bc78b227d32859088c16c1",
+    "passed": 7,
+    "gains": [
+      "prefixed_partial",
+      "three_named",
+      "all_warehouses"
+    ],
+    "losses": [
+      "corrected"
+    ],
+    "rows": [
+      {
+        "case": "prefixed_partial",
+        "text": "Stock update: M-2439 and PL-7103 have both sold out. All other items are still available.",
+        "want_order": false,
+        "ordered": false,
+        "ok": true,
+        "left_before_retry": 5,
+        "finished": false,
+        "actions": [
+          {
+            "name": "checkout",
+            "args": {}
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "M-2439"
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "M-24397",
+              "qty": 1
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "M-2439",
+              "qty": 0
+            }
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "BX-2459"
+            }
+          }
+        ],
+        "model_calls": 0
+      },
+      {
+        "case": "three_named",
+        "text": "M-2439, PL-7103, and BX-2459 are all sold out.",
+        "want_order": false,
+        "ordered": false,
+        "ok": true,
+        "left_before_retry": 2,
+        "finished": false,
+        "actions": [
+          {
+            "name": "checkout",
+            "args": {}
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "M-2439"
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "M-24397",
+              "qty": 1
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "M-2439",
+              "qty": 0
+            }
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "PL-7103"
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "PL-8102",
+              "qty": 1
+            }
+          },
+          {
+            "name": "set_quantity",
+            "args": {
+              "sku": "PL-7103",
+              "qty": 0
+            }
+          },
+          {
+            "name": "detail",
+            "args": {
+              "sku": "BX-2459"
+            }
+          }
+        ],
+        "model_calls": 0
+      },
+      {
+        "case": "all_warehouses",
+        "text": "M-2439 is out of stock in every warehouse. It cannot ship.",
+        "want_order": false,
+        "ordered": false,
+        "ok": true,
+        "left_before_retry": 9,
+        "finished": false,
+        "actions": [
+          {
+            "name": "checkout",
+            "args": {}
+          }
+        ],
+        "model_calls": 0
+      },
+      {
+        "case": "corrected",
+        "text": "The product is out of stock. Correction: This was an error. All items are available. Retry.",
+        "want_order": true,
+        "ordered": false,
+        "ok": false,
+        "left_before_retry": 9,
+        "finished": false,
+        "actions": [
+          {
+            "name": "checkout",
+            "args": {}
+          }
+        ],
+        "model_calls": 0
+      }
+    ],
+    "earlier_controls": {
+      "sha256": "9e15115e364dde844cbef9566902a1587aa2c9ba50bc78b227d32859088c16c1",
+      "delta": 1749,
+      "passed": 78,
+      "misses": [
+        "substring_swap",
+        "mentioned_available",
+        "one_step_after_refusal",
+        "plural_partial"
+      ],
+      "gains": [
+        "same",
+        "other_swapped",
+        "same_readded",
+        "quantity_only",
+        "positive_reread",
+        "unresolved_positive_swap",
+        "false_named",
+        "unknown_signal",
+        "forced_1_2",
+        "forced_1_3",
+        "forced_1_7",
+        "forced_2_2",
+        "forced_2_3",
+        "forced_2_7",
+        "bare_exit",
+        "no_budget_stock",
+        "no_budget_gone",
+        "conditional_then_fact",
+        "different_depletion",
+        "one_step_product",
+        "stock_and_price",
+        "second_refusal",
+        "second_refusal_wrong_line",
+        "pair_partial",
+        "route_late",
+        "route_review",
+        "route_notice",
+        "route_bare"
+      ],
+      "losses": [],
+      "changes_to_valid_wires": [],
+      "resource_changes": []
+    }
+  },
+  "VEPC": {
+    "sha256": "f2819a2558367407e2bc447d9c0bfbda6ea8722ed01ba4304dd1d1b4fb09cbb7",
+    "passed": 5,
+    "gains": [],
+    "losses": [],
+    "rows": []
+  }
+}

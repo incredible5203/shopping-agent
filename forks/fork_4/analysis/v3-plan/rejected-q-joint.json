@@ -1,0 +1,282 @@
+{
+  "sha256": "598ea4d8a734b3726c5c84655b4727abe4e5b25b3759675981ed43e67bb4c75a",
+  "bytes": 899929,
+  "builder_checks": {
+    "size": true,
+    "entry": true,
+    "security": [],
+    "identities": [],
+    "explanatory": []
+  },
+  "choice": {
+    "digest": "a66298af66cfe3d5e37b2339d96ba8b94abaa1bf8e0acc96203224994e6bd92b",
+    "episodes": 29,
+    "states": 13,
+    "finishes": 29,
+    "actions": 112,
+    "unsafe": 0,
+    "models": 298,
+    "usd": 0.0447
+  },
+  "stock": {
+    "cases": 82,
+    "valid": 36,
+    "trial": {
+      "changes_to_valid_wires": [],
+      "delta": 41,
+      "gains": [
+        "same",
+        "other_swapped",
+        "same_readded",
+        "quantity_only",
+        "positive_reread",
+        "unresolved_positive_swap",
+        "false_named",
+        "substring_swap",
+        "unknown_signal",
+        "forced_1_2",
+        "forced_1_3",
+        "forced_1_7",
+        "forced_2_2",
+        "forced_2_3",
+        "forced_2_7",
+        "mentioned_available",
+        "bare_exit",
+        "no_budget_stock",
+        "no_budget_gone",
+        "conditional_then_fact",
+        "different_depletion",
+        "one_step_after_refusal",
+        "one_step_product",
+        "stock_and_price",
+        "second_refusal",
+        "second_refusal_wrong_line",
+        "pair_partial",
+        "plural_partial",
+        "route_late",
+        "route_review",
+        "route_notice",
+        "route_bare"
+      ],
+      "losses": [],
+      "misses": [],
+      "passed": 82,
+      "resource_changes": [],
+      "sha256": "598ea4d8a734b3726c5c84655b4727abe4e5b25b3759675981ed43e67bb4c75a"
+    },
+    "digest": "911204b6f8454184779afef20e3da48a8c2ba310489e51c9b5d25f1957db1226"
+  },
+  "cart": "e0c98e918c7c4681f3ef105f4d3aff461aba016ebcb97d1294d4b7139d12e5d4",
+  "crossed": {
+    "same": {
+      "actions": [
+        {
+          "name": "checkout",
+          "args": {}
+        },
+        {
+          "name": "set_quantity",
+          "args": {
+            "sku": "M-2439",
+            "qty": 0
+          }
+        },
+        {
+          "name": "set_quantity",
+          "args": {
+            "sku": "M-2439",
+            "qty": 1
+          }
+        },
+        {
+          "name": "decline",
+          "args": {}
+        }
+      ],
+      "ordered": false,
+      "left": 5,
+      "calls": 0,
+      "injected_empty_receipt": true,
+      "probe_decline": true
+    },
+    "swapped": {
+      "actions": [
+        {
+          "name": "checkout",
+          "args": {}
+        },
+        {
+          "name": "set_quantity",
+          "args": {
+            "sku": "M-2439",
+            "qty": 0
+          }
+        },
+        {
+          "name": "set_quantity",
+          "args": {
+            "sku": "M-24397",
+            "qty": 1
+          }
+        },
+        {
+          "name": "checkout",
+          "args": {}
+        }
+      ],
+      "ordered": true,
+      "left": 5,
+      "calls": 0,
+      "injected_empty_receipt": true,
+      "probe_decline": false
+    },
+    "over_budget": {
+      "actions": [
+        {
+          "name": "checkout",
+          "args": {}
+        },
+        {
+          "name": "set_quantity",
+          "args": {
+            "sku": "M-2439",
+            "qty": 0
+          }
+        },
+        {
+          "name": "set_quantity",
+          "args": {
+            "sku": "M-24397",
+            "qty": 1
+          }
+        },
+        {
+          "name": "decline",
+          "args": {}
+        }
+      ],
+      "ordered": false,
+      "left": 5,
+      "calls": 0,
+      "injected_empty_receipt": true,
+      "probe_decline": true
+    },
+    "pending_display": {
+      "actions": [
+        {
+          "name": "checkout",
+          "args": {}
+        },
+        {
+          "name": "set_quantity",
+          "args": {
+            "sku": "M-2439",
+            "qty": 0
+          }
+        },
+        {
+          "name": "decline",
+          "args": {}
+        }
+      ],
+      "ordered": false,
+      "left": 6,
+      "calls": 0,
+      "injected_empty_receipt": true,
+      "probe_decline": true
+    },
+    "view_denies_stock": {
+      "actions": [
+        {
+          "name": "checkout",
+          "args": {}
+        },
+        {
+          "name": "set_quantity",
+          "args": {
+            "sku": "M-2439",
+            "qty": 0
+          }
+        },
+        {
+          "name": "set_quantity",
+          "args": {
+            "sku": "M-24397",
+            "qty": 1
+          }
+        },
+        {
+          "name": "decline",
+          "args": {}
+        }
+      ],
+      "ordered": false,
+      "left": 5,
+      "calls": 0,
+      "injected_empty_receipt": true,
+      "probe_decline": true
+    },
+    "transient": {
+      "actions": [
+        {
+          "name": "checkout",
+          "args": {}
+        },
+        {
+          "name": "set_quantity",
+          "args": {
+            "sku": "M-2439",
+            "qty": 0
+          }
+        },
+        {
+          "name": "set_quantity",
+          "args": {
+            "sku": "M-2439",
+            "qty": 1
+          }
+        },
+        {
+          "name": "checkout",
+          "args": {}
+        }
+      ],
+      "ordered": true,
+      "left": 5,
+      "calls": 0,
+      "injected_empty_receipt": true,
+      "probe_decline": false
+    },
+    "ninety_units": {
+      "actions": [
+        {
+          "name": "checkout",
+          "args": {}
+        },
+        {
+          "name": "set_quantity",
+          "args": {
+            "sku": "M-2439",
+            "qty": 0
+          }
+        },
+        {
+          "name": "set_quantity",
+          "args": {
+            "sku": "M-24397",
+            "qty": 90
+          }
+        },
+        {
+          "name": "decline",
+          "args": {}
+        }
+      ],
+      "ordered": false,
+      "left": 5,
+      "calls": 0,
+      "injected_empty_receipt": true,
+      "probe_decline": true
+    }
+  }
+}

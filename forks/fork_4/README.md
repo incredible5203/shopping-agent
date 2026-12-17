@@ -59,3 +59,9 @@ The [standing planning procedure](AGENTS.md) applies to every future update on t
 The [matched paid evaluation](analysis/v2-eval/README.md) of both archives at `fc36a24b2` cost $3.297441040. V2 saved 45.6% in model charges and kept the four justified declines. Full credit fell from 47/74 to 44/74. Two gains shared one router goal. Losses involved two costlier replacements, two blocked choices and an incomplete six-item basket. Basket item credit fell from 39/72 to 25/72. Four newly declined baskets account for 19 of the 20 lost item credits, with six credits gained elsewhere.
 
 Hold submission. Both agents repeated a six-line order after a stock refusal. V2 recorded no revised-limit overspend, but reached fewer checkout events. [Ten empty-cart exceptions](analysis/v2-eval/fault/result.json) were reproduced in four v2 episodes. The [offline comparison](analysis/v2-eval/offline/README.md) found stronger purchase protections alongside lost valid approvals. Keep the two frozen references unchanged and use the measured failures and successes in future preservation tests. Official performance remains unknown.
+
+## Proposed v3 · 2026-12-17
+
+The [v3 update plan](update-plan-agent-v3-2026-12-17.md) selects live expression sharing, empty-cart reconciliation, dedicated tool protection and a narrower choice check. [Offline trials and reproduction](analysis/v3-plan/README.md) cover all 16 combinations. The 899,314-byte temporary copy retained the 44 credited v2 histories. Eight previously failed paths diverged before a grade could be established. No new paid evaluation was run.
+
+**V2 stays frozen. Hold release.** The [stock challenge](analysis/v3-plan/stock/README.md) exposed four lost valid purchases in the proposed refusal guard. The smaller plan leaves the known unsafe retry unresolved. Price vetoes, automatic completion and contact reallocation are also excluded.
