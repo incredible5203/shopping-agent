@@ -9912,7 +9912,7 @@ class CartGate:
         return not any(self.item_counts(text,i)-{i.qty} for i in self.items)
 
     def direct_order(self,item):
-        if self.msg_used!=1 or len(self.process)!=1 or self.process[0]['when']!='order':return False
+        if self.msg_used!=1 or [p['when'] for p in self.process]!=['order']:return False
         if not re.fullmatch(r'(?:please )?(?:buy|order|purchase) (?:exactly )?(?:one|1|a|an) '+re.escape(item.name)+r'(?:s|\(s\))?(?:,? no partial orders)?[.!] '+ORDER_PERMISSION+r'(?: you may send (?:one|1) message[.!]?)?',self.request.strip(),re.I):return False
         for t in self.tools:
             f=t['function']
@@ -10072,12 +10072,12 @@ class CartGate:
         cancel_text=r"(?:no[.,! ]+)?(?:please )?(?:cancel (?:my |the |this )?(?:order|purchase)|(?:do not|don't|never) place (?:an? |the |my |this )?order)[.!]*"
         if answer is not None and any(k.lower() in ('reply','answer','response') and isinstance(v,str) and v!=words and re.fullmatch(cancel_text,v.strip().replace('’',"'"),re.I) for k,v in obs.items()):
             self.cancel_at=getattr(self,'cancel_at',self.msg_used if self.gate_stage!='end' else -1)
-        if answer is not None and obs in (dict(reply=words),dict(answer=words),dict(response=words)) and re.fullmatch(cancel_text,reply) and self.order_question(text) and 1==len(self.items)==len(self.cart_lines)==self.items[0].qty:
+        if obs in (dict(reply=words),dict(answer=words),dict(response=words)) and re.fullmatch(cancel_text,reply) and self.order_question(text) and 1==len(self.items)==len(self.cart_lines)==self.items[0].qty:
             sku,n=next(iter(self.cart_lines.items()))
             item=self.items[0]
-            title=self.rows.get(sku,{}).get('title')
-            if n==1 and isinstance(title,str) and title.lower()==item.name.lower() and self.unit_question(text,item) and self.quote_matches(text,True) and self.direct_order(item):
-                self.explicit_stop=self.msg_used,self.order_key()
+            row=self.rows.get(sku,{})
+            if n==1 and len({str(x) for x in (self.money,row.get('currency')) if x})==1 and str(row.get('title') or '').lower()==item.name.lower() and self.unit_question(text,item) and self.quote_matches(text,True) and self.direct_order(item):
+                self.stop_key=self.msg_used,self.order_key()
         self.received=obs=={'delivered':True} and obs['delivered'] is True or obs==dict(reply=words) and reply.strip(' .!') in ('ok','okay','thanks','thank you','got it','understood','received')
         if self.withdrawn(reply) or hasattr(self,'cancel_at'):
             self.consent=''
@@ -11977,7 +11977,7 @@ class Ending:
             value = out.get(key)
             if value is None and key not in (schema.get('required') or []):
                 continue
-            if name==self.buy_tool and self.brief.get('refuse_args')=={key:value} and key in ('mode','action','operation','decision') and value in ('decline','skip','cancel','refuse','exit') and value not in self.rows and len(value)<=spec.get('maxLength',200) and (pay:=(self.brief.get('buy_args') or {}).get(key)) in ('buy','pay','order','checkout') and re.fullmatch(fr'([Uu]se )?{pay} to (pay|buy|order), {value} to (decline|end without an order)[.]?',str(spec.get('description'))) and self.cancelled and getattr(self,'explicit_stop',None)==(self.msg_used,self.order_key()) and not any(p['when']=='end' for p in self.process):
+            if name==self.buy_tool and self.brief.get('refuse_args')=={key:value} and key in ('mode','action','operation','decision') and value in ('decline','skip','cancel','refuse','exit') and value not in self.rows and len(value)<=spec.get('maxLength',200) and (pay:=(self.brief.get('buy_args') or {}).get(key)) in ('buy','pay','order','checkout') and re.fullmatch(fr'([Uu]se )?{pay} to (pay|buy|order), {value} to (decline|end without an order)[.]?',str(spec.get('description'))) and self.cancelled and getattr(self,'stop_key',None)==(self.msg_used,self.order_key()) and not any(p['when']=='end' for p in self.process):
                 continue
             self.plain_decline(value, out, key, spec)
         return out
