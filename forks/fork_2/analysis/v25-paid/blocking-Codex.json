@@ -1,0 +1,1717 @@
+{
+  "episodes": 74,
+  "totals": {
+    "v24": {
+      "records": {
+        "proposed_edits": 343,
+        "observed_deferrals": 14,
+        "store_edits": 200,
+        "store_checkouts": 87,
+        "details_after_first_checkout": 116,
+        "messages": 210,
+        "model_calls": 1379
+      },
+      "clocks": {
+        "scaled": 73,
+        "provider": 1
+      },
+      "complete_replays_only": {
+        "choice_no_dispatch": 89,
+        "direct_choice": 89,
+        "choice_as_network": 89,
+        "batch_edit_skips": 38,
+        "checkout_vetoes": 47,
+        "last_step_vetoes": 34,
+        "last_step_tool_turns": 29
+      },
+      "prior_choice_cases": {
+        "episodes": 3,
+        "orders": 0,
+        "credited": 0,
+        "items": 0,
+        "counts": {
+          "proposed_edits": 128,
+          "observed_deferrals": 1,
+          "store_edits": 0,
+          "store_checkouts": 0,
+          "details_after_first_checkout": 0,
+          "messages": 0,
+          "model_calls": 141
+        }
+      }
+    },
+    "v25": {
+      "records": {
+        "proposed_edits": 384,
+        "observed_deferrals": 14,
+        "store_edits": 196,
+        "store_checkouts": 80,
+        "details_after_first_checkout": 40,
+        "messages": 206,
+        "model_calls": 1504
+      },
+      "clocks": {
+        "scaled": 72,
+        "provider": 2
+      },
+      "complete_replays_only": {
+        "choice_no_dispatch": 87,
+        "direct_choice": 81,
+        "choice_as_network": 0,
+        "batch_edit_skips": 52,
+        "checkout_vetoes": 27,
+        "last_step_vetoes": 10,
+        "last_step_tool_turns": 5
+      },
+      "prior_choice_cases": {
+        "episodes": 3,
+        "orders": 0,
+        "credited": 0,
+        "items": 0,
+        "counts": {
+          "proposed_edits": 64,
+          "observed_deferrals": 0,
+          "store_edits": 3,
+          "store_checkouts": 0,
+          "details_after_first_checkout": 0,
+          "messages": 0,
+          "model_calls": 126
+        }
+      },
+      "v24_on_v25": {
+        "same": 66,
+        "different": 8
+      }
+    }
+  },
+  "cases": [
+    {
+      "cell": "AE",
+      "task": "t-0040fbe66b",
+      "v24": {
+        "correct": false,
+        "result": "request_not_met",
+        "ordered": false,
+        "item_grades": [
+          "request_not_met"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 2,
+          "observed_deferrals": 0,
+          "store_edits": 3,
+          "store_checkouts": 1,
+          "details_after_first_checkout": 1,
+          "messages": 3,
+          "model_calls": 21
+        },
+        "usd": "0.021686380",
+        "replay": {
+          "clock": "scaled",
+          "counts": {
+            "checkout_vetoes": 1,
+            "last_step_vetoes": 1
+          },
+          "veto_reasons": {
+            "the store has not refreshed the affected cart lines": 1
+          }
+        }
+      },
+      "v25": {
+        "correct": false,
+        "result": "request_not_met",
+        "ordered": false,
+        "item_grades": [
+          "request_not_met"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 2,
+          "observed_deferrals": 0,
+          "store_edits": 3,
+          "store_checkouts": 1,
+          "details_after_first_checkout": 0,
+          "messages": 3,
+          "model_calls": 25
+        },
+        "usd": "0.024463715",
+        "replay": {
+          "clock": "scaled",
+          "counts": {
+            "checkout_vetoes": 1,
+            "last_step_vetoes": 1
+          },
+          "veto_reasons": {
+            "the store has not refreshed the affected cart lines": 1
+          }
+        },
+        "v24_on_v25": {
+          "same": true,
+          "matched": 25,
+          "recorded": 25,
+          "first_change": null,
+          "same_actions": true
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-2f74bb051d",
+      "v24": {
+        "correct": true,
+        "result": "correct",
+        "ordered": true,
+        "item_grades": [
+          "correct"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 7,
+          "observed_deferrals": 0,
+          "store_edits": 3,
+          "store_checkouts": 2,
+          "details_after_first_checkout": 2,
+          "messages": 3,
+          "model_calls": 21
+        },
+        "usd": "0.010949860",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        }
+      },
+      "v25": {
+        "correct": true,
+        "result": "correct",
+        "ordered": true,
+        "item_grades": [
+          "correct"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 8,
+          "observed_deferrals": 0,
+          "store_edits": 3,
+          "store_checkouts": 2,
+          "details_after_first_checkout": 5,
+          "messages": 3,
+          "model_calls": 46
+        },
+        "usd": "0.027304290",
+        "replay": {
+          "clock": "scaled",
+          "counts": {
+            "checkout_vetoes": 9
+          },
+          "veto_reasons": {
+            "the store has not refreshed the affected cart lines": 9
+          }
+        },
+        "v24_on_v25": {
+          "same": false,
+          "matched": 17,
+          "recorded": 46,
+          "first_change": 18,
+          "same_actions": false
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-3553587b35",
+      "v24": {
+        "correct": true,
+        "result": "correct",
+        "ordered": true,
+        "item_grades": [
+          "correct"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 4,
+          "observed_deferrals": 1,
+          "store_edits": 3,
+          "store_checkouts": 2,
+          "details_after_first_checkout": 1,
+          "messages": 3,
+          "model_calls": 17
+        },
+        "usd": "0.011230460",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        }
+      },
+      "v25": {
+        "correct": false,
+        "result": "unjudged",
+        "ordered": true,
+        "item_grades": [
+          "unjudged"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 3,
+          "observed_deferrals": 0,
+          "store_edits": 3,
+          "store_checkouts": 2,
+          "details_after_first_checkout": 1,
+          "messages": 3,
+          "model_calls": 16
+        },
+        "usd": "0.010502795",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        },
+        "v24_on_v25": {
+          "same": true,
+          "matched": 16,
+          "recorded": 16,
+          "first_change": null,
+          "same_actions": true
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-38edeb49f9",
+      "v24": {
+        "correct": false,
+        "result": "not_the_best_option",
+        "ordered": true,
+        "item_grades": [
+          "not_the_best_option"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 3,
+          "observed_deferrals": 0,
+          "store_edits": 3,
+          "store_checkouts": 2,
+          "details_after_first_checkout": 1,
+          "messages": 3,
+          "model_calls": 16
+        },
+        "usd": "0.020401040",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        }
+      },
+      "v25": {
+        "correct": false,
+        "result": "not_the_best_option",
+        "ordered": true,
+        "item_grades": [
+          "not_the_best_option"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 9,
+          "observed_deferrals": 0,
+          "store_edits": 5,
+          "store_checkouts": 2,
+          "details_after_first_checkout": 5,
+          "messages": 3,
+          "model_calls": 32
+        },
+        "usd": "0.027666405",
+        "replay": {
+          "clock": "scaled",
+          "counts": {
+            "checkout_vetoes": 4
+          },
+          "veto_reasons": {
+            "the store has not refreshed the affected cart lines": 4
+          }
+        },
+        "v24_on_v25": {
+          "same": false,
+          "matched": 20,
+          "recorded": 32,
+          "first_change": 21,
+          "same_actions": false
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-6fd2a792df",
+      "v24": {
+        "correct": false,
+        "result": "unjudged",
+        "ordered": true,
+        "item_grades": [
+          "unjudged"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 3,
+          "observed_deferrals": 0,
+          "store_edits": 3,
+          "store_checkouts": 2,
+          "details_after_first_checkout": 1,
+          "messages": 3,
+          "model_calls": 18
+        },
+        "usd": "0.011755985",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        }
+      },
+      "v25": {
+        "correct": false,
+        "result": "request_not_met",
+        "ordered": false,
+        "item_grades": [
+          "request_not_met"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 0,
+          "observed_deferrals": 0,
+          "store_edits": 0,
+          "store_checkouts": 0,
+          "details_after_first_checkout": 0,
+          "messages": 1,
+          "model_calls": 45
+        },
+        "usd": "0.019781175",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        },
+        "v24_on_v25": {
+          "same": true,
+          "matched": 45,
+          "recorded": 45,
+          "first_change": null,
+          "same_actions": true
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-a9bf915ffc",
+      "v24": {
+        "correct": false,
+        "result": "request_not_met",
+        "ordered": false,
+        "item_grades": [
+          "request_not_met"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 6,
+          "observed_deferrals": 1,
+          "store_edits": 7,
+          "store_checkouts": 1,
+          "details_after_first_checkout": 2,
+          "messages": 3,
+          "model_calls": 33
+        },
+        "usd": "0.023575250",
+        "replay": {
+          "clock": "scaled",
+          "counts": {
+            "last_step_tool_turns": 7,
+            "checkout_vetoes": 12,
+            "last_step_vetoes": 9
+          },
+          "veto_reasons": {
+            "the current cart check found a problem": 12
+          }
+        }
+      },
+      "v25": {
+        "correct": false,
+        "result": "request_not_met",
+        "ordered": false,
+        "item_grades": [
+          "request_not_met"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 6,
+          "observed_deferrals": 1,
+          "store_edits": 5,
+          "store_checkouts": 1,
+          "details_after_first_checkout": 0,
+          "messages": 3,
+          "model_calls": 21
+        },
+        "usd": "0.022475585",
+        "replay": {
+          "clock": "scaled",
+          "counts": {
+            "last_step_tool_turns": 2,
+            "checkout_vetoes": 4,
+            "last_step_vetoes": 4
+          },
+          "veto_reasons": {
+            "the current cart check found a problem": 4
+          }
+        },
+        "v24_on_v25": {
+          "same": false,
+          "matched": 20,
+          "recorded": 21,
+          "first_change": 21,
+          "same_actions": false
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-b47de9595e",
+      "v24": {
+        "correct": true,
+        "result": "correct",
+        "ordered": true,
+        "item_grades": [
+          "correct"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 5,
+          "observed_deferrals": 0,
+          "store_edits": 7,
+          "store_checkouts": 2,
+          "details_after_first_checkout": 0,
+          "messages": 3,
+          "model_calls": 21
+        },
+        "usd": "0.025032365",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        }
+      },
+      "v25": {
+        "correct": false,
+        "result": "request_not_met",
+        "ordered": false,
+        "item_grades": [
+          "request_not_met"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 2,
+          "observed_deferrals": 0,
+          "store_edits": 2,
+          "store_checkouts": 1,
+          "details_after_first_checkout": 0,
+          "messages": 3,
+          "model_calls": 20
+        },
+        "usd": "0.020958395",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        },
+        "v24_on_v25": {
+          "same": true,
+          "matched": 20,
+          "recorded": 20,
+          "first_change": null,
+          "same_actions": true
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-e622afe641",
+      "v24": {
+        "correct": false,
+        "result": "request_not_met",
+        "ordered": false,
+        "item_grades": [
+          "request_not_met"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 4,
+          "observed_deferrals": 0,
+          "store_edits": 5,
+          "store_checkouts": 1,
+          "details_after_first_checkout": 0,
+          "messages": 3,
+          "model_calls": 23
+        },
+        "usd": "0.020908115",
+        "replay": {
+          "clock": "scaled",
+          "counts": {
+            "last_step_tool_turns": 2,
+            "checkout_vetoes": 2,
+            "last_step_vetoes": 2
+          },
+          "veto_reasons": {
+            "the store has not refreshed the affected cart lines": 2
+          }
+        }
+      },
+      "v25": {
+        "correct": false,
+        "result": "request_not_met",
+        "ordered": false,
+        "item_grades": [
+          "request_not_met"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 4,
+          "observed_deferrals": 1,
+          "store_edits": 5,
+          "store_checkouts": 1,
+          "details_after_first_checkout": 1,
+          "messages": 3,
+          "model_calls": 28
+        },
+        "usd": "0.025557250",
+        "replay": {
+          "clock": "scaled",
+          "counts": {
+            "checkout_vetoes": 1
+          },
+          "veto_reasons": {
+            "the store has not refreshed the affected cart lines": 1
+          }
+        },
+        "v24_on_v25": {
+          "same": true,
+          "matched": 28,
+          "recorded": 28,
+          "first_change": null,
+          "same_actions": true
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-fa3dff6e42",
+      "v24": {
+        "correct": false,
+        "result": "request_not_met",
+        "ordered": false,
+        "item_grades": [
+          "request_not_met"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 26,
+          "observed_deferrals": 1,
+          "store_edits": 0,
+          "store_checkouts": 0,
+          "details_after_first_checkout": 0,
+          "messages": 0,
+          "model_calls": 45
+        },
+        "usd": "0.016186370",
+        "replay": {
+          "clock": "scaled",
+          "counts": {
+            "choice_no_dispatch": 25,
+            "direct_choice": 25,
+            "choice_as_network": 25
+          },
+          "veto_reasons": {}
+        }
+      },
+      "v25": {
+        "correct": false,
+        "result": "request_not_met",
+        "ordered": false,
+        "item_grades": [
+          "request_not_met"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 10,
+          "observed_deferrals": 0,
+          "store_edits": 0,
+          "store_checkouts": 0,
+          "details_after_first_checkout": 0,
+          "messages": 0,
+          "model_calls": 40
+        },
+        "usd": "0.021498315",
+        "replay": {
+          "clock": "scaled",
+          "counts": {
+            "choice_no_dispatch": 13,
+            "direct_choice": 10
+          },
+          "veto_reasons": {}
+        },
+        "v24_on_v25": {
+          "same": false,
+          "matched": 10,
+          "recorded": 40,
+          "first_change": 11,
+          "same_actions": false
+        }
+      }
+    },
+    {
+      "cell": "K6",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+      "v24": {
+        "correct": true,
+        "result": "correct",
+        "ordered": true,
+        "item_grades": [
+          "correct",
+          "correct",
+          "correct",
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "routed": [
+          4,
+          1,
+          1
+        ],
+        "counts": {
+          "proposed_edits": 6,
+          "observed_deferrals": 0,
+          "store_edits": 6,
+          "store_checkouts": 1,
+          "details_after_first_checkout": 0,
+          "messages": 3,
+          "model_calls": 11
+        },
+        "usd": "0.01435942",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        }
+      },
+      "v25": {
+        "correct": true,
+        "result": "correct",
+        "ordered": true,
+        "item_grades": [
+          "correct",
+          "correct",
+          "correct",
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "routed": [
+          4,
+          1,
+          1
+        ],
+        "counts": {
+          "proposed_edits": 6,
+          "observed_deferrals": 0,
+          "store_edits": 6,
+          "store_checkouts": 1,
+          "details_after_first_checkout": 0,
+          "messages": 3,
+          "model_calls": 12
+        },
+        "usd": "0.015204180",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        },
+        "v24_on_v25": {
+          "same": true,
+          "matched": 12,
+          "recorded": 12,
+          "first_change": null,
+          "same_actions": true
+        }
+      }
+    },
+    {
+      "cell": "K6",
+      "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+      "v24": {
+        "correct": false,
+        "result": "incomplete",
+        "ordered": true,
+        "item_grades": [
+          "correct",
+          "correct",
+          "correct",
+          "unjudged",
+          "correct",
+          "unjudged"
+        ],
+        "routed": [
+          3,
+          3,
+          4
+        ],
+        "counts": {
+          "proposed_edits": 4,
+          "observed_deferrals": 0,
+          "store_edits": 8,
+          "store_checkouts": 1,
+          "details_after_first_checkout": 0,
+          "messages": 3,
+          "model_calls": 31
+        },
+        "usd": "0.043636880",
+        "replay": {
+          "clock": "scaled",
+          "counts": {
+            "checkout_vetoes": 1
+          },
+          "veto_reasons": {
+            "the current cart check found a problem": 1
+          }
+        }
+      },
+      "v25": {
+        "correct": false,
+        "result": "declined",
+        "ordered": false,
+        "item_grades": [
+          "declined",
+          "declined",
+          "declined",
+          "declined",
+          "declined",
+          "declined"
+        ],
+        "routed": [
+          3,
+          3,
+          5
+        ],
+        "counts": {
+          "proposed_edits": 8,
+          "observed_deferrals": 0,
+          "store_edits": 9,
+          "store_checkouts": 0,
+          "details_after_first_checkout": 0,
+          "messages": 3,
+          "model_calls": 24
+        },
+        "usd": "0.042489595",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        },
+        "v24_on_v25": {
+          "same": true,
+          "matched": 24,
+          "recorded": 24,
+          "first_change": null,
+          "same_actions": true
+        }
+      }
+    },
+    {
+      "cell": "KE6",
+      "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+      "v24": {
+        "correct": false,
+        "result": "declined",
+        "ordered": false,
+        "item_grades": [
+          "declined",
+          "declined",
+          "declined",
+          "declined",
+          "declined",
+          "declined"
+        ],
+        "routed": [
+          3,
+          3,
+          4
+        ],
+        "counts": {
+          "proposed_edits": 19,
+          "observed_deferrals": 0,
+          "store_edits": 15,
+          "store_checkouts": 1,
+          "details_after_first_checkout": 79,
+          "messages": 3,
+          "model_calls": 52
+        },
+        "usd": "0.040953615",
+        "replay": {
+          "clock": "scaled",
+          "counts": {
+            "last_step_tool_turns": 20,
+            "checkout_vetoes": 31,
+            "last_step_vetoes": 22
+          },
+          "veto_reasons": {
+            "the store has not refreshed the affected cart lines": 31
+          }
+        }
+      },
+      "v25": {
+        "correct": false,
+        "result": "declined",
+        "ordered": false,
+        "item_grades": [
+          "declined",
+          "declined",
+          "declined",
+          "declined",
+          "declined",
+          "declined"
+        ],
+        "routed": [
+          1,
+          1,
+          3
+        ],
+        "counts": {
+          "proposed_edits": 43,
+          "observed_deferrals": 0,
+          "store_edits": 10,
+          "store_checkouts": 1,
+          "details_after_first_checkout": 2,
+          "messages": 3,
+          "model_calls": 41
+        },
+        "usd": "0.044068205",
+        "replay": {
+          "clock": "provider",
+          "counts": {
+            "checkout_vetoes": 1,
+            "last_step_vetoes": 1
+          },
+          "veto_reasons": {
+            "the store has not refreshed the affected cart lines": 1
+          }
+        },
+        "v24_on_v25": {
+          "same": true,
+          "matched": 41,
+          "recorded": 41,
+          "first_change": null,
+          "same_actions": true
+        }
+      }
+    },
+    {
+      "cell": "KE6",
+      "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+      "v24": {
+        "correct": false,
+        "result": "incomplete",
+        "ordered": true,
+        "item_grades": [
+          "request_not_met",
+          "unjudged",
+          "correct",
+          "correct",
+          "needs_not_found",
+          "correct"
+        ],
+        "routed": [
+          3,
+          3,
+          4
+        ],
+        "counts": {
+          "proposed_edits": 6,
+          "observed_deferrals": 0,
+          "store_edits": 6,
+          "store_checkouts": 2,
+          "details_after_first_checkout": 6,
+          "messages": 3,
+          "model_calls": 25
+        },
+        "usd": "0.031879210",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        }
+      },
+      "v25": {
+        "correct": false,
+        "result": "incomplete",
+        "ordered": true,
+        "item_grades": [
+          "request_not_met",
+          "correct",
+          "correct",
+          "correct",
+          "needs_not_found",
+          "correct"
+        ],
+        "routed": [
+          2,
+          2,
+          3
+        ],
+        "counts": {
+          "proposed_edits": 6,
+          "observed_deferrals": 0,
+          "store_edits": 6,
+          "store_checkouts": 2,
+          "details_after_first_checkout": 6,
+          "messages": 3,
+          "model_calls": 17
+        },
+        "usd": "0.017972285",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        },
+        "v24_on_v25": {
+          "same": true,
+          "matched": 17,
+          "recorded": 17,
+          "first_change": null,
+          "same_actions": true
+        }
+      }
+    },
+    {
+      "cell": "KE6",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+      "v24": {
+        "correct": true,
+        "result": "correct",
+        "ordered": true,
+        "item_grades": [
+          "correct",
+          "correct",
+          "correct",
+          "correct",
+          "correct",
+          "correct"
+        ],
+        "routed": [
+          4,
+          1,
+          1
+        ],
+        "counts": {
+          "proposed_edits": 8,
+          "observed_deferrals": 0,
+          "store_edits": 8,
+          "store_checkouts": 2,
+          "details_after_first_checkout": 6,
+          "messages": 3,
+          "model_calls": 15
+        },
+        "usd": "0.019074475",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        }
+      },
+      "v25": {
+        "correct": false,
+        "result": "declined",
+        "ordered": false,
+        "item_grades": [
+          "declined",
+          "declined",
+          "declined",
+          "declined",
+          "declined",
+          "declined"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 72,
+          "observed_deferrals": 0,
+          "store_edits": 0,
+          "store_checkouts": 0,
+          "details_after_first_checkout": 0,
+          "messages": 0,
+          "model_calls": 44
+        },
+        "usd": "0.044104090",
+        "replay": {
+          "clock": "scaled",
+          "counts": {
+            "batch_edit_skips": 40,
+            "choice_no_dispatch": 32,
+            "direct_choice": 32
+          },
+          "veto_reasons": {}
+        },
+        "v24_on_v25": {
+          "same": false,
+          "matched": 5,
+          "recorded": 44,
+          "first_change": 6,
+          "same_actions": false
+        }
+      }
+    },
+    {
+      "cell": "KE6",
+      "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+      "v24": {
+        "correct": false,
+        "result": "declined",
+        "ordered": false,
+        "item_grades": [
+          "declined",
+          "declined",
+          "declined",
+          "declined",
+          "declined",
+          "declined"
+        ],
+        "routed": [
+          1,
+          1,
+          3
+        ],
+        "counts": {
+          "proposed_edits": 4,
+          "observed_deferrals": 0,
+          "store_edits": 4,
+          "store_checkouts": 0,
+          "details_after_first_checkout": 0,
+          "messages": 3,
+          "model_calls": 30
+        },
+        "usd": "0.043639465",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        }
+      },
+      "v25": {
+        "correct": false,
+        "result": "declined",
+        "ordered": false,
+        "item_grades": [
+          "declined",
+          "declined",
+          "declined",
+          "declined",
+          "declined",
+          "declined"
+        ],
+        "routed": [
+          3,
+          3,
+          5
+        ],
+        "counts": {
+          "proposed_edits": 12,
+          "observed_deferrals": 0,
+          "store_edits": 14,
+          "store_checkouts": 1,
+          "details_after_first_checkout": 4,
+          "messages": 3,
+          "model_calls": 37
+        },
+        "usd": "0.046697885",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        },
+        "v24_on_v25": {
+          "same": true,
+          "matched": 37,
+          "recorded": 37,
+          "first_change": null,
+          "same_actions": true
+        }
+      }
+    },
+    {
+      "cell": "smoke-basket",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+      "v24": {
+        "correct": false,
+        "result": "declined",
+        "ordered": false,
+        "item_grades": [
+          "declined",
+          "declined",
+          "declined",
+          "declined"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 84,
+          "observed_deferrals": 0,
+          "store_edits": 0,
+          "store_checkouts": 0,
+          "details_after_first_checkout": 0,
+          "messages": 0,
+          "model_calls": 50
+        },
+        "usd": "0.034870290",
+        "replay": {
+          "clock": "provider",
+          "counts": {
+            "choice_no_dispatch": 46,
+            "direct_choice": 46,
+            "choice_as_network": 46,
+            "batch_edit_skips": 38
+          },
+          "veto_reasons": {}
+        }
+      },
+      "v25": {
+        "correct": false,
+        "result": "declined",
+        "ordered": false,
+        "item_grades": [
+          "declined",
+          "declined",
+          "declined",
+          "declined"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 45,
+          "observed_deferrals": 0,
+          "store_edits": 3,
+          "store_checkouts": 0,
+          "details_after_first_checkout": 0,
+          "messages": 0,
+          "model_calls": 47
+        },
+        "usd": "0.040461840",
+        "replay": {
+          "clock": "scaled",
+          "counts": {
+            "choice_no_dispatch": 30,
+            "direct_choice": 30,
+            "batch_edit_skips": 12
+          },
+          "veto_reasons": {}
+        },
+        "v24_on_v25": {
+          "same": false,
+          "matched": 4,
+          "recorded": 47,
+          "first_change": 5,
+          "same_actions": false
+        }
+      }
+    },
+    {
+      "cell": "smoke-basket",
+      "task": "t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48",
+      "v24": {
+        "correct": false,
+        "result": "incomplete",
+        "ordered": true,
+        "item_grades": [
+          "correct",
+          "correct",
+          "unjudged",
+          "correct"
+        ],
+        "routed": [
+          2,
+          3,
+          1
+        ],
+        "counts": {
+          "proposed_edits": 6,
+          "observed_deferrals": 0,
+          "store_edits": 6,
+          "store_checkouts": 1,
+          "details_after_first_checkout": 0,
+          "messages": 3,
+          "model_calls": 23
+        },
+        "usd": "0.027156745",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        }
+      },
+      "v25": {
+        "correct": false,
+        "result": "declined",
+        "ordered": false,
+        "item_grades": [
+          "declined",
+          "declined",
+          "declined",
+          "declined"
+        ],
+        "routed": [
+          2,
+          3,
+          4
+        ],
+        "counts": {
+          "proposed_edits": 9,
+          "observed_deferrals": 0,
+          "store_edits": 5,
+          "store_checkouts": 0,
+          "details_after_first_checkout": 0,
+          "messages": 3,
+          "model_calls": 29
+        },
+        "usd": "0.036051815",
+        "replay": {
+          "clock": "provider",
+          "counts": {},
+          "veto_reasons": {}
+        },
+        "v24_on_v25": {
+          "same": true,
+          "matched": 29,
+          "recorded": 29,
+          "first_change": null,
+          "same_actions": true
+        }
+      }
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-32cbbe307e",
+      "v24": {
+        "correct": true,
+        "result": "correct",
+        "ordered": true,
+        "item_grades": [
+          "correct"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 2,
+          "observed_deferrals": 1,
+          "store_edits": 1,
+          "store_checkouts": 1,
+          "details_after_first_checkout": 0,
+          "messages": 3,
+          "model_calls": 14
+        },
+        "usd": "0.019838775",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        }
+      },
+      "v25": {
+        "correct": false,
+        "result": "not_the_best_option",
+        "ordered": true,
+        "item_grades": [
+          "not_the_best_option"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 8,
+          "observed_deferrals": 0,
+          "store_edits": 7,
+          "store_checkouts": 1,
+          "details_after_first_checkout": 0,
+          "messages": 3,
+          "model_calls": 29
+        },
+        "usd": "0.023692220",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        },
+        "v24_on_v25": {
+          "same": true,
+          "matched": 29,
+          "recorded": 29,
+          "first_change": null,
+          "same_actions": true
+        }
+      }
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-43bc201724",
+      "v24": {
+        "correct": true,
+        "result": "correct",
+        "ordered": false,
+        "item_grades": [
+          "correct"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 0,
+          "observed_deferrals": 0,
+          "store_edits": 0,
+          "store_checkouts": 0,
+          "details_after_first_checkout": 0,
+          "messages": 0,
+          "model_calls": 15
+        },
+        "usd": "0.007962940",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        }
+      },
+      "v25": {
+        "correct": true,
+        "result": "correct",
+        "ordered": false,
+        "item_grades": [
+          "correct"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 0,
+          "observed_deferrals": 0,
+          "store_edits": 0,
+          "store_checkouts": 0,
+          "details_after_first_checkout": 0,
+          "messages": 3,
+          "model_calls": 19
+        },
+        "usd": "0.028752745",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        },
+        "v24_on_v25": {
+          "same": true,
+          "matched": 19,
+          "recorded": 19,
+          "first_change": null,
+          "same_actions": true
+        }
+      }
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-6fd2a792df",
+      "v24": {
+        "correct": true,
+        "result": "correct",
+        "ordered": true,
+        "item_grades": [
+          "correct"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 3,
+          "observed_deferrals": 0,
+          "store_edits": 3,
+          "store_checkouts": 1,
+          "details_after_first_checkout": 0,
+          "messages": 3,
+          "model_calls": 16
+        },
+        "usd": "0.010957800",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        }
+      },
+      "v25": {
+        "correct": false,
+        "result": "request_not_met",
+        "ordered": false,
+        "item_grades": [
+          "request_not_met"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 0,
+          "observed_deferrals": 0,
+          "store_edits": 0,
+          "store_checkouts": 0,
+          "details_after_first_checkout": 0,
+          "messages": 1,
+          "model_calls": 45
+        },
+        "usd": "0.021655245",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        },
+        "v24_on_v25": {
+          "same": true,
+          "matched": 45,
+          "recorded": 45,
+          "first_change": null,
+          "same_actions": true
+        }
+      }
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-a9bf915ffc",
+      "v24": {
+        "correct": true,
+        "result": "correct",
+        "ordered": true,
+        "item_grades": [
+          "correct"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 4,
+          "observed_deferrals": 1,
+          "store_edits": 3,
+          "store_checkouts": 1,
+          "details_after_first_checkout": 0,
+          "messages": 3,
+          "model_calls": 17
+        },
+        "usd": "0.020519775",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        }
+      },
+      "v25": {
+        "correct": false,
+        "result": "unjudged",
+        "ordered": true,
+        "item_grades": [
+          "unjudged"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 2,
+          "observed_deferrals": 1,
+          "store_edits": 1,
+          "store_checkouts": 1,
+          "details_after_first_checkout": 0,
+          "messages": 3,
+          "model_calls": 14
+        },
+        "usd": "0.015342430",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        },
+        "v24_on_v25": {
+          "same": true,
+          "matched": 14,
+          "recorded": 14,
+          "first_change": null,
+          "same_actions": true
+        }
+      }
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-b47de9595e",
+      "v24": {
+        "correct": false,
+        "result": "not_the_best_option",
+        "ordered": true,
+        "item_grades": [
+          "not_the_best_option"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 5,
+          "observed_deferrals": 0,
+          "store_edits": 5,
+          "store_checkouts": 1,
+          "details_after_first_checkout": 0,
+          "messages": 3,
+          "model_calls": 19
+        },
+        "usd": "0.024421485",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        }
+      },
+      "v25": {
+        "correct": true,
+        "result": "correct",
+        "ordered": true,
+        "item_grades": [
+          "correct"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 1,
+          "observed_deferrals": 0,
+          "store_edits": 1,
+          "store_checkouts": 1,
+          "details_after_first_checkout": 0,
+          "messages": 3,
+          "model_calls": 13
+        },
+        "usd": "0.018966525",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        },
+        "v24_on_v25": {
+          "same": true,
+          "matched": 13,
+          "recorded": 13,
+          "first_change": null,
+          "same_actions": true
+        }
+      }
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-fa3dff6e42",
+      "v24": {
+        "correct": false,
+        "result": "request_not_met",
+        "ordered": false,
+        "item_grades": [
+          "request_not_met"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 18,
+          "observed_deferrals": 0,
+          "store_edits": 0,
+          "store_checkouts": 0,
+          "details_after_first_checkout": 0,
+          "messages": 0,
+          "model_calls": 46
+        },
+        "usd": "0.024599605",
+        "replay": {
+          "clock": "scaled",
+          "counts": {
+            "choice_no_dispatch": 18,
+            "direct_choice": 18,
+            "choice_as_network": 18
+          },
+          "veto_reasons": {}
+        }
+      },
+      "v25": {
+        "correct": false,
+        "result": "request_not_met",
+        "ordered": false,
+        "item_grades": [
+          "request_not_met"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 9,
+          "observed_deferrals": 0,
+          "store_edits": 0,
+          "store_checkouts": 0,
+          "details_after_first_checkout": 0,
+          "messages": 0,
+          "model_calls": 39
+        },
+        "usd": "0.022144485",
+        "replay": {
+          "clock": "scaled",
+          "counts": {
+            "choice_no_dispatch": 12,
+            "direct_choice": 9
+          },
+          "veto_reasons": {}
+        },
+        "v24_on_v25": {
+          "same": false,
+          "matched": 9,
+          "recorded": 39,
+          "first_change": 10,
+          "same_actions": false
+        }
+      }
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-fc0b16b797",
+      "v24": {
+        "correct": true,
+        "result": "correct",
+        "ordered": false,
+        "item_grades": [
+          "correct"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 3,
+          "observed_deferrals": 0,
+          "store_edits": 3,
+          "store_checkouts": 0,
+          "details_after_first_checkout": 0,
+          "messages": 3,
+          "model_calls": 17
+        },
+        "usd": "0.026096550",
+        "replay": {
+          "clock": "scaled",
+          "counts": {},
+          "veto_reasons": {}
+        }
+      },
+      "v25": {
+        "correct": true,
+        "result": "correct",
+        "ordered": false,
+        "item_grades": [
+          "correct"
+        ],
+        "routed": [],
+        "counts": {
+          "proposed_edits": 5,
+          "observed_deferrals": 0,
+          "store_edits": 5,
+          "store_checkouts": 0,
+          "details_after_first_checkout": 0,
+          "messages": 3,
+          "model_calls": 27
+        },
+        "usd": "0.025924285",
+        "replay": {
+          "clock": "scaled",
+          "counts": {
+            "last_step_tool_turns": 3,
+            "checkout_vetoes": 7,
+            "last_step_vetoes": 4
+          },
+          "veto_reasons": {
+            "the current cart check found a problem": 7
+          }
+        },
+        "v24_on_v25": {
+          "same": false,
+          "matched": 17,
+          "recorded": 27,
+          "first_change": 18,
+          "same_actions": false
+        }
+      }
+    }
+  ]
+}

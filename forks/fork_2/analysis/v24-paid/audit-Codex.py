@@ -70,14 +70,16 @@ def episode(folder, cell, ep, charge, calls):
                 unrecorded_details=len(record["unrecorded_details"]))
 
 
-def read_cell(base, version, cell):
+def read_cell(base, version, cell, *, launch=PLAN, source=None):
     size, count, workers, limit, variants = CELLS[cell]
     folder = base / f"{cell}-{version}-s0"
-    summary, episodes = judge.load_run(folder, HASHES[version], count, float(limit))
+    digest = launch["HASHES"][version]
+    source = source or f"forks/fork_2/agent_{version}.py"
+    summary, episodes = judge.load_run(folder, digest, count, float(limit))
     plan = judge.read(folder / "plan.json")
-    require(plan["build"] == PLAN["COMMIT"] and plan["workers"] == workers and
-            plan["artifacts"]["X0"] == [f"forks/fork_2/agent_{version}.py", HASHES[version]], folder)
-    require(sha(next((folder / "artifacts").glob("X0-*.py"))) == HASHES[version], folder)
+    require(plan["build"] == launch["COMMIT"] and plan["workers"] == workers and
+            plan["artifacts"]["X0"] == [source, digest], folder)
+    require(sha(next((folder / "artifacts").glob("X0-*.py"))) == digest, folder)
     require(plan["per_episode_calls"] == (160 if size == 6 else 120), folder)
     tasks = [task for slot, task in plan["jobs"]]
     require(all(len(t.split("+")) == size for t in tasks), folder)

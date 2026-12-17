@@ -10,13 +10,14 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
-**December 17, 2026.** The [v25 working build](build-log-agent-v25-Codex.md)
-uses 899,846 bytes. It separates optional questions from required customer
-selections, restores the subject of an item-specific disclosure and reports
-locally blocked actions. Two unchanged final-step checkout holds can return
-to the existing finish checks. The [plan](update-plan-agent-v25-Codex-2026-12-17.md)
-and [offline comparisons](analysis/v25-build/README.md) record the risks,
-retained safeguards and deferred basket work. v25 is under development.
+**December 17, 2026.** [v25](agent_v25.py) is frozen at 899,846 bytes.
+The [paid evaluation](paid-eval-agent-v25-Codex-2026-12-17.md) recorded
+47/74 successes against 52 for v24 and 46 for v18. Basket item credit fell
+from 41/72 on v24 to 29/72. Keep v25 as a diagnostic reference. It missed
+the [plan's performance thresholds](update-plan-agent-v25-Codex-2026-12-17.md)
+and was not submitted. The [build log](build-log-agent-v25-Codex.md) and
+[offline comparisons](analysis/v25-build/README.md) cover the work on customer
+choices, item-specific disclosures, local holds and final-step checkout recovery.
 
 **December 17, 2026.** [v24](agent_v24.py) is frozen at 899,965 bytes
 from build `5634a91ef`. The [freeze review](freeze-agent-v24-Codex-2026-12-17.md)
@@ -39,7 +40,7 @@ describe the starting point.
 The reported submission of [v23](agent_v23.py) failed the service's
 static review. Its [build record](build-log-agent-v23-Codex.md) and
 frozen bytes are preserved. The [v24 and v18 comparison](paid-eval-agent-v24-v18-Codex-2026-12-17.md)
-used paid inference and local shops. v25 has only been evaluated offline.
+used paid inference and local shops, as did the v25 evaluation.
 
 **Initial status (2026-12-10, 02:30 UTC)** Re-based on the public `sasu_v8`
 ([plan section 10](plan-2026-12-09.md#10-re-base-on-the-public-sasu_v8-december-10-2026)). P-A, P-B and P-C are carried
@@ -1069,7 +1070,8 @@ submissions are added to this table and to their own ledgers, which name the ver
 | [v21](agent_v21.py) ([record](agent_v21.json)) | 2026-12-15 | U22: v20 with B′, A′, C′, D′, F′ and G of the approved [v21 plan](update-plan-agent-v21-2026-12-15.md), built by Anthony's builder session (AGENTS.md, Roles, December 15) after the instrument repairs, the root-cause analyses and 39 fixtures registered before the build ([phase I, R, X](analysis/v21-instruments/README.md)). B′: one budget predicate; a refused basket remembered with its ground; distinct items. A′: additions before removals; the cart taken again after a repair, and never ordered if the repair broke it; the planned cart tested before a quantity fix; confirmed writes only; the reserve as due; `line_faults(False)`. C′: no go while a refusal stands; replies read by `veto2` (R2: race shoppers do not say yes); only the steps still due asked. D′: a malformed second verdict ignored. F′: F's estimate only on an unchanged cached prefix. G: a budget limit the shopper states is read and kept (the event bar B2's repair, approved) ([build log](build-log-agent-v21.md)) | `bde32772a` | 801,114 | `68b816451ce4161d27cac5efa0591e669c15eb4d371e5bea4b997fc4ad45dd08` | <ul><li>Record: pass</li><li>No security fault, identity finding, team identity or explanatory text</li><li>Structural Jaccard 0.791 against `sasu_v8` (v20 0.807); worst unpublished 0.076; binding check 2 PASS</li><li>175 substantive reachable changes, none unreached</li><li>Fixtures 42 of 42 (v19 14 of 39, v20 15 of 39)</li><li>Suite: no crash, no new unmet expectation, every difference explained</li><li>Race replays 49-54 on the repaired instrument: every bar passes against v20 and v19</li><li>v20's P2 smoke: 36 of 36 equal</li></ul> | <ul><li>P2 (stage f's bytes; stage G's changes act only after a refused checkout): run84 27/30 (v20 28/30); run85 16 of 20 goals in 5 ordered baskets; K6, KL6, KP6 seeds 0-3 goals 60, 60, 69 of 96 (v20 51, 72, 66); all eight bars pass; F′: 434 calls at its estimate, none above; $1.6559</li><li>Event cells (`checkout_events`, checked by the fork_3 session; P1 for v19 and v20): B1 and B3 pass in every arm; B2 failed for v21 at stage f (2; v19 1, v20 1); stage G's six-goal cells: every bar passes; $3.0473 and $0.4891</li><li>Ledger D-F2-1 $37.3573 of $43</li></ul> | none | **Frozen; reviewed** (Codex `01632da58`, Wesley `72512801f`; [assessment](../../notes/review-fork2-v21-wesley-2026-12-15/assessment-anthony.md)); **not submitted:** the builder recommends keeping v18. v18 is the submitted version |
 | [v22](agent_v22.py) ([record](agent_v22.json)) | 2026-12-16 | U23. [Cart repair](build-log-agent-v22-cart-repair-Codex.md) retained as the update candidate at the user's request. [Known gaps](analysis/v22-plan/remaining-issues-Codex.md) | `c7031f49e` | 881,727 | `d5d5f377e488e7ac6f6e35faee6253cbdd857dd743772a43fe99af989ba560f9` | [Passed](dist/gate-v22.json) | None on these bytes | None | Retained candidate |
 | [v23](agent_v23.py) ([record](agent_v23.json)) | 2026-12-16 | U24. [Development and local validation](build-log-agent-v23-Codex.md) | `01d0b0cbc` | 899,995 | `3eb3572b7d6ec76730a0ffa916c86b396a4196a082ca17a59668622ec105dda9` | [Passed locally](dist/gate-v23.json) | None recorded on these bytes | Static rejection reported by the user | Preserved |
-| [v24](agent_v24.py) ([record](agent_v24.json)) | 2026-12-17 | U25. [Scoped listing counts and independent checks](freeze-agent-v24-Codex-2026-12-17.md) | `5634a91ef` | 899,965 | `21f30e2bfe00ee56b644112d3dd88d03ec3267c2adc7ec1bf97122f6436fcd51` | [Passed locally](dist/gate-v24.json) | None | None | Frozen candidate |
+| [v24](agent_v24.py) ([record](agent_v24.json)) | 2026-12-17 | U25. [Scoped listing counts and independent checks](freeze-agent-v24-Codex-2026-12-17.md) | `5634a91ef` | 899,965 | `21f30e2bfe00ee56b644112d3dd88d03ec3267c2adc7ec1bf97122f6436fcd51` | [Passed locally](dist/gate-v24.json) | [Paid comparison](paid-eval-agent-v24-v18-Codex-2026-12-17.md) | None | Frozen candidate |
+| [v25](agent_v25.py) ([record](agent_v25.json)) | 2026-12-17 | U26. [Customer choices and local holds](build-log-agent-v25-Codex.md) | `e471ca0d2` | 899,846 | `3bcd9f4e0fd144fd3905eb4f9d7ab0b03c2ea121a1b11d8d34faf9422ff02df3` | [Passed locally](dist/gate-v25.json) | [Paid comparison](paid-eval-agent-v25-Codex-2026-12-17.md) | None | Frozen, not submitted |
 
 **Original v2 plan.** [`agent_v2.py` plan](update-plan-agent-v2-2026-12-11.md), confirmed December 11, 2026. Its evidence is the
 [race process analysis](analysis/phase0-race-process-2026-12-11.md): in race 49, process misses are set by the task for
