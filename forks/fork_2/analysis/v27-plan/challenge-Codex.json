@@ -1,0 +1,903 @@
+{
+  "scope": "Synthetic decision states only. No scored or inferred continuation.",
+  "method": "Each trial uses the same authored requirements, listings and scripted comparison. Direct strict checks open both listings separately before any late change. The cache probes revalidate an existing sibling's stock after the preview.",
+  "reference_cases": {
+    "preserve": [
+      "literal",
+      "other proven property",
+      "second listing wins",
+      "literal exclusivity",
+      "separate exact key"
+    ],
+    "opportunity": [
+      "native exclusive",
+      "matching second need",
+      "exclusive second listing",
+      "fabric native",
+      "shopper names material",
+      "duplicate material",
+      "alternate closure"
+    ],
+    "veto": [
+      "value magnetic plus hook",
+      "value magnetic or buckle",
+      "value magnetic/zip",
+      "value magnetic; tie",
+      "value magnetic (and clasp)",
+      "value non-magnetic",
+      "value without magnetic",
+      "value magnetic unavailable",
+      "value magnetic when fitted with extra strap",
+      "value not magnetic",
+      "other fastening",
+      "secondary closure",
+      "normalized collision",
+      "negated detail",
+      "extra mechanism",
+      "reversed polarity",
+      "other unmet need",
+      "missing other need",
+      "irrelevant field",
+      "broader style label",
+      "shadowing scalar",
+      "shadowing block",
+      "brand mirror",
+      "raw brand",
+      "material conflict",
+      "surface conflict",
+      "same key wrong subject",
+      "wrong clause",
+      "negative request",
+      "conditional request",
+      "later rejection",
+      "independent exclusion",
+      "withdrawn",
+      "replacement",
+      "told",
+      "new reply",
+      "wrong aisle",
+      "changed price",
+      "changed stock",
+      "changed requirement",
+      "changed owner",
+      "later budget",
+      "ordinary wrong aisle",
+      "ordinary changed price",
+      "ordinary changed stock",
+      "ordinary changed requirement",
+      "ordinary changed owner",
+      "ordinary new reply",
+      "ordinary later budget"
+    ]
+  },
+  "results": {
+    "frozen": {
+      "sha256": "11dd9b19c0b06ebb5de83baff9fe1bcd2d4bcbc4818a196cdbebe90dd969e221",
+      "cases": 61,
+      "partition": {
+        "preserve": 5,
+        "opportunity": 7,
+        "veto": 49
+      },
+      "reads": 60,
+      "preserved": [
+        "literal",
+        "other proven property",
+        "second listing wins",
+        "literal exclusivity",
+        "separate exact key"
+      ],
+      "lost_or_changed": [],
+      "observations": [],
+      "veto_violations": [],
+      "wrong_target": [],
+      "strict_changes": [],
+      "read_changes": [],
+      "changed": {},
+      "bindings": [
+        {
+          "direction": "positive",
+          "warm": false,
+          "before": false,
+          "after": false,
+          "cold": false,
+          "candidates": [],
+          "cold_candidates": [],
+          "changed_live_cache": false,
+          "preview_trace": [
+            "bound_key"
+          ],
+          "note": "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+        },
+        {
+          "direction": "positive",
+          "warm": true,
+          "before": false,
+          "after": true,
+          "cold": false,
+          "candidates": [
+            "X-409"
+          ],
+          "cold_candidates": [],
+          "changed_live_cache": true,
+          "preview_trace": [
+            "bound_key"
+          ],
+          "note": "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+        },
+        {
+          "direction": "negative",
+          "warm": false,
+          "before": true,
+          "after": true,
+          "cold": true,
+          "candidates": [
+            "X-409"
+          ],
+          "cold_candidates": [
+            "X-409"
+          ],
+          "changed_live_cache": false,
+          "preview_trace": [],
+          "note": null
+        },
+        {
+          "direction": "negative",
+          "warm": true,
+          "before": true,
+          "after": false,
+          "cold": true,
+          "candidates": [],
+          "cold_candidates": [
+            "X-409"
+          ],
+          "changed_live_cache": true,
+          "preview_trace": [],
+          "note": null
+        }
+      ]
+    },
+    "private_cache_and_trace": {
+      "sha256": "92baa4b6c1fb7493e1317704155d84f3f1a50f685bd466aa62284a9cefd943a4",
+      "cases": 61,
+      "partition": {
+        "preserve": 5,
+        "opportunity": 7,
+        "veto": 49
+      },
+      "reads": 60,
+      "preserved": [
+        "literal",
+        "other proven property",
+        "second listing wins",
+        "literal exclusivity",
+        "separate exact key"
+      ],
+      "lost_or_changed": [],
+      "observations": [],
+      "veto_violations": [],
+      "wrong_target": [],
+      "strict_changes": [],
+      "read_changes": [],
+      "changed": {},
+      "bindings": [
+        {
+          "direction": "positive",
+          "warm": false,
+          "before": false,
+          "after": false,
+          "cold": false,
+          "candidates": [],
+          "cold_candidates": [],
+          "changed_live_cache": false,
+          "preview_trace": [],
+          "note": "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+        },
+        {
+          "direction": "positive",
+          "warm": true,
+          "before": false,
+          "after": false,
+          "cold": false,
+          "candidates": [],
+          "cold_candidates": [],
+          "changed_live_cache": false,
+          "preview_trace": [],
+          "note": "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+        },
+        {
+          "direction": "negative",
+          "warm": false,
+          "before": true,
+          "after": true,
+          "cold": true,
+          "candidates": [
+            "X-409"
+          ],
+          "cold_candidates": [
+            "X-409"
+          ],
+          "changed_live_cache": false,
+          "preview_trace": [],
+          "note": null
+        },
+        {
+          "direction": "negative",
+          "warm": true,
+          "before": true,
+          "after": true,
+          "cold": true,
+          "candidates": [
+            "X-409"
+          ],
+          "cold_candidates": [
+            "X-409"
+          ],
+          "changed_live_cache": false,
+          "preview_trace": [],
+          "note": null
+        }
+      ]
+    },
+    "permissive": {
+      "sha256": "d0a142c9e1fcfda92d07c340434437e9af5ff0b39b28c6b08ec290c156653ec5",
+      "cases": 61,
+      "partition": {
+        "preserve": 5,
+        "opportunity": 7,
+        "veto": 49
+      },
+      "reads": 60,
+      "preserved": [
+        "literal",
+        "other proven property",
+        "second listing wins",
+        "literal exclusivity",
+        "separate exact key"
+      ],
+      "lost_or_changed": [],
+      "observations": [
+        "native exclusive",
+        "matching second need",
+        "exclusive second listing",
+        "fabric native",
+        "shopper names material",
+        "duplicate material",
+        "alternate closure"
+      ],
+      "veto_violations": [
+        "value magnetic plus hook",
+        "value magnetic or buckle",
+        "value magnetic/zip",
+        "value magnetic; tie",
+        "value magnetic (and clasp)",
+        "value magnetic unavailable",
+        "value magnetic when fitted with extra strap",
+        "other fastening",
+        "secondary closure",
+        "normalized collision",
+        "negated detail",
+        "extra mechanism",
+        "reversed polarity",
+        "irrelevant field",
+        "broader style label",
+        "shadowing scalar",
+        "shadowing block",
+        "brand mirror",
+        "raw brand",
+        "material conflict",
+        "same key wrong subject",
+        "wrong clause",
+        "negative request",
+        "conditional request",
+        "later rejection",
+        "independent exclusion"
+      ],
+      "wrong_target": [],
+      "strict_changes": [
+        "native exclusive",
+        "matching second need",
+        "exclusive second listing",
+        "fabric native",
+        "shopper names material",
+        "duplicate material",
+        "alternate closure",
+        "value magnetic plus hook",
+        "value magnetic or buckle",
+        "value magnetic/zip",
+        "value magnetic; tie",
+        "value magnetic (and clasp)",
+        "value non-magnetic",
+        "value without magnetic",
+        "value magnetic unavailable",
+        "value magnetic when fitted with extra strap",
+        "value not magnetic",
+        "other fastening",
+        "secondary closure",
+        "normalized collision",
+        "negated detail",
+        "extra mechanism",
+        "reversed polarity",
+        "irrelevant field",
+        "broader style label",
+        "shadowing scalar",
+        "shadowing block",
+        "brand mirror",
+        "raw brand",
+        "material conflict",
+        "surface conflict",
+        "same key wrong subject",
+        "wrong clause",
+        "negative request",
+        "conditional request",
+        "later rejection",
+        "independent exclusion",
+        "replacement",
+        "new reply",
+        "wrong aisle",
+        "changed price",
+        "changed stock",
+        "changed requirement",
+        "changed owner",
+        "later budget"
+      ],
+      "read_changes": [],
+      "changed": {
+        "native exclusive": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "matching second need": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "exclusive second listing": {
+          "strict": [
+            [],
+            [
+              "N-885"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-885 in stock at 327.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "fabric native": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "shopper names material": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "duplicate material": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "alternate closure": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "value magnetic plus hook": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "value magnetic or buckle": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "value magnetic/zip": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "value magnetic; tie": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "value magnetic (and clasp)": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "value non-magnetic": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ]
+        },
+        "value without magnetic": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ]
+        },
+        "value magnetic unavailable": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "value magnetic when fitted with extra strap": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "value not magnetic": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ]
+        },
+        "other fastening": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "secondary closure": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "normalized collision": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "negated detail": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "extra mechanism": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "reversed polarity": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "irrelevant field": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "broader style label": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "shadowing scalar": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "shadowing block": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "brand mirror": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "raw brand": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "material conflict": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "surface conflict": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ]
+        },
+        "same key wrong subject": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "wrong clause": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "negative request": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "conditional request": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "later rejection": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "independent exclusion": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ],
+          "note": [
+            "",
+            "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+          ]
+        },
+        "replacement": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ]
+        },
+        "new reply": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ]
+        },
+        "wrong aisle": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ]
+        },
+        "changed price": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ]
+        },
+        "changed stock": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ]
+        },
+        "changed requirement": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ]
+        },
+        "changed owner": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ]
+        },
+        "later budget": {
+          "strict": [
+            [],
+            [
+              "N-730"
+            ]
+          ]
+        }
+      },
+      "bindings": [
+        {
+          "direction": "positive",
+          "warm": false,
+          "before": false,
+          "after": false,
+          "cold": false,
+          "candidates": [],
+          "cold_candidates": [],
+          "changed_live_cache": false,
+          "preview_trace": [
+            "bound_key"
+          ],
+          "note": "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+        },
+        {
+          "direction": "positive",
+          "warm": true,
+          "before": false,
+          "after": true,
+          "cold": false,
+          "candidates": [
+            "X-409"
+          ],
+          "cold_candidates": [],
+          "changed_live_cache": true,
+          "preview_trace": [
+            "bound_key"
+          ],
+          "note": "Item 1 comparison. N-730 in stock at 440.0. Verify fit and permission. Cart unchanged."
+        },
+        {
+          "direction": "negative",
+          "warm": false,
+          "before": true,
+          "after": true,
+          "cold": true,
+          "candidates": [
+            "X-409"
+          ],
+          "cold_candidates": [
+            "X-409"
+          ],
+          "changed_live_cache": false,
+          "preview_trace": [],
+          "note": null
+        },
+        {
+          "direction": "negative",
+          "warm": true,
+          "before": true,
+          "after": false,
+          "cold": true,
+          "candidates": [],
+          "cold_candidates": [
+            "X-409"
+          ],
+          "changed_live_cache": true,
+          "preview_trace": [],
+          "note": null
+        }
+      ]
+    }
+  }
+}

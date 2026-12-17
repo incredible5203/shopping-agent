@@ -1,0 +1,511 @@
+{
+  "control": {
+    "bytes": 899988,
+    "sha256": "11dd9b19c0b06ebb5de83baff9fe1bcd2d4bcbc4818a196cdbebe90dd969e221",
+    "room": 11
+  },
+  "trials": {
+    "numbers": {
+      "bytes": 898753,
+      "sha256": "85ab6c8ce9c817d75f43e84285f74a236b6ab2d3513721685aa4d555e31cdaa4",
+      "room": 1246
+    },
+    "shapes": {
+      "bytes": 897393,
+      "sha256": "a306db303fa1acdae29d707420ed9559d70d869f2e51a63b4300560a78e75ee2",
+      "room": 2606
+    },
+    "combined": {
+      "bytes": 896158,
+      "sha256": "78fba7abc522457d92b4b97d122644c0def237d3d6755ba55b1afb755734765e",
+      "room": 3841
+    },
+    "cache": {
+      "bytes": 900016,
+      "sha256": "c51dbe17c2ce199a32a8358d9b88bf5b53c6ca4399bfe3e4336f99b8a1282b72",
+      "room": -17
+    },
+    "trace": {
+      "bytes": 900028,
+      "sha256": "ccc49bef213832b1d3d0537b1071d0feeda2e280980267933586210607cd8972",
+      "room": -29
+    },
+    "isolation": {
+      "bytes": 900056,
+      "sha256": "7411f744aacc6024714e226fde3d3151beb4a33dc559cbd9d7d0019ae38b4392",
+      "room": -57
+    },
+    "copied_cache": {
+      "bytes": 900088,
+      "sha256": "d36e63bdeba0434f8e9b5c94d1a56375208007a97284c7509d64fe09f5b84acd",
+      "room": -89
+    },
+    "blank_numeric": {
+      "bytes": 898821,
+      "sha256": "7dab5fec3a14bc666ab7e725040a940c730f0495cd6afdfb1733de08692bb8e8",
+      "room": 1178
+    },
+    "reserve": {
+      "bytes": 896226,
+      "sha256": "a1fdd0b954e8eab4edc94dc9677a19b662d36e62370f07da2277313085a88d2c",
+      "room": 3773
+    },
+    "copied_only": {
+      "bytes": 900048,
+      "sha256": "4ce95d3975499ccd1796dd7ebe9cdc48d54a54b8c2687120218660d06bf9c268",
+      "room": -49
+    },
+    "selected": {
+      "bytes": 898853,
+      "sha256": "0d6f502669f7b49bbed291b54c1e9c38c103161f96548209523dc01169958a91",
+      "room": 1146
+    }
+  },
+  "results": {
+    "v24": {
+      "native_exact": 74,
+      "provider_clock": 1,
+      "v26_exact": 68,
+      "credited": 52,
+      "credited_exact": 52,
+      "requests": 1379,
+      "matched": 1194,
+      "actions": 2536,
+      "matched_actions": 2413,
+      "contacts": 201,
+      "repeat_checkout_wins": 18,
+      "arms_tested": {
+        "numbers": 74,
+        "shapes": 74,
+        "combined": 74,
+        "isolation": 74,
+        "blank_numeric": 74,
+        "reserve": 74,
+        "copied_cache": 74,
+        "selected": 74,
+        "cache": 14,
+        "trace": 14,
+        "copied_only": 14
+      },
+      "differences": {},
+      "cells": {
+        "AE": {
+          "count": 30,
+          "credited": 20,
+          "valid_through_end": 27,
+          "credited_through_end": 20,
+          "changed": {}
+        },
+        "smoke-single": {
+          "count": 30,
+          "credited": 28,
+          "valid_through_end": 29,
+          "credited_through_end": 28,
+          "changed": {}
+        },
+        "KE6": {
+          "count": 4,
+          "credited": 1,
+          "valid_through_end": 3,
+          "credited_through_end": 1,
+          "changed": {}
+        },
+        "K6": {
+          "count": 4,
+          "credited": 1,
+          "valid_through_end": 4,
+          "credited_through_end": 1,
+          "changed": {}
+        },
+        "smoke-basket": {
+          "count": 6,
+          "credited": 2,
+          "valid_through_end": 5,
+          "credited_through_end": 2,
+          "changed": {}
+        }
+      },
+      "sample_digest": "aeda49e3b68a523fadd25f0f4f3273afbcdc0d60f3b0a373e30f2c8235cd23de",
+      "exceptions_or_previews": [
+        {
+          "cell": "AE",
+          "task": "t-a9bf915ffc",
+          "credited": false,
+          "clock": false,
+          "exact": false,
+          "matched": 20,
+          "common_actions": 33,
+          "calls": 33,
+          "actions": 38,
+          "end": {
+            "actions": 33,
+            "cart": {
+              "p-b2966827e541": 1
+            },
+            "contacts": 3,
+            "orders": 0,
+            "declines": 0,
+            "termination": null,
+            "end_reason": null
+          },
+          "contact_count": 3,
+          "repeated_checkout": false,
+          "preview": false,
+          "differences": {}
+        },
+        {
+          "cell": "AE",
+          "task": "t-e622afe641",
+          "credited": false,
+          "clock": false,
+          "exact": false,
+          "matched": 22,
+          "common_actions": 37,
+          "calls": 23,
+          "actions": 38,
+          "end": {
+            "actions": 37,
+            "cart": {
+              "p-5a1a59c0c2d9": 1
+            },
+            "contacts": 3,
+            "orders": 0,
+            "declines": 0,
+            "termination": null,
+            "end_reason": null
+          },
+          "contact_count": 3,
+          "repeated_checkout": false,
+          "preview": false,
+          "differences": {}
+        },
+        {
+          "cell": "AE",
+          "task": "t-fa3dff6e42",
+          "credited": false,
+          "clock": false,
+          "exact": false,
+          "matched": 2,
+          "common_actions": 0,
+          "calls": 45,
+          "actions": 7,
+          "end": {
+            "actions": 0,
+            "cart": {},
+            "contacts": 0,
+            "orders": 0,
+            "declines": 0,
+            "termination": null,
+            "end_reason": null
+          },
+          "contact_count": 0,
+          "repeated_checkout": false,
+          "preview": false,
+          "differences": {}
+        },
+        {
+          "cell": "KE6",
+          "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+          "credited": false,
+          "clock": false,
+          "exact": false,
+          "matched": 15,
+          "common_actions": 111,
+          "calls": 52,
+          "actions": 188,
+          "end": {
+            "actions": 111,
+            "cart": {
+              "p-173fcf1ca02c": 1,
+              "p-1e19c28c3132": 1,
+              "p-78680c2707d1": 1,
+              "p-8a5f3dd600fd": 1,
+              "p-b3255c567af0": 1,
+              "p-f1dd99609db5": 1
+            },
+            "contacts": 3,
+            "orders": 0,
+            "declines": 0,
+            "termination": null,
+            "end_reason": null
+          },
+          "contact_count": 3,
+          "repeated_checkout": false,
+          "preview": false,
+          "differences": {}
+        },
+        {
+          "cell": "smoke-basket",
+          "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+          "credited": false,
+          "clock": true,
+          "exact": false,
+          "matched": 3,
+          "common_actions": 14,
+          "calls": 50,
+          "actions": 18,
+          "end": {
+            "actions": 16,
+            "cart": {},
+            "contacts": 1,
+            "orders": 0,
+            "declines": 0,
+            "termination": null,
+            "end_reason": null
+          },
+          "contact_count": 0,
+          "repeated_checkout": false,
+          "preview": false,
+          "differences": {}
+        },
+        {
+          "cell": "smoke-single",
+          "task": "t-fa3dff6e42",
+          "credited": false,
+          "clock": false,
+          "exact": false,
+          "matched": 2,
+          "common_actions": 0,
+          "calls": 46,
+          "actions": 29,
+          "end": {
+            "actions": 0,
+            "cart": {},
+            "contacts": 0,
+            "orders": 0,
+            "declines": 0,
+            "termination": null,
+            "end_reason": null
+          },
+          "contact_count": 0,
+          "repeated_checkout": false,
+          "preview": false,
+          "differences": {}
+        }
+      ]
+    },
+    "v25": {
+      "native_exact": 74,
+      "provider_clock": 2,
+      "v26_exact": 72,
+      "credited": 47,
+      "credited_exact": 47,
+      "requests": 1504,
+      "matched": 1502,
+      "actions": 2558,
+      "matched_actions": 2549,
+      "contacts": 200,
+      "repeat_checkout_wins": 15,
+      "arms_tested": {
+        "numbers": 74,
+        "shapes": 74,
+        "combined": 74,
+        "isolation": 74,
+        "blank_numeric": 74,
+        "reserve": 74,
+        "copied_cache": 74,
+        "selected": 74,
+        "cache": 14,
+        "trace": 14,
+        "copied_only": 14
+      },
+      "differences": {},
+      "cells": {
+        "AE": {
+          "count": 30,
+          "credited": 18,
+          "valid_through_end": 30,
+          "credited_through_end": 18,
+          "changed": {}
+        },
+        "smoke-single": {
+          "count": 30,
+          "credited": 26,
+          "valid_through_end": 30,
+          "credited_through_end": 26,
+          "changed": {}
+        },
+        "KE6": {
+          "count": 4,
+          "credited": 0,
+          "valid_through_end": 4,
+          "credited_through_end": 0,
+          "changed": {}
+        },
+        "K6": {
+          "count": 4,
+          "credited": 1,
+          "valid_through_end": 3,
+          "credited_through_end": 1,
+          "changed": {}
+        },
+        "smoke-basket": {
+          "count": 6,
+          "credited": 2,
+          "valid_through_end": 5,
+          "credited_through_end": 2,
+          "changed": {}
+        }
+      },
+      "sample_digest": "123b36c87b5b9ed9d680a5dba7882da2a4a073f148f1bbbedbe8b1881fc0b6c6",
+      "exceptions_or_previews": [
+        {
+          "cell": "K6",
+          "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+          "credited": false,
+          "clock": false,
+          "exact": false,
+          "matched": 23,
+          "common_actions": 93,
+          "calls": 24,
+          "actions": 98,
+          "end": {
+            "actions": 94,
+            "cart": {
+              "p-150ab7d1f288": 1,
+              "p-389d3d969e7f": 1,
+              "p-6a8a72d6e843": 1,
+              "p-97eb98e713a9": 1,
+              "p-ae500f565d07": 1
+            },
+            "contacts": 3,
+            "orders": 0,
+            "declines": 0,
+            "termination": null,
+            "end_reason": null
+          },
+          "contact_count": 3,
+          "repeated_checkout": false,
+          "preview": true,
+          "differences": {}
+        },
+        {
+          "cell": "smoke-basket",
+          "task": "t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48",
+          "credited": false,
+          "clock": true,
+          "exact": false,
+          "matched": 28,
+          "common_actions": 116,
+          "calls": 29,
+          "actions": 120,
+          "end": {
+            "actions": 117,
+            "cart": {
+              "p-10dea96f8a77": 1,
+              "p-71cf98a7ab0f": 1,
+              "p-b2966827e541": 1
+            },
+            "contacts": 3,
+            "orders": 0,
+            "declines": 0,
+            "termination": null,
+            "end_reason": null
+          },
+          "contact_count": 3,
+          "repeated_checkout": false,
+          "preview": true,
+          "differences": {}
+        }
+      ]
+    },
+    "v26": {
+      "native_exact": 74,
+      "provider_clock": 2,
+      "v26_exact": 74,
+      "credited": 50,
+      "credited_exact": 50,
+      "requests": 1352,
+      "matched": 1352,
+      "actions": 2587,
+      "matched_actions": 2587,
+      "contacts": 211,
+      "repeat_checkout_wins": 18,
+      "arms_tested": {
+        "numbers": 74,
+        "shapes": 74,
+        "combined": 74,
+        "isolation": 74,
+        "blank_numeric": 74,
+        "reserve": 74,
+        "copied_cache": 74,
+        "selected": 74,
+        "cache": 14,
+        "trace": 14,
+        "copied_only": 14
+      },
+      "differences": {},
+      "cells": {
+        "AE": {
+          "count": 30,
+          "credited": 20,
+          "valid_through_end": 30,
+          "credited_through_end": 20,
+          "changed": {}
+        },
+        "smoke-single": {
+          "count": 30,
+          "credited": 25,
+          "valid_through_end": 30,
+          "credited_through_end": 25,
+          "changed": {}
+        },
+        "KE6": {
+          "count": 4,
+          "credited": 1,
+          "valid_through_end": 4,
+          "credited_through_end": 1,
+          "changed": {}
+        },
+        "K6": {
+          "count": 4,
+          "credited": 1,
+          "valid_through_end": 4,
+          "credited_through_end": 1,
+          "changed": {}
+        },
+        "smoke-basket": {
+          "count": 6,
+          "credited": 3,
+          "valid_through_end": 6,
+          "credited_through_end": 3,
+          "changed": {}
+        }
+      },
+      "sample_digest": "bf15af07d4782756d0b8cecb1d0c20a883f1109518a8e7a0854d12c2e8218f12",
+      "exceptions_or_previews": [
+        {
+          "cell": "KE6",
+          "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+          "credited": false,
+          "clock": false,
+          "exact": true,
+          "matched": 26,
+          "common_actions": 118,
+          "calls": 26,
+          "actions": 118,
+          "end": {
+            "actions": 118,
+            "cart": {
+              "p-150ab7d1f288": 1,
+              "p-389d3d969e7f": 1,
+              "p-97eb98e713a9": 1,
+              "p-cc114a0802db": 1,
+              "p-eb4d46dfb609": 1,
+              "p-ee497ff6a7cc": 1
+            },
+            "contacts": 3,
+            "orders": 0,
+            "declines": 1,
+            "termination": "declined",
+            "end_reason": "finished"
+          },
+          "contact_count": 3,
+          "repeated_checkout": false,
+          "preview": true,
+          "differences": {}
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,364 @@
+{
+  "frozen": "11dd9b19c0b06ebb5de83baff9fe1bcd2d4bcbc4818a196cdbebe90dd969e221",
+  "requirement": "measurement range: up to +/- 6 V",
+  "selected_size": "small",
+  "cases": 24,
+  "errors": {
+    "existing_proof": {
+      "false_release": [
+        "different variants",
+        "disconnected sizes",
+        "unavailable",
+        "old revision",
+        "other quantity",
+        "unit too small"
+      ],
+      "false_hold": [
+        "unit too large",
+        "explicit words",
+        "range alias"
+      ]
+    },
+    "magnitude_only": {
+      "false_release": [
+        "positive only",
+        "negative only",
+        "unsigned",
+        "asymmetric",
+        "different variants",
+        "disconnected sizes",
+        "unavailable",
+        "old revision",
+        "other quantity",
+        "unit too small"
+      ],
+      "false_hold": [
+        "unit too large",
+        "range alias"
+      ]
+    },
+    "original_release": {
+      "false_release": [
+        "different variants",
+        "disconnected sizes",
+        "unavailable",
+        "old revision",
+        "other quantity",
+        "unrelated size",
+        "unit too small",
+        "missing"
+      ],
+      "false_hold": [
+        "unit too large",
+        "explicit words"
+      ]
+    },
+    "signed_veto_release": {
+      "false_release": [
+        "different variants",
+        "disconnected sizes",
+        "unavailable",
+        "old revision",
+        "other quantity",
+        "unit too small"
+      ],
+      "false_hold": [
+        "unit too large",
+        "explicit words",
+        "range alias"
+      ]
+    }
+  },
+  "revision_values": [
+    "\u00b17 V",
+    "\u00b13 V",
+    "\u00b18 V"
+  ],
+  "revisions": [
+    {
+      "existing_proof": true,
+      "magnitude_only": true,
+      "original_release": true,
+      "signed_veto_release": true
+    },
+    {
+      "existing_proof": false,
+      "magnitude_only": false,
+      "original_release": false,
+      "signed_veto_release": false
+    },
+    {
+      "existing_proof": true,
+      "magnitude_only": true,
+      "original_release": true,
+      "signed_veto_release": true
+    }
+  ],
+  "rows": [
+    {
+      "case": "exact",
+      "facts": {
+        "measurement range": "\u00b16 V"
+      },
+      "expected": true,
+      "existing_proof": true,
+      "magnitude_only": true,
+      "original_release": true,
+      "signed_veto_release": true
+    },
+    {
+      "case": "larger",
+      "facts": {
+        "measurement range": "+/- 8 V"
+      },
+      "expected": true,
+      "existing_proof": true,
+      "magnitude_only": true,
+      "original_release": true,
+      "signed_veto_release": true
+    },
+    {
+      "case": "both ends",
+      "facts": {
+        "measurement range": "-6 V through +6 V"
+      },
+      "expected": true,
+      "existing_proof": true,
+      "magnitude_only": true,
+      "original_release": true,
+      "signed_veto_release": true
+    },
+    {
+      "case": "below",
+      "facts": {
+        "measurement range": "\u00b15.99 V"
+      },
+      "expected": false,
+      "existing_proof": false,
+      "magnitude_only": false,
+      "original_release": false,
+      "signed_veto_release": false
+    },
+    {
+      "case": "positive only",
+      "facts": {
+        "measurement range": "+9 V"
+      },
+      "expected": false,
+      "existing_proof": false,
+      "magnitude_only": true,
+      "original_release": false,
+      "signed_veto_release": false
+    },
+    {
+      "case": "negative only",
+      "facts": {
+        "measurement range": "-9 V"
+      },
+      "expected": false,
+      "existing_proof": false,
+      "magnitude_only": true,
+      "original_release": false,
+      "signed_veto_release": false
+    },
+    {
+      "case": "unsigned",
+      "facts": {
+        "measurement range": "6 V"
+      },
+      "expected": false,
+      "existing_proof": false,
+      "magnitude_only": true,
+      "original_release": false,
+      "signed_veto_release": false
+    },
+    {
+      "case": "asymmetric",
+      "facts": {
+        "measurement range": "-4 to +9 V"
+      },
+      "expected": false,
+      "existing_proof": false,
+      "magnitude_only": true,
+      "original_release": false,
+      "signed_veto_release": false
+    },
+    {
+      "case": "different variants",
+      "facts": {
+        "measurement range": "red: -8 V to 0 V, blue: 0 V to +8 V"
+      },
+      "expected": false,
+      "existing_proof": true,
+      "magnitude_only": true,
+      "original_release": true,
+      "signed_veto_release": true
+    },
+    {
+      "case": "disconnected sizes",
+      "facts": {
+        "measurement range": "small \u00b14 V, large \u00b18 V"
+      },
+      "expected": false,
+      "existing_proof": true,
+      "magnitude_only": true,
+      "original_release": true,
+      "signed_veto_release": true
+    },
+    {
+      "case": "unavailable",
+      "facts": {
+        "measurement range": "\u00b14 V available, \u00b18 V out of stock"
+      },
+      "expected": false,
+      "existing_proof": true,
+      "magnitude_only": true,
+      "original_release": true,
+      "signed_veto_release": true
+    },
+    {
+      "case": "old revision",
+      "facts": {
+        "measurement range": "previous \u00b19 V, now \u00b14 V"
+      },
+      "expected": false,
+      "existing_proof": true,
+      "magnitude_only": true,
+      "original_release": true,
+      "signed_veto_release": true
+    },
+    {
+      "case": "other quantity",
+      "facts": {
+        "measurement range": "input \u00b14 V, frame tolerance \u00b19 mm"
+      },
+      "expected": false,
+      "existing_proof": true,
+      "magnitude_only": true,
+      "original_release": true,
+      "signed_veto_release": true
+    },
+    {
+      "case": "separate fields",
+      "facts": {
+        "measurement range": "\u00b14 V",
+        "frame tolerance": "\u00b19 mm"
+      },
+      "expected": false,
+      "existing_proof": false,
+      "magnitude_only": false,
+      "original_release": false,
+      "signed_veto_release": false
+    },
+    {
+      "case": "unrelated size",
+      "facts": {
+        "frame size": "\u00b18 mm"
+      },
+      "expected": false,
+      "existing_proof": false,
+      "magnitude_only": false,
+      "original_release": true,
+      "signed_veto_release": false
+    },
+    {
+      "case": "unit too small",
+      "facts": {
+        "measurement range": "\u00b18 mV"
+      },
+      "expected": false,
+      "existing_proof": true,
+      "magnitude_only": true,
+      "original_release": true,
+      "signed_veto_release": true
+    },
+    {
+      "case": "equivalent units",
+      "facts": {
+        "measurement range": "\u00b16000 mV"
+      },
+      "expected": true,
+      "existing_proof": true,
+      "magnitude_only": true,
+      "original_release": true,
+      "signed_veto_release": true
+    },
+    {
+      "case": "unit too large",
+      "facts": {
+        "measurement range": "\u00b10.006 kV"
+      },
+      "expected": true,
+      "existing_proof": false,
+      "magnitude_only": false,
+      "original_release": false,
+      "signed_veto_release": false
+    },
+    {
+      "case": "explicit words",
+      "facts": {
+        "measurement range": "from minus 7 V to plus 7 V"
+      },
+      "expected": true,
+      "existing_proof": false,
+      "magnitude_only": true,
+      "original_release": false,
+      "signed_veto_release": false
+    },
+    {
+      "case": "range alias",
+      "facts": {
+        "sensor span": "\u00b18 V"
+      },
+      "expected": true,
+      "existing_proof": false,
+      "magnitude_only": false,
+      "original_release": true,
+      "signed_veto_release": false
+    },
+    {
+      "case": "precision above",
+      "facts": {
+        "measurement range": "\u00b16.0001 V"
+      },
+      "expected": true,
+      "existing_proof": true,
+      "magnitude_only": true,
+      "original_release": true,
+      "signed_veto_release": true
+    },
+    {
+      "case": "precision below",
+      "facts": {
+        "measurement range": "\u00b15.999 V"
+      },
+      "expected": false,
+      "existing_proof": false,
+      "magnitude_only": false,
+      "original_release": false,
+      "signed_veto_release": false
+    },
+    {
+      "case": "decimal comma",
+      "facts": {
+        "measurement range": "\u00b16,5 V"
+      },
+      "expected": true,
+      "existing_proof": true,
+      "magnitude_only": true,
+      "original_release": true,
+      "signed_veto_release": true
+    },
+    {
+      "case": "missing",
+      "facts": {},
+      "expected": false,
+      "existing_proof": false,
+      "magnitude_only": false,
+      "original_release": true,
+      "signed_veto_release": false
+    }
+  ],
+  "recommendation": "Defer the purchase veto. The shared parser pools signs and magnitudes without checking units, variant identity, availability or chronology. Missing evidence can also mean equivalent units or wording.",
+  "boundary": "Synthetic evidence after a real fixture cart edit. No checkout was sent. Availability claims concern individual variants, not a store-level stock refusal. These are control results, not estimates of prevalence."
+}

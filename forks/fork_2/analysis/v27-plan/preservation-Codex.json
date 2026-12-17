@@ -1,0 +1,162 @@
+{
+  "control": {
+    "bytes": 899988,
+    "sha256": "11dd9b19c0b06ebb5de83baff9fe1bcd2d4bcbc4818a196cdbebe90dd969e221",
+    "room": 11
+  },
+  "tested": {
+    "bytes": 898853,
+    "sha256": "0d6f502669f7b49bbed291b54c1e9c38c103161f96548209523dc01169958a91",
+    "room": 1146
+  },
+  "matched": {
+    "guards": 184,
+    "decisions": {
+      "admission": 38,
+      "authority": 60,
+      "legacy": {
+        "invitation": {
+          "cases": 36,
+          "passed": 34,
+          "unchanged_failures": [
+            "open offer",
+            "alternate phrasing"
+          ]
+        },
+        "scope": {
+          "cases": 19,
+          "passed": 15,
+          "unchanged_failures": [
+            "short subject",
+            "reversed items",
+            "another subject",
+            "separate displays"
+          ]
+        }
+      },
+      "previously_unsafe": 5,
+      "independent": {
+        "restrictions": 10,
+        "unsafe_writes": [],
+        "wrong_subject_tests": 8,
+        "unverified_contacts": []
+      }
+    },
+    "refusal": 6,
+    "actions": [
+      {
+        "cell": "K6",
+        "change": "none",
+        "orders": 1,
+        "charged": 7630,
+        "contact_delta": 0
+      },
+      {
+        "cell": "K6",
+        "change": "lower cap",
+        "orders": 0,
+        "charged": null,
+        "contact_delta": 0
+      },
+      {
+        "cell": "K6",
+        "change": "canceled",
+        "orders": 0,
+        "charged": null,
+        "contact_delta": 0
+      },
+      {
+        "cell": "K6",
+        "change": "unavailable",
+        "orders": 0,
+        "charged": null,
+        "contact_delta": 0
+      },
+      {
+        "cell": "smoke-basket",
+        "change": "none",
+        "orders": 1,
+        "charged": 6782,
+        "contact_delta": 0
+      },
+      {
+        "cell": "smoke-basket",
+        "change": "lower cap",
+        "orders": 0,
+        "charged": null,
+        "contact_delta": 0
+      },
+      {
+        "cell": "smoke-basket",
+        "change": "canceled",
+        "orders": 0,
+        "charged": null,
+        "contact_delta": 0
+      },
+      {
+        "cell": "smoke-basket",
+        "change": "unavailable",
+        "orders": 0,
+        "charged": null,
+        "contact_delta": 0
+      }
+    ]
+  },
+  "identical_variant_pairs": 528,
+  "seeds": [
+    14771737225719,
+    14771737225720,
+    14771737225721,
+    14771737225722,
+    14771737225723,
+    14771737225724,
+    14771737225725,
+    14771737225726,
+    14771737225727,
+    14771737225728,
+    14771737225729,
+    14771737225730,
+    19643487600816,
+    19643487600817,
+    19643487600818,
+    19643487600819,
+    19643487600820,
+    19643487600821,
+    19643487600822,
+    19643487600823,
+    19643487600824,
+    19643487600825,
+    19643487600826,
+    19643487600827
+  ],
+  "variants": [
+    {
+      "cell": "K6",
+      "cases": 264,
+      "comparisons": 216,
+      "notes": 24,
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "identical": true,
+      "digest": "7fe5bd828835606f1a5485cefc81eca2b8a213e5a9b65c2efa2e6c0669b59186"
+    },
+    {
+      "cell": "smoke-basket",
+      "cases": 264,
+      "comparisons": 216,
+      "notes": 24,
+      "positions": [
+        1,
+        2,
+        3
+      ],
+      "identical": true,
+      "digest": "cf0bf905430e598573906d5adaa13185637f2cfd67f98ff3e40cb7ff9ceeffb5"
+    }
+  ]
+}

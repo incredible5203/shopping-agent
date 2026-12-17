@@ -10,6 +10,13 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 17, 2026.** The [v27 plan](update-plan-agent-v27-Codex-2026-12-17.md)
+selects shared numeric checks and private copies of the comparison cache and
+trace. The disposable source measures 898,853 bytes. [Offline trials](analysis/v27-plan/README.md)
+preserved all 149 recorded successes across three waves. A fresh cache could
+recommend an example field, and broader approval and matching changes lost
+valid decisions. The working version remains v26.
+
 **December 17, 2026.** [v26](agent_v26.py) is frozen at 899,988 bytes.
 The [development build](build-log-agent-v26-Codex.md) compares listings for
 one missing basket item before an already scheduled decision. A decline on

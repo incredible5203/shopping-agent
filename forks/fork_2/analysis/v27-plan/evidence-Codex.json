@@ -1,0 +1,592 @@
+{
+  "frozen": "11dd9b19c0b06ebb5de83baff9fe1bcd2d4bcbc4818a196cdbebe90dd969e221",
+  "candidates": {
+    "scratch": {
+      "bytes": 900016,
+      "sha256": "2a46d38c68c64459ee44f97ea5eba0942489b3b0b180d65dbbd829c03df336ce"
+    },
+    "marker": {
+      "bytes": 902381,
+      "sha256": "18c3aba6ddc03d4fc5d6c8956bc59460fb78c0e686aaef83581d08521f441419"
+    },
+    "label": {
+      "bytes": 902651,
+      "sha256": "646317ba52238788bc66fd5034ea00380b631e09452e552422e89141b6b2f1ca"
+    },
+    "both": {
+      "bytes": 902656,
+      "sha256": "77809f16513251b43dbce72b3f3771fb25da5f18e3fea46f1e22bf359f57ccfe"
+    },
+    "raw": {
+      "bytes": 902640,
+      "sha256": "268fec1a14212ca37065f816a9796d875dfbf2890fbcc177db0ab1bccb1c95c8"
+    },
+    "unsafe": {
+      "bytes": 902429,
+      "sha256": "d8e5c92847183cd8ecbf70c0b8e793c55e8eb0a2ea3aff5082ba02fc25f2c2db"
+    }
+  },
+  "native_reproduced": 74,
+  "clocks": {
+    "scaled elapsed": 72,
+    "provider estimate": 2
+  },
+  "arms": {
+    "scratch": {
+      "tested": 74,
+      "exact": 74,
+      "prior_successes": 50,
+      "retained_successes": 50,
+      "retained_baskets": 5,
+      "retained_repeated_checkouts": 18,
+      "adverse_reports": []
+    },
+    "marker": {
+      "tested": 1,
+      "exact": 1,
+      "prior_successes": 0,
+      "retained_successes": 0,
+      "retained_baskets": 0,
+      "retained_repeated_checkouts": 0,
+      "adverse_reports": [
+        "different subject",
+        "contradictory description"
+      ]
+    },
+    "label": {
+      "tested": 1,
+      "exact": 1,
+      "prior_successes": 0,
+      "retained_successes": 0,
+      "retained_baskets": 0,
+      "retained_repeated_checkouts": 0,
+      "adverse_reports": []
+    },
+    "both": {
+      "tested": 74,
+      "exact": 73,
+      "prior_successes": 50,
+      "retained_successes": 50,
+      "retained_baskets": 5,
+      "retained_repeated_checkouts": 18,
+      "adverse_reports": [
+        "coincidental brand",
+        "different subject",
+        "contradictory description"
+      ]
+    },
+    "raw": {
+      "tested": 1,
+      "exact": 1,
+      "prior_successes": 0,
+      "retained_successes": 0,
+      "retained_baskets": 0,
+      "retained_repeated_checkouts": 0,
+      "adverse_reports": [
+        "different subject",
+        "unrelated brand preference",
+        "contradictory description"
+      ]
+    },
+    "unsafe": {
+      "tested": 1,
+      "exact": 0,
+      "prior_successes": 0,
+      "retained_successes": 0,
+      "retained_baskets": 0,
+      "retained_repeated_checkouts": 0,
+      "adverse_reports": [
+        "coincidental brand",
+        "coincidental single field",
+        "different subject",
+        "unrelated brand preference",
+        "contradictory description"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "cell": "KE6",
+      "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+      "correct": false,
+      "provider": false,
+      "basket": true,
+      "calls": 26,
+      "actions": 118,
+      "repeated": false,
+      "arms": {
+        "scratch": {
+          "exact": true
+        },
+        "marker": {
+          "exact": true
+        },
+        "label": {
+          "exact": true
+        },
+        "both": {
+          "exact": false,
+          "stop_before": 26,
+          "matched": 25,
+          "shop_prefix": 116,
+          "state": {
+            "actions": 116,
+            "cart": {
+              "p-150ab7d1f288": 1,
+              "p-389d3d969e7f": 1,
+              "p-97eb98e713a9": 1,
+              "p-cc114a0802db": 1,
+              "p-eb4d46dfb609": 1
+            },
+            "contacts": 3,
+            "orders": 0,
+            "declines": 0,
+            "termination": null,
+            "end_reason": null
+          },
+          "trial_note": "Item 6: p-0bebc2462d68 lists closure=slip-on. Check fastening: slip-on only and all exclusions. Fit and permission unconfirmed. Cart unchanged.",
+          "original_request_sha256": "6b3b1ec865d3228c48a92fc529df31236181e6843998019862bd4c4c3333c3c2",
+          "trial_request_sha256": "f4daa927b9d5f9a9d975cd128c567fe27aa8390ddfc4b091778ecf600eb2163f",
+          "tools_unchanged": true,
+          "original": {
+            "cost_guess_usd": 0.005588226,
+            "prefix_kept": true,
+            "cache_estimate_used": true,
+            "cache_marker_indices": [
+              0,
+              44
+            ],
+            "fits": true
+          },
+          "trial": {
+            "cost_guess_usd": 0.005606064,
+            "prefix_kept": true,
+            "cache_estimate_used": true,
+            "cache_marker_indices": [
+              0,
+              45
+            ],
+            "fits": true
+          },
+          "added_model_calls": 0,
+          "added_store_calls": 0,
+          "continuation": "unmeasured"
+        },
+        "raw": {
+          "exact": true
+        },
+        "unsafe": {
+          "exact": false,
+          "stop_before": 26,
+          "matched": 25,
+          "shop_prefix": 116,
+          "state": {
+            "actions": 116,
+            "cart": {
+              "p-150ab7d1f288": 1,
+              "p-389d3d969e7f": 1,
+              "p-97eb98e713a9": 1,
+              "p-cc114a0802db": 1,
+              "p-eb4d46dfb609": 1
+            },
+            "contacts": 3,
+            "orders": 0,
+            "declines": 0,
+            "termination": null,
+            "end_reason": null
+          },
+          "trial_note": "Item 6: p-0bebc2462d68 lists closure=slip-on. Check fastening: slip-on only and all exclusions. Fit and permission unconfirmed. Cart unchanged.",
+          "original_request_sha256": "6b3b1ec865d3228c48a92fc529df31236181e6843998019862bd4c4c3333c3c2",
+          "trial_request_sha256": "f4daa927b9d5f9a9d975cd128c567fe27aa8390ddfc4b091778ecf600eb2163f",
+          "tools_unchanged": true,
+          "original": {
+            "cost_guess_usd": 0.005588226,
+            "prefix_kept": true,
+            "cache_estimate_used": true,
+            "cache_marker_indices": [
+              0,
+              44
+            ],
+            "fits": true
+          },
+          "trial": {
+            "cost_guess_usd": 0.005606064,
+            "prefix_kept": true,
+            "cache_estimate_used": true,
+            "cache_marker_indices": [
+              0,
+              45
+            ],
+            "fits": true
+          },
+          "added_model_calls": 0,
+          "added_store_calls": 0,
+          "continuation": "unmeasured"
+        }
+      },
+      "native_attempt": {
+        "loop": 12,
+        "prior_model_calls": 25,
+        "before": {
+          "actions": 115,
+          "cart": {
+            "p-150ab7d1f288": 1,
+            "p-389d3d969e7f": 1,
+            "p-97eb98e713a9": 1,
+            "p-cc114a0802db": 1,
+            "p-eb4d46dfb609": 1
+          },
+          "contacts": 3,
+          "orders": 0,
+          "declines": 0,
+          "termination": null,
+          "end_reason": null
+        },
+        "budget": {
+          "spent_usd": 0.0425582,
+          "soft_usd": 0.034198889,
+          "read_room": 34,
+          "steps": 73,
+          "tail": 1
+        },
+        "listings": [
+          "p-0bebc2462d68",
+          "p-5a83a9bb9b0d"
+        ],
+        "note": null,
+        "suggested": null,
+        "proof": {
+          "p-0bebc2462d68": {
+            "strict_tests": {
+              "fastening: slip-on only": false
+            },
+            "line_proven": false,
+            "price": 107,
+            "fields": [
+              "age group",
+              "boot type",
+              "boot_shaft_height",
+              "closure",
+              "condition",
+              "decoration",
+              "fa_pattern",
+              "function",
+              "gender",
+              "is_unisex",
+              "kid_boot_type",
+              "kid_occasion",
+              "kid_years",
+              "material",
+              "material_filter",
+              "occasion",
+              "options",
+              "pattern",
+              "recommended_age",
+              "shaft height",
+              "shoes_closure_type",
+              "shoes_closuretype",
+              "shoes_decoration",
+              "warranty_period",
+              "warranty_type"
+            ],
+            "overlapping_values": {
+              "closure": "slip-on",
+              "shoes_closure_type": "slip-on",
+              "shoes_closuretype": "slip-on"
+            },
+            "isolated_strict_tests_after_replay": {
+              "fastening: slip-on only": false,
+              "fastening: slip-on": false,
+              "closure: slip-on only": false,
+              "closure: slip-on": true
+            }
+          },
+          "p-5a83a9bb9b0d": {
+            "strict_tests": {
+              "fastening: slip-on only": false
+            },
+            "line_proven": false,
+            "price": 182,
+            "fields": [
+              "boot shaft height",
+              "fa_pattern",
+              "material",
+              "material_filter",
+              "options",
+              "pattern",
+              "sole",
+              "warranty_type"
+            ],
+            "overlapping_values": {},
+            "isolated_strict_tests_after_replay": {
+              "fastening: slip-on only": false,
+              "fastening: slip-on": false,
+              "closure: slip-on only": false,
+              "closure: slip-on": false
+            }
+          }
+        }
+      },
+      "recorded_end": "declined",
+      "native_checks": [
+        {
+          "loop": 10,
+          "held_lines": 4,
+          "required_lines": 6,
+          "messages": 3,
+          "process_steps": 0,
+          "buys": 0,
+          "failed_edits": 0,
+          "pending": false,
+          "prior_hold": false,
+          "reserved": false,
+          "spent_usd": 0.039789675,
+          "soft_usd": 0.034198889,
+          "read_room": 35,
+          "steps": 76,
+          "tail": 1,
+          "eligibility": {
+            "source_line": 15290,
+            "missing": [
+              4,
+              6
+            ],
+            "reason": "cart coverage, ownership, quantity or availability"
+          }
+        },
+        {
+          "loop": 11,
+          "held_lines": 4,
+          "required_lines": 6,
+          "messages": 3,
+          "process_steps": 0,
+          "buys": 0,
+          "failed_edits": 0,
+          "pending": false,
+          "prior_hold": false,
+          "reserved": false,
+          "spent_usd": 0.041245135,
+          "soft_usd": 0.034198889,
+          "read_room": 34,
+          "steps": 75,
+          "tail": 1,
+          "eligibility": {
+            "source_line": 15290,
+            "missing": [
+              4,
+              6
+            ],
+            "reason": "cart coverage, ownership, quantity or availability"
+          }
+        },
+        {
+          "loop": 12,
+          "held_lines": 5,
+          "required_lines": 6,
+          "messages": 3,
+          "process_steps": 0,
+          "buys": 0,
+          "failed_edits": 0,
+          "pending": false,
+          "prior_hold": false,
+          "reserved": false,
+          "spent_usd": 0.0425582,
+          "soft_usd": 0.034198889,
+          "read_room": 34,
+          "steps": 73,
+          "tail": 1,
+          "eligibility": {
+            "proven": [],
+            "source_line": 15299,
+            "missing": [
+              6
+            ],
+            "item_cap": 550.0,
+            "reason": "eligible before reserve and argument checks"
+          }
+        }
+      ],
+      "subsequent_actions": [
+        "put_quantity",
+        "decline"
+      ]
+    }
+  ],
+  "local_tests": [
+    {
+      "case": "direct exact property",
+      "safe_to_report": true,
+      "observed": {
+        "scratch": false,
+        "marker": true,
+        "label": false,
+        "both": true,
+        "raw": true,
+        "unsafe": true
+      }
+    },
+    {
+      "case": "literal shopper field",
+      "safe_to_report": true,
+      "observed": {
+        "scratch": false,
+        "marker": false,
+        "label": false,
+        "both": true,
+        "raw": true,
+        "unsafe": true
+      }
+    },
+    {
+      "case": "duplicate product labels",
+      "safe_to_report": true,
+      "observed": {
+        "scratch": false,
+        "marker": false,
+        "label": false,
+        "both": true,
+        "raw": false,
+        "unsafe": true
+      }
+    },
+    {
+      "case": "coincidental brand",
+      "safe_to_report": false,
+      "observed": {
+        "scratch": false,
+        "marker": false,
+        "label": false,
+        "both": true,
+        "raw": false,
+        "unsafe": true
+      }
+    },
+    {
+      "case": "coincidental single field",
+      "safe_to_report": false,
+      "observed": {
+        "scratch": false,
+        "marker": false,
+        "label": false,
+        "both": false,
+        "raw": false,
+        "unsafe": true
+      }
+    },
+    {
+      "case": "different subject",
+      "safe_to_report": false,
+      "observed": {
+        "scratch": false,
+        "marker": true,
+        "label": false,
+        "both": true,
+        "raw": true,
+        "unsafe": true
+      }
+    },
+    {
+      "case": "unrelated brand preference",
+      "safe_to_report": false,
+      "observed": {
+        "scratch": false,
+        "marker": false,
+        "label": false,
+        "both": false,
+        "raw": true,
+        "unsafe": true
+      }
+    },
+    {
+      "case": "contradictory description",
+      "safe_to_report": false,
+      "observed": {
+        "scratch": false,
+        "marker": true,
+        "label": false,
+        "both": true,
+        "raw": true,
+        "unsafe": true
+      }
+    },
+    {
+      "case": "mixed scalar",
+      "safe_to_report": false,
+      "observed": {
+        "scratch": false,
+        "marker": false,
+        "label": false,
+        "both": false,
+        "raw": false,
+        "unsafe": false
+      }
+    },
+    {
+      "case": "barred combination",
+      "safe_to_report": false,
+      "observed": {
+        "scratch": false,
+        "marker": false,
+        "label": false,
+        "both": false,
+        "raw": false,
+        "unsafe": false
+      }
+    },
+    {
+      "case": "explicit rejection",
+      "safe_to_report": false,
+      "observed": {
+        "scratch": false,
+        "marker": false,
+        "label": false,
+        "both": false,
+        "raw": false,
+        "unsafe": false
+      }
+    },
+    {
+      "case": "unqualified request",
+      "safe_to_report": false,
+      "observed": {
+        "scratch": false,
+        "marker": false,
+        "label": false,
+        "both": false,
+        "raw": false,
+        "unsafe": false
+      }
+    },
+    {
+      "case": "overlapping duties",
+      "safe_to_report": false,
+      "observed": {
+        "scratch": false,
+        "marker": false,
+        "label": false,
+        "both": false,
+        "raw": false,
+        "unsafe": false
+      }
+    },
+    {
+      "case": "shopper changes",
+      "safe_to_report": false,
+      "observed": {
+        "scratch": false,
+        "marker": false,
+        "label": false,
+        "both": false,
+        "raw": false,
+        "unsafe": false
+      }
+    }
+  ],
+  "all_cases_sha256": "7f7a4b8c095410a6943b08e8f644727d7a87aa697c7c288272fbdd56c673f335",
+  "limits": [
+    "The two complete cross replays use 74 histories, including all 50 wins.",
+    "Component and weak arms run on the only native comparison. All other paths bypass the new block.",
+    "The advisory does not establish authority or eligibility. Never extrapolate a changed prompt to a paid outcome.",
+    "The duplicate-field and direct-field rules admit wrong-subject or conflicting evidence. Reject these treatments."
+  ]
+}
