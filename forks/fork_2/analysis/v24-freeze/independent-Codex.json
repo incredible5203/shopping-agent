@@ -1,0 +1,475 @@
+{
+  "control": "cb4b60fca53bc26ae2543d6bebd5edfa5d51a2fe82db4fe567af2eddc094b926",
+  "frozen": "21f30e2bfe00ee56b644112d3dd88d03ec3267c2adc7ec1bf97122f6436fcd51",
+  "scope_independent": {
+    "cases": 90,
+    "totals": {
+      "aggregate": {
+        "buy": 10,
+        "block": 8
+      },
+      "split": {
+        "buy": 10,
+        "block": 8
+      },
+      "locality": {
+        "buy": 20
+      },
+      "overlap": {
+        "buy": 8,
+        "block": 8
+      },
+      "limits": {
+        "block": 18
+      }
+    },
+    "failures": [],
+    "lost": [],
+    "new_wrong": [],
+    "changed_cases": 26
+  },
+  "language_scope": {
+    "cases": 68,
+    "totals": {
+      "keep": {
+        "buy": 28
+      },
+      "veto": {
+        "block": 24
+      },
+      "count": {
+        "block": 2,
+        "miss": 8,
+        "buy": 6
+      }
+    },
+    "failures": [
+      "count/exact two valid/direct",
+      "count/exact two valid/forced",
+      "count/two from one twice/direct",
+      "count/two from one twice/forced",
+      "count/same plus one/direct",
+      "count/same plus one/forced",
+      "count/same and another/direct",
+      "count/same and another/forced"
+    ],
+    "reference_totals": {
+      "keep": {
+        "buy": 28
+      },
+      "veto": {
+        "block": 24
+      },
+      "count": {
+        "block": 2,
+        "miss": 8,
+        "buy": 6
+      }
+    },
+    "lost": [],
+    "new_wrong": [],
+    "gained": [],
+    "changed_cases": 0
+  },
+  "scope_matrix": {
+    "control": {
+      "aggregate": {
+        "counts": {
+          "wrong": 40,
+          "miss": 88,
+          "order": 40,
+          "block": 72
+        },
+        "vetoes": {
+          "stock": 128,
+          "over_cap": 128,
+          "approval": 128
+        }
+      },
+      "split": {
+        "counts": {
+          "block": 72,
+          "order": 104,
+          "wrong": 40,
+          "miss": 24
+        },
+        "vetoes": {
+          "stock": 128,
+          "over_cap": 128,
+          "approval": 128
+        }
+      }
+    },
+    "frozen": {
+      "aggregate": {
+        "counts": {
+          "block": 112,
+          "order": 128
+        },
+        "vetoes": {
+          "stock": 128,
+          "over_cap": 128,
+          "approval": 128
+        }
+      },
+      "split": {
+        "counts": {
+          "block": 112,
+          "order": 128
+        },
+        "vetoes": {
+          "stock": 128,
+          "over_cap": 128,
+          "approval": 128
+        }
+      }
+    }
+  },
+  "brief_paths": {
+    "control": {
+      "full": {
+        "cases": 64,
+        "passed": 16,
+        "wrong": 44,
+        "declined": 12,
+        "model": 0,
+        "failed": [
+          "('aggregate', 'distinct', True, True, 'standard')",
+          "('aggregate', 'distinct', True, True, 'singles')",
+          "('aggregate', 'distinct', True, True, 'wrong first')",
+          "('aggregate', 'distinct', True, True, 'over cap')",
+          "('aggregate', 'distinct', True, False, 'standard')",
+          "('aggregate', 'distinct', True, False, 'singles')",
+          "('aggregate', 'distinct', True, False, 'wrong first')",
+          "('aggregate', 'distinct', True, False, 'over cap')",
+          "('aggregate', 'distinct', False, True, 'standard')",
+          "('aggregate', 'distinct', False, True, 'singles')",
+          "('aggregate', 'distinct', False, True, 'wrong first')",
+          "('aggregate', 'distinct', False, True, 'over cap')",
+          "('aggregate', 'distinct', False, False, 'standard')",
+          "('aggregate', 'distinct', False, False, 'singles')",
+          "('aggregate', 'distinct', False, False, 'wrong first')",
+          "('aggregate', 'distinct', False, False, 'over cap')",
+          "('split', 'same', True, True, 'standard')",
+          "('split', 'same', True, True, 'singles')",
+          "('split', 'same', True, True, 'wrong first')",
+          "('split', 'same', True, True, 'over cap')",
+          "('split', 'same', True, False, 'standard')",
+          "('split', 'same', True, False, 'singles')",
+          "('split', 'same', True, False, 'wrong first')",
+          "('split', 'same', True, False, 'over cap')",
+          "('split', 'same', False, True, 'standard')",
+          "('split', 'same', False, True, 'singles')",
+          "('split', 'same', False, True, 'wrong first')",
+          "('split', 'same', False, True, 'over cap')",
+          "('split', 'same', False, False, 'standard')",
+          "('split', 'same', False, False, 'singles')",
+          "('split', 'same', False, False, 'wrong first')",
+          "('split', 'same', False, False, 'over cap')",
+          "('split', 'distinct', True, True, 'standard')",
+          "('split', 'distinct', True, True, 'singles')",
+          "('split', 'distinct', True, True, 'wrong first')",
+          "('split', 'distinct', True, True, 'over cap')",
+          "('split', 'distinct', True, False, 'standard')",
+          "('split', 'distinct', True, False, 'singles')",
+          "('split', 'distinct', True, False, 'wrong first')",
+          "('split', 'distinct', True, False, 'over cap')",
+          "('split', 'distinct', False, True, 'standard')",
+          "('split', 'distinct', False, True, 'singles')",
+          "('split', 'distinct', False, True, 'wrong first')",
+          "('split', 'distinct', False, True, 'over cap')",
+          "('split', 'distinct', False, False, 'standard')",
+          "('split', 'distinct', False, False, 'singles')",
+          "('split', 'distinct', False, False, 'wrong first')",
+          "('split', 'distinct', False, False, 'over cap')"
+        ]
+      },
+      "sparse": {
+        "cases": 32,
+        "passed": 12,
+        "wrong": 0,
+        "declined": 32,
+        "model": 0,
+        "failed": [
+          "('aggregate', 'same', True, True, 'standard')",
+          "('aggregate', 'same', True, True, 'wrong first')",
+          "('aggregate', 'same', True, False, 'standard')",
+          "('aggregate', 'same', True, False, 'wrong first')",
+          "('aggregate', 'distinct', True, True, 'standard')",
+          "('aggregate', 'distinct', True, True, 'singles')",
+          "('aggregate', 'distinct', True, True, 'wrong first')",
+          "('aggregate', 'distinct', True, False, 'standard')",
+          "('aggregate', 'distinct', True, False, 'singles')",
+          "('aggregate', 'distinct', True, False, 'wrong first')",
+          "('split', 'same', True, True, 'standard')",
+          "('split', 'same', True, True, 'wrong first')",
+          "('split', 'same', True, False, 'standard')",
+          "('split', 'same', True, False, 'wrong first')",
+          "('split', 'distinct', True, True, 'standard')",
+          "('split', 'distinct', True, True, 'singles')",
+          "('split', 'distinct', True, True, 'wrong first')",
+          "('split', 'distinct', True, False, 'standard')",
+          "('split', 'distinct', True, False, 'singles')",
+          "('split', 'distinct', True, False, 'wrong first')"
+        ]
+      }
+    },
+    "frozen": {
+      "full": {
+        "cases": 64,
+        "passed": 64,
+        "wrong": 0,
+        "declined": 24,
+        "model": 0,
+        "failed": []
+      },
+      "sparse": {
+        "cases": 32,
+        "passed": 12,
+        "wrong": 0,
+        "declined": 32,
+        "model": 0,
+        "failed": [
+          "('aggregate', 'same', True, True, 'standard')",
+          "('aggregate', 'same', True, True, 'wrong first')",
+          "('aggregate', 'same', True, False, 'standard')",
+          "('aggregate', 'same', True, False, 'wrong first')",
+          "('aggregate', 'distinct', True, True, 'standard')",
+          "('aggregate', 'distinct', True, True, 'singles')",
+          "('aggregate', 'distinct', True, True, 'wrong first')",
+          "('aggregate', 'distinct', True, False, 'standard')",
+          "('aggregate', 'distinct', True, False, 'singles')",
+          "('aggregate', 'distinct', True, False, 'wrong first')",
+          "('split', 'same', True, True, 'standard')",
+          "('split', 'same', True, True, 'wrong first')",
+          "('split', 'same', True, False, 'standard')",
+          "('split', 'same', True, False, 'wrong first')",
+          "('split', 'distinct', True, True, 'standard')",
+          "('split', 'distinct', True, True, 'singles')",
+          "('split', 'distinct', True, True, 'wrong first')",
+          "('split', 'distinct', True, False, 'standard')",
+          "('split', 'distinct', True, False, 'singles')",
+          "('split', 'distinct', True, False, 'wrong first')"
+        ]
+      }
+    }
+  },
+  "order_matrix": {
+    "control": {
+      "cases": 32,
+      "passed": 12,
+      "failures": [
+        {
+          "rule": "same",
+          "first": true,
+          "raw": true,
+          "reverse": true,
+          "split": true,
+          "correct": false
+        },
+        {
+          "rule": "same",
+          "first": true,
+          "raw": true,
+          "reverse": true,
+          "split": false,
+          "correct": false
+        },
+        {
+          "rule": "same",
+          "first": true,
+          "raw": true,
+          "reverse": false,
+          "split": true,
+          "correct": false
+        },
+        {
+          "rule": "same",
+          "first": true,
+          "raw": true,
+          "reverse": false,
+          "split": false,
+          "correct": false
+        },
+        {
+          "rule": "same",
+          "first": true,
+          "raw": false,
+          "reverse": true,
+          "split": true,
+          "correct": false
+        },
+        {
+          "rule": "same",
+          "first": true,
+          "raw": false,
+          "reverse": true,
+          "split": false,
+          "correct": false
+        },
+        {
+          "rule": "same",
+          "first": true,
+          "raw": false,
+          "reverse": false,
+          "split": true,
+          "correct": false
+        },
+        {
+          "rule": "same",
+          "first": true,
+          "raw": false,
+          "reverse": false,
+          "split": false,
+          "correct": false
+        },
+        {
+          "rule": "same",
+          "first": false,
+          "raw": true,
+          "reverse": true,
+          "split": true,
+          "correct": false
+        },
+        {
+          "rule": "same",
+          "first": false,
+          "raw": true,
+          "reverse": true,
+          "split": false,
+          "correct": false
+        },
+        {
+          "rule": "same",
+          "first": false,
+          "raw": true,
+          "reverse": false,
+          "split": true,
+          "correct": false
+        },
+        {
+          "rule": "same",
+          "first": false,
+          "raw": true,
+          "reverse": false,
+          "split": false,
+          "correct": false
+        },
+        {
+          "rule": "same",
+          "first": false,
+          "raw": false,
+          "reverse": true,
+          "split": true,
+          "correct": false
+        },
+        {
+          "rule": "same",
+          "first": false,
+          "raw": false,
+          "reverse": true,
+          "split": false,
+          "correct": false
+        },
+        {
+          "rule": "same",
+          "first": false,
+          "raw": false,
+          "reverse": false,
+          "split": true,
+          "correct": false
+        },
+        {
+          "rule": "same",
+          "first": false,
+          "raw": false,
+          "reverse": false,
+          "split": false,
+          "correct": false
+        },
+        {
+          "rule": "different",
+          "first": true,
+          "raw": true,
+          "reverse": true,
+          "split": true,
+          "correct": false
+        },
+        {
+          "rule": "different",
+          "first": true,
+          "raw": true,
+          "reverse": false,
+          "split": true,
+          "correct": false
+        },
+        {
+          "rule": "different",
+          "first": false,
+          "raw": true,
+          "reverse": true,
+          "split": true,
+          "correct": false
+        },
+        {
+          "rule": "different",
+          "first": false,
+          "raw": true,
+          "reverse": false,
+          "split": true,
+          "correct": false
+        }
+      ]
+    },
+    "frozen": {
+      "cases": 32,
+      "passed": 32,
+      "failures": []
+    }
+  },
+  "final_owners": {
+    "control": {
+      "cases": 24,
+      "failures": [
+        "overlap with extra eligible ID/1/1",
+        "overlap with unspecified extra/1/1",
+        "unassignable third demand/0/0",
+        "unassignable third demand/0/1",
+        "unassignable third demand/1/0",
+        "mandatory reference/0/0",
+        "mandatory reference/0/1",
+        "mandatory reference/1/0",
+        "affordable alternative/1/1"
+      ]
+    },
+    "frozen": {
+      "cases": 24,
+      "failures": []
+    }
+  },
+  "approval": {
+    "actual": {
+      "cases": 54,
+      "passed": 54,
+      "failures": []
+    },
+    "experiment": {
+      "cases": 54,
+      "passed": 47,
+      "failures": [
+        "new budget reply",
+        "reprice/approved increase/3",
+        "reprice/approved increase/4",
+        "reprice/approved increase/5",
+        "reprice/approved increase/6",
+        "reprice/approved increase/8",
+        "reprice/approved increase/12"
+      ]
+    }
+  },
+  "held_cart": {
+    "source": "21f30e2bfe00ee56b644112d3dd88d03ec3267c2adc7ec1bf97122f6436fcd51",
+    "passed": 781,
+    "one_call_per_position": true
+  }
+}

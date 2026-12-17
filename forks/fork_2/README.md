@@ -10,9 +10,15 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 17, 2026.** The [v24 follow-up plan](update-plan-agent-v24-followup-Codex-2026-12-17.md)
+prioritizes listing identity and quantity checks for mixed orders. The
+[offline comparisons](analysis/v24-plan/README.md) also cover checkout recovery,
+total notices, product evidence, customer questions and source size. The
+[independent checks](analysis/v24-freeze/README.md) compare the updated source
+with the development build at `2c76c52818`.
+
 **December 16, 2026.** The [v24 development build](build-log-agent-v24-Codex.md)
-is in [`agent.py`](agent.py) and [`dist/agent.py`](dist/agent.py). Both files
-are 899,289 bytes. The [offline checks](analysis/v24-build/) cover cart
+at `2c76c52818` was 899,289 bytes. The [offline checks](analysis/v24-build/) cover cart
 recovery, changed terms, quantity allocation and customer choices.
 The [v23 review](analysis/v23-review/review-Codex.md) and
 [follow-up plan](update-plan-agent-v23-followup-Codex-2026-12-16.md)

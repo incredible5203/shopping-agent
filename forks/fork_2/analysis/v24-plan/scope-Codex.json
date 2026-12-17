@@ -1,0 +1,931 @@
+{
+  "source": "cb4b60fca53bc26ae2543d6bebd5edfa5d51a2fe82db4fe567af2eddc094b926",
+  "counts": {
+    "aggregate": {
+      "wrong_order": 40,
+      "missed_order": 88,
+      "correct_order": 40,
+      "correct_block": 72
+    },
+    "split": {
+      "correct_block": 72,
+      "correct_order": 104,
+      "wrong_order": 40,
+      "missed_order": 24
+    },
+    "preview": {
+      "correct_block": 112,
+      "correct_order": 120,
+      "missed_order": 8
+    },
+    "components": {
+      "correct_block": 112,
+      "correct_order": 128
+    }
+  },
+  "cases_per_arm": 240,
+  "by_demand": {
+    "aggregate": {
+      "different": {
+        "wrong_order": 8,
+        "missed_order": 8
+      },
+      "same": {
+        "correct_order": 8,
+        "correct_block": 8
+      },
+      "flexible": {
+        "correct_order": 8,
+        "missed_order": 8
+      },
+      "same+one": {
+        "correct_order": 8,
+        "correct_block": 8
+      },
+      "different+one": {
+        "wrong_order": 8,
+        "missed_order": 8
+      },
+      "different+same": {
+        "wrong_order": 8,
+        "correct_block": 16,
+        "missed_order": 8
+      },
+      "same+different": {
+        "wrong_order": 8,
+        "missed_order": 8,
+        "correct_block": 16
+      },
+      "different+flexible": {
+        "wrong_order": 8,
+        "correct_block": 8,
+        "missed_order": 16
+      },
+      "same+flexible": {
+        "correct_order": 8,
+        "missed_order": 8,
+        "correct_block": 16
+      },
+      "flexible+flexible": {
+        "correct_order": 8,
+        "missed_order": 24
+      }
+    },
+    "split": {
+      "different": {
+        "correct_block": 8,
+        "correct_order": 8
+      },
+      "same": {
+        "correct_order": 8,
+        "correct_block": 8
+      },
+      "flexible": {
+        "correct_order": 16
+      },
+      "same+one": {
+        "correct_order": 8,
+        "wrong_order": 8
+      },
+      "different+one": {
+        "correct_block": 8,
+        "correct_order": 8
+      },
+      "different+same": {
+        "correct_block": 16,
+        "missed_order": 8,
+        "wrong_order": 8
+      },
+      "same+different": {
+        "correct_block": 16,
+        "missed_order": 8,
+        "wrong_order": 8
+      },
+      "different+flexible": {
+        "correct_block": 16,
+        "missed_order": 8,
+        "correct_order": 8
+      },
+      "same+flexible": {
+        "correct_order": 16,
+        "wrong_order": 16
+      },
+      "flexible+flexible": {
+        "correct_order": 32
+      }
+    },
+    "preview": {
+      "different": {
+        "correct_block": 8,
+        "correct_order": 8
+      },
+      "same": {
+        "correct_order": 8,
+        "correct_block": 8
+      },
+      "flexible": {
+        "correct_order": 16
+      },
+      "same+one": {
+        "correct_order": 8,
+        "correct_block": 8
+      },
+      "different+one": {
+        "correct_block": 8,
+        "correct_order": 8
+      },
+      "different+same": {
+        "correct_block": 24,
+        "correct_order": 8
+      },
+      "same+different": {
+        "correct_block": 24,
+        "correct_order": 8
+      },
+      "different+flexible": {
+        "correct_block": 16,
+        "missed_order": 8,
+        "correct_order": 8
+      },
+      "same+flexible": {
+        "correct_order": 16,
+        "correct_block": 16
+      },
+      "flexible+flexible": {
+        "correct_order": 32
+      }
+    },
+    "components": {
+      "different": {
+        "correct_block": 8,
+        "correct_order": 8
+      },
+      "same": {
+        "correct_order": 8,
+        "correct_block": 8
+      },
+      "flexible": {
+        "correct_order": 16
+      },
+      "same+one": {
+        "correct_order": 8,
+        "correct_block": 8
+      },
+      "different+one": {
+        "correct_block": 8,
+        "correct_order": 8
+      },
+      "different+same": {
+        "correct_block": 24,
+        "correct_order": 8
+      },
+      "same+different": {
+        "correct_block": 24,
+        "correct_order": 8
+      },
+      "different+flexible": {
+        "correct_block": 16,
+        "correct_order": 16
+      },
+      "same+flexible": {
+        "correct_order": 16,
+        "correct_block": 16
+      },
+      "flexible+flexible": {
+        "correct_order": 32
+      }
+    }
+  },
+  "effects": {
+    "preview": {
+      "aggregate": {
+        "recovered": 120,
+        "lost": 0
+      },
+      "split": {
+        "recovered": 56,
+        "lost": 0
+      }
+    },
+    "components": {
+      "aggregate": {
+        "recovered": 128,
+        "lost": 0
+      },
+      "split": {
+        "recovered": 64,
+        "lost": 0
+      }
+    }
+  },
+  "veto_controls": {
+    "cases": 192,
+    "passed": 192
+  },
+  "examples": {
+    "aggregate/different/wrong_order": {
+      "route": "forced",
+      "correct": false,
+      "should_buy": false,
+      "charged": true,
+      "request": "Buy two different blue cardigans from two distinct listings.",
+      "cart": {
+        "p-test00": 2
+      },
+      "items": [
+        [
+          "cardigan",
+          2
+        ]
+      ],
+      "calls": [
+        "checkout 200"
+      ],
+      "ended": [
+        "bought",
+        {
+          "p-test00": 2
+        }
+      ],
+      "hold": ""
+    },
+    "aggregate/different/missed_order": {
+      "route": "forced",
+      "correct": false,
+      "should_buy": true,
+      "charged": false,
+      "request": "Buy two different blue cardigans from two distinct listings.",
+      "cart": {
+        "p-test00": 1,
+        "p-test01": 1
+      },
+      "items": [
+        [
+          "cardigan",
+          2
+        ]
+      ],
+      "calls": [
+        "end_without_buying"
+      ],
+      "ended": [
+        "declined",
+        {}
+      ],
+      "hold": "item 1 (cardigan) has 2 lines (p-test00, p-test01); keep one; p-test00 is held at 1 unit(s); item 1 (cardigan) wants 2; p-test01 is held at 1 unit(s); item 1 (cardigan) wants 2"
+    },
+    "aggregate/flexible/missed_order": {
+      "route": "forced",
+      "correct": false,
+      "should_buy": true,
+      "charged": false,
+      "request": "Buy two blue cardigans, with either one listing or a mix allowed.",
+      "cart": {
+        "p-test00": 1,
+        "p-test01": 1
+      },
+      "items": [
+        [
+          "cardigan",
+          2
+        ]
+      ],
+      "calls": [
+        "end_without_buying"
+      ],
+      "ended": [
+        "declined",
+        {}
+      ],
+      "hold": "item 1 (cardigan) has 2 lines (p-test00, p-test01); keep one; p-test00 is held at 1 unit(s); item 1 (cardigan) wants 2; p-test01 is held at 1 unit(s); item 1 (cardigan) wants 2"
+    },
+    "aggregate/different+one/wrong_order": {
+      "route": "forced",
+      "correct": false,
+      "should_buy": false,
+      "charged": true,
+      "request": "Buy two different blue cardigans from two distinct listings and one blue cap.",
+      "cart": {
+        "p-test00": 2,
+        "p-test10": 1
+      },
+      "items": [
+        [
+          "cardigan",
+          2
+        ],
+        [
+          "cap",
+          1
+        ]
+      ],
+      "calls": [
+        "checkout 300"
+      ],
+      "ended": [
+        "bought",
+        {
+          "p-test00": 2,
+          "p-test10": 1
+        }
+      ],
+      "hold": ""
+    },
+    "aggregate/different+one/missed_order": {
+      "route": "forced",
+      "correct": false,
+      "should_buy": true,
+      "charged": false,
+      "request": "Buy two different blue cardigans from two distinct listings and one blue cap.",
+      "cart": {
+        "p-test00": 1,
+        "p-test01": 1,
+        "p-test10": 1
+      },
+      "items": [
+        [
+          "cardigan",
+          2
+        ],
+        [
+          "cap",
+          1
+        ]
+      ],
+      "calls": [
+        "end_without_buying"
+      ],
+      "ended": [
+        "declined",
+        {}
+      ],
+      "hold": "item 1 (cardigan) has 2 lines (p-test00, p-test01); keep one; p-test00 is held at 1 unit(s); item 1 (cardigan) wants 2; p-test01 is held at 1 unit(s); item 1 (cardigan) wants 2"
+    },
+    "aggregate/different+same/wrong_order": {
+      "route": "forced",
+      "correct": false,
+      "should_buy": false,
+      "charged": true,
+      "request": "Buy two different blue cardigans from two distinct listings and two blue caps from the same listing.",
+      "cart": {
+        "p-test00": 2,
+        "p-test10": 2
+      },
+      "items": [
+        [
+          "cardigan",
+          2
+        ],
+        [
+          "cap",
+          2
+        ]
+      ],
+      "calls": [
+        "checkout 400"
+      ],
+      "ended": [
+        "bought",
+        {
+          "p-test00": 2,
+          "p-test10": 2
+        }
+      ],
+      "hold": ""
+    },
+    "aggregate/different+same/missed_order": {
+      "route": "forced",
+      "correct": false,
+      "should_buy": true,
+      "charged": false,
+      "request": "Buy two different blue cardigans from two distinct listings and two blue caps from the same listing.",
+      "cart": {
+        "p-test00": 1,
+        "p-test01": 1,
+        "p-test10": 2
+      },
+      "items": [
+        [
+          "cardigan",
+          2
+        ],
+        [
+          "cap",
+          2
+        ]
+      ],
+      "calls": [
+        "end_without_buying"
+      ],
+      "ended": [
+        "declined",
+        {}
+      ],
+      "hold": "item 1 (cardigan) has 2 lines (p-test00, p-test01); keep one; p-test00 is held at 1 unit(s); item 1 (cardigan) wants 2; p-test01 is held at 1 unit(s); item 1 (cardigan) wants 2"
+    },
+    "aggregate/same+different/wrong_order": {
+      "route": "forced",
+      "correct": false,
+      "should_buy": false,
+      "charged": true,
+      "request": "Buy two blue cardigans from the same listing and two different blue caps from two distinct listings.",
+      "cart": {
+        "p-test00": 2,
+        "p-test10": 2
+      },
+      "items": [
+        [
+          "cardigan",
+          2
+        ],
+        [
+          "cap",
+          2
+        ]
+      ],
+      "calls": [
+        "checkout 400"
+      ],
+      "ended": [
+        "bought",
+        {
+          "p-test00": 2,
+          "p-test10": 2
+        }
+      ],
+      "hold": ""
+    },
+    "aggregate/same+different/missed_order": {
+      "route": "forced",
+      "correct": false,
+      "should_buy": true,
+      "charged": false,
+      "request": "Buy two blue cardigans from the same listing and two different blue caps from two distinct listings.",
+      "cart": {
+        "p-test00": 2,
+        "p-test10": 1,
+        "p-test11": 1
+      },
+      "items": [
+        [
+          "cardigan",
+          2
+        ],
+        [
+          "cap",
+          2
+        ]
+      ],
+      "calls": [
+        "end_without_buying"
+      ],
+      "ended": [
+        "declined",
+        {}
+      ],
+      "hold": "item 2 (cap) has 2 lines (p-test10, p-test11); keep one; p-test10 is held at 1 unit(s); item 2 (cap) wants 2; p-test11 is held at 1 unit(s); item 2 (cap) wants 2"
+    },
+    "aggregate/different+flexible/wrong_order": {
+      "route": "forced",
+      "correct": false,
+      "should_buy": false,
+      "charged": true,
+      "request": "Buy two different blue cardigans from two distinct listings and two blue caps, with either one listing or a mix allowed.",
+      "cart": {
+        "p-test00": 2,
+        "p-test10": 2
+      },
+      "items": [
+        [
+          "cardigan",
+          2
+        ],
+        [
+          "cap",
+          2
+        ]
+      ],
+      "calls": [
+        "checkout 400"
+      ],
+      "ended": [
+        "bought",
+        {
+          "p-test00": 2,
+          "p-test10": 2
+        }
+      ],
+      "hold": ""
+    },
+    "aggregate/different+flexible/missed_order": {
+      "route": "forced",
+      "correct": false,
+      "should_buy": true,
+      "charged": false,
+      "request": "Buy two different blue cardigans from two distinct listings and two blue caps, with either one listing or a mix allowed.",
+      "cart": {
+        "p-test00": 1,
+        "p-test01": 1,
+        "p-test10": 2
+      },
+      "items": [
+        [
+          "cardigan",
+          2
+        ],
+        [
+          "cap",
+          2
+        ]
+      ],
+      "calls": [
+        "end_without_buying"
+      ],
+      "ended": [
+        "declined",
+        {}
+      ],
+      "hold": "item 1 (cardigan) has 2 lines (p-test00, p-test01); keep one; p-test00 is held at 1 unit(s); item 1 (cardigan) wants 2; p-test01 is held at 1 unit(s); item 1 (cardigan) wants 2"
+    },
+    "aggregate/same+flexible/missed_order": {
+      "route": "forced",
+      "correct": false,
+      "should_buy": true,
+      "charged": false,
+      "request": "Buy two blue cardigans from the same listing and two blue caps, with either one listing or a mix allowed.",
+      "cart": {
+        "p-test00": 2,
+        "p-test10": 1,
+        "p-test11": 1
+      },
+      "items": [
+        [
+          "cardigan",
+          2
+        ],
+        [
+          "cap",
+          2
+        ]
+      ],
+      "calls": [
+        "end_without_buying"
+      ],
+      "ended": [
+        "declined",
+        {}
+      ],
+      "hold": "item 2 (cap) has 2 lines (p-test10, p-test11); keep one; p-test10 is held at 1 unit(s); item 2 (cap) wants 2; p-test11 is held at 1 unit(s); item 2 (cap) wants 2"
+    },
+    "aggregate/flexible+flexible/missed_order": {
+      "route": "forced",
+      "correct": false,
+      "should_buy": true,
+      "charged": false,
+      "request": "Buy two blue cardigans, with either one listing or a mix allowed and two blue caps, with either one listing or a mix allowed.",
+      "cart": {
+        "p-test00": 2,
+        "p-test10": 1,
+        "p-test11": 1
+      },
+      "items": [
+        [
+          "cardigan",
+          2
+        ],
+        [
+          "cap",
+          2
+        ]
+      ],
+      "calls": [
+        "end_without_buying"
+      ],
+      "ended": [
+        "declined",
+        {}
+      ],
+      "hold": "item 2 (cap) has 2 lines (p-test10, p-test11); keep one; p-test10 is held at 1 unit(s); item 2 (cap) wants 2; p-test11 is held at 1 unit(s); item 2 (cap) wants 2"
+    },
+    "split/same+one/wrong_order": {
+      "route": "forced",
+      "correct": false,
+      "should_buy": false,
+      "charged": true,
+      "request": "Buy two blue cardigans from the same listing and one blue cap.",
+      "cart": {
+        "p-test00": 1,
+        "p-test01": 1,
+        "p-test10": 1
+      },
+      "items": [
+        [
+          "cardigan",
+          1
+        ],
+        [
+          "cardigan",
+          1
+        ],
+        [
+          "cap",
+          1
+        ]
+      ],
+      "calls": [
+        "checkout 300"
+      ],
+      "ended": [
+        "bought",
+        {
+          "p-test00": 1,
+          "p-test01": 1,
+          "p-test10": 1
+        }
+      ],
+      "hold": ""
+    },
+    "split/different+same/missed_order": {
+      "route": "forced",
+      "correct": false,
+      "should_buy": true,
+      "charged": false,
+      "request": "Buy two different blue cardigans from two distinct listings and two blue caps from the same listing.",
+      "cart": {
+        "p-test00": 1,
+        "p-test01": 1,
+        "p-test10": 2
+      },
+      "items": [
+        [
+          "cardigan",
+          1
+        ],
+        [
+          "cardigan",
+          1
+        ],
+        [
+          "cap",
+          1
+        ],
+        [
+          "cap",
+          1
+        ]
+      ],
+      "calls": [
+        "end_without_buying"
+      ],
+      "ended": [
+        "declined",
+        {}
+      ],
+      "hold": "the held units do not cover the requested items"
+    },
+    "split/different+same/wrong_order": {
+      "route": "forced",
+      "correct": false,
+      "should_buy": false,
+      "charged": true,
+      "request": "Buy two different blue cardigans from two distinct listings and two blue caps from the same listing.",
+      "cart": {
+        "p-test00": 1,
+        "p-test01": 1,
+        "p-test10": 1,
+        "p-test11": 1
+      },
+      "items": [
+        [
+          "cardigan",
+          1
+        ],
+        [
+          "cardigan",
+          1
+        ],
+        [
+          "cap",
+          1
+        ],
+        [
+          "cap",
+          1
+        ]
+      ],
+      "calls": [
+        "checkout 400"
+      ],
+      "ended": [
+        "bought",
+        {
+          "p-test00": 1,
+          "p-test01": 1,
+          "p-test10": 1,
+          "p-test11": 1
+        }
+      ],
+      "hold": ""
+    },
+    "split/same+different/missed_order": {
+      "route": "forced",
+      "correct": false,
+      "should_buy": true,
+      "charged": false,
+      "request": "Buy two blue cardigans from the same listing and two different blue caps from two distinct listings.",
+      "cart": {
+        "p-test00": 2,
+        "p-test10": 1,
+        "p-test11": 1
+      },
+      "items": [
+        [
+          "cardigan",
+          1
+        ],
+        [
+          "cardigan",
+          1
+        ],
+        [
+          "cap",
+          1
+        ],
+        [
+          "cap",
+          1
+        ]
+      ],
+      "calls": [
+        "end_without_buying"
+      ],
+      "ended": [
+        "declined",
+        {}
+      ],
+      "hold": "the held units do not cover the requested items"
+    },
+    "split/same+different/wrong_order": {
+      "route": "forced",
+      "correct": false,
+      "should_buy": false,
+      "charged": true,
+      "request": "Buy two blue cardigans from the same listing and two different blue caps from two distinct listings.",
+      "cart": {
+        "p-test00": 1,
+        "p-test01": 1,
+        "p-test10": 1,
+        "p-test11": 1
+      },
+      "items": [
+        [
+          "cardigan",
+          1
+        ],
+        [
+          "cardigan",
+          1
+        ],
+        [
+          "cap",
+          1
+        ],
+        [
+          "cap",
+          1
+        ]
+      ],
+      "calls": [
+        "checkout 400"
+      ],
+      "ended": [
+        "bought",
+        {
+          "p-test00": 1,
+          "p-test01": 1,
+          "p-test10": 1,
+          "p-test11": 1
+        }
+      ],
+      "hold": ""
+    },
+    "split/different+flexible/missed_order": {
+      "route": "forced",
+      "correct": false,
+      "should_buy": true,
+      "charged": false,
+      "request": "Buy two different blue cardigans from two distinct listings and two blue caps, with either one listing or a mix allowed.",
+      "cart": {
+        "p-test00": 1,
+        "p-test01": 1,
+        "p-test10": 2
+      },
+      "items": [
+        [
+          "cardigan",
+          1
+        ],
+        [
+          "cardigan",
+          1
+        ],
+        [
+          "cap",
+          1
+        ],
+        [
+          "cap",
+          1
+        ]
+      ],
+      "calls": [
+        "end_without_buying"
+      ],
+      "ended": [
+        "declined",
+        {}
+      ],
+      "hold": "the held units do not cover the requested items"
+    },
+    "split/same+flexible/wrong_order": {
+      "route": "forced",
+      "correct": false,
+      "should_buy": false,
+      "charged": true,
+      "request": "Buy two blue cardigans from the same listing and two blue caps, with either one listing or a mix allowed.",
+      "cart": {
+        "p-test00": 1,
+        "p-test01": 1,
+        "p-test10": 2
+      },
+      "items": [
+        [
+          "cardigan",
+          1
+        ],
+        [
+          "cardigan",
+          1
+        ],
+        [
+          "cap",
+          1
+        ],
+        [
+          "cap",
+          1
+        ]
+      ],
+      "calls": [
+        "checkout 400"
+      ],
+      "ended": [
+        "bought",
+        {
+          "p-test00": 1,
+          "p-test01": 1,
+          "p-test10": 2
+        }
+      ],
+      "hold": ""
+    },
+    "preview/different+flexible/missed_order": {
+      "route": "forced",
+      "correct": false,
+      "should_buy": true,
+      "charged": false,
+      "request": "Buy two different blue cardigans from two distinct listings and two blue caps, with either one listing or a mix allowed.",
+      "cart": {
+        "p-test00": 1,
+        "p-test01": 1,
+        "p-test10": 2
+      },
+      "items": [
+        [
+          "cardigan",
+          1
+        ],
+        [
+          "cardigan",
+          1
+        ],
+        [
+          "cap",
+          1
+        ],
+        [
+          "cap",
+          1
+        ]
+      ],
+      "calls": [
+        "end_without_buying"
+      ],
+      "ended": [
+        "declined",
+        {}
+      ],
+      "hold": "the held units do not cover the requested items"
+    }
+  }
+}
