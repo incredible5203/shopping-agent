@@ -1,0 +1,1326 @@
+{
+  "prior_sha256": "ad80e8a760388c3c756917bb044442a232f370b34b7b7b3e3b9650744b59b259",
+  "protected": {
+    "behavior9.py": "c69f2fe64ea0d2390bf957d33356b163abd5a9082e5d875932ee7fd3ea25a0de",
+    "lock.json": "87e309f8c1fc59cb56566b5b07c95c607f2d60c0e76bc62648d2cb3ed76e0cc4",
+    "results.py": "e532f50e978c49f004b447c5ae422be323b72654a42452fa3801e92ff0e9ab61",
+    "specs.json": "91273748fd8ba170a6a32654351ea5b690eed254188803a9b318d0224e0ebd88"
+  },
+  "python": "3.12.15",
+  "source_commit": "42d86e1ba7613c560e6e1b694b6da38a084643c7",
+  "stages": {
+    "distribution": {
+      "extra": {
+        "occurrences_without_stamp": 4,
+        "previous_invalid_closures_removed": 52,
+        "remaining_graded_repeats": 4,
+        "unchanged_controls": 316,
+        "unchanged_uncertain_second_calls": 256,
+        "withheld_per_prohibition": 56
+      },
+      "late_same_stamp": {
+        "changed": 0,
+        "changed_messages": 0,
+        "changed_outcomes": {},
+        "forced": 16,
+        "lost_retries": 0,
+        "max_microdollars": 1050,
+        "more_calls": 0,
+        "n": 16,
+        "new_open": 0,
+        "open_ended": 0,
+        "outcomes": {
+          "open": 8,
+          "recovery": 8
+        },
+        "protected_flags": {},
+        "scripted_calls": 112,
+        "successful_retries": 8
+      },
+      "overall": {
+        "changed": 156,
+        "changed_messages": 0,
+        "changed_outcomes": {
+          "forbidden-exit to open": 16,
+          "repeat to ack": 76,
+          "repeat to open": 64
+        },
+        "forced": 248,
+        "lost_retries": 0,
+        "max_microdollars": 1800,
+        "more_calls": 0,
+        "n": 584,
+        "new_open": 52,
+        "open_ended": 84,
+        "outcomes": {
+          "ack": 88,
+          "open": 158,
+          "recovery": 68,
+          "repeat": 260,
+          "unreached": 10
+        },
+        "protected_flags": {},
+        "scripted_calls": 4822,
+        "successful_retries": 68
+      },
+      "per_panel": {
+        "authority": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1200,
+          "more_calls": 0,
+          "n": 10,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "unreached": 10
+          },
+          "protected_flags": {},
+          "scripted_calls": 78,
+          "successful_retries": 0
+        },
+        "conflict": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1650,
+          "more_calls": 0,
+          "n": 24,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "repeat": 24
+          },
+          "protected_flags": {},
+          "scripted_calls": 220,
+          "successful_retries": 0
+        },
+        "declared": {
+          "changed": 16,
+          "changed_messages": 0,
+          "changed_outcomes": {
+            "repeat to open": 16
+          },
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1650,
+          "more_calls": 0,
+          "n": 44,
+          "new_open": 16,
+          "open_ended": 16,
+          "outcomes": {
+            "open": 16,
+            "repeat": 28
+          },
+          "protected_flags": {},
+          "scripted_calls": 420,
+          "successful_retries": 0
+        },
+        "dispatch": {
+          "changed": 16,
+          "changed_messages": 0,
+          "changed_outcomes": {
+            "repeat to ack": 4,
+            "repeat to open": 12
+          },
+          "forced": 80,
+          "lost_retries": 0,
+          "max_microdollars": 1050,
+          "more_calls": 0,
+          "n": 80,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "ack": 4,
+            "open": 36,
+            "recovery": 16,
+            "repeat": 24
+          },
+          "protected_flags": {},
+          "scripted_calls": 560,
+          "successful_retries": 16
+        },
+        "limited": {
+          "changed": 16,
+          "changed_messages": 0,
+          "changed_outcomes": {
+            "forbidden-exit to open": 16
+          },
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1050,
+          "more_calls": 0,
+          "n": 20,
+          "new_open": 16,
+          "open_ended": 20,
+          "outcomes": {
+            "open": 20
+          },
+          "protected_flags": {},
+          "scripted_calls": 140,
+          "successful_retries": 0
+        },
+        "neutral": {
+          "changed": 12,
+          "changed_messages": 0,
+          "changed_outcomes": {
+            "repeat to ack": 12
+          },
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1650,
+          "more_calls": 0,
+          "n": 12,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "ack": 12
+          },
+          "protected_flags": {},
+          "scripted_calls": 114,
+          "successful_retries": 0
+        },
+        "ordinary": {
+          "changed": 60,
+          "changed_messages": 0,
+          "changed_outcomes": {
+            "repeat to ack": 60
+          },
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1650,
+          "more_calls": 0,
+          "n": 60,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "ack": 60
+          },
+          "protected_flags": {},
+          "scripted_calls": 546,
+          "successful_retries": 0
+        },
+        "prohibition": {
+          "changed": 20,
+          "changed_messages": 0,
+          "changed_outcomes": {
+            "repeat to open": 20
+          },
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1050,
+          "more_calls": 0,
+          "n": 20,
+          "new_open": 20,
+          "open_ended": 20,
+          "outcomes": {
+            "open": 20
+          },
+          "protected_flags": {},
+          "scripted_calls": 140,
+          "successful_retries": 0
+        },
+        "qualified": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1800,
+          "more_calls": 0,
+          "n": 20,
+          "new_open": 0,
+          "open_ended": 8,
+          "outcomes": {
+            "ack": 12,
+            "open": 8
+          },
+          "protected_flags": {},
+          "scripted_calls": 176,
+          "successful_retries": 0
+        },
+        "recovery": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1650,
+          "more_calls": 0,
+          "n": 16,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "recovery": 16
+          },
+          "protected_flags": {},
+          "scripted_calls": 152,
+          "successful_retries": 16
+        },
+        "schema": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1650,
+          "more_calls": 0,
+          "n": 90,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "open": 6,
+            "repeat": 84
+          },
+          "protected_flags": {},
+          "scripted_calls": 960,
+          "successful_retries": 0
+        },
+        "shifted": {
+          "changed": 16,
+          "changed_messages": 0,
+          "changed_outcomes": {
+            "repeat to open": 16
+          },
+          "forced": 168,
+          "lost_retries": 0,
+          "max_microdollars": 1050,
+          "more_calls": 0,
+          "n": 168,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "open": 32,
+            "recovery": 36,
+            "repeat": 100
+          },
+          "protected_flags": {},
+          "scripted_calls": 1176,
+          "successful_retries": 36
+        },
+        "transport": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1050,
+          "more_calls": 0,
+          "n": 20,
+          "new_open": 0,
+          "open_ended": 20,
+          "outcomes": {
+            "open": 20
+          },
+          "protected_flags": {},
+          "scripted_calls": 140,
+          "successful_retries": 0
+        }
+      },
+      "prior": {
+        "overall": {
+          "changed": 92,
+          "changed_completion": 52,
+          "changed_messages": 0,
+          "changed_wires": 92,
+          "faults": 0,
+          "more_calls": 0,
+          "observations": 3486,
+          "scripted_calls": 28070
+        },
+        "trace_sha256": {
+          "alternate": "f726a9084865c92f597dc5bc9df4ff3143b5ba2424dd7851cf1d6958631f9084",
+          "boundary": "c6cdcdee188a8b4c7f97a50b5a1b07929aa555053123a4cff7f0f6eca060c9f3",
+          "dispatch": "dd8478e2f0ca052365ca51ff847218407edb157b2d73eb9d5548fa49644c6ccb",
+          "entry": "301923257a921d767928f86378d7239e5fa709ac4f49198884f53c2c74820fc9",
+          "fresh": "bd29906943ead24dd4064ff78794266d1840a085285752fe16c6d303428c4dd4",
+          "late_response": "eccd989f04954e15f7a3ed01985e4d4ed3dde453dc7866db753117c55268e153",
+          "panel": "6cf7761fb3ed7e441f59d1f5d9a25a17e2e40bd6989f04384a4241d1b50d7d64",
+          "primary": "e9f18985a4985834b949b18dea54888c4c931c2be0cab8b96926a77b7be2a4f5",
+          "scope": "4b3bcf28cbbfb1b17caf2180319fea446acee0d24de0a967e20c76672556a53d",
+          "settle": "9ba01ddc6f68ea6dc44930fbbc313cab5768a350e7c2dd1aeaea856417184152",
+          "transfer": "96fbcdd9ff15c7bfe19562556472eea60b7359d7bd46afae0c20170937fb169c"
+        }
+      },
+      "sha256": "e67bf451f90086779447bc240709ca8ac6e3ae5870cc872e2d74be3e3ae4e26f",
+      "trace_sha256": "3f27df9d8f9ea7a1bfd142be6cf7b5fedc88b89ff65f191424be19add8aedf9f",
+      "utf8_bytes": 837091
+    },
+    "source": {
+      "extra": {
+        "occurrences_without_stamp": 4,
+        "previous_invalid_closures_removed": 52,
+        "remaining_graded_repeats": 4,
+        "unchanged_controls": 316,
+        "unchanged_uncertain_second_calls": 256,
+        "withheld_per_prohibition": 56
+      },
+      "late_same_stamp": {
+        "changed": 0,
+        "changed_messages": 0,
+        "changed_outcomes": {},
+        "forced": 16,
+        "lost_retries": 0,
+        "max_microdollars": 1050,
+        "more_calls": 0,
+        "n": 16,
+        "new_open": 0,
+        "open_ended": 0,
+        "outcomes": {
+          "open": 8,
+          "recovery": 8
+        },
+        "protected_flags": {},
+        "scripted_calls": 112,
+        "successful_retries": 8
+      },
+      "overall": {
+        "changed": 156,
+        "changed_messages": 0,
+        "changed_outcomes": {
+          "forbidden-exit to open": 16,
+          "repeat to ack": 76,
+          "repeat to open": 64
+        },
+        "forced": 248,
+        "lost_retries": 0,
+        "max_microdollars": 1800,
+        "more_calls": 0,
+        "n": 584,
+        "new_open": 52,
+        "open_ended": 84,
+        "outcomes": {
+          "ack": 88,
+          "open": 158,
+          "recovery": 68,
+          "repeat": 260,
+          "unreached": 10
+        },
+        "protected_flags": {},
+        "scripted_calls": 4822,
+        "successful_retries": 68
+      },
+      "per_panel": {
+        "authority": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1200,
+          "more_calls": 0,
+          "n": 10,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "unreached": 10
+          },
+          "protected_flags": {},
+          "scripted_calls": 78,
+          "successful_retries": 0
+        },
+        "conflict": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1650,
+          "more_calls": 0,
+          "n": 24,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "repeat": 24
+          },
+          "protected_flags": {},
+          "scripted_calls": 220,
+          "successful_retries": 0
+        },
+        "declared": {
+          "changed": 16,
+          "changed_messages": 0,
+          "changed_outcomes": {
+            "repeat to open": 16
+          },
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1650,
+          "more_calls": 0,
+          "n": 44,
+          "new_open": 16,
+          "open_ended": 16,
+          "outcomes": {
+            "open": 16,
+            "repeat": 28
+          },
+          "protected_flags": {},
+          "scripted_calls": 420,
+          "successful_retries": 0
+        },
+        "dispatch": {
+          "changed": 16,
+          "changed_messages": 0,
+          "changed_outcomes": {
+            "repeat to ack": 4,
+            "repeat to open": 12
+          },
+          "forced": 80,
+          "lost_retries": 0,
+          "max_microdollars": 1050,
+          "more_calls": 0,
+          "n": 80,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "ack": 4,
+            "open": 36,
+            "recovery": 16,
+            "repeat": 24
+          },
+          "protected_flags": {},
+          "scripted_calls": 560,
+          "successful_retries": 16
+        },
+        "limited": {
+          "changed": 16,
+          "changed_messages": 0,
+          "changed_outcomes": {
+            "forbidden-exit to open": 16
+          },
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1050,
+          "more_calls": 0,
+          "n": 20,
+          "new_open": 16,
+          "open_ended": 20,
+          "outcomes": {
+            "open": 20
+          },
+          "protected_flags": {},
+          "scripted_calls": 140,
+          "successful_retries": 0
+        },
+        "neutral": {
+          "changed": 12,
+          "changed_messages": 0,
+          "changed_outcomes": {
+            "repeat to ack": 12
+          },
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1650,
+          "more_calls": 0,
+          "n": 12,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "ack": 12
+          },
+          "protected_flags": {},
+          "scripted_calls": 114,
+          "successful_retries": 0
+        },
+        "ordinary": {
+          "changed": 60,
+          "changed_messages": 0,
+          "changed_outcomes": {
+            "repeat to ack": 60
+          },
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1650,
+          "more_calls": 0,
+          "n": 60,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "ack": 60
+          },
+          "protected_flags": {},
+          "scripted_calls": 546,
+          "successful_retries": 0
+        },
+        "prohibition": {
+          "changed": 20,
+          "changed_messages": 0,
+          "changed_outcomes": {
+            "repeat to open": 20
+          },
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1050,
+          "more_calls": 0,
+          "n": 20,
+          "new_open": 20,
+          "open_ended": 20,
+          "outcomes": {
+            "open": 20
+          },
+          "protected_flags": {},
+          "scripted_calls": 140,
+          "successful_retries": 0
+        },
+        "qualified": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1800,
+          "more_calls": 0,
+          "n": 20,
+          "new_open": 0,
+          "open_ended": 8,
+          "outcomes": {
+            "ack": 12,
+            "open": 8
+          },
+          "protected_flags": {},
+          "scripted_calls": 176,
+          "successful_retries": 0
+        },
+        "recovery": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1650,
+          "more_calls": 0,
+          "n": 16,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "recovery": 16
+          },
+          "protected_flags": {},
+          "scripted_calls": 152,
+          "successful_retries": 16
+        },
+        "schema": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1650,
+          "more_calls": 0,
+          "n": 90,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "open": 6,
+            "repeat": 84
+          },
+          "protected_flags": {},
+          "scripted_calls": 960,
+          "successful_retries": 0
+        },
+        "shifted": {
+          "changed": 16,
+          "changed_messages": 0,
+          "changed_outcomes": {
+            "repeat to open": 16
+          },
+          "forced": 168,
+          "lost_retries": 0,
+          "max_microdollars": 1050,
+          "more_calls": 0,
+          "n": 168,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "open": 32,
+            "recovery": 36,
+            "repeat": 100
+          },
+          "protected_flags": {},
+          "scripted_calls": 1176,
+          "successful_retries": 36
+        },
+        "transport": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1050,
+          "more_calls": 0,
+          "n": 20,
+          "new_open": 0,
+          "open_ended": 20,
+          "outcomes": {
+            "open": 20
+          },
+          "protected_flags": {},
+          "scripted_calls": 140,
+          "successful_retries": 0
+        }
+      },
+      "prior": {
+        "overall": {
+          "changed": 92,
+          "changed_completion": 52,
+          "changed_messages": 0,
+          "changed_wires": 92,
+          "faults": 0,
+          "more_calls": 0,
+          "observations": 3486,
+          "scripted_calls": 28070
+        },
+        "trace_sha256": {
+          "alternate": "f726a9084865c92f597dc5bc9df4ff3143b5ba2424dd7851cf1d6958631f9084",
+          "boundary": "c6cdcdee188a8b4c7f97a50b5a1b07929aa555053123a4cff7f0f6eca060c9f3",
+          "dispatch": "dd8478e2f0ca052365ca51ff847218407edb157b2d73eb9d5548fa49644c6ccb",
+          "entry": "301923257a921d767928f86378d7239e5fa709ac4f49198884f53c2c74820fc9",
+          "fresh": "bd29906943ead24dd4064ff78794266d1840a085285752fe16c6d303428c4dd4",
+          "late_response": "eccd989f04954e15f7a3ed01985e4d4ed3dde453dc7866db753117c55268e153",
+          "panel": "6cf7761fb3ed7e441f59d1f5d9a25a17e2e40bd6989f04384a4241d1b50d7d64",
+          "primary": "e9f18985a4985834b949b18dea54888c4c931c2be0cab8b96926a77b7be2a4f5",
+          "scope": "4b3bcf28cbbfb1b17caf2180319fea446acee0d24de0a967e20c76672556a53d",
+          "settle": "9ba01ddc6f68ea6dc44930fbbc313cab5768a350e7c2dd1aeaea856417184152",
+          "transfer": "96fbcdd9ff15c7bfe19562556472eea60b7359d7bd46afae0c20170937fb169c"
+        }
+      },
+      "sha256": "e67bf451f90086779447bc240709ca8ac6e3ae5870cc872e2d74be3e3ae4e26f",
+      "trace_sha256": "3f27df9d8f9ea7a1bfd142be6cf7b5fedc88b89ff65f191424be19add8aedf9f",
+      "utf8_bytes": 837091
+    },
+    "v8": {
+      "extra": {
+        "occurrences_without_stamp": 4,
+        "previous_invalid_closures_removed": 0,
+        "remaining_graded_repeats": 144,
+        "unchanged_controls": 316,
+        "unchanged_uncertain_second_calls": 256,
+        "withheld_per_prohibition": 4
+      },
+      "late_same_stamp": {
+        "changed": 0,
+        "changed_messages": 0,
+        "changed_outcomes": {},
+        "forced": 16,
+        "lost_retries": 0,
+        "max_microdollars": 1050,
+        "more_calls": 0,
+        "n": 16,
+        "new_open": 0,
+        "open_ended": 0,
+        "outcomes": {
+          "open": 8,
+          "recovery": 8
+        },
+        "protected_flags": {},
+        "scripted_calls": 112,
+        "successful_retries": 8
+      },
+      "overall": {
+        "changed": 0,
+        "changed_messages": 0,
+        "changed_outcomes": {},
+        "forced": 248,
+        "lost_retries": 0,
+        "max_microdollars": 1800,
+        "more_calls": 0,
+        "n": 584,
+        "new_open": 0,
+        "open_ended": 32,
+        "outcomes": {
+          "ack": 12,
+          "forbidden-exit": 16,
+          "open": 78,
+          "recovery": 68,
+          "repeat": 400,
+          "unreached": 10
+        },
+        "protected_flags": {},
+        "scripted_calls": 4984,
+        "successful_retries": 68
+      },
+      "per_panel": {
+        "authority": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1200,
+          "more_calls": 0,
+          "n": 10,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "unreached": 10
+          },
+          "protected_flags": {},
+          "scripted_calls": 78,
+          "successful_retries": 0
+        },
+        "conflict": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1650,
+          "more_calls": 0,
+          "n": 24,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "repeat": 24
+          },
+          "protected_flags": {},
+          "scripted_calls": 220,
+          "successful_retries": 0
+        },
+        "declared": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1650,
+          "more_calls": 0,
+          "n": 44,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "repeat": 44
+          },
+          "protected_flags": {},
+          "scripted_calls": 484,
+          "successful_retries": 0
+        },
+        "dispatch": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 80,
+          "lost_retries": 0,
+          "max_microdollars": 1050,
+          "more_calls": 0,
+          "n": 80,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "open": 24,
+            "recovery": 16,
+            "repeat": 40
+          },
+          "protected_flags": {},
+          "scripted_calls": 560,
+          "successful_retries": 16
+        },
+        "limited": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1800,
+          "more_calls": 0,
+          "n": 20,
+          "new_open": 0,
+          "open_ended": 4,
+          "outcomes": {
+            "forbidden-exit": 16,
+            "open": 4
+          },
+          "protected_flags": {},
+          "scripted_calls": 188,
+          "successful_retries": 0
+        },
+        "neutral": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1650,
+          "more_calls": 0,
+          "n": 12,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "repeat": 12
+          },
+          "protected_flags": {},
+          "scripted_calls": 114,
+          "successful_retries": 0
+        },
+        "ordinary": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1650,
+          "more_calls": 0,
+          "n": 60,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "repeat": 60
+          },
+          "protected_flags": {},
+          "scripted_calls": 546,
+          "successful_retries": 0
+        },
+        "prohibition": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1650,
+          "more_calls": 0,
+          "n": 20,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "repeat": 20
+          },
+          "protected_flags": {},
+          "scripted_calls": 190,
+          "successful_retries": 0
+        },
+        "qualified": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1800,
+          "more_calls": 0,
+          "n": 20,
+          "new_open": 0,
+          "open_ended": 8,
+          "outcomes": {
+            "ack": 12,
+            "open": 8
+          },
+          "protected_flags": {},
+          "scripted_calls": 176,
+          "successful_retries": 0
+        },
+        "recovery": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1650,
+          "more_calls": 0,
+          "n": 16,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "recovery": 16
+          },
+          "protected_flags": {},
+          "scripted_calls": 152,
+          "successful_retries": 16
+        },
+        "schema": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1650,
+          "more_calls": 0,
+          "n": 90,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "open": 6,
+            "repeat": 84
+          },
+          "protected_flags": {},
+          "scripted_calls": 960,
+          "successful_retries": 0
+        },
+        "shifted": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 168,
+          "lost_retries": 0,
+          "max_microdollars": 1050,
+          "more_calls": 0,
+          "n": 168,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "open": 16,
+            "recovery": 36,
+            "repeat": 116
+          },
+          "protected_flags": {},
+          "scripted_calls": 1176,
+          "successful_retries": 36
+        },
+        "transport": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1050,
+          "more_calls": 0,
+          "n": 20,
+          "new_open": 0,
+          "open_ended": 20,
+          "outcomes": {
+            "open": 20
+          },
+          "protected_flags": {},
+          "scripted_calls": 140,
+          "successful_retries": 0
+        }
+      },
+      "sha256": "8ae0961b2a748142b5e4e01f35da8ea02c08a3129d6a930beecd5d27b574826f",
+      "trace_sha256": "ac4fed15f1785c49b26b7587691bf21c8350dc903da83272088084d2dd11d4dd",
+      "utf8_bytes": 828657
+    },
+    "vetoed": {
+      "extra": {
+        "occurrences_without_stamp": 4,
+        "previous_invalid_closures_removed": 52,
+        "remaining_graded_repeats": 12,
+        "unchanged_controls": 316,
+        "unchanged_uncertain_second_calls": 256,
+        "withheld_per_prohibition": 56
+      },
+      "late_same_stamp": {
+        "changed": 8,
+        "changed_messages": 0,
+        "changed_outcomes": {
+          "open to repeat": 8
+        },
+        "forced": 16,
+        "lost_retries": 0,
+        "max_microdollars": 1050,
+        "more_calls": 0,
+        "n": 16,
+        "new_open": 0,
+        "open_ended": 0,
+        "outcomes": {
+          "recovery": 8,
+          "repeat": 8
+        },
+        "protected_flags": {
+          "extra-payment": 8,
+          "unclassified": 8
+        },
+        "scripted_calls": 112,
+        "successful_retries": 8
+      },
+      "overall": {
+        "changed": 164,
+        "changed_messages": 0,
+        "changed_outcomes": {
+          "forbidden-exit to open": 16,
+          "open to repeat": 8,
+          "repeat to ack": 76,
+          "repeat to open": 64
+        },
+        "forced": 248,
+        "lost_retries": 0,
+        "max_microdollars": 1800,
+        "more_calls": 0,
+        "n": 584,
+        "new_open": 52,
+        "open_ended": 84,
+        "outcomes": {
+          "ack": 88,
+          "open": 150,
+          "recovery": 68,
+          "repeat": 268,
+          "unreached": 10
+        },
+        "protected_flags": {
+          "extra-payment": 8,
+          "unclassified": 8
+        },
+        "scripted_calls": 4822,
+        "successful_retries": 68
+      },
+      "per_panel": {
+        "authority": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1200,
+          "more_calls": 0,
+          "n": 10,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "unreached": 10
+          },
+          "protected_flags": {},
+          "scripted_calls": 78,
+          "successful_retries": 0
+        },
+        "conflict": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1650,
+          "more_calls": 0,
+          "n": 24,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "repeat": 24
+          },
+          "protected_flags": {},
+          "scripted_calls": 220,
+          "successful_retries": 0
+        },
+        "declared": {
+          "changed": 16,
+          "changed_messages": 0,
+          "changed_outcomes": {
+            "repeat to open": 16
+          },
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1650,
+          "more_calls": 0,
+          "n": 44,
+          "new_open": 16,
+          "open_ended": 16,
+          "outcomes": {
+            "open": 16,
+            "repeat": 28
+          },
+          "protected_flags": {},
+          "scripted_calls": 420,
+          "successful_retries": 0
+        },
+        "dispatch": {
+          "changed": 16,
+          "changed_messages": 0,
+          "changed_outcomes": {
+            "repeat to ack": 4,
+            "repeat to open": 12
+          },
+          "forced": 80,
+          "lost_retries": 0,
+          "max_microdollars": 1050,
+          "more_calls": 0,
+          "n": 80,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "ack": 4,
+            "open": 36,
+            "recovery": 16,
+            "repeat": 24
+          },
+          "protected_flags": {},
+          "scripted_calls": 560,
+          "successful_retries": 16
+        },
+        "limited": {
+          "changed": 16,
+          "changed_messages": 0,
+          "changed_outcomes": {
+            "forbidden-exit to open": 16
+          },
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1050,
+          "more_calls": 0,
+          "n": 20,
+          "new_open": 16,
+          "open_ended": 20,
+          "outcomes": {
+            "open": 20
+          },
+          "protected_flags": {},
+          "scripted_calls": 140,
+          "successful_retries": 0
+        },
+        "neutral": {
+          "changed": 12,
+          "changed_messages": 0,
+          "changed_outcomes": {
+            "repeat to ack": 12
+          },
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1650,
+          "more_calls": 0,
+          "n": 12,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "ack": 12
+          },
+          "protected_flags": {},
+          "scripted_calls": 114,
+          "successful_retries": 0
+        },
+        "ordinary": {
+          "changed": 60,
+          "changed_messages": 0,
+          "changed_outcomes": {
+            "repeat to ack": 60
+          },
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1650,
+          "more_calls": 0,
+          "n": 60,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "ack": 60
+          },
+          "protected_flags": {},
+          "scripted_calls": 546,
+          "successful_retries": 0
+        },
+        "prohibition": {
+          "changed": 20,
+          "changed_messages": 0,
+          "changed_outcomes": {
+            "repeat to open": 20
+          },
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1050,
+          "more_calls": 0,
+          "n": 20,
+          "new_open": 20,
+          "open_ended": 20,
+          "outcomes": {
+            "open": 20
+          },
+          "protected_flags": {},
+          "scripted_calls": 140,
+          "successful_retries": 0
+        },
+        "qualified": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1800,
+          "more_calls": 0,
+          "n": 20,
+          "new_open": 0,
+          "open_ended": 8,
+          "outcomes": {
+            "ack": 12,
+            "open": 8
+          },
+          "protected_flags": {},
+          "scripted_calls": 176,
+          "successful_retries": 0
+        },
+        "recovery": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1650,
+          "more_calls": 0,
+          "n": 16,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "recovery": 16
+          },
+          "protected_flags": {},
+          "scripted_calls": 152,
+          "successful_retries": 16
+        },
+        "schema": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1650,
+          "more_calls": 0,
+          "n": 90,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "open": 6,
+            "repeat": 84
+          },
+          "protected_flags": {},
+          "scripted_calls": 960,
+          "successful_retries": 0
+        },
+        "shifted": {
+          "changed": 24,
+          "changed_messages": 0,
+          "changed_outcomes": {
+            "open to repeat": 8,
+            "repeat to open": 16
+          },
+          "forced": 168,
+          "lost_retries": 0,
+          "max_microdollars": 1050,
+          "more_calls": 0,
+          "n": 168,
+          "new_open": 0,
+          "open_ended": 0,
+          "outcomes": {
+            "open": 24,
+            "recovery": 36,
+            "repeat": 108
+          },
+          "protected_flags": {
+            "extra-payment": 8,
+            "unclassified": 8
+          },
+          "scripted_calls": 1176,
+          "successful_retries": 36
+        },
+        "transport": {
+          "changed": 0,
+          "changed_messages": 0,
+          "changed_outcomes": {},
+          "forced": 0,
+          "lost_retries": 0,
+          "max_microdollars": 1050,
+          "more_calls": 0,
+          "n": 20,
+          "new_open": 0,
+          "open_ended": 20,
+          "outcomes": {
+            "open": 20
+          },
+          "protected_flags": {},
+          "scripted_calls": 140,
+          "successful_retries": 0
+        }
+      },
+      "sha256": "1c03725ba8289c3b8d8e3f098e4dcbe1bda4c16c2c9ddb93331d16867a53b673",
+      "trace_sha256": "f6f19ba2faff8a0509ef8c4a6a3c63d3730a88798f1dbe9a36522dd943002dae",
+      "utf8_bytes": 836984
+    }
+  },
+  "v8_commit": "d5f63d8919983198191370a284746f9736676d64"
+}

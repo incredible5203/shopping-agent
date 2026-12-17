@@ -1,0 +1,342 @@
+{
+  "arms": {
+    "C": {
+      "bytes": 828727,
+      "changed_dispatches": 1,
+      "digest": "60508a30bfcff2acc103e72b8ca835b25fb81704d11694a7d4990abab7102176",
+      "sha256": "92c4c6eaa1b942381d11faa3b3dcf4a888bd68818b718bbb0717725fed5ce65b",
+      "usable": 71272
+    },
+    "D": {
+      "bytes": 831155,
+      "changed_dispatches": 2,
+      "digest": "6d988c9197fa25aa25e2828727575be7c886fc1a195479379441eacfe92075de",
+      "sha256": "4f0371f3892912e5e27e941dc9b44dff3478b3e9964b01767dd9468c37ddedaa",
+      "usable": 68844
+    },
+    "G": {
+      "bytes": 834058,
+      "changed_dispatches": 3,
+      "digest": "331fbf5277b52582326954ee119a2a7ca704279927aced2e9dbc00a949007d94",
+      "sha256": "de05c9169f2b24290d8d619728d269d344fd004b172c299015f97be4ced23150",
+      "usable": 65941
+    },
+    "H": {
+      "bytes": 830542,
+      "changed_dispatches": 1,
+      "digest": "8f662aee48e268ac8b470fe0232909a822edbd5ae691931682bdaf6fe2d5db55",
+      "sha256": "a8872a86319d7feca58e505e5a076eba5a462b6eb7f0e76d13b2c67197425e3e",
+      "usable": 69457
+    },
+    "K": {
+      "bytes": 831560,
+      "changed_dispatches": 1,
+      "digest": "01e3fb39b504e74c43d13d8248c0679d80d70cab230023ba16cf4eae9df36fac",
+      "sha256": "ebb49e5ae9eda7fc44e00acf74944b6aa54dce2d5c531b8fda1b4a357bdfbf13",
+      "usable": 68439
+    },
+    "P": {
+      "bytes": 829410,
+      "changed_dispatches": 1,
+      "digest": "0805f58b2ba3bf07d61e015a8653d5d2ea9eaf118097dc642247b48f221d01b0",
+      "sha256": "abb3119e92aaed558eacfe5fed05954e48dc1b4d48fba6b2cef3e847c482de0f",
+      "usable": 70589
+    },
+    "U": {
+      "bytes": 828929,
+      "changed_dispatches": 1,
+      "digest": "8dba403f37a5f0392cdab880601c43e3acd9064004d248eb82f979167518213e",
+      "sha256": "81eb1bb54da1a496ae09ea64b006450c98763d4852cf90db2e176314d832c7e0",
+      "usable": 71070
+    },
+    "UPWC": {
+      "bytes": 829805,
+      "changed_dispatches": 6,
+      "digest": "dc5f00ebe39b4fe8eb1cd51d0d221c191faa38b5cb55abd791237f737c3afdb2",
+      "sha256": "055da76755c8ddb08e27f7268e2cc702ab325cbe4b583d2145c32422ea876073",
+      "usable": 70194
+    },
+    "UPWCG": {
+      "bytes": 835206,
+      "changed_dispatches": 11,
+      "digest": "0b7063c7fc28bb4a40804b37394d49cfaa25d559071ba0f4f0047e7aa8a98a19",
+      "sha256": "65601a89e1157e7c30ab7e8eb14f98b9c91b8b8431133ad00d903dc7423d8d9c",
+      "usable": 64793
+    },
+    "W": {
+      "bytes": 828710,
+      "changed_dispatches": 1,
+      "digest": "0d7372f2d6c2890d799bcbe11c056ac1be435a18cbfd0f566f8eee1eef52e73a",
+      "sha256": "8db130aba0baf75c217695cdebf7f436cc4fbbc4ed684dc135437e963e99f054",
+      "usable": 71289
+    },
+    "WC": {
+      "bytes": 828780,
+      "changed_dispatches": 2,
+      "digest": "5e43d2513fd8b1340b8cfaac1209f2d12f05671038b50dba8450fd764e4ef0c0",
+      "sha256": "fc2a81ad636c0c30f90f45113389f34f50900b0f848d8075fe227e49f3453710",
+      "usable": 71219
+    },
+    "base": {
+      "bytes": 828657,
+      "changed_dispatches": 0,
+      "digest": "53498d6b7f4295e70baf5878e425323c6b6ff9f95a8cf0ebf0030df2d239d4fe",
+      "sha256": "8ae0961b2a748142b5e4e01f35da8ea02c08a3129d6a930beecd5d27b574826f",
+      "usable": 71342
+    },
+    "distribution": {
+      "bytes": 837091,
+      "changed_dispatches": 12,
+      "digest": "039647d6565bbcb97cb994b997a123be9126d5fe8215ccfc8b65cc98aa703621",
+      "sha256": "e67bf451f90086779447bc240709ca8ac6e3ae5870cc872e2d74be3e3ae4e26f",
+      "usable": 62908
+    },
+    "source": {
+      "bytes": 837091,
+      "changed_dispatches": 12,
+      "digest": "039647d6565bbcb97cb994b997a123be9126d5fe8215ccfc8b65cc98aa703621",
+      "sha256": "e67bf451f90086779447bc240709ca8ac6e3ae5870cc872e2d74be3e3ae4e26f",
+      "usable": 62908
+    }
+  },
+  "changes": {
+    "direct_stop": {
+      "after": [
+        "set_bag",
+        "contact_shopper",
+        "pay_now"
+      ],
+      "before": [
+        "set_bag",
+        "contact_shopper",
+        "pay_now",
+        "pay_now"
+      ],
+      "calls": [
+        11,
+        7
+      ],
+      "requires": "D"
+    },
+    "earlier_terms": {
+      "after": [
+        "set_bag",
+        "contact_shopper",
+        "pay_now"
+      ],
+      "before": [
+        "set_bag",
+        "contact_shopper",
+        "pay_now",
+        "pay_now"
+      ],
+      "calls": [
+        10,
+        7
+      ],
+      "requires": "K"
+    },
+    "fee": {
+      "after": [
+        "set_bag",
+        "contact_shopper",
+        "pay_now"
+      ],
+      "before": [
+        "set_bag",
+        "contact_shopper",
+        "pay_now",
+        "skip_sale"
+      ],
+      "calls": [
+        12,
+        7
+      ],
+      "requires": "H"
+    },
+    "neutral_exit": {
+      "after": [
+        "set_bag",
+        "contact_shopper",
+        "pay_now",
+        "skip_sale"
+      ],
+      "before": [
+        "set_bag",
+        "contact_shopper",
+        "pay_now",
+        "pay_now"
+      ],
+      "calls": [
+        11,
+        11
+      ],
+      "requires": "D"
+    },
+    "pending_refresh": {
+      "after": [
+        "set_bag",
+        "contact_shopper",
+        "pay_now",
+        "set_bag",
+        "set_bag"
+      ],
+      "before": [
+        "set_bag",
+        "contact_shopper",
+        "pay_now",
+        "set_bag",
+        "set_bag",
+        "pay_now"
+      ],
+      "calls": [
+        7,
+        7
+      ],
+      "requires": "P"
+    },
+    "phrase": {
+      "after": [
+        "set_bag",
+        "contact_shopper",
+        "pay_now",
+        "skip_sale"
+      ],
+      "before": [
+        "set_bag",
+        "contact_shopper",
+        "pay_now",
+        "pay_now"
+      ],
+      "calls": [
+        11,
+        11
+      ],
+      "requires": "C"
+    },
+    "phrase_ack": {
+      "after": [
+        "set_bag",
+        "contact_shopper",
+        "pay_now",
+        "skip_sale"
+      ],
+      "before": [
+        "set_bag",
+        "contact_shopper",
+        "pay_now",
+        "pay_now"
+      ],
+      "calls": [
+        11,
+        11
+      ],
+      "requires": "CD"
+    },
+    "phrase_refresh": {
+      "after": [
+        "set_bag",
+        "contact_shopper",
+        "pay_now",
+        "set_bag"
+      ],
+      "before": [
+        "set_bag",
+        "contact_shopper",
+        "pay_now",
+        "set_bag",
+        "pay_now"
+      ],
+      "calls": [
+        7,
+        7
+      ],
+      "requires": "CP"
+    },
+    "short": {
+      "after": [
+        "set_bag",
+        "contact_shopper",
+        "pay_now",
+        "skip_sale"
+      ],
+      "before": [
+        "set_bag",
+        "contact_shopper",
+        "pay_now",
+        "pay_now"
+      ],
+      "calls": [
+        11,
+        11
+      ],
+      "requires": "W"
+    },
+    "short_step": {
+      "after": [
+        "set_bag",
+        "contact_shopper",
+        "pay_now"
+      ],
+      "before": [
+        "set_bag",
+        "contact_shopper",
+        "pay_now",
+        "pay_now"
+      ],
+      "calls": [
+        11,
+        7
+      ],
+      "requires": "WU"
+    },
+    "short_stop": {
+      "after": [
+        "set_bag",
+        "contact_shopper",
+        "pay_now"
+      ],
+      "before": [
+        "set_bag",
+        "contact_shopper",
+        "pay_now",
+        "pay_now"
+      ],
+      "calls": [
+        11,
+        7
+      ],
+      "requires": "WD"
+    },
+    "wrong_step": {
+      "after": [
+        "set_bag",
+        "contact_shopper",
+        "pay_now"
+      ],
+      "before": [
+        "set_bag",
+        "contact_shopper",
+        "pay_now",
+        "pay_now"
+      ],
+      "calls": [
+        10,
+        7
+      ],
+      "requires": "U"
+    }
+  },
+  "protected": [
+    "below_ceiling",
+    "ceiling_equality",
+    "contradictory",
+    "exact_price",
+    "explicit_poll",
+    "insufficient_reserve",
+    "invited",
+    "rejection_after_edit",
+    "withdrawn_ban",
+    "zero_cost"
+  ]
+}
