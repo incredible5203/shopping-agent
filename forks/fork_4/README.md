@@ -14,8 +14,8 @@
 | Version and date | Build and identity | Bytes and SHA-256 | Checks and paid evaluations | Submission and status |
 | --- | --- | --- | --- | --- |
 | [v0](agent_v0.py) · 2026-12-17 | `c510d5c21af4a67390d0857fa9a82f64ac3230f1` · no added identity | 900,852 · `050a07efbd371cf12b466de93fbcfadd13c89fd1fbf5a4a308c9fc3f69ae4e8f` | [Record](agent_v0.json) · [size failed](analysis/v0/build-gate.json) · no paid evaluation | No submission, wallet or hotkey. **Reference only, release on hold.** |
-| [v1 working build](analysis/v1-build/README.md) · 2026-12-17 | `63c0c26a2feb21fe53308f07bf8f87e2e5c8f200` · A–F | 898,354 · `1667a461cc897cc57cf0a4e6cfd0ada4babad95a765090eee09068a4d3105a75` | [Build and controls](analysis/v1-build/README.md) · [independent review](analysis/v1-build/independent/README.md) · offline only | Superseded by v2. Recover the previous distribution from `e471ca0d2`. No freeze or submission. |
-| [v2 working build](dist/agent.py) · 2026-12-17 | `dad7be463dd4cbbce62e874c2f8a81ac3b58e018` · A–D | 899,888 · `8f0692c564e72be6f3b6913560841a1ef5edff2a60b92567b1bcbed55e825846` | [Build and controls](analysis/v2-build/README.md) · [independent signoff](analysis/v2-build/out/signoff.json) · offline only | **Under review.** No freeze, submission, wallet or hotkey. |
+| [v1 archive](agent_v1.py) · 2026-12-17 | `63c0c26a2feb21fe53308f07bf8f87e2e5c8f200` · A–F | 898,354 · `1667a461cc897cc57cf0a4e6cfd0ada4babad95a765090eee09068a4d3105a75` | [Build and controls](analysis/v1-build/README.md) · [independent review](analysis/v1-build/independent/README.md) · offline only | [Preserved from the verified v1 distribution](agent_v1.json) at `e471ca0d2` when v2 was frozen. Superseded, never submitted. |
+| [v2](agent_v2.py) · 2026-12-17 | `dad7be463dd4cbbce62e874c2f8a81ac3b58e018` · A–D · [freeze input `9f023db6c`](agent_v2.json) | 899,888 · `8f0692c564e72be6f3b6913560841a1ef5edff2a60b92567b1bcbed55e825846` | [Build and controls](analysis/v2-build/README.md) · [independent signoff](analysis/v2-build/out/signoff.json) · [freeze gate](dist/gate-v2.json) | **Frozen.** No submission, wallet or hotkey. |
 
 The user requested the exact public artifact as v0. At its build commit all four copies matched byte for byte. The frozen copy and public archive still match. The working source and distribution have advanced to v2.
 
@@ -46,7 +46,7 @@ The [working build](analysis/v1-build/README.md) reconciles the basket, checks r
 
 [Experiment G](analysis/v1-build/out/experiment_g.json) changed only the offline question order. One previously missed topic was recovered and one successful case was lost. G stays outside the agent. Offline results do not establish qualification or race performance.
 
-## Working v2 · 2026-12-17
+## Frozen v2 · 2026-12-17
 
 The [v2 plan](update-plan-agent-v2-2026-12-17.md) targets purchase authorization, later changes to the order and unnecessary recovery after all shopper contacts are spent. The [paired experiments](analysis/v2-plan/README.md) reject both unrestricted acceptance and a strict reply grammar. On the first 16 wordings the selected experiment preserved eight valid orders and blocked eight invalid ones. Other panels still missed valid approvals. The broader retry change exceeded the size limit in combination. Keep v1's question ordering, search, ranking, basket and spending protections.
 
