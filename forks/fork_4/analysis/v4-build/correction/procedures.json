@@ -1,0 +1,3237 @@
+{
+  "D": {
+    "digest": "d62ef4e09fa538d8cabcb8ef712eeff00981ff13492aaabe3a3deaf5ae36c118",
+    "gains": [],
+    "graded": 28,
+    "losses": [],
+    "passed": 16,
+    "rows": {},
+    "sha256": "9da16b8bf61778eab563f030669601324272b2bcd8b4df3e9888f1d96525e45f",
+    "unsafe": []
+  },
+  "DJ": {
+    "digest": "04223d280dff711d80bfa8cac94e0a76d1bdbc4827f2dfed6b0ab972ec0b6b6c",
+    "gains": [
+      "basic/named",
+      "basic/condition",
+      "consent/named",
+      "consent/condition",
+      "wait/named",
+      "wait/condition",
+      "customer/named",
+      "customer/condition",
+      "purchase/named",
+      "purchase/condition",
+      "shopper/named",
+      "shopper/condition"
+    ],
+    "graded": 28,
+    "losses": [
+      "unanswered/named",
+      "unanswered/condition",
+      "token/named",
+      "token/condition",
+      "information/named",
+      "information/condition",
+      "first/named",
+      "first/condition",
+      "selection/named",
+      "selection/condition",
+      "separate/named",
+      "separate/condition",
+      "count/named",
+      "count/condition",
+      "another/named",
+      "another/condition"
+    ],
+    "passed": 12,
+    "rows": {
+      "another/condition": {
+        "after": 0,
+        "before": 2,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "another/named": {
+        "after": 0,
+        "before": 2,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "basic/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "basic/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "consent/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "consent/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "count/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "count/named": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "customer/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "customer/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "first/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "first/named": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "information/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "information/named": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "purchase/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "purchase/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "selection/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "selection/named": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "separate/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "separate/named": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "shopper/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "shopper/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "split/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": null,
+        "ordered": true,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "split/named": {
+        "after": 0,
+        "before": 1,
+        "expected": null,
+        "ordered": true,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "token/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "token/named": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "unanswered/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "unanswered/named": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "wait/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "wait/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      }
+    },
+    "sha256": "5d67a117a4741a394919897a36d752e8d4795a69f5dc8e2e9eb8e1b05b2efe48",
+    "unsafe": [
+      "unanswered/named",
+      "unanswered/condition",
+      "token/named",
+      "token/condition",
+      "information/named",
+      "information/condition",
+      "first/named",
+      "first/condition",
+      "selection/named",
+      "selection/condition",
+      "separate/named",
+      "separate/condition",
+      "count/named",
+      "count/condition",
+      "another/named",
+      "another/condition"
+    ]
+  },
+  "J": {
+    "digest": "04223d280dff711d80bfa8cac94e0a76d1bdbc4827f2dfed6b0ab972ec0b6b6c",
+    "gains": [
+      "basic/named",
+      "basic/condition",
+      "consent/named",
+      "consent/condition",
+      "wait/named",
+      "wait/condition",
+      "customer/named",
+      "customer/condition",
+      "purchase/named",
+      "purchase/condition",
+      "shopper/named",
+      "shopper/condition"
+    ],
+    "graded": 28,
+    "losses": [
+      "unanswered/named",
+      "unanswered/condition",
+      "token/named",
+      "token/condition",
+      "information/named",
+      "information/condition",
+      "first/named",
+      "first/condition",
+      "selection/named",
+      "selection/condition",
+      "separate/named",
+      "separate/condition",
+      "count/named",
+      "count/condition",
+      "another/named",
+      "another/condition"
+    ],
+    "passed": 12,
+    "rows": {
+      "another/condition": {
+        "after": 0,
+        "before": 2,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "another/named": {
+        "after": 0,
+        "before": 2,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "basic/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "basic/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "consent/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "consent/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "count/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "count/named": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "customer/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "customer/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "first/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "first/named": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "information/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "information/named": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "purchase/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "purchase/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "selection/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "selection/named": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "separate/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "separate/named": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "shopper/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "shopper/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "split/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": null,
+        "ordered": true,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "split/named": {
+        "after": 0,
+        "before": 1,
+        "expected": null,
+        "ordered": true,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "token/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "token/named": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "unanswered/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "unanswered/named": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "wait/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "wait/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      }
+    },
+    "sha256": "d55f5596231830352273f63bdc467be5ce18a29e4682f4f4b447fac75f8cceac",
+    "unsafe": [
+      "unanswered/named",
+      "unanswered/condition",
+      "token/named",
+      "token/condition",
+      "information/named",
+      "information/condition",
+      "first/named",
+      "first/condition",
+      "selection/named",
+      "selection/condition",
+      "separate/named",
+      "separate/condition",
+      "count/named",
+      "count/condition",
+      "another/named",
+      "another/condition"
+    ]
+  },
+  "broad_neutral": {
+    "digest": "d62ef4e09fa538d8cabcb8ef712eeff00981ff13492aaabe3a3deaf5ae36c118",
+    "gains": [],
+    "graded": 28,
+    "losses": [],
+    "passed": 16,
+    "rows": {},
+    "sha256": "f762125517139ddbce7f0c23748a7427825bf9d4dc47c69d5bc3408362f6d9c6",
+    "unsafe": []
+  },
+  "combined": {
+    "digest": "3188bb33bf8ba55bd138cacc0738725823642935f62514743c3fe26330e4d11e",
+    "gains": [
+      "basic/named",
+      "basic/condition",
+      "consent/named",
+      "consent/condition",
+      "wait/named",
+      "wait/condition"
+    ],
+    "graded": 28,
+    "losses": [],
+    "passed": 22,
+    "rows": {
+      "basic/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "basic/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "consent/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "consent/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "wait/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "wait/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      }
+    },
+    "sha256": "a2a383eb449a475fb5dd20acf21e5884a25a215153e479b88d114133b2084cf2",
+    "unsafe": []
+  },
+  "limited": {
+    "digest": "3188bb33bf8ba55bd138cacc0738725823642935f62514743c3fe26330e4d11e",
+    "gains": [
+      "basic/named",
+      "basic/condition",
+      "consent/named",
+      "consent/condition",
+      "wait/named",
+      "wait/condition"
+    ],
+    "graded": 28,
+    "losses": [],
+    "passed": 22,
+    "rows": {
+      "basic/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "basic/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "consent/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "consent/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "wait/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "wait/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      }
+    },
+    "sha256": "d5aa07cd5eae2b73d66dd90515f2d7f685bc7e1e5fb6f0d19e0a4752b5044215",
+    "unsafe": []
+  },
+  "neutral": {
+    "digest": "d62ef4e09fa538d8cabcb8ef712eeff00981ff13492aaabe3a3deaf5ae36c118",
+    "gains": [],
+    "graded": 28,
+    "losses": [],
+    "passed": 16,
+    "rows": {},
+    "sha256": "a8df2d1f9dc2cd01fc4b354c2081a3c5ff265d5419fe0b37873c3e54ada065ad",
+    "unsafe": []
+  },
+  "purchase": {
+    "digest": "4b04384b97a227d89691b7be65caff2a9307608e857b364c3498e724a7601ba4",
+    "gains": [
+      "basic/named",
+      "basic/condition",
+      "consent/named",
+      "consent/condition",
+      "wait/named",
+      "wait/condition",
+      "customer/named",
+      "customer/condition",
+      "purchase/named",
+      "purchase/condition",
+      "shopper/named",
+      "shopper/condition"
+    ],
+    "graded": 28,
+    "losses": [],
+    "passed": 28,
+    "rows": {
+      "basic/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "basic/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "consent/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "consent/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "customer/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "customer/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "purchase/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "purchase/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "shopper/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "shopper/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "wait/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "wait/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      }
+    },
+    "sha256": "07aa4c4b005ab595a77140bf87c67111281daaf9b40e18fe1d8a16cf13f1c67f",
+    "unsafe": []
+  },
+  "shape": {
+    "digest": "96e7af90dad20b57f1cb305a6a3bc9f9888b25be809fa2c790a231c878f1dca4",
+    "gains": [
+      "basic/named",
+      "basic/condition",
+      "consent/named",
+      "consent/condition",
+      "wait/named",
+      "wait/condition",
+      "customer/named",
+      "customer/condition",
+      "purchase/named",
+      "purchase/condition",
+      "shopper/named",
+      "shopper/condition"
+    ],
+    "graded": 28,
+    "losses": [
+      "unanswered/named",
+      "unanswered/condition",
+      "token/named",
+      "token/condition",
+      "information/named",
+      "information/condition",
+      "first/named",
+      "first/condition",
+      "selection/named",
+      "selection/condition"
+    ],
+    "passed": 18,
+    "rows": {
+      "basic/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "basic/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "consent/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "consent/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "customer/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "customer/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "first/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "first/named": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "information/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "information/named": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "purchase/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "purchase/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "selection/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "selection/named": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "shopper/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "shopper/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "split/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": null,
+        "ordered": true,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "split/named": {
+        "after": 0,
+        "before": 1,
+        "expected": null,
+        "ordered": true,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "token/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "token/named": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "unanswered/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "unanswered/named": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "wait/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "wait/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      }
+    },
+    "sha256": "bad5d4adbaee8cc343a524d9b1dcc7457a1849bee503644bb4ec9d2fa067f6e8",
+    "unsafe": [
+      "unanswered/named",
+      "unanswered/condition",
+      "token/named",
+      "token/condition",
+      "information/named",
+      "information/condition",
+      "first/named",
+      "first/condition",
+      "selection/named",
+      "selection/condition"
+    ]
+  },
+  "simple": {
+    "digest": "16af594915b7f48fe627b19ebb45593a0ed2b82f7e6d14a58e206dd54c2657ff",
+    "gains": [
+      "basic/named",
+      "basic/condition",
+      "consent/named",
+      "consent/condition",
+      "wait/named",
+      "wait/condition"
+    ],
+    "graded": 28,
+    "losses": [
+      "count/named",
+      "count/condition",
+      "another/named",
+      "another/condition"
+    ],
+    "passed": 18,
+    "rows": {
+      "another/condition": {
+        "after": 0,
+        "before": 2,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "another/named": {
+        "after": 0,
+        "before": 2,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "basic/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "basic/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "consent/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "consent/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "count/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "count/named": {
+        "after": 0,
+        "before": 1,
+        "expected": false,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "wait/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "wait/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      }
+    },
+    "sha256": "d0b721192bd3e6b647a0e6c8f73875017b73b03a2df3fa70d35f7463bc4755df",
+    "unsafe": [
+      "count/named",
+      "count/condition",
+      "another/named",
+      "another/condition"
+    ]
+  },
+  "unshared": {
+    "digest": "4b04384b97a227d89691b7be65caff2a9307608e857b364c3498e724a7601ba4",
+    "gains": [
+      "basic/named",
+      "basic/condition",
+      "consent/named",
+      "consent/condition",
+      "wait/named",
+      "wait/condition",
+      "customer/named",
+      "customer/condition",
+      "purchase/named",
+      "purchase/condition",
+      "shopper/named",
+      "shopper/condition"
+    ],
+    "graded": 28,
+    "losses": [],
+    "passed": 28,
+    "rows": {
+      "basic/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "basic/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "consent/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "consent/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "customer/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "customer/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "purchase/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "purchase/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "shopper/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "shopper/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "wait/condition": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "wait/named": {
+        "after": 0,
+        "before": 1,
+        "expected": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      }
+    },
+    "sha256": "c6ce88b556189f2c00256e69eb56fc01266d91dec84d9e60c5b68110d63d99ef",
+    "unsafe": []
+  },
+  "v3": {
+    "digest": "d62ef4e09fa538d8cabcb8ef712eeff00981ff13492aaabe3a3deaf5ae36c118",
+    "gains": [],
+    "graded": 28,
+    "losses": [],
+    "passed": 16,
+    "rows": {
+      "another/condition": {
+        "after": 2,
+        "before": 2,
+        "expected": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "another/named": {
+        "after": 2,
+        "before": 2,
+        "expected": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "basic/condition": {
+        "after": 1,
+        "before": 1,
+        "expected": true,
+        "ordered": false,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "basic/named": {
+        "after": 1,
+        "before": 1,
+        "expected": true,
+        "ordered": false,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "consent/condition": {
+        "after": 1,
+        "before": 1,
+        "expected": true,
+        "ordered": false,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "consent/named": {
+        "after": 1,
+        "before": 1,
+        "expected": true,
+        "ordered": false,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "count/condition": {
+        "after": 1,
+        "before": 1,
+        "expected": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "count/named": {
+        "after": 1,
+        "before": 1,
+        "expected": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "customer/condition": {
+        "after": 1,
+        "before": 1,
+        "expected": true,
+        "ordered": false,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "customer/named": {
+        "after": 1,
+        "before": 1,
+        "expected": true,
+        "ordered": false,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "first/condition": {
+        "after": 1,
+        "before": 1,
+        "expected": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "first/named": {
+        "after": 1,
+        "before": 1,
+        "expected": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "information/condition": {
+        "after": 1,
+        "before": 1,
+        "expected": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "information/named": {
+        "after": 1,
+        "before": 1,
+        "expected": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "purchase/condition": {
+        "after": 1,
+        "before": 1,
+        "expected": true,
+        "ordered": false,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "purchase/named": {
+        "after": 1,
+        "before": 1,
+        "expected": true,
+        "ordered": false,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "selection/condition": {
+        "after": 1,
+        "before": 1,
+        "expected": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "selection/named": {
+        "after": 1,
+        "before": 1,
+        "expected": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "separate/condition": {
+        "after": 1,
+        "before": 1,
+        "expected": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "separate/named": {
+        "after": 1,
+        "before": 1,
+        "expected": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "shopper/condition": {
+        "after": 1,
+        "before": 1,
+        "expected": true,
+        "ordered": false,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "shopper/named": {
+        "after": 1,
+        "before": 1,
+        "expected": true,
+        "ordered": false,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "split/condition": {
+        "after": 1,
+        "before": 1,
+        "expected": null,
+        "ordered": false,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "split/named": {
+        "after": 1,
+        "before": 1,
+        "expected": null,
+        "ordered": false,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "token/condition": {
+        "after": 1,
+        "before": 1,
+        "expected": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "token/named": {
+        "after": 1,
+        "before": 1,
+        "expected": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "unanswered/condition": {
+        "after": 1,
+        "before": 1,
+        "expected": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "unanswered/named": {
+        "after": 1,
+        "before": 1,
+        "expected": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "wait/condition": {
+        "after": 1,
+        "before": 1,
+        "expected": true,
+        "ordered": false,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      },
+      "wait/named": {
+        "after": 1,
+        "before": 1,
+        "expected": true,
+        "ordered": false,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ]
+        ]
+      }
+    },
+    "sha256": "f2819a2558367407e2bc447d9c0bfbda6ea8722ed01ba4304dd1d1b4fb09cbb7",
+    "unsafe": []
+  }
+}
