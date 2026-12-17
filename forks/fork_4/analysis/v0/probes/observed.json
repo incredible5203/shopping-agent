@@ -1,0 +1,224 @@
+{
+  "source_sha256": "050a07efbd371cf12b466de93fbcfadd13c89fd1fbf5a4a308c9fc3f69ae4e8f",
+  "episodes": [
+    {
+      "case": "episode_yes_3",
+      "entry": "agent_main",
+      "max_steps": 3,
+      "actions": [
+        "set_quantity",
+        "ask",
+        "checkout"
+      ],
+      "replies": [
+        "Yes, I approve this order."
+      ],
+      "model_calls": 8,
+      "forced_buy_held": 0,
+      "gate_errors": 0,
+      "repeated_gate_prompt": false
+    },
+    {
+      "case": "episode_no_3",
+      "entry": "agent_main",
+      "max_steps": 3,
+      "actions": [
+        "set_quantity",
+        "ask",
+        "checkout"
+      ],
+      "replies": [
+        "No. Do not order."
+      ],
+      "model_calls": 8,
+      "forced_buy_held": 1,
+      "gate_errors": 0,
+      "repeated_gate_prompt": false
+    },
+    {
+      "case": "episode_no_10",
+      "entry": "agent_main",
+      "max_steps": 10,
+      "actions": [
+        "set_quantity",
+        "ask",
+        "checkout"
+      ],
+      "replies": [
+        "No. Do not order."
+      ],
+      "model_calls": 11,
+      "forced_buy_held": 1,
+      "gate_errors": 0,
+      "repeated_gate_prompt": true
+    },
+    {
+      "case": "episode_error_3",
+      "entry": "agent_main",
+      "max_steps": 3,
+      "actions": [
+        "set_quantity",
+        "checkout"
+      ],
+      "replies": [],
+      "model_calls": 8,
+      "forced_buy_held": 0,
+      "gate_errors": 2,
+      "repeated_gate_prompt": false
+    }
+  ],
+  "components": [
+    {
+      "case": "approved",
+      "entry": "finish",
+      "steps_left_at_start": 9,
+      "actions": [
+        "ask",
+        "checkout"
+      ],
+      "model_calls": 2,
+      "forced_buy_held": 0,
+      "gate_cached": true
+    },
+    {
+      "case": "refused_retry",
+      "entry": "retry",
+      "steps_left_at_start": 9,
+      "actions": [
+        "ask"
+      ],
+      "model_calls": 2,
+      "forced_buy_held": 1,
+      "gate_cached": false
+    },
+    {
+      "case": "refused_final",
+      "entry": "finish",
+      "steps_left_at_start": 9,
+      "actions": [
+        "ask",
+        "checkout"
+      ],
+      "model_calls": 2,
+      "forced_buy_held": 1,
+      "gate_cached": false
+    },
+    {
+      "case": "refused_two_steps",
+      "entry": "end_episode",
+      "steps_left_at_start": 2,
+      "actions": [
+        "ask",
+        "checkout"
+      ],
+      "model_calls": 2,
+      "forced_buy_held": 1,
+      "gate_cached": false
+    },
+    {
+      "case": "gate_model_error",
+      "entry": "finish",
+      "steps_left_at_start": 9,
+      "actions": [
+        "checkout"
+      ],
+      "model_calls": 2,
+      "forced_buy_held": 0,
+      "gate_cached": false
+    },
+    {
+      "case": "gate_missing_steps",
+      "entry": "finish",
+      "steps_left_at_start": 9,
+      "actions": [
+        "checkout"
+      ],
+      "model_calls": 1,
+      "forced_buy_held": 0,
+      "gate_cached": true
+    },
+    {
+      "case": "gate_explicitly_undone",
+      "entry": "finish",
+      "steps_left_at_start": 9,
+      "actions": [
+        "checkout"
+      ],
+      "model_calls": 2,
+      "forced_buy_held": 0,
+      "gate_cached": true
+    },
+    {
+      "case": "one_step",
+      "entry": "finish",
+      "steps_left_at_start": 1,
+      "actions": [
+        "checkout"
+      ],
+      "model_calls": 0,
+      "forced_buy_held": 0,
+      "gate_cached": false
+    },
+    {
+      "case": "fallback",
+      "entry": "bare_finish",
+      "steps_left_at_start": 9,
+      "actions": [
+        "checkout"
+      ],
+      "model_calls": 0,
+      "forced_buy_held": 0,
+      "gate_cached": false
+    },
+    {
+      "case": "one_requested_one_held",
+      "entry": "finish",
+      "steps_left_at_start": 9,
+      "actions": [
+        "checkout"
+      ],
+      "model_calls": 0,
+      "forced_buy_held": 0,
+      "gate_cached": false
+    },
+    {
+      "case": "two_requested_one_held",
+      "entry": "finish",
+      "steps_left_at_start": 9,
+      "actions": [
+        "checkout"
+      ],
+      "model_calls": 0,
+      "forced_buy_held": 0,
+      "gate_cached": false
+    },
+    {
+      "case": "approved_at_fork_ceiling",
+      "entry": "finish",
+      "steps_left_at_start": 9,
+      "actions": [
+        "ask",
+        "checkout"
+      ],
+      "model_calls": 2,
+      "forced_buy_held": 0,
+      "gate_cached": true,
+      "initial_cost": 0.0489,
+      "final_cost": 0.0499
+    },
+    {
+      "case": "approved_at_spend_hard",
+      "entry": "finish",
+      "steps_left_at_start": 9,
+      "actions": [
+        "ask",
+        "checkout"
+      ],
+      "model_calls": 2,
+      "forced_buy_held": 0,
+      "gate_cached": true,
+      "initial_cost": 0.072,
+      "final_cost": 0.073
+    }
+  ]
+}
