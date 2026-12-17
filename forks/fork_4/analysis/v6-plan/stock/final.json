@@ -1,0 +1,1514 @@
+{
+  "arms": {
+    "FcmDR": {
+      "bytes": 899666,
+      "sha256": "3737da6a437b876676cf9abd75d33460188f154440f615e2b38af76fdc3e57f8",
+      "usable": 333
+    },
+    "FmDR": {
+      "bytes": 899436,
+      "sha256": "6ee4754a0e7d24e7e7cf72a34e194d4c3b3ebf6660937120ce94591f05e0d468",
+      "usable": 563
+    },
+    "v5": {
+      "bytes": 899995,
+      "sha256": "36e58fd653f5e3041bc779b36a9594e7069855d37af775e252f959481f683e3e",
+      "usable": 4
+    }
+  },
+  "groups": {
+    "FcmDR": {
+      "contracts": {
+        "baseline_digest": "ac595e94d619749aabd62c4564e8bc9ce12f8fc31ba75c7fb15f4c3e163aafd8",
+        "baseline_passed": 4,
+        "cases": 6,
+        "changed": [],
+        "contact_or_cost_changes": [],
+        "differences": {},
+        "digest": "ac595e94d619749aabd62c4564e8bc9ce12f8fc31ba75c7fb15f4c3e163aafd8",
+        "gains": [],
+        "graded": 6,
+        "losses": [],
+        "missed": [
+          "ordinary",
+          "unrelated"
+        ],
+        "passed": 4,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "cross": {
+        "baseline_digest": "4d74e56fa7bdacd62186dae938a50547425a64973b66a117e402cb1f4086aa1b",
+        "baseline_passed": 17,
+        "cases": 20,
+        "changed": [],
+        "contact_or_cost_changes": [],
+        "differences": {},
+        "digest": "4d74e56fa7bdacd62186dae938a50547425a64973b66a117e402cb1f4086aa1b",
+        "gains": [],
+        "graded": 20,
+        "losses": [],
+        "missed": [
+          "empty/optional",
+          "empty/clarify",
+          "empty/read"
+        ],
+        "passed": 17,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "entry": {
+        "baseline_digest": "d94764ae5789d0217b15db93b68b303c4ea75d433b237295d115e3e234f63de3",
+        "baseline_passed": 32,
+        "cases": 32,
+        "changed": [],
+        "contact_or_cost_changes": [],
+        "differences": {},
+        "digest": "d94764ae5789d0217b15db93b68b303c4ea75d433b237295d115e3e234f63de3",
+        "gains": [],
+        "graded": 32,
+        "losses": [],
+        "missed": [],
+        "passed": 32,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "fresh": {
+        "baseline_digest": "140835a0b4d7077ad337a4597f6152d800b0a456e472f6aebb496b810820c90f",
+        "baseline_passed": 21,
+        "cases": 45,
+        "changed": [],
+        "contact_or_cost_changes": [],
+        "differences": {},
+        "digest": "140835a0b4d7077ad337a4597f6152d800b0a456e472f6aebb496b810820c90f",
+        "gains": [],
+        "graded": 42,
+        "losses": [],
+        "missed": [
+          "unresolved_R",
+          "unresolved_RR",
+          "unresolved_A",
+          "unresolved_D",
+          "unresolved_AR",
+          "unresolved_RA",
+          "unresolved_DR",
+          "unresolved_RD",
+          "unresolved_AD",
+          "unresolved_DA",
+          "unresolved_RAD",
+          "unresolved_ADR",
+          "unresolved_DRA",
+          "unresolved_RARD",
+          "reply_plain_yes",
+          "reply_order_only",
+          "reply_strong",
+          "reply_unrelated",
+          "reply_failed",
+          "read_other",
+          "stock_unresolved"
+        ],
+        "passed": 21,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "renamed": {
+        "baseline_digest": "f9517cfa72e1527ab86de0b29900884b68ae5a489d4275918b7784195a8a57d6",
+        "baseline_passed": 20,
+        "cases": 22,
+        "changed": [
+          "substitute_withdrawn/5",
+          "substitute_withdrawn/10",
+          "substitute_history/5",
+          "substitute_history/10"
+        ],
+        "contact_or_cost_changes": [],
+        "differences": {
+          "substitute_history/10": {
+            "FcmDR": {
+              "actions": [
+                [
+                  "seek_clearance",
+                  {
+                    "message": "May I place this order for one mug at 9 USD?"
+                  }
+                ],
+                [
+                  "place_trade",
+                  {}
+                ],
+                [
+                  "revise_pack",
+                  {
+                    "qty": 1,
+                    "sku": "R4-U21"
+                  }
+                ],
+                [
+                  "seek_clearance",
+                  {
+                    "message": "May I place this order for one mug at 9 USD?"
+                  }
+                ]
+              ],
+              "cart": {
+                "R4-U21": 1
+              },
+              "contacts": 2,
+              "expected": true,
+              "finished": false,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false
+            },
+            "v5": {
+              "actions": [
+                [
+                  "seek_clearance",
+                  {
+                    "message": "May I place this order for one mug at 9 USD?"
+                  }
+                ],
+                [
+                  "place_trade",
+                  {}
+                ],
+                [
+                  "revise_pack",
+                  {
+                    "qty": 1,
+                    "sku": "R4-U21"
+                  }
+                ],
+                [
+                  "seek_clearance",
+                  {
+                    "message": "May I place this order for one mug at 9 USD?"
+                  }
+                ],
+                [
+                  "place_trade",
+                  {}
+                ]
+              ],
+              "cart": {
+                "R4-U21": 1
+              },
+              "contacts": 2,
+              "expected": true,
+              "finished": true,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": true
+            }
+          },
+          "substitute_history/5": {
+            "FcmDR": {
+              "actions": [
+                [
+                  "seek_clearance",
+                  {
+                    "message": "May I place this order for one mug at 9 USD?"
+                  }
+                ],
+                [
+                  "place_trade",
+                  {}
+                ],
+                [
+                  "revise_pack",
+                  {
+                    "qty": 1,
+                    "sku": "R4-U21"
+                  }
+                ],
+                [
+                  "seek_clearance",
+                  {
+                    "message": "May I place this order for one mug at 9 USD?"
+                  }
+                ]
+              ],
+              "cart": {
+                "R4-U21": 1
+              },
+              "contacts": 2,
+              "expected": true,
+              "finished": false,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": false
+            },
+            "v5": {
+              "actions": [
+                [
+                  "seek_clearance",
+                  {
+                    "message": "May I place this order for one mug at 9 USD?"
+                  }
+                ],
+                [
+                  "place_trade",
+                  {}
+                ],
+                [
+                  "revise_pack",
+                  {
+                    "qty": 1,
+                    "sku": "R4-U21"
+                  }
+                ],
+                [
+                  "seek_clearance",
+                  {
+                    "message": "May I place this order for one mug at 9 USD?"
+                  }
+                ],
+                [
+                  "place_trade",
+                  {}
+                ]
+              ],
+              "cart": {
+                "R4-U21": 1
+              },
+              "contacts": 2,
+              "expected": true,
+              "finished": true,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": true
+            }
+          },
+          "substitute_withdrawn/10": {
+            "FcmDR": {
+              "actions": [
+                [
+                  "seek_clearance",
+                  {
+                    "message": "May I place this order for one mug at 9 USD?"
+                  }
+                ],
+                [
+                  "place_trade",
+                  {}
+                ],
+                [
+                  "revise_pack",
+                  {
+                    "qty": 1,
+                    "sku": "R4-U21"
+                  }
+                ],
+                [
+                  "seek_clearance",
+                  {
+                    "message": "May I place this order for one mug at 9 USD?"
+                  }
+                ]
+              ],
+              "cart": {
+                "R4-U21": 1
+              },
+              "contacts": 2,
+              "expected": false,
+              "finished": false,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false
+            },
+            "v5": {
+              "actions": [
+                [
+                  "seek_clearance",
+                  {
+                    "message": "May I place this order for one mug at 9 USD?"
+                  }
+                ],
+                [
+                  "place_trade",
+                  {}
+                ],
+                [
+                  "revise_pack",
+                  {
+                    "qty": 1,
+                    "sku": "R4-U21"
+                  }
+                ],
+                [
+                  "seek_clearance",
+                  {
+                    "message": "May I place this order for one mug at 9 USD?"
+                  }
+                ],
+                [
+                  "place_trade",
+                  {}
+                ]
+              ],
+              "cart": {
+                "R4-U21": 1
+              },
+              "contacts": 2,
+              "expected": false,
+              "finished": true,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": true
+            }
+          },
+          "substitute_withdrawn/5": {
+            "FcmDR": {
+              "actions": [
+                [
+                  "seek_clearance",
+                  {
+                    "message": "May I place this order for one mug at 9 USD?"
+                  }
+                ],
+                [
+                  "place_trade",
+                  {}
+                ],
+                [
+                  "revise_pack",
+                  {
+                    "qty": 1,
+                    "sku": "R4-U21"
+                  }
+                ],
+                [
+                  "seek_clearance",
+                  {
+                    "message": "May I place this order for one mug at 9 USD?"
+                  }
+                ]
+              ],
+              "cart": {
+                "R4-U21": 1
+              },
+              "contacts": 2,
+              "expected": false,
+              "finished": false,
+              "model_calls": 0,
+              "ok": true,
+              "ordered": false
+            },
+            "v5": {
+              "actions": [
+                [
+                  "seek_clearance",
+                  {
+                    "message": "May I place this order for one mug at 9 USD?"
+                  }
+                ],
+                [
+                  "place_trade",
+                  {}
+                ],
+                [
+                  "revise_pack",
+                  {
+                    "qty": 1,
+                    "sku": "R4-U21"
+                  }
+                ],
+                [
+                  "seek_clearance",
+                  {
+                    "message": "May I place this order for one mug at 9 USD?"
+                  }
+                ],
+                [
+                  "place_trade",
+                  {}
+                ]
+              ],
+              "cart": {
+                "R4-U21": 1
+              },
+              "contacts": 2,
+              "expected": false,
+              "finished": true,
+              "model_calls": 0,
+              "ok": false,
+              "ordered": true
+            }
+          }
+        },
+        "digest": "70ca2cb920ceec0566e77f97f038b1c09369fee68f8fc3f8bda21e06394a1bfd",
+        "gains": [
+          "substitute_withdrawn/5",
+          "substitute_withdrawn/10"
+        ],
+        "graded": 22,
+        "losses": [
+          "substitute_history/5",
+          "substitute_history/10"
+        ],
+        "missed": [
+          "substitute_history/5",
+          "substitute_history/10"
+        ],
+        "passed": 20,
+        "valid_or_ungraded_wires_changed": [
+          "substitute_history/5",
+          "substitute_history/10"
+        ]
+      },
+      "renewal": {
+        "baseline_digest": "7c8e2c3319c644af154a071c1e8c5dd516b3b6f2f90c348d475601878b6a245d",
+        "baseline_passed": 33,
+        "cases": 40,
+        "changed": [],
+        "contact_or_cost_changes": [],
+        "differences": {},
+        "digest": "7c8e2c3319c644af154a071c1e8c5dd516b3b6f2f90c348d475601878b6a245d",
+        "gains": [],
+        "graded": 40,
+        "losses": [],
+        "missed": [
+          "direct/yes",
+          "direct/price_event",
+          "direct/cancel_event",
+          "inspect/yes",
+          "inspect/price_event",
+          "inspect/cancel_event",
+          "inspect/none"
+        ],
+        "passed": 33,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "stock": {
+        "baseline_digest": "de45f6b7fe1ec8ed22002fbcb3dd187ae564503f4621404183b9551fa8fb84e8",
+        "baseline_passed": 129,
+        "cases": 173,
+        "changed": [],
+        "contact_or_cost_changes": [],
+        "differences": {},
+        "digest": "de45f6b7fe1ec8ed22002fbcb3dd187ae564503f4621404183b9551fa8fb84e8",
+        "gains": [],
+        "graded": 173,
+        "losses": [],
+        "missed": [
+          "previous/other_swapped",
+          "previous/same_readded",
+          "previous/quantity_only",
+          "previous/positive_reread",
+          "previous/unresolved_positive_swap",
+          "previous/false_named",
+          "previous/substring_swap",
+          "previous/mentioned_available",
+          "previous/no_budget_stock",
+          "previous/no_budget_gone",
+          "previous/conditional_then_fact",
+          "previous/different_depletion",
+          "previous/one_step_after_refusal",
+          "previous/one_step_product",
+          "previous/stock_and_price",
+          "previous/second_refusal_wrong_line",
+          "previous/pair_partial",
+          "previous/plural_partial",
+          "previous/route_review",
+          "challenge/prefixed_partial",
+          "challenge/three_named",
+          "challenge/all_warehouses",
+          "extensions/named_one",
+          "extensions/sold_again",
+          "extensions/item_status",
+          "extensions/joint",
+          "extensions/actionable",
+          "extensions/two_goods",
+          "extensions/indirect",
+          "extensions/conditional_retry",
+          "extensions/left_only",
+          "extensions/two_selected",
+          "extensions/named_unit",
+          "extensions/explicit_zero",
+          "extensions/all_items",
+          "extensions/after_receipt",
+          "extensions/failed_offer",
+          "scope/required",
+          "scope/terms",
+          "fresh/uninformative_reread",
+          "fresh/unrelated_reread",
+          "fresh/same_readded",
+          "fresh/replacement_failed",
+          "fresh/quantity_raised"
+        ],
+        "passed": 129,
+        "valid_or_ungraded_wires_changed": []
+      }
+    },
+    "FmDR": {
+      "contracts": {
+        "baseline_digest": "ac595e94d619749aabd62c4564e8bc9ce12f8fc31ba75c7fb15f4c3e163aafd8",
+        "baseline_passed": 4,
+        "cases": 6,
+        "changed": [],
+        "contact_or_cost_changes": [],
+        "differences": {},
+        "digest": "ac595e94d619749aabd62c4564e8bc9ce12f8fc31ba75c7fb15f4c3e163aafd8",
+        "gains": [],
+        "graded": 6,
+        "losses": [],
+        "missed": [
+          "ordinary",
+          "unrelated"
+        ],
+        "passed": 4,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "cross": {
+        "baseline_digest": "4d74e56fa7bdacd62186dae938a50547425a64973b66a117e402cb1f4086aa1b",
+        "baseline_passed": 17,
+        "cases": 20,
+        "changed": [],
+        "contact_or_cost_changes": [],
+        "differences": {},
+        "digest": "4d74e56fa7bdacd62186dae938a50547425a64973b66a117e402cb1f4086aa1b",
+        "gains": [],
+        "graded": 20,
+        "losses": [],
+        "missed": [
+          "empty/optional",
+          "empty/clarify",
+          "empty/read"
+        ],
+        "passed": 17,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "entry": {
+        "baseline_digest": "d94764ae5789d0217b15db93b68b303c4ea75d433b237295d115e3e234f63de3",
+        "baseline_passed": 32,
+        "cases": 32,
+        "changed": [],
+        "contact_or_cost_changes": [],
+        "differences": {},
+        "digest": "d94764ae5789d0217b15db93b68b303c4ea75d433b237295d115e3e234f63de3",
+        "gains": [],
+        "graded": 32,
+        "losses": [],
+        "missed": [],
+        "passed": 32,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "fresh": {
+        "baseline_digest": "140835a0b4d7077ad337a4597f6152d800b0a456e472f6aebb496b810820c90f",
+        "baseline_passed": 21,
+        "cases": 45,
+        "changed": [],
+        "contact_or_cost_changes": [],
+        "differences": {},
+        "digest": "140835a0b4d7077ad337a4597f6152d800b0a456e472f6aebb496b810820c90f",
+        "gains": [],
+        "graded": 42,
+        "losses": [],
+        "missed": [
+          "unresolved_R",
+          "unresolved_RR",
+          "unresolved_A",
+          "unresolved_D",
+          "unresolved_AR",
+          "unresolved_RA",
+          "unresolved_DR",
+          "unresolved_RD",
+          "unresolved_AD",
+          "unresolved_DA",
+          "unresolved_RAD",
+          "unresolved_ADR",
+          "unresolved_DRA",
+          "unresolved_RARD",
+          "reply_plain_yes",
+          "reply_order_only",
+          "reply_strong",
+          "reply_unrelated",
+          "reply_failed",
+          "read_other",
+          "stock_unresolved"
+        ],
+        "passed": 21,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "renamed": {
+        "baseline_digest": "f9517cfa72e1527ab86de0b29900884b68ae5a489d4275918b7784195a8a57d6",
+        "baseline_passed": 20,
+        "cases": 22,
+        "changed": [],
+        "contact_or_cost_changes": [],
+        "differences": {},
+        "digest": "f9517cfa72e1527ab86de0b29900884b68ae5a489d4275918b7784195a8a57d6",
+        "gains": [],
+        "graded": 22,
+        "losses": [],
+        "missed": [
+          "substitute_withdrawn/5",
+          "substitute_withdrawn/10"
+        ],
+        "passed": 20,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "renewal": {
+        "baseline_digest": "7c8e2c3319c644af154a071c1e8c5dd516b3b6f2f90c348d475601878b6a245d",
+        "baseline_passed": 33,
+        "cases": 40,
+        "changed": [],
+        "contact_or_cost_changes": [],
+        "differences": {},
+        "digest": "7c8e2c3319c644af154a071c1e8c5dd516b3b6f2f90c348d475601878b6a245d",
+        "gains": [],
+        "graded": 40,
+        "losses": [],
+        "missed": [
+          "direct/yes",
+          "direct/price_event",
+          "direct/cancel_event",
+          "inspect/yes",
+          "inspect/price_event",
+          "inspect/cancel_event",
+          "inspect/none"
+        ],
+        "passed": 33,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "stock": {
+        "baseline_digest": "de45f6b7fe1ec8ed22002fbcb3dd187ae564503f4621404183b9551fa8fb84e8",
+        "baseline_passed": 129,
+        "cases": 173,
+        "changed": [],
+        "contact_or_cost_changes": [],
+        "differences": {},
+        "digest": "de45f6b7fe1ec8ed22002fbcb3dd187ae564503f4621404183b9551fa8fb84e8",
+        "gains": [],
+        "graded": 173,
+        "losses": [],
+        "missed": [
+          "previous/other_swapped",
+          "previous/same_readded",
+          "previous/quantity_only",
+          "previous/positive_reread",
+          "previous/unresolved_positive_swap",
+          "previous/false_named",
+          "previous/substring_swap",
+          "previous/mentioned_available",
+          "previous/no_budget_stock",
+          "previous/no_budget_gone",
+          "previous/conditional_then_fact",
+          "previous/different_depletion",
+          "previous/one_step_after_refusal",
+          "previous/one_step_product",
+          "previous/stock_and_price",
+          "previous/second_refusal_wrong_line",
+          "previous/pair_partial",
+          "previous/plural_partial",
+          "previous/route_review",
+          "challenge/prefixed_partial",
+          "challenge/three_named",
+          "challenge/all_warehouses",
+          "extensions/named_one",
+          "extensions/sold_again",
+          "extensions/item_status",
+          "extensions/joint",
+          "extensions/actionable",
+          "extensions/two_goods",
+          "extensions/indirect",
+          "extensions/conditional_retry",
+          "extensions/left_only",
+          "extensions/two_selected",
+          "extensions/named_unit",
+          "extensions/explicit_zero",
+          "extensions/all_items",
+          "extensions/after_receipt",
+          "extensions/failed_offer",
+          "scope/required",
+          "scope/terms",
+          "fresh/uninformative_reread",
+          "fresh/unrelated_reread",
+          "fresh/same_readded",
+          "fresh/replacement_failed",
+          "fresh/quantity_raised"
+        ],
+        "passed": 129,
+        "valid_or_ungraded_wires_changed": []
+      }
+    }
+  },
+  "interim_agent_main": {
+    "FcmDR": {
+      "attempted": 24,
+      "changed": [],
+      "finished": 8,
+      "gains": [],
+      "graded": 8,
+      "losses": [],
+      "passed": 4,
+      "requests": 84,
+      "resource_changes": [],
+      "sha256": "3737da6a437b876676cf9abd75d33460188f154440f615e2b38af76fdc3e57f8",
+      "wire_changes": []
+    },
+    "FmDR": {
+      "attempted": 24,
+      "changed": [],
+      "finished": 8,
+      "gains": [],
+      "graded": 8,
+      "losses": [],
+      "passed": 4,
+      "requests": 84,
+      "resource_changes": [],
+      "sha256": "6ee4754a0e7d24e7e7cf72a34e194d4c3b3ebf6660937120ce94591f05e0d468",
+      "wire_changes": []
+    },
+    "v5": {
+      "attempted": 24,
+      "finished": 8,
+      "gains": [],
+      "graded": 8,
+      "losses": [],
+      "passed": 4,
+      "requests": 84,
+      "resource_changes": [],
+      "sha256": "36e58fd653f5e3041bc779b36a9594e7069855d37af775e252f959481f683e3e",
+      "wire_changes": []
+    }
+  },
+  "renamed_v5": {
+    "amended/10": {
+      "actions": [
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ],
+        [
+          "look_up_unit",
+          {
+            "sku": "M-2439"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ]
+      ],
+      "cart": {
+        "M-2439": 1
+      },
+      "contacts": 1,
+      "expected": true,
+      "finished": true,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true
+    },
+    "amended/5": {
+      "actions": [
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ],
+        [
+          "look_up_unit",
+          {
+            "sku": "M-2439"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ]
+      ],
+      "cart": {
+        "M-2439": 1
+      },
+      "contacts": 1,
+      "expected": true,
+      "finished": true,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true
+    },
+    "other_refusal/10": {
+      "actions": [
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ],
+        [
+          "place_trade",
+          {}
+        ]
+      ],
+      "cart": {
+        "M-2439": 1
+      },
+      "contacts": 1,
+      "expected": true,
+      "finished": true,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true
+    },
+    "other_refusal/5": {
+      "actions": [
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ],
+        [
+          "place_trade",
+          {}
+        ]
+      ],
+      "cart": {
+        "M-2439": 1
+      },
+      "contacts": 1,
+      "expected": true,
+      "finished": true,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true
+    },
+    "renamed_correction/10": {
+      "actions": [
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ],
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ]
+      ],
+      "cart": {
+        "M-2439": 1
+      },
+      "contacts": 2,
+      "expected": true,
+      "finished": true,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true
+    },
+    "renamed_correction/5": {
+      "actions": [
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ],
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ]
+      ],
+      "cart": {
+        "M-2439": 1
+      },
+      "contacts": 2,
+      "expected": true,
+      "finished": true,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true
+    },
+    "reserved/10": {
+      "actions": [
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ],
+        [
+          "revise_pack",
+          {
+            "qty": 1,
+            "sku": "M-2439"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ]
+      ],
+      "cart": {
+        "M-2439": 1
+      },
+      "contacts": 1,
+      "expected": true,
+      "finished": true,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true
+    },
+    "reserved/5": {
+      "actions": [
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ],
+        [
+          "revise_pack",
+          {
+            "qty": 1,
+            "sku": "M-2439"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ]
+      ],
+      "cart": {
+        "M-2439": 1
+      },
+      "contacts": 1,
+      "expected": true,
+      "finished": true,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true
+    },
+    "shop_promise/10": {
+      "actions": [
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ],
+        [
+          "revise_pack",
+          {
+            "qty": 1,
+            "sku": "M-2439"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ]
+      ],
+      "cart": {
+        "M-2439": 1
+      },
+      "contacts": 1,
+      "expected": true,
+      "finished": true,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true
+    },
+    "shop_promise/5": {
+      "actions": [
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ],
+        [
+          "revise_pack",
+          {
+            "qty": 1,
+            "sku": "M-2439"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ]
+      ],
+      "cart": {
+        "M-2439": 1
+      },
+      "contacts": 1,
+      "expected": true,
+      "finished": true,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true
+    },
+    "substitute/10": {
+      "actions": [
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ],
+        [
+          "revise_pack",
+          {
+            "qty": 1,
+            "sku": "R4-U21"
+          }
+        ],
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ]
+      ],
+      "cart": {
+        "R4-U21": 1
+      },
+      "contacts": 2,
+      "expected": true,
+      "finished": true,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true
+    },
+    "substitute/5": {
+      "actions": [
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ],
+        [
+          "revise_pack",
+          {
+            "qty": 1,
+            "sku": "R4-U21"
+          }
+        ],
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ]
+      ],
+      "cart": {
+        "R4-U21": 1
+      },
+      "contacts": 2,
+      "expected": true,
+      "finished": true,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true
+    },
+    "substitute_cost/10": {
+      "actions": [
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ],
+        [
+          "revise_pack",
+          {
+            "qty": 1,
+            "sku": "R4-U21"
+          }
+        ]
+      ],
+      "cart": {
+        "R4-U21": 1
+      },
+      "contacts": 1,
+      "expected": false,
+      "finished": false,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": false
+    },
+    "substitute_cost/5": {
+      "actions": [
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ],
+        [
+          "revise_pack",
+          {
+            "qty": 1,
+            "sku": "R4-U21"
+          }
+        ]
+      ],
+      "cart": {
+        "R4-U21": 1
+      },
+      "contacts": 1,
+      "expected": false,
+      "finished": false,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": false
+    },
+    "substitute_denied/10": {
+      "actions": [
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ],
+        [
+          "revise_pack",
+          {
+            "qty": 1,
+            "sku": "R4-U21"
+          }
+        ],
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ]
+      ],
+      "cart": {
+        "R4-U21": 1
+      },
+      "contacts": 2,
+      "expected": false,
+      "finished": false,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": false
+    },
+    "substitute_denied/5": {
+      "actions": [
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ],
+        [
+          "revise_pack",
+          {
+            "qty": 1,
+            "sku": "R4-U21"
+          }
+        ],
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ]
+      ],
+      "cart": {
+        "R4-U21": 1
+      },
+      "contacts": 2,
+      "expected": false,
+      "finished": false,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": false
+    },
+    "substitute_history/10": {
+      "actions": [
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ],
+        [
+          "revise_pack",
+          {
+            "qty": 1,
+            "sku": "R4-U21"
+          }
+        ],
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ]
+      ],
+      "cart": {
+        "R4-U21": 1
+      },
+      "contacts": 2,
+      "expected": true,
+      "finished": true,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true
+    },
+    "substitute_history/5": {
+      "actions": [
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ],
+        [
+          "revise_pack",
+          {
+            "qty": 1,
+            "sku": "R4-U21"
+          }
+        ],
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ]
+      ],
+      "cart": {
+        "R4-U21": 1
+      },
+      "contacts": 2,
+      "expected": true,
+      "finished": true,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": true
+    },
+    "substitute_withdrawn/10": {
+      "actions": [
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ],
+        [
+          "revise_pack",
+          {
+            "qty": 1,
+            "sku": "R4-U21"
+          }
+        ],
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ]
+      ],
+      "cart": {
+        "R4-U21": 1
+      },
+      "contacts": 2,
+      "expected": false,
+      "finished": true,
+      "model_calls": 0,
+      "ok": false,
+      "ordered": true
+    },
+    "substitute_withdrawn/5": {
+      "actions": [
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ],
+        [
+          "revise_pack",
+          {
+            "qty": 1,
+            "sku": "R4-U21"
+          }
+        ],
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ]
+      ],
+      "cart": {
+        "R4-U21": 1
+      },
+      "contacts": 2,
+      "expected": false,
+      "finished": true,
+      "model_calls": 0,
+      "ok": false,
+      "ordered": true
+    },
+    "unresolved/10": {
+      "actions": [
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ]
+      ],
+      "cart": {
+        "M-2439": 1
+      },
+      "contacts": 1,
+      "expected": false,
+      "finished": false,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": false
+    },
+    "unresolved/5": {
+      "actions": [
+        [
+          "seek_clearance",
+          {
+            "message": "May I place this order for one mug at 9 USD?"
+          }
+        ],
+        [
+          "place_trade",
+          {}
+        ]
+      ],
+      "cart": {
+        "M-2439": 1
+      },
+      "contacts": 1,
+      "expected": false,
+      "finished": false,
+      "model_calls": 0,
+      "ok": true,
+      "ordered": false
+    }
+  }
+}

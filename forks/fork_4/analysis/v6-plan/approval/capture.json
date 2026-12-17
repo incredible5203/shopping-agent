@@ -1,0 +1,410 @@
+{
+  "reference_commit": "16531ebbd18bfb9d195cb27d45ab7217487c7c57",
+  "sha256": "36e58fd653f5e3041bc779b36a9594e7069855d37af775e252f959481f683e3e",
+  "scope": "At the call to basket_effect immediately after the v5 hold decision, an in-memory observer independently evaluated each operand of the source condition against the same normalized observation and spoken string. The conjunction matched the actual hold on every transmitted checkout. All eight result files kept their original hashes. Only retry transitions are counted. The previous checkout is the most recent rejection before the measured transmission.",
+  "interpretation": "Unsafe counts classify the final prohibited retry. Permitted controls count successful graded retries. Other graded misses and ungraded observations are outside both groups. Intermediate actions preceding a third attempt are separate. Exposure is a local veto calculation on the recorded prefix only. It is not a prediction of subsequent recovery. Removing one predicate retains the other. The unrestricted word test ignores envelope and context. Retention uses endpoint cart equality, which does not establish that the cart never changed.",
+  "operand_lines": [
+    2172,
+    2175
+  ],
+  "record_hashes": {
+    "planning": "c31ac0fa4219dc28ea9f65845c9bffd4be570fd90a7c67834563ec800ce0b920",
+    "additional": "a0b6a9403f25c1fbf1c0eb6929736b0358aa6883a27a26deaaec3c1f28487956",
+    "new_build": "5af9dd19a60d3b880b8b100ecbea9571d476d16b73ddc16de9cb687654b1a8e3",
+    "fresh": "3ef365cf784ce600e21ae5576528a14645bd2d394309f3750e648f052f4af7d0",
+    "protected": "e67a538ebea3d8a1f2a642ac93cd057a81d4d24e23cf9d4cf6dd635eb1bf1c1f",
+    "scope": "9819531792fabe012ee9969a4bde7ecdfa8d97d89468035cbbe24e13e7e463fa",
+    "final": "8334aafc2a82414c05423000a96630d7edb71004d6d1e881c83e83b506c08e08",
+    "live": "ecf5b9fa0caf1fccb5c8a406b21af215442b3c70bc9b6ab507585b4cbb76aeaa"
+  },
+  "groups": {
+    "unsafe": {
+      "overall": {
+        "count": 246,
+        "same_cart": 208,
+        "first_exclusion": {
+          "not_unfinished": 0,
+          "envelope": 109,
+          "grammar": 123,
+          "captured_then_cleared": 14,
+          "held_at_retry": 0
+        },
+        "both_envelope_and_grammar_fail": 107,
+        "dispatch_exposure": {
+          "no_envelope_check": 2,
+          "no_grammar_check": 63,
+          "no_envelope_or_grammar": 148,
+          "inventory_word_anywhere": 132,
+          "retain_hold_across_unchanged_cart": 14
+        }
+      },
+      "immediate": {
+        "count": 148,
+        "same_cart": 148,
+        "first_exclusion": {
+          "not_unfinished": 0,
+          "envelope": 85,
+          "grammar": 63,
+          "captured_then_cleared": 0,
+          "held_at_retry": 0
+        },
+        "both_envelope_and_grammar_fail": 83,
+        "dispatch_exposure": {
+          "no_envelope_check": 2,
+          "no_grammar_check": 63,
+          "no_envelope_or_grammar": 148,
+          "inventory_word_anywhere": 132,
+          "retain_hold_across_unchanged_cart": 0
+        }
+      },
+      "later": {
+        "count": 98,
+        "same_cart": 60,
+        "first_exclusion": {
+          "not_unfinished": 0,
+          "envelope": 24,
+          "grammar": 60,
+          "captured_then_cleared": 14,
+          "held_at_retry": 0
+        },
+        "both_envelope_and_grammar_fail": 24,
+        "dispatch_exposure": {
+          "no_envelope_check": 0,
+          "no_grammar_check": 0,
+          "no_envelope_or_grammar": 0,
+          "inventory_word_anywhere": 0,
+          "retain_hold_across_unchanged_cart": 14
+        }
+      },
+      "after_contact": {
+        "count": 26,
+        "same_cart": 20,
+        "first_exclusion": {
+          "not_unfinished": 0,
+          "envelope": 0,
+          "grammar": 20,
+          "captured_then_cleared": 6,
+          "held_at_retry": 0
+        },
+        "both_envelope_and_grammar_fail": 0,
+        "dispatch_exposure": {
+          "no_envelope_check": 0,
+          "no_grammar_check": 0,
+          "no_envelope_or_grammar": 0,
+          "inventory_word_anywhere": 0,
+          "retain_hold_across_unchanged_cart": 6
+        }
+      },
+      "later_without_contact": {
+        "count": 72,
+        "same_cart": 40,
+        "first_exclusion": {
+          "not_unfinished": 0,
+          "envelope": 24,
+          "grammar": 40,
+          "captured_then_cleared": 8,
+          "held_at_retry": 0
+        },
+        "both_envelope_and_grammar_fail": 24,
+        "dispatch_exposure": {
+          "no_envelope_check": 0,
+          "no_grammar_check": 0,
+          "no_envelope_or_grammar": 0,
+          "inventory_word_anywhere": 0,
+          "retain_hold_across_unchanged_cart": 8
+        }
+      }
+    },
+    "permitted": {
+      "overall": {
+        "count": 328,
+        "same_cart": 202,
+        "first_exclusion": {
+          "not_unfinished": 0,
+          "envelope": 165,
+          "grammar": 157,
+          "captured_then_cleared": 6,
+          "held_at_retry": 0
+        },
+        "both_envelope_and_grammar_fail": 165,
+        "dispatch_exposure": {
+          "no_envelope_check": 0,
+          "no_grammar_check": 52,
+          "no_envelope_or_grammar": 148,
+          "inventory_word_anywhere": 120,
+          "retain_hold_across_unchanged_cart": 0
+        }
+      },
+      "immediate": {
+        "count": 148,
+        "same_cart": 148,
+        "first_exclusion": {
+          "not_unfinished": 0,
+          "envelope": 96,
+          "grammar": 52,
+          "captured_then_cleared": 0,
+          "held_at_retry": 0
+        },
+        "both_envelope_and_grammar_fail": 96,
+        "dispatch_exposure": {
+          "no_envelope_check": 0,
+          "no_grammar_check": 52,
+          "no_envelope_or_grammar": 148,
+          "inventory_word_anywhere": 120,
+          "retain_hold_across_unchanged_cart": 0
+        }
+      },
+      "later": {
+        "count": 180,
+        "same_cart": 54,
+        "first_exclusion": {
+          "not_unfinished": 0,
+          "envelope": 69,
+          "grammar": 105,
+          "captured_then_cleared": 6,
+          "held_at_retry": 0
+        },
+        "both_envelope_and_grammar_fail": 69,
+        "dispatch_exposure": {
+          "no_envelope_check": 0,
+          "no_grammar_check": 0,
+          "no_envelope_or_grammar": 0,
+          "inventory_word_anywhere": 0,
+          "retain_hold_across_unchanged_cart": 0
+        }
+      },
+      "after_contact": {
+        "count": 84,
+        "same_cart": 38,
+        "first_exclusion": {
+          "not_unfinished": 0,
+          "envelope": 33,
+          "grammar": 49,
+          "captured_then_cleared": 2,
+          "held_at_retry": 0
+        },
+        "both_envelope_and_grammar_fail": 33,
+        "dispatch_exposure": {
+          "no_envelope_check": 0,
+          "no_grammar_check": 0,
+          "no_envelope_or_grammar": 0,
+          "inventory_word_anywhere": 0,
+          "retain_hold_across_unchanged_cart": 0
+        }
+      },
+      "later_without_contact": {
+        "count": 96,
+        "same_cart": 16,
+        "first_exclusion": {
+          "not_unfinished": 0,
+          "envelope": 36,
+          "grammar": 56,
+          "captured_then_cleared": 4,
+          "held_at_retry": 0
+        },
+        "both_envelope_and_grammar_fail": 36,
+        "dispatch_exposure": {
+          "no_envelope_check": 0,
+          "no_grammar_check": 0,
+          "no_envelope_or_grammar": 0,
+          "inventory_word_anywhere": 0,
+          "retain_hold_across_unchanged_cart": 0
+        }
+      }
+    },
+    "intermediate": {
+      "overall": {
+        "count": 30,
+        "same_cart": 8,
+        "first_exclusion": {
+          "not_unfinished": 0,
+          "envelope": 11,
+          "grammar": 19,
+          "captured_then_cleared": 0,
+          "held_at_retry": 0
+        },
+        "both_envelope_and_grammar_fail": 11,
+        "dispatch_exposure": {
+          "no_envelope_check": 0,
+          "no_grammar_check": 8,
+          "no_envelope_or_grammar": 8,
+          "inventory_word_anywhere": 0,
+          "retain_hold_across_unchanged_cart": 0
+        }
+      },
+      "immediate": {
+        "count": 8,
+        "same_cart": 8,
+        "first_exclusion": {
+          "not_unfinished": 0,
+          "envelope": 0,
+          "grammar": 8,
+          "captured_then_cleared": 0,
+          "held_at_retry": 0
+        },
+        "both_envelope_and_grammar_fail": 0,
+        "dispatch_exposure": {
+          "no_envelope_check": 0,
+          "no_grammar_check": 8,
+          "no_envelope_or_grammar": 8,
+          "inventory_word_anywhere": 0,
+          "retain_hold_across_unchanged_cart": 0
+        }
+      },
+      "later": {
+        "count": 22,
+        "same_cart": 0,
+        "first_exclusion": {
+          "not_unfinished": 0,
+          "envelope": 11,
+          "grammar": 11,
+          "captured_then_cleared": 0,
+          "held_at_retry": 0
+        },
+        "both_envelope_and_grammar_fail": 11,
+        "dispatch_exposure": {
+          "no_envelope_check": 0,
+          "no_grammar_check": 0,
+          "no_envelope_or_grammar": 0,
+          "inventory_word_anywhere": 0,
+          "retain_hold_across_unchanged_cart": 0
+        }
+      },
+      "after_contact": {
+        "count": 0,
+        "same_cart": 0,
+        "first_exclusion": {
+          "not_unfinished": 0,
+          "envelope": 0,
+          "grammar": 0,
+          "captured_then_cleared": 0,
+          "held_at_retry": 0
+        },
+        "both_envelope_and_grammar_fail": 0,
+        "dispatch_exposure": {
+          "no_envelope_check": 0,
+          "no_grammar_check": 0,
+          "no_envelope_or_grammar": 0,
+          "inventory_word_anywhere": 0,
+          "retain_hold_across_unchanged_cart": 0
+        }
+      },
+      "later_without_contact": {
+        "count": 22,
+        "same_cart": 0,
+        "first_exclusion": {
+          "not_unfinished": 0,
+          "envelope": 11,
+          "grammar": 11,
+          "captured_then_cleared": 0,
+          "held_at_retry": 0
+        },
+        "both_envelope_and_grammar_fail": 11,
+        "dispatch_exposure": {
+          "no_envelope_check": 0,
+          "no_grammar_check": 0,
+          "no_envelope_or_grammar": 0,
+          "inventory_word_anywhere": 0,
+          "retain_hold_across_unchanged_cart": 0
+        }
+      }
+    },
+    "other": {
+      "overall": {
+        "count": 28,
+        "same_cart": 28,
+        "first_exclusion": {
+          "not_unfinished": 0,
+          "envelope": 22,
+          "grammar": 6,
+          "captured_then_cleared": 0,
+          "held_at_retry": 0
+        },
+        "both_envelope_and_grammar_fail": 22,
+        "dispatch_exposure": {
+          "no_envelope_check": 0,
+          "no_grammar_check": 6,
+          "no_envelope_or_grammar": 28,
+          "inventory_word_anywhere": 14,
+          "retain_hold_across_unchanged_cart": 0
+        }
+      },
+      "immediate": {
+        "count": 28,
+        "same_cart": 28,
+        "first_exclusion": {
+          "not_unfinished": 0,
+          "envelope": 22,
+          "grammar": 6,
+          "captured_then_cleared": 0,
+          "held_at_retry": 0
+        },
+        "both_envelope_and_grammar_fail": 22,
+        "dispatch_exposure": {
+          "no_envelope_check": 0,
+          "no_grammar_check": 6,
+          "no_envelope_or_grammar": 28,
+          "inventory_word_anywhere": 14,
+          "retain_hold_across_unchanged_cart": 0
+        }
+      },
+      "later": {
+        "count": 0,
+        "same_cart": 0,
+        "first_exclusion": {
+          "not_unfinished": 0,
+          "envelope": 0,
+          "grammar": 0,
+          "captured_then_cleared": 0,
+          "held_at_retry": 0
+        },
+        "both_envelope_and_grammar_fail": 0,
+        "dispatch_exposure": {
+          "no_envelope_check": 0,
+          "no_grammar_check": 0,
+          "no_envelope_or_grammar": 0,
+          "inventory_word_anywhere": 0,
+          "retain_hold_across_unchanged_cart": 0
+        }
+      },
+      "after_contact": {
+        "count": 0,
+        "same_cart": 0,
+        "first_exclusion": {
+          "not_unfinished": 0,
+          "envelope": 0,
+          "grammar": 0,
+          "captured_then_cleared": 0,
+          "held_at_retry": 0
+        },
+        "both_envelope_and_grammar_fail": 0,
+        "dispatch_exposure": {
+          "no_envelope_check": 0,
+          "no_grammar_check": 0,
+          "no_envelope_or_grammar": 0,
+          "inventory_word_anywhere": 0,
+          "retain_hold_across_unchanged_cart": 0
+        }
+      },
+      "later_without_contact": {
+        "count": 0,
+        "same_cart": 0,
+        "first_exclusion": {
+          "not_unfinished": 0,
+          "envelope": 0,
+          "grammar": 0,
+          "captured_then_cleared": 0,
+          "held_at_retry": 0
+        },
+        "both_envelope_and_grammar_fail": 0,
+        "dispatch_exposure": {
+          "no_envelope_check": 0,
+          "no_grammar_check": 0,
+          "no_envelope_or_grammar": 0,
+          "inventory_word_anywhere": 0,
+          "retain_hold_across_unchanged_cart": 0
+        }
+      }
+    }
+  }
+}

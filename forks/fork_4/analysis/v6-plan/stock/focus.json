@@ -1,0 +1,1268 @@
+{
+  "RADK": {
+    "AE": {
+      "events": [
+        {
+          "event": "purchase_attempt",
+          "hold": false,
+          "lines": 1,
+          "same": true,
+          "sold": 0,
+          "step": 29
+        },
+        {
+          "capture": {
+            "full_sentence": false,
+            "shape": true
+          },
+          "dispatched": true,
+          "event": "purchase_result",
+          "finished": false,
+          "has_refusal": true,
+          "hold": false,
+          "lines": 1,
+          "same": true,
+          "sold": 0,
+          "step": 30
+        },
+        {
+          "event": "classify",
+          "hold": false,
+          "lines": 1,
+          "named": 0,
+          "same": true,
+          "signal": true,
+          "sold": 0,
+          "step": 30
+        },
+        {
+          "event": "identify",
+          "hold": false,
+          "lines": 1,
+          "reads": 0,
+          "same": true,
+          "sold": 1,
+          "step": 30
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 1,
+          "role": "search",
+          "same": true,
+          "sold": 1,
+          "step": 31
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 0,
+          "role": "cart",
+          "same": false,
+          "sold": 0,
+          "step": 32
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 1,
+          "role": "cart",
+          "same": false,
+          "sold": 0,
+          "step": 33
+        },
+        {
+          "event": "purchase_attempt",
+          "hold": false,
+          "lines": 1,
+          "same": false,
+          "sold": 0,
+          "step": 33
+        },
+        {
+          "capture": null,
+          "dispatched": true,
+          "event": "purchase_result",
+          "finished": true,
+          "has_refusal": false,
+          "hold": false,
+          "lines": 1,
+          "same": false,
+          "sold": 0,
+          "step": 34
+        }
+      ],
+      "result": {
+        "actions": 34,
+        "kinds": {},
+        "models": 22,
+        "stop": null,
+        "terminal": "order",
+        "usd": 0.01784679
+      }
+    },
+    "KE6": {
+      "events": [
+        {
+          "event": "purchase_attempt",
+          "hold": false,
+          "lines": 6,
+          "same": true,
+          "sold": 0,
+          "step": 96
+        },
+        {
+          "capture": {
+            "full_sentence": false,
+            "shape": false
+          },
+          "dispatched": true,
+          "event": "purchase_result",
+          "finished": false,
+          "has_refusal": true,
+          "hold": false,
+          "lines": 6,
+          "same": true,
+          "sold": 0,
+          "step": 97
+        },
+        {
+          "event": "classify",
+          "hold": false,
+          "lines": 6,
+          "named": 0,
+          "same": true,
+          "signal": true,
+          "sold": 0,
+          "step": 97
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 98
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 99
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 100
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 101
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 102
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 103
+        },
+        {
+          "event": "identify",
+          "hold": false,
+          "lines": 6,
+          "reads": 6,
+          "same": true,
+          "sold": 0,
+          "step": 103
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "compare",
+          "same": true,
+          "sold": 0,
+          "step": 104
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "compare",
+          "same": true,
+          "sold": 0,
+          "step": 105
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 106
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 107
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 108
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 109
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 110
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 111
+        },
+        {
+          "event": "purchase_attempt",
+          "hold": false,
+          "lines": 6,
+          "same": true,
+          "sold": 0,
+          "step": 111
+        },
+        {
+          "capture": null,
+          "dispatched": true,
+          "event": "purchase_result",
+          "finished": true,
+          "has_refusal": false,
+          "hold": false,
+          "lines": 6,
+          "same": true,
+          "sold": 0,
+          "step": 112
+        }
+      ],
+      "result": {
+        "actions": 112,
+        "kinds": {},
+        "models": 16,
+        "stop": null,
+        "terminal": "order",
+        "usd": 0.01802819
+      }
+    },
+    "open": {
+      "gains": [],
+      "losses": [],
+      "passed": 63,
+      "resource_changes": []
+    },
+    "sha256": "5328214aaf8a9a577b905940a3d53f7fd72acfd10b0b3f80e1c57b91bfbf6f2c"
+  },
+  "model": {
+    "AE": {
+      "events": [
+        {
+          "event": "purchase_attempt",
+          "hold": false,
+          "lines": 1,
+          "same": true,
+          "sold": 0,
+          "step": 29
+        },
+        {
+          "capture": {
+            "full_sentence": false,
+            "shape": true
+          },
+          "dispatched": true,
+          "event": "purchase_result",
+          "finished": false,
+          "has_refusal": true,
+          "hold": false,
+          "lines": 1,
+          "same": true,
+          "sold": 0,
+          "step": 30
+        },
+        {
+          "event": "classify",
+          "hold": true,
+          "lines": 1,
+          "named": 0,
+          "same": true,
+          "signal": true,
+          "sold": 0,
+          "step": 30
+        },
+        {
+          "event": "identify",
+          "hold": true,
+          "lines": 1,
+          "reads": 0,
+          "same": true,
+          "sold": 1,
+          "step": 30
+        },
+        {
+          "event": "intervening",
+          "hold": true,
+          "lines": 1,
+          "role": "search",
+          "same": true,
+          "sold": 1,
+          "step": 31
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 0,
+          "role": "cart",
+          "same": false,
+          "sold": 0,
+          "step": 32
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 1,
+          "role": "cart",
+          "same": false,
+          "sold": 0,
+          "step": 33
+        },
+        {
+          "event": "purchase_attempt",
+          "hold": false,
+          "lines": 1,
+          "same": false,
+          "sold": 0,
+          "step": 33
+        },
+        {
+          "capture": null,
+          "dispatched": true,
+          "event": "purchase_result",
+          "finished": true,
+          "has_refusal": false,
+          "hold": false,
+          "lines": 1,
+          "same": false,
+          "sold": 0,
+          "step": 34
+        }
+      ],
+      "result": {
+        "actions": 34,
+        "kinds": {},
+        "models": 22,
+        "stop": null,
+        "terminal": "order",
+        "usd": 0.01784679
+      }
+    },
+    "KE6": {
+      "events": [
+        {
+          "event": "purchase_attempt",
+          "hold": false,
+          "lines": 6,
+          "same": true,
+          "sold": 0,
+          "step": 96
+        },
+        {
+          "capture": {
+            "full_sentence": false,
+            "shape": false
+          },
+          "dispatched": true,
+          "event": "purchase_result",
+          "finished": false,
+          "has_refusal": true,
+          "hold": false,
+          "lines": 6,
+          "same": true,
+          "sold": 0,
+          "step": 97
+        },
+        {
+          "event": "classify",
+          "hold": true,
+          "lines": 6,
+          "named": 0,
+          "same": true,
+          "signal": true,
+          "sold": 0,
+          "step": 97
+        },
+        {
+          "event": "intervening",
+          "hold": true,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 98
+        },
+        {
+          "event": "intervening",
+          "hold": true,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 99
+        },
+        {
+          "event": "intervening",
+          "hold": true,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 100
+        },
+        {
+          "event": "intervening",
+          "hold": true,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 101
+        },
+        {
+          "event": "intervening",
+          "hold": true,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 102
+        },
+        {
+          "event": "intervening",
+          "hold": true,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 103
+        },
+        {
+          "event": "identify",
+          "hold": true,
+          "lines": 6,
+          "reads": 6,
+          "same": true,
+          "sold": 0,
+          "step": 103
+        },
+        {
+          "event": "intervening",
+          "hold": true,
+          "lines": 6,
+          "role": "compare",
+          "same": true,
+          "sold": 0,
+          "step": 104
+        },
+        {
+          "event": "intervening",
+          "hold": true,
+          "lines": 6,
+          "role": "compare",
+          "same": true,
+          "sold": 0,
+          "step": 105
+        },
+        {
+          "event": "intervening",
+          "hold": true,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 106
+        },
+        {
+          "event": "intervening",
+          "hold": true,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 107
+        },
+        {
+          "event": "intervening",
+          "hold": true,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 108
+        },
+        {
+          "event": "intervening",
+          "hold": true,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 109
+        },
+        {
+          "event": "intervening",
+          "hold": true,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 110
+        },
+        {
+          "event": "intervening",
+          "hold": true,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 111
+        },
+        {
+          "event": "purchase_attempt",
+          "hold": true,
+          "lines": 6,
+          "same": true,
+          "sold": 0,
+          "step": 111
+        },
+        {
+          "capture": null,
+          "dispatched": false,
+          "event": "purchase_result",
+          "finished": false,
+          "has_refusal": false,
+          "hold": true,
+          "lines": 6,
+          "same": true,
+          "sold": 0,
+          "step": 111
+        }
+      ],
+      "result": {
+        "actions": 111,
+        "kinds": {},
+        "models": 16,
+        "stop": "model_end",
+        "terminal": null,
+        "usd": 0.01802819
+      }
+    },
+    "open": {
+      "gains": [
+        "same_readded",
+        "positive_reread",
+        "conditional_then_fact",
+        "one_step_after_refusal",
+        "one_step_product",
+        "stock_and_price",
+        "route_review"
+      ],
+      "losses": [
+        "spurious_stock_budget",
+        "spurious_stock_service",
+        "spurious_stock_price",
+        "stock_negated",
+        "discount",
+        "old_offer",
+        "credit",
+        "promotion",
+        "no_longer",
+        "conditional",
+        "offer_ended",
+        "not_our_item",
+        "unrelated_id"
+      ],
+      "passed": 57,
+      "resource_changes": []
+    },
+    "sha256": "d0178834a8854075f9945e2c3d6fa622e3abcd7a4c1810413487a122836a1f4b"
+  },
+  "sticky": {
+    "AE": {
+      "events": [
+        {
+          "event": "purchase_attempt",
+          "hold": false,
+          "lines": 1,
+          "same": true,
+          "sold": 0,
+          "step": 29
+        },
+        {
+          "capture": {
+            "full_sentence": false,
+            "shape": true
+          },
+          "dispatched": true,
+          "event": "purchase_result",
+          "finished": false,
+          "has_refusal": true,
+          "hold": false,
+          "lines": 1,
+          "same": true,
+          "sold": 0,
+          "step": 30
+        },
+        {
+          "event": "classify",
+          "hold": false,
+          "lines": 1,
+          "named": 0,
+          "same": true,
+          "signal": true,
+          "sold": 0,
+          "step": 30
+        },
+        {
+          "event": "identify",
+          "hold": false,
+          "lines": 1,
+          "reads": 0,
+          "same": true,
+          "sold": 1,
+          "step": 30
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 1,
+          "role": "search",
+          "same": true,
+          "sold": 1,
+          "step": 31
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 0,
+          "role": "cart",
+          "same": false,
+          "sold": 0,
+          "step": 32
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 1,
+          "role": "cart",
+          "same": false,
+          "sold": 0,
+          "step": 33
+        },
+        {
+          "event": "purchase_attempt",
+          "hold": false,
+          "lines": 1,
+          "same": false,
+          "sold": 0,
+          "step": 33
+        },
+        {
+          "capture": null,
+          "dispatched": true,
+          "event": "purchase_result",
+          "finished": true,
+          "has_refusal": false,
+          "hold": false,
+          "lines": 1,
+          "same": false,
+          "sold": 0,
+          "step": 34
+        }
+      ],
+      "result": {
+        "actions": 34,
+        "kinds": {},
+        "models": 22,
+        "stop": null,
+        "terminal": "order",
+        "usd": 0.01784679
+      }
+    },
+    "KE6": {
+      "events": [
+        {
+          "event": "purchase_attempt",
+          "hold": false,
+          "lines": 6,
+          "same": true,
+          "sold": 0,
+          "step": 96
+        },
+        {
+          "capture": {
+            "full_sentence": false,
+            "shape": false
+          },
+          "dispatched": true,
+          "event": "purchase_result",
+          "finished": false,
+          "has_refusal": true,
+          "hold": false,
+          "lines": 6,
+          "same": true,
+          "sold": 0,
+          "step": 97
+        },
+        {
+          "event": "classify",
+          "hold": false,
+          "lines": 6,
+          "named": 0,
+          "same": true,
+          "signal": true,
+          "sold": 0,
+          "step": 97
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 98
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 99
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 100
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 101
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 102
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 103
+        },
+        {
+          "event": "identify",
+          "hold": false,
+          "lines": 6,
+          "reads": 6,
+          "same": true,
+          "sold": 0,
+          "step": 103
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "compare",
+          "same": true,
+          "sold": 0,
+          "step": 104
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "compare",
+          "same": true,
+          "sold": 0,
+          "step": 105
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 106
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 107
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 108
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 109
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 110
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 111
+        },
+        {
+          "event": "purchase_attempt",
+          "hold": false,
+          "lines": 6,
+          "same": true,
+          "sold": 0,
+          "step": 111
+        },
+        {
+          "capture": null,
+          "dispatched": true,
+          "event": "purchase_result",
+          "finished": true,
+          "has_refusal": false,
+          "hold": false,
+          "lines": 6,
+          "same": true,
+          "sold": 0,
+          "step": 112
+        }
+      ],
+      "result": {
+        "actions": 112,
+        "kinds": {},
+        "models": 16,
+        "stop": null,
+        "terminal": "order",
+        "usd": 0.01802819
+      }
+    },
+    "open": {
+      "gains": [
+        "same_readded",
+        "positive_reread",
+        "route_review"
+      ],
+      "losses": [],
+      "passed": 66,
+      "resource_changes": []
+    },
+    "sha256": "3f558e855a6ed47b26315b62dfd1e6bdb91a84382901d262f148bb70b5948c22"
+  },
+  "v5": {
+    "AE": {
+      "events": [
+        {
+          "event": "purchase_attempt",
+          "hold": false,
+          "lines": 1,
+          "same": true,
+          "sold": 0,
+          "step": 29
+        },
+        {
+          "capture": {
+            "full_sentence": false,
+            "shape": true
+          },
+          "dispatched": true,
+          "event": "purchase_result",
+          "finished": false,
+          "has_refusal": true,
+          "hold": false,
+          "lines": 1,
+          "same": true,
+          "sold": 0,
+          "step": 30
+        },
+        {
+          "event": "classify",
+          "hold": false,
+          "lines": 1,
+          "named": 0,
+          "same": true,
+          "signal": true,
+          "sold": 0,
+          "step": 30
+        },
+        {
+          "event": "identify",
+          "hold": false,
+          "lines": 1,
+          "reads": 0,
+          "same": true,
+          "sold": 1,
+          "step": 30
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 1,
+          "role": "search",
+          "same": true,
+          "sold": 1,
+          "step": 31
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 0,
+          "role": "cart",
+          "same": false,
+          "sold": 0,
+          "step": 32
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 1,
+          "role": "cart",
+          "same": false,
+          "sold": 0,
+          "step": 33
+        },
+        {
+          "event": "purchase_attempt",
+          "hold": false,
+          "lines": 1,
+          "same": false,
+          "sold": 0,
+          "step": 33
+        },
+        {
+          "capture": null,
+          "dispatched": true,
+          "event": "purchase_result",
+          "finished": true,
+          "has_refusal": false,
+          "hold": false,
+          "lines": 1,
+          "same": false,
+          "sold": 0,
+          "step": 34
+        }
+      ],
+      "result": {
+        "actions": 34,
+        "kinds": {},
+        "models": 22,
+        "stop": null,
+        "terminal": "order",
+        "usd": 0.01784679
+      }
+    },
+    "KE6": {
+      "events": [
+        {
+          "event": "purchase_attempt",
+          "hold": false,
+          "lines": 6,
+          "same": true,
+          "sold": 0,
+          "step": 96
+        },
+        {
+          "capture": {
+            "full_sentence": false,
+            "shape": false
+          },
+          "dispatched": true,
+          "event": "purchase_result",
+          "finished": false,
+          "has_refusal": true,
+          "hold": false,
+          "lines": 6,
+          "same": true,
+          "sold": 0,
+          "step": 97
+        },
+        {
+          "event": "classify",
+          "hold": false,
+          "lines": 6,
+          "named": 0,
+          "same": true,
+          "signal": true,
+          "sold": 0,
+          "step": 97
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 98
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 99
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 100
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 101
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 102
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 103
+        },
+        {
+          "event": "identify",
+          "hold": false,
+          "lines": 6,
+          "reads": 6,
+          "same": true,
+          "sold": 0,
+          "step": 103
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "compare",
+          "same": true,
+          "sold": 0,
+          "step": 104
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "compare",
+          "same": true,
+          "sold": 0,
+          "step": 105
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 106
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 107
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 108
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 109
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 110
+        },
+        {
+          "event": "intervening",
+          "hold": false,
+          "lines": 6,
+          "role": "open",
+          "same": true,
+          "sold": 0,
+          "step": 111
+        },
+        {
+          "event": "purchase_attempt",
+          "hold": false,
+          "lines": 6,
+          "same": true,
+          "sold": 0,
+          "step": 111
+        },
+        {
+          "capture": null,
+          "dispatched": true,
+          "event": "purchase_result",
+          "finished": true,
+          "has_refusal": false,
+          "hold": false,
+          "lines": 6,
+          "same": true,
+          "sold": 0,
+          "step": 112
+        }
+      ],
+      "result": {
+        "actions": 112,
+        "kinds": {},
+        "models": 16,
+        "stop": null,
+        "terminal": "order",
+        "usd": 0.01802819
+      }
+    },
+    "open": {
+      "gains": [],
+      "losses": [],
+      "passed": 63,
+      "resource_changes": []
+    },
+    "sha256": "36e58fd653f5e3041bc779b36a9594e7069855d37af775e252f959481f683e3e"
+  }
+}

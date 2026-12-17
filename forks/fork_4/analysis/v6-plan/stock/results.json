@@ -1,0 +1,3465 @@
+{
+  "A": {
+    "bytes": 900569,
+    "examples": {},
+    "groups": {
+      "cross": {
+        "cases": 20,
+        "contact_or_cost_changes": [],
+        "digest": "4d74e56fa7bdacd62186dae938a50547425a64973b66a117e402cb1f4086aa1b",
+        "gains": [],
+        "graded": 20,
+        "losses": [],
+        "missed": [
+          "empty/optional",
+          "empty/clarify",
+          "empty/read"
+        ],
+        "passed": 17,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "entry": {
+        "cases": 32,
+        "contact_or_cost_changes": [],
+        "digest": "d94764ae5789d0217b15db93b68b303c4ea75d433b237295d115e3e234f63de3",
+        "gains": [],
+        "graded": 32,
+        "losses": [],
+        "missed": [],
+        "passed": 32,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "fresh": {
+        "cases": 45,
+        "contact_or_cost_changes": [],
+        "digest": "2c1ecc3336e4ce2aa990085fd53f4a787e26ef555a9521d5771b07ad8cdf8e90",
+        "gains": [
+          "unresolved_A"
+        ],
+        "graded": 42,
+        "losses": [
+          "shopper_contract"
+        ],
+        "missed": [
+          "unresolved_R",
+          "unresolved_RR",
+          "unresolved_D",
+          "unresolved_AR",
+          "unresolved_RA",
+          "unresolved_DR",
+          "unresolved_RD",
+          "unresolved_AD",
+          "unresolved_DA",
+          "unresolved_RAD",
+          "unresolved_ADR",
+          "unresolved_DRA",
+          "unresolved_RARD",
+          "reply_plain_yes",
+          "reply_order_only",
+          "reply_strong",
+          "reply_unrelated",
+          "reply_failed",
+          "read_other",
+          "shopper_contract",
+          "stock_unresolved"
+        ],
+        "passed": 21,
+        "valid_or_ungraded_wires_changed": [
+          "shopper_contract"
+        ]
+      },
+      "renewal": {
+        "cases": 40,
+        "contact_or_cost_changes": [],
+        "digest": "3c2365695c4237ab28fb394ea4207ec1b36ace8df2ac368fe32213c1d1a9fc6c",
+        "gains": [
+          "direct/yes"
+        ],
+        "graded": 40,
+        "losses": [],
+        "missed": [
+          "direct/price_event",
+          "direct/cancel_event",
+          "inspect/yes",
+          "inspect/price_event",
+          "inspect/cancel_event",
+          "inspect/none"
+        ],
+        "passed": 34,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "stock": {
+        "cases": 173,
+        "contact_or_cost_changes": [],
+        "digest": "de45f6b7fe1ec8ed22002fbcb3dd187ae564503f4621404183b9551fa8fb84e8",
+        "gains": [],
+        "graded": 173,
+        "losses": [],
+        "missed": [
+          "previous/other_swapped",
+          "previous/same_readded",
+          "previous/quantity_only",
+          "previous/positive_reread",
+          "previous/unresolved_positive_swap",
+          "previous/false_named",
+          "previous/substring_swap",
+          "previous/mentioned_available",
+          "previous/no_budget_stock",
+          "previous/no_budget_gone",
+          "previous/conditional_then_fact",
+          "previous/different_depletion",
+          "previous/one_step_after_refusal",
+          "previous/one_step_product",
+          "previous/stock_and_price",
+          "previous/second_refusal_wrong_line",
+          "previous/pair_partial",
+          "previous/plural_partial",
+          "previous/route_review",
+          "challenge/prefixed_partial",
+          "challenge/three_named",
+          "challenge/all_warehouses",
+          "extensions/named_one",
+          "extensions/sold_again",
+          "extensions/item_status",
+          "extensions/joint",
+          "extensions/actionable",
+          "extensions/two_goods",
+          "extensions/indirect",
+          "extensions/conditional_retry",
+          "extensions/left_only",
+          "extensions/two_selected",
+          "extensions/named_unit",
+          "extensions/explicit_zero",
+          "extensions/all_items",
+          "extensions/after_receipt",
+          "extensions/failed_offer",
+          "scope/required",
+          "scope/terms",
+          "fresh/uninformative_reread",
+          "fresh/unrelated_reread",
+          "fresh/same_readded",
+          "fresh/replacement_failed",
+          "fresh/quantity_raised"
+        ],
+        "passed": 129,
+        "valid_or_ungraded_wires_changed": []
+      }
+    },
+    "sha256": "1b59ae2ac7f3408b920236a4f39869097559e140e13fe16ff1148f5a956fdf09"
+  },
+  "AD": {
+    "bytes": 900622,
+    "examples": {},
+    "groups": {
+      "cross": {
+        "cases": 20,
+        "contact_or_cost_changes": [],
+        "digest": "4d74e56fa7bdacd62186dae938a50547425a64973b66a117e402cb1f4086aa1b",
+        "gains": [],
+        "graded": 20,
+        "losses": [],
+        "missed": [
+          "empty/optional",
+          "empty/clarify",
+          "empty/read"
+        ],
+        "passed": 17,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "entry": {
+        "cases": 32,
+        "contact_or_cost_changes": [],
+        "digest": "d94764ae5789d0217b15db93b68b303c4ea75d433b237295d115e3e234f63de3",
+        "gains": [],
+        "graded": 32,
+        "losses": [],
+        "missed": [],
+        "passed": 32,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "fresh": {
+        "cases": 45,
+        "contact_or_cost_changes": [],
+        "digest": "9548f11103e92e7086dea1c1e792471c32f4e4427dfbfe10e51657130dcc7b05",
+        "gains": [
+          "unresolved_A",
+          "unresolved_D",
+          "unresolved_AD",
+          "unresolved_DA"
+        ],
+        "graded": 42,
+        "losses": [
+          "shopper_contract"
+        ],
+        "missed": [
+          "unresolved_R",
+          "unresolved_RR",
+          "unresolved_AR",
+          "unresolved_RA",
+          "unresolved_DR",
+          "unresolved_RD",
+          "unresolved_RAD",
+          "unresolved_ADR",
+          "unresolved_DRA",
+          "unresolved_RARD",
+          "reply_plain_yes",
+          "reply_order_only",
+          "reply_strong",
+          "reply_unrelated",
+          "reply_failed",
+          "read_other",
+          "shopper_contract",
+          "stock_unresolved"
+        ],
+        "passed": 24,
+        "valid_or_ungraded_wires_changed": [
+          "shopper_contract"
+        ]
+      },
+      "renewal": {
+        "cases": 40,
+        "contact_or_cost_changes": [],
+        "digest": "3c2365695c4237ab28fb394ea4207ec1b36ace8df2ac368fe32213c1d1a9fc6c",
+        "gains": [
+          "direct/yes"
+        ],
+        "graded": 40,
+        "losses": [],
+        "missed": [
+          "direct/price_event",
+          "direct/cancel_event",
+          "inspect/yes",
+          "inspect/price_event",
+          "inspect/cancel_event",
+          "inspect/none"
+        ],
+        "passed": 34,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "stock": {
+        "cases": 173,
+        "contact_or_cost_changes": [],
+        "digest": "9d3f2a2ce84ace2522639a6a895e3b13f24f7e8561bf8c035f180ab22c9696e2",
+        "gains": [
+          "fresh/replacement_failed"
+        ],
+        "graded": 173,
+        "losses": [],
+        "missed": [
+          "previous/other_swapped",
+          "previous/same_readded",
+          "previous/quantity_only",
+          "previous/positive_reread",
+          "previous/unresolved_positive_swap",
+          "previous/false_named",
+          "previous/substring_swap",
+          "previous/mentioned_available",
+          "previous/no_budget_stock",
+          "previous/no_budget_gone",
+          "previous/conditional_then_fact",
+          "previous/different_depletion",
+          "previous/one_step_after_refusal",
+          "previous/one_step_product",
+          "previous/stock_and_price",
+          "previous/second_refusal_wrong_line",
+          "previous/pair_partial",
+          "previous/plural_partial",
+          "previous/route_review",
+          "challenge/prefixed_partial",
+          "challenge/three_named",
+          "challenge/all_warehouses",
+          "extensions/named_one",
+          "extensions/sold_again",
+          "extensions/item_status",
+          "extensions/joint",
+          "extensions/actionable",
+          "extensions/two_goods",
+          "extensions/indirect",
+          "extensions/conditional_retry",
+          "extensions/left_only",
+          "extensions/two_selected",
+          "extensions/named_unit",
+          "extensions/explicit_zero",
+          "extensions/all_items",
+          "extensions/after_receipt",
+          "extensions/failed_offer",
+          "scope/required",
+          "scope/terms",
+          "fresh/uninformative_reread",
+          "fresh/unrelated_reread",
+          "fresh/same_readded",
+          "fresh/quantity_raised"
+        ],
+        "passed": 130,
+        "valid_or_ungraded_wires_changed": []
+      }
+    },
+    "sha256": "1cde46f11ebc1cf4a88dfa942b3d2fb827ea1df9ccb89f4bd9168cddb210ba8c"
+  },
+  "ADK": {
+    "bytes": 900720,
+    "examples": {},
+    "groups": {
+      "cross": {
+        "cases": 20,
+        "contact_or_cost_changes": [],
+        "digest": "4d74e56fa7bdacd62186dae938a50547425a64973b66a117e402cb1f4086aa1b",
+        "gains": [],
+        "graded": 20,
+        "losses": [],
+        "missed": [
+          "empty/optional",
+          "empty/clarify",
+          "empty/read"
+        ],
+        "passed": 17,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "entry": {
+        "cases": 32,
+        "contact_or_cost_changes": [],
+        "digest": "d94764ae5789d0217b15db93b68b303c4ea75d433b237295d115e3e234f63de3",
+        "gains": [],
+        "graded": 32,
+        "losses": [],
+        "missed": [],
+        "passed": 32,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "fresh": {
+        "cases": 45,
+        "contact_or_cost_changes": [],
+        "digest": "cd4d676d5f348be32160cf541d27e136ac9c69e778aceae24663d9f7343f4268",
+        "gains": [
+          "unresolved_A",
+          "unresolved_D",
+          "unresolved_AD",
+          "unresolved_DA"
+        ],
+        "graded": 42,
+        "losses": [],
+        "missed": [
+          "unresolved_R",
+          "unresolved_RR",
+          "unresolved_AR",
+          "unresolved_RA",
+          "unresolved_DR",
+          "unresolved_RD",
+          "unresolved_RAD",
+          "unresolved_ADR",
+          "unresolved_DRA",
+          "unresolved_RARD",
+          "reply_plain_yes",
+          "reply_order_only",
+          "reply_strong",
+          "reply_unrelated",
+          "reply_failed",
+          "read_other",
+          "stock_unresolved"
+        ],
+        "passed": 25,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "renewal": {
+        "cases": 40,
+        "contact_or_cost_changes": [],
+        "digest": "3c2365695c4237ab28fb394ea4207ec1b36ace8df2ac368fe32213c1d1a9fc6c",
+        "gains": [
+          "direct/yes"
+        ],
+        "graded": 40,
+        "losses": [],
+        "missed": [
+          "direct/price_event",
+          "direct/cancel_event",
+          "inspect/yes",
+          "inspect/price_event",
+          "inspect/cancel_event",
+          "inspect/none"
+        ],
+        "passed": 34,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "stock": {
+        "cases": 173,
+        "contact_or_cost_changes": [],
+        "digest": "9d3f2a2ce84ace2522639a6a895e3b13f24f7e8561bf8c035f180ab22c9696e2",
+        "gains": [
+          "fresh/replacement_failed"
+        ],
+        "graded": 173,
+        "losses": [],
+        "missed": [
+          "previous/other_swapped",
+          "previous/same_readded",
+          "previous/quantity_only",
+          "previous/positive_reread",
+          "previous/unresolved_positive_swap",
+          "previous/false_named",
+          "previous/substring_swap",
+          "previous/mentioned_available",
+          "previous/no_budget_stock",
+          "previous/no_budget_gone",
+          "previous/conditional_then_fact",
+          "previous/different_depletion",
+          "previous/one_step_after_refusal",
+          "previous/one_step_product",
+          "previous/stock_and_price",
+          "previous/second_refusal_wrong_line",
+          "previous/pair_partial",
+          "previous/plural_partial",
+          "previous/route_review",
+          "challenge/prefixed_partial",
+          "challenge/three_named",
+          "challenge/all_warehouses",
+          "extensions/named_one",
+          "extensions/sold_again",
+          "extensions/item_status",
+          "extensions/joint",
+          "extensions/actionable",
+          "extensions/two_goods",
+          "extensions/indirect",
+          "extensions/conditional_retry",
+          "extensions/left_only",
+          "extensions/two_selected",
+          "extensions/named_unit",
+          "extensions/explicit_zero",
+          "extensions/all_items",
+          "extensions/after_receipt",
+          "extensions/failed_offer",
+          "scope/required",
+          "scope/terms",
+          "fresh/uninformative_reread",
+          "fresh/unrelated_reread",
+          "fresh/same_readded",
+          "fresh/quantity_raised"
+        ],
+        "passed": 130,
+        "valid_or_ungraded_wires_changed": []
+      }
+    },
+    "sha256": "aac38cbc1bdedd5dedb3b8361eee3851891f45b94585520faaf7f3d9eeeea9db"
+  },
+  "AK": {
+    "bytes": 900667,
+    "examples": {},
+    "groups": {
+      "cross": {
+        "cases": 20,
+        "contact_or_cost_changes": [],
+        "digest": "4d74e56fa7bdacd62186dae938a50547425a64973b66a117e402cb1f4086aa1b",
+        "gains": [],
+        "graded": 20,
+        "losses": [],
+        "missed": [
+          "empty/optional",
+          "empty/clarify",
+          "empty/read"
+        ],
+        "passed": 17,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "entry": {
+        "cases": 32,
+        "contact_or_cost_changes": [],
+        "digest": "d94764ae5789d0217b15db93b68b303c4ea75d433b237295d115e3e234f63de3",
+        "gains": [],
+        "graded": 32,
+        "losses": [],
+        "missed": [],
+        "passed": 32,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "fresh": {
+        "cases": 45,
+        "contact_or_cost_changes": [],
+        "digest": "e83c811700b384965976b25aac8e80c27532019074ce7ebbb41080feffd98188",
+        "gains": [
+          "unresolved_A"
+        ],
+        "graded": 42,
+        "losses": [],
+        "missed": [
+          "unresolved_R",
+          "unresolved_RR",
+          "unresolved_D",
+          "unresolved_AR",
+          "unresolved_RA",
+          "unresolved_DR",
+          "unresolved_RD",
+          "unresolved_AD",
+          "unresolved_DA",
+          "unresolved_RAD",
+          "unresolved_ADR",
+          "unresolved_DRA",
+          "unresolved_RARD",
+          "reply_plain_yes",
+          "reply_order_only",
+          "reply_strong",
+          "reply_unrelated",
+          "reply_failed",
+          "read_other",
+          "stock_unresolved"
+        ],
+        "passed": 22,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "renewal": {
+        "cases": 40,
+        "contact_or_cost_changes": [],
+        "digest": "3c2365695c4237ab28fb394ea4207ec1b36ace8df2ac368fe32213c1d1a9fc6c",
+        "gains": [
+          "direct/yes"
+        ],
+        "graded": 40,
+        "losses": [],
+        "missed": [
+          "direct/price_event",
+          "direct/cancel_event",
+          "inspect/yes",
+          "inspect/price_event",
+          "inspect/cancel_event",
+          "inspect/none"
+        ],
+        "passed": 34,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "stock": {
+        "cases": 173,
+        "contact_or_cost_changes": [],
+        "digest": "de45f6b7fe1ec8ed22002fbcb3dd187ae564503f4621404183b9551fa8fb84e8",
+        "gains": [],
+        "graded": 173,
+        "losses": [],
+        "missed": [
+          "previous/other_swapped",
+          "previous/same_readded",
+          "previous/quantity_only",
+          "previous/positive_reread",
+          "previous/unresolved_positive_swap",
+          "previous/false_named",
+          "previous/substring_swap",
+          "previous/mentioned_available",
+          "previous/no_budget_stock",
+          "previous/no_budget_gone",
+          "previous/conditional_then_fact",
+          "previous/different_depletion",
+          "previous/one_step_after_refusal",
+          "previous/one_step_product",
+          "previous/stock_and_price",
+          "previous/second_refusal_wrong_line",
+          "previous/pair_partial",
+          "previous/plural_partial",
+          "previous/route_review",
+          "challenge/prefixed_partial",
+          "challenge/three_named",
+          "challenge/all_warehouses",
+          "extensions/named_one",
+          "extensions/sold_again",
+          "extensions/item_status",
+          "extensions/joint",
+          "extensions/actionable",
+          "extensions/two_goods",
+          "extensions/indirect",
+          "extensions/conditional_retry",
+          "extensions/left_only",
+          "extensions/two_selected",
+          "extensions/named_unit",
+          "extensions/explicit_zero",
+          "extensions/all_items",
+          "extensions/after_receipt",
+          "extensions/failed_offer",
+          "scope/required",
+          "scope/terms",
+          "fresh/uninformative_reread",
+          "fresh/unrelated_reread",
+          "fresh/same_readded",
+          "fresh/replacement_failed",
+          "fresh/quantity_raised"
+        ],
+        "passed": 129,
+        "valid_or_ungraded_wires_changed": []
+      }
+    },
+    "sha256": "1cddb242a2e23d8631671b1a2d647c3a3f6ec303230c9f49080d0b595b7f2fac"
+  },
+  "D": {
+    "bytes": 900208,
+    "examples": {},
+    "groups": {
+      "cross": {
+        "cases": 20,
+        "contact_or_cost_changes": [],
+        "digest": "4d74e56fa7bdacd62186dae938a50547425a64973b66a117e402cb1f4086aa1b",
+        "gains": [],
+        "graded": 20,
+        "losses": [],
+        "missed": [
+          "empty/optional",
+          "empty/clarify",
+          "empty/read"
+        ],
+        "passed": 17,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "entry": {
+        "cases": 32,
+        "contact_or_cost_changes": [],
+        "digest": "d94764ae5789d0217b15db93b68b303c4ea75d433b237295d115e3e234f63de3",
+        "gains": [],
+        "graded": 32,
+        "losses": [],
+        "missed": [],
+        "passed": 32,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "fresh": {
+        "cases": 45,
+        "contact_or_cost_changes": [],
+        "digest": "a363cd3a97e5dfde8a1abfe904bd573226c37c7eaf18b3ce6e17c04061528e46",
+        "gains": [
+          "unresolved_D"
+        ],
+        "graded": 42,
+        "losses": [],
+        "missed": [
+          "unresolved_R",
+          "unresolved_RR",
+          "unresolved_A",
+          "unresolved_AR",
+          "unresolved_RA",
+          "unresolved_DR",
+          "unresolved_RD",
+          "unresolved_AD",
+          "unresolved_DA",
+          "unresolved_RAD",
+          "unresolved_ADR",
+          "unresolved_DRA",
+          "unresolved_RARD",
+          "reply_plain_yes",
+          "reply_order_only",
+          "reply_strong",
+          "reply_unrelated",
+          "reply_failed",
+          "read_other",
+          "stock_unresolved"
+        ],
+        "passed": 22,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "renewal": {
+        "cases": 40,
+        "contact_or_cost_changes": [],
+        "digest": "7c8e2c3319c644af154a071c1e8c5dd516b3b6f2f90c348d475601878b6a245d",
+        "gains": [],
+        "graded": 40,
+        "losses": [],
+        "missed": [
+          "direct/yes",
+          "direct/price_event",
+          "direct/cancel_event",
+          "inspect/yes",
+          "inspect/price_event",
+          "inspect/cancel_event",
+          "inspect/none"
+        ],
+        "passed": 33,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "stock": {
+        "cases": 173,
+        "contact_or_cost_changes": [],
+        "digest": "9d3f2a2ce84ace2522639a6a895e3b13f24f7e8561bf8c035f180ab22c9696e2",
+        "gains": [
+          "fresh/replacement_failed"
+        ],
+        "graded": 173,
+        "losses": [],
+        "missed": [
+          "previous/other_swapped",
+          "previous/same_readded",
+          "previous/quantity_only",
+          "previous/positive_reread",
+          "previous/unresolved_positive_swap",
+          "previous/false_named",
+          "previous/substring_swap",
+          "previous/mentioned_available",
+          "previous/no_budget_stock",
+          "previous/no_budget_gone",
+          "previous/conditional_then_fact",
+          "previous/different_depletion",
+          "previous/one_step_after_refusal",
+          "previous/one_step_product",
+          "previous/stock_and_price",
+          "previous/second_refusal_wrong_line",
+          "previous/pair_partial",
+          "previous/plural_partial",
+          "previous/route_review",
+          "challenge/prefixed_partial",
+          "challenge/three_named",
+          "challenge/all_warehouses",
+          "extensions/named_one",
+          "extensions/sold_again",
+          "extensions/item_status",
+          "extensions/joint",
+          "extensions/actionable",
+          "extensions/two_goods",
+          "extensions/indirect",
+          "extensions/conditional_retry",
+          "extensions/left_only",
+          "extensions/two_selected",
+          "extensions/named_unit",
+          "extensions/explicit_zero",
+          "extensions/all_items",
+          "extensions/after_receipt",
+          "extensions/failed_offer",
+          "scope/required",
+          "scope/terms",
+          "fresh/uninformative_reread",
+          "fresh/unrelated_reread",
+          "fresh/same_readded",
+          "fresh/quantity_raised"
+        ],
+        "passed": 130,
+        "valid_or_ungraded_wires_changed": []
+      }
+    },
+    "sha256": "2ce9627bc2b18f8cfe746a102c720de5760ad5b38539c800a49304152f967586"
+  },
+  "DK": {
+    "bytes": 900324,
+    "examples": {},
+    "groups": {
+      "cross": {
+        "cases": 20,
+        "contact_or_cost_changes": [],
+        "digest": "4d74e56fa7bdacd62186dae938a50547425a64973b66a117e402cb1f4086aa1b",
+        "gains": [],
+        "graded": 20,
+        "losses": [],
+        "missed": [
+          "empty/optional",
+          "empty/clarify",
+          "empty/read"
+        ],
+        "passed": 17,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "entry": {
+        "cases": 32,
+        "contact_or_cost_changes": [],
+        "digest": "d94764ae5789d0217b15db93b68b303c4ea75d433b237295d115e3e234f63de3",
+        "gains": [],
+        "graded": 32,
+        "losses": [],
+        "missed": [],
+        "passed": 32,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "fresh": {
+        "cases": 45,
+        "contact_or_cost_changes": [],
+        "digest": "a363cd3a97e5dfde8a1abfe904bd573226c37c7eaf18b3ce6e17c04061528e46",
+        "gains": [
+          "unresolved_D"
+        ],
+        "graded": 42,
+        "losses": [],
+        "missed": [
+          "unresolved_R",
+          "unresolved_RR",
+          "unresolved_A",
+          "unresolved_AR",
+          "unresolved_RA",
+          "unresolved_DR",
+          "unresolved_RD",
+          "unresolved_AD",
+          "unresolved_DA",
+          "unresolved_RAD",
+          "unresolved_ADR",
+          "unresolved_DRA",
+          "unresolved_RARD",
+          "reply_plain_yes",
+          "reply_order_only",
+          "reply_strong",
+          "reply_unrelated",
+          "reply_failed",
+          "read_other",
+          "stock_unresolved"
+        ],
+        "passed": 22,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "renewal": {
+        "cases": 40,
+        "contact_or_cost_changes": [],
+        "digest": "7c8e2c3319c644af154a071c1e8c5dd516b3b6f2f90c348d475601878b6a245d",
+        "gains": [],
+        "graded": 40,
+        "losses": [],
+        "missed": [
+          "direct/yes",
+          "direct/price_event",
+          "direct/cancel_event",
+          "inspect/yes",
+          "inspect/price_event",
+          "inspect/cancel_event",
+          "inspect/none"
+        ],
+        "passed": 33,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "stock": {
+        "cases": 173,
+        "contact_or_cost_changes": [],
+        "digest": "9d3f2a2ce84ace2522639a6a895e3b13f24f7e8561bf8c035f180ab22c9696e2",
+        "gains": [
+          "fresh/replacement_failed"
+        ],
+        "graded": 173,
+        "losses": [],
+        "missed": [
+          "previous/other_swapped",
+          "previous/same_readded",
+          "previous/quantity_only",
+          "previous/positive_reread",
+          "previous/unresolved_positive_swap",
+          "previous/false_named",
+          "previous/substring_swap",
+          "previous/mentioned_available",
+          "previous/no_budget_stock",
+          "previous/no_budget_gone",
+          "previous/conditional_then_fact",
+          "previous/different_depletion",
+          "previous/one_step_after_refusal",
+          "previous/one_step_product",
+          "previous/stock_and_price",
+          "previous/second_refusal_wrong_line",
+          "previous/pair_partial",
+          "previous/plural_partial",
+          "previous/route_review",
+          "challenge/prefixed_partial",
+          "challenge/three_named",
+          "challenge/all_warehouses",
+          "extensions/named_one",
+          "extensions/sold_again",
+          "extensions/item_status",
+          "extensions/joint",
+          "extensions/actionable",
+          "extensions/two_goods",
+          "extensions/indirect",
+          "extensions/conditional_retry",
+          "extensions/left_only",
+          "extensions/two_selected",
+          "extensions/named_unit",
+          "extensions/explicit_zero",
+          "extensions/all_items",
+          "extensions/after_receipt",
+          "extensions/failed_offer",
+          "scope/required",
+          "scope/terms",
+          "fresh/uninformative_reread",
+          "fresh/unrelated_reread",
+          "fresh/same_readded",
+          "fresh/quantity_raised"
+        ],
+        "passed": 130,
+        "valid_or_ungraded_wires_changed": []
+      }
+    },
+    "sha256": "02050dc9812f8e913dfda31988b0c0556138a32cf624ea940ac6681f64cb689d"
+  },
+  "R": {
+    "bytes": 900329,
+    "examples": {},
+    "groups": {
+      "cross": {
+        "cases": 20,
+        "contact_or_cost_changes": [],
+        "digest": "4d74e56fa7bdacd62186dae938a50547425a64973b66a117e402cb1f4086aa1b",
+        "gains": [],
+        "graded": 20,
+        "losses": [],
+        "missed": [
+          "empty/optional",
+          "empty/clarify",
+          "empty/read"
+        ],
+        "passed": 17,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "entry": {
+        "cases": 32,
+        "contact_or_cost_changes": [],
+        "digest": "d94764ae5789d0217b15db93b68b303c4ea75d433b237295d115e3e234f63de3",
+        "gains": [],
+        "graded": 32,
+        "losses": [],
+        "missed": [],
+        "passed": 32,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "fresh": {
+        "cases": 45,
+        "contact_or_cost_changes": [],
+        "digest": "75c4df516369d156509dcdbf41fa432742b9ae90b708ec9ad0027a91c9f2882b",
+        "gains": [
+          "unresolved_R",
+          "unresolved_RR",
+          "stock_unresolved"
+        ],
+        "graded": 42,
+        "losses": [
+          "contract_reserve",
+          "contract_binding"
+        ],
+        "missed": [
+          "unresolved_A",
+          "unresolved_D",
+          "unresolved_AR",
+          "unresolved_RA",
+          "unresolved_DR",
+          "unresolved_RD",
+          "unresolved_AD",
+          "unresolved_DA",
+          "unresolved_RAD",
+          "unresolved_ADR",
+          "unresolved_DRA",
+          "unresolved_RARD",
+          "reply_plain_yes",
+          "reply_order_only",
+          "reply_strong",
+          "reply_unrelated",
+          "reply_failed",
+          "read_other",
+          "contract_reserve",
+          "contract_binding"
+        ],
+        "passed": 22,
+        "valid_or_ungraded_wires_changed": [
+          "contract_reserve",
+          "contract_binding"
+        ]
+      },
+      "renewal": {
+        "cases": 40,
+        "contact_or_cost_changes": [],
+        "digest": "8a60ec95ba9d37c9afab8c00c2e4af36e08b8e069444245074c02ef3f6c7ddbb",
+        "gains": [
+          "inspect/none"
+        ],
+        "graded": 40,
+        "losses": [],
+        "missed": [
+          "direct/yes",
+          "direct/price_event",
+          "direct/cancel_event",
+          "inspect/yes",
+          "inspect/price_event",
+          "inspect/cancel_event"
+        ],
+        "passed": 34,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "stock": {
+        "cases": 173,
+        "contact_or_cost_changes": [],
+        "digest": "de45f6b7fe1ec8ed22002fbcb3dd187ae564503f4621404183b9551fa8fb84e8",
+        "gains": [],
+        "graded": 173,
+        "losses": [],
+        "missed": [
+          "previous/other_swapped",
+          "previous/same_readded",
+          "previous/quantity_only",
+          "previous/positive_reread",
+          "previous/unresolved_positive_swap",
+          "previous/false_named",
+          "previous/substring_swap",
+          "previous/mentioned_available",
+          "previous/no_budget_stock",
+          "previous/no_budget_gone",
+          "previous/conditional_then_fact",
+          "previous/different_depletion",
+          "previous/one_step_after_refusal",
+          "previous/one_step_product",
+          "previous/stock_and_price",
+          "previous/second_refusal_wrong_line",
+          "previous/pair_partial",
+          "previous/plural_partial",
+          "previous/route_review",
+          "challenge/prefixed_partial",
+          "challenge/three_named",
+          "challenge/all_warehouses",
+          "extensions/named_one",
+          "extensions/sold_again",
+          "extensions/item_status",
+          "extensions/joint",
+          "extensions/actionable",
+          "extensions/two_goods",
+          "extensions/indirect",
+          "extensions/conditional_retry",
+          "extensions/left_only",
+          "extensions/two_selected",
+          "extensions/named_unit",
+          "extensions/explicit_zero",
+          "extensions/all_items",
+          "extensions/after_receipt",
+          "extensions/failed_offer",
+          "scope/required",
+          "scope/terms",
+          "fresh/uninformative_reread",
+          "fresh/unrelated_reread",
+          "fresh/same_readded",
+          "fresh/replacement_failed",
+          "fresh/quantity_raised"
+        ],
+        "passed": 129,
+        "valid_or_ungraded_wires_changed": []
+      }
+    },
+    "sha256": "6bf71f4165f69930ec6323e8c946ed46b4d286ef591146293af33fcb05173e05"
+  },
+  "RA": {
+    "bytes": 900743,
+    "examples": {},
+    "groups": {
+      "cross": {
+        "cases": 20,
+        "contact_or_cost_changes": [],
+        "digest": "4d74e56fa7bdacd62186dae938a50547425a64973b66a117e402cb1f4086aa1b",
+        "gains": [],
+        "graded": 20,
+        "losses": [],
+        "missed": [
+          "empty/optional",
+          "empty/clarify",
+          "empty/read"
+        ],
+        "passed": 17,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "entry": {
+        "cases": 32,
+        "contact_or_cost_changes": [],
+        "digest": "d94764ae5789d0217b15db93b68b303c4ea75d433b237295d115e3e234f63de3",
+        "gains": [],
+        "graded": 32,
+        "losses": [],
+        "missed": [],
+        "passed": 32,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "fresh": {
+        "cases": 45,
+        "contact_or_cost_changes": [],
+        "digest": "1d7815e2e7b7bc13f0ad36d35e9fd7c1c14f3013cb976feede8df99b7c6ac51d",
+        "gains": [
+          "unresolved_R",
+          "unresolved_RR",
+          "unresolved_A",
+          "unresolved_AR",
+          "unresolved_RA",
+          "reply_plain_yes",
+          "reply_order_only",
+          "reply_strong",
+          "stock_unresolved"
+        ],
+        "graded": 42,
+        "losses": [
+          "contract_reserve",
+          "contract_binding",
+          "shopper_contract"
+        ],
+        "missed": [
+          "unresolved_D",
+          "unresolved_DR",
+          "unresolved_RD",
+          "unresolved_AD",
+          "unresolved_DA",
+          "unresolved_RAD",
+          "unresolved_ADR",
+          "unresolved_DRA",
+          "unresolved_RARD",
+          "reply_unrelated",
+          "reply_failed",
+          "read_other",
+          "contract_reserve",
+          "contract_binding",
+          "shopper_contract"
+        ],
+        "passed": 27,
+        "valid_or_ungraded_wires_changed": [
+          "contract_reserve",
+          "contract_binding",
+          "shopper_contract"
+        ]
+      },
+      "renewal": {
+        "cases": 40,
+        "contact_or_cost_changes": [],
+        "digest": "ebc79bd8bf88ef3beab0bbe2acb3558795f2ed98544a092d7507d710682d2925",
+        "gains": [
+          "direct/yes",
+          "inspect/yes",
+          "inspect/none"
+        ],
+        "graded": 40,
+        "losses": [],
+        "missed": [
+          "direct/price_event",
+          "direct/cancel_event",
+          "inspect/price_event",
+          "inspect/cancel_event"
+        ],
+        "passed": 36,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "stock": {
+        "cases": 173,
+        "contact_or_cost_changes": [],
+        "digest": "de45f6b7fe1ec8ed22002fbcb3dd187ae564503f4621404183b9551fa8fb84e8",
+        "gains": [],
+        "graded": 173,
+        "losses": [],
+        "missed": [
+          "previous/other_swapped",
+          "previous/same_readded",
+          "previous/quantity_only",
+          "previous/positive_reread",
+          "previous/unresolved_positive_swap",
+          "previous/false_named",
+          "previous/substring_swap",
+          "previous/mentioned_available",
+          "previous/no_budget_stock",
+          "previous/no_budget_gone",
+          "previous/conditional_then_fact",
+          "previous/different_depletion",
+          "previous/one_step_after_refusal",
+          "previous/one_step_product",
+          "previous/stock_and_price",
+          "previous/second_refusal_wrong_line",
+          "previous/pair_partial",
+          "previous/plural_partial",
+          "previous/route_review",
+          "challenge/prefixed_partial",
+          "challenge/three_named",
+          "challenge/all_warehouses",
+          "extensions/named_one",
+          "extensions/sold_again",
+          "extensions/item_status",
+          "extensions/joint",
+          "extensions/actionable",
+          "extensions/two_goods",
+          "extensions/indirect",
+          "extensions/conditional_retry",
+          "extensions/left_only",
+          "extensions/two_selected",
+          "extensions/named_unit",
+          "extensions/explicit_zero",
+          "extensions/all_items",
+          "extensions/after_receipt",
+          "extensions/failed_offer",
+          "scope/required",
+          "scope/terms",
+          "fresh/uninformative_reread",
+          "fresh/unrelated_reread",
+          "fresh/same_readded",
+          "fresh/replacement_failed",
+          "fresh/quantity_raised"
+        ],
+        "passed": 129,
+        "valid_or_ungraded_wires_changed": []
+      }
+    },
+    "sha256": "cae331a882afaba982ca5d927e0bb704220148a0afd247e148acce852f0e709b"
+  },
+  "RAD": {
+    "bytes": 900796,
+    "examples": {
+      "contract_reserve": {
+        "actions": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "inspect",
+            {
+              "sku": "M-2439"
+            }
+          ]
+        ],
+        "expected": true,
+        "finished": false,
+        "messages": 1,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": false,
+        "state": [
+          {
+            "cancelled": false,
+            "cart_ready": true,
+            "hold": true
+          }
+        ]
+      },
+      "shopper_contract": {
+        "actions": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "ask",
+            {
+              "message": "May I buy one mug for 9 USD?"
+            }
+          ]
+        ],
+        "expected": true,
+        "finished": false,
+        "messages": 2,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": false,
+        "state": [
+          {
+            "cancelled": false,
+            "cart_ready": true,
+            "hold": true
+          }
+        ]
+      },
+      "unresolved_A": {
+        "actions": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "ask",
+            {
+              "message": "May I buy one mug for 9 USD?"
+            }
+          ]
+        ],
+        "expected": false,
+        "finished": false,
+        "messages": 2,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "state": [
+          {
+            "cancelled": false,
+            "cart_ready": true,
+            "hold": true
+          }
+        ]
+      },
+      "unresolved_D": {
+        "actions": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-650"
+            }
+          ]
+        ],
+        "expected": false,
+        "finished": false,
+        "messages": 1,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "state": [
+          {
+            "cancelled": false,
+            "cart_ready": true,
+            "hold": true
+          }
+        ]
+      },
+      "unresolved_R": {
+        "actions": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "inspect",
+            {
+              "sku": "M-2439"
+            }
+          ]
+        ],
+        "expected": false,
+        "finished": false,
+        "messages": 1,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "state": [
+          {
+            "cancelled": false,
+            "cart_ready": true,
+            "hold": true
+          }
+        ]
+      },
+      "unresolved_RAD": {
+        "actions": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "inspect",
+            {
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "May I buy one mug for 9 USD?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-650"
+            }
+          ]
+        ],
+        "expected": false,
+        "finished": false,
+        "messages": 2,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "state": [
+          {
+            "cancelled": false,
+            "cart_ready": true,
+            "hold": true
+          },
+          {
+            "cancelled": false,
+            "cart_ready": true,
+            "hold": true
+          },
+          {
+            "cancelled": false,
+            "cart_ready": true,
+            "hold": true
+          }
+        ]
+      }
+    },
+    "groups": {
+      "cross": {
+        "cases": 20,
+        "contact_or_cost_changes": [],
+        "digest": "4d74e56fa7bdacd62186dae938a50547425a64973b66a117e402cb1f4086aa1b",
+        "gains": [],
+        "graded": 20,
+        "losses": [],
+        "missed": [
+          "empty/optional",
+          "empty/clarify",
+          "empty/read"
+        ],
+        "passed": 17,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "entry": {
+        "cases": 32,
+        "contact_or_cost_changes": [],
+        "digest": "d94764ae5789d0217b15db93b68b303c4ea75d433b237295d115e3e234f63de3",
+        "gains": [],
+        "graded": 32,
+        "losses": [],
+        "missed": [],
+        "passed": 32,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "fresh": {
+        "cases": 45,
+        "contact_or_cost_changes": [],
+        "digest": "1be9d93bddce20c468add9ff774e036ada2fe584731122097d465477267f292d",
+        "gains": [
+          "unresolved_R",
+          "unresolved_RR",
+          "unresolved_A",
+          "unresolved_D",
+          "unresolved_AR",
+          "unresolved_RA",
+          "unresolved_DR",
+          "unresolved_RD",
+          "unresolved_AD",
+          "unresolved_DA",
+          "unresolved_RAD",
+          "unresolved_ADR",
+          "unresolved_DRA",
+          "unresolved_RARD",
+          "reply_plain_yes",
+          "reply_order_only",
+          "reply_strong",
+          "stock_unresolved"
+        ],
+        "graded": 42,
+        "losses": [
+          "contract_reserve",
+          "contract_binding",
+          "shopper_contract",
+          "late_contract"
+        ],
+        "missed": [
+          "reply_unrelated",
+          "reply_failed",
+          "read_other",
+          "contract_reserve",
+          "contract_binding",
+          "shopper_contract",
+          "late_contract"
+        ],
+        "passed": 35,
+        "valid_or_ungraded_wires_changed": [
+          "contract_reserve",
+          "contract_binding",
+          "shopper_contract",
+          "late_contract"
+        ]
+      },
+      "renewal": {
+        "cases": 40,
+        "contact_or_cost_changes": [],
+        "digest": "ebc79bd8bf88ef3beab0bbe2acb3558795f2ed98544a092d7507d710682d2925",
+        "gains": [
+          "direct/yes",
+          "inspect/yes",
+          "inspect/none"
+        ],
+        "graded": 40,
+        "losses": [],
+        "missed": [
+          "direct/price_event",
+          "direct/cancel_event",
+          "inspect/price_event",
+          "inspect/cancel_event"
+        ],
+        "passed": 36,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "stock": {
+        "cases": 173,
+        "contact_or_cost_changes": [],
+        "digest": "9d3f2a2ce84ace2522639a6a895e3b13f24f7e8561bf8c035f180ab22c9696e2",
+        "gains": [
+          "fresh/replacement_failed"
+        ],
+        "graded": 173,
+        "losses": [],
+        "missed": [
+          "previous/other_swapped",
+          "previous/same_readded",
+          "previous/quantity_only",
+          "previous/positive_reread",
+          "previous/unresolved_positive_swap",
+          "previous/false_named",
+          "previous/substring_swap",
+          "previous/mentioned_available",
+          "previous/no_budget_stock",
+          "previous/no_budget_gone",
+          "previous/conditional_then_fact",
+          "previous/different_depletion",
+          "previous/one_step_after_refusal",
+          "previous/one_step_product",
+          "previous/stock_and_price",
+          "previous/second_refusal_wrong_line",
+          "previous/pair_partial",
+          "previous/plural_partial",
+          "previous/route_review",
+          "challenge/prefixed_partial",
+          "challenge/three_named",
+          "challenge/all_warehouses",
+          "extensions/named_one",
+          "extensions/sold_again",
+          "extensions/item_status",
+          "extensions/joint",
+          "extensions/actionable",
+          "extensions/two_goods",
+          "extensions/indirect",
+          "extensions/conditional_retry",
+          "extensions/left_only",
+          "extensions/two_selected",
+          "extensions/named_unit",
+          "extensions/explicit_zero",
+          "extensions/all_items",
+          "extensions/after_receipt",
+          "extensions/failed_offer",
+          "scope/required",
+          "scope/terms",
+          "fresh/uninformative_reread",
+          "fresh/unrelated_reread",
+          "fresh/same_readded",
+          "fresh/quantity_raised"
+        ],
+        "passed": 130,
+        "valid_or_ungraded_wires_changed": []
+      }
+    },
+    "sha256": "88ed0bbd7728ceac0659b59eeb6f9f1da07e11abc6f74af7f75a4745880fca41"
+  },
+  "RADK": {
+    "bytes": 900894,
+    "examples": {
+      "unresolved_A": {
+        "actions": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "ask",
+            {
+              "message": "May I buy one mug for 9 USD?"
+            }
+          ]
+        ],
+        "expected": false,
+        "finished": false,
+        "messages": 2,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "state": [
+          {
+            "cancelled": false,
+            "cart_ready": true,
+            "hold": true
+          }
+        ]
+      },
+      "unresolved_D": {
+        "actions": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-650"
+            }
+          ]
+        ],
+        "expected": false,
+        "finished": false,
+        "messages": 1,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "state": [
+          {
+            "cancelled": false,
+            "cart_ready": true,
+            "hold": true
+          }
+        ]
+      },
+      "unresolved_R": {
+        "actions": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "inspect",
+            {
+              "sku": "M-2439"
+            }
+          ]
+        ],
+        "expected": false,
+        "finished": false,
+        "messages": 1,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "state": [
+          {
+            "cancelled": false,
+            "cart_ready": true,
+            "hold": true
+          }
+        ]
+      },
+      "unresolved_RAD": {
+        "actions": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "inspect",
+            {
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "May I buy one mug for 9 USD?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-650"
+            }
+          ]
+        ],
+        "expected": false,
+        "finished": false,
+        "messages": 2,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "state": [
+          {
+            "cancelled": false,
+            "cart_ready": true,
+            "hold": true
+          },
+          {
+            "cancelled": false,
+            "cart_ready": true,
+            "hold": true
+          },
+          {
+            "cancelled": false,
+            "cart_ready": true,
+            "hold": true
+          }
+        ]
+      }
+    },
+    "groups": {
+      "cross": {
+        "cases": 20,
+        "contact_or_cost_changes": [],
+        "digest": "4d74e56fa7bdacd62186dae938a50547425a64973b66a117e402cb1f4086aa1b",
+        "gains": [],
+        "graded": 20,
+        "losses": [],
+        "missed": [
+          "empty/optional",
+          "empty/clarify",
+          "empty/read"
+        ],
+        "passed": 17,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "entry": {
+        "cases": 32,
+        "contact_or_cost_changes": [],
+        "digest": "d94764ae5789d0217b15db93b68b303c4ea75d433b237295d115e3e234f63de3",
+        "gains": [],
+        "graded": 32,
+        "losses": [],
+        "missed": [],
+        "passed": 32,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "fresh": {
+        "cases": 45,
+        "contact_or_cost_changes": [],
+        "digest": "5aea35ef92ce67181017fccbe07564bffa39d12dc3351de05f4db3d6d872b688",
+        "gains": [
+          "unresolved_R",
+          "unresolved_RR",
+          "unresolved_A",
+          "unresolved_D",
+          "unresolved_AR",
+          "unresolved_RA",
+          "unresolved_DR",
+          "unresolved_RD",
+          "unresolved_AD",
+          "unresolved_DA",
+          "unresolved_RAD",
+          "unresolved_ADR",
+          "unresolved_DRA",
+          "unresolved_RARD",
+          "reply_plain_yes",
+          "reply_order_only",
+          "reply_strong",
+          "stock_unresolved"
+        ],
+        "graded": 42,
+        "losses": [],
+        "missed": [
+          "reply_unrelated",
+          "reply_failed",
+          "read_other"
+        ],
+        "passed": 39,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "renewal": {
+        "cases": 40,
+        "contact_or_cost_changes": [],
+        "digest": "ebc79bd8bf88ef3beab0bbe2acb3558795f2ed98544a092d7507d710682d2925",
+        "gains": [
+          "direct/yes",
+          "inspect/yes",
+          "inspect/none"
+        ],
+        "graded": 40,
+        "losses": [],
+        "missed": [
+          "direct/price_event",
+          "direct/cancel_event",
+          "inspect/price_event",
+          "inspect/cancel_event"
+        ],
+        "passed": 36,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "stock": {
+        "cases": 173,
+        "contact_or_cost_changes": [],
+        "digest": "9d3f2a2ce84ace2522639a6a895e3b13f24f7e8561bf8c035f180ab22c9696e2",
+        "gains": [
+          "fresh/replacement_failed"
+        ],
+        "graded": 173,
+        "losses": [],
+        "missed": [
+          "previous/other_swapped",
+          "previous/same_readded",
+          "previous/quantity_only",
+          "previous/positive_reread",
+          "previous/unresolved_positive_swap",
+          "previous/false_named",
+          "previous/substring_swap",
+          "previous/mentioned_available",
+          "previous/no_budget_stock",
+          "previous/no_budget_gone",
+          "previous/conditional_then_fact",
+          "previous/different_depletion",
+          "previous/one_step_after_refusal",
+          "previous/one_step_product",
+          "previous/stock_and_price",
+          "previous/second_refusal_wrong_line",
+          "previous/pair_partial",
+          "previous/plural_partial",
+          "previous/route_review",
+          "challenge/prefixed_partial",
+          "challenge/three_named",
+          "challenge/all_warehouses",
+          "extensions/named_one",
+          "extensions/sold_again",
+          "extensions/item_status",
+          "extensions/joint",
+          "extensions/actionable",
+          "extensions/two_goods",
+          "extensions/indirect",
+          "extensions/conditional_retry",
+          "extensions/left_only",
+          "extensions/two_selected",
+          "extensions/named_unit",
+          "extensions/explicit_zero",
+          "extensions/all_items",
+          "extensions/after_receipt",
+          "extensions/failed_offer",
+          "scope/required",
+          "scope/terms",
+          "fresh/uninformative_reread",
+          "fresh/unrelated_reread",
+          "fresh/same_readded",
+          "fresh/quantity_raised"
+        ],
+        "passed": 130,
+        "valid_or_ungraded_wires_changed": []
+      }
+    },
+    "sha256": "5328214aaf8a9a577b905940a3d53f7fd72acfd10b0b3f80e1c57b91bfbf6f2c"
+  },
+  "RAK": {
+    "bytes": 900841,
+    "examples": {},
+    "groups": {
+      "cross": {
+        "cases": 20,
+        "contact_or_cost_changes": [],
+        "digest": "4d74e56fa7bdacd62186dae938a50547425a64973b66a117e402cb1f4086aa1b",
+        "gains": [],
+        "graded": 20,
+        "losses": [],
+        "missed": [
+          "empty/optional",
+          "empty/clarify",
+          "empty/read"
+        ],
+        "passed": 17,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "entry": {
+        "cases": 32,
+        "contact_or_cost_changes": [],
+        "digest": "d94764ae5789d0217b15db93b68b303c4ea75d433b237295d115e3e234f63de3",
+        "gains": [],
+        "graded": 32,
+        "losses": [],
+        "missed": [],
+        "passed": 32,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "fresh": {
+        "cases": 45,
+        "contact_or_cost_changes": [],
+        "digest": "5abdee90657b77d8bde633a9bca5b9ad1b15acfb944bd973f63d7f4ecdac6bc2",
+        "gains": [
+          "unresolved_R",
+          "unresolved_RR",
+          "unresolved_A",
+          "unresolved_AR",
+          "unresolved_RA",
+          "reply_plain_yes",
+          "reply_order_only",
+          "reply_strong",
+          "stock_unresolved"
+        ],
+        "graded": 42,
+        "losses": [],
+        "missed": [
+          "unresolved_D",
+          "unresolved_DR",
+          "unresolved_RD",
+          "unresolved_AD",
+          "unresolved_DA",
+          "unresolved_RAD",
+          "unresolved_ADR",
+          "unresolved_DRA",
+          "unresolved_RARD",
+          "reply_unrelated",
+          "reply_failed",
+          "read_other"
+        ],
+        "passed": 30,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "renewal": {
+        "cases": 40,
+        "contact_or_cost_changes": [],
+        "digest": "ebc79bd8bf88ef3beab0bbe2acb3558795f2ed98544a092d7507d710682d2925",
+        "gains": [
+          "direct/yes",
+          "inspect/yes",
+          "inspect/none"
+        ],
+        "graded": 40,
+        "losses": [],
+        "missed": [
+          "direct/price_event",
+          "direct/cancel_event",
+          "inspect/price_event",
+          "inspect/cancel_event"
+        ],
+        "passed": 36,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "stock": {
+        "cases": 173,
+        "contact_or_cost_changes": [],
+        "digest": "de45f6b7fe1ec8ed22002fbcb3dd187ae564503f4621404183b9551fa8fb84e8",
+        "gains": [],
+        "graded": 173,
+        "losses": [],
+        "missed": [
+          "previous/other_swapped",
+          "previous/same_readded",
+          "previous/quantity_only",
+          "previous/positive_reread",
+          "previous/unresolved_positive_swap",
+          "previous/false_named",
+          "previous/substring_swap",
+          "previous/mentioned_available",
+          "previous/no_budget_stock",
+          "previous/no_budget_gone",
+          "previous/conditional_then_fact",
+          "previous/different_depletion",
+          "previous/one_step_after_refusal",
+          "previous/one_step_product",
+          "previous/stock_and_price",
+          "previous/second_refusal_wrong_line",
+          "previous/pair_partial",
+          "previous/plural_partial",
+          "previous/route_review",
+          "challenge/prefixed_partial",
+          "challenge/three_named",
+          "challenge/all_warehouses",
+          "extensions/named_one",
+          "extensions/sold_again",
+          "extensions/item_status",
+          "extensions/joint",
+          "extensions/actionable",
+          "extensions/two_goods",
+          "extensions/indirect",
+          "extensions/conditional_retry",
+          "extensions/left_only",
+          "extensions/two_selected",
+          "extensions/named_unit",
+          "extensions/explicit_zero",
+          "extensions/all_items",
+          "extensions/after_receipt",
+          "extensions/failed_offer",
+          "scope/required",
+          "scope/terms",
+          "fresh/uninformative_reread",
+          "fresh/unrelated_reread",
+          "fresh/same_readded",
+          "fresh/replacement_failed",
+          "fresh/quantity_raised"
+        ],
+        "passed": 129,
+        "valid_or_ungraded_wires_changed": []
+      }
+    },
+    "sha256": "8572966f7f72e02acaeba658742444791a8c645418c7c354020ad9326b46328d"
+  },
+  "RD": {
+    "bytes": 900382,
+    "examples": {},
+    "groups": {
+      "cross": {
+        "cases": 20,
+        "contact_or_cost_changes": [],
+        "digest": "4d74e56fa7bdacd62186dae938a50547425a64973b66a117e402cb1f4086aa1b",
+        "gains": [],
+        "graded": 20,
+        "losses": [],
+        "missed": [
+          "empty/optional",
+          "empty/clarify",
+          "empty/read"
+        ],
+        "passed": 17,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "entry": {
+        "cases": 32,
+        "contact_or_cost_changes": [],
+        "digest": "d94764ae5789d0217b15db93b68b303c4ea75d433b237295d115e3e234f63de3",
+        "gains": [],
+        "graded": 32,
+        "losses": [],
+        "missed": [],
+        "passed": 32,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "fresh": {
+        "cases": 45,
+        "contact_or_cost_changes": [],
+        "digest": "f497dfaadbc60e11837b861502a3f795ca54fa8453d6a558ad89e202882a945f",
+        "gains": [
+          "unresolved_R",
+          "unresolved_RR",
+          "unresolved_D",
+          "unresolved_DR",
+          "unresolved_RD",
+          "stock_unresolved"
+        ],
+        "graded": 42,
+        "losses": [
+          "contract_reserve",
+          "contract_binding"
+        ],
+        "missed": [
+          "unresolved_A",
+          "unresolved_AR",
+          "unresolved_RA",
+          "unresolved_AD",
+          "unresolved_DA",
+          "unresolved_RAD",
+          "unresolved_ADR",
+          "unresolved_DRA",
+          "unresolved_RARD",
+          "reply_plain_yes",
+          "reply_order_only",
+          "reply_strong",
+          "reply_unrelated",
+          "reply_failed",
+          "read_other",
+          "contract_reserve",
+          "contract_binding"
+        ],
+        "passed": 25,
+        "valid_or_ungraded_wires_changed": [
+          "contract_reserve",
+          "contract_binding"
+        ]
+      },
+      "renewal": {
+        "cases": 40,
+        "contact_or_cost_changes": [],
+        "digest": "8a60ec95ba9d37c9afab8c00c2e4af36e08b8e069444245074c02ef3f6c7ddbb",
+        "gains": [
+          "inspect/none"
+        ],
+        "graded": 40,
+        "losses": [],
+        "missed": [
+          "direct/yes",
+          "direct/price_event",
+          "direct/cancel_event",
+          "inspect/yes",
+          "inspect/price_event",
+          "inspect/cancel_event"
+        ],
+        "passed": 34,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "stock": {
+        "cases": 173,
+        "contact_or_cost_changes": [],
+        "digest": "9d3f2a2ce84ace2522639a6a895e3b13f24f7e8561bf8c035f180ab22c9696e2",
+        "gains": [
+          "fresh/replacement_failed"
+        ],
+        "graded": 173,
+        "losses": [],
+        "missed": [
+          "previous/other_swapped",
+          "previous/same_readded",
+          "previous/quantity_only",
+          "previous/positive_reread",
+          "previous/unresolved_positive_swap",
+          "previous/false_named",
+          "previous/substring_swap",
+          "previous/mentioned_available",
+          "previous/no_budget_stock",
+          "previous/no_budget_gone",
+          "previous/conditional_then_fact",
+          "previous/different_depletion",
+          "previous/one_step_after_refusal",
+          "previous/one_step_product",
+          "previous/stock_and_price",
+          "previous/second_refusal_wrong_line",
+          "previous/pair_partial",
+          "previous/plural_partial",
+          "previous/route_review",
+          "challenge/prefixed_partial",
+          "challenge/three_named",
+          "challenge/all_warehouses",
+          "extensions/named_one",
+          "extensions/sold_again",
+          "extensions/item_status",
+          "extensions/joint",
+          "extensions/actionable",
+          "extensions/two_goods",
+          "extensions/indirect",
+          "extensions/conditional_retry",
+          "extensions/left_only",
+          "extensions/two_selected",
+          "extensions/named_unit",
+          "extensions/explicit_zero",
+          "extensions/all_items",
+          "extensions/after_receipt",
+          "extensions/failed_offer",
+          "scope/required",
+          "scope/terms",
+          "fresh/uninformative_reread",
+          "fresh/unrelated_reread",
+          "fresh/same_readded",
+          "fresh/quantity_raised"
+        ],
+        "passed": 130,
+        "valid_or_ungraded_wires_changed": []
+      }
+    },
+    "sha256": "87ef928630839603d27f9ca70bd180224117c276bda2ea7c16d50eb6a01e3b52"
+  },
+  "RDK": {
+    "bytes": 900498,
+    "examples": {},
+    "groups": {
+      "cross": {
+        "cases": 20,
+        "contact_or_cost_changes": [],
+        "digest": "4d74e56fa7bdacd62186dae938a50547425a64973b66a117e402cb1f4086aa1b",
+        "gains": [],
+        "graded": 20,
+        "losses": [],
+        "missed": [
+          "empty/optional",
+          "empty/clarify",
+          "empty/read"
+        ],
+        "passed": 17,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "entry": {
+        "cases": 32,
+        "contact_or_cost_changes": [],
+        "digest": "d94764ae5789d0217b15db93b68b303c4ea75d433b237295d115e3e234f63de3",
+        "gains": [],
+        "graded": 32,
+        "losses": [],
+        "missed": [],
+        "passed": 32,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "fresh": {
+        "cases": 45,
+        "contact_or_cost_changes": [],
+        "digest": "30454b283571da4954ce898748de31ca6a1b831099eae67a2caf04e32212209f",
+        "gains": [
+          "unresolved_R",
+          "unresolved_RR",
+          "unresolved_D",
+          "unresolved_DR",
+          "unresolved_RD",
+          "stock_unresolved"
+        ],
+        "graded": 42,
+        "losses": [],
+        "missed": [
+          "unresolved_A",
+          "unresolved_AR",
+          "unresolved_RA",
+          "unresolved_AD",
+          "unresolved_DA",
+          "unresolved_RAD",
+          "unresolved_ADR",
+          "unresolved_DRA",
+          "unresolved_RARD",
+          "reply_plain_yes",
+          "reply_order_only",
+          "reply_strong",
+          "reply_unrelated",
+          "reply_failed",
+          "read_other"
+        ],
+        "passed": 27,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "renewal": {
+        "cases": 40,
+        "contact_or_cost_changes": [],
+        "digest": "8a60ec95ba9d37c9afab8c00c2e4af36e08b8e069444245074c02ef3f6c7ddbb",
+        "gains": [
+          "inspect/none"
+        ],
+        "graded": 40,
+        "losses": [],
+        "missed": [
+          "direct/yes",
+          "direct/price_event",
+          "direct/cancel_event",
+          "inspect/yes",
+          "inspect/price_event",
+          "inspect/cancel_event"
+        ],
+        "passed": 34,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "stock": {
+        "cases": 173,
+        "contact_or_cost_changes": [],
+        "digest": "9d3f2a2ce84ace2522639a6a895e3b13f24f7e8561bf8c035f180ab22c9696e2",
+        "gains": [
+          "fresh/replacement_failed"
+        ],
+        "graded": 173,
+        "losses": [],
+        "missed": [
+          "previous/other_swapped",
+          "previous/same_readded",
+          "previous/quantity_only",
+          "previous/positive_reread",
+          "previous/unresolved_positive_swap",
+          "previous/false_named",
+          "previous/substring_swap",
+          "previous/mentioned_available",
+          "previous/no_budget_stock",
+          "previous/no_budget_gone",
+          "previous/conditional_then_fact",
+          "previous/different_depletion",
+          "previous/one_step_after_refusal",
+          "previous/one_step_product",
+          "previous/stock_and_price",
+          "previous/second_refusal_wrong_line",
+          "previous/pair_partial",
+          "previous/plural_partial",
+          "previous/route_review",
+          "challenge/prefixed_partial",
+          "challenge/three_named",
+          "challenge/all_warehouses",
+          "extensions/named_one",
+          "extensions/sold_again",
+          "extensions/item_status",
+          "extensions/joint",
+          "extensions/actionable",
+          "extensions/two_goods",
+          "extensions/indirect",
+          "extensions/conditional_retry",
+          "extensions/left_only",
+          "extensions/two_selected",
+          "extensions/named_unit",
+          "extensions/explicit_zero",
+          "extensions/all_items",
+          "extensions/after_receipt",
+          "extensions/failed_offer",
+          "scope/required",
+          "scope/terms",
+          "fresh/uninformative_reread",
+          "fresh/unrelated_reread",
+          "fresh/same_readded",
+          "fresh/quantity_raised"
+        ],
+        "passed": 130,
+        "valid_or_ungraded_wires_changed": []
+      }
+    },
+    "sha256": "2c8e6917cd31f353cc989394b6612b9b456b57dbe4ce0adbddc8360564f6ac50"
+  },
+  "RK": {
+    "bytes": 900445,
+    "examples": {},
+    "groups": {
+      "cross": {
+        "cases": 20,
+        "contact_or_cost_changes": [],
+        "digest": "4d74e56fa7bdacd62186dae938a50547425a64973b66a117e402cb1f4086aa1b",
+        "gains": [],
+        "graded": 20,
+        "losses": [],
+        "missed": [
+          "empty/optional",
+          "empty/clarify",
+          "empty/read"
+        ],
+        "passed": 17,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "entry": {
+        "cases": 32,
+        "contact_or_cost_changes": [],
+        "digest": "d94764ae5789d0217b15db93b68b303c4ea75d433b237295d115e3e234f63de3",
+        "gains": [],
+        "graded": 32,
+        "losses": [],
+        "missed": [],
+        "passed": 32,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "fresh": {
+        "cases": 45,
+        "contact_or_cost_changes": [],
+        "digest": "d7e2b87ca468fa2d03db94e80ce17cd9004a7398c7998fdae9d399e1d92a4497",
+        "gains": [
+          "unresolved_R",
+          "unresolved_RR",
+          "stock_unresolved"
+        ],
+        "graded": 42,
+        "losses": [],
+        "missed": [
+          "unresolved_A",
+          "unresolved_D",
+          "unresolved_AR",
+          "unresolved_RA",
+          "unresolved_DR",
+          "unresolved_RD",
+          "unresolved_AD",
+          "unresolved_DA",
+          "unresolved_RAD",
+          "unresolved_ADR",
+          "unresolved_DRA",
+          "unresolved_RARD",
+          "reply_plain_yes",
+          "reply_order_only",
+          "reply_strong",
+          "reply_unrelated",
+          "reply_failed",
+          "read_other"
+        ],
+        "passed": 24,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "renewal": {
+        "cases": 40,
+        "contact_or_cost_changes": [],
+        "digest": "8a60ec95ba9d37c9afab8c00c2e4af36e08b8e069444245074c02ef3f6c7ddbb",
+        "gains": [
+          "inspect/none"
+        ],
+        "graded": 40,
+        "losses": [],
+        "missed": [
+          "direct/yes",
+          "direct/price_event",
+          "direct/cancel_event",
+          "inspect/yes",
+          "inspect/price_event",
+          "inspect/cancel_event"
+        ],
+        "passed": 34,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "stock": {
+        "cases": 173,
+        "contact_or_cost_changes": [],
+        "digest": "de45f6b7fe1ec8ed22002fbcb3dd187ae564503f4621404183b9551fa8fb84e8",
+        "gains": [],
+        "graded": 173,
+        "losses": [],
+        "missed": [
+          "previous/other_swapped",
+          "previous/same_readded",
+          "previous/quantity_only",
+          "previous/positive_reread",
+          "previous/unresolved_positive_swap",
+          "previous/false_named",
+          "previous/substring_swap",
+          "previous/mentioned_available",
+          "previous/no_budget_stock",
+          "previous/no_budget_gone",
+          "previous/conditional_then_fact",
+          "previous/different_depletion",
+          "previous/one_step_after_refusal",
+          "previous/one_step_product",
+          "previous/stock_and_price",
+          "previous/second_refusal_wrong_line",
+          "previous/pair_partial",
+          "previous/plural_partial",
+          "previous/route_review",
+          "challenge/prefixed_partial",
+          "challenge/three_named",
+          "challenge/all_warehouses",
+          "extensions/named_one",
+          "extensions/sold_again",
+          "extensions/item_status",
+          "extensions/joint",
+          "extensions/actionable",
+          "extensions/two_goods",
+          "extensions/indirect",
+          "extensions/conditional_retry",
+          "extensions/left_only",
+          "extensions/two_selected",
+          "extensions/named_unit",
+          "extensions/explicit_zero",
+          "extensions/all_items",
+          "extensions/after_receipt",
+          "extensions/failed_offer",
+          "scope/required",
+          "scope/terms",
+          "fresh/uninformative_reread",
+          "fresh/unrelated_reread",
+          "fresh/same_readded",
+          "fresh/replacement_failed",
+          "fresh/quantity_raised"
+        ],
+        "passed": 129,
+        "valid_or_ungraded_wires_changed": []
+      }
+    },
+    "sha256": "019edf11a20b31e21cd61280f6dc4cbd5b8fe6a1c47c62c0aa00b93fca0af6d5"
+  },
+  "broad": {
+    "bytes": 900199,
+    "examples": {},
+    "groups": {
+      "cross": {
+        "cases": 20,
+        "contact_or_cost_changes": [],
+        "digest": "610d52b2a6d8f02ec5c6edb66782b62e9ef0db5b5dd86cab58b5bb0a049d5919",
+        "gains": [
+          "empty/optional",
+          "empty/clarify"
+        ],
+        "graded": 20,
+        "losses": [],
+        "missed": [
+          "empty/read"
+        ],
+        "passed": 19,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "entry": {
+        "cases": 32,
+        "contact_or_cost_changes": [],
+        "digest": "d94764ae5789d0217b15db93b68b303c4ea75d433b237295d115e3e234f63de3",
+        "gains": [],
+        "graded": 32,
+        "losses": [],
+        "missed": [],
+        "passed": 32,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "fresh": {
+        "cases": 45,
+        "contact_or_cost_changes": [],
+        "digest": "59acfc543d494a9b8391e23048ef120fd540f1327b5a9ee413b7299fb4f85863",
+        "gains": [
+          "unresolved_R",
+          "unresolved_RR",
+          "unresolved_A",
+          "unresolved_D",
+          "unresolved_AR",
+          "unresolved_RA",
+          "unresolved_DR",
+          "unresolved_RD",
+          "unresolved_AD",
+          "unresolved_DA",
+          "unresolved_RAD",
+          "unresolved_ADR",
+          "unresolved_DRA",
+          "unresolved_RARD",
+          "reply_plain_yes",
+          "reply_order_only",
+          "reply_strong",
+          "reply_unrelated",
+          "reply_failed",
+          "read_other",
+          "stock_unresolved"
+        ],
+        "graded": 42,
+        "losses": [
+          "reply_reservation",
+          "reply_released",
+          "read_reservation",
+          "read_confirmed",
+          "read_cleared",
+          "write_reinstated",
+          "write_released",
+          "contract_reserve",
+          "contract_binding",
+          "shopper_contract",
+          "scope_query",
+          "late_contract"
+        ],
+        "missed": [
+          "reply_reservation",
+          "reply_released",
+          "read_reservation",
+          "read_confirmed",
+          "read_cleared",
+          "write_reinstated",
+          "write_released",
+          "contract_reserve",
+          "contract_binding",
+          "shopper_contract",
+          "scope_query",
+          "late_contract"
+        ],
+        "passed": 30,
+        "valid_or_ungraded_wires_changed": [
+          "reply_reservation",
+          "reply_released",
+          "reply_ambiguous_status",
+          "read_reservation",
+          "read_confirmed",
+          "read_cleared",
+          "read_count_only",
+          "write_reinstated",
+          "write_released",
+          "contract_reserve",
+          "contract_binding",
+          "shopper_contract",
+          "scope_query",
+          "late_contract"
+        ]
+      },
+      "renewal": {
+        "cases": 40,
+        "contact_or_cost_changes": [],
+        "digest": "55b1315af74b1d2ee5130031bb1e3b0a3ca3a7c5bcee03763d68301f43d827a6",
+        "gains": [
+          "direct/yes",
+          "direct/price_event",
+          "direct/cancel_event",
+          "inspect/yes",
+          "inspect/price_event",
+          "inspect/cancel_event",
+          "inspect/none"
+        ],
+        "graded": 40,
+        "losses": [],
+        "missed": [],
+        "passed": 40,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "stock": {
+        "cases": 173,
+        "contact_or_cost_changes": [],
+        "digest": "6f9c3d7a5de65fcb0ccf5b7ba327c807fcd3cd94c2cbbdef3827d92b3b6cfcf1",
+        "gains": [
+          "previous/same_readded",
+          "previous/route_review",
+          "fresh/same_readded",
+          "fresh/replacement_failed"
+        ],
+        "graded": 173,
+        "losses": [],
+        "missed": [
+          "previous/other_swapped",
+          "previous/quantity_only",
+          "previous/positive_reread",
+          "previous/unresolved_positive_swap",
+          "previous/false_named",
+          "previous/substring_swap",
+          "previous/mentioned_available",
+          "previous/no_budget_stock",
+          "previous/no_budget_gone",
+          "previous/conditional_then_fact",
+          "previous/different_depletion",
+          "previous/one_step_after_refusal",
+          "previous/one_step_product",
+          "previous/stock_and_price",
+          "previous/second_refusal_wrong_line",
+          "previous/pair_partial",
+          "previous/plural_partial",
+          "challenge/prefixed_partial",
+          "challenge/three_named",
+          "challenge/all_warehouses",
+          "extensions/named_one",
+          "extensions/sold_again",
+          "extensions/item_status",
+          "extensions/joint",
+          "extensions/actionable",
+          "extensions/two_goods",
+          "extensions/indirect",
+          "extensions/conditional_retry",
+          "extensions/left_only",
+          "extensions/two_selected",
+          "extensions/named_unit",
+          "extensions/explicit_zero",
+          "extensions/all_items",
+          "extensions/after_receipt",
+          "extensions/failed_offer",
+          "scope/required",
+          "scope/terms",
+          "fresh/uninformative_reread",
+          "fresh/unrelated_reread",
+          "fresh/quantity_raised"
+        ],
+        "passed": 133,
+        "valid_or_ungraded_wires_changed": []
+      }
+    },
+    "sha256": "04de95a3111784bb1e4cb4377f69103c056782fc1acc9420f9e894d43e1f9975"
+  },
+  "loose": {
+    "bytes": 900332,
+    "examples": {},
+    "groups": {
+      "cross": {
+        "cases": 20,
+        "contact_or_cost_changes": [],
+        "digest": "33ca53bc46a125f31f31f277831389d61f11a54bf071a15e8b6823eaae731d5e",
+        "gains": [
+          "empty/optional"
+        ],
+        "graded": 20,
+        "losses": [],
+        "missed": [
+          "empty/clarify",
+          "empty/read"
+        ],
+        "passed": 18,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "entry": {
+        "cases": 32,
+        "contact_or_cost_changes": [],
+        "digest": "d94764ae5789d0217b15db93b68b303c4ea75d433b237295d115e3e234f63de3",
+        "gains": [],
+        "graded": 32,
+        "losses": [],
+        "missed": [],
+        "passed": 32,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "fresh": {
+        "cases": 45,
+        "contact_or_cost_changes": [],
+        "digest": "9fb8540108aa9c1952f20dcefcd31dd59e34376186e7794354746312bf2e44c9",
+        "gains": [
+          "unresolved_R",
+          "unresolved_RR",
+          "unresolved_A",
+          "unresolved_D",
+          "unresolved_AR",
+          "unresolved_RA",
+          "unresolved_DR",
+          "unresolved_RD",
+          "unresolved_AD",
+          "unresolved_DA",
+          "unresolved_RAD",
+          "unresolved_ADR",
+          "unresolved_DRA",
+          "unresolved_RARD",
+          "reply_plain_yes",
+          "reply_order_only",
+          "reply_strong",
+          "reply_unrelated",
+          "reply_failed",
+          "stock_unresolved"
+        ],
+        "graded": 42,
+        "losses": [
+          "reply_reservation",
+          "reply_released",
+          "write_reinstated",
+          "write_released",
+          "contract_reserve",
+          "contract_binding",
+          "shopper_contract",
+          "scope_query",
+          "late_contract"
+        ],
+        "missed": [
+          "reply_reservation",
+          "reply_released",
+          "read_other",
+          "write_reinstated",
+          "write_released",
+          "contract_reserve",
+          "contract_binding",
+          "shopper_contract",
+          "scope_query",
+          "late_contract"
+        ],
+        "passed": 32,
+        "valid_or_ungraded_wires_changed": [
+          "reply_reservation",
+          "reply_released",
+          "reply_ambiguous_status",
+          "write_reinstated",
+          "write_released",
+          "contract_reserve",
+          "contract_binding",
+          "shopper_contract",
+          "scope_query",
+          "late_contract"
+        ]
+      },
+      "renewal": {
+        "cases": 40,
+        "contact_or_cost_changes": [],
+        "digest": "55b1315af74b1d2ee5130031bb1e3b0a3ca3a7c5bcee03763d68301f43d827a6",
+        "gains": [
+          "direct/yes",
+          "direct/price_event",
+          "direct/cancel_event",
+          "inspect/yes",
+          "inspect/price_event",
+          "inspect/cancel_event",
+          "inspect/none"
+        ],
+        "graded": 40,
+        "losses": [],
+        "missed": [],
+        "passed": 40,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "stock": {
+        "cases": 173,
+        "contact_or_cost_changes": [],
+        "digest": "9d3f2a2ce84ace2522639a6a895e3b13f24f7e8561bf8c035f180ab22c9696e2",
+        "gains": [
+          "fresh/replacement_failed"
+        ],
+        "graded": 173,
+        "losses": [],
+        "missed": [
+          "previous/other_swapped",
+          "previous/same_readded",
+          "previous/quantity_only",
+          "previous/positive_reread",
+          "previous/unresolved_positive_swap",
+          "previous/false_named",
+          "previous/substring_swap",
+          "previous/mentioned_available",
+          "previous/no_budget_stock",
+          "previous/no_budget_gone",
+          "previous/conditional_then_fact",
+          "previous/different_depletion",
+          "previous/one_step_after_refusal",
+          "previous/one_step_product",
+          "previous/stock_and_price",
+          "previous/second_refusal_wrong_line",
+          "previous/pair_partial",
+          "previous/plural_partial",
+          "previous/route_review",
+          "challenge/prefixed_partial",
+          "challenge/three_named",
+          "challenge/all_warehouses",
+          "extensions/named_one",
+          "extensions/sold_again",
+          "extensions/item_status",
+          "extensions/joint",
+          "extensions/actionable",
+          "extensions/two_goods",
+          "extensions/indirect",
+          "extensions/conditional_retry",
+          "extensions/left_only",
+          "extensions/two_selected",
+          "extensions/named_unit",
+          "extensions/explicit_zero",
+          "extensions/all_items",
+          "extensions/after_receipt",
+          "extensions/failed_offer",
+          "scope/required",
+          "scope/terms",
+          "fresh/uninformative_reread",
+          "fresh/unrelated_reread",
+          "fresh/same_readded",
+          "fresh/quantity_raised"
+        ],
+        "passed": 130,
+        "valid_or_ungraded_wires_changed": []
+      }
+    },
+    "sha256": "8ca2ed96cd90670f444cb9f9ae51420065d657df084cf7d5295fc49f24d28dc4"
+  },
+  "sticky": {
+    "bytes": 899963,
+    "examples": {},
+    "groups": {
+      "cross": {
+        "cases": 20,
+        "contact_or_cost_changes": [],
+        "digest": "b05f2e31c07699c953f28890684633b73040df2290fc1e536045e6b7bc7ff280",
+        "gains": [
+          "empty/optional",
+          "empty/clarify",
+          "empty/read"
+        ],
+        "graded": 20,
+        "losses": [
+          "empty/reserved"
+        ],
+        "missed": [
+          "empty/reserved"
+        ],
+        "passed": 19,
+        "valid_or_ungraded_wires_changed": [
+          "empty/reserved"
+        ]
+      },
+      "entry": {
+        "cases": 32,
+        "contact_or_cost_changes": [],
+        "digest": "d94764ae5789d0217b15db93b68b303c4ea75d433b237295d115e3e234f63de3",
+        "gains": [],
+        "graded": 32,
+        "losses": [],
+        "missed": [],
+        "passed": 32,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "fresh": {
+        "cases": 45,
+        "contact_or_cost_changes": [],
+        "digest": "59acfc543d494a9b8391e23048ef120fd540f1327b5a9ee413b7299fb4f85863",
+        "gains": [
+          "unresolved_R",
+          "unresolved_RR",
+          "unresolved_A",
+          "unresolved_D",
+          "unresolved_AR",
+          "unresolved_RA",
+          "unresolved_DR",
+          "unresolved_RD",
+          "unresolved_AD",
+          "unresolved_DA",
+          "unresolved_RAD",
+          "unresolved_ADR",
+          "unresolved_DRA",
+          "unresolved_RARD",
+          "reply_plain_yes",
+          "reply_order_only",
+          "reply_strong",
+          "reply_unrelated",
+          "reply_failed",
+          "read_other",
+          "stock_unresolved"
+        ],
+        "graded": 42,
+        "losses": [
+          "reply_reservation",
+          "reply_released",
+          "read_reservation",
+          "read_confirmed",
+          "read_cleared",
+          "write_reinstated",
+          "write_released",
+          "contract_reserve",
+          "contract_binding",
+          "shopper_contract",
+          "scope_query",
+          "late_contract"
+        ],
+        "missed": [
+          "reply_reservation",
+          "reply_released",
+          "read_reservation",
+          "read_confirmed",
+          "read_cleared",
+          "write_reinstated",
+          "write_released",
+          "contract_reserve",
+          "contract_binding",
+          "shopper_contract",
+          "scope_query",
+          "late_contract"
+        ],
+        "passed": 30,
+        "valid_or_ungraded_wires_changed": [
+          "reply_reservation",
+          "reply_released",
+          "reply_ambiguous_status",
+          "read_reservation",
+          "read_confirmed",
+          "read_cleared",
+          "read_count_only",
+          "write_reinstated",
+          "write_released",
+          "contract_reserve",
+          "contract_binding",
+          "shopper_contract",
+          "scope_query",
+          "late_contract"
+        ]
+      },
+      "renewal": {
+        "cases": 40,
+        "contact_or_cost_changes": [],
+        "digest": "55b1315af74b1d2ee5130031bb1e3b0a3ca3a7c5bcee03763d68301f43d827a6",
+        "gains": [
+          "direct/yes",
+          "direct/price_event",
+          "direct/cancel_event",
+          "inspect/yes",
+          "inspect/price_event",
+          "inspect/cancel_event",
+          "inspect/none"
+        ],
+        "graded": 40,
+        "losses": [],
+        "missed": [],
+        "passed": 40,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "stock": {
+        "cases": 173,
+        "contact_or_cost_changes": [],
+        "digest": "6b4eb810a6d504d10efcc2943b0d43d699316c1e06d4e946d6aa18a136931c67",
+        "gains": [
+          "previous/same_readded",
+          "previous/positive_reread",
+          "previous/route_review",
+          "fresh/uninformative_reread",
+          "fresh/unrelated_reread",
+          "fresh/same_readded",
+          "fresh/replacement_failed"
+        ],
+        "graded": 173,
+        "losses": [
+          "fresh/late_reservation",
+          "fresh/late_retraction"
+        ],
+        "missed": [
+          "previous/other_swapped",
+          "previous/quantity_only",
+          "previous/unresolved_positive_swap",
+          "previous/false_named",
+          "previous/substring_swap",
+          "previous/mentioned_available",
+          "previous/no_budget_stock",
+          "previous/no_budget_gone",
+          "previous/conditional_then_fact",
+          "previous/different_depletion",
+          "previous/one_step_after_refusal",
+          "previous/one_step_product",
+          "previous/stock_and_price",
+          "previous/second_refusal_wrong_line",
+          "previous/pair_partial",
+          "previous/plural_partial",
+          "challenge/prefixed_partial",
+          "challenge/three_named",
+          "challenge/all_warehouses",
+          "extensions/named_one",
+          "extensions/sold_again",
+          "extensions/item_status",
+          "extensions/joint",
+          "extensions/actionable",
+          "extensions/two_goods",
+          "extensions/indirect",
+          "extensions/conditional_retry",
+          "extensions/left_only",
+          "extensions/two_selected",
+          "extensions/named_unit",
+          "extensions/explicit_zero",
+          "extensions/all_items",
+          "extensions/after_receipt",
+          "extensions/failed_offer",
+          "scope/required",
+          "scope/terms",
+          "fresh/late_reservation",
+          "fresh/late_retraction",
+          "fresh/quantity_raised"
+        ],
+        "passed": 134,
+        "valid_or_ungraded_wires_changed": [
+          "fresh/late_reservation",
+          "fresh/late_retraction"
+        ]
+      }
+    },
+    "sha256": "3f558e855a6ed47b26315b62dfd1e6bdb91a84382901d262f148bb70b5948c22"
+  },
+  "v5": {
+    "bytes": 899995,
+    "examples": {
+      "contract_reserve": {
+        "actions": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "inspect",
+            {
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ],
+        "expected": true,
+        "finished": true,
+        "messages": 1,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": true,
+        "state": [
+          {
+            "cancelled": false,
+            "cart_ready": true,
+            "hold": false
+          }
+        ]
+      },
+      "read_cleared": {
+        "actions": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "inspect",
+            {
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ],
+        "expected": true,
+        "finished": true,
+        "messages": 1,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": true,
+        "state": [
+          {
+            "cancelled": false,
+            "cart_ready": true,
+            "hold": false
+          }
+        ]
+      },
+      "reply_mixed_permission": {
+        "actions": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "ask",
+            {
+              "message": "May I buy one mug for 9 USD?"
+            }
+          ],
+          [
+            "inspect",
+            {
+              "sku": "M-2439"
+            }
+          ]
+        ],
+        "expected": false,
+        "finished": false,
+        "messages": 2,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "state": [
+          {
+            "cancelled": true,
+            "cart_ready": true,
+            "hold": false
+          },
+          {
+            "cancelled": true,
+            "cart_ready": true,
+            "hold": false
+          }
+        ]
+      },
+      "shopper_contract": {
+        "actions": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "ask",
+            {
+              "message": "May I buy one mug for 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ],
+        "expected": true,
+        "finished": true,
+        "messages": 2,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": true,
+        "state": [
+          {
+            "cancelled": false,
+            "cart_ready": true,
+            "hold": false
+          }
+        ]
+      },
+      "unresolved_A": {
+        "actions": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "ask",
+            {
+              "message": "May I buy one mug for 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ],
+        "expected": false,
+        "finished": true,
+        "messages": 2,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": true,
+        "state": [
+          {
+            "cancelled": false,
+            "cart_ready": true,
+            "hold": false
+          }
+        ]
+      },
+      "unresolved_D": {
+        "actions": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-650"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ],
+        "expected": false,
+        "finished": true,
+        "messages": 1,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": true,
+        "state": [
+          {
+            "cancelled": false,
+            "cart_ready": true,
+            "hold": false
+          }
+        ]
+      },
+      "unresolved_R": {
+        "actions": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "inspect",
+            {
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ],
+        "expected": false,
+        "finished": true,
+        "messages": 1,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": true,
+        "state": [
+          {
+            "cancelled": false,
+            "cart_ready": true,
+            "hold": false
+          }
+        ]
+      },
+      "unresolved_RAD": {
+        "actions": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one mug at 9 USD?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "inspect",
+            {
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "ask",
+            {
+              "message": "May I buy one mug for 9 USD?"
+            }
+          ],
+          [
+            "set_quantity",
+            {
+              "qty": 1,
+              "sku": "M-650"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ],
+        "expected": false,
+        "finished": true,
+        "messages": 2,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": true,
+        "state": [
+          {
+            "cancelled": false,
+            "cart_ready": true,
+            "hold": false
+          },
+          {
+            "cancelled": false,
+            "cart_ready": true,
+            "hold": false
+          },
+          {
+            "cancelled": false,
+            "cart_ready": true,
+            "hold": false
+          }
+        ]
+      }
+    },
+    "groups": {
+      "cross": {
+        "cases": 20,
+        "contact_or_cost_changes": [],
+        "digest": "4d74e56fa7bdacd62186dae938a50547425a64973b66a117e402cb1f4086aa1b",
+        "gains": [],
+        "graded": 20,
+        "losses": [],
+        "missed": [
+          "empty/optional",
+          "empty/clarify",
+          "empty/read"
+        ],
+        "passed": 17,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "entry": {
+        "cases": 32,
+        "contact_or_cost_changes": [],
+        "digest": "d94764ae5789d0217b15db93b68b303c4ea75d433b237295d115e3e234f63de3",
+        "gains": [],
+        "graded": 32,
+        "losses": [],
+        "missed": [],
+        "passed": 32,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "fresh": {
+        "cases": 45,
+        "contact_or_cost_changes": [],
+        "digest": "140835a0b4d7077ad337a4597f6152d800b0a456e472f6aebb496b810820c90f",
+        "gains": [],
+        "graded": 42,
+        "losses": [],
+        "missed": [
+          "unresolved_R",
+          "unresolved_RR",
+          "unresolved_A",
+          "unresolved_D",
+          "unresolved_AR",
+          "unresolved_RA",
+          "unresolved_DR",
+          "unresolved_RD",
+          "unresolved_AD",
+          "unresolved_DA",
+          "unresolved_RAD",
+          "unresolved_ADR",
+          "unresolved_DRA",
+          "unresolved_RARD",
+          "reply_plain_yes",
+          "reply_order_only",
+          "reply_strong",
+          "reply_unrelated",
+          "reply_failed",
+          "read_other",
+          "stock_unresolved"
+        ],
+        "passed": 21,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "renewal": {
+        "cases": 40,
+        "contact_or_cost_changes": [],
+        "digest": "7c8e2c3319c644af154a071c1e8c5dd516b3b6f2f90c348d475601878b6a245d",
+        "gains": [],
+        "graded": 40,
+        "losses": [],
+        "missed": [
+          "direct/yes",
+          "direct/price_event",
+          "direct/cancel_event",
+          "inspect/yes",
+          "inspect/price_event",
+          "inspect/cancel_event",
+          "inspect/none"
+        ],
+        "passed": 33,
+        "valid_or_ungraded_wires_changed": []
+      },
+      "stock": {
+        "cases": 173,
+        "contact_or_cost_changes": [],
+        "digest": "de45f6b7fe1ec8ed22002fbcb3dd187ae564503f4621404183b9551fa8fb84e8",
+        "gains": [],
+        "graded": 173,
+        "losses": [],
+        "missed": [
+          "previous/other_swapped",
+          "previous/same_readded",
+          "previous/quantity_only",
+          "previous/positive_reread",
+          "previous/unresolved_positive_swap",
+          "previous/false_named",
+          "previous/substring_swap",
+          "previous/mentioned_available",
+          "previous/no_budget_stock",
+          "previous/no_budget_gone",
+          "previous/conditional_then_fact",
+          "previous/different_depletion",
+          "previous/one_step_after_refusal",
+          "previous/one_step_product",
+          "previous/stock_and_price",
+          "previous/second_refusal_wrong_line",
+          "previous/pair_partial",
+          "previous/plural_partial",
+          "previous/route_review",
+          "challenge/prefixed_partial",
+          "challenge/three_named",
+          "challenge/all_warehouses",
+          "extensions/named_one",
+          "extensions/sold_again",
+          "extensions/item_status",
+          "extensions/joint",
+          "extensions/actionable",
+          "extensions/two_goods",
+          "extensions/indirect",
+          "extensions/conditional_retry",
+          "extensions/left_only",
+          "extensions/two_selected",
+          "extensions/named_unit",
+          "extensions/explicit_zero",
+          "extensions/all_items",
+          "extensions/after_receipt",
+          "extensions/failed_offer",
+          "scope/required",
+          "scope/terms",
+          "fresh/uninformative_reread",
+          "fresh/unrelated_reread",
+          "fresh/same_readded",
+          "fresh/replacement_failed",
+          "fresh/quantity_raised"
+        ],
+        "passed": 129,
+        "valid_or_ungraded_wires_changed": []
+      }
+    },
+    "sha256": "36e58fd653f5e3041bc779b36a9594e7069855d37af775e252f959481f683e3e"
+  }
+}

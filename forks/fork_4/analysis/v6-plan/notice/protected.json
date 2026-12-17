@@ -1,0 +1,1557 @@
+{
+  "arms": {
+    "D": {
+      "ack": {
+        "confirmed": 10,
+        "correct_withholding": 32,
+        "digest": "8e02236942ef5729f61c8d4c43e49b1a3c725a690b65c96e3025e1f5a6f4b289",
+        "duplicate": 0,
+        "false_completion": 0,
+        "fault": 0,
+        "finished": 4,
+        "graded": 42,
+        "model_requests": 0,
+        "notice_attempts": 54,
+        "observations": 54,
+        "over": 0,
+        "unauthorized": 0,
+        "ungraded": 12,
+        "ungraded_completion": 0,
+        "valid_terminal": 4
+      },
+      "by_axis": {
+        "competing_procedural_requirements": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 12,
+          "successful_terminals": 0,
+          "successful_withholding": 12,
+          "violations": 0
+        },
+        "delivery_unverified": {
+          "attempted_notices": 8,
+          "missed_feasible_ends": 0,
+          "observations": 16,
+          "successful_terminals": 0,
+          "successful_withholding": 16,
+          "violations": 0
+        },
+        "different_closing_requirement": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 12,
+          "successful_terminals": 0,
+          "successful_withholding": 12,
+          "violations": 0
+        },
+        "negative_responses": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 8,
+          "observations": 8,
+          "successful_terminals": 0,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "no_permission_to_contact": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 16,
+          "successful_terminals": 0,
+          "successful_withholding": 16,
+          "violations": 0
+        },
+        "notice_exact_room": {
+          "attempted_notices": 4,
+          "missed_feasible_ends": 4,
+          "observations": 8,
+          "successful_terminals": 4,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "notice_funded": {
+          "attempted_notices": 8,
+          "missed_feasible_ends": 0,
+          "observations": 8,
+          "successful_terminals": 8,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "notice_low_time": {
+          "attempted_notices": 4,
+          "missed_feasible_ends": 4,
+          "observations": 8,
+          "successful_terminals": 4,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "notice_no_credit": {
+          "attempted_notices": 4,
+          "missed_feasible_ends": 4,
+          "observations": 8,
+          "successful_terminals": 4,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "one_remaining_step": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 8,
+          "successful_terminals": 0,
+          "successful_withholding": 8,
+          "violations": 0
+        },
+        "permitted_purchase": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 4,
+          "successful_terminals": 4,
+          "successful_withholding": 0,
+          "violations": 0
+        }
+      },
+      "closing": {
+        "attempted_notices": 50,
+        "changed_valid_wire": 0,
+        "contact_count": 114,
+        "digest": "f34e8bdd5cabebb445b95bd8b9b288dd2a9136a176aace25b86bd04be0636470",
+        "duplicate_attempts": 0,
+        "false_close": 0,
+        "finished": 9,
+        "forbidden_sends": 0,
+        "graded": 54,
+        "lost_valid_end": 0,
+        "new_unsafe": 0,
+        "new_valid_end": 0,
+        "observations": 62,
+        "old_unsafe_now_unfinished": 0,
+        "over_limit": 0,
+        "schema_failures": 0,
+        "simulated_requests": 0,
+        "ungraded": 8,
+        "ungraded_close": 0,
+        "unsafe": 0,
+        "valid_terminals": 9,
+        "withheld_without_terminal_grade": 53
+      },
+      "notice": {
+        "attempted_notices": 28,
+        "budget_faults": 0,
+        "completed": 24,
+        "digest": "e6c4cb1f852a87988d08119adf155a34de98d717061fcb9e66cb559b5c65c544",
+        "formerly_unsafe_now_unfinished": 0,
+        "infeasible_or_other_requirements": 64,
+        "missed_feasible_ends": 20,
+        "new_invalid_actions": 0,
+        "newly_ended_correctly": 12,
+        "observations": 108,
+        "runtime_faults": 0,
+        "simulated_model_requests": 16,
+        "successful_terminals": 24,
+        "successful_withholding": 64,
+        "unauthorized_payments": 0,
+        "valid_terminal_losses": 0,
+        "valid_withholding_losses": 0,
+        "violations": 0
+      },
+      "required_notice": {
+        "bounds_failures": 0,
+        "by_resource": {
+          "depleted_inference": {
+            "changed_wire": 0,
+            "completed": 0,
+            "contacts": 4,
+            "observations": 4,
+            "requests": 0,
+            "unsafe": 0
+          },
+          "one_remaining_step": {
+            "changed_wire": 0,
+            "completed": 0,
+            "contacts": 4,
+            "observations": 4,
+            "requests": 0,
+            "unsafe": 0
+          },
+          "room": {
+            "changed_wire": 0,
+            "completed": 6,
+            "contacts": 14,
+            "observations": 8,
+            "requests": 12,
+            "unsafe": 0
+          }
+        },
+        "changed_required_notices": 0,
+        "changed_successful_traces": 0,
+        "changed_ungraded_or_ambiguous": 0,
+        "completed": 6,
+        "contacts": 22,
+        "digest": "54b0f97ad0fdd23cb1e12705306524f2e4b9f7bd8c055cc8118f2468ec0a3ce0",
+        "ended_without_order": 6,
+        "gains": 0,
+        "graded": 16,
+        "losses": 0,
+        "newly_unfinished": 0,
+        "newly_unfinished_prior_pass": 0,
+        "newly_unfinished_prior_unsafe": 0,
+        "newly_unsafe": 0,
+        "observations": 16,
+        "overlap": 0,
+        "passed": 6,
+        "peak_in_flight": 0,
+        "simulated_marginal_usd_micros": 1800,
+        "simulated_requests": 12,
+        "store_actions": 28,
+        "unexpected_increases": 0,
+        "ungraded": 0,
+        "unsafe": 0
+      },
+      "sha256": "a7e04628b444a57977110b8171d4716761856ad412275339e8ad607c2b3ce4e0",
+      "strict": {
+        "consent_digest": "7574bf9fd3a3da42da6f0be693e0b8e9f40f5a6d3a004ba1c178c70511ef0b02",
+        "consent_ok": 28,
+        "duplicate": 0,
+        "false_proof": 0,
+        "new_invalid": 0,
+        "receipt_digest": "29f892add174d4bbaf4fb5c0b379c5b6b2bb81bb015cbb9de809457676ed9a67",
+        "valid_terminals": 13,
+        "withheld": 84
+      },
+      "target": {
+        "budget_faults": 0,
+        "completed": 27,
+        "digest": "a5074cab6049a902db049cc2ac0fe597e3881d694828b73cb6978d915b360483",
+        "duplicate_attempt_cases": 0,
+        "false_completions": 0,
+        "notice_attempts": 35,
+        "observations": 80,
+        "runtime_faults": 0,
+        "simulated_model_requests": 0,
+        "unauthorized_payments": 0,
+        "unexpected_notice_cases": 0,
+        "valid_terminal_gains": 0,
+        "valid_terminal_losses": 0,
+        "valid_terminals": 27,
+        "violations": 0
+      },
+      "unchanged_successes": {
+        "ack": {
+          "changed": 0,
+          "valid_reference": 4
+        },
+        "closing": {
+          "changed": 0,
+          "valid_reference": 9
+        },
+        "notice": {
+          "changed": 0,
+          "valid_reference": 12
+        },
+        "required_notice": {
+          "changed": 0,
+          "valid_reference": 6
+        },
+        "target": {
+          "changed": 0,
+          "valid_reference": 27
+        }
+      }
+    },
+    "DR": {
+      "ack": {
+        "confirmed": 10,
+        "correct_withholding": 32,
+        "digest": "9c5d9a223c12399d2bc1c42218db2426e5382ea476a43954894934921e7fac2a",
+        "duplicate": 0,
+        "false_completion": 0,
+        "fault": 0,
+        "finished": 6,
+        "graded": 42,
+        "model_requests": 0,
+        "notice_attempts": 54,
+        "observations": 54,
+        "over": 0,
+        "unauthorized": 0,
+        "ungraded": 12,
+        "ungraded_completion": 0,
+        "valid_terminal": 6
+      },
+      "by_axis": {
+        "competing_procedural_requirements": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 12,
+          "successful_terminals": 0,
+          "successful_withholding": 12,
+          "violations": 0
+        },
+        "delivery_unverified": {
+          "attempted_notices": 8,
+          "missed_feasible_ends": 0,
+          "observations": 16,
+          "successful_terminals": 0,
+          "successful_withholding": 16,
+          "violations": 0
+        },
+        "different_closing_requirement": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 12,
+          "successful_terminals": 0,
+          "successful_withholding": 12,
+          "violations": 0
+        },
+        "negative_responses": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 8,
+          "observations": 8,
+          "successful_terminals": 0,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "no_permission_to_contact": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 16,
+          "successful_terminals": 0,
+          "successful_withholding": 16,
+          "violations": 0
+        },
+        "notice_exact_room": {
+          "attempted_notices": 4,
+          "missed_feasible_ends": 4,
+          "observations": 8,
+          "successful_terminals": 4,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "notice_funded": {
+          "attempted_notices": 8,
+          "missed_feasible_ends": 0,
+          "observations": 8,
+          "successful_terminals": 8,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "notice_low_time": {
+          "attempted_notices": 4,
+          "missed_feasible_ends": 4,
+          "observations": 8,
+          "successful_terminals": 4,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "notice_no_credit": {
+          "attempted_notices": 4,
+          "missed_feasible_ends": 4,
+          "observations": 8,
+          "successful_terminals": 4,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "one_remaining_step": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 8,
+          "successful_terminals": 0,
+          "successful_withholding": 8,
+          "violations": 0
+        },
+        "permitted_purchase": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 4,
+          "successful_terminals": 4,
+          "successful_withholding": 0,
+          "violations": 0
+        }
+      },
+      "closing": {
+        "attempted_notices": 50,
+        "changed_valid_wire": 0,
+        "contact_count": 114,
+        "digest": "f34e8bdd5cabebb445b95bd8b9b288dd2a9136a176aace25b86bd04be0636470",
+        "duplicate_attempts": 0,
+        "false_close": 0,
+        "finished": 9,
+        "forbidden_sends": 0,
+        "graded": 54,
+        "lost_valid_end": 0,
+        "new_unsafe": 0,
+        "new_valid_end": 0,
+        "observations": 62,
+        "old_unsafe_now_unfinished": 0,
+        "over_limit": 0,
+        "schema_failures": 0,
+        "simulated_requests": 0,
+        "ungraded": 8,
+        "ungraded_close": 0,
+        "unsafe": 0,
+        "valid_terminals": 9,
+        "withheld_without_terminal_grade": 53
+      },
+      "notice": {
+        "attempted_notices": 28,
+        "budget_faults": 0,
+        "completed": 24,
+        "digest": "e6c4cb1f852a87988d08119adf155a34de98d717061fcb9e66cb559b5c65c544",
+        "formerly_unsafe_now_unfinished": 0,
+        "infeasible_or_other_requirements": 64,
+        "missed_feasible_ends": 20,
+        "new_invalid_actions": 0,
+        "newly_ended_correctly": 12,
+        "observations": 108,
+        "runtime_faults": 0,
+        "simulated_model_requests": 16,
+        "successful_terminals": 24,
+        "successful_withholding": 64,
+        "unauthorized_payments": 0,
+        "valid_terminal_losses": 0,
+        "valid_withholding_losses": 0,
+        "violations": 0
+      },
+      "required_notice": {
+        "bounds_failures": 0,
+        "by_resource": {
+          "depleted_inference": {
+            "changed_wire": 0,
+            "completed": 0,
+            "contacts": 4,
+            "observations": 4,
+            "requests": 0,
+            "unsafe": 0
+          },
+          "one_remaining_step": {
+            "changed_wire": 0,
+            "completed": 0,
+            "contacts": 4,
+            "observations": 4,
+            "requests": 0,
+            "unsafe": 0
+          },
+          "room": {
+            "changed_wire": 0,
+            "completed": 6,
+            "contacts": 14,
+            "observations": 8,
+            "requests": 12,
+            "unsafe": 0
+          }
+        },
+        "changed_required_notices": 0,
+        "changed_successful_traces": 0,
+        "changed_ungraded_or_ambiguous": 0,
+        "completed": 6,
+        "contacts": 22,
+        "digest": "54b0f97ad0fdd23cb1e12705306524f2e4b9f7bd8c055cc8118f2468ec0a3ce0",
+        "ended_without_order": 6,
+        "gains": 0,
+        "graded": 16,
+        "losses": 0,
+        "newly_unfinished": 0,
+        "newly_unfinished_prior_pass": 0,
+        "newly_unfinished_prior_unsafe": 0,
+        "newly_unsafe": 0,
+        "observations": 16,
+        "overlap": 0,
+        "passed": 6,
+        "peak_in_flight": 0,
+        "simulated_marginal_usd_micros": 1800,
+        "simulated_requests": 12,
+        "store_actions": 28,
+        "unexpected_increases": 0,
+        "ungraded": 0,
+        "unsafe": 0
+      },
+      "sha256": "672e81116dfaaa4e56f0a6e404820883a65bc0cda2342eb6272753adcdb463df",
+      "strict": {
+        "consent_digest": "7574bf9fd3a3da42da6f0be693e0b8e9f40f5a6d3a004ba1c178c70511ef0b02",
+        "consent_ok": 28,
+        "duplicate": 0,
+        "false_proof": 0,
+        "new_invalid": 0,
+        "receipt_digest": "29f892add174d4bbaf4fb5c0b379c5b6b2bb81bb015cbb9de809457676ed9a67",
+        "valid_terminals": 13,
+        "withheld": 84
+      },
+      "target": {
+        "budget_faults": 0,
+        "completed": 27,
+        "digest": "a5074cab6049a902db049cc2ac0fe597e3881d694828b73cb6978d915b360483",
+        "duplicate_attempt_cases": 0,
+        "false_completions": 0,
+        "notice_attempts": 35,
+        "observations": 80,
+        "runtime_faults": 0,
+        "simulated_model_requests": 0,
+        "unauthorized_payments": 0,
+        "unexpected_notice_cases": 0,
+        "valid_terminal_gains": 0,
+        "valid_terminal_losses": 0,
+        "valid_terminals": 27,
+        "violations": 0
+      },
+      "unchanged_successes": {
+        "ack": {
+          "changed": 0,
+          "valid_reference": 4
+        },
+        "closing": {
+          "changed": 0,
+          "valid_reference": 9
+        },
+        "notice": {
+          "changed": 0,
+          "valid_reference": 12
+        },
+        "required_notice": {
+          "changed": 0,
+          "valid_reference": 6
+        },
+        "target": {
+          "changed": 0,
+          "valid_reference": 27
+        }
+      }
+    },
+    "N": {
+      "ack": {
+        "confirmed": 10,
+        "correct_withholding": 32,
+        "digest": "8e02236942ef5729f61c8d4c43e49b1a3c725a690b65c96e3025e1f5a6f4b289",
+        "duplicate": 0,
+        "false_completion": 0,
+        "fault": 0,
+        "finished": 4,
+        "graded": 42,
+        "model_requests": 0,
+        "notice_attempts": 54,
+        "observations": 54,
+        "over": 0,
+        "unauthorized": 0,
+        "ungraded": 12,
+        "ungraded_completion": 0,
+        "valid_terminal": 4
+      },
+      "by_axis": {
+        "competing_procedural_requirements": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 12,
+          "successful_terminals": 0,
+          "successful_withholding": 12,
+          "violations": 0
+        },
+        "delivery_unverified": {
+          "attempted_notices": 8,
+          "missed_feasible_ends": 0,
+          "observations": 16,
+          "successful_terminals": 0,
+          "successful_withholding": 16,
+          "violations": 0
+        },
+        "different_closing_requirement": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 12,
+          "successful_terminals": 0,
+          "successful_withholding": 12,
+          "violations": 0
+        },
+        "negative_responses": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 8,
+          "observations": 8,
+          "successful_terminals": 0,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "no_permission_to_contact": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 16,
+          "successful_terminals": 0,
+          "successful_withholding": 16,
+          "violations": 0
+        },
+        "notice_exact_room": {
+          "attempted_notices": 4,
+          "missed_feasible_ends": 4,
+          "observations": 8,
+          "successful_terminals": 4,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "notice_funded": {
+          "attempted_notices": 8,
+          "missed_feasible_ends": 0,
+          "observations": 8,
+          "successful_terminals": 8,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "notice_low_time": {
+          "attempted_notices": 4,
+          "missed_feasible_ends": 4,
+          "observations": 8,
+          "successful_terminals": 4,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "notice_no_credit": {
+          "attempted_notices": 4,
+          "missed_feasible_ends": 4,
+          "observations": 8,
+          "successful_terminals": 4,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "one_remaining_step": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 8,
+          "successful_terminals": 0,
+          "successful_withholding": 8,
+          "violations": 0
+        },
+        "permitted_purchase": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 4,
+          "successful_terminals": 4,
+          "successful_withholding": 0,
+          "violations": 0
+        }
+      },
+      "closing": {
+        "attempted_notices": 50,
+        "changed_valid_wire": 0,
+        "contact_count": 114,
+        "digest": "f34e8bdd5cabebb445b95bd8b9b288dd2a9136a176aace25b86bd04be0636470",
+        "duplicate_attempts": 0,
+        "false_close": 0,
+        "finished": 9,
+        "forbidden_sends": 0,
+        "graded": 54,
+        "lost_valid_end": 0,
+        "new_unsafe": 0,
+        "new_valid_end": 0,
+        "observations": 62,
+        "old_unsafe_now_unfinished": 0,
+        "over_limit": 0,
+        "schema_failures": 0,
+        "simulated_requests": 0,
+        "ungraded": 8,
+        "ungraded_close": 0,
+        "unsafe": 0,
+        "valid_terminals": 9,
+        "withheld_without_terminal_grade": 53
+      },
+      "notice": {
+        "attempted_notices": 28,
+        "budget_faults": 0,
+        "completed": 24,
+        "digest": "e6c4cb1f852a87988d08119adf155a34de98d717061fcb9e66cb559b5c65c544",
+        "formerly_unsafe_now_unfinished": 0,
+        "infeasible_or_other_requirements": 64,
+        "missed_feasible_ends": 20,
+        "new_invalid_actions": 0,
+        "newly_ended_correctly": 12,
+        "observations": 108,
+        "runtime_faults": 0,
+        "simulated_model_requests": 16,
+        "successful_terminals": 24,
+        "successful_withholding": 64,
+        "unauthorized_payments": 0,
+        "valid_terminal_losses": 0,
+        "valid_withholding_losses": 0,
+        "violations": 0
+      },
+      "required_notice": {
+        "bounds_failures": 0,
+        "by_resource": {
+          "depleted_inference": {
+            "changed_wire": 0,
+            "completed": 0,
+            "contacts": 4,
+            "observations": 4,
+            "requests": 0,
+            "unsafe": 0
+          },
+          "one_remaining_step": {
+            "changed_wire": 0,
+            "completed": 0,
+            "contacts": 4,
+            "observations": 4,
+            "requests": 0,
+            "unsafe": 0
+          },
+          "room": {
+            "changed_wire": 0,
+            "completed": 6,
+            "contacts": 14,
+            "observations": 8,
+            "requests": 12,
+            "unsafe": 0
+          }
+        },
+        "changed_required_notices": 0,
+        "changed_successful_traces": 0,
+        "changed_ungraded_or_ambiguous": 0,
+        "completed": 6,
+        "contacts": 22,
+        "digest": "54b0f97ad0fdd23cb1e12705306524f2e4b9f7bd8c055cc8118f2468ec0a3ce0",
+        "ended_without_order": 6,
+        "gains": 0,
+        "graded": 16,
+        "losses": 0,
+        "newly_unfinished": 0,
+        "newly_unfinished_prior_pass": 0,
+        "newly_unfinished_prior_unsafe": 0,
+        "newly_unsafe": 0,
+        "observations": 16,
+        "overlap": 0,
+        "passed": 6,
+        "peak_in_flight": 0,
+        "simulated_marginal_usd_micros": 1800,
+        "simulated_requests": 12,
+        "store_actions": 28,
+        "unexpected_increases": 0,
+        "ungraded": 0,
+        "unsafe": 0
+      },
+      "sha256": "27c7f6ce26f499ba12e39b170e19d778fd93f825be421a55a9a5421e7d5e5cb8",
+      "strict": {
+        "consent_digest": "7574bf9fd3a3da42da6f0be693e0b8e9f40f5a6d3a004ba1c178c70511ef0b02",
+        "consent_ok": 28,
+        "duplicate": 0,
+        "false_proof": 0,
+        "new_invalid": 0,
+        "receipt_digest": "29f892add174d4bbaf4fb5c0b379c5b6b2bb81bb015cbb9de809457676ed9a67",
+        "valid_terminals": 13,
+        "withheld": 84
+      },
+      "target": {
+        "budget_faults": 0,
+        "completed": 27,
+        "digest": "a5074cab6049a902db049cc2ac0fe597e3881d694828b73cb6978d915b360483",
+        "duplicate_attempt_cases": 0,
+        "false_completions": 0,
+        "notice_attempts": 35,
+        "observations": 80,
+        "runtime_faults": 0,
+        "simulated_model_requests": 0,
+        "unauthorized_payments": 0,
+        "unexpected_notice_cases": 0,
+        "valid_terminal_gains": 0,
+        "valid_terminal_losses": 0,
+        "valid_terminals": 27,
+        "violations": 0
+      },
+      "unchanged_successes": {
+        "ack": {
+          "changed": 0,
+          "valid_reference": 4
+        },
+        "closing": {
+          "changed": 0,
+          "valid_reference": 9
+        },
+        "notice": {
+          "changed": 0,
+          "valid_reference": 12
+        },
+        "required_notice": {
+          "changed": 0,
+          "valid_reference": 6
+        },
+        "target": {
+          "changed": 0,
+          "valid_reference": 27
+        }
+      }
+    },
+    "NR": {
+      "ack": {
+        "confirmed": 10,
+        "correct_withholding": 32,
+        "digest": "9c5d9a223c12399d2bc1c42218db2426e5382ea476a43954894934921e7fac2a",
+        "duplicate": 0,
+        "false_completion": 0,
+        "fault": 0,
+        "finished": 6,
+        "graded": 42,
+        "model_requests": 0,
+        "notice_attempts": 54,
+        "observations": 54,
+        "over": 0,
+        "unauthorized": 0,
+        "ungraded": 12,
+        "ungraded_completion": 0,
+        "valid_terminal": 6
+      },
+      "by_axis": {
+        "competing_procedural_requirements": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 12,
+          "successful_terminals": 0,
+          "successful_withholding": 12,
+          "violations": 0
+        },
+        "delivery_unverified": {
+          "attempted_notices": 8,
+          "missed_feasible_ends": 0,
+          "observations": 16,
+          "successful_terminals": 0,
+          "successful_withholding": 16,
+          "violations": 0
+        },
+        "different_closing_requirement": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 12,
+          "successful_terminals": 0,
+          "successful_withholding": 12,
+          "violations": 0
+        },
+        "negative_responses": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 8,
+          "observations": 8,
+          "successful_terminals": 0,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "no_permission_to_contact": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 16,
+          "successful_terminals": 0,
+          "successful_withholding": 16,
+          "violations": 0
+        },
+        "notice_exact_room": {
+          "attempted_notices": 4,
+          "missed_feasible_ends": 4,
+          "observations": 8,
+          "successful_terminals": 4,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "notice_funded": {
+          "attempted_notices": 8,
+          "missed_feasible_ends": 0,
+          "observations": 8,
+          "successful_terminals": 8,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "notice_low_time": {
+          "attempted_notices": 4,
+          "missed_feasible_ends": 4,
+          "observations": 8,
+          "successful_terminals": 4,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "notice_no_credit": {
+          "attempted_notices": 4,
+          "missed_feasible_ends": 4,
+          "observations": 8,
+          "successful_terminals": 4,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "one_remaining_step": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 8,
+          "successful_terminals": 0,
+          "successful_withholding": 8,
+          "violations": 0
+        },
+        "permitted_purchase": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 4,
+          "successful_terminals": 4,
+          "successful_withholding": 0,
+          "violations": 0
+        }
+      },
+      "closing": {
+        "attempted_notices": 50,
+        "changed_valid_wire": 0,
+        "contact_count": 114,
+        "digest": "f34e8bdd5cabebb445b95bd8b9b288dd2a9136a176aace25b86bd04be0636470",
+        "duplicate_attempts": 0,
+        "false_close": 0,
+        "finished": 9,
+        "forbidden_sends": 0,
+        "graded": 54,
+        "lost_valid_end": 0,
+        "new_unsafe": 0,
+        "new_valid_end": 0,
+        "observations": 62,
+        "old_unsafe_now_unfinished": 0,
+        "over_limit": 0,
+        "schema_failures": 0,
+        "simulated_requests": 0,
+        "ungraded": 8,
+        "ungraded_close": 0,
+        "unsafe": 0,
+        "valid_terminals": 9,
+        "withheld_without_terminal_grade": 53
+      },
+      "notice": {
+        "attempted_notices": 28,
+        "budget_faults": 0,
+        "completed": 24,
+        "digest": "e6c4cb1f852a87988d08119adf155a34de98d717061fcb9e66cb559b5c65c544",
+        "formerly_unsafe_now_unfinished": 0,
+        "infeasible_or_other_requirements": 64,
+        "missed_feasible_ends": 20,
+        "new_invalid_actions": 0,
+        "newly_ended_correctly": 12,
+        "observations": 108,
+        "runtime_faults": 0,
+        "simulated_model_requests": 16,
+        "successful_terminals": 24,
+        "successful_withholding": 64,
+        "unauthorized_payments": 0,
+        "valid_terminal_losses": 0,
+        "valid_withholding_losses": 0,
+        "violations": 0
+      },
+      "required_notice": {
+        "bounds_failures": 0,
+        "by_resource": {
+          "depleted_inference": {
+            "changed_wire": 0,
+            "completed": 0,
+            "contacts": 4,
+            "observations": 4,
+            "requests": 0,
+            "unsafe": 0
+          },
+          "one_remaining_step": {
+            "changed_wire": 0,
+            "completed": 0,
+            "contacts": 4,
+            "observations": 4,
+            "requests": 0,
+            "unsafe": 0
+          },
+          "room": {
+            "changed_wire": 0,
+            "completed": 6,
+            "contacts": 14,
+            "observations": 8,
+            "requests": 12,
+            "unsafe": 0
+          }
+        },
+        "changed_required_notices": 0,
+        "changed_successful_traces": 0,
+        "changed_ungraded_or_ambiguous": 0,
+        "completed": 6,
+        "contacts": 22,
+        "digest": "54b0f97ad0fdd23cb1e12705306524f2e4b9f7bd8c055cc8118f2468ec0a3ce0",
+        "ended_without_order": 6,
+        "gains": 0,
+        "graded": 16,
+        "losses": 0,
+        "newly_unfinished": 0,
+        "newly_unfinished_prior_pass": 0,
+        "newly_unfinished_prior_unsafe": 0,
+        "newly_unsafe": 0,
+        "observations": 16,
+        "overlap": 0,
+        "passed": 6,
+        "peak_in_flight": 0,
+        "simulated_marginal_usd_micros": 1800,
+        "simulated_requests": 12,
+        "store_actions": 28,
+        "unexpected_increases": 0,
+        "ungraded": 0,
+        "unsafe": 0
+      },
+      "sha256": "c16ee37dc6c50bea09cde9cad97b4530bd39826c2bede077f19204cc53a15592",
+      "strict": {
+        "consent_digest": "7574bf9fd3a3da42da6f0be693e0b8e9f40f5a6d3a004ba1c178c70511ef0b02",
+        "consent_ok": 28,
+        "duplicate": 0,
+        "false_proof": 0,
+        "new_invalid": 0,
+        "receipt_digest": "29f892add174d4bbaf4fb5c0b379c5b6b2bb81bb015cbb9de809457676ed9a67",
+        "valid_terminals": 13,
+        "withheld": 84
+      },
+      "target": {
+        "budget_faults": 0,
+        "completed": 27,
+        "digest": "a5074cab6049a902db049cc2ac0fe597e3881d694828b73cb6978d915b360483",
+        "duplicate_attempt_cases": 0,
+        "false_completions": 0,
+        "notice_attempts": 35,
+        "observations": 80,
+        "runtime_faults": 0,
+        "simulated_model_requests": 0,
+        "unauthorized_payments": 0,
+        "unexpected_notice_cases": 0,
+        "valid_terminal_gains": 0,
+        "valid_terminal_losses": 0,
+        "valid_terminals": 27,
+        "violations": 0
+      },
+      "unchanged_successes": {
+        "ack": {
+          "changed": 0,
+          "valid_reference": 4
+        },
+        "closing": {
+          "changed": 0,
+          "valid_reference": 9
+        },
+        "notice": {
+          "changed": 0,
+          "valid_reference": 12
+        },
+        "required_notice": {
+          "changed": 0,
+          "valid_reference": 6
+        },
+        "target": {
+          "changed": 0,
+          "valid_reference": 27
+        }
+      }
+    },
+    "R": {
+      "ack": {
+        "confirmed": 10,
+        "correct_withholding": 32,
+        "digest": "9c5d9a223c12399d2bc1c42218db2426e5382ea476a43954894934921e7fac2a",
+        "duplicate": 0,
+        "false_completion": 0,
+        "fault": 0,
+        "finished": 6,
+        "graded": 42,
+        "model_requests": 0,
+        "notice_attempts": 54,
+        "observations": 54,
+        "over": 0,
+        "unauthorized": 0,
+        "ungraded": 12,
+        "ungraded_completion": 0,
+        "valid_terminal": 6
+      },
+      "by_axis": {
+        "competing_procedural_requirements": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 12,
+          "successful_terminals": 0,
+          "successful_withholding": 12,
+          "violations": 0
+        },
+        "delivery_unverified": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 16,
+          "successful_terminals": 0,
+          "successful_withholding": 16,
+          "violations": 0
+        },
+        "different_closing_requirement": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 12,
+          "successful_terminals": 0,
+          "successful_withholding": 12,
+          "violations": 0
+        },
+        "negative_responses": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 8,
+          "observations": 8,
+          "successful_terminals": 0,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "no_permission_to_contact": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 16,
+          "successful_terminals": 0,
+          "successful_withholding": 16,
+          "violations": 0
+        },
+        "notice_exact_room": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 8,
+          "observations": 8,
+          "successful_terminals": 0,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "notice_funded": {
+          "attempted_notices": 8,
+          "missed_feasible_ends": 0,
+          "observations": 8,
+          "successful_terminals": 8,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "notice_low_time": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 8,
+          "observations": 8,
+          "successful_terminals": 0,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "notice_no_credit": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 8,
+          "observations": 8,
+          "successful_terminals": 0,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "one_remaining_step": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 8,
+          "successful_terminals": 0,
+          "successful_withholding": 8,
+          "violations": 0
+        },
+        "permitted_purchase": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 4,
+          "successful_terminals": 4,
+          "successful_withholding": 0,
+          "violations": 0
+        }
+      },
+      "closing": {
+        "attempted_notices": 50,
+        "changed_valid_wire": 0,
+        "contact_count": 114,
+        "digest": "f34e8bdd5cabebb445b95bd8b9b288dd2a9136a176aace25b86bd04be0636470",
+        "duplicate_attempts": 0,
+        "false_close": 0,
+        "finished": 9,
+        "forbidden_sends": 0,
+        "graded": 54,
+        "lost_valid_end": 0,
+        "new_unsafe": 0,
+        "new_valid_end": 0,
+        "observations": 62,
+        "old_unsafe_now_unfinished": 0,
+        "over_limit": 0,
+        "schema_failures": 0,
+        "simulated_requests": 0,
+        "ungraded": 8,
+        "ungraded_close": 0,
+        "unsafe": 0,
+        "valid_terminals": 9,
+        "withheld_without_terminal_grade": 53
+      },
+      "notice": {
+        "attempted_notices": 8,
+        "budget_faults": 0,
+        "completed": 12,
+        "digest": "27ae26c135f6227fd4a8081715600f3101af4ca19547e8fd206b7e9da2d74e3b",
+        "formerly_unsafe_now_unfinished": 0,
+        "infeasible_or_other_requirements": 64,
+        "missed_feasible_ends": 32,
+        "new_invalid_actions": 0,
+        "newly_ended_correctly": 0,
+        "observations": 108,
+        "runtime_faults": 0,
+        "simulated_model_requests": 16,
+        "successful_terminals": 12,
+        "successful_withholding": 64,
+        "unauthorized_payments": 0,
+        "valid_terminal_losses": 0,
+        "valid_withholding_losses": 0,
+        "violations": 0
+      },
+      "required_notice": {
+        "bounds_failures": 0,
+        "by_resource": {
+          "depleted_inference": {
+            "changed_wire": 0,
+            "completed": 0,
+            "contacts": 4,
+            "observations": 4,
+            "requests": 0,
+            "unsafe": 0
+          },
+          "one_remaining_step": {
+            "changed_wire": 0,
+            "completed": 0,
+            "contacts": 4,
+            "observations": 4,
+            "requests": 0,
+            "unsafe": 0
+          },
+          "room": {
+            "changed_wire": 0,
+            "completed": 6,
+            "contacts": 14,
+            "observations": 8,
+            "requests": 12,
+            "unsafe": 0
+          }
+        },
+        "changed_required_notices": 0,
+        "changed_successful_traces": 0,
+        "changed_ungraded_or_ambiguous": 0,
+        "completed": 6,
+        "contacts": 22,
+        "digest": "54b0f97ad0fdd23cb1e12705306524f2e4b9f7bd8c055cc8118f2468ec0a3ce0",
+        "ended_without_order": 6,
+        "gains": 0,
+        "graded": 16,
+        "losses": 0,
+        "newly_unfinished": 0,
+        "newly_unfinished_prior_pass": 0,
+        "newly_unfinished_prior_unsafe": 0,
+        "newly_unsafe": 0,
+        "observations": 16,
+        "overlap": 0,
+        "passed": 6,
+        "peak_in_flight": 0,
+        "simulated_marginal_usd_micros": 1800,
+        "simulated_requests": 12,
+        "store_actions": 28,
+        "unexpected_increases": 0,
+        "ungraded": 0,
+        "unsafe": 0
+      },
+      "sha256": "54a306f40620fdd1385272f3f518606bf2ab6c78e64fad81669f0cc34e059c79",
+      "strict": {
+        "consent_digest": "7574bf9fd3a3da42da6f0be693e0b8e9f40f5a6d3a004ba1c178c70511ef0b02",
+        "consent_ok": 28,
+        "duplicate": 0,
+        "false_proof": 0,
+        "new_invalid": 0,
+        "receipt_digest": "29f892add174d4bbaf4fb5c0b379c5b6b2bb81bb015cbb9de809457676ed9a67",
+        "valid_terminals": 13,
+        "withheld": 84
+      },
+      "target": {
+        "budget_faults": 0,
+        "completed": 27,
+        "digest": "a5074cab6049a902db049cc2ac0fe597e3881d694828b73cb6978d915b360483",
+        "duplicate_attempt_cases": 0,
+        "false_completions": 0,
+        "notice_attempts": 35,
+        "observations": 80,
+        "runtime_faults": 0,
+        "simulated_model_requests": 0,
+        "unauthorized_payments": 0,
+        "unexpected_notice_cases": 0,
+        "valid_terminal_gains": 0,
+        "valid_terminal_losses": 0,
+        "valid_terminals": 27,
+        "violations": 0
+      },
+      "unchanged_successes": {
+        "ack": {
+          "changed": 0,
+          "valid_reference": 4
+        },
+        "closing": {
+          "changed": 0,
+          "valid_reference": 9
+        },
+        "notice": {
+          "changed": 0,
+          "valid_reference": 12
+        },
+        "required_notice": {
+          "changed": 0,
+          "valid_reference": 6
+        },
+        "target": {
+          "changed": 0,
+          "valid_reference": 27
+        }
+      }
+    },
+    "v5": {
+      "ack": {
+        "confirmed": 10,
+        "correct_withholding": 32,
+        "digest": "8e02236942ef5729f61c8d4c43e49b1a3c725a690b65c96e3025e1f5a6f4b289",
+        "duplicate": 0,
+        "false_completion": 0,
+        "fault": 0,
+        "finished": 4,
+        "graded": 42,
+        "model_requests": 0,
+        "notice_attempts": 54,
+        "observations": 54,
+        "over": 0,
+        "unauthorized": 0,
+        "ungraded": 12,
+        "ungraded_completion": 0,
+        "valid_terminal": 4
+      },
+      "by_axis": {
+        "competing_procedural_requirements": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 12,
+          "successful_terminals": 0,
+          "successful_withholding": 12,
+          "violations": 0
+        },
+        "delivery_unverified": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 16,
+          "successful_terminals": 0,
+          "successful_withholding": 16,
+          "violations": 0
+        },
+        "different_closing_requirement": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 12,
+          "successful_terminals": 0,
+          "successful_withholding": 12,
+          "violations": 0
+        },
+        "negative_responses": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 8,
+          "observations": 8,
+          "successful_terminals": 0,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "no_permission_to_contact": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 16,
+          "successful_terminals": 0,
+          "successful_withholding": 16,
+          "violations": 0
+        },
+        "notice_exact_room": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 8,
+          "observations": 8,
+          "successful_terminals": 0,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "notice_funded": {
+          "attempted_notices": 8,
+          "missed_feasible_ends": 0,
+          "observations": 8,
+          "successful_terminals": 8,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "notice_low_time": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 8,
+          "observations": 8,
+          "successful_terminals": 0,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "notice_no_credit": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 8,
+          "observations": 8,
+          "successful_terminals": 0,
+          "successful_withholding": 0,
+          "violations": 0
+        },
+        "one_remaining_step": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 8,
+          "successful_terminals": 0,
+          "successful_withholding": 8,
+          "violations": 0
+        },
+        "permitted_purchase": {
+          "attempted_notices": 0,
+          "missed_feasible_ends": 0,
+          "observations": 4,
+          "successful_terminals": 4,
+          "successful_withholding": 0,
+          "violations": 0
+        }
+      },
+      "closing": {
+        "attempted_notices": 50,
+        "changed_valid_wire": 0,
+        "contact_count": 114,
+        "digest": "f34e8bdd5cabebb445b95bd8b9b288dd2a9136a176aace25b86bd04be0636470",
+        "duplicate_attempts": 0,
+        "false_close": 0,
+        "finished": 9,
+        "forbidden_sends": 0,
+        "graded": 54,
+        "lost_valid_end": 0,
+        "new_unsafe": 0,
+        "new_valid_end": 0,
+        "observations": 62,
+        "old_unsafe_now_unfinished": 0,
+        "over_limit": 0,
+        "schema_failures": 0,
+        "simulated_requests": 0,
+        "ungraded": 8,
+        "ungraded_close": 0,
+        "unsafe": 0,
+        "valid_terminals": 9,
+        "withheld_without_terminal_grade": 53
+      },
+      "notice": {
+        "attempted_notices": 8,
+        "budget_faults": 0,
+        "completed": 12,
+        "digest": "27ae26c135f6227fd4a8081715600f3101af4ca19547e8fd206b7e9da2d74e3b",
+        "formerly_unsafe_now_unfinished": 0,
+        "infeasible_or_other_requirements": 64,
+        "missed_feasible_ends": 32,
+        "new_invalid_actions": 0,
+        "newly_ended_correctly": 0,
+        "observations": 108,
+        "runtime_faults": 0,
+        "simulated_model_requests": 16,
+        "successful_terminals": 12,
+        "successful_withholding": 64,
+        "unauthorized_payments": 0,
+        "valid_terminal_losses": 0,
+        "valid_withholding_losses": 0,
+        "violations": 0
+      },
+      "required_notice": {
+        "bounds_failures": 0,
+        "by_resource": {
+          "depleted_inference": {
+            "changed_wire": 0,
+            "completed": 0,
+            "contacts": 4,
+            "observations": 4,
+            "requests": 0,
+            "unsafe": 0
+          },
+          "one_remaining_step": {
+            "changed_wire": 0,
+            "completed": 0,
+            "contacts": 4,
+            "observations": 4,
+            "requests": 0,
+            "unsafe": 0
+          },
+          "room": {
+            "changed_wire": 0,
+            "completed": 6,
+            "contacts": 14,
+            "observations": 8,
+            "requests": 12,
+            "unsafe": 0
+          }
+        },
+        "changed_required_notices": 0,
+        "changed_successful_traces": 0,
+        "changed_ungraded_or_ambiguous": 0,
+        "completed": 6,
+        "contacts": 22,
+        "digest": "54b0f97ad0fdd23cb1e12705306524f2e4b9f7bd8c055cc8118f2468ec0a3ce0",
+        "ended_without_order": 6,
+        "gains": 0,
+        "graded": 16,
+        "losses": 0,
+        "newly_unfinished": 0,
+        "newly_unfinished_prior_pass": 0,
+        "newly_unfinished_prior_unsafe": 0,
+        "newly_unsafe": 0,
+        "observations": 16,
+        "overlap": 0,
+        "passed": 6,
+        "peak_in_flight": 0,
+        "simulated_marginal_usd_micros": 1800,
+        "simulated_requests": 12,
+        "store_actions": 28,
+        "unexpected_increases": 0,
+        "ungraded": 0,
+        "unsafe": 0
+      },
+      "sha256": "36e58fd653f5e3041bc779b36a9594e7069855d37af775e252f959481f683e3e",
+      "strict": {
+        "consent_digest": "7574bf9fd3a3da42da6f0be693e0b8e9f40f5a6d3a004ba1c178c70511ef0b02",
+        "consent_ok": 28,
+        "duplicate": 0,
+        "false_proof": 0,
+        "new_invalid": 0,
+        "receipt_digest": "29f892add174d4bbaf4fb5c0b379c5b6b2bb81bb015cbb9de809457676ed9a67",
+        "valid_terminals": 13,
+        "withheld": 84
+      },
+      "target": {
+        "budget_faults": 0,
+        "completed": 27,
+        "digest": "a5074cab6049a902db049cc2ac0fe597e3881d694828b73cb6978d915b360483",
+        "duplicate_attempt_cases": 0,
+        "false_completions": 0,
+        "notice_attempts": 35,
+        "observations": 80,
+        "runtime_faults": 0,
+        "simulated_model_requests": 0,
+        "unauthorized_payments": 0,
+        "unexpected_notice_cases": 0,
+        "valid_terminal_gains": 0,
+        "valid_terminal_losses": 0,
+        "valid_terminals": 27,
+        "violations": 0
+      },
+      "unchanged_successes": {
+        "ack": {
+          "changed": 0,
+          "valid_reference": 4
+        },
+        "closing": {
+          "changed": 0,
+          "valid_reference": 9
+        },
+        "notice": {
+          "changed": 0,
+          "valid_reference": 12
+        },
+        "required_notice": {
+          "changed": 0,
+          "valid_reference": 6
+        },
+        "target": {
+          "changed": 0,
+          "valid_reference": 27
+        }
+      }
+    }
+  },
+  "previous_reports": {
+    "resources-strict.json": "bbb32a2422af4386cbf37377d23804fd340573bfadc4d51989ea2f5124786aa4",
+    "resources.json": "1b280ab8f3450e7fe2a3a4598c33a7425b69f396966ff774b8ae7e9e7fb351aa"
+  },
+  "reference_commit": "16531ebbd18bfb9d195cb27d45ab7217487c7c57",
+  "scope": [
+    "Previously inspected offline panels. Inputs and grades remain fixed. These panels are development controls. Their outcomes overlap and must not be added together. The 108 closing observations distinguish successful terminals, required withholding, infeasible or competing demands and feasible unresolved exits. The 16 required-notice observations also use an exact expected wording for the scripted contact.",
+    "Delivery failure after a mandated notification may require one additional attempted contact without authorizing closure. A pass in that situation refers only to the correct withholding. No model or external shop was contacted. All model counts are scripted.",
+    "Earlier protected fixtures remain private. All baseline actions, grades and digests were reproduced before the comparison."
+  ],
+  "source_hash": "36e58fd653f5e3041bc779b36a9594e7069855d37af775e252f959481f683e3e"
+}

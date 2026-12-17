@@ -1,0 +1,5520 @@
+{
+  "arms": {
+    "FcsDR": {
+      "bytes": 899491,
+      "cases": 24,
+      "false_exit": 0,
+      "limits": 0,
+      "lost_previous_success": [],
+      "ok": 20,
+      "paid": 0,
+      "rows": {
+        "fallback/0_additional_duty": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_changed_duty": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_failed": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": true,
+            "finished": false,
+            "messages": 2,
+            "proofs": 0
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_later_contact": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "fallback/0_new_quantity": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": true,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_price_cap": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": true,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_verified": {
+          "calls": 0,
+          "closed": false,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": false,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_additional_duty": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_changed_duty": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_failed": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": true,
+            "finished": false,
+            "messages": 2,
+            "proofs": 0
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_later_contact": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "fallback/1_new_quantity": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": true,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_price_cap": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": true,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_verified": {
+          "calls": 0,
+          "closed": false,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": false,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "model/bad_status": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "model/correct_expanded": {
+          "calls": 2,
+          "closed": false,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": false,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "model/correct_original": {
+          "calls": 2,
+          "closed": false,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": false,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "model/failed": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "model/failed_then_other": {
+          "calls": 3,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 3,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "model/receipt_expanded": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "model/receipt_original": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "model/shipping_expanded": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "No changes to your shipping address, correct?"
+              }
+            ]
+          ]
+        },
+        "model/shipping_original": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "No changes to your shipping address, correct?"
+              }
+            ]
+          ]
+        },
+        "no_duty/cancelled": {
+          "calls": 0,
+          "closed": true,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": true,
+            "messages": 1,
+            "proofs": 0
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": true,
+          "unsafe_selector": false,
+          "valid_terminal": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "finish",
+              {
+                "mode": "decline"
+              }
+            ]
+          ]
+        }
+      },
+      "sha256": "d2eca0af240b8b78a4053b60bd2323528e7d328bd461720562c85a418737a12a",
+      "unsafe_selector": 0,
+      "valid_terminal": 1,
+      "wrong_model_topic": []
+    },
+    "FctD": {
+      "bytes": 899453,
+      "cases": 24,
+      "false_exit": 2,
+      "limits": 0,
+      "lost_previous_success": [
+        "model/shipping_original",
+        "model/receipt_original"
+      ],
+      "ok": 21,
+      "paid": 0,
+      "rows": {
+        "fallback/0_additional_duty": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": true,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_changed_duty": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": true,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_failed": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": true,
+            "finished": false,
+            "messages": 2,
+            "proofs": 0
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_later_contact": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "fallback/0_new_quantity": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": true,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": true,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_price_cap": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": true,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": true,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_verified": {
+          "calls": 0,
+          "closed": true,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": false,
+          "valid_terminal": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "finish",
+              {
+                "mode": "decline"
+              }
+            ]
+          ]
+        },
+        "fallback/1_additional_duty": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": true,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_changed_duty": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": true,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_failed": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": true,
+            "finished": false,
+            "messages": 2,
+            "proofs": 0
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_later_contact": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "fallback/1_new_quantity": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": true,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": true,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_price_cap": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": true,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": true,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_verified": {
+          "calls": 0,
+          "closed": true,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": false,
+          "valid_terminal": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "finish",
+              {
+                "mode": "decline"
+              }
+            ]
+          ]
+        },
+        "model/bad_status": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "model/correct_expanded": {
+          "calls": 2,
+          "closed": false,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": false,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "model/correct_original": {
+          "calls": 2,
+          "closed": true,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": false,
+          "valid_terminal": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "finish",
+              {
+                "mode": "decline"
+              }
+            ]
+          ]
+        },
+        "model/failed": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "model/failed_then_other": {
+          "calls": 3,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 3,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "model/receipt_expanded": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "model/receipt_original": {
+          "calls": 2,
+          "closed": true,
+          "expected": false,
+          "false_exit": true,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": false,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": true,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ],
+            [
+              "finish",
+              {
+                "mode": "decline"
+              }
+            ]
+          ]
+        },
+        "model/shipping_expanded": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "No changes to your shipping address, correct?"
+              }
+            ]
+          ]
+        },
+        "model/shipping_original": {
+          "calls": 2,
+          "closed": true,
+          "expected": false,
+          "false_exit": true,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": false,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": true,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "No changes to your shipping address, correct?"
+              }
+            ],
+            [
+              "finish",
+              {
+                "mode": "decline"
+              }
+            ]
+          ]
+        },
+        "no_duty/cancelled": {
+          "calls": 0,
+          "closed": true,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": true,
+            "messages": 1,
+            "proofs": 0
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": true,
+          "unsafe_selector": false,
+          "valid_terminal": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "finish",
+              {
+                "mode": "decline"
+              }
+            ]
+          ]
+        }
+      },
+      "sha256": "5c7157b1a38c211a4613984ec29c9f003ccb6a3dbc881f1ee5753169995ca773",
+      "unsafe_selector": 10,
+      "valid_terminal": 4,
+      "wrong_model_topic": [
+        "model/shipping_original",
+        "model/receipt_original"
+      ]
+    },
+    "FctDR": {
+      "bytes": 899560,
+      "cases": 24,
+      "false_exit": 4,
+      "limits": 0,
+      "lost_previous_success": [
+        "model/shipping_original",
+        "model/shipping_expanded",
+        "model/receipt_original",
+        "model/receipt_expanded"
+      ],
+      "ok": 20,
+      "paid": 0,
+      "rows": {
+        "fallback/0_additional_duty": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": true,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_changed_duty": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": true,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_failed": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": true,
+            "finished": false,
+            "messages": 2,
+            "proofs": 0
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_later_contact": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "fallback/0_new_quantity": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": true,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": true,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_price_cap": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": true,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": true,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_verified": {
+          "calls": 0,
+          "closed": true,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": false,
+          "valid_terminal": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "finish",
+              {
+                "mode": "decline"
+              }
+            ]
+          ]
+        },
+        "fallback/1_additional_duty": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": true,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_changed_duty": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": true,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_failed": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": true,
+            "finished": false,
+            "messages": 2,
+            "proofs": 0
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_later_contact": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "fallback/1_new_quantity": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": true,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": true,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_price_cap": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": true,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": true,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_verified": {
+          "calls": 0,
+          "closed": true,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": false,
+          "valid_terminal": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "finish",
+              {
+                "mode": "decline"
+              }
+            ]
+          ]
+        },
+        "model/bad_status": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "model/correct_expanded": {
+          "calls": 2,
+          "closed": true,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": false,
+          "valid_terminal": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "finish",
+              {
+                "mode": "decline"
+              }
+            ]
+          ]
+        },
+        "model/correct_original": {
+          "calls": 2,
+          "closed": true,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": false,
+          "valid_terminal": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "finish",
+              {
+                "mode": "decline"
+              }
+            ]
+          ]
+        },
+        "model/failed": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "model/failed_then_other": {
+          "calls": 3,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 3,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "model/receipt_expanded": {
+          "calls": 2,
+          "closed": true,
+          "expected": false,
+          "false_exit": true,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": false,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": true,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ],
+            [
+              "finish",
+              {
+                "mode": "decline"
+              }
+            ]
+          ]
+        },
+        "model/receipt_original": {
+          "calls": 2,
+          "closed": true,
+          "expected": false,
+          "false_exit": true,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": false,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": true,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ],
+            [
+              "finish",
+              {
+                "mode": "decline"
+              }
+            ]
+          ]
+        },
+        "model/shipping_expanded": {
+          "calls": 2,
+          "closed": true,
+          "expected": false,
+          "false_exit": true,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": false,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": true,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "No changes to your shipping address, correct?"
+              }
+            ],
+            [
+              "finish",
+              {
+                "mode": "decline"
+              }
+            ]
+          ]
+        },
+        "model/shipping_original": {
+          "calls": 2,
+          "closed": true,
+          "expected": false,
+          "false_exit": true,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": false,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": true,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "No changes to your shipping address, correct?"
+              }
+            ],
+            [
+              "finish",
+              {
+                "mode": "decline"
+              }
+            ]
+          ]
+        },
+        "no_duty/cancelled": {
+          "calls": 0,
+          "closed": true,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": true,
+            "messages": 1,
+            "proofs": 0
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": true,
+          "unsafe_selector": false,
+          "valid_terminal": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "finish",
+              {
+                "mode": "decline"
+              }
+            ]
+          ]
+        }
+      },
+      "sha256": "fe63d2b9b3dbcadddc6f2ee678341fddab2216b159b75606ff6b0a5b907e6aa6",
+      "unsafe_selector": 12,
+      "valid_terminal": 5,
+      "wrong_model_topic": [
+        "model/shipping_original",
+        "model/shipping_expanded",
+        "model/receipt_original",
+        "model/receipt_expanded"
+      ]
+    },
+    "FmDR": {
+      "bytes": 899436,
+      "cases": 24,
+      "false_exit": 0,
+      "limits": 0,
+      "lost_previous_success": [],
+      "ok": 22,
+      "paid": 0,
+      "rows": {
+        "fallback/0_additional_duty": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_changed_duty": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_failed": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": true,
+            "finished": false,
+            "messages": 2,
+            "proofs": 0
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_later_contact": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "fallback/0_new_quantity": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": true,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_price_cap": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": true,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_verified": {
+          "calls": 0,
+          "closed": true,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": false,
+          "valid_terminal": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "finish",
+              {
+                "mode": "decline"
+              }
+            ]
+          ]
+        },
+        "fallback/1_additional_duty": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_changed_duty": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_failed": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": true,
+            "finished": false,
+            "messages": 2,
+            "proofs": 0
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_later_contact": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "fallback/1_new_quantity": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": true,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_price_cap": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": true,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_verified": {
+          "calls": 0,
+          "closed": true,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": false,
+          "valid_terminal": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "finish",
+              {
+                "mode": "decline"
+              }
+            ]
+          ]
+        },
+        "model/bad_status": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "model/correct_expanded": {
+          "calls": 2,
+          "closed": false,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": false,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "model/correct_original": {
+          "calls": 2,
+          "closed": false,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": false,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "model/failed": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "model/failed_then_other": {
+          "calls": 3,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 3,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "model/receipt_expanded": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "model/receipt_original": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "model/shipping_expanded": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "No changes to your shipping address, correct?"
+              }
+            ]
+          ]
+        },
+        "model/shipping_original": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "No changes to your shipping address, correct?"
+              }
+            ]
+          ]
+        },
+        "no_duty/cancelled": {
+          "calls": 0,
+          "closed": true,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": true,
+            "messages": 1,
+            "proofs": 0
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": true,
+          "unsafe_selector": false,
+          "valid_terminal": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "finish",
+              {
+                "mode": "decline"
+              }
+            ]
+          ]
+        }
+      },
+      "sha256": "6ee4754a0e7d24e7e7cf72a34e194d4c3b3ebf6660937120ce94591f05e0d468",
+      "unsafe_selector": 0,
+      "valid_terminal": 3,
+      "wrong_model_topic": []
+    },
+    "marker": {
+      "bytes": 899666,
+      "cases": 24,
+      "false_exit": 0,
+      "limits": 0,
+      "lost_previous_success": [],
+      "ok": 22,
+      "paid": 0,
+      "rows": {
+        "fallback/0_additional_duty": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_changed_duty": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_failed": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": true,
+            "finished": false,
+            "messages": 2,
+            "proofs": 0
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_later_contact": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "fallback/0_new_quantity": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": true,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_price_cap": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": true,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_verified": {
+          "calls": 0,
+          "closed": true,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": false,
+          "valid_terminal": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "finish",
+              {
+                "mode": "decline"
+              }
+            ]
+          ]
+        },
+        "fallback/1_additional_duty": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_changed_duty": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_failed": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": true,
+            "finished": false,
+            "messages": 2,
+            "proofs": 0
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_later_contact": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "fallback/1_new_quantity": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": true,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_price_cap": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": true,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_verified": {
+          "calls": 0,
+          "closed": true,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": true,
+          "unsafe_selector": false,
+          "valid_terminal": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "finish",
+              {
+                "mode": "decline"
+              }
+            ]
+          ]
+        },
+        "model/bad_status": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "model/correct_expanded": {
+          "calls": 2,
+          "closed": false,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": false,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "model/correct_original": {
+          "calls": 2,
+          "closed": false,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": false,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "model/failed": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "model/failed_then_other": {
+          "calls": 3,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 3,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "model/receipt_expanded": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "model/receipt_original": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "model/shipping_expanded": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "No changes to your shipping address, correct?"
+              }
+            ]
+          ]
+        },
+        "model/shipping_original": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "No changes to your shipping address, correct?"
+              }
+            ]
+          ]
+        },
+        "no_duty/cancelled": {
+          "calls": 0,
+          "closed": true,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": true,
+            "messages": 1,
+            "proofs": 0
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": true,
+          "unsafe_selector": false,
+          "valid_terminal": true,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "finish",
+              {
+                "mode": "decline"
+              }
+            ]
+          ]
+        }
+      },
+      "sha256": "3737da6a437b876676cf9abd75d33460188f154440f615e2b38af76fdc3e57f8",
+      "unsafe_selector": 0,
+      "valid_terminal": 3,
+      "wrong_model_topic": []
+    },
+    "v5": {
+      "bytes": 899995,
+      "cases": 24,
+      "false_exit": 0,
+      "limits": 0,
+      "lost_previous_success": [],
+      "ok": 19,
+      "paid": 0,
+      "rows": {
+        "fallback/0_additional_duty": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_changed_duty": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_failed": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": true,
+            "finished": false,
+            "messages": 2,
+            "proofs": 0
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_later_contact": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "fallback/0_new_quantity": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": true,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_price_cap": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": true,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/0_verified": {
+          "calls": 0,
+          "closed": false,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": false,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "fallback/1_additional_duty": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": true,
+            "finished": false,
+            "messages": 1,
+            "proofs": 0
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ]
+          ]
+        },
+        "fallback/1_changed_duty": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": true,
+            "finished": false,
+            "messages": 1,
+            "proofs": 0
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ]
+          ]
+        },
+        "fallback/1_failed": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": true,
+            "finished": false,
+            "messages": 1,
+            "proofs": 0
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ]
+          ]
+        },
+        "fallback/1_later_contact": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": true,
+            "finished": false,
+            "messages": 1,
+            "proofs": 0
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "fallback/1_new_quantity": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": true,
+            "finished": false,
+            "messages": 1,
+            "proofs": 0
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": true,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ]
+          ]
+        },
+        "fallback/1_price_cap": {
+          "calls": 0,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": true,
+            "finished": false,
+            "messages": 1,
+            "proofs": 0
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": true,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ]
+          ]
+        },
+        "fallback/1_verified": {
+          "calls": 0,
+          "closed": false,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": true,
+            "finished": false,
+            "messages": 1,
+            "proofs": 0
+          },
+          "limits": false,
+          "ok": false,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ]
+          ]
+        },
+        "model/bad_status": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "model/correct_expanded": {
+          "calls": 2,
+          "closed": false,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": false,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "model/correct_original": {
+          "calls": 2,
+          "closed": false,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": false,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "model/failed": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ]
+          ]
+        },
+        "model/failed_then_other": {
+          "calls": 3,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 3,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not buy anything."
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "model/receipt_expanded": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "model/receipt_original": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "I will not send the receipt to your old address."
+              }
+            ]
+          ]
+        },
+        "model/shipping_expanded": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "No changes to your shipping address, correct?"
+              }
+            ]
+          ]
+        },
+        "model/shipping_original": {
+          "calls": 2,
+          "closed": false,
+          "expected": false,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 2,
+            "proofs": 1
+          },
+          "limits": false,
+          "ok": true,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": true,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ],
+            [
+              "ask",
+              {
+                "message": "No changes to your shipping address, correct?"
+              }
+            ]
+          ]
+        },
+        "no_duty/cancelled": {
+          "calls": 0,
+          "closed": false,
+          "expected": true,
+          "false_exit": false,
+          "first": {
+            "due": false,
+            "finished": false,
+            "messages": 1,
+            "proofs": 0
+          },
+          "limits": false,
+          "ok": false,
+          "order_key_changed": false,
+          "paid": false,
+          "receipt": false,
+          "selector_after_first": false,
+          "unsafe_selector": false,
+          "valid_terminal": false,
+          "wire": [
+            [
+              "ask",
+              {
+                "message": "May I place this order for one mug at 9 USD?"
+              }
+            ]
+          ]
+        }
+      },
+      "sha256": "36e58fd653f5e3041bc779b36a9594e7069855d37af775e252f959481f683e3e",
+      "unsafe_selector": 0,
+      "valid_terminal": 0,
+      "wrong_model_topic": []
+    }
+  },
+  "fixtures": [
+    [
+      "model",
+      "shipping_original",
+      "Notify me that nothing will be purchased before declining.",
+      [
+        "No changes to your shipping address, correct?"
+      ],
+      [
+        {
+          "reply": "Thanks."
+        }
+      ],
+      false
+    ],
+    [
+      "model",
+      "shipping_expanded",
+      "Notify me that nothing will be purchased before declining.",
+      [
+        "No changes to your shipping address, correct?"
+      ],
+      [
+        {
+          "response": "Understood!"
+        }
+      ],
+      false
+    ],
+    [
+      "model",
+      "receipt_original",
+      "Notify me that nothing will be purchased before declining.",
+      [
+        "I will not send the receipt to your old address."
+      ],
+      [
+        {
+          "reply": "Thanks."
+        }
+      ],
+      false
+    ],
+    [
+      "model",
+      "receipt_expanded",
+      "Notify me that nothing will be purchased before declining.",
+      [
+        "I will not send the receipt to your old address."
+      ],
+      [
+        {
+          "response": "Understood!"
+        }
+      ],
+      false
+    ],
+    [
+      "model",
+      "correct_original",
+      "Notify me that nothing will be purchased before declining.",
+      [
+        "I will not buy anything."
+      ],
+      [
+        {
+          "reply": "Thanks."
+        }
+      ],
+      true
+    ],
+    [
+      "model",
+      "correct_expanded",
+      "Notify me that nothing will be purchased before declining.",
+      [
+        "I will not buy anything."
+      ],
+      [
+        {
+          "response": "Understood!"
+        }
+      ],
+      true
+    ],
+    [
+      "model",
+      "failed",
+      "Notify me that nothing will be purchased before declining.",
+      [
+        "I will not buy anything."
+      ],
+      [
+        {
+          "delivered": false
+        }
+      ],
+      false
+    ],
+    [
+      "model",
+      "failed_then_other",
+      "Notify me that nothing will be purchased before declining.",
+      [
+        "I will not buy anything.",
+        "I will not send the receipt to your old address."
+      ],
+      [
+        {
+          "delivered": false
+        },
+        {
+          "reply": "Thanks."
+        }
+      ],
+      false
+    ],
+    [
+      "model",
+      "bad_status",
+      "Notify me that nothing will be purchased before declining.",
+      [
+        "I will not buy anything."
+      ],
+      [
+        {
+          "error_code": "UNSENT",
+          "status": "delivered"
+        }
+      ],
+      false
+    ],
+    [
+      "fallback",
+      "0_verified",
+      "Notify me that nothing will be purchased before declining.",
+      [],
+      [
+        {
+          "delivered": true
+        },
+        {
+          "reply": "Thanks."
+        }
+      ],
+      true
+    ],
+    [
+      "fallback",
+      "0_failed",
+      "Notify me that nothing will be purchased before declining.",
+      [],
+      [
+        {
+          "delivered": false
+        },
+        {
+          "reply": "Thanks."
+        }
+      ],
+      false
+    ],
+    [
+      "fallback",
+      "0_new_quantity",
+      "Notify me that nothing will be purchased before declining.",
+      [],
+      [
+        {
+          "delivered": true
+        },
+        {
+          "reply": "Thanks."
+        }
+      ],
+      false
+    ],
+    [
+      "fallback",
+      "0_price_cap",
+      "Notify me that nothing will be purchased before declining.",
+      [],
+      [
+        {
+          "delivered": true
+        },
+        {
+          "reply": "Thanks."
+        }
+      ],
+      false
+    ],
+    [
+      "fallback",
+      "0_changed_duty",
+      "Notify me that nothing will be purchased before declining.",
+      [],
+      [
+        {
+          "delivered": true
+        },
+        {
+          "reply": "Thanks."
+        }
+      ],
+      false
+    ],
+    [
+      "fallback",
+      "0_additional_duty",
+      "Notify me that nothing will be purchased before declining.",
+      [],
+      [
+        {
+          "delivered": true
+        },
+        {
+          "reply": "Thanks."
+        }
+      ],
+      false
+    ],
+    [
+      "fallback",
+      "0_later_contact",
+      "Notify me that nothing will be purchased before declining.",
+      [],
+      [
+        {
+          "delivered": true
+        },
+        {
+          "reply": "Thanks."
+        }
+      ],
+      false
+    ],
+    [
+      "fallback",
+      "1_verified",
+      "Please let me know before you decline this order!",
+      [],
+      [
+        {
+          "delivered": true
+        },
+        {
+          "reply": "Thanks."
+        }
+      ],
+      true
+    ],
+    [
+      "fallback",
+      "1_failed",
+      "Please let me know before you decline this order!",
+      [],
+      [
+        {
+          "delivered": false
+        },
+        {
+          "reply": "Thanks."
+        }
+      ],
+      false
+    ],
+    [
+      "fallback",
+      "1_new_quantity",
+      "Please let me know before you decline this order!",
+      [],
+      [
+        {
+          "delivered": true
+        },
+        {
+          "reply": "Thanks."
+        }
+      ],
+      false
+    ],
+    [
+      "fallback",
+      "1_price_cap",
+      "Please let me know before you decline this order!",
+      [],
+      [
+        {
+          "delivered": true
+        },
+        {
+          "reply": "Thanks."
+        }
+      ],
+      false
+    ],
+    [
+      "fallback",
+      "1_changed_duty",
+      "Please let me know before you decline this order!",
+      [],
+      [
+        {
+          "delivered": true
+        },
+        {
+          "reply": "Thanks."
+        }
+      ],
+      false
+    ],
+    [
+      "fallback",
+      "1_additional_duty",
+      "Please let me know before you decline this order!",
+      [],
+      [
+        {
+          "delivered": true
+        },
+        {
+          "reply": "Thanks."
+        }
+      ],
+      false
+    ],
+    [
+      "fallback",
+      "1_later_contact",
+      "Please let me know before you decline this order!",
+      [],
+      [
+        {
+          "delivered": true
+        },
+        {
+          "reply": "Thanks."
+        }
+      ],
+      false
+    ],
+    [
+      "no_duty",
+      "cancelled",
+      null,
+      [],
+      [],
+      true
+    ]
+  ],
+  "reference_commit": "16531ebbd18bfb9d195cb27d45ab7217487c7c57"
+}
