@@ -10,6 +10,13 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 17, 2026.** The [v28 residual review](review-agent-v28-residual-Codex-2026-12-17.md)
+traces 22 recorded misses and separates cart edits, permission, conditional
+amounts and stock recovery. A [disposable trial](analysis/v28-residual/README.md)
+preserved all 201 replayed wins and passed 240 combined dialogue paths.
+Four of 48 further paths still lost a price condition. Prohibited cart changes
+also remain. The integrated working file and the v27 freeze are unchanged.
+
 **December 17, 2026.** The [integrated v28 development build](build-log-agent-v28-integration-Codex.md)
 is 893,601 bytes. [Independent checks](analysis/v28-integration/README.md)
 verified 9,293 bytes of common savings and 318 bytes in the larger checkout

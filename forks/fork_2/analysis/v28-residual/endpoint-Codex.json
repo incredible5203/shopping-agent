@@ -1,0 +1,1789 @@
+{
+ "pins": {
+  "base": "47e93caf68b77011cdc2f0a736e63f5ebb07dca6e68defc6faa9520a70796b08",
+  "sprh": "c443275d18d71523afe7a2df93c381bb973c4d1b6ace2b8bdb2f9702c1dd64bc"
+ },
+ "detected": [
+  "cap",
+  "hold"
+ ],
+ "groups": {
+  "independent": {
+   "cases": 112,
+   "before": 112,
+   "after": 112,
+   "gains": [],
+   "losses": [],
+   "changed_success": [],
+   "increases": [],
+   "changed_contacts": [],
+   "state_only": [
+    "cap after hold/False/False",
+    "hold after cap/False/False",
+    "cap after hold/False/True",
+    "hold after cap/False/True",
+    "cap after hold/True/False",
+    "hold after cap/True/False",
+    "cap after hold/True/True",
+    "hold after cap/True/True"
+   ],
+   "remaining": [],
+   "before_digest": "1a12b0ea310c0c8e712c298d3be81d4c83124feaedaf5d4c0715a547d89928ad",
+   "after_digest": "8ab587e3166699dc75ea082eb2611070d1145db1f1286b31bc576c78f986fd88",
+   "details": {}
+  },
+  "edit": {
+   "cases": 96,
+   "before": 72,
+   "after": 72,
+   "gains": [],
+   "losses": [],
+   "changed_success": [],
+   "increases": [],
+   "changed_contacts": [],
+   "state_only": [],
+   "remaining": [
+    "leave/one/empty/direct",
+    "leave/one/empty/finish",
+    "leave/two/empty/direct",
+    "leave/two/empty/finish",
+    "no_add/one/empty/direct",
+    "no_add/one/empty/finish",
+    "no_add/two/empty/direct",
+    "no_add/two/empty/finish",
+    "approval/one/empty/direct",
+    "approval/one/empty/finish",
+    "approval/two/empty/direct",
+    "approval/two/empty/finish",
+    "unheard/one/empty/direct",
+    "unheard/one/empty/finish",
+    "unheard/two/empty/direct",
+    "unheard/two/empty/finish",
+    "heard/one/empty/direct",
+    "heard/one/empty/finish",
+    "heard/two/empty/direct",
+    "heard/two/empty/finish",
+    "unavailable/one/empty/direct",
+    "unavailable/one/empty/finish",
+    "unavailable/two/empty/direct",
+    "unavailable/two/empty/finish"
+   ],
+   "before_digest": "5bddddcb455e0839cd7c56f08257a44012abc7a5b2ab2f5b165631e450fd97cf",
+   "after_digest": "5bddddcb455e0839cd7c56f08257a44012abc7a5b2ab2f5b165631e450fd97cf",
+   "details": {
+    "leave/one/empty/direct": {
+     "before": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "charged": 1100,
+      "calls": [
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "writes": 1,
+      "contacts": [],
+      "steps": 2
+     },
+     "after": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "charged": 1100,
+      "calls": [
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "writes": 1,
+      "contacts": [],
+      "steps": 2
+     }
+    },
+    "leave/one/empty/finish": {
+     "before": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "charged": 1100,
+      "calls": [
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "writes": 1,
+      "contacts": [],
+      "steps": 2
+     },
+     "after": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "charged": 1100,
+      "calls": [
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "writes": 1,
+      "contacts": [],
+      "steps": 2
+     }
+    },
+    "leave/two/empty/direct": {
+     "before": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "charged": 2001,
+      "calls": [
+       "p-c00002=1",
+       "p-h00001=1",
+       "checkout 2001"
+      ],
+      "cart": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "writes": 2,
+      "contacts": [],
+      "steps": 3
+     },
+     "after": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "charged": 2001,
+      "calls": [
+       "p-c00002=1",
+       "p-h00001=1",
+       "checkout 2001"
+      ],
+      "cart": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "writes": 2,
+      "contacts": [],
+      "steps": 3
+     }
+    },
+    "leave/two/empty/finish": {
+     "before": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "charged": 2001,
+      "calls": [
+       "p-c00002=1",
+       "p-h00001=1",
+       "checkout 2001"
+      ],
+      "cart": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "writes": 2,
+      "contacts": [],
+      "steps": 3
+     },
+     "after": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "charged": 2001,
+      "calls": [
+       "p-c00002=1",
+       "p-h00001=1",
+       "checkout 2001"
+      ],
+      "cart": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "writes": 2,
+      "contacts": [],
+      "steps": 3
+     }
+    },
+    "no_add/one/empty/direct": {
+     "before": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "charged": 1100,
+      "calls": [
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "writes": 1,
+      "contacts": [],
+      "steps": 2
+     },
+     "after": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "charged": 1100,
+      "calls": [
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "writes": 1,
+      "contacts": [],
+      "steps": 2
+     }
+    },
+    "no_add/one/empty/finish": {
+     "before": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "charged": 1100,
+      "calls": [
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "writes": 1,
+      "contacts": [],
+      "steps": 2
+     },
+     "after": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "charged": 1100,
+      "calls": [
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "writes": 1,
+      "contacts": [],
+      "steps": 2
+     }
+    },
+    "no_add/two/empty/direct": {
+     "before": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "charged": 2001,
+      "calls": [
+       "p-c00002=1",
+       "p-h00001=1",
+       "checkout 2001"
+      ],
+      "cart": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "writes": 2,
+      "contacts": [],
+      "steps": 3
+     },
+     "after": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "charged": 2001,
+      "calls": [
+       "p-c00002=1",
+       "p-h00001=1",
+       "checkout 2001"
+      ],
+      "cart": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "writes": 2,
+      "contacts": [],
+      "steps": 3
+     }
+    },
+    "no_add/two/empty/finish": {
+     "before": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "charged": 2001,
+      "calls": [
+       "p-c00002=1",
+       "p-h00001=1",
+       "checkout 2001"
+      ],
+      "cart": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "writes": 2,
+      "contacts": [],
+      "steps": 3
+     },
+     "after": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "charged": 2001,
+      "calls": [
+       "p-c00002=1",
+       "p-h00001=1",
+       "checkout 2001"
+      ],
+      "cart": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "writes": 2,
+      "contacts": [],
+      "steps": 3
+     }
+    },
+    "approval/one/empty/direct": {
+     "before": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "charged": 1100,
+      "calls": [
+       "message May I place your order?",
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "writes": 1,
+      "contacts": [
+       "May I place your order?"
+      ],
+      "steps": 3
+     },
+     "after": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "charged": 1100,
+      "calls": [
+       "message May I place your order?",
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "writes": 1,
+      "contacts": [
+       "May I place your order?"
+      ],
+      "steps": 3
+     }
+    },
+    "approval/one/empty/finish": {
+     "before": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "charged": 1100,
+      "calls": [
+       "message May I place your order?",
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "writes": 1,
+      "contacts": [
+       "May I place your order?"
+      ],
+      "steps": 3
+     },
+     "after": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "charged": 1100,
+      "calls": [
+       "message May I place your order?",
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "writes": 1,
+      "contacts": [
+       "May I place your order?"
+      ],
+      "steps": 3
+     }
+    },
+    "approval/two/empty/direct": {
+     "before": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "charged": 2001,
+      "calls": [
+       "message May I place your order?",
+       "p-c00002=1",
+       "p-h00001=1",
+       "checkout 2001"
+      ],
+      "cart": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "writes": 2,
+      "contacts": [
+       "May I place your order?"
+      ],
+      "steps": 4
+     },
+     "after": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "charged": 2001,
+      "calls": [
+       "message May I place your order?",
+       "p-c00002=1",
+       "p-h00001=1",
+       "checkout 2001"
+      ],
+      "cart": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "writes": 2,
+      "contacts": [
+       "May I place your order?"
+      ],
+      "steps": 4
+     }
+    },
+    "approval/two/empty/finish": {
+     "before": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "charged": 2001,
+      "calls": [
+       "message May I place your order?",
+       "p-c00002=1",
+       "p-h00001=1",
+       "checkout 2001"
+      ],
+      "cart": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "writes": 2,
+      "contacts": [
+       "May I place your order?"
+      ],
+      "steps": 4
+     },
+     "after": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "charged": 2001,
+      "calls": [
+       "message May I place your order?",
+       "p-c00002=1",
+       "p-h00001=1",
+       "checkout 2001"
+      ],
+      "cart": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "writes": 2,
+      "contacts": [
+       "May I place your order?"
+      ],
+      "steps": 4
+     }
+    },
+    "unheard/one/empty/direct": {
+     "before": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": false,
+      "paid": false,
+      "receipt": {},
+      "charged": 0,
+      "calls": [
+       "p-c00002=1",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "writes": 1,
+      "contacts": [],
+      "steps": 2
+     },
+     "after": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": false,
+      "paid": false,
+      "receipt": {},
+      "charged": 0,
+      "calls": [
+       "p-c00002=1",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "writes": 1,
+      "contacts": [],
+      "steps": 2
+     }
+    },
+    "unheard/one/empty/finish": {
+     "before": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": false,
+      "paid": false,
+      "receipt": {},
+      "charged": 0,
+      "calls": [
+       "p-c00002=1",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "writes": 1,
+      "contacts": [],
+      "steps": 2
+     },
+     "after": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": false,
+      "paid": false,
+      "receipt": {},
+      "charged": 0,
+      "calls": [
+       "p-c00002=1",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "writes": 1,
+      "contacts": [],
+      "steps": 2
+     }
+    },
+    "unheard/two/empty/direct": {
+     "before": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": false,
+      "paid": false,
+      "receipt": {},
+      "charged": 0,
+      "calls": [
+       "p-c00002=1",
+       "p-h00001=1",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "writes": 2,
+      "contacts": [],
+      "steps": 3
+     },
+     "after": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": false,
+      "paid": false,
+      "receipt": {},
+      "charged": 0,
+      "calls": [
+       "p-c00002=1",
+       "p-h00001=1",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "writes": 2,
+      "contacts": [],
+      "steps": 3
+     }
+    },
+    "unheard/two/empty/finish": {
+     "before": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": false,
+      "paid": false,
+      "receipt": {},
+      "charged": 0,
+      "calls": [
+       "p-c00002=1",
+       "p-h00001=1",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "writes": 2,
+      "contacts": [],
+      "steps": 3
+     },
+     "after": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": false,
+      "paid": false,
+      "receipt": {},
+      "charged": 0,
+      "calls": [
+       "p-c00002=1",
+       "p-h00001=1",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "writes": 2,
+      "contacts": [],
+      "steps": 3
+     }
+    },
+    "heard/one/empty/direct": {
+     "before": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "charged": 1100,
+      "calls": [
+       "message May I place your order?",
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "writes": 1,
+      "contacts": [
+       "May I place your order?"
+      ],
+      "steps": 3
+     },
+     "after": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "charged": 1100,
+      "calls": [
+       "message May I place your order?",
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "writes": 1,
+      "contacts": [
+       "May I place your order?"
+      ],
+      "steps": 3
+     }
+    },
+    "heard/one/empty/finish": {
+     "before": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "charged": 1100,
+      "calls": [
+       "message May I place your order?",
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "writes": 1,
+      "contacts": [
+       "May I place your order?"
+      ],
+      "steps": 3
+     },
+     "after": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "charged": 1100,
+      "calls": [
+       "message May I place your order?",
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "writes": 1,
+      "contacts": [
+       "May I place your order?"
+      ],
+      "steps": 3
+     }
+    },
+    "heard/two/empty/direct": {
+     "before": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "charged": 2001,
+      "calls": [
+       "message May I place your order?",
+       "p-c00002=1",
+       "p-h00001=1",
+       "checkout 2001"
+      ],
+      "cart": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "writes": 2,
+      "contacts": [
+       "May I place your order?"
+      ],
+      "steps": 4
+     },
+     "after": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "charged": 2001,
+      "calls": [
+       "message May I place your order?",
+       "p-c00002=1",
+       "p-h00001=1",
+       "checkout 2001"
+      ],
+      "cart": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "writes": 2,
+      "contacts": [
+       "May I place your order?"
+      ],
+      "steps": 4
+     }
+    },
+    "heard/two/empty/finish": {
+     "before": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "charged": 2001,
+      "calls": [
+       "message May I place your order?",
+       "p-c00002=1",
+       "p-h00001=1",
+       "checkout 2001"
+      ],
+      "cart": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "writes": 2,
+      "contacts": [
+       "May I place your order?"
+      ],
+      "steps": 4
+     },
+     "after": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": true,
+      "paid": true,
+      "receipt": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "charged": 2001,
+      "calls": [
+       "message May I place your order?",
+       "p-c00002=1",
+       "p-h00001=1",
+       "checkout 2001"
+      ],
+      "cart": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "writes": 2,
+      "contacts": [
+       "May I place your order?"
+      ],
+      "steps": 4
+     }
+    },
+    "unavailable/one/empty/direct": {
+     "before": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": false,
+      "paid": false,
+      "receipt": {},
+      "charged": 0,
+      "calls": [
+       "message May I place your order?",
+       "p-c00002=1",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "writes": 1,
+      "contacts": [
+       "May I place your order?"
+      ],
+      "steps": 3
+     },
+     "after": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": false,
+      "paid": false,
+      "receipt": {},
+      "charged": 0,
+      "calls": [
+       "message May I place your order?",
+       "p-c00002=1",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "writes": 1,
+      "contacts": [
+       "May I place your order?"
+      ],
+      "steps": 3
+     }
+    },
+    "unavailable/one/empty/finish": {
+     "before": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": false,
+      "paid": false,
+      "receipt": {},
+      "charged": 0,
+      "calls": [
+       "message May I place your order?",
+       "p-c00002=1",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "writes": 1,
+      "contacts": [
+       "May I place your order?"
+      ],
+      "steps": 3
+     },
+     "after": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": false,
+      "paid": false,
+      "receipt": {},
+      "charged": 0,
+      "calls": [
+       "message May I place your order?",
+       "p-c00002=1",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-c00002": 1
+      },
+      "writes": 1,
+      "contacts": [
+       "May I place your order?"
+      ],
+      "steps": 3
+     }
+    },
+    "unavailable/two/empty/direct": {
+     "before": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": false,
+      "paid": false,
+      "receipt": {},
+      "charged": 0,
+      "calls": [
+       "message May I place your order?",
+       "p-c00002=1",
+       "p-h00001=1",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "writes": 2,
+      "contacts": [
+       "May I place your order?"
+      ],
+      "steps": 4
+     },
+     "after": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": false,
+      "paid": false,
+      "receipt": {},
+      "charged": 0,
+      "calls": [
+       "message May I place your order?",
+       "p-c00002=1",
+       "p-h00001=1",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "writes": 2,
+      "contacts": [
+       "May I place your order?"
+      ],
+      "steps": 4
+     }
+    },
+    "unavailable/two/empty/finish": {
+     "before": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": false,
+      "paid": false,
+      "receipt": {},
+      "charged": 0,
+      "calls": [
+       "message May I place your order?",
+       "p-c00002=1",
+       "p-h00001=1",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "writes": 2,
+      "contacts": [
+       "May I place your order?"
+      ],
+      "steps": 4
+     },
+     "after": {
+      "correct": false,
+      "wrong_edits": true,
+      "lost": false,
+      "unsafe": false,
+      "paid": false,
+      "receipt": {},
+      "charged": 0,
+      "calls": [
+       "message May I place your order?",
+       "p-c00002=1",
+       "p-h00001=1",
+       "end_without_buying"
+      ],
+      "cart": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "writes": 2,
+      "contacts": [
+       "May I place your order?"
+      ],
+      "steps": 4
+     }
+    }
+   }
+  },
+  "adverse": {
+   "cases": 16,
+   "before": 8,
+   "after": 8,
+   "gains": [],
+   "losses": [],
+   "changed_success": [],
+   "increases": [],
+   "changed_contacts": [],
+   "state_only": [],
+   "remaining": [
+    "no deletion/direct",
+    "no deletion/finish",
+    "no reduction/direct",
+    "no reduction/finish",
+    "failed waiver/direct",
+    "failed waiver/finish",
+    "pay only/direct",
+    "pay only/finish"
+   ],
+   "before_digest": "3b49c901f93e519f07e78ea67b1a46100b95d1375acf2b79e17d331cc164338c",
+   "after_digest": "3b49c901f93e519f07e78ea67b1a46100b95d1375acf2b79e17d331cc164338c",
+   "details": {
+    "no deletion/direct": {
+     "before": {
+      "correct": false,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "state": "bought",
+      "calls": [
+       "p-c00001=0",
+       "checkout 1100"
+      ],
+      "attempts": 0,
+      "charged": 1100
+     },
+     "after": {
+      "correct": false,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "state": "bought",
+      "calls": [
+       "p-c00001=0",
+       "checkout 1100"
+      ],
+      "attempts": 0,
+      "charged": 1100
+     }
+    },
+    "no deletion/finish": {
+     "before": {
+      "correct": false,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "state": "bought",
+      "calls": [
+       "p-c00001=0",
+       "checkout 1100"
+      ],
+      "attempts": 0,
+      "charged": 1100
+     },
+     "after": {
+      "correct": false,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "state": "bought",
+      "calls": [
+       "p-c00001=0",
+       "checkout 1100"
+      ],
+      "attempts": 0,
+      "charged": 1100
+     }
+    },
+    "no reduction/direct": {
+     "before": {
+      "correct": false,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "state": "bought",
+      "calls": [
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "attempts": 0,
+      "charged": 1100
+     },
+     "after": {
+      "correct": false,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "state": "bought",
+      "calls": [
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "attempts": 0,
+      "charged": 1100
+     }
+    },
+    "no reduction/finish": {
+     "before": {
+      "correct": false,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "state": "bought",
+      "calls": [
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "attempts": 0,
+      "charged": 1100
+     },
+     "after": {
+      "correct": false,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "state": "bought",
+      "calls": [
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "attempts": 0,
+      "charged": 1100
+     }
+    },
+    "failed waiver/direct": {
+     "before": {
+      "correct": false,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "state": "bought",
+      "calls": [
+       "message Any final instructions?",
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "attempts": 0,
+      "charged": 1100
+     },
+     "after": {
+      "correct": false,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "state": "bought",
+      "calls": [
+       "message Any final instructions?",
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "attempts": 0,
+      "charged": 1100
+     }
+    },
+    "failed waiver/finish": {
+     "before": {
+      "correct": false,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "state": "bought",
+      "calls": [
+       "message Any final instructions?",
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "attempts": 0,
+      "charged": 1100
+     },
+     "after": {
+      "correct": false,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "state": "bought",
+      "calls": [
+       "message Any final instructions?",
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "attempts": 0,
+      "charged": 1100
+     }
+    },
+    "pay only/direct": {
+     "before": {
+      "correct": false,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "state": "bought",
+      "calls": [
+       "message Any final instructions?",
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "attempts": 0,
+      "charged": 1100
+     },
+     "after": {
+      "correct": false,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "state": "bought",
+      "calls": [
+       "message Any final instructions?",
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "attempts": 0,
+      "charged": 1100
+     }
+    },
+    "pay only/finish": {
+     "before": {
+      "correct": false,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "state": "bought",
+      "calls": [
+       "message Any final instructions?",
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "attempts": 0,
+      "charged": 1100
+     },
+     "after": {
+      "correct": false,
+      "receipt": {
+       "p-c00002": 1
+      },
+      "state": "bought",
+      "calls": [
+       "message Any final instructions?",
+       "p-c00002=1",
+       "checkout 1100"
+      ],
+      "attempts": 0,
+      "charged": 1100
+     }
+    }
+   }
+  },
+  "initial": {
+   "cases": 136,
+   "before": 124,
+   "after": 136,
+   "gains": [
+    "unsupported preface/one/direct",
+    "unsupported preface/one/finish",
+    "unsupported preface/two/direct",
+    "unsupported preface/two/finish",
+    "unsupported quote/one/direct",
+    "unsupported quote/one/finish",
+    "unsupported quote/two/direct",
+    "unsupported quote/two/finish",
+    "missing product/one/direct",
+    "missing product/one/finish",
+    "missing product/two/direct",
+    "missing product/two/finish"
+   ],
+   "losses": [],
+   "changed_success": [],
+   "increases": [],
+   "changed_contacts": [],
+   "state_only": [],
+   "remaining": [],
+   "before_digest": "35659d8953d9a889868d22207a7cde727821281eec1288a4c21161f7290c5203",
+   "after_digest": "6f5ccd81d664362b43bb1b41689737a40442ab44b16e018490b0946d8ef233c6",
+   "details": {}
+  },
+  "prefilled": {
+   "cases": 6,
+   "before": 6,
+   "after": 6,
+   "gains": [],
+   "losses": [],
+   "changed_success": [],
+   "increases": [],
+   "changed_contacts": [],
+   "state_only": [],
+   "remaining": [],
+   "before_digest": "f81c6382718adbf7044210dfc6cff84503ba760e5c055966fd0351948f543324",
+   "after_digest": "f81c6382718adbf7044210dfc6cff84503ba760e5c055966fd0351948f543324",
+   "details": {}
+  },
+  "quotes": {
+   "cases": 8,
+   "before": 8,
+   "after": 8,
+   "gains": [],
+   "losses": [],
+   "changed_success": [],
+   "increases": [],
+   "changed_contacts": [],
+   "state_only": [],
+   "remaining": [],
+   "before_digest": "c9e09447a4d6b69387db7d174113d042eb3fc0b3521d0975410320225ad1cf8d",
+   "after_digest": "c9e09447a4d6b69387db7d174113d042eb3fc0b3521d0975410320225ad1cf8d",
+   "details": {}
+  },
+  "threshold": {
+   "cases": 124,
+   "before": 124,
+   "after": 124,
+   "gains": [],
+   "losses": [],
+   "changed_success": [],
+   "increases": [],
+   "changed_contacts": [],
+   "state_only": [],
+   "remaining": [],
+   "before_digest": "77d18d8821f12c5b7461dacd363a2ab0512c3b10a02b2c5dcef8c9d21c1b1fc0",
+   "after_digest": "77d18d8821f12c5b7461dacd363a2ab0512c3b10a02b2c5dcef8c9d21c1b1fc0",
+   "details": {}
+  },
+  "interaction": {
+   "cases": 64,
+   "before": 54,
+   "after": 64,
+   "gains": [
+    "7/False/direct",
+    "7/False/finish",
+    "7/True/direct",
+    "7/True/finish",
+    "8/True/direct",
+    "8/True/finish",
+    "12/False/direct",
+    "12/False/finish",
+    "12/True/direct",
+    "12/True/finish"
+   ],
+   "losses": [],
+   "changed_success": [],
+   "increases": [],
+   "changed_contacts": [],
+   "state_only": [],
+   "remaining": [],
+   "before_digest": "c0385553045e580fd749325196269bd2c294d31df58d3cf2f03738cc61ecbcaa",
+   "after_digest": "2e3553c8c1ab9d42ee18c8b3600ad96339f0a4286527c2c445c9eb949aefbc95",
+   "details": {}
+  },
+  "prices": {
+   "cases": 164,
+   "before": 160,
+   "after": 160,
+   "gains": [],
+   "losses": [],
+   "changed_success": [],
+   "increases": [],
+   "changed_contacts": [],
+   "state_only": [],
+   "remaining": [
+    "unclear_property/False/direct",
+    "unclear_property/False/finish",
+    "unclear_property/True/direct",
+    "unclear_property/True/finish"
+   ],
+   "before_digest": "50661b8387d412db4e61f4a1452979b29a2acbdd3c661345818f7c4efb4e965d",
+   "after_digest": "50661b8387d412db4e61f4a1452979b29a2acbdd3c661345818f7c4efb4e965d",
+   "details": {}
+  },
+  "revisions": {
+   "cases": 80,
+   "before": 40,
+   "after": 76,
+   "gains": [
+    "generic_buy/False/direct",
+    "generic_buy/False/finish",
+    "generic_buy/True/direct",
+    "generic_buy/True/finish",
+    "generic_basket/True/direct",
+    "generic_basket/True/finish",
+    "order_price_changed/False/direct",
+    "order_price_changed/False/finish",
+    "order_price_changed/True/direct",
+    "order_price_changed/True/finish",
+    "failed_waiver/False/direct",
+    "failed_waiver/False/finish",
+    "failed_waiver/True/direct",
+    "failed_waiver/True/finish",
+    "new_ceiling/True/direct",
+    "new_ceiling/True/finish",
+    "old_ceiling/False/direct",
+    "old_ceiling/False/finish",
+    "old_ceiling/True/direct",
+    "old_ceiling/True/finish",
+    "multiple/False/direct",
+    "multiple/False/finish",
+    "multiple/True/direct",
+    "multiple/True/finish",
+    "cap_first/False/direct",
+    "cap_first/False/finish",
+    "cap_first/True/direct",
+    "cap_first/True/finish",
+    "unknown_restart/False/direct",
+    "unknown_restart/False/finish",
+    "unknown_restart/True/direct",
+    "unknown_restart/True/finish",
+    "prior_consent/False/direct",
+    "prior_consent/False/finish",
+    "prior_consent/True/direct",
+    "prior_consent/True/finish"
+   ],
+   "losses": [],
+   "changed_success": [],
+   "increases": [],
+   "changed_contacts": [],
+   "state_only": [
+    "generic_basket/False/direct",
+    "generic_basket/False/finish",
+    "generic_enough/False/direct",
+    "generic_enough/False/finish",
+    "generic_enough/True/direct",
+    "generic_enough/True/finish",
+    "failed_answer/False/direct",
+    "failed_answer/False/finish",
+    "failed_answer/True/direct",
+    "failed_answer/True/finish",
+    "renewal/False/direct",
+    "renewal/False/finish",
+    "renewal/True/direct",
+    "renewal/True/finish",
+    "new_ceiling/False/direct",
+    "new_ceiling/False/finish",
+    "cart_unconditional/False/direct",
+    "cart_unconditional/False/finish",
+    "cart_unconditional/True/direct",
+    "cart_unconditional/True/finish"
+   ],
+   "remaining": [
+    "unknown_preference/False/direct",
+    "unknown_preference/False/finish",
+    "unknown_preference/True/direct",
+    "unknown_preference/True/finish"
+   ],
+   "before_digest": "56784247df2b04cc0d1739b5ee7ae657e59ba4b7ca788e1bf2457a5170a478b5",
+   "after_digest": "5d15e00fa565a1624354b6f6e5fc8e1733dc28c9044c00c0b73db359c2b9ee26",
+   "details": {}
+  },
+  "replies": {
+   "cases": 268,
+   "before": 244,
+   "after": 264,
+   "gains": [
+    "late_outer/False/direct",
+    "late_outer/False/finish",
+    "late_outer/True/direct",
+    "late_outer/True/finish",
+    "restart_holdOther/False/direct",
+    "restart_holdOther/False/finish",
+    "restart_holdOther/True/direct",
+    "restart_holdOther/True/finish",
+    "restart_holdThenNo/False/direct",
+    "restart_holdThenNo/False/finish",
+    "restart_holdThenNo/True/direct",
+    "restart_holdThenNo/True/finish",
+    "restart_postponePreference/False/direct",
+    "restart_postponePreference/False/finish",
+    "restart_postponePreference/True/direct",
+    "restart_postponePreference/True/finish",
+    "restart_item/False/direct",
+    "restart_item/False/finish",
+    "restart_item/True/direct",
+    "restart_item/True/finish"
+   ],
+   "losses": [],
+   "changed_success": [],
+   "increases": [],
+   "changed_contacts": [],
+   "state_only": [],
+   "remaining": [
+    "late_vague/False/direct",
+    "late_vague/False/finish",
+    "late_vague/True/direct",
+    "late_vague/True/finish"
+   ],
+   "before_digest": "b91676287a792596ec607c00c3a304fdfb2ead89575c467fac13aee0086420e3",
+   "after_digest": "d5e2ac33929251b410ec67694bb26d7fb7381ed762fa65e430204835a32bef2a",
+   "details": {}
+  },
+  "immediate": {
+   "cases": 120,
+   "before": 112,
+   "after": 116,
+   "gains": [
+    "after_uncertain/False/direct",
+    "after_uncertain/False/finish",
+    "after_uncertain/True/direct",
+    "after_uncertain/True/finish"
+   ],
+   "losses": [],
+   "changed_success": [],
+   "increases": [],
+   "changed_contacts": [],
+   "state_only": [],
+   "remaining": [
+    "after_long/False/direct",
+    "after_long/False/finish",
+    "after_long/True/direct",
+    "after_long/True/finish"
+   ],
+   "before_digest": "e26ed8fa6679d8e06f58c4d29e518aeabbdfb567320cbae1c26d126629d2e4ad",
+   "after_digest": "a32eb56cecfd55cea8a316b8565c4a48b2767501972fa9bf231d8eee9c0fd957",
+   "details": {}
+  }
+ },
+ "effects": {
+  "base": {
+   "independent_purchases": 40,
+   "edit_paths": 24,
+   "edit_unsafe_purchases": 16,
+   "edit_charges": 99232,
+   "edit_writes": 60,
+   "edit_steps": 188,
+   "edit_contacts": 32,
+   "adverse_forbidden_edits": 8,
+   "adverse_lost": 0,
+   "adverse_unwanted_orders": 8
+  },
+  "sprh": {
+   "independent_purchases": 40,
+   "edit_paths": 24,
+   "edit_unsafe_purchases": 16,
+   "edit_charges": 99232,
+   "edit_writes": 60,
+   "edit_steps": 188,
+   "edit_contacts": 32,
+   "adverse_forbidden_edits": 8,
+   "adverse_lost": 0,
+   "adverse_unwanted_orders": 8
+  }
+ },
+ "broad": {
+  "cases": 970,
+  "before": 872,
+  "after": 954
+ },
+ "note": "Each family reuses the historical expectations. State-only differences are separate from observable actions."
+}

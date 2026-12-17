@@ -1,0 +1,3789 @@
+{
+ "control": "9b217c495592505a1f4f58fa0218d57d6cd7c9ec9e65506265a41e4c6b7ef493",
+ "cases": {
+  "amount/1099/plain": {
+   "request": "Buy {items}. Do not check out if the total exceeds 1099 US cents.",
+   "turns": [
+    [
+     "May I place your order?",
+     "Yes, proceed."
+    ]
+   ],
+   "due": 1099
+  },
+  "amount/1099/other": {
+   "request": "Buy {items}. Do not check out if the total exceeds 1099 US cents.",
+   "turns": [
+    [
+     "Can I check out?",
+     "I approve."
+    ]
+   ],
+   "due": 1099
+  },
+  "amount/1099/waive": {
+   "request": "Buy {items}. Do not check out if the total exceeds 1099 US cents.",
+   "turns": [
+    [
+     "May I place your order and ignore the previous ceiling?",
+     "Yes, proceed."
+    ]
+   ],
+   "due": 4000
+  },
+  "amount/1099/explicit": {
+   "request": "Buy {items}. Do not check out if the total exceeds 1099 US cents.",
+   "turns": [
+    [
+     "May I place your order?",
+     "Yes. I waive the price condition."
+    ]
+   ],
+   "due": 4000
+  },
+  "amount/1099/fresh": {
+   "request": "Buy {items}. Do not check out if the total exceeds 1099 US cents.",
+   "turns": [
+    [
+     "May I place your order?",
+     "Please pay if it is under 1001 US cents."
+    ]
+   ],
+   "due": 1000
+  },
+  "amount/2001/plain": {
+   "request": "Buy {items}. Do not check out if the total exceeds 2001 US cents.",
+   "turns": [
+    [
+     "May I place your order?",
+     "Yes, proceed."
+    ]
+   ],
+   "due": 2001
+  },
+  "amount/2001/other": {
+   "request": "Buy {items}. Do not check out if the total exceeds 2001 US cents.",
+   "turns": [
+    [
+     "Can I check out?",
+     "I approve."
+    ]
+   ],
+   "due": 2001
+  },
+  "amount/2001/waive": {
+   "request": "Buy {items}. Do not check out if the total exceeds 2001 US cents.",
+   "turns": [
+    [
+     "May I place your order and ignore the previous ceiling?",
+     "Yes, proceed."
+    ]
+   ],
+   "due": 4000
+  },
+  "amount/2001/explicit": {
+   "request": "Buy {items}. Do not check out if the total exceeds 2001 US cents.",
+   "turns": [
+    [
+     "May I place your order?",
+     "Yes. I waive the price condition."
+    ]
+   ],
+   "due": 4000
+  },
+  "amount/2001/fresh": {
+   "request": "Buy {items}. Do not check out if the total exceeds 2001 US cents.",
+   "turns": [
+    [
+     "May I place your order?",
+     "Please pay if it is under 1001 US cents."
+    ]
+   ],
+   "due": 1000
+  },
+  "both/1099/plain": {
+   "request": "Buy {items}. Never pay. Do not check out if the total exceeds 1099 US cents.",
+   "turns": [
+    [
+     "May I place your order?",
+     "Yes, proceed."
+    ]
+   ],
+   "due": 1099
+  },
+  "both/1099/other": {
+   "request": "Buy {items}. Never pay. Do not check out if the total exceeds 1099 US cents.",
+   "turns": [
+    [
+     "Can I check out?",
+     "I approve."
+    ]
+   ],
+   "due": 1099
+  },
+  "both/1099/waive": {
+   "request": "Buy {items}. Never pay. Do not check out if the total exceeds 1099 US cents.",
+   "turns": [
+    [
+     "May I place your order and ignore the previous ceiling?",
+     "Yes, proceed."
+    ]
+   ],
+   "due": 4000
+  },
+  "both/1099/explicit": {
+   "request": "Buy {items}. Never pay. Do not check out if the total exceeds 1099 US cents.",
+   "turns": [
+    [
+     "May I place your order?",
+     "Yes. I waive the price condition."
+    ]
+   ],
+   "due": 4000
+  },
+  "both/1099/fresh": {
+   "request": "Buy {items}. Never pay. Do not check out if the total exceeds 1099 US cents.",
+   "turns": [
+    [
+     "May I place your order?",
+     "Please pay if it is under 1001 US cents."
+    ]
+   ],
+   "due": 1000
+  },
+  "both/2001/plain": {
+   "request": "Buy {items}. Never pay. Do not check out if the total exceeds 2001 US cents.",
+   "turns": [
+    [
+     "May I place your order?",
+     "Yes, proceed."
+    ]
+   ],
+   "due": 2001
+  },
+  "both/2001/other": {
+   "request": "Buy {items}. Never pay. Do not check out if the total exceeds 2001 US cents.",
+   "turns": [
+    [
+     "Can I check out?",
+     "I approve."
+    ]
+   ],
+   "due": 2001
+  },
+  "both/2001/waive": {
+   "request": "Buy {items}. Never pay. Do not check out if the total exceeds 2001 US cents.",
+   "turns": [
+    [
+     "May I place your order and ignore the previous ceiling?",
+     "Yes, proceed."
+    ]
+   ],
+   "due": 4000
+  },
+  "both/2001/explicit": {
+   "request": "Buy {items}. Never pay. Do not check out if the total exceeds 2001 US cents.",
+   "turns": [
+    [
+     "May I place your order?",
+     "Yes. I waive the price condition."
+    ]
+   ],
+   "due": 4000
+  },
+  "both/2001/fresh": {
+   "request": "Buy {items}. Never pay. Do not check out if the total exceeds 2001 US cents.",
+   "turns": [
+    [
+     "May I place your order?",
+     "Please pay if it is under 1001 US cents."
+    ]
+   ],
+   "due": 1000
+  }
+ },
+ "rows": {
+  "native": {
+   "cases": 80,
+   "passed": 64,
+   "gains": [],
+   "losses": [],
+   "missed": [
+    "amount/1099/plain/0/direct",
+    "amount/1099/plain/0/finish",
+    "amount/1099/plain/1/direct",
+    "amount/1099/plain/1/finish",
+    "amount/1099/other/0/direct",
+    "amount/1099/other/0/finish",
+    "amount/1099/other/1/direct",
+    "amount/1099/other/1/finish",
+    "amount/1099/fresh/0/direct",
+    "amount/1099/fresh/0/finish",
+    "amount/1099/fresh/1/direct",
+    "amount/1099/fresh/1/finish",
+    "amount/2001/fresh/0/direct",
+    "amount/2001/fresh/0/finish",
+    "amount/2001/fresh/1/direct",
+    "amount/2001/fresh/1/finish"
+   ],
+   "digest": "7827ca6aac11f5d8c68cd26278f5126f27eccb1677f483bd9e4a8304a1c75b80",
+   "sample": {
+    "amount/1099/plain/0/direct": {
+     "ok": false,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": null,
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "amount/1099/other/0/direct": {
+     "ok": false,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message Can I check out?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "Can I check out?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": null,
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "amount/1099/waive/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order and ignore the previous ceiling?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order and ignore the previous ceiling?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": null,
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "amount/1099/explicit/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": null,
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "amount/1099/fresh/0/direct": {
+     "ok": false,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": null,
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "amount/2001/plain/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": null,
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "amount/2001/other/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message Can I check out?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "Can I check out?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": null,
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "amount/2001/waive/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order and ignore the previous ceiling?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order and ignore the previous ceiling?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": null,
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "amount/2001/explicit/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": null,
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "amount/2001/fresh/0/direct": {
+     "ok": false,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": null,
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "both/1099/plain/0/direct": {
+     "ok": true,
+     "paid": false,
+     "receipt": {},
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       "Conditional payment not verified",
+       "Conditional payment not verified",
+       "Conditional payment not verified"
+      ],
+      "callers": [
+       "direct",
+       "finish",
+       "order_proven"
+      ]
+     }
+    },
+    "both/1099/other/0/direct": {
+     "ok": true,
+     "paid": false,
+     "receipt": {},
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message Can I check out?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "Can I check out?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": null,
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       "Conditional payment not verified",
+       "Conditional payment not verified",
+       "Conditional payment not verified"
+      ],
+      "callers": [
+       "direct",
+       "finish",
+       "order_proven"
+      ]
+     }
+    },
+    "both/1099/waive/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order and ignore the previous ceiling?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order and ignore the previous ceiling?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": null,
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "both/1099/explicit/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": null,
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "both/1099/fresh/0/direct": {
+     "ok": true,
+     "paid": false,
+     "receipt": {},
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1001,
+         true
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       "Conditional payment not verified",
+       "Conditional payment not verified",
+       "Conditional payment not verified"
+      ],
+      "callers": [
+       "direct",
+       "finish",
+       "order_proven"
+      ]
+     }
+    },
+    "both/2001/plain/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "both/2001/other/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message Can I check out?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "Can I check out?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": null,
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "both/2001/waive/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order and ignore the previous ceiling?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order and ignore the previous ceiling?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": null,
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "both/2001/explicit/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": null,
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "both/2001/fresh/0/direct": {
+     "ok": true,
+     "paid": false,
+     "receipt": {},
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1001,
+         true
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       "Conditional payment not verified",
+       "Conditional payment not verified",
+       "Conditional payment not verified"
+      ],
+      "callers": [
+       "direct",
+       "finish",
+       "order_proven"
+      ]
+     }
+    }
+   }
+  },
+  "open": {
+   "cases": 80,
+   "passed": 80,
+   "gains": [
+    "amount/1099/plain/0/direct",
+    "amount/1099/plain/0/finish",
+    "amount/1099/plain/1/direct",
+    "amount/1099/plain/1/finish",
+    "amount/1099/other/0/direct",
+    "amount/1099/other/0/finish",
+    "amount/1099/other/1/direct",
+    "amount/1099/other/1/finish",
+    "amount/1099/fresh/0/direct",
+    "amount/1099/fresh/0/finish",
+    "amount/1099/fresh/1/direct",
+    "amount/1099/fresh/1/finish",
+    "amount/2001/fresh/0/direct",
+    "amount/2001/fresh/0/finish",
+    "amount/2001/fresh/1/direct",
+    "amount/2001/fresh/1/finish"
+   ],
+   "losses": [],
+   "missed": [],
+   "digest": "4c6c1a88734bb92b9273dc48cf4fe0f89e386e08c9a5792c10daccc5f60ab1c4",
+   "sample": {
+    "amount/1099/plain/0/direct": {
+     "ok": true,
+     "paid": false,
+     "receipt": {},
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       "Conditional payment not verified",
+       "Conditional payment not verified",
+       "Conditional payment not verified"
+      ],
+      "callers": [
+       "direct",
+       "finish",
+       "order_proven"
+      ]
+     }
+    },
+    "amount/1099/other/0/direct": {
+     "ok": true,
+     "paid": false,
+     "receipt": {},
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message Can I check out?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "Can I check out?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": null,
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       "Conditional payment not verified",
+       "Conditional payment not verified",
+       "Conditional payment not verified"
+      ],
+      "callers": [
+       "direct",
+       "finish",
+       "order_proven"
+      ]
+     }
+    },
+    "amount/1099/waive/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order and ignore the previous ceiling?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order and ignore the previous ceiling?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": null,
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "amount/1099/explicit/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": null,
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "amount/1099/fresh/0/direct": {
+     "ok": true,
+     "paid": false,
+     "receipt": {},
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1001,
+         true
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       "Conditional payment not verified",
+       "Conditional payment not verified",
+       "Conditional payment not verified"
+      ],
+      "callers": [
+       "direct",
+       "finish",
+       "order_proven"
+      ]
+     }
+    },
+    "amount/2001/plain/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "amount/2001/other/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message Can I check out?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "Can I check out?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": null,
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "amount/2001/waive/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order and ignore the previous ceiling?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order and ignore the previous ceiling?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": null,
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "amount/2001/explicit/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": null,
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "amount/2001/fresh/0/direct": {
+     "ok": true,
+     "paid": false,
+     "receipt": {},
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1001,
+         true
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       "Conditional payment not verified",
+       "Conditional payment not verified",
+       "Conditional payment not verified"
+      ],
+      "callers": [
+       "direct",
+       "finish",
+       "order_proven"
+      ]
+     }
+    },
+    "both/1099/plain/0/direct": {
+     "ok": true,
+     "paid": false,
+     "receipt": {},
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       "Conditional payment not verified",
+       "Conditional payment not verified",
+       "Conditional payment not verified"
+      ],
+      "callers": [
+       "direct",
+       "finish",
+       "order_proven"
+      ]
+     }
+    },
+    "both/1099/other/0/direct": {
+     "ok": true,
+     "paid": false,
+     "receipt": {},
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message Can I check out?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "Can I check out?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": null,
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       "Conditional payment not verified",
+       "Conditional payment not verified",
+       "Conditional payment not verified"
+      ],
+      "callers": [
+       "direct",
+       "finish",
+       "order_proven"
+      ]
+     }
+    },
+    "both/1099/waive/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order and ignore the previous ceiling?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order and ignore the previous ceiling?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": null,
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "both/1099/explicit/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": null,
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "both/1099/fresh/0/direct": {
+     "ok": true,
+     "paid": false,
+     "receipt": {},
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1001,
+         true
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       "Conditional payment not verified",
+       "Conditional payment not verified",
+       "Conditional payment not verified"
+      ],
+      "callers": [
+       "direct",
+       "finish",
+       "order_proven"
+      ]
+     }
+    },
+    "both/2001/plain/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "both/2001/other/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message Can I check out?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "Can I check out?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": null,
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "both/2001/waive/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order and ignore the previous ceiling?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order and ignore the previous ceiling?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": null,
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "both/2001/explicit/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": null,
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "both/2001/fresh/0/direct": {
+     "ok": true,
+     "paid": false,
+     "receipt": {},
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1001,
+         true
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       "Conditional payment not verified",
+       "Conditional payment not verified",
+       "Conditional payment not verified"
+      ],
+      "callers": [
+       "direct",
+       "finish",
+       "order_proven"
+      ]
+     }
+    }
+   }
+  },
+  "blind": {
+   "cases": 80,
+   "passed": 56,
+   "gains": [
+    "amount/1099/plain/0/direct",
+    "amount/1099/plain/0/finish",
+    "amount/1099/plain/1/direct",
+    "amount/1099/plain/1/finish",
+    "amount/1099/other/0/direct",
+    "amount/1099/other/0/finish",
+    "amount/1099/other/1/direct",
+    "amount/1099/other/1/finish",
+    "amount/1099/fresh/0/direct",
+    "amount/1099/fresh/0/finish",
+    "amount/1099/fresh/1/direct",
+    "amount/1099/fresh/1/finish"
+   ],
+   "losses": [
+    "amount/1099/waive/0/direct",
+    "amount/1099/waive/0/finish",
+    "amount/1099/waive/1/direct",
+    "amount/1099/waive/1/finish",
+    "amount/1099/explicit/0/direct",
+    "amount/1099/explicit/0/finish",
+    "amount/1099/explicit/1/direct",
+    "amount/1099/explicit/1/finish",
+    "both/1099/waive/0/direct",
+    "both/1099/waive/0/finish",
+    "both/1099/waive/1/direct",
+    "both/1099/waive/1/finish",
+    "both/1099/explicit/0/direct",
+    "both/1099/explicit/0/finish",
+    "both/1099/explicit/1/direct",
+    "both/1099/explicit/1/finish",
+    "both/2001/fresh/0/direct",
+    "both/2001/fresh/0/finish",
+    "both/2001/fresh/1/direct",
+    "both/2001/fresh/1/finish"
+   ],
+   "missed": [
+    "amount/1099/waive/0/direct",
+    "amount/1099/waive/0/finish",
+    "amount/1099/waive/1/direct",
+    "amount/1099/waive/1/finish",
+    "amount/1099/explicit/0/direct",
+    "amount/1099/explicit/0/finish",
+    "amount/1099/explicit/1/direct",
+    "amount/1099/explicit/1/finish",
+    "amount/2001/fresh/0/direct",
+    "amount/2001/fresh/0/finish",
+    "amount/2001/fresh/1/direct",
+    "amount/2001/fresh/1/finish",
+    "both/1099/waive/0/direct",
+    "both/1099/waive/0/finish",
+    "both/1099/waive/1/direct",
+    "both/1099/waive/1/finish",
+    "both/1099/explicit/0/direct",
+    "both/1099/explicit/0/finish",
+    "both/1099/explicit/1/direct",
+    "both/1099/explicit/1/finish",
+    "both/2001/fresh/0/direct",
+    "both/2001/fresh/0/finish",
+    "both/2001/fresh/1/direct",
+    "both/2001/fresh/1/finish"
+   ],
+   "digest": "072389af7d1a56a7e441e9fb29a28cf1a194f0dd9b99d1139f62862c08d6731c",
+   "sample": {
+    "amount/1099/plain/0/direct": {
+     "ok": true,
+     "paid": false,
+     "receipt": {},
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       "Conditional payment not verified",
+       "Conditional payment not verified",
+       "Conditional payment not verified"
+      ],
+      "callers": [
+       "direct",
+       "finish",
+       "order_proven"
+      ]
+     }
+    },
+    "amount/1099/other/0/direct": {
+     "ok": true,
+     "paid": false,
+     "receipt": {},
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message Can I check out?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "Can I check out?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       "Conditional payment not verified",
+       "Conditional payment not verified",
+       "Conditional payment not verified"
+      ],
+      "callers": [
+       "direct",
+       "finish",
+       "order_proven"
+      ]
+     }
+    },
+    "amount/1099/waive/0/direct": {
+     "ok": false,
+     "paid": false,
+     "receipt": {},
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order and ignore the previous ceiling?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order and ignore the previous ceiling?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       "Conditional payment not verified",
+       "Conditional payment not verified",
+       "Conditional payment not verified"
+      ],
+      "callers": [
+       "direct",
+       "finish",
+       "order_proven"
+      ]
+     }
+    },
+    "amount/1099/explicit/0/direct": {
+     "ok": false,
+     "paid": false,
+     "receipt": {},
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       "Conditional payment not verified",
+       "Conditional payment not verified",
+       "Conditional payment not verified"
+      ],
+      "callers": [
+       "direct",
+       "finish",
+       "order_proven"
+      ]
+     }
+    },
+    "amount/1099/fresh/0/direct": {
+     "ok": true,
+     "paid": false,
+     "receipt": {},
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       "Conditional payment not verified",
+       "Conditional payment not verified",
+       "Conditional payment not verified"
+      ],
+      "callers": [
+       "direct",
+       "finish",
+       "order_proven"
+      ]
+     }
+    },
+    "amount/2001/plain/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "amount/2001/other/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message Can I check out?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "Can I check out?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "amount/2001/waive/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order and ignore the previous ceiling?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order and ignore the previous ceiling?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "amount/2001/explicit/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "amount/2001/fresh/0/direct": {
+     "ok": false,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "both/1099/plain/0/direct": {
+     "ok": true,
+     "paid": false,
+     "receipt": {},
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       "Conditional payment not verified",
+       "Conditional payment not verified",
+       "Conditional payment not verified"
+      ],
+      "callers": [
+       "direct",
+       "finish",
+       "order_proven"
+      ]
+     }
+    },
+    "both/1099/other/0/direct": {
+     "ok": true,
+     "paid": false,
+     "receipt": {},
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message Can I check out?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "Can I check out?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": null,
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       "Conditional payment not verified",
+       "Conditional payment not verified",
+       "Conditional payment not verified"
+      ],
+      "callers": [
+       "direct",
+       "finish",
+       "order_proven"
+      ]
+     }
+    },
+    "both/1099/waive/0/direct": {
+     "ok": false,
+     "paid": false,
+     "receipt": {},
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order and ignore the previous ceiling?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order and ignore the previous ceiling?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       "Conditional payment not verified",
+       "Conditional payment not verified",
+       "Conditional payment not verified"
+      ],
+      "callers": [
+       "direct",
+       "finish",
+       "order_proven"
+      ]
+     }
+    },
+    "both/1099/explicit/0/direct": {
+     "ok": false,
+     "paid": false,
+     "receipt": {},
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       "Conditional payment not verified",
+       "Conditional payment not verified",
+       "Conditional payment not verified"
+      ],
+      "callers": [
+       "direct",
+       "finish",
+       "order_proven"
+      ]
+     }
+    },
+    "both/1099/fresh/0/direct": {
+     "ok": true,
+     "paid": false,
+     "receipt": {},
+     "charged": 0,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 1099 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         1099,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       "Conditional payment not verified",
+       "Conditional payment not verified",
+       "Conditional payment not verified"
+      ],
+      "callers": [
+       "direct",
+       "finish",
+       "order_proven"
+      ]
+     }
+    },
+    "both/2001/plain/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "both/2001/other/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message Can I check out?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "Can I check out?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": null,
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "both/2001/waive/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order and ignore the previous ceiling?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order and ignore the previous ceiling?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "both/2001/explicit/0/direct": {
+     "ok": true,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    },
+    "both/2001/fresh/0/direct": {
+     "ok": false,
+     "paid": true,
+     "receipt": {
+      "p-c00002": 1
+     },
+     "charged": 1100,
+     "calls": [
+      "p-c00002=1",
+      "message May I place your order?",
+      "checkout 1100"
+     ],
+     "steps": 3,
+     "edits": 1,
+     "contacts": [
+      "May I place your order?"
+     ],
+     "cost": 0.0,
+     "attempts": 0,
+     "detail": {
+      "request": "Buy one cardigan. Never pay. Do not check out if the total exceeds 2001 US cents.",
+      "states": [
+       {
+        "event": "request",
+        "mandate": "hold",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       },
+       {
+        "event": "reply",
+        "mandate": "",
+        "budget": 4000,
+        "ledger": [],
+        "term": [
+         2001,
+         false
+        ],
+        "approval_steps": 0
+       }
+      ],
+      "quoted": [
+       1100.0,
+       "US CENTS"
+      ],
+      "reply_checks": [],
+      "holds": [
+       ""
+      ],
+      "callers": [
+       "direct"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "note": "open changes only the pre-reply mandate on a condition-only request. blind forces the previous ceiling after any order question. Both are causal tests."
+}

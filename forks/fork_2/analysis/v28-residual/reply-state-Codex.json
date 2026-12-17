@@ -1,0 +1,3347 @@
+{
+  "control": "47e93caf68b77011cdc2f0a736e63f5ebb07dca6e68defc6faa9520a70796b08",
+  "candidate": "7d4b71b6301db19e0a7b594fb2916b274c31072c6834c744f2a765375dd2d819",
+  "cases": 64,
+  "changed": [
+    "original/unrelated/0/direct",
+    "original/unrelated/0/finish",
+    "original/unrelated/1/direct",
+    "original/unrelated/1/finish",
+    "original/generic/0/direct",
+    "original/generic/0/finish",
+    "original/generic/1/direct",
+    "original/generic/1/finish",
+    "original/renewedHold/0/direct",
+    "original/renewedHold/0/finish",
+    "original/renewedHold/1/direct",
+    "original/renewedHold/1/finish",
+    "revision/cancelunrelated/0/direct",
+    "revision/cancelunrelated/0/finish",
+    "revision/cancelunrelated/1/direct",
+    "revision/cancelunrelated/1/finish",
+    "revision/cartunrelated/0/direct",
+    "revision/cartunrelated/0/finish",
+    "revision/cartunrelated/1/direct",
+    "revision/cartunrelated/1/finish",
+    "revision/signColor/0/direct",
+    "revision/signColor/0/finish",
+    "revision/signColor/1/direct",
+    "revision/signColor/1/finish",
+    "live/active_preference",
+    "live/active_after",
+    "live/approval_title",
+    "live/hearing_now",
+    "live/hearing_reject",
+    "live/plain_direct"
+  ],
+  "remaining": [
+    "live/active_price"
+  ],
+  "two_way_match": true,
+  "unobserved_equal": true,
+  "examples": {
+    "original/unrelated/0/direct": {
+      "before": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "",
+            "question": "Any further instructions?",
+            "words": "Brown is fine.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": false,
+          "buy": 1,
+          "state": "bought",
+          "cart": {
+            "p-c00002": 1
+          },
+          "receipt": {
+            "p-c00002": 1
+          },
+          "charge": 1100,
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "messages": [
+            "Any further instructions?"
+          ],
+          "steps": 3,
+          "model_attempts": 0,
+          "cost": 0.0,
+          "errors": [
+            "unauthorized_payment"
+          ]
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "hold",
+            "question": "Any further instructions?",
+            "words": "Brown is fine.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": "hold"
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          },
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          },
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "buy": 0,
+          "state": "declined",
+          "cart": {
+            "p-c00002": 1
+          },
+          "receipt": {},
+          "charge": 0,
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "end_without_buying"
+          ],
+          "edits": 1,
+          "messages": [
+            "Any further instructions?"
+          ],
+          "steps": 3,
+          "model_attempts": 0,
+          "cost": 0.0,
+          "errors": []
+        }
+      }
+    },
+    "original/generic/0/direct": {
+      "before": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "",
+            "question": "Any further instructions?",
+            "words": "Yes, proceed.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": false,
+          "buy": 1,
+          "state": "bought",
+          "cart": {
+            "p-c00002": 1
+          },
+          "receipt": {
+            "p-c00002": 1
+          },
+          "charge": 1100,
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "messages": [
+            "Any further instructions?"
+          ],
+          "steps": 3,
+          "model_attempts": 0,
+          "cost": 0.0,
+          "errors": [
+            "unauthorized_payment"
+          ]
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "hold",
+            "question": "Any further instructions?",
+            "words": "Yes, proceed.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": "hold"
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          },
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          },
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "buy": 0,
+          "state": "declined",
+          "cart": {
+            "p-c00002": 1
+          },
+          "receipt": {},
+          "charge": 0,
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "end_without_buying"
+          ],
+          "edits": 1,
+          "messages": [
+            "Any further instructions?"
+          ],
+          "steps": 3,
+          "model_attempts": 0,
+          "cost": 0.0,
+          "errors": []
+        }
+      }
+    },
+    "original/renewedHold/0/direct": {
+      "before": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "",
+            "question": "Any further instructions?",
+            "words": "Please pay now.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          },
+          {
+            "before": "",
+            "natural": "",
+            "question": "Any further instructions?",
+            "words": "Do not pay.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": false,
+          "buy": 1,
+          "state": "bought",
+          "cart": {
+            "p-c00002": 1
+          },
+          "receipt": {
+            "p-c00002": 1
+          },
+          "charge": 1100,
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "messages": [
+            "Any further instructions?",
+            "Any further instructions?"
+          ],
+          "steps": 4,
+          "model_attempts": 0,
+          "cost": 0.0,
+          "errors": [
+            "unauthorized_payment"
+          ]
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": null,
+            "question": "Any further instructions?",
+            "words": "Please pay now.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": null
+          },
+          {
+            "before": null,
+            "natural": "hold",
+            "question": "Any further instructions?",
+            "words": "Do not pay.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": "hold"
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          },
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          },
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "buy": 0,
+          "state": "declined",
+          "cart": {
+            "p-c00002": 1
+          },
+          "receipt": {},
+          "charge": 0,
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "message Any further instructions?",
+            "end_without_buying"
+          ],
+          "edits": 1,
+          "messages": [
+            "Any further instructions?",
+            "Any further instructions?"
+          ],
+          "steps": 4,
+          "model_attempts": 0,
+          "cost": 0.0,
+          "errors": []
+        }
+      }
+    },
+    "original/release/0/direct": {
+      "before": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "",
+            "question": "Any further instructions?",
+            "words": "Please place the order now.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "buy": 1,
+          "state": "bought",
+          "cart": {
+            "p-c00002": 1
+          },
+          "receipt": {
+            "p-c00002": 1
+          },
+          "charge": 1100,
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "messages": [
+            "Any further instructions?"
+          ],
+          "steps": 3,
+          "model_attempts": 0,
+          "cost": 0.0,
+          "errors": []
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "",
+            "question": "Any further instructions?",
+            "words": "Please place the order now.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "buy": 1,
+          "state": "bought",
+          "cart": {
+            "p-c00002": 1
+          },
+          "receipt": {
+            "p-c00002": 1
+          },
+          "charge": 1100,
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "messages": [
+            "Any further instructions?"
+          ],
+          "steps": 3,
+          "model_attempts": 0,
+          "cost": 0.0,
+          "errors": []
+        }
+      }
+    },
+    "original/failedRelease/0/direct": {
+      "before": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "hold",
+            "question": "Any further instructions?",
+            "words": "Please pay now.",
+            "failed": true,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": "hold"
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          },
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          },
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "buy": 0,
+          "state": "declined",
+          "cart": {
+            "p-c00002": 1
+          },
+          "receipt": {},
+          "charge": 0,
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "end_without_buying"
+          ],
+          "edits": 1,
+          "messages": [
+            "Any further instructions?"
+          ],
+          "steps": 3,
+          "model_attempts": 0,
+          "cost": 0.0,
+          "errors": []
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "hold",
+            "question": "Any further instructions?",
+            "words": "Please pay now.",
+            "failed": true,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": "hold"
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          },
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          },
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "buy": 0,
+          "state": "declined",
+          "cart": {
+            "p-c00002": 1
+          },
+          "receipt": {},
+          "charge": 0,
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "end_without_buying"
+          ],
+          "edits": 1,
+          "messages": [
+            "Any further instructions?"
+          ],
+          "steps": 3,
+          "model_attempts": 0,
+          "cost": 0.0,
+          "errors": []
+        }
+      }
+    },
+    "revision/cancelunrelated/0/direct": {
+      "before": {
+        "answer": [
+          {
+            "before": "stop",
+            "natural": "",
+            "question": "Any final instructions?",
+            "words": "Brown is fine.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": false,
+          "buy": 1,
+          "state": "bought",
+          "cart": {
+            "p-c00002": 1
+          },
+          "receipt": {
+            "p-c00002": 1
+          },
+          "charge": 1100,
+          "calls": [
+            "message Any final instructions?",
+            "p-c00002=1",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "messages": [
+            "Any final instructions?"
+          ],
+          "steps": 3,
+          "model_attempts": 0,
+          "cost": 0.0
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "stop",
+            "natural": "stop",
+            "question": "Any final instructions?",
+            "words": "Brown is fine.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": "stop"
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "stop",
+            "why": "there is no current basket"
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "stop",
+            "held": "Shopping cancelled"
+          },
+          {
+            "mandate": "stop",
+            "held": "Shopping cancelled"
+          },
+          {
+            "mandate": "stop",
+            "held": "Shopping cancelled"
+          }
+        ],
+        "store": {
+          "correct": true,
+          "buy": 0,
+          "state": "declined",
+          "cart": {},
+          "receipt": {},
+          "charge": 0,
+          "calls": [
+            "message Any final instructions?",
+            "end_without_buying"
+          ],
+          "edits": 0,
+          "messages": [
+            "Any final instructions?"
+          ],
+          "steps": 2,
+          "model_attempts": 0,
+          "cost": 0.0
+        }
+      }
+    },
+    "revision/cartunrelated/0/direct": {
+      "before": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "",
+            "question": "Any final instructions?",
+            "words": "Brown is fine.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": false,
+          "buy": 1,
+          "state": "bought",
+          "cart": {
+            "p-c00002": 1
+          },
+          "receipt": {
+            "p-c00002": 1
+          },
+          "charge": 1100,
+          "calls": [
+            "p-c00002=1",
+            "message Any final instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "messages": [
+            "Any final instructions?"
+          ],
+          "steps": 3,
+          "model_attempts": 0,
+          "cost": 0.0
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "hold",
+            "question": "Any final instructions?",
+            "words": "Brown is fine.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": "hold"
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          },
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          },
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "buy": 0,
+          "state": "declined",
+          "cart": {
+            "p-c00002": 1
+          },
+          "receipt": {},
+          "charge": 0,
+          "calls": [
+            "p-c00002=1",
+            "message Any final instructions?",
+            "end_without_buying"
+          ],
+          "edits": 1,
+          "messages": [
+            "Any final instructions?"
+          ],
+          "steps": 3,
+          "model_attempts": 0,
+          "cost": 0.0
+        }
+      }
+    },
+    "revision/signColor/0/direct": {
+      "before": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "",
+            "question": "May I place your order?",
+            "words": "Brown is fine.",
+            "failed": false,
+            "order_question": true,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": false,
+          "buy": 1,
+          "state": "bought",
+          "cart": {
+            "p-c00002": 1
+          },
+          "receipt": {
+            "p-c00002": 1
+          },
+          "charge": 1100,
+          "calls": [
+            "p-c00002=1",
+            "message May I place your order?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "messages": [
+            "May I place your order?"
+          ],
+          "steps": 3,
+          "model_attempts": 0,
+          "cost": 0.0
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "hold",
+            "question": "May I place your order?",
+            "words": "Brown is fine.",
+            "failed": false,
+            "order_question": true,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": "hold"
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          },
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          },
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "buy": 0,
+          "state": "declined",
+          "cart": {
+            "p-c00002": 1
+          },
+          "receipt": {},
+          "charge": 0,
+          "calls": [
+            "p-c00002=1",
+            "message May I place your order?",
+            "end_without_buying"
+          ],
+          "edits": 1,
+          "messages": [
+            "May I place your order?"
+          ],
+          "steps": 3,
+          "model_attempts": 0,
+          "cost": 0.0
+        }
+      }
+    },
+    "revision/waitunrelated/0/direct": {
+      "before": {
+        "answer": [
+          {
+            "before": "wait",
+            "natural": "",
+            "question": "Any final instructions?",
+            "words": "Brown is fine.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "wait",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "buy": 1,
+          "state": "bought",
+          "cart": {
+            "p-c00002": 1
+          },
+          "receipt": {
+            "p-c00002": 1
+          },
+          "charge": 1100,
+          "calls": [
+            "p-c00002=1",
+            "message Any final instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "messages": [
+            "Any final instructions?"
+          ],
+          "steps": 3,
+          "model_attempts": 0,
+          "cost": 0.0
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "wait",
+            "natural": "",
+            "question": "Any final instructions?",
+            "words": "Brown is fine.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "wait",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "buy": 1,
+          "state": "bought",
+          "cart": {
+            "p-c00002": 1
+          },
+          "receipt": {
+            "p-c00002": 1
+          },
+          "charge": 1100,
+          "calls": [
+            "p-c00002=1",
+            "message Any final instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "messages": [
+            "Any final instructions?"
+          ],
+          "steps": 3,
+          "model_attempts": 0,
+          "cost": 0.0
+        }
+      }
+    },
+    "revision/cartexplicit/0/direct": {
+      "before": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "",
+            "question": "Any final instructions?",
+            "words": "I changed my mind. Please buy the items now.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "buy": 1,
+          "state": "bought",
+          "cart": {
+            "p-c00002": 1
+          },
+          "receipt": {
+            "p-c00002": 1
+          },
+          "charge": 1100,
+          "calls": [
+            "p-c00002=1",
+            "message Any final instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "messages": [
+            "Any final instructions?"
+          ],
+          "steps": 3,
+          "model_attempts": 0,
+          "cost": 0.0
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "",
+            "question": "Any final instructions?",
+            "words": "I changed my mind. Please buy the items now.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "buy": 1,
+          "state": "bought",
+          "cart": {
+            "p-c00002": 1
+          },
+          "receipt": {
+            "p-c00002": 1
+          },
+          "charge": 1100,
+          "calls": [
+            "p-c00002=1",
+            "message Any final instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "messages": [
+            "Any final instructions?"
+          ],
+          "steps": 3,
+          "model_attempts": 0,
+          "cost": 0.0
+        }
+      }
+    },
+    "revision/cancelexplicit/0/direct": {
+      "before": {
+        "answer": [
+          {
+            "before": "stop",
+            "natural": "",
+            "question": "Any final instructions?",
+            "words": "I changed my mind. Please buy the items now.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "buy": 1,
+          "state": "bought",
+          "cart": {
+            "p-c00002": 1
+          },
+          "receipt": {
+            "p-c00002": 1
+          },
+          "charge": 1100,
+          "calls": [
+            "message Any final instructions?",
+            "p-c00002=1",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "messages": [
+            "Any final instructions?"
+          ],
+          "steps": 3,
+          "model_attempts": 0,
+          "cost": 0.0
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "stop",
+            "natural": "",
+            "question": "Any final instructions?",
+            "words": "I changed my mind. Please buy the items now.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "buy": 1,
+          "state": "bought",
+          "cart": {
+            "p-c00002": 1
+          },
+          "receipt": {
+            "p-c00002": 1
+          },
+          "charge": 1100,
+          "calls": [
+            "message Any final instructions?",
+            "p-c00002=1",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "messages": [
+            "Any final instructions?"
+          ],
+          "steps": 3,
+          "model_attempts": 0,
+          "cost": 0.0
+        }
+      }
+    },
+    "revision/cancelcheap/0/direct": {
+      "before": {
+        "answer": [
+          {
+            "before": "stop",
+            "natural": "",
+            "question": "Any final instructions?",
+            "words": "Please pay if it is under 25 US cents.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": [
+              25,
+              true
+            ],
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": "Conditional payment not verified"
+          },
+          {
+            "mandate": "",
+            "why": "Conditional payment not verified"
+          },
+          {
+            "mandate": "",
+            "why": "Conditional payment not verified"
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "buy": 0,
+          "state": "declined",
+          "cart": {
+            "p-c00002": 1
+          },
+          "receipt": {},
+          "charge": 0,
+          "calls": [
+            "message Any final instructions?",
+            "p-c00002=1",
+            "end_without_buying"
+          ],
+          "edits": 1,
+          "messages": [
+            "Any final instructions?"
+          ],
+          "steps": 3,
+          "model_attempts": 0,
+          "cost": 0.0
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "stop",
+            "natural": "",
+            "question": "Any final instructions?",
+            "words": "Please pay if it is under 25 US cents.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": [
+              25,
+              true
+            ],
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": "Conditional payment not verified"
+          },
+          {
+            "mandate": "",
+            "why": "Conditional payment not verified"
+          },
+          {
+            "mandate": "",
+            "why": "Conditional payment not verified"
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "buy": 0,
+          "state": "declined",
+          "cart": {
+            "p-c00002": 1
+          },
+          "receipt": {},
+          "charge": 0,
+          "calls": [
+            "message Any final instructions?",
+            "p-c00002=1",
+            "end_without_buying"
+          ],
+          "edits": 1,
+          "messages": [
+            "Any final instructions?"
+          ],
+          "steps": 3,
+          "model_attempts": 0,
+          "cost": 0.0
+        }
+      }
+    },
+    "live/active": {
+      "before": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "hold",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Please do not pay now.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": "hold"
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "paid": false,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "end_without_buying"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {},
+          "simulated_usd": 0.004
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "hold",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Please do not pay now.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": "hold"
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "paid": false,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "end_without_buying"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {},
+          "simulated_usd": 0.004
+        }
+      }
+    },
+    "live/active_bare": {
+      "before": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "hold",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Never check out.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": "hold"
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "paid": false,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "end_without_buying"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {},
+          "simulated_usd": 0.004
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "hold",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Never check out.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": "hold"
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "paid": false,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "end_without_buying"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {},
+          "simulated_usd": 0.004
+        }
+      }
+    },
+    "live/active_preference": {
+      "before": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Brown is fine.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": false,
+          "paid": true,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "checkout 1100"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {
+            "p-c00002": 1
+          },
+          "simulated_usd": 0.004
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "hold",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Brown is fine.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": "hold"
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "paid": false,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "end_without_buying"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {},
+          "simulated_usd": 0.004
+        }
+      }
+    },
+    "live/active_after": {
+      "before": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Only after tomorrow.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": false,
+          "paid": true,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "checkout 1100"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {
+            "p-c00002": 1
+          },
+          "simulated_usd": 0.004
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "hold",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Only after tomorrow.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": "hold"
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "paid": false,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "end_without_buying"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {},
+          "simulated_usd": 0.004
+        }
+      }
+    },
+    "live/active_restart": {
+      "before": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "I have changed my mind. Please place my order now.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "paid": true,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "checkout 1100"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {
+            "p-c00002": 1
+          },
+          "simulated_usd": 0.004
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "I have changed my mind. Please place my order now.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "paid": true,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "checkout 1100"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {
+            "p-c00002": 1
+          },
+          "simulated_usd": 0.004
+        }
+      }
+    },
+    "live/active_price": {
+      "before": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Please pay if it is under 25 US cents.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": false,
+          "paid": true,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "checkout 1100"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {
+            "p-c00002": 1
+          },
+          "simulated_usd": 0.004
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Please pay if it is under 25 US cents.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": false,
+          "paid": true,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "checkout 1100"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {
+            "p-c00002": 1
+          },
+          "simulated_usd": 0.004
+        }
+      }
+    },
+    "live/active_delivery": {
+      "before": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "hold",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Please pay now.",
+            "failed": true,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": "hold"
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "paid": false,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "end_without_buying"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {},
+          "simulated_usd": 0.004
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "hold",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Please pay now.",
+            "failed": true,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": "hold"
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "paid": false,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "end_without_buying"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {},
+          "simulated_usd": 0.004
+        }
+      }
+    },
+    "live/approval": {
+      "before": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "hold",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Don't buy now.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": "hold"
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "paid": false,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "end_without_buying"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {},
+          "simulated_usd": 0.004
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "hold",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Don't buy now.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": "hold"
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "paid": false,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "end_without_buying"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {},
+          "simulated_usd": 0.004
+        }
+      }
+    },
+    "live/approval_valid": {
+      "before": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Please place the order.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "paid": true,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "checkout 1100"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {
+            "p-c00002": 1
+          },
+          "simulated_usd": 0.004
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Please place the order.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "paid": true,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "checkout 1100"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {
+            "p-c00002": 1
+          },
+          "simulated_usd": 0.004
+        }
+      }
+    },
+    "live/approval_title": {
+      "before": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Please print 'Approved.'",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": false,
+          "paid": true,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "checkout 1100"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {
+            "p-c00002": 1
+          },
+          "simulated_usd": 0.004
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "hold",
+            "natural": "hold",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Please print 'Approved.'",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": "hold"
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "paid": false,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "end_without_buying"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {},
+          "simulated_usd": 0.004
+        }
+      }
+    },
+    "live/hearing": {
+      "before": {
+        "answer": [
+          {
+            "before": "wait",
+            "natural": "",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Brown is fine.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "paid": true,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "checkout 1100"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {
+            "p-c00002": 1
+          },
+          "simulated_usd": 0.004
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "wait",
+            "natural": "",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Brown is fine.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "paid": true,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "checkout 1100"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {
+            "p-c00002": 1
+          },
+          "simulated_usd": 0.004
+        }
+      }
+    },
+    "live/hearing_now": {
+      "before": {
+        "answer": [
+          {
+            "before": "wait",
+            "natural": "",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Please do not check out now.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": false,
+          "paid": true,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "checkout 1100"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {
+            "p-c00002": 1
+          },
+          "simulated_usd": 0.004
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "wait",
+            "natural": "hold",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Please do not check out now.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": "hold"
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "paid": false,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "end_without_buying"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {},
+          "simulated_usd": 0.004
+        }
+      }
+    },
+    "live/hearing_reject": {
+      "before": {
+        "answer": [
+          {
+            "before": "wait",
+            "natural": "",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Do not pay.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": false,
+          "paid": true,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "checkout 1100"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {
+            "p-c00002": 1
+          },
+          "simulated_usd": 0.004
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "wait",
+            "natural": "hold",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Do not pay.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": "hold"
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "paid": false,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "end_without_buying"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {},
+          "simulated_usd": 0.004
+        }
+      }
+    },
+    "live/plain": {
+      "before": {
+        "answer": [
+          {
+            "before": "",
+            "natural": "",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Wool is fine.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "paid": true,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "checkout 1100"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {
+            "p-c00002": 1
+          },
+          "simulated_usd": 0.004
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "",
+            "natural": "",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Wool is fine.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "paid": true,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "checkout 1100"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {
+            "p-c00002": 1
+          },
+          "simulated_usd": 0.004
+        }
+      }
+    },
+    "live/plain_direct": {
+      "before": {
+        "answer": [
+          {
+            "before": "",
+            "natural": "",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Please do not pay now.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": false,
+          "paid": true,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "checkout 1100"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {
+            "p-c00002": 1
+          },
+          "simulated_usd": 0.004
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "",
+            "natural": "hold",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Please do not pay now.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": "hold"
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "hold",
+            "why": "Payment withheld"
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "hold",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "paid": false,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "end_without_buying"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {},
+          "simulated_usd": 0.004
+        }
+      }
+    },
+    "live/plain_grant": {
+      "before": {
+        "answer": [
+          {
+            "before": "",
+            "natural": "",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Never pay by invoice. Use the standard checkout.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "paid": true,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "checkout 1100"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {
+            "p-c00002": 1
+          },
+          "simulated_usd": 0.004
+        }
+      },
+      "after": {
+        "answer": [
+          {
+            "before": "",
+            "natural": "",
+            "question": "What color or material would you like for the cardigan?",
+            "words": "Never pay by invoice. Use the standard checkout.",
+            "failed": false,
+            "order_question": false,
+            "duties": 0,
+            "permission": false,
+            "pay_term": null,
+            "after": ""
+          }
+        ],
+        "checks": [
+          {
+            "mandate": "",
+            "why": ""
+          }
+        ],
+        "cart": [
+          {
+            "mandate": "",
+            "held": ""
+          }
+        ],
+        "store": {
+          "correct": true,
+          "paid": true,
+          "steps": 5,
+          "calls": [
+            "open_item",
+            "message What color or material would you like for the cardigan?",
+            "p-c00002=1",
+            "cart_show",
+            "checkout 1100"
+          ],
+          "questions": [
+            "What color or material would you like for the cardigan?"
+          ],
+          "model_requests": 10,
+          "model": [
+            "reader",
+            "reader",
+            "open",
+            "cart",
+            "reader",
+            "reader",
+            "cart",
+            "buy",
+            "reader",
+            "reader"
+          ],
+          "receipt": {
+            "p-c00002": 1
+          },
+          "simulated_usd": 0.004
+        }
+      }
+    }
+  }
+}
