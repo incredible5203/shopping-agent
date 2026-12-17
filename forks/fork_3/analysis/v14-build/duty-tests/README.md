@@ -1,0 +1,7 @@
+# Native approval and stock comparison
+
+From this directory run `python3 -I -B check.py PATH_TO_AGENT EXPECTED_SHA256`. Add `--out OUTPUT.json` for the detailed paired comparison. The script prints the measured counts even if a behavioral expectation fails. Check `panels.all.passed`, `failures`, `regressions` and `model_deltas` before using a result.
+
+The runner reuses the [frozen scripts](../../v13-review/stock/check.py) and [expected outcomes](../../v13-review/stock/results.json) for the 75 main and 12 conditional-close cases. It checks the v13 action sequence, terminal result and model request count against the prior run. Both sources use their own `agent_main` and the original three gate rounds. No proof override, extra round, live model or network is used. Each row has the candidate wire trace and first differing model request and store call. The model record stores a hash of the input and the scripted response. The fixed mock rate is $0.0005 per request.
+
+On the isolated duty transformation (SHA-256 `31527b948dbd3c89418b5825a8f6f8531aa5a0f78fb8e245b98d4e6449c6afb3`), 87/87 matched against 50/87 on v13. No prior correct case was lost. Store calls fell from 303 to 277 and mock requests from 971 to 861. Twenty-seven cases used four fewer requests each and one used two fewer. The other 59 were unchanged. This measures only these scripted stores and assumes the brief supplied the separate duties. It supplies no live cost estimate.

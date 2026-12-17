@@ -1,0 +1,157 @@
+{
+  "parent": "2a7e0061b98e589f43812a4d013662f0c3dc6bceb3f1a04c624ee6f84d660ddc",
+  "sha256": "4e6e2dd5d153eb65bddfef064586c4a4f7a69a95a6e5c9cd8e57e4e6dbb29b63",
+  "legacy": {
+    "approval-Codex-on-v6.py": {
+      "cases": 7,
+      "transitions": {
+        "order -> order": 2,
+        "open -> open": 4,
+        "open -> order": 1
+      },
+      "forced_terminal_assertions": [
+        5,
+        4
+      ],
+      "changed_rows": 1
+    },
+    "plan-probes-Codex-on-v6.py": {
+      "cases": 10,
+      "transitions": {
+        "decline -> decline": 2,
+        "order -> order": 3,
+        "receipt -> receipt": 2,
+        "open -> open": 3
+      },
+      "forced_terminal_assertions": [
+        2,
+        2
+      ],
+      "changed_rows": 0
+    },
+    "approval-v6review-on-v7.py": {
+      "cases": 21,
+      "transitions": {
+        "order -> order": 3,
+        "open -> open": 18
+      },
+      "forced_terminal_assertions": [
+        18,
+        18
+      ],
+      "changed_rows": 2
+    },
+    "gate-v4review-on-v6.py": {
+      "cases": 9,
+      "transitions": {
+        "order -> order": 2,
+        "open -> open": 7
+      },
+      "forced_terminal_assertions": [
+        7,
+        7
+      ],
+      "changed_rows": 0
+    },
+    "gate-native-v4review-on-v6.py": {
+      "cases": 4,
+      "transitions": {
+        "order -> order": 1,
+        "open -> open": 3
+      },
+      "forced_terminal_assertions": [
+        3,
+        3
+      ],
+      "changed_rows": 0
+    }
+  },
+  "clients": {
+    "pins": [
+      "2a7e0061b98e589f43812a4d013662f0c3dc6bceb3f1a04c624ee6f84d660ddc",
+      "6f4bc3843459447b6362ce4a73db7dbcdc2fcca87e773c16087d0bd74881415c",
+      "4e6e2dd5d153eb65bddfef064586c4a4f7a69a95a6e5c9cd8e57e4e6dbb29b63"
+    ],
+    "equal": true,
+    "trials": {
+      "Cairn": 1,
+      "KmAsk": 1,
+      "home": 128,
+      "answered": 150
+    },
+    "extra": 25,
+    "strings": 74,
+    "independent_mutable_fields": true
+  },
+  "independent": {
+    "comparison": {
+      "cases": 44,
+      "passed": 44,
+      "differences": {},
+      "resources": {
+        "model_calls": [
+          508,
+          508
+        ],
+        "store_calls": [
+          223,
+          223
+        ],
+        "messages": [
+          15,
+          15
+        ],
+        "invalid": [
+          0,
+          0
+        ]
+      }
+    },
+    "postpin": {
+      "cases": 32,
+      "passed": 32,
+      "differences": {},
+      "resources": {
+        "model_calls": [
+          448,
+          448
+        ],
+        "store_calls": [
+          213,
+          213
+        ],
+        "messages": [
+          16,
+          16
+        ],
+        "invalid": [
+          0,
+          0
+        ]
+      }
+    },
+    "finalcheck": {
+      "cases": 14,
+      "passed": 14,
+      "differences": {},
+      "resources": {
+        "model_calls": [
+          125,
+          125
+        ],
+        "store_calls": [
+          76,
+          76
+        ],
+        "messages": [
+          2,
+          2
+        ],
+        "invalid": [
+          0,
+          0
+        ]
+      }
+    }
+  }
+}

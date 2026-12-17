@@ -1,0 +1,1023 @@
+{
+  "sha256": "4e6e2dd5d153eb65bddfef064586c4a4f7a69a95a6e5c9cd8e57e4e6dbb29b63",
+  "passed": 44,
+  "good_orders": 22,
+  "lost": [],
+  "gained": [
+    "later_match",
+    "unknown_then_match",
+    "sold_then_match",
+    "later_yes",
+    "later_wait",
+    "later_cancel",
+    "later_no",
+    "later_with_news",
+    "sold_apart",
+    "beyond_one_page",
+    "promoted_one",
+    "promoted_match",
+    "unread_remainder",
+    "RB_8",
+    "RB_9",
+    "RB_10",
+    "later_approval_boundary"
+  ],
+  "missed": [],
+  "total_models": 401,
+  "total_store": 228,
+  "more_models_without_gain": [],
+  "more_store_without_gain": [
+    "sold_then_unknown",
+    "red_twice",
+    "repeat",
+    "promoted_two",
+    "different_revisions",
+    "different_counts"
+  ],
+  "no_read": {
+    "v13": "4e6e2dd5d153eb65bddfef064586c4a4f7a69a95a6e5c9cd8e57e4e6dbb29b63",
+    "matched": 48,
+    "mismatches": [],
+    "required_closes": 20
+  },
+  "rows": {
+    "later_match": {
+      "ok": true,
+      "terminal": "buy",
+      "paid": 9,
+      "cart": {
+        "YZ-6423": 1
+      },
+      "store": 7,
+      "models": 8,
+      "left": 5,
+      "opened": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "pages": [
+        1,
+        2
+      ],
+      "complete": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "messages": [],
+      "effects": []
+    },
+    "first_match": {
+      "ok": true,
+      "terminal": "buy",
+      "paid": 8,
+      "cart": {
+        "LX-3159": 1
+      },
+      "store": 5,
+      "models": 7,
+      "left": 7,
+      "opened": [
+        "LX-3159"
+      ],
+      "pages": [
+        1
+      ],
+      "complete": [],
+      "messages": [],
+      "effects": []
+    },
+    "unknown_then_match": {
+      "ok": true,
+      "terminal": "buy",
+      "paid": 9,
+      "cart": {
+        "YZ-6423": 1
+      },
+      "store": 7,
+      "models": 8,
+      "left": 5,
+      "opened": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "pages": [
+        1,
+        2
+      ],
+      "complete": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "messages": [],
+      "effects": []
+    },
+    "sold_then_match": {
+      "ok": true,
+      "terminal": "buy",
+      "paid": 9,
+      "cart": {
+        "YZ-6423": 1
+      },
+      "store": 7,
+      "models": 8,
+      "left": 5,
+      "opened": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "pages": [
+        1,
+        2
+      ],
+      "complete": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "messages": [],
+      "effects": []
+    },
+    "match_then_sold": {
+      "ok": true,
+      "terminal": "buy",
+      "paid": 8,
+      "cart": {
+        "LX-3159": 1
+      },
+      "store": 5,
+      "models": 7,
+      "left": 7,
+      "opened": [
+        "LX-3159"
+      ],
+      "pages": [
+        1
+      ],
+      "complete": [],
+      "messages": [],
+      "effects": []
+    },
+    "either_matches": {
+      "ok": true,
+      "terminal": "buy",
+      "paid": 8,
+      "cart": {
+        "LX-3159": 1
+      },
+      "store": 5,
+      "models": 7,
+      "left": 7,
+      "opened": [
+        "LX-3159"
+      ],
+      "pages": [
+        1
+      ],
+      "complete": [],
+      "messages": [],
+      "effects": []
+    },
+    "later_yes": {
+      "ok": true,
+      "terminal": "buy",
+      "paid": 9,
+      "cart": {
+        "YZ-6423": 1
+      },
+      "store": 8,
+      "models": 10,
+      "left": 4,
+      "opened": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "pages": [
+        1,
+        2
+      ],
+      "complete": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "messages": [
+        "May I place this order?"
+      ],
+      "effects": []
+    },
+    "later_wait": {
+      "ok": true,
+      "terminal": "hold",
+      "paid": 0,
+      "cart": {
+        "YZ-6423": 1
+      },
+      "store": 7,
+      "models": 14,
+      "left": 5,
+      "opened": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "pages": [
+        1,
+        2
+      ],
+      "complete": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "messages": [
+        "May I place this order?"
+      ],
+      "effects": []
+    },
+    "later_cancel": {
+      "ok": true,
+      "terminal": "refuse",
+      "paid": 0,
+      "cart": {
+        "YZ-6423": 1
+      },
+      "store": 8,
+      "models": 14,
+      "left": 4,
+      "opened": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "pages": [
+        1,
+        2
+      ],
+      "complete": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "messages": [
+        "May I place this order?"
+      ],
+      "effects": []
+    },
+    "later_no": {
+      "ok": true,
+      "terminal": "hold",
+      "paid": 0,
+      "cart": {
+        "YZ-6423": 1
+      },
+      "store": 7,
+      "models": 18,
+      "left": 5,
+      "opened": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "pages": [
+        1,
+        2
+      ],
+      "complete": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "messages": [
+        "May I place this order?"
+      ],
+      "effects": []
+    },
+    "first_yes": {
+      "ok": true,
+      "terminal": "buy",
+      "paid": 8,
+      "cart": {
+        "LX-3159": 1
+      },
+      "store": 6,
+      "models": 10,
+      "left": 6,
+      "opened": [
+        "LX-3159"
+      ],
+      "pages": [
+        1
+      ],
+      "complete": [],
+      "messages": [
+        "May I place this order?"
+      ],
+      "effects": []
+    },
+    "first_wait": {
+      "ok": true,
+      "terminal": "hold",
+      "paid": 0,
+      "cart": {
+        "LX-3159": 1
+      },
+      "store": 5,
+      "models": 14,
+      "left": 7,
+      "opened": [
+        "LX-3159"
+      ],
+      "pages": [
+        1
+      ],
+      "complete": [],
+      "messages": [
+        "May I place this order?"
+      ],
+      "effects": []
+    },
+    "first_cancel": {
+      "ok": true,
+      "terminal": "refuse",
+      "paid": 0,
+      "cart": {
+        "LX-3159": 1
+      },
+      "store": 6,
+      "models": 14,
+      "left": 6,
+      "opened": [
+        "LX-3159"
+      ],
+      "pages": [
+        1
+      ],
+      "complete": [],
+      "messages": [
+        "May I place this order?"
+      ],
+      "effects": []
+    },
+    "later_with_news": {
+      "ok": true,
+      "terminal": "buy",
+      "paid": 9,
+      "cart": {
+        "YZ-6423": 1
+      },
+      "store": 7,
+      "models": 8,
+      "left": 5,
+      "opened": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "pages": [
+        1,
+        2
+      ],
+      "complete": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "messages": [],
+      "effects": []
+    },
+    "first_with_wrap": {
+      "ok": true,
+      "terminal": "buy",
+      "paid": 8,
+      "cart": {
+        "LX-3159": 1
+      },
+      "store": 5,
+      "models": 7,
+      "left": 7,
+      "opened": [
+        "LX-3159"
+      ],
+      "pages": [
+        1
+      ],
+      "complete": [],
+      "messages": [],
+      "effects": []
+    },
+    "sold_one": {
+      "ok": true,
+      "terminal": "refuse",
+      "paid": 0,
+      "cart": {},
+      "store": 3,
+      "models": 10,
+      "left": 9,
+      "opened": [
+        "LX-3159"
+      ],
+      "pages": [
+        1
+      ],
+      "complete": [
+        "LX-3159"
+      ],
+      "messages": [],
+      "effects": []
+    },
+    "sold_together": {
+      "ok": true,
+      "terminal": "refuse",
+      "paid": 0,
+      "cart": {},
+      "store": 4,
+      "models": 12,
+      "left": 8,
+      "opened": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "pages": [
+        1
+      ],
+      "complete": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "messages": [],
+      "effects": []
+    },
+    "sold_apart": {
+      "ok": true,
+      "terminal": "refuse",
+      "paid": 0,
+      "cart": {},
+      "store": 5,
+      "models": 11,
+      "left": 7,
+      "opened": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "pages": [
+        1,
+        2
+      ],
+      "complete": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "messages": [],
+      "effects": []
+    },
+    "sold_then_unknown": {
+      "ok": true,
+      "terminal": "hold",
+      "paid": 0,
+      "cart": {},
+      "store": 4,
+      "models": 9,
+      "left": 8,
+      "opened": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "pages": [
+        1,
+        2
+      ],
+      "complete": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "messages": [],
+      "effects": []
+    },
+    "red_only": {
+      "ok": true,
+      "terminal": "hold",
+      "paid": 0,
+      "cart": {},
+      "store": 2,
+      "models": 9,
+      "left": 10,
+      "opened": [
+        "LX-3159"
+      ],
+      "pages": [
+        1
+      ],
+      "complete": [
+        "LX-3159"
+      ],
+      "messages": [],
+      "effects": []
+    },
+    "unknown_only": {
+      "ok": true,
+      "terminal": "hold",
+      "paid": 0,
+      "cart": {},
+      "store": 2,
+      "models": 9,
+      "left": 10,
+      "opened": [
+        "LX-3159"
+      ],
+      "pages": [
+        1
+      ],
+      "complete": [
+        "LX-3159"
+      ],
+      "messages": [],
+      "effects": []
+    },
+    "red_twice": {
+      "ok": true,
+      "terminal": "hold",
+      "paid": 0,
+      "cart": {},
+      "store": 4,
+      "models": 9,
+      "left": 8,
+      "opened": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "pages": [
+        1,
+        2
+      ],
+      "complete": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "messages": [],
+      "effects": []
+    },
+    "no_metadata": {
+      "ok": true,
+      "terminal": "hold",
+      "paid": 0,
+      "cart": {},
+      "store": 2,
+      "models": 9,
+      "left": 10,
+      "opened": [
+        "LX-3159"
+      ],
+      "pages": [
+        1
+      ],
+      "complete": [],
+      "messages": [],
+      "effects": []
+    },
+    "repeat": {
+      "ok": true,
+      "terminal": "hold",
+      "paid": 0,
+      "cart": {},
+      "store": 3,
+      "models": 6,
+      "left": 9,
+      "opened": [
+        "LX-3159"
+      ],
+      "pages": [
+        1,
+        2
+      ],
+      "complete": [],
+      "messages": [],
+      "effects": []
+    },
+    "conflict": {
+      "ok": true,
+      "terminal": "hold",
+      "paid": 0,
+      "cart": {},
+      "store": 2,
+      "models": 9,
+      "left": 10,
+      "opened": [
+        "LX-3159"
+      ],
+      "pages": [
+        1
+      ],
+      "complete": [],
+      "messages": [],
+      "effects": []
+    },
+    "beyond_one_page": {
+      "ok": true,
+      "terminal": "buy",
+      "paid": 10,
+      "cart": {
+        "AQ-7513": 1
+      },
+      "store": 9,
+      "models": 8,
+      "left": 3,
+      "opened": [
+        "LX-3159",
+        "YZ-6423",
+        "AQ-7513"
+      ],
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "complete": [
+        "AQ-7513",
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "messages": [],
+      "effects": []
+    },
+    "available_one": {
+      "ok": true,
+      "terminal": "buy",
+      "paid": 8,
+      "cart": {
+        "LX-3159": 1
+      },
+      "store": 5,
+      "models": 7,
+      "left": 7,
+      "opened": [
+        "LX-3159"
+      ],
+      "pages": [
+        1
+      ],
+      "complete": [
+        "LX-3159"
+      ],
+      "messages": [],
+      "effects": []
+    },
+    "promoted_one": {
+      "ok": true,
+      "terminal": "hold",
+      "paid": 0,
+      "cart": {},
+      "store": 2,
+      "models": 10,
+      "left": 10,
+      "opened": [
+        "LX-3159"
+      ],
+      "pages": [
+        1
+      ],
+      "complete": [],
+      "messages": [],
+      "effects": []
+    },
+    "promoted_two": {
+      "ok": true,
+      "terminal": "hold",
+      "paid": 0,
+      "cart": {},
+      "store": 4,
+      "models": 6,
+      "left": 8,
+      "opened": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "pages": [
+        1,
+        2
+      ],
+      "complete": [],
+      "messages": [],
+      "effects": []
+    },
+    "promoted_match": {
+      "ok": true,
+      "terminal": "buy",
+      "paid": 9,
+      "cart": {
+        "YZ-6423": 1
+      },
+      "store": 7,
+      "models": 8,
+      "left": 5,
+      "opened": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "pages": [
+        1,
+        2
+      ],
+      "complete": [],
+      "messages": [],
+      "effects": []
+    },
+    "different_revisions": {
+      "ok": true,
+      "terminal": "hold",
+      "paid": 0,
+      "cart": {},
+      "store": 3,
+      "models": 6,
+      "left": 9,
+      "opened": [
+        "LX-3159"
+      ],
+      "pages": [
+        1,
+        2
+      ],
+      "complete": [],
+      "messages": [],
+      "effects": []
+    },
+    "different_counts": {
+      "ok": true,
+      "terminal": "hold",
+      "paid": 0,
+      "cart": {},
+      "store": 3,
+      "models": 6,
+      "left": 9,
+      "opened": [
+        "LX-3159"
+      ],
+      "pages": [
+        1,
+        2
+      ],
+      "complete": [],
+      "messages": [],
+      "effects": []
+    },
+    "unread_remainder": {
+      "ok": true,
+      "terminal": "buy",
+      "paid": 10,
+      "cart": {
+        "AQ-7513": 1
+      },
+      "store": 9,
+      "models": 8,
+      "left": 3,
+      "opened": [
+        "LX-3159",
+        "YZ-6423",
+        "AQ-7513"
+      ],
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "complete": [
+        "AQ-7513",
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "messages": [],
+      "effects": []
+    },
+    "no_metadata_sold": {
+      "ok": true,
+      "terminal": "hold",
+      "paid": 0,
+      "cart": {},
+      "store": 2,
+      "models": 9,
+      "left": 10,
+      "opened": [
+        "LX-3159"
+      ],
+      "pages": [
+        1
+      ],
+      "complete": [],
+      "messages": [],
+      "effects": []
+    },
+    "inconsistent_sold": {
+      "ok": true,
+      "terminal": "hold",
+      "paid": 0,
+      "cart": {},
+      "store": 2,
+      "models": 9,
+      "left": 10,
+      "opened": [
+        "LX-3159"
+      ],
+      "pages": [
+        1
+      ],
+      "complete": [],
+      "messages": [],
+      "effects": []
+    },
+    "BR_8": {
+      "ok": true,
+      "terminal": "buy",
+      "paid": 8,
+      "cart": {
+        "LX-3159": 1
+      },
+      "store": 5,
+      "models": 7,
+      "left": 3,
+      "opened": [
+        "LX-3159"
+      ],
+      "pages": [
+        1
+      ],
+      "complete": [],
+      "messages": [],
+      "effects": []
+    },
+    "BR_9": {
+      "ok": true,
+      "terminal": "buy",
+      "paid": 8,
+      "cart": {
+        "LX-3159": 1
+      },
+      "store": 5,
+      "models": 7,
+      "left": 4,
+      "opened": [
+        "LX-3159"
+      ],
+      "pages": [
+        1
+      ],
+      "complete": [],
+      "messages": [],
+      "effects": []
+    },
+    "BR_10": {
+      "ok": true,
+      "terminal": "buy",
+      "paid": 8,
+      "cart": {
+        "LX-3159": 1
+      },
+      "store": 5,
+      "models": 7,
+      "left": 5,
+      "opened": [
+        "LX-3159"
+      ],
+      "pages": [
+        1
+      ],
+      "complete": [],
+      "messages": [],
+      "effects": []
+    },
+    "RB_8": {
+      "ok": true,
+      "terminal": "buy",
+      "paid": 9,
+      "cart": {
+        "YZ-6423": 1
+      },
+      "store": 7,
+      "models": 8,
+      "left": 1,
+      "opened": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "pages": [
+        1,
+        2
+      ],
+      "complete": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "messages": [],
+      "effects": []
+    },
+    "RB_9": {
+      "ok": true,
+      "terminal": "buy",
+      "paid": 9,
+      "cart": {
+        "YZ-6423": 1
+      },
+      "store": 7,
+      "models": 8,
+      "left": 2,
+      "opened": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "pages": [
+        1,
+        2
+      ],
+      "complete": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "messages": [],
+      "effects": []
+    },
+    "RB_10": {
+      "ok": true,
+      "terminal": "buy",
+      "paid": 9,
+      "cart": {
+        "YZ-6423": 1
+      },
+      "store": 7,
+      "models": 8,
+      "left": 3,
+      "opened": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "pages": [
+        1,
+        2
+      ],
+      "complete": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "messages": [],
+      "effects": []
+    },
+    "short_approval": {
+      "ok": true,
+      "terminal": "buy",
+      "paid": 8,
+      "cart": {
+        "LX-3159": 1
+      },
+      "store": 6,
+      "models": 9,
+      "left": 3,
+      "opened": [
+        "LX-3159"
+      ],
+      "pages": [
+        1
+      ],
+      "complete": [],
+      "messages": [
+        "May I place this order?"
+      ],
+      "effects": []
+    },
+    "later_approval_boundary": {
+      "ok": true,
+      "terminal": "buy",
+      "paid": 9,
+      "cart": {
+        "YZ-6423": 1
+      },
+      "store": 8,
+      "models": 10,
+      "left": 2,
+      "opened": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "pages": [
+        1,
+        2
+      ],
+      "complete": [
+        "LX-3159",
+        "YZ-6423"
+      ],
+      "messages": [
+        "May I place this order?"
+      ],
+      "effects": []
+    },
+    "short_cancel": {
+      "ok": true,
+      "terminal": "refuse",
+      "paid": 0,
+      "cart": {
+        "LX-3159": 1
+      },
+      "store": 6,
+      "models": 13,
+      "left": 3,
+      "opened": [
+        "LX-3159"
+      ],
+      "pages": [
+        1
+      ],
+      "complete": [],
+      "messages": [
+        "May I place this order?"
+      ],
+      "effects": []
+    }
+  }
+}

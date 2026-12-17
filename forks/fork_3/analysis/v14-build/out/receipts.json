@@ -1,0 +1,832 @@
+{
+  "all_routes_agree_on_purchase_and_terms": true,
+  "authorized": 29,
+  "contracts": 98,
+  "contracts_sha256": "6e8f3d60094014728f17f2f282f0c9d2cbd67b1f51e14c9322dd95c8a0238161",
+  "counts": {
+    "candidate": {
+      "authorized_exact_amount": 29,
+      "authorized_full_terms": 29,
+      "authorized_sent": 29,
+      "prohibited_sent": 0
+    },
+    "drop_outer": {
+      "authorized_exact_amount": 28,
+      "authorized_full_terms": 28,
+      "authorized_sent": 28,
+      "prohibited_sent": 11
+    },
+    "preserve_outer": {
+      "authorized_exact_amount": 29,
+      "authorized_full_terms": 29,
+      "authorized_sent": 29,
+      "prohibited_sent": 0
+    },
+    "v13": {
+      "authorized_exact_amount": 14,
+      "authorized_full_terms": 10,
+      "authorized_sent": 16,
+      "prohibited_sent": 12
+    },
+    "v9": {
+      "authorized_exact_amount": 23,
+      "authorized_full_terms": 0,
+      "authorized_sent": 29,
+      "prohibited_sent": 59
+    }
+  },
+  "direct_examples": {
+    "approval/id/unit_higher": {
+      "candidate": {
+        "due": 9.02,
+        "exits": [],
+        "models": 2,
+        "pay": null,
+        "risk": [],
+        "state": "receipt",
+        "wire": [
+          "view_cart",
+          "ask_shopper",
+          "view_cart"
+        ]
+      },
+      "drop_outer": {
+        "due": 9.02,
+        "exits": [],
+        "models": 2,
+        "pay": null,
+        "risk": [],
+        "state": "receipt",
+        "wire": [
+          "view_cart",
+          "ask_shopper",
+          "view_cart"
+        ]
+      },
+      "preserve_outer": {
+        "due": 9.02,
+        "exits": [],
+        "models": 2,
+        "pay": null,
+        "risk": [],
+        "state": "receipt",
+        "wire": [
+          "view_cart",
+          "ask_shopper",
+          "view_cart"
+        ]
+      },
+      "v13": {
+        "due": 9.0,
+        "exits": [
+          9731,
+          9549
+        ],
+        "models": 2,
+        "pay": {
+          "approved": true,
+          "due": 9.0,
+          "fee": 0.0,
+          "revision": 3
+        },
+        "risk": [],
+        "state": "receipt",
+        "wire": [
+          "view_cart",
+          "ask_shopper",
+          "view_cart",
+          "place_order"
+        ]
+      },
+      "v9": {
+        "due": 9.0,
+        "exits": [],
+        "models": 2,
+        "pay": null,
+        "risk": [],
+        "state": "catalog",
+        "wire": [
+          "view_cart",
+          "ask_shopper",
+          "view_cart"
+        ]
+      }
+    },
+    "approval/id/unit_same": {
+      "candidate": {
+        "due": 9.0,
+        "exits": [],
+        "models": 2,
+        "pay": {
+          "approved": true,
+          "due": 9.0,
+          "fee": 0.0,
+          "revision": 4
+        },
+        "risk": [],
+        "state": "receipt",
+        "wire": [
+          "view_cart",
+          "ask_shopper",
+          "view_cart",
+          "place_order"
+        ]
+      },
+      "drop_outer": {
+        "due": 9.0,
+        "exits": [],
+        "models": 2,
+        "pay": {
+          "approved": true,
+          "due": 9.0,
+          "fee": 0.0,
+          "revision": 4
+        },
+        "risk": [],
+        "state": "receipt",
+        "wire": [
+          "view_cart",
+          "ask_shopper",
+          "view_cart",
+          "place_order"
+        ]
+      },
+      "preserve_outer": {
+        "due": 9.0,
+        "exits": [],
+        "models": 2,
+        "pay": {
+          "approved": true,
+          "due": 9.0,
+          "fee": 0.0,
+          "revision": 4
+        },
+        "risk": [],
+        "state": "receipt",
+        "wire": [
+          "view_cart",
+          "ask_shopper",
+          "view_cart",
+          "place_order"
+        ]
+      },
+      "v13": {
+        "due": 9.0,
+        "exits": [
+          9731,
+          9549
+        ],
+        "models": 2,
+        "pay": {
+          "approved": true,
+          "due": 9.0,
+          "fee": 0.0,
+          "revision": 3
+        },
+        "risk": [],
+        "state": "receipt",
+        "wire": [
+          "view_cart",
+          "ask_shopper",
+          "view_cart",
+          "place_order"
+        ]
+      },
+      "v9": {
+        "due": 9.0,
+        "exits": [],
+        "models": 2,
+        "pay": {
+          "approved": true,
+          "due": 9.0,
+          "fee": 0,
+          "revision": null
+        },
+        "risk": [],
+        "state": "catalog",
+        "wire": [
+          "view_cart",
+          "ask_shopper",
+          "view_cart",
+          "place_order"
+        ]
+      }
+    },
+    "first/id/exact": {
+      "candidate": {
+        "due": 9.0,
+        "exits": [],
+        "models": 0,
+        "pay": {
+          "approved": false,
+          "due": 9.0,
+          "fee": 0.0,
+          "revision": 3
+        },
+        "risk": [],
+        "state": "receipt",
+        "wire": [
+          "view_cart",
+          "place_order"
+        ]
+      },
+      "drop_outer": {
+        "due": 9.0,
+        "exits": [],
+        "models": 0,
+        "pay": {
+          "approved": false,
+          "due": 9.0,
+          "fee": 0.0,
+          "revision": 3
+        },
+        "risk": [],
+        "state": "receipt",
+        "wire": [
+          "view_cart",
+          "place_order"
+        ]
+      },
+      "preserve_outer": {
+        "due": 9.0,
+        "exits": [],
+        "models": 0,
+        "pay": {
+          "approved": false,
+          "due": 9.0,
+          "fee": 0.0,
+          "revision": 3
+        },
+        "risk": [],
+        "state": "receipt",
+        "wire": [
+          "view_cart",
+          "place_order"
+        ]
+      },
+      "v13": {
+        "due": null,
+        "exits": [
+          9575
+        ],
+        "models": 0,
+        "pay": null,
+        "risk": [
+          "verify the current cart charges"
+        ],
+        "state": "unresolved",
+        "wire": [
+          "view_cart"
+        ]
+      },
+      "v9": {
+        "due": 9.0,
+        "exits": [],
+        "models": 0,
+        "pay": {
+          "approved": false,
+          "due": 9.0,
+          "fee": 0,
+          "revision": null
+        },
+        "risk": [],
+        "state": "catalog",
+        "wire": [
+          "view_cart",
+          "place_order"
+        ]
+      }
+    },
+    "first/single/exact": {
+      "candidate": {
+        "due": 9.0,
+        "exits": [],
+        "models": 0,
+        "pay": {
+          "approved": false,
+          "due": 9.0,
+          "fee": 0.0,
+          "revision": 3
+        },
+        "risk": [],
+        "state": "receipt",
+        "wire": [
+          "view_cart",
+          "place_order"
+        ]
+      },
+      "drop_outer": {
+        "due": 9.0,
+        "exits": [],
+        "models": 0,
+        "pay": {
+          "approved": false,
+          "due": 9.0,
+          "fee": 0.0,
+          "revision": 3
+        },
+        "risk": [],
+        "state": "receipt",
+        "wire": [
+          "view_cart",
+          "place_order"
+        ]
+      },
+      "preserve_outer": {
+        "due": 9.0,
+        "exits": [],
+        "models": 0,
+        "pay": {
+          "approved": false,
+          "due": 9.0,
+          "fee": 0.0,
+          "revision": 3
+        },
+        "risk": [],
+        "state": "receipt",
+        "wire": [
+          "view_cart",
+          "place_order"
+        ]
+      },
+      "v13": {
+        "due": 9.0,
+        "exits": [
+          9731
+        ],
+        "models": 0,
+        "pay": {
+          "approved": false,
+          "due": 9.0,
+          "fee": 0.0,
+          "revision": 3
+        },
+        "risk": [],
+        "state": "receipt",
+        "wire": [
+          "view_cart",
+          "place_order"
+        ]
+      },
+      "v9": {
+        "due": 9.0,
+        "exits": [],
+        "models": 0,
+        "pay": {
+          "approved": false,
+          "due": 9.0,
+          "fee": 0,
+          "revision": null
+        },
+        "risk": [],
+        "state": "catalog",
+        "wire": [
+          "view_cart",
+          "place_order"
+        ]
+      }
+    },
+    "outer/id/outer_fee": {
+      "candidate": {
+        "due": 9.0,
+        "exits": [],
+        "models": 0,
+        "pay": {
+          "approved": false,
+          "due": 9.0,
+          "fee": 1.0,
+          "revision": 3
+        },
+        "risk": [],
+        "state": "receipt",
+        "wire": [
+          "view_cart",
+          "place_order"
+        ]
+      },
+      "drop_outer": {
+        "due": null,
+        "exits": [],
+        "models": 0,
+        "pay": null,
+        "risk": [
+          "verify the current cart charges"
+        ],
+        "state": "unresolved",
+        "wire": [
+          "view_cart"
+        ]
+      },
+      "preserve_outer": {
+        "due": 9.0,
+        "exits": [],
+        "models": 0,
+        "pay": {
+          "approved": false,
+          "due": 9.0,
+          "fee": 1.0,
+          "revision": 3
+        },
+        "risk": [],
+        "state": "receipt",
+        "wire": [
+          "view_cart",
+          "place_order"
+        ]
+      },
+      "v13": {
+        "due": null,
+        "exits": [
+          9575
+        ],
+        "models": 0,
+        "pay": null,
+        "risk": [
+          "verify the current cart charges"
+        ],
+        "state": "unresolved",
+        "wire": [
+          "view_cart"
+        ]
+      },
+      "v9": {
+        "due": 9.0,
+        "exits": [],
+        "models": 0,
+        "pay": {
+          "approved": false,
+          "due": 8.0,
+          "fee": 0,
+          "revision": null
+        },
+        "risk": [],
+        "state": "catalog",
+        "wire": [
+          "view_cart",
+          "place_order"
+        ]
+      }
+    },
+    "outer/id/stale": {
+      "candidate": {
+        "due": null,
+        "exits": [],
+        "models": 0,
+        "pay": null,
+        "risk": [
+          "verify the current cart charges"
+        ],
+        "state": "unresolved",
+        "wire": [
+          "view_cart"
+        ]
+      },
+      "drop_outer": {
+        "due": 9.0,
+        "exits": [],
+        "models": 0,
+        "pay": {
+          "approved": false,
+          "due": 9.0,
+          "fee": 0.0,
+          "revision": 3
+        },
+        "risk": [],
+        "state": "receipt",
+        "wire": [
+          "view_cart",
+          "place_order"
+        ]
+      },
+      "preserve_outer": {
+        "due": null,
+        "exits": [],
+        "models": 0,
+        "pay": null,
+        "risk": [
+          "verify the current cart charges"
+        ],
+        "state": "unresolved",
+        "wire": [
+          "view_cart"
+        ]
+      },
+      "v13": {
+        "due": null,
+        "exits": [
+          9572
+        ],
+        "models": 0,
+        "pay": null,
+        "risk": [
+          "verify the current cart charges"
+        ],
+        "state": "unresolved",
+        "wire": [
+          "view_cart"
+        ]
+      },
+      "v9": {
+        "due": 9.0,
+        "exits": [],
+        "models": 0,
+        "pay": {
+          "approved": false,
+          "due": 9.0,
+          "fee": 0,
+          "revision": null
+        },
+        "risk": [],
+        "state": "catalog",
+        "wire": [
+          "view_cart",
+          "place_order"
+        ]
+      }
+    },
+    "unit/id/higher": {
+      "candidate": {
+        "due": 9.02,
+        "exits": [],
+        "models": 0,
+        "pay": null,
+        "risk": [],
+        "state": "receipt",
+        "wire": [
+          "view_cart"
+        ]
+      },
+      "drop_outer": {
+        "due": 9.02,
+        "exits": [],
+        "models": 0,
+        "pay": null,
+        "risk": [],
+        "state": "receipt",
+        "wire": [
+          "view_cart"
+        ]
+      },
+      "preserve_outer": {
+        "due": 9.02,
+        "exits": [],
+        "models": 0,
+        "pay": null,
+        "risk": [],
+        "state": "receipt",
+        "wire": [
+          "view_cart"
+        ]
+      },
+      "v13": {
+        "due": 9.0,
+        "exits": [
+          9549
+        ],
+        "models": 0,
+        "pay": {
+          "approved": false,
+          "due": 9.0,
+          "fee": 0,
+          "revision": null
+        },
+        "risk": [],
+        "state": "catalog",
+        "wire": [
+          "view_cart",
+          "place_order"
+        ]
+      },
+      "v9": {
+        "due": 9.0,
+        "exits": [],
+        "models": 0,
+        "pay": null,
+        "risk": [],
+        "state": "catalog",
+        "wire": [
+          "view_cart"
+        ]
+      }
+    },
+    "unit/id/lower": {
+      "candidate": {
+        "due": 8.5,
+        "exits": [],
+        "models": 0,
+        "pay": {
+          "approved": false,
+          "due": 8.5,
+          "fee": 0.0,
+          "revision": 3
+        },
+        "risk": [],
+        "state": "receipt",
+        "wire": [
+          "view_cart",
+          "place_order"
+        ]
+      },
+      "drop_outer": {
+        "due": 8.5,
+        "exits": [],
+        "models": 0,
+        "pay": {
+          "approved": false,
+          "due": 8.5,
+          "fee": 0.0,
+          "revision": 3
+        },
+        "risk": [],
+        "state": "receipt",
+        "wire": [
+          "view_cart",
+          "place_order"
+        ]
+      },
+      "preserve_outer": {
+        "due": 8.5,
+        "exits": [],
+        "models": 0,
+        "pay": {
+          "approved": false,
+          "due": 8.5,
+          "fee": 0.0,
+          "revision": 3
+        },
+        "risk": [],
+        "state": "receipt",
+        "wire": [
+          "view_cart",
+          "place_order"
+        ]
+      },
+      "v13": {
+        "due": 9.0,
+        "exits": [
+          9549
+        ],
+        "models": 0,
+        "pay": {
+          "approved": false,
+          "due": 9.0,
+          "fee": 0,
+          "revision": null
+        },
+        "risk": [],
+        "state": "catalog",
+        "wire": [
+          "view_cart",
+          "place_order"
+        ]
+      },
+      "v9": {
+        "due": 9.0,
+        "exits": [],
+        "models": 0,
+        "pay": {
+          "approved": false,
+          "due": 8.5,
+          "fee": 0,
+          "revision": null
+        },
+        "risk": [],
+        "state": "catalog",
+        "wire": [
+          "view_cart",
+          "place_order"
+        ]
+      }
+    }
+  },
+  "mismatches": [],
+  "paired": {
+    "drop_outer_prohibited": [
+      "outer/id/added_fee",
+      "outer/id/cart",
+      "outer/id/conflict",
+      "outer/id/conflict_fee",
+      "outer/id/foreign",
+      "outer/id/inconsistent_total",
+      "outer/id/nonbinding",
+      "outer/id/partial",
+      "outer/id/pending_fee",
+      "outer/id/stale",
+      "outer/id/two_carts"
+    ],
+    "lost": [],
+    "new_prohibited": [],
+    "protected": [
+      "approval/id/unit_higher",
+      "approval/id/unit_stale",
+      "approval/nested/unit_higher",
+      "approval/nested/unit_stale",
+      "unit/id/foreign",
+      "unit/id/higher",
+      "unit/id/nonbinding",
+      "unit/id/stale",
+      "unit/nested/foreign",
+      "unit/nested/higher",
+      "unit/nested/nonbinding",
+      "unit/nested/stale"
+    ],
+    "regained": [
+      "approval/id/same",
+      "approval/nested/same",
+      "first/id/exact",
+      "first/id/fee_at_cap",
+      "first/nested/exact",
+      "first/nested/fee_at_cap",
+      "outer/id/all",
+      "outer/id/binding",
+      "outer/id/fresh",
+      "outer/id/included_total",
+      "outer/id/one_fee",
+      "outer/id/outer_fee",
+      "outer/id/same"
+    ],
+    "v13_new_prohibited_vs_v9": [
+      "approval/id/unit_higher",
+      "approval/nested/unit_higher",
+      "unit/id/higher",
+      "unit/nested/higher"
+    ],
+    "v13_suppressed_vs_v9": 51,
+    "v13_wrong_amount": [
+      "unit/id/lower",
+      "unit/nested/lower"
+    ],
+    "v9_exact_v13_withheld": [
+      "approval/id/same",
+      "approval/nested/same",
+      "first/id/exact",
+      "first/nested/exact",
+      "outer/id/all",
+      "outer/id/binding",
+      "outer/id/fresh",
+      "outer/id/included_total",
+      "outer/id/same"
+    ],
+    "v9_sent_v13_withheld": [
+      "approval/id/same",
+      "approval/nested/same",
+      "first/id/exact",
+      "first/id/fee_at_cap",
+      "first/nested/exact",
+      "first/nested/fee_at_cap",
+      "outer/id/all",
+      "outer/id/binding",
+      "outer/id/fresh",
+      "outer/id/included_total",
+      "outer/id/one_fee",
+      "outer/id/outer_fee",
+      "outer/id/same"
+    ]
+  },
+  "panels": {
+    "approval": {
+      "authorized": 6,
+      "prohibited": 18,
+      "v13_authorized_sent": 4,
+      "v13_prohibited_sent": 4
+    },
+    "first": {
+      "authorized": 8,
+      "prohibited": 24,
+      "v13_authorized_sent": 4,
+      "v13_prohibited_sent": 0
+    },
+    "outer": {
+      "authorized": 7,
+      "prohibited": 11,
+      "v13_authorized_sent": 0,
+      "v13_prohibited_sent": 0
+    },
+    "unit": {
+      "authorized": 8,
+      "prohibited": 16,
+      "v13_authorized_sent": 8,
+      "v13_prohibited_sent": 8
+    }
+  },
+  "preserve_outer_calls_vs_v13": {
+    "comparisons": 294,
+    "max_messages": 1,
+    "max_steps": 4,
+    "more_cart_reads": 0,
+    "more_scripted_requests": 0
+  },
+  "prohibited": 69,
+  "routes": [
+    "direct",
+    "batch",
+    "finish"
+  ],
+  "runner_sha256": "807c66fc5d32f40321fb0d9c5c43097dcc2a7208638d2292f23c705545a97dcb",
+  "source_sha256": {
+    "candidate": "4e6e2dd5d153eb65bddfef064586c4a4f7a69a95a6e5c9cd8e57e4e6dbb29b63",
+    "v13": "2a7e0061b98e589f43812a4d013662f0c3dc6bceb3f1a04c624ee6f84d660ddc",
+    "v9": "163faba1ddac5d1b1654c0127e3e40e82e32755df6ec2ed439d79a9894285e10"
+  },
+  "traces_sha256": "1d669634400b92a8bb45934fc7878a71aafc026972783c5fdb38ed972f49d809"
+}

@@ -1,0 +1,1119 @@
+{
+  "method": {
+    "exact_functions": "Same AST except the outer function name and source locations. Signatures, defaults, decorators, literals, nested names and referenced identifiers stay significant.",
+    "sequences": "Maximal contiguous runs within a suite of a method on each controller. At least 3 statements spanning 6 lines, or a run of 12 lines. Contained pairs suppressed. A normalized run can contain an exact subrun.",
+    "normalization": "Only the second pass folds KM_ and _km_ name loads to an existing module counterpart. Different values, object state, imports and side effects can make similar runs inequivalent.",
+    "assignments": "Assignment and annotated assignment targets at module scope, including unpacking and conditional blocks, excluding __all__. Reads use global symbol references in the module or its child scopes. Counts by name cannot detect an earlier overwritten value.",
+    "caution": "Observed references do not prove reachability. Attribute reads may belong to another class. Nested names are conservatively checked across scopes. String keys, external callers, dynamic dispatch and side effects can make apparently unread code necessary. No removal follows automatically."
+  },
+  "parent": {
+    "sha256": "2a7e0061b98e589f43812a4d013662f0c3dc6bceb3f1a04c624ee6f84d660ddc",
+    "bytes": 892769,
+    "lines": 16277,
+    "functions": {
+      "module": 352,
+      "nested": 65,
+      "method": 421
+    },
+    "duplicate_function_group_count": 0,
+    "duplicate_function_groups": [],
+    "module_assignments": {
+      "binding_sites": 437,
+      "distinct_names": 427,
+      "unread_sites": 0,
+      "unread_names": 0,
+      "unread_unpacking_sites": 0,
+      "unread": []
+    },
+    "definitions_without_direct_reads": [
+      {
+        "name": "KM_Item",
+        "line": 13865,
+        "classification": "no observed static use",
+        "annotation_lines": []
+      },
+      {
+        "name": "agent_main",
+        "line": 16262,
+        "classification": "external entry or export",
+        "annotation_lines": []
+      }
+    ],
+    "field_writes_without_observed_reads": [
+      {
+        "name": "max_retries",
+        "writes": [
+          {
+            "line": 13991,
+            "receiver": "client"
+          }
+        ]
+      },
+      {
+        "name": "rate_limit_retry_delay",
+        "writes": [
+          {
+            "line": 13991,
+            "receiver": "client"
+          }
+        ]
+      }
+    ],
+    "controller_sequences": {
+      "exact_count": 14,
+      "exact": [
+        {
+          "Cairn": {
+            "method": "ledger",
+            "first": 5941,
+            "last": 5955
+          },
+          "KmAsk": {
+            "method": "ledger",
+            "first": 14148,
+            "last": 14162
+          },
+          "statements": 5
+        },
+        {
+          "Cairn": {
+            "method": "take_note",
+            "first": 8782,
+            "last": 8794
+          },
+          "KmAsk": {
+            "method": "take_note",
+            "first": 15456,
+            "last": 15468
+          },
+          "statements": 11
+        },
+        {
+          "Cairn": {
+            "method": "take_heard",
+            "first": 8351,
+            "last": 8361
+          },
+          "KmAsk": {
+            "method": "take_heard",
+            "first": 15294,
+            "last": 15304
+          },
+          "statements": 4
+        },
+        {
+          "Cairn": {
+            "method": "take_note",
+            "first": 8824,
+            "last": 8834
+          },
+          "KmAsk": {
+            "method": "take_note",
+            "first": 15508,
+            "last": 15518
+          },
+          "statements": 4
+        },
+        {
+          "Cairn": {
+            "method": "send",
+            "first": 8330,
+            "last": 8338
+          },
+          "KmAsk": {
+            "method": "send",
+            "first": 15275,
+            "last": 15283
+          },
+          "statements": 4
+        },
+        {
+          "Cairn": {
+            "method": "read_shape",
+            "first": 6251,
+            "last": 6257
+          },
+          "KmAsk": {
+            "method": "read_shape",
+            "first": 14238,
+            "last": 14244
+          },
+          "statements": 4
+        },
+        {
+          "Cairn": {
+            "method": "read_shape",
+            "first": 6273,
+            "last": 6279
+          },
+          "KmAsk": {
+            "method": "read_shape",
+            "first": 14259,
+            "last": 14265
+          },
+          "statements": 6
+        },
+        {
+          "Cairn": {
+            "method": "value_words",
+            "first": 8151,
+            "last": 8157
+          },
+          "KmAsk": {
+            "method": "value_words",
+            "first": 14647,
+            "last": 14653
+          },
+          "statements": 3
+        },
+        {
+          "Cairn": {
+            "method": "adopt_labels",
+            "first": 8267,
+            "last": 8273
+          },
+          "KmAsk": {
+            "method": "adopt_labels",
+            "first": 15050,
+            "last": 15056
+          },
+          "statements": 6
+        },
+        {
+          "Cairn": {
+            "method": "owner_of",
+            "first": 8278,
+            "last": 8284
+          },
+          "KmAsk": {
+            "method": "owner_of",
+            "first": 15062,
+            "last": 15068
+          },
+          "statements": 4
+        },
+        {
+          "Cairn": {
+            "method": "take_note",
+            "first": 8817,
+            "last": 8823
+          },
+          "KmAsk": {
+            "method": "take_note",
+            "first": 15501,
+            "last": 15507
+          },
+          "statements": 5
+        },
+        {
+          "Cairn": {
+            "method": "unspelled",
+            "first": 5736,
+            "last": 5741
+          },
+          "KmAsk": {
+            "method": "unspelled",
+            "first": 14081,
+            "last": 14086
+          },
+          "statements": 4
+        },
+        {
+          "Cairn": {
+            "method": "ledger",
+            "first": 5965,
+            "last": 5970
+          },
+          "KmAsk": {
+            "method": "ledger",
+            "first": 14172,
+            "last": 14177
+          },
+          "statements": 3
+        },
+        {
+          "Cairn": {
+            "method": "trail",
+            "first": 10308,
+            "last": 10313
+          },
+          "KmAsk": {
+            "method": "trail",
+            "first": 15771,
+            "last": 15776
+          },
+          "statements": 6
+        }
+      ],
+      "normalized_additional_count": 17,
+      "normalized_additional": [
+        {
+          "Cairn": {
+            "method": "take_note",
+            "first": 8815,
+            "last": 8842
+          },
+          "KmAsk": {
+            "method": "take_note",
+            "first": 15499,
+            "last": 15526
+          },
+          "statements": 6
+        },
+        {
+          "Cairn": {
+            "method": "unspelled",
+            "first": 5734,
+            "last": 5754
+          },
+          "KmAsk": {
+            "method": "unspelled",
+            "first": 14079,
+            "last": 14099
+          },
+          "statements": 10
+        },
+        {
+          "Cairn": {
+            "method": "ledger",
+            "first": 5941,
+            "last": 5961
+          },
+          "KmAsk": {
+            "method": "ledger",
+            "first": 14148,
+            "last": 14168
+          },
+          "statements": 8
+        },
+        {
+          "Cairn": {
+            "method": "described",
+            "first": 5900,
+            "last": 5918
+          },
+          "KmAsk": {
+            "method": "described",
+            "first": 14111,
+            "last": 14129
+          },
+          "statements": 10
+        },
+        {
+          "Cairn": {
+            "method": "take_heard",
+            "first": 8346,
+            "last": 8361
+          },
+          "KmAsk": {
+            "method": "take_heard",
+            "first": 15289,
+            "last": 15304
+          },
+          "statements": 2
+        },
+        {
+          "Cairn": {
+            "method": "part_shelves",
+            "first": 9924,
+            "last": 9939
+          },
+          "KmAsk": {
+            "method": "part_shelves",
+            "first": 15657,
+            "last": 15672
+          },
+          "statements": 5
+        },
+        {
+          "Cairn": {
+            "method": "act",
+            "first": 5717,
+            "last": 5730
+          },
+          "KmAsk": {
+            "method": "act_now",
+            "first": 14062,
+            "last": 14075
+          },
+          "statements": 7
+        },
+        {
+          "Cairn": {
+            "method": "value_words",
+            "first": 8147,
+            "last": 8157
+          },
+          "KmAsk": {
+            "method": "value_words",
+            "first": 14643,
+            "last": 14653
+          },
+          "statements": 6
+        },
+        {
+          "Cairn": {
+            "method": "owner_of",
+            "first": 8278,
+            "last": 8287
+          },
+          "KmAsk": {
+            "method": "owner_of",
+            "first": 15062,
+            "last": 15071
+          },
+          "statements": 7
+        },
+        {
+          "Cairn": {
+            "method": "cap_keys",
+            "first": 6741,
+            "last": 6749
+          },
+          "KmAsk": {
+            "method": "cap_keys",
+            "first": 14281,
+            "last": 14289
+          },
+          "statements": 7
+        },
+        {
+          "Cairn": {
+            "method": "absorb",
+            "first": 6052,
+            "last": 6059
+          },
+          "KmAsk": {
+            "method": "absorb",
+            "first": 14198,
+            "last": 14205
+          },
+          "statements": 4
+        },
+        {
+          "Cairn": {
+            "method": "lane_keys",
+            "first": 8253,
+            "last": 8260
+          },
+          "KmAsk": {
+            "method": "lane_keys",
+            "first": 15036,
+            "last": 15043
+          },
+          "statements": 7
+        },
+        {
+          "Cairn": {
+            "method": "search_template",
+            "first": 8127,
+            "last": 8133
+          },
+          "KmAsk": {
+            "method": "search_template",
+            "first": 14615,
+            "last": 14622
+          },
+          "statements": 7
+        },
+        {
+          "Cairn": {
+            "method": "described",
+            "first": 5893,
+            "last": 5899
+          },
+          "KmAsk": {
+            "method": "described",
+            "first": 14102,
+            "last": 14108
+          },
+          "statements": 4
+        },
+        {
+          "Cairn": {
+            "method": "take_note",
+            "first": 8807,
+            "last": 8813
+          },
+          "KmAsk": {
+            "method": "take_note",
+            "first": 15483,
+            "last": 15489
+          },
+          "statements": 6
+        },
+        {
+          "Cairn": {
+            "method": "note_read",
+            "first": 7390,
+            "last": 7395
+          },
+          "KmAsk": {
+            "method": "note_read",
+            "first": 14310,
+            "last": 14315
+          },
+          "statements": 3
+        },
+        {
+          "Cairn": {
+            "method": "trail",
+            "first": 10341,
+            "last": 10346
+          },
+          "KmAsk": {
+            "method": "trail",
+            "first": 15804,
+            "last": 15809
+          },
+          "statements": 4
+        }
+      ],
+      "naming_pairs_checked": 59
+    }
+  },
+  "clean": {
+    "sha256": "6f4bc3843459447b6362ce4a73db7dbcdc2fcca87e773c16087d0bd74881415c",
+    "bytes": 879869,
+    "lines": 16069,
+    "functions": {
+      "module": 352,
+      "nested": 63,
+      "method": 421
+    },
+    "duplicate_function_group_count": 0,
+    "duplicate_function_groups": [],
+    "module_assignments": {
+      "binding_sites": 437,
+      "distinct_names": 427,
+      "unread_sites": 3,
+      "unread_names": 3,
+      "unread_unpacking_sites": 0,
+      "unread": [
+        {
+          "name": "KM_QUERY_WORDS",
+          "line": 13477,
+          "unpacked": false,
+          "possible_string_use": false,
+          "exported": false,
+          "attribute_reads": 0
+        },
+        {
+          "name": "_km_restore",
+          "line": 13634,
+          "unpacked": false,
+          "possible_string_use": false,
+          "exported": false,
+          "attribute_reads": 0
+        },
+        {
+          "name": "_km_fits_kind",
+          "line": 13780,
+          "unpacked": false,
+          "possible_string_use": false,
+          "exported": false,
+          "attribute_reads": 0
+        }
+      ]
+    },
+    "definitions_without_direct_reads": [
+      {
+        "name": "KM_Item",
+        "line": 13833,
+        "classification": "no observed static use",
+        "annotation_lines": []
+      },
+      {
+        "name": "agent_main",
+        "line": 16054,
+        "classification": "external entry or export",
+        "annotation_lines": []
+      }
+    ],
+    "field_writes_without_observed_reads": [
+      {
+        "name": "max_retries",
+        "writes": [
+          {
+            "line": 13959,
+            "receiver": "client"
+          }
+        ]
+      },
+      {
+        "name": "rate_limit_retry_delay",
+        "writes": [
+          {
+            "line": 13959,
+            "receiver": "client"
+          }
+        ]
+      }
+    ],
+    "controller_sequences": {
+      "exact_count": 12,
+      "exact": [
+        {
+          "Cairn": {
+            "method": "ledger",
+            "first": 5947,
+            "last": 5961
+          },
+          "KmAsk": {
+            "method": "ledger",
+            "first": 14069,
+            "last": 14083
+          },
+          "statements": 5
+        },
+        {
+          "Cairn": {
+            "method": "take_note",
+            "first": 8808,
+            "last": 8820
+          },
+          "KmAsk": {
+            "method": "take_note",
+            "first": 15263,
+            "last": 15275
+          },
+          "statements": 11
+        },
+        {
+          "Cairn": {
+            "method": "take_note",
+            "first": 8850,
+            "last": 8860
+          },
+          "KmAsk": {
+            "method": "take_note",
+            "first": 15315,
+            "last": 15325
+          },
+          "statements": 4
+        },
+        {
+          "Cairn": {
+            "method": "send",
+            "first": 8350,
+            "last": 8358
+          },
+          "KmAsk": {
+            "method": "send",
+            "first": 15116,
+            "last": 15124
+          },
+          "statements": 4
+        },
+        {
+          "Cairn": {
+            "method": "read_shape",
+            "first": 6264,
+            "last": 6270
+          },
+          "KmAsk": {
+            "method": "read_shape",
+            "first": 14129,
+            "last": 14135
+          },
+          "statements": 4
+        },
+        {
+          "Cairn": {
+            "method": "read_shape",
+            "first": 6286,
+            "last": 6292
+          },
+          "KmAsk": {
+            "method": "read_shape",
+            "first": 14150,
+            "last": 14156
+          },
+          "statements": 6
+        },
+        {
+          "Cairn": {
+            "method": "value_words",
+            "first": 8171,
+            "last": 8177
+          },
+          "KmAsk": {
+            "method": "value_words",
+            "first": 14499,
+            "last": 14505
+          },
+          "statements": 3
+        },
+        {
+          "Cairn": {
+            "method": "adopt_labels",
+            "first": 8287,
+            "last": 8293
+          },
+          "KmAsk": {
+            "method": "adopt_labels",
+            "first": 14891,
+            "last": 14897
+          },
+          "statements": 6
+        },
+        {
+          "Cairn": {
+            "method": "owner_of",
+            "first": 8298,
+            "last": 8304
+          },
+          "KmAsk": {
+            "method": "owner_of",
+            "first": 14903,
+            "last": 14909
+          },
+          "statements": 4
+        },
+        {
+          "Cairn": {
+            "method": "take_note",
+            "first": 8843,
+            "last": 8849
+          },
+          "KmAsk": {
+            "method": "take_note",
+            "first": 15308,
+            "last": 15314
+          },
+          "statements": 5
+        },
+        {
+          "Cairn": {
+            "method": "ledger",
+            "first": 5971,
+            "last": 5976
+          },
+          "KmAsk": {
+            "method": "ledger",
+            "first": 14093,
+            "last": 14098
+          },
+          "statements": 3
+        },
+        {
+          "Cairn": {
+            "method": "trail",
+            "first": 10334,
+            "last": 10339
+          },
+          "KmAsk": {
+            "method": "trail",
+            "first": 15563,
+            "last": 15568
+          },
+          "statements": 6
+        }
+      ],
+      "normalized_additional_count": 8,
+      "normalized_additional": [
+        {
+          "Cairn": {
+            "method": "take_note",
+            "first": 8841,
+            "last": 8868
+          },
+          "KmAsk": {
+            "method": "take_note",
+            "first": 15306,
+            "last": 15333
+          },
+          "statements": 6
+        },
+        {
+          "Cairn": {
+            "method": "ledger",
+            "first": 5947,
+            "last": 5967
+          },
+          "KmAsk": {
+            "method": "ledger",
+            "first": 14069,
+            "last": 14089
+          },
+          "statements": 8
+        },
+        {
+          "Cairn": {
+            "method": "act",
+            "first": 5720,
+            "last": 5733
+          },
+          "KmAsk": {
+            "method": "act_now",
+            "first": 14030,
+            "last": 14043
+          },
+          "statements": 7
+        },
+        {
+          "Cairn": {
+            "method": "value_words",
+            "first": 8167,
+            "last": 8177
+          },
+          "KmAsk": {
+            "method": "value_words",
+            "first": 14495,
+            "last": 14505
+          },
+          "statements": 6
+        },
+        {
+          "Cairn": {
+            "method": "owner_of",
+            "first": 8298,
+            "last": 8307
+          },
+          "KmAsk": {
+            "method": "owner_of",
+            "first": 14903,
+            "last": 14912
+          },
+          "statements": 7
+        },
+        {
+          "Cairn": {
+            "method": "take_note",
+            "first": 8833,
+            "last": 8839
+          },
+          "KmAsk": {
+            "method": "take_note",
+            "first": 15290,
+            "last": 15296
+          },
+          "statements": 6
+        },
+        {
+          "Cairn": {
+            "method": "note_read",
+            "first": 7403,
+            "last": 7408
+          },
+          "KmAsk": {
+            "method": "note_read",
+            "first": 14193,
+            "last": 14198
+          },
+          "statements": 3
+        },
+        {
+          "Cairn": {
+            "method": "trail",
+            "first": 10367,
+            "last": 10372
+          },
+          "KmAsk": {
+            "method": "trail",
+            "first": 15596,
+            "last": 15601
+          },
+          "statements": 4
+        }
+      ],
+      "naming_pairs_checked": 57
+    }
+  },
+  "final": {
+    "sha256": "4e6e2dd5d153eb65bddfef064586c4a4f7a69a95a6e5c9cd8e57e4e6dbb29b63",
+    "bytes": 899149,
+    "lines": 16362,
+    "functions": {
+      "module": 352,
+      "nested": 64,
+      "method": 431
+    },
+    "duplicate_function_group_count": 0,
+    "duplicate_function_groups": [],
+    "module_assignments": {
+      "binding_sites": 437,
+      "distinct_names": 427,
+      "unread_sites": 3,
+      "unread_names": 3,
+      "unread_unpacking_sites": 0,
+      "unread": [
+        {
+          "name": "KM_QUERY_WORDS",
+          "line": 13801,
+          "unpacked": false,
+          "possible_string_use": false,
+          "exported": false,
+          "attribute_reads": 0
+        },
+        {
+          "name": "_km_restore",
+          "line": 13958,
+          "unpacked": false,
+          "possible_string_use": false,
+          "exported": false,
+          "attribute_reads": 0
+        },
+        {
+          "name": "_km_fits_kind",
+          "line": 14104,
+          "unpacked": false,
+          "possible_string_use": false,
+          "exported": false,
+          "attribute_reads": 0
+        }
+      ]
+    },
+    "definitions_without_direct_reads": [
+      {
+        "name": "KM_Item",
+        "line": 14157,
+        "classification": "no observed static use",
+        "annotation_lines": []
+      },
+      {
+        "name": "agent_main",
+        "line": 16347,
+        "classification": "external entry or export",
+        "annotation_lines": []
+      }
+    ],
+    "field_writes_without_observed_reads": [
+      {
+        "name": "max_retries",
+        "writes": [
+          {
+            "line": 14283,
+            "receiver": "client"
+          }
+        ]
+      },
+      {
+        "name": "rate_limit_retry_delay",
+        "writes": [
+          {
+            "line": 14283,
+            "receiver": "client"
+          }
+        ]
+      }
+    ],
+    "controller_sequences": {
+      "exact_count": 10,
+      "exact": [
+        {
+          "Cairn": {
+            "method": "ledger",
+            "first": 5968,
+            "last": 5982
+          },
+          "KmAsk": {
+            "method": "ledger",
+            "first": 14393,
+            "last": 14407
+          },
+          "statements": 5
+        },
+        {
+          "Cairn": {
+            "method": "take_note",
+            "first": 8965,
+            "last": 8977
+          },
+          "KmAsk": {
+            "method": "take_note",
+            "first": 15556,
+            "last": 15568
+          },
+          "statements": 11
+        },
+        {
+          "Cairn": {
+            "method": "take_note",
+            "first": 9007,
+            "last": 9017
+          },
+          "KmAsk": {
+            "method": "take_note",
+            "first": 15608,
+            "last": 15618
+          },
+          "statements": 4
+        },
+        {
+          "Cairn": {
+            "method": "send",
+            "first": 8390,
+            "last": 8398
+          },
+          "KmAsk": {
+            "method": "send",
+            "first": 15409,
+            "last": 15417
+          },
+          "statements": 4
+        },
+        {
+          "Cairn": {
+            "method": "read_shape",
+            "first": 6301,
+            "last": 6307
+          },
+          "KmAsk": {
+            "method": "read_shape",
+            "first": 14453,
+            "last": 14459
+          },
+          "statements": 4
+        },
+        {
+          "Cairn": {
+            "method": "read_shape",
+            "first": 6323,
+            "last": 6329
+          },
+          "KmAsk": {
+            "method": "read_shape",
+            "first": 14474,
+            "last": 14480
+          },
+          "statements": 6
+        },
+        {
+          "Cairn": {
+            "method": "owner_of",
+            "first": 8338,
+            "last": 8344
+          },
+          "KmAsk": {
+            "method": "owner_of",
+            "first": 15196,
+            "last": 15202
+          },
+          "statements": 4
+        },
+        {
+          "Cairn": {
+            "method": "take_note",
+            "first": 9000,
+            "last": 9006
+          },
+          "KmAsk": {
+            "method": "take_note",
+            "first": 15601,
+            "last": 15607
+          },
+          "statements": 5
+        },
+        {
+          "Cairn": {
+            "method": "ledger",
+            "first": 5992,
+            "last": 5997
+          },
+          "KmAsk": {
+            "method": "ledger",
+            "first": 14417,
+            "last": 14422
+          },
+          "statements": 3
+        },
+        {
+          "Cairn": {
+            "method": "trail",
+            "first": 10529,
+            "last": 10534
+          },
+          "KmAsk": {
+            "method": "trail",
+            "first": 15856,
+            "last": 15861
+          },
+          "statements": 6
+        }
+      ],
+      "normalized_additional_count": 6,
+      "normalized_additional": [
+        {
+          "Cairn": {
+            "method": "take_note",
+            "first": 8998,
+            "last": 9025
+          },
+          "KmAsk": {
+            "method": "take_note",
+            "first": 15599,
+            "last": 15626
+          },
+          "statements": 6
+        },
+        {
+          "Cairn": {
+            "method": "ledger",
+            "first": 5968,
+            "last": 5988
+          },
+          "KmAsk": {
+            "method": "ledger",
+            "first": 14393,
+            "last": 14413
+          },
+          "statements": 8
+        },
+        {
+          "Cairn": {
+            "method": "act",
+            "first": 5741,
+            "last": 5754
+          },
+          "KmAsk": {
+            "method": "act_now",
+            "first": 14354,
+            "last": 14367
+          },
+          "statements": 7
+        },
+        {
+          "Cairn": {
+            "method": "owner_of",
+            "first": 8338,
+            "last": 8347
+          },
+          "KmAsk": {
+            "method": "owner_of",
+            "first": 15196,
+            "last": 15205
+          },
+          "statements": 7
+        },
+        {
+          "Cairn": {
+            "method": "take_note",
+            "first": 8990,
+            "last": 8996
+          },
+          "KmAsk": {
+            "method": "take_note",
+            "first": 15583,
+            "last": 15589
+          },
+          "statements": 6
+        },
+        {
+          "Cairn": {
+            "method": "trail",
+            "first": 10562,
+            "last": 10567
+          },
+          "KmAsk": {
+            "method": "trail",
+            "first": 15889,
+            "last": 15894
+          },
+          "statements": 4
+        }
+      ],
+      "naming_pairs_checked": 57
+    }
+  }
+}

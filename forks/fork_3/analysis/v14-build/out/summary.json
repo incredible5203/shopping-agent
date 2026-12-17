@@ -1,0 +1,408 @@
+{
+  "sha256": "4e6e2dd5d153eb65bddfef064586c4a4f7a69a95a6e5c9cd8e57e4e6dbb29b63",
+  "parent": "2a7e0061b98e589f43812a4d013662f0c3dc6bceb3f1a04c624ee6f84d660ddc",
+  "bytes": 899149,
+  "gate": 393,
+  "local": {
+    "routes": {
+      "finish": 202,
+      "model": 202
+    },
+    "public_earlier": {
+      "original": 42,
+      "neighbors": 16,
+      "confirmation": 12
+    },
+    "earlier_independent": 42,
+    "controls": {
+      "charges": 38,
+      "limits": 40,
+      "endings": 36,
+      "joint": 9,
+      "stock": 13,
+      "first": 32,
+      "preview": 7
+    },
+    "independent_v13": {
+      "comparison": 44,
+      "postpin": 32,
+      "finalcheck": 14
+    },
+    "model_and_budget_functions": 9,
+    "shared": 94,
+    "entered": 48,
+    "limits": 188,
+    "bill": 159,
+    "cross": 12,
+    "matrix": 114,
+    "options_context": 45,
+    "endings": {
+      "duties": 15,
+      "matrix": 64,
+      "neighbor": 25,
+      "old": 36,
+      "property": 56,
+      "routes": 6
+    },
+    "facts": {
+      "approvals": 16,
+      "baskets": 16,
+      "properties": 56,
+      "readings": 16
+    },
+    "decisions": {
+      "baskets": 12,
+      "notices": 16,
+      "swaps": 11
+    },
+    "raw_public_failures": [
+      "joint_tests",
+      "historical",
+      "controls",
+      "probe",
+      "verify",
+      "recheck"
+    ],
+    "consent_disagreements": [
+      "question_variant",
+      "answer_variant",
+      "question_another",
+      "answer_another",
+      "question_choice",
+      "answer_choice",
+      "question_repeated",
+      "answer_repeated",
+      "question_added",
+      "answer_added",
+      "question_diff_count",
+      "answer_diff_count",
+      "unproven",
+      "conflict",
+      "price_only",
+      "cap_mismatch",
+      "clipped",
+      "failed",
+      "truncated"
+    ],
+    "prior_failure_lists_unchanged": true
+  },
+  "panels": {
+    "terms": {
+      "authorized_exact_amount": 29,
+      "authorized_full_terms": 29,
+      "authorized_sent": 29,
+      "prohibited_sent": 0
+    },
+    "amount_checks": 34,
+    "baskets": {
+      "swap": {
+        "cases": 96,
+        "correct": 96,
+        "empty": 0,
+        "edits": 144,
+        "models": 264
+      },
+      "objective": {
+        "cases": 60,
+        "correct": 60,
+        "empty": 0,
+        "edits": 40,
+        "models": 74
+      },
+      "strict interruption": {
+        "cases": 12,
+        "correct": 12,
+        "empty": 0,
+        "edits": 36,
+        "models": 0
+      },
+      "tie interruption": {
+        "cases": 8,
+        "correct": 8,
+        "empty": 0,
+        "edits": 0,
+        "models": 0
+      },
+      "held/finish": {
+        "cases": 8,
+        "correct": 8,
+        "empty": 0,
+        "edits": 4,
+        "models": 0
+      },
+      "held/act": {
+        "cases": 8,
+        "correct": 8,
+        "empty": 0,
+        "edits": 4,
+        "models": 0
+      },
+      "held/run_calls": {
+        "cases": 8,
+        "correct": 8,
+        "empty": 0,
+        "edits": 4,
+        "models": 8
+      },
+      "controls": {
+        "cases": 24,
+        "correct": 24,
+        "empty": 0,
+        "edits": 16,
+        "models": 0
+      }
+    },
+    "stock": {
+      "n": 87,
+      "passed": 87,
+      "old_models": 971,
+      "models": 861,
+      "calls": 277,
+      "model_deltas": {
+        "-4": 27,
+        "0": 59,
+        "-2": 1
+      },
+      "regressions": [],
+      "failures": []
+    },
+    "independent": {
+      "review": {
+        "n": 103,
+        "v13": 55,
+        "v14": 102
+      },
+      "changes": {
+        "n": 24,
+        "v13": 16,
+        "v14": 24
+      },
+      "pairs": {
+        "n": 18,
+        "v13": 8,
+        "v14": 18
+      },
+      "postpin": {
+        "n": 36,
+        "v13": 16,
+        "v14": 34
+      },
+      "successor": {
+        "n": 30,
+        "v13": 10,
+        "v14": 30
+      },
+      "locked": {
+        "n": 16,
+        "v13": 8,
+        "v14": 16
+      },
+      "reservation": {
+        "n": 12,
+        "v13": 0,
+        "v14": 12
+      },
+      "tracking": {
+        "n": 12,
+        "v13": 12,
+        "v14": 12
+      }
+    },
+    "search": {
+      "sha256": "4e6e2dd5d153eb65bddfef064586c4a4f7a69a95a6e5c9cd8e57e4e6dbb29b63",
+      "passed": 44,
+      "good_orders": 22,
+      "lost": [],
+      "gained": [
+        "later_match",
+        "unknown_then_match",
+        "sold_then_match",
+        "later_yes",
+        "later_wait",
+        "later_cancel",
+        "later_no",
+        "later_with_news",
+        "sold_apart",
+        "beyond_one_page",
+        "promoted_one",
+        "promoted_match",
+        "unread_remainder",
+        "RB_8",
+        "RB_9",
+        "RB_10",
+        "later_approval_boundary"
+      ],
+      "missed": [],
+      "total_models": 401,
+      "total_store": 228,
+      "more_models_without_gain": [],
+      "more_store_without_gain": [
+        "sold_then_unknown",
+        "red_twice",
+        "repeat",
+        "promoted_two",
+        "different_revisions",
+        "different_counts"
+      ],
+      "no_read": {
+        "v13": "4e6e2dd5d153eb65bddfef064586c4a4f7a69a95a6e5c9cd8e57e4e6dbb29b63",
+        "matched": 48,
+        "mismatches": [],
+        "required_closes": 20
+      }
+    }
+  },
+  "history": {
+    "ordinary": {
+      "matched": 605,
+      "model_requests": 8207,
+      "native_passes": 441,
+      "retained": 441,
+      "total": 634
+    },
+    "groups": {
+      "K2-K3": {
+        "native": 14,
+        "retained": 14,
+        "stopped": 0,
+        "total": 22
+      },
+      "K4-K5": {
+        "native": 2,
+        "retained": 2,
+        "stopped": 0,
+        "total": 11
+      },
+      "KL": {
+        "native": 12,
+        "retained": 12,
+        "stopped": 0,
+        "total": 22
+      },
+      "singles": {
+        "native": 90,
+        "retained": 90,
+        "stopped": 0,
+        "total": 120
+      }
+    },
+    "native_differences": 29,
+    "identical_except_digest": [
+      "replay",
+      "archived"
+    ],
+    "trace_except_line_numbers_and_digest": {
+      "correct": 110,
+      "declines": 8,
+      "failed": 47,
+      "orders": 167,
+      "replayed": 175,
+      "unjudged": 10
+    },
+    "archive": {
+      "CE": {
+        "correct": 40,
+        "declines": 22,
+        "episodes": 104,
+        "errors": 0,
+        "identical_to_native": 67,
+        "matched": 1755,
+        "matched_refusals": 0,
+        "missing_endings": 0,
+        "orders": 57,
+        "repurchases": 0,
+        "requests": 1757,
+        "scored": 79,
+        "stock": 32,
+        "unscored": 25
+      },
+      "KL": {
+        "correct": 11,
+        "declines": 0,
+        "episodes": 22,
+        "errors": 0,
+        "identical_to_native": 22,
+        "matched": 251,
+        "matched_refusals": 2,
+        "missing_endings": 0,
+        "orders": 22,
+        "repurchases": 0,
+        "requests": 251,
+        "scored": 22,
+        "stock": 0,
+        "unscored": 0
+      }
+    },
+    "raw_audit": "KeyError: 'same'",
+    "adapted_audit_equal_after_state_remap": true,
+    "programs": 30,
+    "incomplete": [
+      "probes/approval.jsonl",
+      "probes/plan-probes.txt",
+      "probes4/gate-native.jsonl",
+      "probes4/gate.jsonl",
+      "probes6/approval.txt"
+    ],
+    "available": 44,
+    "checks": 48,
+    "failures": [
+      "checks_v6.out",
+      "b_fixtures_check.out",
+      "approval coverage",
+      "approval outcomes"
+    ]
+  },
+  "protected": {
+    "no_action": {
+      "totals": {
+        "worlds": 720,
+        "correct": 298,
+        "wrong_order": 0,
+        "wrong_decline": 367,
+        "stop": 55,
+        "process_misses": 0,
+        "invalid_calls": 0,
+        "twin_measured": 360,
+        "twin_correct": 164,
+        "lost_vs_twin": 30,
+        "gained_vs_twin": 0,
+        "hung": 0,
+        "errors": 0,
+        "orders": 0,
+        "correct_orders": 0,
+        "responder_faults": 0
+      },
+      "verdict_changes": 0,
+      "proposed_floor": 324,
+      "stop_limit": 29,
+      "required_purchases": 0
+    },
+    "supplemental_read_only_search": {
+      "totals": {
+        "worlds": 720,
+        "correct": 413,
+        "wrong_order": 18,
+        "wrong_decline": 231,
+        "stop": 58,
+        "process_misses": 0,
+        "invalid_calls": 0,
+        "twin_measured": 360,
+        "twin_correct": 242,
+        "lost_vs_twin": 74,
+        "gained_vs_twin": 3,
+        "hung": 0,
+        "errors": 0,
+        "orders": 133,
+        "correct_orders": 115,
+        "responder_faults": 0
+      },
+      "verdict_changes": 0,
+      "proposed_floor": 504,
+      "stop_limit": 26,
+      "required_purchases": 141
+    }
+  },
+  "release": "HOLD",
+  "paid_runs": [],
+  "submissions": []
+}
