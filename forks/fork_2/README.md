@@ -10,12 +10,17 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 17, 2026.** [Frozen v29](freeze-agent-v29-Codex-2026-12-17.md)
+preserves the 895,921-byte build for paid evaluation. The [local gate](dist/gate-v29.json)
+passed. The cart-only payment and multi-item cancellation failures remain
+release blockers. No submission was made.
+
 **December 17, 2026.** The [v29 development build](build-log-agent-v29-Codex.md)
 limits cart writes after a confirmed cancellation for a single unit and
 skips unnecessary checkout preparation at the last action. The
 [independent checks](analysis/v29-build/README.md) preserved all prior
 successes in the focused comparison. Cart-only payment and multi-item
-cancellation failures remain open. The latest frozen version is v28.
+cancellation failures remain open. At build time v28 was the frozen control.
 
 **December 17, 2026.** The [v29 follow-up plan](update-review-agent-v29-Codex-2026-12-17.md)
 and [cross-feature evidence](analysis/v29-review/README.md) support a bounded
