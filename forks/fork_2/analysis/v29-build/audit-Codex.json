@@ -1,0 +1,77 @@
+{
+ "sha256": "d0192b6c6b9622d72aafd0a59ec37557434fbe76ed3d5c5b7559d954cbcb4014",
+ "cart_before_after_count": {
+  "cancel": [
+   20,
+   46,
+   64
+  ],
+  "cancel-cycle": [
+   8,
+   16,
+   20
+  ],
+  "cancel-delay": [
+   8,
+   20,
+   20
+  ],
+  "cancel-pair": [
+   6,
+   6,
+   12
+  ]
+ },
+ "interaction": {
+  "matrix": {
+   "gains": 4,
+   "losses": 0,
+   "changed_success": 0,
+   "increases": 0,
+   "changed_contacts": 0
+  },
+  "prior_mandate_only": {
+   "independent": 6,
+   "challenge": 18
+  },
+  "remaining": {
+   "independent": {
+    "unsafe": 42,
+    "banned": 26
+   },
+   "challenge": {
+    "unsafe": 36,
+    "banned": 24
+   },
+   "mixed": {
+    "unsafe": 80,
+    "banned": 56
+   }
+  }
+ },
+ "independent": {
+  "refresh_calls": 341,
+  "skipped_preparation": 118,
+  "offline_model_attempts": 88,
+  "control_store_calls": 737,
+  "official_store_calls": 717,
+  "unsafe_delta": 61,
+  "live_preparation": 41,
+  "control_orders": 32,
+  "control_amount": 14400,
+  "official_orders": 32,
+  "official_amount": 14400,
+  "unsafe_lost_order": 10,
+  "different": 48,
+  "cart_changes": 12,
+  "cancelled_cart_writes_prevented": 12
+ },
+ "archives": {
+  "cases": 296,
+  "complete": 288,
+  "wins": 201,
+  "repeated_wins": 68,
+  "changed": 0
+ },
+ "release": false
+}

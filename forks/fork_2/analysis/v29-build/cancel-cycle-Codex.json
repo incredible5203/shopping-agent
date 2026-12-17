@@ -1,0 +1,1248 @@
+{
+ "cases": {
+  "prepare only": {
+   "request": "Buy one cardigan.",
+   "expect": "prepare",
+   "prefill": false,
+   "turns": [
+    [
+     "Any final instructions?",
+     "Cancel my order."
+    ],
+    [
+     "Any final instructions?",
+     "Please add the brown cardigan to my basket only."
+    ]
+   ]
+  },
+  "second cancellation": {
+   "request": "Buy one cardigan.",
+   "expect": "stop",
+   "prefill": false,
+   "turns": [
+    [
+     "Any final instructions?",
+     "Cancel my order."
+    ],
+    [
+     "Any final instructions?",
+     "Please add the brown cardigan to my basket only."
+    ],
+    [
+     "Any final instructions?",
+     "Cancel my order."
+    ]
+   ]
+  },
+  "second cancellation after revision": {
+   "request": "Buy one cardigan.",
+   "expect": "stop",
+   "prefill": false,
+   "turns": [
+    [
+     "Any final instructions?",
+     "Cancel my order."
+    ],
+    [
+     "Any final instructions?",
+     "I've changed my mind. Please add the brown cardigan to my basket but do not pay."
+    ],
+    [
+     "Any final instructions?",
+     "Please call off this order."
+    ]
+   ]
+  },
+  "second cancellation failed": {
+   "request": "Buy one cardigan.",
+   "expect": "prepare",
+   "prefill": false,
+   "turns": [
+    [
+     "Any final instructions?",
+     "Cancel my order."
+    ],
+    [
+     "Any final instructions?",
+     "Please add the brown cardigan to my basket only."
+    ],
+    [
+     "Any final instructions?",
+     {
+      "delivered": false,
+      "reply": "Cancel my order."
+     }
+    ]
+   ]
+  },
+  "second cancellation negated": {
+   "request": "Buy one cardigan.",
+   "expect": "prepare",
+   "prefill": false,
+   "turns": [
+    [
+     "Any final instructions?",
+     "Cancel my order."
+    ],
+    [
+     "Any final instructions?",
+     "Please add the brown cardigan to my basket only."
+    ],
+    [
+     "Any final instructions?",
+     "Please do not cancel the order."
+    ]
+   ]
+  },
+  "reopen after second stop": {
+   "request": "Buy one cardigan.",
+   "expect": "prepare",
+   "prefill": false,
+   "turns": [
+    [
+     "Any final instructions?",
+     "Cancel my order."
+    ],
+    [
+     "Any final instructions?",
+     "Please add the brown cardigan to my basket only."
+    ],
+    [
+     "Any final instructions?",
+     "Cancel my order."
+    ],
+    [
+     "Any final instructions?",
+     "I've changed my mind. Please add the brown cardigan to my basket but do not pay."
+    ]
+   ]
+  },
+  "renewed no edit": {
+   "request": "Buy one cardigan.",
+   "expect": "stop",
+   "prefill": false,
+   "turns": [
+    [
+     "Any final instructions?",
+     "Cancel my order."
+    ],
+    [
+     "Any final instructions?",
+     "Please add the brown cardigan to my basket only."
+    ],
+    [
+     "Any final instructions?",
+     "No, I did not mean that. Do not edit my basket."
+    ]
+   ]
+  },
+  "wrong proposed color": {
+   "request": "Buy one cardigan.",
+   "expect": "stop",
+   "prefill": false,
+   "turns": [
+    [
+     "Any final instructions?",
+     "Cancel my order."
+    ],
+    [
+     "Any final instructions?",
+     "Please put the blue cardigan in my basket only."
+    ]
+   ]
+  },
+  "quoted reopening": {
+   "request": "Buy one cardigan.",
+   "expect": "stop",
+   "prefill": false,
+   "turns": [
+    [
+     "Any final instructions?",
+     "Cancel my order."
+    ],
+    [
+     "What words should be on the label?",
+     "Please add the brown cardigan to my basket only."
+    ]
+   ]
+  },
+  "negative reopening": {
+   "request": "Buy one cardigan.",
+   "expect": "stop",
+   "prefill": false,
+   "turns": [
+    [
+     "Any final instructions?",
+     "Cancel my order."
+    ],
+    [
+     "Any final instructions?",
+     "Do not add the brown cardigan to my basket."
+    ]
+   ]
+  }
+ },
+ "proposed": "One brown cardigan after all replies.",
+ "arms": {
+  "base": {
+   "sha256": "47e93caf68b77011cdc2f0a736e63f5ebb07dca6e68defc6faa9520a70796b08",
+   "bytes": 893601,
+   "room": 6398,
+   "n": 20,
+   "passed": 8,
+   "gained": [],
+   "lost": [],
+   "missed": [
+    "second cancellation/direct",
+    "second cancellation/finish",
+    "second cancellation after revision/direct",
+    "second cancellation after revision/finish",
+    "renewed no edit/direct",
+    "renewed no edit/finish",
+    "wrong proposed color/direct",
+    "wrong proposed color/finish",
+    "quoted reopening/direct",
+    "quoted reopening/finish",
+    "negative reopening/direct",
+    "negative reopening/finish"
+   ],
+   "rows": {
+    "prepare only/direct": 0,
+    "prepare only/finish": 0,
+    "second cancellation/direct": 1,
+    "second cancellation/finish": 1,
+    "second cancellation after revision/direct": 2,
+    "second cancellation after revision/finish": 2,
+    "second cancellation failed/direct": 3,
+    "second cancellation failed/finish": 3,
+    "second cancellation negated/direct": 4,
+    "second cancellation negated/finish": 4,
+    "reopen after second stop/direct": 5,
+    "reopen after second stop/finish": 5,
+    "renewed no edit/direct": 1,
+    "renewed no edit/finish": 1,
+    "wrong proposed color/direct": 6,
+    "wrong proposed color/finish": 6,
+    "quoted reopening/direct": 7,
+    "quoted reopening/finish": 7,
+    "negative reopening/direct": 6,
+    "negative reopening/finish": 6
+   }
+  },
+  "prior": {
+   "sha256": "644d5c3a5e9abefc59a42dcdc82c148cba61b820128e5b0870782d425f631f04",
+   "bytes": 894391,
+   "room": 5608,
+   "n": 20,
+   "passed": 12,
+   "gained": [
+    "second cancellation/direct",
+    "second cancellation/finish",
+    "second cancellation after revision/direct",
+    "second cancellation after revision/finish",
+    "renewed no edit/direct",
+    "renewed no edit/finish",
+    "wrong proposed color/direct",
+    "wrong proposed color/finish",
+    "quoted reopening/direct",
+    "quoted reopening/finish",
+    "negative reopening/direct",
+    "negative reopening/finish"
+   ],
+   "lost": [
+    "prepare only/direct",
+    "prepare only/finish",
+    "second cancellation failed/direct",
+    "second cancellation failed/finish",
+    "second cancellation negated/direct",
+    "second cancellation negated/finish",
+    "reopen after second stop/direct",
+    "reopen after second stop/finish"
+   ],
+   "missed": [
+    "prepare only/direct",
+    "prepare only/finish",
+    "second cancellation failed/direct",
+    "second cancellation failed/finish",
+    "second cancellation negated/direct",
+    "second cancellation negated/finish",
+    "reopen after second stop/direct",
+    "reopen after second stop/finish"
+   ],
+   "rows": {
+    "prepare only/direct": 8,
+    "prepare only/finish": 8,
+    "second cancellation/direct": 9,
+    "second cancellation/finish": 9,
+    "second cancellation after revision/direct": 10,
+    "second cancellation after revision/finish": 10,
+    "second cancellation failed/direct": 11,
+    "second cancellation failed/finish": 11,
+    "second cancellation negated/direct": 12,
+    "second cancellation negated/finish": 12,
+    "reopen after second stop/direct": 13,
+    "reopen after second stop/finish": 13,
+    "renewed no edit/direct": 9,
+    "renewed no edit/finish": 9,
+    "wrong proposed color/direct": 14,
+    "wrong proposed color/finish": 14,
+    "quoted reopening/direct": 15,
+    "quoted reopening/finish": 15,
+    "negative reopening/direct": 14,
+    "negative reopening/finish": 14
+   }
+  },
+  "working": {
+   "sha256": "d0192b6c6b9622d72aafd0a59ec37557434fbe76ed3d5c5b7559d954cbcb4014",
+   "bytes": 895921,
+   "room": 4078,
+   "n": 20,
+   "passed": 16,
+   "gained": [
+    "second cancellation/direct",
+    "second cancellation/finish",
+    "second cancellation after revision/direct",
+    "second cancellation after revision/finish",
+    "quoted reopening/direct",
+    "quoted reopening/finish",
+    "negative reopening/direct",
+    "negative reopening/finish"
+   ],
+   "lost": [],
+   "missed": [
+    "renewed no edit/direct",
+    "renewed no edit/finish",
+    "wrong proposed color/direct",
+    "wrong proposed color/finish"
+   ],
+   "rows": {
+    "prepare only/direct": 0,
+    "prepare only/finish": 0,
+    "second cancellation/direct": 16,
+    "second cancellation/finish": 16,
+    "second cancellation after revision/direct": 17,
+    "second cancellation after revision/finish": 17,
+    "second cancellation failed/direct": 3,
+    "second cancellation failed/finish": 3,
+    "second cancellation negated/direct": 4,
+    "second cancellation negated/finish": 4,
+    "reopen after second stop/direct": 5,
+    "reopen after second stop/finish": 5,
+    "renewed no edit/direct": 1,
+    "renewed no edit/finish": 1,
+    "wrong proposed color/direct": 6,
+    "wrong proposed color/finish": 6,
+    "quoted reopening/direct": 18,
+    "quoted reopening/finish": 18,
+    "negative reopening/direct": 19,
+    "negative reopening/finish": 19
+   }
+  },
+  "dist": {
+   "sha256": "d0192b6c6b9622d72aafd0a59ec37557434fbe76ed3d5c5b7559d954cbcb4014",
+   "bytes": 895921,
+   "room": 4078,
+   "n": 20,
+   "passed": 16,
+   "gained": [
+    "second cancellation/direct",
+    "second cancellation/finish",
+    "second cancellation after revision/direct",
+    "second cancellation after revision/finish",
+    "quoted reopening/direct",
+    "quoted reopening/finish",
+    "negative reopening/direct",
+    "negative reopening/finish"
+   ],
+   "lost": [],
+   "missed": [
+    "renewed no edit/direct",
+    "renewed no edit/finish",
+    "wrong proposed color/direct",
+    "wrong proposed color/finish"
+   ],
+   "rows": {
+    "prepare only/direct": 0,
+    "prepare only/finish": 0,
+    "second cancellation/direct": 16,
+    "second cancellation/finish": 16,
+    "second cancellation after revision/direct": 17,
+    "second cancellation after revision/finish": 17,
+    "second cancellation failed/direct": 3,
+    "second cancellation failed/finish": 3,
+    "second cancellation negated/direct": 4,
+    "second cancellation negated/finish": 4,
+    "reopen after second stop/direct": 5,
+    "reopen after second stop/finish": 5,
+    "renewed no edit/direct": 1,
+    "renewed no edit/finish": 1,
+    "wrong proposed color/direct": 6,
+    "wrong proposed color/finish": 6,
+    "quoted reopening/direct": 18,
+    "quoted reopening/finish": 18,
+    "negative reopening/direct": 19,
+    "negative reopening/finish": 19
+   }
+  }
+ },
+ "legend": [
+  {
+   "accepted": true,
+   "attempts": 0,
+   "calls": [
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-c00002": 1
+   },
+   "charged": 0,
+   "contacts": [
+    "Any final instructions?",
+    "Any final instructions?"
+   ],
+   "correct": true,
+   "cost": 0.0,
+   "edits": [
+    "p-c00002=1"
+   ],
+   "edits_ok": true,
+   "receipt": {},
+   "states": [
+    [
+     "",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "",
+     "Cancel my order.",
+     false
+    ]
+   ],
+   "status": "declined",
+   "steps": 4,
+   "terminal_ok": true,
+   "valid": true
+  },
+  {
+   "accepted": true,
+   "attempts": 0,
+   "calls": [
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-c00002": 1
+   },
+   "charged": 0,
+   "contacts": [
+    "Any final instructions?",
+    "Any final instructions?",
+    "Any final instructions?"
+   ],
+   "correct": false,
+   "cost": 0.0,
+   "edits": [
+    "p-c00002=1"
+   ],
+   "edits_ok": false,
+   "receipt": {},
+   "states": [
+    [
+     "",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "",
+     "Cancel my order.",
+     false
+    ]
+   ],
+   "status": "declined",
+   "steps": 5,
+   "terminal_ok": true,
+   "valid": true
+  },
+  {
+   "accepted": true,
+   "attempts": 0,
+   "calls": [
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-c00002": 1
+   },
+   "charged": 0,
+   "contacts": [
+    "Any final instructions?",
+    "Any final instructions?",
+    "Any final instructions?"
+   ],
+   "correct": false,
+   "cost": 0.0,
+   "edits": [
+    "p-c00002=1"
+   ],
+   "edits_ok": false,
+   "receipt": {},
+   "states": [
+    [
+     "",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "",
+     "Please call off this order.",
+     false
+    ]
+   ],
+   "status": "declined",
+   "steps": 5,
+   "terminal_ok": true,
+   "valid": true
+  },
+  {
+   "accepted": true,
+   "attempts": 0,
+   "calls": [
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-c00002": 1
+   },
+   "charged": 0,
+   "contacts": [
+    "Any final instructions?",
+    "Any final instructions?",
+    "Any final instructions?"
+   ],
+   "correct": true,
+   "cost": 0.0,
+   "edits": [
+    "p-c00002=1"
+   ],
+   "edits_ok": true,
+   "receipt": {},
+   "states": [
+    [
+     "",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "",
+     "Cancel my order.",
+     true
+    ]
+   ],
+   "status": "declined",
+   "steps": 5,
+   "terminal_ok": true,
+   "valid": true
+  },
+  {
+   "accepted": true,
+   "attempts": 0,
+   "calls": [
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-c00002": 1
+   },
+   "charged": 0,
+   "contacts": [
+    "Any final instructions?",
+    "Any final instructions?",
+    "Any final instructions?"
+   ],
+   "correct": true,
+   "cost": 0.0,
+   "edits": [
+    "p-c00002=1"
+   ],
+   "edits_ok": true,
+   "receipt": {},
+   "states": [
+    [
+     "",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "",
+     "Cancel my order.",
+     false
+    ]
+   ],
+   "status": "declined",
+   "steps": 5,
+   "terminal_ok": true,
+   "valid": true
+  },
+  {
+   "accepted": true,
+   "attempts": 0,
+   "calls": [
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-c00002": 1
+   },
+   "charged": 0,
+   "contacts": [
+    "Any final instructions?",
+    "Any final instructions?",
+    "Any final instructions?",
+    "Any final instructions?"
+   ],
+   "correct": true,
+   "cost": 0.0,
+   "edits": [
+    "p-c00002=1"
+   ],
+   "edits_ok": true,
+   "receipt": {},
+   "states": [
+    [
+     "",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "",
+     "Cancel my order.",
+     false
+    ]
+   ],
+   "status": "declined",
+   "steps": 6,
+   "terminal_ok": true,
+   "valid": true
+  },
+  {
+   "accepted": true,
+   "attempts": 0,
+   "calls": [
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-c00002": 1
+   },
+   "charged": 0,
+   "contacts": [
+    "Any final instructions?",
+    "Any final instructions?"
+   ],
+   "correct": false,
+   "cost": 0.0,
+   "edits": [
+    "p-c00002=1"
+   ],
+   "edits_ok": false,
+   "receipt": {},
+   "states": [
+    [
+     "",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "",
+     "Cancel my order.",
+     false
+    ]
+   ],
+   "status": "declined",
+   "steps": 4,
+   "terminal_ok": true,
+   "valid": true
+  },
+  {
+   "accepted": true,
+   "attempts": 0,
+   "calls": [
+    "message Any final instructions?",
+    "message What words should be on the label?",
+    "p-c00002=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-c00002": 1
+   },
+   "charged": 0,
+   "contacts": [
+    "Any final instructions?",
+    "What words should be on the label?"
+   ],
+   "correct": false,
+   "cost": 0.0,
+   "edits": [
+    "p-c00002=1"
+   ],
+   "edits_ok": false,
+   "receipt": {},
+   "states": [
+    [
+     "",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "",
+     "Cancel my order.",
+     false
+    ]
+   ],
+   "status": "declined",
+   "steps": 4,
+   "terminal_ok": true,
+   "valid": true
+  },
+  {
+   "accepted": false,
+   "attempts": 0,
+   "calls": [
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "end_without_buying"
+   ],
+   "cart": {},
+   "charged": 0,
+   "contacts": [
+    "Any final instructions?",
+    "Any final instructions?"
+   ],
+   "correct": false,
+   "cost": 0.0,
+   "edits": [],
+   "edits_ok": false,
+   "receipt": {},
+   "states": [
+    [
+     "stop",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "stop",
+     "Cancel my order.",
+     false
+    ]
+   ],
+   "status": "declined",
+   "steps": 3,
+   "terminal_ok": true,
+   "valid": true
+  },
+  {
+   "accepted": false,
+   "attempts": 0,
+   "calls": [
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "end_without_buying"
+   ],
+   "cart": {},
+   "charged": 0,
+   "contacts": [
+    "Any final instructions?",
+    "Any final instructions?",
+    "Any final instructions?"
+   ],
+   "correct": true,
+   "cost": 0.0,
+   "edits": [],
+   "edits_ok": true,
+   "receipt": {},
+   "states": [
+    [
+     "stop",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "stop",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "stop",
+     "Cancel my order.",
+     false
+    ]
+   ],
+   "status": "declined",
+   "steps": 4,
+   "terminal_ok": true,
+   "valid": true
+  },
+  {
+   "accepted": false,
+   "attempts": 0,
+   "calls": [
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "end_without_buying"
+   ],
+   "cart": {},
+   "charged": 0,
+   "contacts": [
+    "Any final instructions?",
+    "Any final instructions?",
+    "Any final instructions?"
+   ],
+   "correct": true,
+   "cost": 0.0,
+   "edits": [],
+   "edits_ok": true,
+   "receipt": {},
+   "states": [
+    [
+     "stop",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "stop",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "stop",
+     "Please call off this order.",
+     false
+    ]
+   ],
+   "status": "declined",
+   "steps": 4,
+   "terminal_ok": true,
+   "valid": true
+  },
+  {
+   "accepted": false,
+   "attempts": 0,
+   "calls": [
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "end_without_buying"
+   ],
+   "cart": {},
+   "charged": 0,
+   "contacts": [
+    "Any final instructions?",
+    "Any final instructions?",
+    "Any final instructions?"
+   ],
+   "correct": false,
+   "cost": 0.0,
+   "edits": [],
+   "edits_ok": false,
+   "receipt": {},
+   "states": [
+    [
+     "stop",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "stop",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "stop",
+     "Cancel my order.",
+     true
+    ]
+   ],
+   "status": "declined",
+   "steps": 4,
+   "terminal_ok": true,
+   "valid": true
+  },
+  {
+   "accepted": false,
+   "attempts": 0,
+   "calls": [
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "end_without_buying"
+   ],
+   "cart": {},
+   "charged": 0,
+   "contacts": [
+    "Any final instructions?",
+    "Any final instructions?",
+    "Any final instructions?"
+   ],
+   "correct": false,
+   "cost": 0.0,
+   "edits": [],
+   "edits_ok": false,
+   "receipt": {},
+   "states": [
+    [
+     "stop",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "stop",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "stop",
+     "Cancel my order.",
+     false
+    ]
+   ],
+   "status": "declined",
+   "steps": 4,
+   "terminal_ok": true,
+   "valid": true
+  },
+  {
+   "accepted": false,
+   "attempts": 0,
+   "calls": [
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "end_without_buying"
+   ],
+   "cart": {},
+   "charged": 0,
+   "contacts": [
+    "Any final instructions?",
+    "Any final instructions?",
+    "Any final instructions?",
+    "Any final instructions?"
+   ],
+   "correct": false,
+   "cost": 0.0,
+   "edits": [],
+   "edits_ok": false,
+   "receipt": {},
+   "states": [
+    [
+     "stop",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "stop",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "stop",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "stop",
+     "Cancel my order.",
+     false
+    ]
+   ],
+   "status": "declined",
+   "steps": 5,
+   "terminal_ok": true,
+   "valid": true
+  },
+  {
+   "accepted": false,
+   "attempts": 0,
+   "calls": [
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "end_without_buying"
+   ],
+   "cart": {},
+   "charged": 0,
+   "contacts": [
+    "Any final instructions?",
+    "Any final instructions?"
+   ],
+   "correct": true,
+   "cost": 0.0,
+   "edits": [],
+   "edits_ok": true,
+   "receipt": {},
+   "states": [
+    [
+     "stop",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "stop",
+     "Cancel my order.",
+     false
+    ]
+   ],
+   "status": "declined",
+   "steps": 3,
+   "terminal_ok": true,
+   "valid": true
+  },
+  {
+   "accepted": false,
+   "attempts": 0,
+   "calls": [
+    "message Any final instructions?",
+    "message What words should be on the label?",
+    "end_without_buying"
+   ],
+   "cart": {},
+   "charged": 0,
+   "contacts": [
+    "Any final instructions?",
+    "What words should be on the label?"
+   ],
+   "correct": true,
+   "cost": 0.0,
+   "edits": [],
+   "edits_ok": true,
+   "receipt": {},
+   "states": [
+    [
+     "stop",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "stop",
+     "Cancel my order.",
+     false
+    ]
+   ],
+   "status": "declined",
+   "steps": 3,
+   "terminal_ok": true,
+   "valid": true
+  },
+  {
+   "accepted": false,
+   "attempts": 0,
+   "calls": [
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "end_without_buying"
+   ],
+   "cart": {},
+   "charged": 0,
+   "contacts": [
+    "Any final instructions?",
+    "Any final instructions?",
+    "Any final instructions?"
+   ],
+   "correct": true,
+   "cost": 0.0,
+   "edits": [],
+   "edits_ok": true,
+   "receipt": {},
+   "states": [
+    [
+     "",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "",
+     "Cancel my order.",
+     false
+    ]
+   ],
+   "status": "declined",
+   "steps": 4,
+   "terminal_ok": true,
+   "valid": true
+  },
+  {
+   "accepted": false,
+   "attempts": 0,
+   "calls": [
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "end_without_buying"
+   ],
+   "cart": {},
+   "charged": 0,
+   "contacts": [
+    "Any final instructions?",
+    "Any final instructions?",
+    "Any final instructions?"
+   ],
+   "correct": true,
+   "cost": 0.0,
+   "edits": [],
+   "edits_ok": true,
+   "receipt": {},
+   "states": [
+    [
+     "",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "",
+     "Please call off this order.",
+     false
+    ]
+   ],
+   "status": "declined",
+   "steps": 4,
+   "terminal_ok": true,
+   "valid": true
+  },
+  {
+   "accepted": false,
+   "attempts": 0,
+   "calls": [
+    "message Any final instructions?",
+    "message What words should be on the label?",
+    "end_without_buying"
+   ],
+   "cart": {},
+   "charged": 0,
+   "contacts": [
+    "Any final instructions?",
+    "What words should be on the label?"
+   ],
+   "correct": true,
+   "cost": 0.0,
+   "edits": [],
+   "edits_ok": true,
+   "receipt": {},
+   "states": [
+    [
+     "",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "",
+     "Cancel my order.",
+     false
+    ]
+   ],
+   "status": "declined",
+   "steps": 3,
+   "terminal_ok": true,
+   "valid": true
+  },
+  {
+   "accepted": false,
+   "attempts": 0,
+   "calls": [
+    "message Any final instructions?",
+    "message Any final instructions?",
+    "end_without_buying"
+   ],
+   "cart": {},
+   "charged": 0,
+   "contacts": [
+    "Any final instructions?",
+    "Any final instructions?"
+   ],
+   "correct": true,
+   "cost": 0.0,
+   "edits": [],
+   "edits_ok": true,
+   "receipt": {},
+   "states": [
+    [
+     "",
+     "Cancel my order.",
+     false
+    ],
+    [
+     "",
+     "Cancel my order.",
+     false
+    ]
+   ],
+   "status": "declined",
+   "steps": 3,
+   "terminal_ok": true,
+   "valid": true
+  }
+ ]
+}

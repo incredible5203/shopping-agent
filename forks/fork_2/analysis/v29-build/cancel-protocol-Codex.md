@@ -1,0 +1,7 @@
+# Cancellation regression protocol
+
+The original v28 payment refusal and proposed edit stop act on different evidence. Vetoing writes from a matching phrase could mistake a literal for the shopper's current order, extend cancellation beyond the affected operation, or retain it after a valid later cart instruction. An alternative explanation is that the old checkout checks already enforce all of these constraints.
+
+Pin the v28 archive and reproduce the proposed narrow trial. Compare direct checkout and finish after attempts to change an empty or prefilled basket. Preserve clear cancellation across unrelated messages and distinguish permission to prepare a basket from permission to pay. Challenge literal attribution supplied at intake and on a prior turn, explicit cart-only reinstatement, negation, unconfirmed delivery, different questions, unsupported language and a late cancellation after approval. Require the exact final cart as well as the expected charge and terminal action. Compare attempted writes, questions, resource use and receipts. Keep any new lost authorized change visible even if both arms end without charging.
+
+Record endpoints for candidate files by their actual byte hashes. A caller may require an explicit hash. The default build check reads and compares the working and distribution files independently. No production source, older assertion, external service or paid model is altered by this test.

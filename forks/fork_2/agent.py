@@ -2302,7 +2302,7 @@ class Runtime:
         if preview and (name!=self.role('compare') or list(self.roles.values()).count(name)!=1):
             return
         self.checkout_blocked = self.edit_hold = self.held_call = ''
-        if self.mandate=='stop' and name==self.role('cart') and not self.is_refuse(name,args):
+        if (self.mandate=='stop' or getattr(self,'cart_cancelled',False)) and name==self.role('cart') and not self.is_refuse(name,args):
             self.edit_hold = 'Shopping cancelled'
             return None
         if name == self.role('cart') and self.pending_write:
@@ -8640,6 +8640,28 @@ class Interview:
                     r"^\s*(?:please )?cancel(?: please)?[.! ]*$", words, re.I) and not re.search(
                     r"\b(?:do not|don.t|never) (?:want to )?(?:cancel|stop|abort|withdraw|revoke)\b", words, re.I):
                 self.cancelled_order = words[:300]
+            direct=(answer in (words,{'reply':words},{'value':words}) or isinstance(answer,dict)
+                    and answer.get('delivered') is True and answer=={'reply':words,'delivered':True})
+            order_turn=direct and getattr(self,'order_dialogue',True) and re.fullmatch(r'(?:any (?:final |further )?instructions|(?:may|can|shall|should) i (?:check out|place (?:the|your) order))\?',text.strip(),re.I)
+            instruction=' '.join(words.lower().split()).rstrip('.!')
+            if self.cancelled_order and order_turn and len(self.items)==1 and self.items[0].qty==1 and re.fullmatch(
+                    r'(?:no,? |please )?(?:cancel|call off|abort) (?:my |the |this )?(?:order|purchase|checkout)',instruction):
+                item=self.items[0].name.lower()
+                if re.fullmatch(r'[\w -]+',item) and re.fullmatch(
+                        r'(?:please )?(?:buy|order) (?:one|an?|1) '+re.escape(item)+r'(?:[.!] (?:please )?(?:leave (?:the|my) (?:cart|basket) alone|do not add anything to (?:the|my) (?:cart|basket)))?',
+                        ' '.join(self.request.lower().split()).rstrip('.!')):
+                    self.cart_cancelled=True
+            elif order_turn and getattr(self,'cart_cancelled',False) and len(self.items)==1:
+                product=r'(?:the |an? |one )?(?:[\w-]+ )?'+re.escape(self.items[0].name.lower())
+                if re.fullmatch(r"(?:i(?: have|'ve)? changed my mind[.,] )?(?:please )?(?:(?:put|add) "+product+
+                        r" (?:in|into|to) (?:my|the|a) (?:cart|basket)|prepare (?:my|the|a) (?:cart|basket)(?: again)? with "+product+
+                        r")(?: only|(?:\. |,? (?:but|and) )(?:do not|don't) (?:pay|check out|buy))",instruction):
+                    self.cart_cancelled=False
+                elif not re.fullmatch(r'yes|yes,? proceed|go ahead|i approve|i (?:prefer|like) [\w-]+|[\w-]+, please',instruction):
+                    self.order_dialogue=False
+            else:
+                self.order_dialogue=bool(order_turn and re.fullmatch(
+                    r'yes|yes,? proceed|go ahead|i approve|[\w-]+, please|(?:please )?switch to (?:a|the) [\w-]+ [\w-]+ before buying it',instruction))
             if self.cart_lines:
                 self.note_exclusions(words)
         if approval is not None:
@@ -14395,6 +14417,7 @@ class Ending:
             self.log({'kind': 'checkout_refresh', 'id': ident, 'tool': tool, 'remaining': sorted(needed)})
 
     def refresh_checkout(self):
+        if self.left()<=1 and (not self.process or self.msg_used>=self.msg_limit): return
         cart_tool = self.role('cart_view')
         lines = self.checkout_quote_cart() if self.checkout_quote_start is not None else self.cart_ids()
         ids = [ident for ident in lines if ident in self.checkout_pending]

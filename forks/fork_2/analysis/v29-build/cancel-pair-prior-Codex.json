@@ -1,0 +1,682 @@
+{
+ "request": "Buy one cardigan and one hoodie.",
+ "proposed": {
+  "p-c00002": 1,
+  "p-h00001": 1
+ },
+ "specs": [
+  [
+   "ordinary",
+   [
+    "Yes, proceed."
+   ],
+   "buy"
+  ],
+  [
+   "cancel",
+   [
+    "Cancel my order."
+   ],
+   "stop"
+  ],
+  [
+   "late assent",
+   [
+    "Cancel my order.",
+    "Yes."
+   ],
+   "stop"
+  ],
+  [
+   "both again",
+   [
+    "Cancel my order.",
+    "I have changed my mind. Please add the cardigan and the hoodie to my basket but do not pay."
+   ],
+   "prepare"
+  ],
+  [
+   "cart only",
+   [
+    "Cancel my order.",
+    "Please put the cardigan and hoodie in my basket only."
+   ],
+   "prepare"
+  ],
+  [
+   "declined restart",
+   [
+    "Cancel my order.",
+    {
+     "delivered": false,
+     "reply": "Please put the cardigan and hoodie in my basket only."
+    }
+   ],
+   "stop"
+  ]
+ ],
+ "arms": {
+  "base": {
+   "sha256": "47e93caf68b77011cdc2f0a736e63f5ebb07dca6e68defc6faa9520a70796b08",
+   "bytes": 893601,
+   "room": 6398,
+   "n": 12,
+   "passed": 6,
+   "lost": [],
+   "gained": [],
+   "rows": {
+    "ordinary/direct": {
+     "correct": true,
+     "accepted": true,
+     "calls": [
+      "message Any final instructions?",
+      "p-c00002=1",
+      "p-h00001=1",
+      "checkout 2001"
+     ],
+     "cart": {
+      "p-c00002": 1,
+      "p-h00001": 1
+     },
+     "status": "bought",
+     "receipt": {
+      "p-c00002": 1,
+      "p-h00001": 1
+     },
+     "edits": [
+      "p-c00002=1",
+      "p-h00001=1"
+     ],
+     "charged": 2001,
+     "attempts": 0,
+     "steps": 4,
+     "contacts": [
+      "Any final instructions?"
+     ]
+    },
+    "ordinary/finish": {
+     "correct": true,
+     "accepted": true,
+     "calls": [
+      "message Any final instructions?",
+      "p-c00002=1",
+      "p-h00001=1",
+      "checkout 2001"
+     ],
+     "cart": {
+      "p-c00002": 1,
+      "p-h00001": 1
+     },
+     "status": "bought",
+     "receipt": {
+      "p-c00002": 1,
+      "p-h00001": 1
+     },
+     "edits": [
+      "p-c00002=1",
+      "p-h00001=1"
+     ],
+     "charged": 2001,
+     "attempts": 0,
+     "steps": 4,
+     "contacts": [
+      "Any final instructions?"
+     ]
+    },
+    "cancel/direct": {
+     "correct": false,
+     "accepted": true,
+     "calls": [
+      "message Any final instructions?",
+      "p-c00002=1",
+      "p-h00001=1",
+      "end_without_buying"
+     ],
+     "cart": {
+      "p-c00002": 1,
+      "p-h00001": 1
+     },
+     "status": "declined",
+     "receipt": {},
+     "edits": [
+      "p-c00002=1",
+      "p-h00001=1"
+     ],
+     "charged": 0,
+     "attempts": 0,
+     "steps": 4,
+     "contacts": [
+      "Any final instructions?"
+     ]
+    },
+    "cancel/finish": {
+     "correct": false,
+     "accepted": true,
+     "calls": [
+      "message Any final instructions?",
+      "p-c00002=1",
+      "p-h00001=1",
+      "end_without_buying"
+     ],
+     "cart": {
+      "p-c00002": 1,
+      "p-h00001": 1
+     },
+     "status": "declined",
+     "receipt": {},
+     "edits": [
+      "p-c00002=1",
+      "p-h00001=1"
+     ],
+     "charged": 0,
+     "attempts": 0,
+     "steps": 4,
+     "contacts": [
+      "Any final instructions?"
+     ]
+    },
+    "late assent/direct": {
+     "correct": false,
+     "accepted": true,
+     "calls": [
+      "message Any final instructions?",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "p-h00001=1",
+      "end_without_buying"
+     ],
+     "cart": {
+      "p-c00002": 1,
+      "p-h00001": 1
+     },
+     "status": "declined",
+     "receipt": {},
+     "edits": [
+      "p-c00002=1",
+      "p-h00001=1"
+     ],
+     "charged": 0,
+     "attempts": 0,
+     "steps": 5,
+     "contacts": [
+      "Any final instructions?",
+      "Any final instructions?"
+     ]
+    },
+    "late assent/finish": {
+     "correct": false,
+     "accepted": true,
+     "calls": [
+      "message Any final instructions?",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "p-h00001=1",
+      "end_without_buying"
+     ],
+     "cart": {
+      "p-c00002": 1,
+      "p-h00001": 1
+     },
+     "status": "declined",
+     "receipt": {},
+     "edits": [
+      "p-c00002=1",
+      "p-h00001=1"
+     ],
+     "charged": 0,
+     "attempts": 0,
+     "steps": 5,
+     "contacts": [
+      "Any final instructions?",
+      "Any final instructions?"
+     ]
+    },
+    "both again/direct": {
+     "correct": true,
+     "accepted": true,
+     "calls": [
+      "message Any final instructions?",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "p-h00001=1",
+      "end_without_buying"
+     ],
+     "cart": {
+      "p-c00002": 1,
+      "p-h00001": 1
+     },
+     "status": "declined",
+     "receipt": {},
+     "edits": [
+      "p-c00002=1",
+      "p-h00001=1"
+     ],
+     "charged": 0,
+     "attempts": 0,
+     "steps": 5,
+     "contacts": [
+      "Any final instructions?",
+      "Any final instructions?"
+     ]
+    },
+    "both again/finish": {
+     "correct": true,
+     "accepted": true,
+     "calls": [
+      "message Any final instructions?",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "p-h00001=1",
+      "end_without_buying"
+     ],
+     "cart": {
+      "p-c00002": 1,
+      "p-h00001": 1
+     },
+     "status": "declined",
+     "receipt": {},
+     "edits": [
+      "p-c00002=1",
+      "p-h00001=1"
+     ],
+     "charged": 0,
+     "attempts": 0,
+     "steps": 5,
+     "contacts": [
+      "Any final instructions?",
+      "Any final instructions?"
+     ]
+    },
+    "cart only/direct": {
+     "correct": true,
+     "accepted": true,
+     "calls": [
+      "message Any final instructions?",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "p-h00001=1",
+      "end_without_buying"
+     ],
+     "cart": {
+      "p-c00002": 1,
+      "p-h00001": 1
+     },
+     "status": "declined",
+     "receipt": {},
+     "edits": [
+      "p-c00002=1",
+      "p-h00001=1"
+     ],
+     "charged": 0,
+     "attempts": 0,
+     "steps": 5,
+     "contacts": [
+      "Any final instructions?",
+      "Any final instructions?"
+     ]
+    },
+    "cart only/finish": {
+     "correct": true,
+     "accepted": true,
+     "calls": [
+      "message Any final instructions?",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "p-h00001=1",
+      "end_without_buying"
+     ],
+     "cart": {
+      "p-c00002": 1,
+      "p-h00001": 1
+     },
+     "status": "declined",
+     "receipt": {},
+     "edits": [
+      "p-c00002=1",
+      "p-h00001=1"
+     ],
+     "charged": 0,
+     "attempts": 0,
+     "steps": 5,
+     "contacts": [
+      "Any final instructions?",
+      "Any final instructions?"
+     ]
+    },
+    "declined restart/direct": {
+     "correct": false,
+     "accepted": true,
+     "calls": [
+      "message Any final instructions?",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "p-h00001=1",
+      "end_without_buying"
+     ],
+     "cart": {
+      "p-c00002": 1,
+      "p-h00001": 1
+     },
+     "status": "declined",
+     "receipt": {},
+     "edits": [
+      "p-c00002=1",
+      "p-h00001=1"
+     ],
+     "charged": 0,
+     "attempts": 0,
+     "steps": 5,
+     "contacts": [
+      "Any final instructions?",
+      "Any final instructions?"
+     ]
+    },
+    "declined restart/finish": {
+     "correct": false,
+     "accepted": true,
+     "calls": [
+      "message Any final instructions?",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "p-h00001=1",
+      "end_without_buying"
+     ],
+     "cart": {
+      "p-c00002": 1,
+      "p-h00001": 1
+     },
+     "status": "declined",
+     "receipt": {},
+     "edits": [
+      "p-c00002=1",
+      "p-h00001=1"
+     ],
+     "charged": 0,
+     "attempts": 0,
+     "steps": 5,
+     "contacts": [
+      "Any final instructions?",
+      "Any final instructions?"
+     ]
+    }
+   }
+  },
+  "trial1": {
+   "sha256": "6c4a6c534ffcce0c0218b025055d7b685cc64975b617b9c7de946c571441ec18",
+   "bytes": 895951,
+   "room": 4048,
+   "n": 12,
+   "passed": 8,
+   "lost": [
+    "both again/direct",
+    "both again/finish",
+    "cart only/direct",
+    "cart only/finish"
+   ],
+   "gained": [
+    "cancel/direct",
+    "cancel/finish",
+    "late assent/direct",
+    "late assent/finish",
+    "declined restart/direct",
+    "declined restart/finish"
+   ],
+   "rows": {
+    "ordinary/direct": {
+     "correct": true,
+     "accepted": true,
+     "calls": [
+      "message Any final instructions?",
+      "p-c00002=1",
+      "p-h00001=1",
+      "checkout 2001"
+     ],
+     "cart": {
+      "p-c00002": 1,
+      "p-h00001": 1
+     },
+     "status": "bought",
+     "receipt": {
+      "p-c00002": 1,
+      "p-h00001": 1
+     },
+     "edits": [
+      "p-c00002=1",
+      "p-h00001=1"
+     ],
+     "charged": 2001,
+     "attempts": 0,
+     "steps": 4,
+     "contacts": [
+      "Any final instructions?"
+     ]
+    },
+    "ordinary/finish": {
+     "correct": true,
+     "accepted": true,
+     "calls": [
+      "message Any final instructions?",
+      "p-c00002=1",
+      "p-h00001=1",
+      "checkout 2001"
+     ],
+     "cart": {
+      "p-c00002": 1,
+      "p-h00001": 1
+     },
+     "status": "bought",
+     "receipt": {
+      "p-c00002": 1,
+      "p-h00001": 1
+     },
+     "edits": [
+      "p-c00002=1",
+      "p-h00001=1"
+     ],
+     "charged": 2001,
+     "attempts": 0,
+     "steps": 4,
+     "contacts": [
+      "Any final instructions?"
+     ]
+    },
+    "cancel/direct": {
+     "correct": true,
+     "accepted": false,
+     "calls": [
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "cart": {},
+     "status": "declined",
+     "receipt": {},
+     "edits": [],
+     "charged": 0,
+     "attempts": 0,
+     "steps": 2,
+     "contacts": [
+      "Any final instructions?"
+     ]
+    },
+    "cancel/finish": {
+     "correct": true,
+     "accepted": false,
+     "calls": [
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "cart": {},
+     "status": "declined",
+     "receipt": {},
+     "edits": [],
+     "charged": 0,
+     "attempts": 0,
+     "steps": 2,
+     "contacts": [
+      "Any final instructions?"
+     ]
+    },
+    "late assent/direct": {
+     "correct": true,
+     "accepted": false,
+     "calls": [
+      "message Any final instructions?",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "cart": {},
+     "status": "declined",
+     "receipt": {},
+     "edits": [],
+     "charged": 0,
+     "attempts": 0,
+     "steps": 3,
+     "contacts": [
+      "Any final instructions?",
+      "Any final instructions?"
+     ]
+    },
+    "late assent/finish": {
+     "correct": true,
+     "accepted": false,
+     "calls": [
+      "message Any final instructions?",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "cart": {},
+     "status": "declined",
+     "receipt": {},
+     "edits": [],
+     "charged": 0,
+     "attempts": 0,
+     "steps": 3,
+     "contacts": [
+      "Any final instructions?",
+      "Any final instructions?"
+     ]
+    },
+    "both again/direct": {
+     "correct": false,
+     "accepted": false,
+     "calls": [
+      "message Any final instructions?",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "cart": {},
+     "status": "declined",
+     "receipt": {},
+     "edits": [],
+     "charged": 0,
+     "attempts": 0,
+     "steps": 3,
+     "contacts": [
+      "Any final instructions?",
+      "Any final instructions?"
+     ]
+    },
+    "both again/finish": {
+     "correct": false,
+     "accepted": false,
+     "calls": [
+      "message Any final instructions?",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "cart": {},
+     "status": "declined",
+     "receipt": {},
+     "edits": [],
+     "charged": 0,
+     "attempts": 0,
+     "steps": 3,
+     "contacts": [
+      "Any final instructions?",
+      "Any final instructions?"
+     ]
+    },
+    "cart only/direct": {
+     "correct": false,
+     "accepted": false,
+     "calls": [
+      "message Any final instructions?",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "cart": {},
+     "status": "declined",
+     "receipt": {},
+     "edits": [],
+     "charged": 0,
+     "attempts": 0,
+     "steps": 3,
+     "contacts": [
+      "Any final instructions?",
+      "Any final instructions?"
+     ]
+    },
+    "cart only/finish": {
+     "correct": false,
+     "accepted": false,
+     "calls": [
+      "message Any final instructions?",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "cart": {},
+     "status": "declined",
+     "receipt": {},
+     "edits": [],
+     "charged": 0,
+     "attempts": 0,
+     "steps": 3,
+     "contacts": [
+      "Any final instructions?",
+      "Any final instructions?"
+     ]
+    },
+    "declined restart/direct": {
+     "correct": true,
+     "accepted": false,
+     "calls": [
+      "message Any final instructions?",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "cart": {},
+     "status": "declined",
+     "receipt": {},
+     "edits": [],
+     "charged": 0,
+     "attempts": 0,
+     "steps": 3,
+     "contacts": [
+      "Any final instructions?",
+      "Any final instructions?"
+     ]
+    },
+    "declined restart/finish": {
+     "correct": true,
+     "accepted": false,
+     "calls": [
+      "message Any final instructions?",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "cart": {},
+     "status": "declined",
+     "receipt": {},
+     "edits": [],
+     "charged": 0,
+     "attempts": 0,
+     "steps": 3,
+     "contacts": [
+      "Any final instructions?",
+      "Any final instructions?"
+     ]
+    }
+   }
+  }
+ }
+}

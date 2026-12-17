@@ -1,0 +1,139 @@
+{
+  "control": "47e93caf68b77011cdc2f0a736e63f5ebb07dca6e68defc6faa9520a70796b08",
+  "source": "d0192b6c6b9622d72aafd0a59ec37557434fbe76ed3d5c5b7559d954cbcb4014",
+  "bytes": 895921,
+  "increase": 2320,
+  "under_strict_limit": 4078,
+  "changes": [
+    {
+      "method": "Runtime.act",
+      "lines": [
+        2305,
+        2305
+      ],
+      "bytes": 42
+    },
+    {
+      "method": "Interview.note_reply",
+      "lines": [
+        8643,
+        8664
+      ],
+      "bytes": 2188
+    },
+    {
+      "method": "Ending.refresh_checkout",
+      "lines": [
+        14420,
+        14420
+      ],
+      "bytes": 90
+    }
+  ],
+  "ast_after_reversal": "09f95bc8ef2614a42e5d3f0456ffcace369c0ba971973665ff7d23c694c82e6b",
+  "ast_original": "09f95bc8ef2614a42e5d3f0456ffcace369c0ba971973665ff7d23c694c82e6b",
+  "declarations": 1281,
+  "functions": 1243,
+  "signature_hash": "2b1799086f7de6c21c24769d5861aa5dd5b9da2e71b20fd76d4477391d0e9e8e",
+  "imports": 11,
+  "imports_hash": "de3da056d64fbe03897e0efb24438f982cbd554b6163fc1da14d906bb9414667",
+  "formatted_strings": 443,
+  "format_hash": "f488a0c91c6f8ef4342ec08434e80870b1ad3e6555e67410c73f58f31997b969",
+  "old_string_occurrences": 7192,
+  "inserted_strings": 23,
+  "prior_strings_lost": 0,
+  "sites": {
+    "refresh_checkout": {
+      "count": 4,
+      "from_methods": {
+        "Runtime.act": 1,
+        "CartGate.gate": 1,
+        "Ending.purchase_hold": 1,
+        "Ending.finish": 1
+      },
+      "exact_calls": "52902b9515c1ab23530c01e01abfdd15b431cf09ba27e774158a5f835194834c"
+    },
+    "act": {
+      "count": 24,
+      "from_methods": {
+        "CatalogOpens.see": 1,
+        "SearchStore.judge_store": 1,
+        "SearchDepth.run_cart": 1,
+        "SearchDepth.read_next_pages": 1,
+        "SearchHunt.read_through": 1,
+        "Interview.send": 1,
+        "CartGate.gate": 1,
+        "CartLines.set_cart": 1,
+        "CartLines.run_count_calls": 1,
+        "CartCheck.reread_offers": 1,
+        "CartFill.carry_plan": 2,
+        "Ending.bare_finish": 1,
+        "Ending.finish": 1,
+        "Ending.swap_line": 1,
+        "Ending.refresh_checkout": 1,
+        "Ending.cart_basket": 1,
+        "Ending.order_proven": 1,
+        "Ending.decline_now": 1,
+        "Loom.compare_gap": 1,
+        "Loom.late_swap": 1,
+        "Loom.swap_checkout": 1,
+        "Loom.buy_holds": 1,
+        "Loom.carry_out": 1
+      },
+      "exact_calls": "0ca5bfda396fb04a5439a524f81467eaf1f72021418e5d4d28ae4fb87f5404ab"
+    },
+    "note_reply": {
+      "count": 1,
+      "from_methods": {
+        "Interview.send": 1
+      },
+      "exact_calls": "53b36c3f47646f97352628e14a84c403dd9cd362c6ca403255b4a18a41a8fc64"
+    }
+  },
+  "cancellation_fields": [
+    "cart_cancelled",
+    "order_dialogue"
+  ],
+  "cancellation_calls": {
+    "isinstance": 1,
+    "answer.get": 1,
+    "getattr": 2,
+    "re.fullmatch": 7,
+    "text.strip": 1,
+    "' '.join(words.lower().split()).rstrip": 1,
+    "' '.join": 2,
+    "words.lower().split": 1,
+    "words.lower": 1,
+    "self.items[0].name.lower": 2,
+    "len": 2,
+    "bool": 1,
+    "' '.join(self.request.lower().split()).rstrip": 1,
+    "re.escape": 2,
+    "self.request.lower().split": 1,
+    "self.request.lower": 1
+  },
+  "bytecode": {
+    "old": 2089,
+    "new": 2089,
+    "preserved": 2086,
+    "changed": [
+      "Ending.refresh_checkout",
+      "Interview.note_reply",
+      "Runtime.act"
+    ],
+    "added": [],
+    "control": "cf6b5c68379433df417964f5ba901d1766109450be30b5051c7525e72a64dc78",
+    "working": "493142ef8cfe52a0b42e8737658e534388a7c4f42cda5fabe9db6cc6a5fcf96e",
+    "ignores": [
+      "source path",
+      "first line",
+      "position and line tables"
+    ]
+  },
+  "detectors": {
+    "literal change": true,
+    "two-action cutoff": true
+  },
+  "python": "3.12.15",
+  "distribution_equals_working": true
+}
