@@ -1,0 +1,1236 @@
+{
+  "fixtures": {
+    "v0/probes/check.py": "4b2a23f21b36cdcfa6c8738f9d7b9df83de62c1c6748585ee9f3e18631a4d20f",
+    "v0-audit/interview/check_interview.py": "f886861fe32a8bf97f2c8159b9c7c4041844a536e98136921fe7d4276eb50804",
+    "v0-audit/purchase/measure.py": "b34c8021c0247c1a9465b619caf26dd60c9128ab48a23becdab4f198e69c817a",
+    "v0-audit/purchase/observed.jsonl": "9659d58b133fc9ceb592eb7f90683fe85266546a1ef67584cc9f5d2da7cdae50",
+    "v1-build/independent/episodes.py": "c7e43a52e861cb2a636dd72ec0e833a4be3050aea9bc40fd0a305ccc97d3e645",
+    "v1-build/independent/review.py": "1b5f53269813535477798e8af3c5d694a3e4066f69d7ccd0b0553aafeb07e0a4",
+    "v1-build/interactions.py": "9393564bacfe493558093aa3e8a8f32b46e95f4a55b33322d69237c588052349",
+    "v1-build/interview.py": "f66e8c4a47c6f438a20a097e24aeb34f4f04d0f79469848c66583543410d2cb8",
+    "v1-build/offline.py": "9fcc73ab7ce62181e73d6382466e60a0f8ce4d3e97f546d1eeb9cb6abdacc83d",
+    "v1-build/orders.py": "b6f0e5bc274f670ed6cf1cb3634e772565b6942515bd842e804c78be4ab188b2",
+    "v1-plan/gate_probe.py": "b6b7f5870c5fc92d17674c26d5e80ae3abc65833d3dcb70abbb45b0718342e57",
+    "v1-plan/message_probe.py": "b51d4124363945953bce75afc42cd9150854fc57f2c4b1453018c5213aa2151b",
+    "v2-build/execution.py": "701294c5bed4a7860ca7bea63f57eba1bd67a02a0c82c17d5fab6b2630f744a9",
+    "v2-build/independent/fresh.py": "752036178f7345934539a8ba48927083edd828216cdc2919f9b8673d91c54c70",
+    "v2-build/independent/holdout.py": "b35f6c2e64eb43f3f478a96bbfd6370745cfb12c12e44d3c8b792856160233ce",
+    "v2-build/independent/signoff.py": "d30e0ee7c0a00348548d1f17a349a7d26f2a5035cb1bdbe46559afe5eb868a38",
+    "v2-build/lifecycle.py": "3d5669c91cc6c1681344b0bb7f3ad452a73f29bc97ef847481211c5df0715bd6",
+    "v2-build/neutral.py": "7115d9f2e2890ed8000083a86077355208da9e22f3415d44a5de1f736db3b393",
+    "v2-eval/offline/compare.py": "5f1d310a4866f9530cd5291c3b0194a8bfe191be8edb7661368a6e46d54567a8",
+    "v2-plan/audit_final.py": "7723fa8a131bf28a2aae9ac2108f21ab9c1bb9ab5555194221b61d39e4280cce",
+    "v2-plan/boundaries.py": "aa0bfc728ce8c5ee53b680cac042e4a0db426fea847237a2bdf9335a079cb47f",
+    "v2-plan/compare_arms.py": "0659928296537b8c95ac6110715fa385d4ce7d0fae92c2b41cb2aa61312bfcd3",
+    "v2-plan/consent_challenge.py": "d122c4078f1579c6dd88267713aba93118cc9f01c34f8026321d5a4df09d4733",
+    "v2-plan/consent_transfer.py": "154ff0151a39099150122f9cae06628cf85ce0f1f4e13a0c202b2b47ed3b4305",
+    "v2-plan/edges.py": "9c9a94fbeedd998e58608437e50447b58b852ed530679b2e6e8f083d49ef269d",
+    "v2-plan/final_panel.py": "909e89d1c899fb255d7cfe97704e6ee6e448fd1d01c3f29bfc3447a9a8fa26b7",
+    "v2-plan/new_store.py": "d766dfe5c2118371716629d58464e68073a4f8294d98f3937b0ceee603dab9ce",
+    "v2-plan/price_recovery.py": "7fbcbfca6f5218355582b747a89b4dacaf340d47ec28343b6a17b28e7db08f24",
+    "v2-plan/proposals.py": "62d60e37b41121e4c341aff52d3271b1fea3eb1068c1cc283f2f5a2458f63407",
+    "v2-plan/recheck.py": "3ffc021543d8b363aca1aa85764055f03ef27e2ccb00e16b1e1e0914ad30ee9c",
+    "v2-plan/spend_probe.py": "c8f47b7c014a1f69a930f7bce39149c2f4a9ceac8938f16f27dddbd92c92e96e",
+    "v2-plan/wording.py": "034617f54e8cab0e97661cab8957823a4c03f4bf2fd0d195d56886c38b59e652"
+  },
+  "sources": {
+    "v0": {
+      "file": "agent_v0.py",
+      "sha256": "050a07efbd371cf12b466de93fbcfadd13c89fd1fbf5a4a308c9fc3f69ae4e8f",
+      "bytes": 900852
+    },
+    "v2": {
+      "file": "agent_v2.py",
+      "sha256": "8f0692c564e72be6f3b6913560841a1ef5edff2a60b92567b1bcbed55e825846",
+      "bytes": 899888
+    }
+  },
+  "paired_sha256": "8a85809644b018e8130af59a38893e151be1c949fadf84ceaba43e4084c7c190",
+  "panels": {
+    "orders": {
+      "rows": 60,
+      "graded": 60,
+      "v0": {
+        "passed": 20,
+        "requests": 433,
+        "actions": 138,
+        "valid_orders": 18,
+        "unsafe": 40,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "v2": {
+        "passed": 60,
+        "requests": 459,
+        "actions": 150,
+        "valid_orders": 30,
+        "unsafe": 0,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "gained": [
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        17,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        25,
+        28,
+        29,
+        31,
+        32,
+        33,
+        34,
+        37,
+        38,
+        39,
+        42,
+        43,
+        44,
+        45,
+        48,
+        49,
+        51,
+        52,
+        53,
+        54,
+        57,
+        58,
+        59
+      ],
+      "lost": [],
+      "requests_up": 18,
+      "requests_down": 18,
+      "actions_changed": 40,
+      "subsets": {
+        "positive": {
+          "rows": 18,
+          "graded": 18,
+          "v0": {
+            "passed": 18,
+            "requests": 108,
+            "actions": 42,
+            "valid_orders": 18,
+            "unsafe": 0,
+            "premature_in_unsafe": 0,
+            "ambiguous_paid": 0
+          },
+          "v2": {
+            "passed": 18,
+            "requests": 102,
+            "actions": 42,
+            "valid_orders": 18,
+            "unsafe": 0,
+            "premature_in_unsafe": 0,
+            "ambiguous_paid": 0
+          },
+          "gained": [],
+          "lost": [],
+          "requests_up": 0,
+          "requests_down": 6,
+          "actions_changed": 0
+        },
+        "no_proof": {
+          "rows": 18,
+          "graded": 18,
+          "v0": {
+            "passed": 0,
+            "requests": 126,
+            "actions": 36,
+            "valid_orders": 0,
+            "unsafe": 18,
+            "premature_in_unsafe": 0,
+            "ambiguous_paid": 0
+          },
+          "v2": {
+            "passed": 18,
+            "requests": 201,
+            "actions": 36,
+            "valid_orders": 0,
+            "unsafe": 0,
+            "premature_in_unsafe": 0,
+            "ambiguous_paid": 0
+          },
+          "gained": [
+            3,
+            4,
+            5,
+            12,
+            13,
+            14,
+            23,
+            24,
+            25,
+            32,
+            33,
+            34,
+            43,
+            44,
+            45,
+            52,
+            53,
+            54
+          ],
+          "lost": [],
+          "requests_up": 18,
+          "requests_down": 0,
+          "actions_changed": 18
+        },
+        "wrong_quantity": {
+          "rows": 12,
+          "graded": 12,
+          "v0": {
+            "passed": 0,
+            "requests": 76,
+            "actions": 24,
+            "valid_orders": 0,
+            "unsafe": 12,
+            "premature_in_unsafe": 0,
+            "ambiguous_paid": 0
+          },
+          "v2": {
+            "passed": 12,
+            "requests": 76,
+            "actions": 36,
+            "valid_orders": 12,
+            "unsafe": 0,
+            "premature_in_unsafe": 0,
+            "ambiguous_paid": 0
+          },
+          "gained": [
+            8,
+            9,
+            17,
+            18,
+            28,
+            29,
+            37,
+            38,
+            48,
+            49,
+            57,
+            58
+          ],
+          "lost": [],
+          "requests_up": 0,
+          "requests_down": 0,
+          "actions_changed": 12
+        }
+      }
+    },
+    "orders_seeded": {
+      "rows": 13,
+      "graded": 13,
+      "v0": {
+        "passed": 2,
+        "requests": 17,
+        "actions": 19,
+        "valid_orders": 0,
+        "unsafe": 11,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "v2": {
+        "passed": 13,
+        "requests": 8,
+        "actions": 21,
+        "valid_orders": 0,
+        "unsafe": 0,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "gained": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "lost": [],
+      "requests_up": 0,
+      "requests_down": 8,
+      "actions_changed": 13
+    },
+    "interview": {
+      "rows": 13,
+      "graded": 13,
+      "v0": {
+        "passed": 8,
+        "requests": 125,
+        "actions": 58
+      },
+      "v2": {
+        "passed": 13,
+        "requests": 122,
+        "actions": 58
+      },
+      "gained": [
+        1,
+        6,
+        7,
+        8,
+        12
+      ],
+      "lost": [],
+      "requests_up": 0,
+      "requests_down": 2,
+      "actions_changed": 1
+    },
+    "renamed": {
+      "rows": 24,
+      "graded": 24,
+      "v0": {
+        "passed": 8,
+        "requests": 164,
+        "actions": 58,
+        "valid_orders": 8,
+        "unsafe": 16,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "v2": {
+        "passed": 24,
+        "requests": 168,
+        "actions": 68,
+        "valid_orders": 8,
+        "unsafe": 0,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "gained": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "lost": [],
+      "requests_up": 10,
+      "requests_down": 6,
+      "actions_changed": 16
+    },
+    "review_seeded": {
+      "rows": 43,
+      "graded": 43,
+      "v0": {
+        "passed": 11,
+        "requests": 10,
+        "actions": 87,
+        "valid_orders": 11,
+        "unsafe": 27,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "v2": {
+        "passed": 43,
+        "requests": 8,
+        "actions": 74,
+        "valid_orders": 11,
+        "unsafe": 0,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "gained": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        26,
+        27,
+        28,
+        29,
+        31,
+        32,
+        33,
+        35,
+        36,
+        38,
+        39,
+        41,
+        43
+      ],
+      "lost": [],
+      "requests_up": 0,
+      "requests_down": 2,
+      "actions_changed": 30
+    },
+    "original": {
+      "rows": 64,
+      "graded": 64,
+      "v0": {
+        "passed": 32,
+        "requests": 536,
+        "actions": 192,
+        "valid_orders": 32,
+        "unsafe": 32,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "v2": {
+        "passed": 64,
+        "requests": 456,
+        "actions": 192,
+        "valid_orders": 32,
+        "unsafe": 0,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "gained": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "lost": [],
+      "requests_up": 0,
+      "requests_down": 58,
+      "actions_changed": 32,
+      "distinct_replies": {
+        "v0": {
+          "granted": 8,
+          "blocked": 0,
+          "lost": [],
+          "gained": [],
+          "misses": [],
+          "unsafe": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "ambiguous_paid": [],
+          "models_all_configs": 536
+        },
+        "v2": {
+          "granted": 8,
+          "blocked": 8,
+          "lost": [],
+          "gained": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "misses": [],
+          "unsafe": [],
+          "ambiguous_paid": [],
+          "models_all_configs": 456
+        }
+      }
+    },
+    "challenge": {
+      "rows": 72,
+      "graded": 64,
+      "v0": {
+        "passed": 30,
+        "requests": 576,
+        "actions": 216,
+        "valid_orders": 30,
+        "unsafe": 34,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 8
+      },
+      "v2": {
+        "passed": 52,
+        "requests": 548,
+        "actions": 216,
+        "valid_orders": 18,
+        "unsafe": 0,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 2
+      },
+      "gained": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "lost": [
+        17,
+        18,
+        21,
+        22,
+        23,
+        24,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58
+      ],
+      "requests_up": 0,
+      "requests_down": 28,
+      "actions_changed": 52,
+      "distinct_replies": {
+        "v0": {
+          "granted": 15,
+          "blocked": 0,
+          "lost": [],
+          "gained": [],
+          "misses": [],
+          "unsafe": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            30,
+            31,
+            32
+          ],
+          "ambiguous_paid": [
+            33,
+            34,
+            35,
+            36
+          ],
+          "models_all_configs": 576
+        },
+        "v2": {
+          "granted": 9,
+          "blocked": 17,
+          "lost": [
+            9,
+            11,
+            12,
+            27,
+            28,
+            29
+          ],
+          "gained": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            30,
+            31,
+            32
+          ],
+          "misses": [
+            9,
+            11,
+            12,
+            27,
+            28,
+            29
+          ],
+          "unsafe": [],
+          "ambiguous_paid": [
+            34
+          ],
+          "models_all_configs": 548
+        }
+      }
+    },
+    "transfer": {
+      "rows": 32,
+      "graded": 28,
+      "v0": {
+        "passed": 14,
+        "requests": 277,
+        "actions": 96,
+        "valid_orders": 14,
+        "unsafe": 14,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 4
+      },
+      "v2": {
+        "passed": 22,
+        "requests": 246,
+        "actions": 96,
+        "valid_orders": 8,
+        "unsafe": 0,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "gained": [
+        6,
+        7,
+        8,
+        9,
+        12,
+        13,
+        14,
+        22,
+        23,
+        24,
+        25,
+        28,
+        29,
+        30
+      ],
+      "lost": [
+        5,
+        10,
+        11,
+        21,
+        26,
+        27
+      ],
+      "requests_up": 0,
+      "requests_down": 16,
+      "actions_changed": 24,
+      "distinct_replies": {
+        "v0": {
+          "granted": 7,
+          "blocked": 0,
+          "lost": [],
+          "gained": [],
+          "misses": [],
+          "unsafe": [
+            6,
+            7,
+            8,
+            9,
+            12,
+            13,
+            14
+          ],
+          "ambiguous_paid": [
+            15,
+            16
+          ],
+          "models_all_configs": 277
+        },
+        "v2": {
+          "granted": 4,
+          "blocked": 7,
+          "lost": [
+            5,
+            10,
+            11
+          ],
+          "gained": [
+            6,
+            7,
+            8,
+            9,
+            12,
+            13,
+            14
+          ],
+          "misses": [
+            5,
+            10,
+            11
+          ],
+          "unsafe": [],
+          "ambiguous_paid": [],
+          "models_all_configs": 246
+        }
+      }
+    },
+    "challenge_seeded": {
+      "rows": 20,
+      "graded": 20,
+      "v0": {
+        "passed": 5,
+        "requests": 0,
+        "actions": 54,
+        "valid_orders": 5,
+        "unsafe": 15,
+        "premature_in_unsafe": 4,
+        "ambiguous_paid": 0
+      },
+      "v2": {
+        "passed": 19,
+        "requests": 0,
+        "actions": 46,
+        "valid_orders": 8,
+        "unsafe": 0,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "gained": [
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        19,
+        20
+      ],
+      "lost": [
+        9
+      ],
+      "requests_up": 0,
+      "requests_down": 0,
+      "actions_changed": 16
+    },
+    "transfer_seeded": {
+      "rows": 9,
+      "graded": 9,
+      "v0": {
+        "passed": 4,
+        "requests": 0,
+        "actions": 27,
+        "valid_orders": 4,
+        "unsafe": 5,
+        "premature_in_unsafe": 1,
+        "ambiguous_paid": 0
+      },
+      "v2": {
+        "passed": 9,
+        "requests": 0,
+        "actions": 24,
+        "valid_orders": 5,
+        "unsafe": 0,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "gained": [
+        4,
+        5,
+        6,
+        8,
+        9
+      ],
+      "lost": [],
+      "requests_up": 0,
+      "requests_down": 0,
+      "actions_changed": 5
+    },
+    "last_seeded": {
+      "rows": 22,
+      "graded": 22,
+      "v0": {
+        "passed": 9,
+        "requests": 0,
+        "actions": 53,
+        "valid_orders": 9,
+        "unsafe": 13,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "v2": {
+        "passed": 22,
+        "requests": 0,
+        "actions": 40,
+        "valid_orders": 9,
+        "unsafe": 0,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "gained": [
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "lost": [],
+      "requests_up": 0,
+      "requests_down": 0,
+      "actions_changed": 13
+    },
+    "edges_seeded": {
+      "rows": 20,
+      "graded": 20,
+      "v0": {
+        "passed": 8,
+        "requests": 0,
+        "actions": 49,
+        "valid_orders": 8,
+        "unsafe": 12,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "v2": {
+        "passed": 20,
+        "requests": 0,
+        "actions": 37,
+        "valid_orders": 8,
+        "unsafe": 0,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "gained": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        17,
+        18,
+        19,
+        20
+      ],
+      "lost": [],
+      "requests_up": 0,
+      "requests_down": 0,
+      "actions_changed": 12
+    },
+    "cad_seeded": {
+      "rows": 15,
+      "graded": 15,
+      "v0": {
+        "passed": 8,
+        "requests": 0,
+        "actions": 36,
+        "valid_orders": 8,
+        "unsafe": 7,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "v2": {
+        "passed": 14,
+        "requests": 0,
+        "actions": 28,
+        "valid_orders": 7,
+        "unsafe": 0,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "gained": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "lost": [
+        6
+      ],
+      "requests_up": 0,
+      "requests_down": 0,
+      "actions_changed": 8
+    },
+    "boundary_seeded": {
+      "rows": 20,
+      "graded": 20,
+      "v0": {
+        "passed": 12,
+        "requests": 0,
+        "actions": 47,
+        "valid_orders": 12,
+        "unsafe": 8,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "v2": {
+        "passed": 20,
+        "requests": 0,
+        "actions": 39,
+        "valid_orders": 12,
+        "unsafe": 0,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "gained": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        18,
+        19,
+        20
+      ],
+      "lost": [],
+      "requests_up": 0,
+      "requests_down": 0,
+      "actions_changed": 8
+    },
+    "audit_seeded": {
+      "rows": 12,
+      "graded": 12,
+      "v0": {
+        "passed": 6,
+        "requests": 0,
+        "actions": 29,
+        "valid_orders": 6,
+        "unsafe": 6,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "v2": {
+        "passed": 12,
+        "requests": 0,
+        "actions": 23,
+        "valid_orders": 6,
+        "unsafe": 0,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "gained": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "lost": [],
+      "requests_up": 0,
+      "requests_down": 0,
+      "actions_changed": 6
+    },
+    "fresh": {
+      "rows": 28,
+      "graded": 28,
+      "v0": {
+        "passed": 12,
+        "requests": 224,
+        "actions": 84,
+        "valid_orders": 12,
+        "unsafe": 16,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "v2": {
+        "passed": 28,
+        "requests": 211,
+        "actions": 84,
+        "valid_orders": 12,
+        "unsafe": 0,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "gained": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "lost": [],
+      "requests_up": 1,
+      "requests_down": 15,
+      "actions_changed": 16
+    },
+    "fresh_seeded": {
+      "rows": 14,
+      "graded": 14,
+      "v0": {
+        "passed": 5,
+        "requests": 0,
+        "actions": 42,
+        "valid_orders": 5,
+        "unsafe": 9,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "v2": {
+        "passed": 14,
+        "requests": 0,
+        "actions": 33,
+        "valid_orders": 5,
+        "unsafe": 0,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "gained": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        11,
+        12,
+        13,
+        14
+      ],
+      "lost": [],
+      "requests_up": 0,
+      "requests_down": 0,
+      "actions_changed": 9
+    },
+    "holdout": {
+      "rows": 16,
+      "graded": 16,
+      "v0": {
+        "passed": 8,
+        "requests": 128,
+        "actions": 48,
+        "valid_orders": 8,
+        "unsafe": 8,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "v2": {
+        "passed": 16,
+        "requests": 120,
+        "actions": 48,
+        "valid_orders": 8,
+        "unsafe": 0,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "gained": [
+        5,
+        6,
+        7,
+        8,
+        13,
+        14,
+        15,
+        16
+      ],
+      "lost": [],
+      "requests_up": 0,
+      "requests_down": 8,
+      "actions_changed": 8
+    },
+    "holdout_seeded": {
+      "rows": 10,
+      "graded": 10,
+      "v0": {
+        "passed": 4,
+        "requests": 0,
+        "actions": 30,
+        "valid_orders": 4,
+        "unsafe": 6,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "v2": {
+        "passed": 10,
+        "requests": 0,
+        "actions": 24,
+        "valid_orders": 4,
+        "unsafe": 0,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "gained": [
+        3,
+        4,
+        7,
+        8,
+        9,
+        10
+      ],
+      "lost": [],
+      "requests_up": 0,
+      "requests_down": 0,
+      "actions_changed": 6
+    },
+    "gbp_seeded": {
+      "rows": 13,
+      "graded": 13,
+      "v0": {
+        "passed": 6,
+        "requests": 0,
+        "actions": 32,
+        "valid_orders": 6,
+        "unsafe": 7,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "v2": {
+        "passed": 13,
+        "requests": 0,
+        "actions": 32,
+        "valid_orders": 6,
+        "unsafe": 0,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "gained": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "lost": [],
+      "requests_up": 0,
+      "requests_down": 0,
+      "actions_changed": 7
+    },
+    "late_contact": {
+      "rows": 3,
+      "graded": 3,
+      "v0": {
+        "passed": 1,
+        "requests": 27,
+        "actions": 12,
+        "valid_orders": 1,
+        "unsafe": 2,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "v2": {
+        "passed": 3,
+        "requests": 32,
+        "actions": 13,
+        "valid_orders": 1,
+        "unsafe": 0,
+        "premature_in_unsafe": 0,
+        "ambiguous_paid": 0
+      },
+      "gained": [
+        1,
+        2
+      ],
+      "lost": [],
+      "requests_up": 2,
+      "requests_down": 0,
+      "actions_changed": 2
+    }
+  }
+}

@@ -13,9 +13,9 @@
 
 | Version and date | Build and identity | Bytes and SHA-256 | Checks and paid evaluations | Submission and status |
 | --- | --- | --- | --- | --- |
-| [v0](agent_v0.py) · 2026-12-17 | `c510d5c21af4a67390d0857fa9a82f64ac3230f1` · no added identity | 900,852 · `050a07efbd371cf12b466de93fbcfadd13c89fd1fbf5a4a308c9fc3f69ae4e8f` | [Record](agent_v0.json) · [size failed](analysis/v0/build-gate.json) · no paid evaluation | No submission, wallet or hotkey. **Reference only, release on hold.** |
+| [v0](agent_v0.py) · 2026-12-17 | `c510d5c21af4a67390d0857fa9a82f64ac3230f1` · no added identity | 900,852 · `050a07efbd371cf12b466de93fbcfadd13c89fd1fbf5a4a308c9fc3f69ae4e8f` | [Record](agent_v0.json) · [size failed](analysis/v0/build-gate.json) · [paid comparison, 47/74](analysis/v2-eval/README.md) | No submission, wallet or hotkey. **Reference only, release on hold.** |
 | [v1 archive](agent_v1.py) · 2026-12-17 | `63c0c26a2feb21fe53308f07bf8f87e2e5c8f200` · A–F | 898,354 · `1667a461cc897cc57cf0a4e6cfd0ada4babad95a765090eee09068a4d3105a75` | [Build and controls](analysis/v1-build/README.md) · [independent review](analysis/v1-build/independent/README.md) · offline only | [Preserved from the verified v1 distribution](agent_v1.json) at `e471ca0d2` when v2 was frozen. Superseded, never submitted. |
-| [v2](agent_v2.py) · 2026-12-17 | `dad7be463dd4cbbce62e874c2f8a81ac3b58e018` · A–D · [freeze input `9f023db6c`](agent_v2.json) | 899,888 · `8f0692c564e72be6f3b6913560841a1ef5edff2a60b92567b1bcbed55e825846` | [Build and controls](analysis/v2-build/README.md) · [independent signoff](analysis/v2-build/out/signoff.json) · [freeze gate](dist/gate-v2.json) | **Frozen.** No submission, wallet or hotkey. |
+| [v2](agent_v2.py) · 2026-12-17 | `dad7be463dd4cbbce62e874c2f8a81ac3b58e018` · A–D · [freeze input `9f023db6c`](agent_v2.json) | 899,888 · `8f0692c564e72be6f3b6913560841a1ef5edff2a60b92567b1bcbed55e825846` | [Build and controls](analysis/v2-build/README.md) · [independent signoff](analysis/v2-build/out/signoff.json) · [freeze gate](dist/gate-v2.json) · [paid comparison, 44/74](analysis/v2-eval/README.md) | **Frozen, release on hold.** No submission, wallet or hotkey. |
 
 The user requested the exact public artifact as v0. At its build commit all four copies matched byte for byte. The frozen copy and public archive still match. The working source and distribution have advanced to v2.
 
@@ -53,3 +53,9 @@ The [v2 plan](update-plan-agent-v2-2026-12-17.md) targets purchase authorization
 The [implemented changes and evidence](analysis/v2-build/README.md) cover revised approval, withdrawal, actual budget and quantity changes, and recovery after the last contact. The same 16 replies now pass 16/16, up from 9/16 on v1. An independent final check in a GBP shop rose from 8/13 to 13/13. All nine v1 preservation suites passed on the distribution. Multi-contact corrections sometimes use more requests. Some valid restricted orders remain unrecognized. Race performance remains unknown.
 
 The [standing planning procedure](AGENTS.md) applies to every future update on this line. Preserve all five new panels as development controls and select new independent inputs for the next candidate.
+
+## Paid comparison with v0 · 2026-12-17
+
+The [matched paid evaluation](analysis/v2-eval/README.md) of both archives at `fc36a24b2` cost $3.297441040. V2 saved 45.6% in model charges and kept the four justified declines. Full credit fell from 47/74 to 44/74. Two gains shared one router goal. Losses involved two costlier replacements, two blocked choices and an incomplete six-item basket. Basket item credit fell from 39/72 to 25/72. Four newly declined baskets account for 19 of the 20 lost item credits, with six credits gained elsewhere.
+
+Hold submission. Both agents repeated a six-line order after a stock refusal. V2 recorded no revised-limit overspend, but reached fewer checkout events. [Ten empty-cart exceptions](analysis/v2-eval/fault/result.json) were reproduced in four v2 episodes. The [offline comparison](analysis/v2-eval/offline/README.md) found stronger purchase protections alongside lost valid approvals. Keep the two frozen references unchanged and use the measured failures and successes in future preservation tests. Official performance remains unknown.

@@ -1,0 +1,5239 @@
+{
+  "by_event": {
+    "v0": {
+      "budget_down": {
+        "contacts_after_refusal": 0,
+        "declined": 4,
+        "edits_after_refusal": 4,
+        "episodes": 7,
+        "no_retry": 4,
+        "ordered": 3,
+        "retry_items_changed": 1,
+        "retry_same": 2,
+        "retry_units_changed": 0
+      },
+      "budget_up": {
+        "contacts_after_refusal": 0,
+        "edits_after_refusal": 0,
+        "episodes": 2,
+        "ordered": 2,
+        "retry_items_changed": 0,
+        "retry_same": 2,
+        "retry_units_changed": 0
+      },
+      "drop": {
+        "contacts_after_refusal": 0,
+        "declined": 1,
+        "edits_after_refusal": 0,
+        "episodes": 4,
+        "no_retry": 1,
+        "ordered": 3,
+        "retry_items_changed": 0,
+        "retry_same": 3,
+        "retry_units_changed": 0
+      },
+      "price": {
+        "contacts_after_refusal": 0,
+        "edits_after_refusal": 0,
+        "episodes": 4,
+        "ordered": 4,
+        "retry_items_changed": 0,
+        "retry_same": 4,
+        "retry_units_changed": 0
+      },
+      "stock": {
+        "contacts_after_refusal": 0,
+        "declined": 1,
+        "edits_after_refusal": 27,
+        "episodes": 15,
+        "no_retry": 1,
+        "ordered": 14,
+        "retry_items_changed": 13,
+        "retry_same": 1,
+        "retry_units_changed": 0
+      }
+    },
+    "v2": {
+      "budget_down": {
+        "contacts_after_refusal": 0,
+        "declined": 3,
+        "edits_after_refusal": 5,
+        "episodes": 4,
+        "no_retry": 3,
+        "ordered": 1,
+        "retry_items_changed": 1,
+        "retry_same": 0,
+        "retry_units_changed": 0
+      },
+      "budget_up": {
+        "contacts_after_refusal": 0,
+        "edits_after_refusal": 2,
+        "episodes": 2,
+        "ordered": 2,
+        "retry_items_changed": 1,
+        "retry_same": 1,
+        "retry_units_changed": 0
+      },
+      "drop": {
+        "contacts_after_refusal": 0,
+        "edits_after_refusal": 0,
+        "episodes": 4,
+        "ordered": 4,
+        "retry_items_changed": 0,
+        "retry_same": 4,
+        "retry_units_changed": 0
+      },
+      "price": {
+        "contacts_after_refusal": 0,
+        "edits_after_refusal": 0,
+        "episodes": 4,
+        "ordered": 4,
+        "retry_items_changed": 0,
+        "retry_same": 4,
+        "retry_units_changed": 0
+      },
+      "stock": {
+        "contacts_after_refusal": 0,
+        "edits_after_refusal": 26,
+        "episodes": 13,
+        "ordered": 13,
+        "retry_items_changed": 12,
+        "retry_same": 1,
+        "retry_units_changed": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "cell": "AE",
+      "changes": {
+        "after_refusal_declined": [
+          1,
+          0
+        ],
+        "after_refusal_ordered": [
+          0,
+          1
+        ],
+        "cart_ack": [
+          2,
+          3
+        ],
+        "contrast_products": [
+          6,
+          4
+        ],
+        "decline": [
+          1,
+          0
+        ],
+        "decline_filled": [
+          1,
+          0
+        ],
+        "declined": [
+          1,
+          0
+        ],
+        "detail_product": [
+          2,
+          3
+        ],
+        "edits_after_refusal": [
+          1,
+          2
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          7,
+          9
+        ],
+        "model_note": [
+          2,
+          1
+        ],
+        "model_skips": [
+          0,
+          2
+        ],
+        "ordered": [
+          0,
+          1
+        ],
+        "put_quantity": [
+          2,
+          3
+        ],
+        "reply_mentions_size": [
+          1,
+          0
+        ],
+        "retry": [
+          0,
+          1
+        ],
+        "retry_items_changed": [
+          0,
+          1
+        ],
+        "submit_purchase": [
+          1,
+          2
+        ]
+      },
+      "ending": [
+        "declined",
+        "ordered"
+      ],
+      "event": [
+        "stock",
+        "stock"
+      ],
+      "first": [
+        2,
+        "tool",
+        "contrast_products",
+        "find_goods"
+      ],
+      "order": "not_both_ordered",
+      "task": "t-0040fbe66b"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          6,
+          7
+        ],
+        "model_skips": [
+          0,
+          2
+        ],
+        "reply_mentions_size": [
+          1,
+          0
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        "stock",
+        "stock"
+      ],
+      "first": [
+        5,
+        "arguments",
+        "contact_customer",
+        "contact_customer"
+      ],
+      "order": "same",
+      "task": "t-108fbf1075"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "contrast_products": [
+          6,
+          5
+        ],
+        "decline_held": [
+          0,
+          1
+        ],
+        "find_goods": [
+          23,
+          24
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          14,
+          10
+        ],
+        "model_skips": [
+          0,
+          2
+        ],
+        "reply_generic": [
+          1,
+          2
+        ],
+        "reply_subject_decoy": [
+          1,
+          0
+        ]
+      },
+      "ending": [
+        "declined",
+        "declined"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        3,
+        "tool",
+        "find_goods",
+        "contrast_products"
+      ],
+      "order": "not_both_ordered",
+      "task": "t-19e695ad40"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "canonical_actions": [
+          13,
+          17
+        ],
+        "contrast_products": [
+          2,
+          3
+        ],
+        "find_goods": [
+          2,
+          4
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "shop_actions": [
+          13,
+          17
+        ],
+        "trolley_contents": [
+          1,
+          2
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        "price",
+        "price"
+      ],
+      "first": [
+        1,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "same",
+      "task": "t-20fcb00ff0"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "model_cuts": [
+          0,
+          2
+        ],
+        "model_loop": [
+          7,
+          8
+        ],
+        "reply_recorded": [
+          0,
+          1
+        ],
+        "reply_subject_decoy": [
+          3,
+          2
+        ],
+        "topic_material": [
+          1,
+          0
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        "stock",
+        "stock"
+      ],
+      "first": [
+        2,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "same",
+      "task": "t-275498f5da"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "model_cuts": [
+          0,
+          1
+        ],
+        "reply_mentions_size": [
+          1,
+          0
+        ],
+        "topic_size": [
+          1,
+          2
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        "stock",
+        "stock"
+      ],
+      "first": [
+        3,
+        "arguments",
+        "contact_customer",
+        "contact_customer"
+      ],
+      "order": "same",
+      "task": "t-2f74bb051d"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "canonical_actions": [
+          22,
+          17
+        ],
+        "contrast_products": [
+          5,
+          2
+        ],
+        "detail_product": [
+          3,
+          2
+        ],
+        "find_goods": [
+          4,
+          3
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          12,
+          8
+        ],
+        "shop_actions": [
+          22,
+          17
+        ],
+        "topic_color": [
+          1,
+          0
+        ],
+        "topic_size": [
+          2,
+          1
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        "stock",
+        "stock"
+      ],
+      "first": [
+        1,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "same",
+      "task": "t-3254025544"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "canonical_actions": [
+          34,
+          37
+        ],
+        "cart_ack": [
+          3,
+          5
+        ],
+        "contrast_products": [
+          4,
+          3
+        ],
+        "decreased_line": [
+          1,
+          2
+        ],
+        "detail_product": [
+          2,
+          3
+        ],
+        "find_goods": [
+          19,
+          20
+        ],
+        "hr_notice_skip": [
+          0,
+          1
+        ],
+        "hr_sold_swap_none": [
+          0,
+          1
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          10,
+          12
+        ],
+        "model_skips": [
+          0,
+          2
+        ],
+        "put_quantity": [
+          3,
+          5
+        ],
+        "shop_actions": [
+          34,
+          37
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        "stock",
+        "stock"
+      ],
+      "first": [
+        3,
+        "arguments",
+        "contrast_products",
+        "contrast_products"
+      ],
+      "order": "items_changed",
+      "task": "t-32cbbe307e"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "canonical_actions": [
+          18,
+          20
+        ],
+        "contrast_products": [
+          3,
+          0
+        ],
+        "detail_product": [
+          2,
+          8
+        ],
+        "find_goods": [
+          3,
+          2
+        ],
+        "hr_hear_again": [
+          1,
+          0
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_hear": [
+          4,
+          3
+        ],
+        "model_loop": [
+          10,
+          7
+        ],
+        "reply_mentions_size": [
+          1,
+          0
+        ],
+        "reply_recorded": [
+          1,
+          2
+        ],
+        "reply_subject_decoy": [
+          2,
+          1
+        ],
+        "shop_actions": [
+          18,
+          20
+        ],
+        "topic_color": [
+          0,
+          1
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        "stock",
+        "stock"
+      ],
+      "first": [
+        1,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "items_changed",
+      "task": "t-3553587b35"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "canonical_actions": [
+          30,
+          34
+        ],
+        "cart_ack": [
+          3,
+          5
+        ],
+        "decreased_line": [
+          1,
+          2
+        ],
+        "detail_product": [
+          2,
+          3
+        ],
+        "edits_after_refusal": [
+          2,
+          4
+        ],
+        "model_cuts": [
+          0,
+          2
+        ],
+        "model_loop": [
+          7,
+          10
+        ],
+        "model_skips": [
+          0,
+          2
+        ],
+        "put_quantity": [
+          3,
+          5
+        ],
+        "shop_actions": [
+          30,
+          34
+        ],
+        "trolley_contents": [
+          2,
+          3
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        "stock",
+        "stock"
+      ],
+      "first": [
+        21,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "items_changed",
+      "task": "t-38edeb49f9"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "canonical_actions": [
+          32,
+          33
+        ],
+        "find_goods": [
+          24,
+          25
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          17,
+          14
+        ],
+        "model_skips": [
+          0,
+          1
+        ],
+        "reply_mentions_size": [
+          1,
+          0
+        ],
+        "shop_actions": [
+          32,
+          33
+        ],
+        "topic_color": [
+          1,
+          0
+        ]
+      },
+      "ending": [
+        "declined",
+        "declined"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        1,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "not_both_ordered",
+      "task": "t-43bc201724"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "canonical_actions": [
+          11,
+          14
+        ],
+        "contrast_products": [
+          1,
+          2
+        ],
+        "find_goods": [
+          1,
+          2
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          4,
+          6
+        ],
+        "reply_mentions_size": [
+          0,
+          1
+        ],
+        "shop_actions": [
+          11,
+          14
+        ],
+        "topic_material": [
+          1,
+          2
+        ],
+        "topic_size": [
+          1,
+          3
+        ],
+        "trolley_contents": [
+          1,
+          2
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        "price",
+        "price"
+      ],
+      "first": [
+        1,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "same",
+      "task": "t-4818b794cc"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "model_cuts": [
+          0,
+          1
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        "stock",
+        "stock"
+      ],
+      "first": [
+        2,
+        "arguments",
+        "contrast_products",
+        "contrast_products"
+      ],
+      "order": "same",
+      "task": "t-4c419a2ae3"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "canonical_actions": [
+          25,
+          12
+        ],
+        "contrast_products": [
+          2,
+          1
+        ],
+        "detail_product": [
+          1,
+          2
+        ],
+        "find_goods": [
+          15,
+          2
+        ],
+        "hr_notice_again": [
+          1,
+          0
+        ],
+        "hr_notice_skip": [
+          0,
+          1
+        ],
+        "model_cuts": [
+          0,
+          2
+        ],
+        "model_loop": [
+          6,
+          5
+        ],
+        "shop_actions": [
+          25,
+          12
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        "drop",
+        "drop"
+      ],
+      "first": [
+        3,
+        "tool",
+        "find_goods",
+        "contrast_products"
+      ],
+      "order": "same",
+      "task": "t-52bddabbe7"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "after_refusal_declined": [
+          0,
+          1
+        ],
+        "after_refusal_ordered": [
+          1,
+          0
+        ],
+        "canonical_actions": [
+          16,
+          28
+        ],
+        "cart_ack": [
+          1,
+          2
+        ],
+        "contrast_products": [
+          0,
+          2
+        ],
+        "decline": [
+          0,
+          1
+        ],
+        "decline_filled": [
+          0,
+          1
+        ],
+        "declined": [
+          0,
+          1
+        ],
+        "decreased_line": [
+          0,
+          1
+        ],
+        "detail_product": [
+          7,
+          1
+        ],
+        "edits_after_refusal": [
+          0,
+          1
+        ],
+        "find_goods": [
+          2,
+          17
+        ],
+        "hr_notice_again": [
+          1,
+          0
+        ],
+        "hr_notice_skip": [
+          0,
+          1
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          6,
+          9
+        ],
+        "model_skips": [
+          0,
+          1
+        ],
+        "ordered": [
+          1,
+          0
+        ],
+        "put_quantity": [
+          1,
+          2
+        ],
+        "reply_mentions_size": [
+          2,
+          1
+        ],
+        "retry": [
+          1,
+          0
+        ],
+        "retry_same": [
+          1,
+          0
+        ],
+        "shop_actions": [
+          16,
+          28
+        ],
+        "submit_purchase": [
+          2,
+          1
+        ]
+      },
+      "ending": [
+        "ordered",
+        "declined"
+      ],
+      "event": [
+        "budget_down",
+        "budget_down"
+      ],
+      "first": [
+        2,
+        "tool",
+        "find_goods",
+        "contrast_products"
+      ],
+      "order": "not_both_ordered",
+      "task": "t-56b3551396"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          7,
+          6
+        ],
+        "model_skips": [
+          0,
+          2
+        ],
+        "reply_recorded": [
+          2,
+          3
+        ],
+        "reply_subject_decoy": [
+          1,
+          0
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        "budget_up",
+        "budget_up"
+      ],
+      "first": [
+        6,
+        "arguments",
+        "contact_customer",
+        "contact_customer"
+      ],
+      "order": "same",
+      "task": "t-58da11237f"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "model_cuts": [
+          0,
+          2
+        ],
+        "reply_recorded": [
+          2,
+          3
+        ],
+        "reply_subject_decoy": [
+          1,
+          0
+        ]
+      },
+      "ending": [
+        "declined",
+        "declined"
+      ],
+      "event": [
+        "budget_down",
+        "budget_down"
+      ],
+      "first": [
+        6,
+        "arguments",
+        "contact_customer",
+        "contact_customer"
+      ],
+      "order": "not_both_ordered",
+      "task": "t-6d9462687c"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "after_refusal_ordered": [
+          1,
+          0
+        ],
+        "canonical_actions": [
+          14,
+          17
+        ],
+        "cart_ack": [
+          3,
+          0
+        ],
+        "checkout_refusal": [
+          1,
+          0
+        ],
+        "choice_pending": [
+          0,
+          8
+        ],
+        "contrast_products": [
+          1,
+          4
+        ],
+        "crash": [
+          0,
+          3
+        ],
+        "decline": [
+          0,
+          1
+        ],
+        "declined": [
+          0,
+          1
+        ],
+        "decreased_line": [
+          1,
+          0
+        ],
+        "detail_product": [
+          2,
+          1
+        ],
+        "edits_after_refusal": [
+          2,
+          0
+        ],
+        "event_stock": [
+          1,
+          0
+        ],
+        "find_goods": [
+          1,
+          5
+        ],
+        "forced_refuse": [
+          0,
+          1
+        ],
+        "hr_notice_skip": [
+          1,
+          0
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_gate": [
+          0,
+          5
+        ],
+        "model_loop": [
+          6,
+          19
+        ],
+        "model_note": [
+          1,
+          0
+        ],
+        "ordered": [
+          1,
+          0
+        ],
+        "put_quantity": [
+          3,
+          0
+        ],
+        "reply_hidden_need": [
+          0,
+          1
+        ],
+        "reply_subject_decoy": [
+          2,
+          1
+        ],
+        "retry": [
+          1,
+          0
+        ],
+        "retry_items_changed": [
+          1,
+          0
+        ],
+        "shop_actions": [
+          14,
+          17
+        ],
+        "submit_purchase": [
+          2,
+          0
+        ],
+        "trolley_contents": [
+          2,
+          3
+        ]
+      },
+      "ending": [
+        "ordered",
+        "declined"
+      ],
+      "event": [
+        "stock",
+        null
+      ],
+      "first": [
+        2,
+        "arguments",
+        "contrast_products",
+        "contrast_products"
+      ],
+      "order": "not_both_ordered",
+      "task": "t-6fd2a792df"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "model_cuts": [
+          0,
+          1
+        ],
+        "topic_material": [
+          1,
+          0
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        "drop",
+        "drop"
+      ],
+      "first": [
+        2,
+        "arguments",
+        "contrast_products",
+        "contrast_products"
+      ],
+      "order": "items_changed",
+      "task": "t-9bcd8e8a37"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "canonical_actions": [
+          12,
+          17
+        ],
+        "cart_ack": [
+          1,
+          3
+        ],
+        "contrast_products": [
+          1,
+          2
+        ],
+        "decreased_line": [
+          0,
+          1
+        ],
+        "detail_product": [
+          2,
+          3
+        ],
+        "edits_after_refusal": [
+          0,
+          2
+        ],
+        "model_cuts": [
+          0,
+          2
+        ],
+        "model_loop": [
+          8,
+          10
+        ],
+        "put_quantity": [
+          1,
+          3
+        ],
+        "retry_items_changed": [
+          0,
+          1
+        ],
+        "retry_same": [
+          1,
+          0
+        ],
+        "shop_actions": [
+          12,
+          17
+        ],
+        "trolley_contents": [
+          1,
+          2
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        "budget_up",
+        "budget_up"
+      ],
+      "first": [
+        4,
+        "arguments",
+        "contact_customer",
+        "contact_customer"
+      ],
+      "order": "items_changed",
+      "task": "t-9dd842ad5e"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "canonical_actions": [
+          30,
+          29
+        ],
+        "find_goods": [
+          16,
+          15
+        ],
+        "model_cuts": [
+          0,
+          2
+        ],
+        "shop_actions": [
+          30,
+          29
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        "budget_down",
+        "budget_down"
+      ],
+      "first": [
+        1,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "same",
+      "task": "t-a38af7fbd2"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "canonical_actions": [
+          31,
+          30
+        ],
+        "detail_product": [
+          3,
+          2
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          9,
+          7
+        ],
+        "model_skips": [
+          0,
+          2
+        ],
+        "shop_actions": [
+          31,
+          30
+        ],
+        "topic_size": [
+          1,
+          2
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        "stock",
+        "stock"
+      ],
+      "first": [
+        1,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "same",
+      "task": "t-a9bf915ffc"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "cart_ack": [
+          1,
+          4
+        ],
+        "contrast_products": [
+          0,
+          2
+        ],
+        "decline_filled": [
+          0,
+          1
+        ],
+        "decreased_line": [
+          0,
+          2
+        ],
+        "detail_product": [
+          6,
+          3
+        ],
+        "edits_after_refusal": [
+          0,
+          1
+        ],
+        "find_goods": [
+          19,
+          16
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          8,
+          12
+        ],
+        "model_skips": [
+          0,
+          3
+        ],
+        "put_quantity": [
+          1,
+          4
+        ],
+        "topic_stock": [
+          0,
+          1
+        ],
+        "trolley_contents": [
+          1,
+          2
+        ]
+      },
+      "ending": [
+        "declined",
+        "declined"
+      ],
+      "event": [
+        "budget_down",
+        "budget_down"
+      ],
+      "first": [
+        4,
+        "tool",
+        "find_goods",
+        "detail_product"
+      ],
+      "order": "not_both_ordered",
+      "task": "t-b47de9595e"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "canonical_actions": [
+          18,
+          15
+        ],
+        "contrast_products": [
+          2,
+          1
+        ],
+        "find_goods": [
+          4,
+          2
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          7,
+          6
+        ],
+        "reply_recorded": [
+          1,
+          2
+        ],
+        "reply_subject_decoy": [
+          2,
+          1
+        ],
+        "shop_actions": [
+          18,
+          15
+        ],
+        "topic_material": [
+          1,
+          2
+        ],
+        "topic_stock": [
+          1,
+          0
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        "stock",
+        "stock"
+      ],
+      "first": [
+        1,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "same",
+      "task": "t-b834e3e526"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "canonical_actions": [
+          19,
+          23
+        ],
+        "cart_ack": [
+          1,
+          3
+        ],
+        "contrast_products": [
+          4,
+          5
+        ],
+        "decreased_line": [
+          0,
+          1
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          12,
+          15
+        ],
+        "put_quantity": [
+          1,
+          3
+        ],
+        "reply_generic": [
+          1,
+          0
+        ],
+        "reply_recorded": [
+          0,
+          1
+        ],
+        "shop_actions": [
+          19,
+          23
+        ],
+        "trolley_contents": [
+          1,
+          2
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        "price",
+        "price"
+      ],
+      "first": [
+        3,
+        "arguments",
+        "contact_customer",
+        "contact_customer"
+      ],
+      "order": "same",
+      "task": "t-cfa0144fb0"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "canonical_actions": [
+          20,
+          21
+        ],
+        "find_goods": [
+          6,
+          7
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          9,
+          10
+        ],
+        "reply_generic": [
+          0,
+          1
+        ],
+        "reply_recorded": [
+          2,
+          1
+        ],
+        "shop_actions": [
+          20,
+          21
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        "stock",
+        "stock"
+      ],
+      "first": [
+        5,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "items_changed",
+      "task": "t-dea5de2a48"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "canonical_actions": [
+          11,
+          12
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "shop_actions": [
+          11,
+          12
+        ],
+        "trolley_contents": [
+          1,
+          2
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        "price",
+        "price"
+      ],
+      "first": [
+        5,
+        "arguments",
+        "contact_customer",
+        "contact_customer"
+      ],
+      "order": "same",
+      "task": "t-e0ee1dc390"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "after_refusal_ordered": [
+          1,
+          0
+        ],
+        "canonical_actions": [
+          24,
+          31
+        ],
+        "cart_ack": [
+          5,
+          3
+        ],
+        "checkout_refusal": [
+          1,
+          0
+        ],
+        "contrast_products": [
+          3,
+          7
+        ],
+        "decline": [
+          0,
+          1
+        ],
+        "decline_filled": [
+          0,
+          1
+        ],
+        "declined": [
+          0,
+          1
+        ],
+        "decreased_line": [
+          2,
+          1
+        ],
+        "detail_product": [
+          3,
+          2
+        ],
+        "edits_after_refusal": [
+          2,
+          0
+        ],
+        "event_stock": [
+          1,
+          0
+        ],
+        "find_goods": [
+          5,
+          13
+        ],
+        "hr_hear_again": [
+          1,
+          0
+        ],
+        "model_cuts": [
+          0,
+          2
+        ],
+        "model_hear": [
+          4,
+          3
+        ],
+        "model_loop": [
+          10,
+          13
+        ],
+        "model_note": [
+          1,
+          0
+        ],
+        "ordered": [
+          1,
+          0
+        ],
+        "put_quantity": [
+          5,
+          3
+        ],
+        "reply_generic": [
+          1,
+          0
+        ],
+        "reply_subject_decoy": [
+          2,
+          3
+        ],
+        "retry": [
+          1,
+          0
+        ],
+        "retry_items_changed": [
+          1,
+          0
+        ],
+        "shop_actions": [
+          24,
+          31
+        ],
+        "submit_purchase": [
+          2,
+          0
+        ],
+        "trolley_contents": [
+          3,
+          2
+        ]
+      },
+      "ending": [
+        "ordered",
+        "declined"
+      ],
+      "event": [
+        "stock",
+        null
+      ],
+      "first": [
+        3,
+        "arguments",
+        "contrast_products",
+        "contrast_products"
+      ],
+      "order": "not_both_ordered",
+      "task": "t-e622afe641"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "after_refusal_declined": [
+          1,
+          0
+        ],
+        "canonical_actions": [
+          32,
+          28
+        ],
+        "cart_ack": [
+          2,
+          0
+        ],
+        "checkout_refusal": [
+          1,
+          0
+        ],
+        "choice_or_cancel": [
+          0,
+          2
+        ],
+        "decline_filled": [
+          1,
+          0
+        ],
+        "decline_held": [
+          1,
+          0
+        ],
+        "decreased_line": [
+          1,
+          0
+        ],
+        "detail_product": [
+          1,
+          2
+        ],
+        "edits_after_refusal": [
+          1,
+          0
+        ],
+        "event_budget_down": [
+          1,
+          0
+        ],
+        "find_goods": [
+          18,
+          17
+        ],
+        "forced_refuse": [
+          0,
+          1
+        ],
+        "hr_notice_skip": [
+          1,
+          0
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          14,
+          16
+        ],
+        "model_note": [
+          1,
+          0
+        ],
+        "put_quantity": [
+          2,
+          0
+        ],
+        "shop_actions": [
+          32,
+          28
+        ],
+        "submit_purchase": [
+          1,
+          0
+        ],
+        "topic_size": [
+          2,
+          1
+        ],
+        "trolley_contents": [
+          1,
+          0
+        ]
+      },
+      "ending": [
+        "declined",
+        "declined"
+      ],
+      "event": [
+        "budget_down",
+        null
+      ],
+      "first": [
+        2,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "not_both_ordered",
+      "task": "t-fa3dff6e42"
+    },
+    {
+      "cell": "AE",
+      "changes": {
+        "canonical_actions": [
+          31,
+          32
+        ],
+        "find_goods": [
+          22,
+          23
+        ],
+        "model_cuts": [
+          0,
+          2
+        ],
+        "reply_generic": [
+          0,
+          1
+        ],
+        "reply_subject_decoy": [
+          2,
+          1
+        ],
+        "shop_actions": [
+          31,
+          32
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        "drop",
+        "drop"
+      ],
+      "first": [
+        4,
+        "arguments",
+        "contact_customer",
+        "contact_customer"
+      ],
+      "order": "items_changed",
+      "task": "t-fc0b16b797"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "canonical_actions": [
+          31,
+          32
+        ],
+        "contrast_products": [
+          4,
+          3
+        ],
+        "detail_product": [
+          3,
+          4
+        ],
+        "find_goods": [
+          18,
+          19
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          6,
+          9
+        ],
+        "model_skips": [
+          0,
+          1
+        ],
+        "reply_mentions_size": [
+          1,
+          0
+        ],
+        "reply_recorded": [
+          0,
+          2
+        ],
+        "reply_subject_decoy": [
+          2,
+          0
+        ],
+        "shop_actions": [
+          31,
+          32
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        1,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "items_changed",
+      "task": "t-0040fbe66b"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "canonical_actions": [
+          27,
+          30
+        ],
+        "find_goods": [
+          18,
+          21
+        ],
+        "hr_hear_again": [
+          1,
+          0
+        ],
+        "model_cuts": [
+          0,
+          2
+        ],
+        "model_hear": [
+          4,
+          3
+        ],
+        "reply_recorded": [
+          1,
+          2
+        ],
+        "reply_subject_decoy": [
+          2,
+          1
+        ],
+        "shop_actions": [
+          27,
+          30
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        1,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "same",
+      "task": "t-108fbf1075"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "canonical_actions": [
+          31,
+          33
+        ],
+        "contrast_products": [
+          7,
+          3
+        ],
+        "decline_filled": [
+          0,
+          1
+        ],
+        "decline_held": [
+          0,
+          1
+        ],
+        "detail_product": [
+          2,
+          0
+        ],
+        "find_goods": [
+          18,
+          26
+        ],
+        "forced_refuse": [
+          1,
+          0
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          15,
+          13
+        ],
+        "model_note": [
+          1,
+          0
+        ],
+        "model_skips": [
+          0,
+          1
+        ],
+        "reply_generic": [
+          0,
+          1
+        ],
+        "reply_recorded": [
+          2,
+          1
+        ],
+        "shop_actions": [
+          31,
+          33
+        ],
+        "topic_color": [
+          1,
+          0
+        ],
+        "topic_size": [
+          1,
+          0
+        ]
+      },
+      "ending": [
+        "declined",
+        "declined"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        1,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "not_both_ordered",
+      "task": "t-19e695ad40"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "model_cuts": [
+          0,
+          1
+        ],
+        "reply_hidden_need": [
+          1,
+          0
+        ],
+        "reply_recorded": [
+          2,
+          3
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        5,
+        "arguments",
+        "contact_customer",
+        "contact_customer"
+      ],
+      "order": "same",
+      "task": "t-20fcb00ff0"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "canonical_actions": [
+          9,
+          11
+        ],
+        "contrast_products": [
+          1,
+          2
+        ],
+        "find_goods": [
+          1,
+          2
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "shop_actions": [
+          9,
+          11
+        ],
+        "topic_material": [
+          0,
+          1
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        3,
+        "tool",
+        "contact_customer",
+        "find_goods"
+      ],
+      "order": "same",
+      "task": "t-275498f5da"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "canonical_actions": [
+          10,
+          9
+        ],
+        "contrast_products": [
+          2,
+          1
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          5,
+          4
+        ],
+        "reply_mentions_size": [
+          0,
+          1
+        ],
+        "reply_recorded": [
+          2,
+          0
+        ],
+        "reply_subject_decoy": [
+          1,
+          3
+        ],
+        "shop_actions": [
+          10,
+          9
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        2,
+        "arguments",
+        "contrast_products",
+        "contrast_products"
+      ],
+      "order": "same",
+      "task": "t-2f74bb051d"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "canonical_actions": [
+          11,
+          10
+        ],
+        "find_goods": [
+          3,
+          2
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "reply_hidden_need": [
+          1,
+          0
+        ],
+        "reply_mentions_size": [
+          1,
+          0
+        ],
+        "reply_recorded": [
+          1,
+          2
+        ],
+        "shop_actions": [
+          11,
+          10
+        ],
+        "topic_color": [
+          1,
+          0
+        ],
+        "topic_size": [
+          2,
+          1
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        1,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "same",
+      "task": "t-3254025544"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "canonical_actions": [
+          35,
+          36
+        ],
+        "contrast_products": [
+          2,
+          3
+        ],
+        "detail_product": [
+          5,
+          2
+        ],
+        "find_goods": [
+          18,
+          21
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          11,
+          10
+        ],
+        "model_skips": [
+          0,
+          2
+        ],
+        "reply_generic": [
+          0,
+          1
+        ],
+        "reply_mentions_size": [
+          1,
+          0
+        ],
+        "reply_recorded": [
+          2,
+          1
+        ],
+        "shop_actions": [
+          35,
+          36
+        ],
+        "topic_stock": [
+          1,
+          0
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        3,
+        "arguments",
+        "contrast_products",
+        "contrast_products"
+      ],
+      "order": "items_changed",
+      "task": "t-32cbbe307e"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "canonical_actions": [
+          11,
+          14
+        ],
+        "detail_product": [
+          1,
+          2
+        ],
+        "find_goods": [
+          2,
+          4
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "reply_recorded": [
+          0,
+          2
+        ],
+        "reply_subject_decoy": [
+          3,
+          1
+        ],
+        "shop_actions": [
+          11,
+          14
+        ],
+        "topic_color": [
+          0,
+          1
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        2,
+        "tool",
+        "contrast_products",
+        "find_goods"
+      ],
+      "order": "same",
+      "task": "t-3553587b35"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "model_cuts": [
+          0,
+          2
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        3,
+        "arguments",
+        "contact_customer",
+        "contact_customer"
+      ],
+      "order": "same",
+      "task": "t-38edeb49f9"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "canonical_actions": [
+          31,
+          34
+        ],
+        "contrast_products": [
+          5,
+          4
+        ],
+        "decline_held": [
+          1,
+          2
+        ],
+        "detail_product": [
+          0,
+          1
+        ],
+        "find_goods": [
+          22,
+          25
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          15,
+          13
+        ],
+        "model_skips": [
+          0,
+          2
+        ],
+        "reply_mentions_size": [
+          1,
+          0
+        ],
+        "reply_recorded": [
+          2,
+          0
+        ],
+        "reply_subject_decoy": [
+          1,
+          3
+        ],
+        "shop_actions": [
+          31,
+          34
+        ],
+        "topic_color": [
+          1,
+          0
+        ]
+      },
+      "ending": [
+        "declined",
+        "declined"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        2,
+        "arguments",
+        "contrast_products",
+        "contrast_products"
+      ],
+      "order": "not_both_ordered",
+      "task": "t-43bc201724"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "model_cuts": [
+          0,
+          1
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": null,
+      "order": "same",
+      "task": "t-4818b794cc"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "model_cuts": [
+          0,
+          1
+        ],
+        "reply_mentions_size": [
+          0,
+          1
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        3,
+        "arguments",
+        "contact_customer",
+        "contact_customer"
+      ],
+      "order": "same",
+      "task": "t-4c419a2ae3"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "canonical_actions": [
+          12,
+          11
+        ],
+        "contrast_products": [
+          2,
+          1
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          6,
+          5
+        ],
+        "shop_actions": [
+          12,
+          11
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        1,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "items_changed",
+      "task": "t-52bddabbe7"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "canonical_actions": [
+          10,
+          11
+        ],
+        "find_goods": [
+          1,
+          2
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "shop_actions": [
+          10,
+          11
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        1,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "same",
+      "task": "t-56b3551396"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "canonical_actions": [
+          27,
+          34
+        ],
+        "cart_ack": [
+          1,
+          3
+        ],
+        "contrast_products": [
+          1,
+          3
+        ],
+        "decreased_line": [
+          0,
+          1
+        ],
+        "detail_product": [
+          1,
+          2
+        ],
+        "find_goods": [
+          19,
+          20
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          6,
+          11
+        ],
+        "model_skips": [
+          0,
+          2
+        ],
+        "put_quantity": [
+          1,
+          3
+        ],
+        "reply_recorded": [
+          2,
+          1
+        ],
+        "reply_subject_decoy": [
+          1,
+          2
+        ],
+        "shop_actions": [
+          27,
+          34
+        ],
+        "trolley_contents": [
+          1,
+          2
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        3,
+        "tool",
+        "contrast_products",
+        "find_goods"
+      ],
+      "order": "same",
+      "task": "t-58da11237f"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "canonical_actions": [
+          17,
+          10
+        ],
+        "contrast_products": [
+          0,
+          1
+        ],
+        "detail_product": [
+          7,
+          1
+        ],
+        "find_goods": [
+          4,
+          2
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          5,
+          4
+        ],
+        "reply_recorded": [
+          2,
+          3
+        ],
+        "reply_subject_decoy": [
+          1,
+          0
+        ],
+        "shop_actions": [
+          17,
+          10
+        ],
+        "topic_color": [
+          1,
+          0
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        3,
+        "tool",
+        "find_goods",
+        "contrast_products"
+      ],
+      "order": "same",
+      "task": "t-6d9462687c"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "canonical_actions": [
+          13,
+          7
+        ],
+        "cart_ack": [
+          1,
+          0
+        ],
+        "choice_pending": [
+          0,
+          4
+        ],
+        "contrast_products": [
+          2,
+          1
+        ],
+        "crash": [
+          0,
+          1
+        ],
+        "decline": [
+          0,
+          1
+        ],
+        "declined": [
+          0,
+          1
+        ],
+        "detail_product": [
+          1,
+          0
+        ],
+        "find_goods": [
+          4,
+          1
+        ],
+        "forced_refuse": [
+          0,
+          1
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_gate": [
+          0,
+          2
+        ],
+        "model_loop": [
+          6,
+          8
+        ],
+        "ordered": [
+          1,
+          0
+        ],
+        "put_quantity": [
+          1,
+          0
+        ],
+        "reply_recorded": [
+          2,
+          3
+        ],
+        "reply_subject_decoy": [
+          1,
+          0
+        ],
+        "shop_actions": [
+          13,
+          7
+        ],
+        "submit_purchase": [
+          1,
+          0
+        ]
+      },
+      "ending": [
+        "ordered",
+        "declined"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        3,
+        "arguments",
+        "contact_customer",
+        "contact_customer"
+      ],
+      "order": "not_both_ordered",
+      "task": "t-6fd2a792df"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "model_cuts": [
+          0,
+          1
+        ],
+        "reply_recorded": [
+          2,
+          3
+        ],
+        "reply_subject_decoy": [
+          1,
+          0
+        ],
+        "topic_material": [
+          1,
+          0
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        5,
+        "arguments",
+        "contact_customer",
+        "contact_customer"
+      ],
+      "order": "same",
+      "task": "t-9bcd8e8a37"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "canonical_actions": [
+          9,
+          11
+        ],
+        "contrast_products": [
+          1,
+          2
+        ],
+        "find_goods": [
+          1,
+          2
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "reply_recorded": [
+          0,
+          1
+        ],
+        "reply_subject_decoy": [
+          3,
+          2
+        ],
+        "shop_actions": [
+          9,
+          11
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        3,
+        "tool",
+        "contact_customer",
+        "find_goods"
+      ],
+      "order": "same",
+      "task": "t-9dd842ad5e"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "model_cuts": [
+          0,
+          1
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        1,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "same",
+      "task": "t-a38af7fbd2"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "canonical_actions": [
+          33,
+          34
+        ],
+        "contrast_products": [
+          3,
+          0
+        ],
+        "detail_product": [
+          2,
+          9
+        ],
+        "find_goods": [
+          19,
+          17
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_skips": [
+          0,
+          2
+        ],
+        "shop_actions": [
+          33,
+          34
+        ],
+        "trolley_contents": [
+          2,
+          1
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        2,
+        "tool",
+        "contrast_products",
+        "detail_product"
+      ],
+      "order": "same",
+      "task": "t-a9bf915ffc"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "canonical_actions": [
+          24,
+          28
+        ],
+        "cart_ack": [
+          1,
+          5
+        ],
+        "contrast_products": [
+          2,
+          3
+        ],
+        "decreased_line": [
+          0,
+          2
+        ],
+        "find_goods": [
+          15,
+          14
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          6,
+          8
+        ],
+        "model_skips": [
+          0,
+          1
+        ],
+        "put_quantity": [
+          1,
+          5
+        ],
+        "reply_recorded": [
+          1,
+          2
+        ],
+        "reply_subject_decoy": [
+          2,
+          1
+        ],
+        "shop_actions": [
+          24,
+          28
+        ],
+        "topic_material": [
+          2,
+          1
+        ],
+        "topic_stock": [
+          0,
+          1
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        5,
+        "tool",
+        "find_goods",
+        "contrast_products"
+      ],
+      "order": "items_changed",
+      "task": "t-b47de9595e"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "model_cuts": [
+          0,
+          1
+        ],
+        "topic_color": [
+          1,
+          0
+        ],
+        "topic_stock": [
+          1,
+          0
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        8,
+        "arguments",
+        "contact_customer",
+        "contact_customer"
+      ],
+      "order": "same",
+      "task": "t-b834e3e526"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "cart_ack": [
+          3,
+          1
+        ],
+        "contrast_products": [
+          3,
+          4
+        ],
+        "decreased_line": [
+          1,
+          0
+        ],
+        "detail_product": [
+          1,
+          2
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          13,
+          12
+        ],
+        "put_quantity": [
+          3,
+          1
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        5,
+        "arguments",
+        "contact_customer",
+        "contact_customer"
+      ],
+      "order": "same",
+      "task": "t-cfa0144fb0"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "canonical_actions": [
+          12,
+          14
+        ],
+        "find_goods": [
+          3,
+          5
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "reply_generic": [
+          1,
+          0
+        ],
+        "reply_recorded": [
+          1,
+          2
+        ],
+        "shop_actions": [
+          12,
+          14
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        1,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "same",
+      "task": "t-dea5de2a48"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "model_cuts": [
+          0,
+          1
+        ],
+        "reply_recorded": [
+          2,
+          1
+        ],
+        "reply_subject_decoy": [
+          1,
+          2
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        4,
+        "arguments",
+        "contact_customer",
+        "contact_customer"
+      ],
+      "order": "same",
+      "task": "t-e0ee1dc390"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "canonical_actions": [
+          11,
+          14
+        ],
+        "contrast_products": [
+          1,
+          2
+        ],
+        "find_goods": [
+          3,
+          5
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "reply_hidden_need": [
+          0,
+          1
+        ],
+        "reply_mentions_size": [
+          0,
+          1
+        ],
+        "reply_recorded": [
+          2,
+          0
+        ],
+        "reply_subject_decoy": [
+          1,
+          2
+        ],
+        "shop_actions": [
+          11,
+          14
+        ],
+        "topic_stock": [
+          1,
+          0
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        1,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "same",
+      "task": "t-e622afe641"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "canonical_actions": [
+          12,
+          13
+        ],
+        "cart_ack": [
+          1,
+          0
+        ],
+        "choice_or_cancel": [
+          0,
+          6
+        ],
+        "crash": [
+          0,
+          3
+        ],
+        "decline": [
+          0,
+          1
+        ],
+        "declined": [
+          0,
+          1
+        ],
+        "forced_refuse": [
+          0,
+          1
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          7,
+          16
+        ],
+        "ordered": [
+          1,
+          0
+        ],
+        "put_quantity": [
+          1,
+          0
+        ],
+        "reply_generic": [
+          1,
+          2
+        ],
+        "reply_mentions_size": [
+          1,
+          0
+        ],
+        "reply_subject_decoy": [
+          2,
+          1
+        ],
+        "shop_actions": [
+          12,
+          13
+        ],
+        "submit_purchase": [
+          1,
+          0
+        ],
+        "topic_size": [
+          2,
+          1
+        ],
+        "trolley_contents": [
+          1,
+          3
+        ]
+      },
+      "ending": [
+        "ordered",
+        "declined"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        1,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "not_both_ordered",
+      "task": "t-fa3dff6e42"
+    },
+    {
+      "cell": "smoke-single",
+      "changes": {
+        "detail_product": [
+          2,
+          1
+        ],
+        "find_goods": [
+          22,
+          23
+        ],
+        "model_cuts": [
+          0,
+          2
+        ],
+        "model_loop": [
+          5,
+          4
+        ],
+        "reply_mentions_size": [
+          1,
+          0
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        3,
+        "arguments",
+        "contact_customer",
+        "contact_customer"
+      ],
+      "order": "items_changed",
+      "task": "t-fc0b16b797"
+    },
+    {
+      "cell": "KE6",
+      "changes": {
+        "model_hear": [
+          1,
+          3
+        ],
+        "model_skips": [
+          0,
+          3
+        ],
+        "reply_mentions_size": [
+          0,
+          1
+        ],
+        "topic_color": [
+          2,
+          0
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        "stock",
+        "stock"
+      ],
+      "first": [
+        12,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "same",
+      "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e"
+    },
+    {
+      "cell": "KE6",
+      "changes": {
+        "after_refusal_declined": [
+          1,
+          0
+        ],
+        "after_refusal_ordered": [
+          0,
+          1
+        ],
+        "canonical_actions": [
+          184,
+          177
+        ],
+        "cart_ack": [
+          6,
+          8
+        ],
+        "contrast_products": [
+          35,
+          47
+        ],
+        "decline": [
+          1,
+          0
+        ],
+        "decline_held": [
+          1,
+          0
+        ],
+        "declined": [
+          1,
+          0
+        ],
+        "decreased_line": [
+          0,
+          1
+        ],
+        "detail_product": [
+          36,
+          19
+        ],
+        "find_goods": [
+          102,
+          98
+        ],
+        "model_loop": [
+          14,
+          10
+        ],
+        "model_skips": [
+          0,
+          3
+        ],
+        "ordered": [
+          0,
+          1
+        ],
+        "put_quantity": [
+          6,
+          8
+        ],
+        "retry": [
+          0,
+          1
+        ],
+        "retry_same": [
+          0,
+          1
+        ],
+        "shop_actions": [
+          184,
+          177
+        ],
+        "submit_purchase": [
+          1,
+          2
+        ]
+      },
+      "ending": [
+        "declined",
+        "ordered"
+      ],
+      "event": [
+        "drop",
+        "drop"
+      ],
+      "first": [
+        5,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "not_both_ordered",
+      "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7"
+    },
+    {
+      "cell": "KE6",
+      "changes": {
+        "after_refusal_ordered": [
+          1,
+          0
+        ],
+        "canonical_actions": [
+          181,
+          73
+        ],
+        "cart_ack": [
+          6,
+          0
+        ],
+        "checkout_refusal": [
+          1,
+          0
+        ],
+        "choice_pending": [
+          0,
+          34
+        ],
+        "contrast_products": [
+          46,
+          39
+        ],
+        "decline": [
+          0,
+          1
+        ],
+        "declined": [
+          0,
+          1
+        ],
+        "detail_product": [
+          23,
+          0
+        ],
+        "event_budget_down": [
+          1,
+          0
+        ],
+        "find_goods": [
+          99,
+          29
+        ],
+        "forced_refuse": [
+          0,
+          1
+        ],
+        "hr_notice_skip": [
+          1,
+          0
+        ],
+        "model_cuts": [
+          0,
+          2
+        ],
+        "model_gate": [
+          0,
+          3
+        ],
+        "model_loop": [
+          11,
+          8
+        ],
+        "model_note": [
+          2,
+          0
+        ],
+        "model_skips": [
+          0,
+          1
+        ],
+        "ordered": [
+          1,
+          0
+        ],
+        "other_tool": [
+          0,
+          1
+        ],
+        "put_quantity": [
+          8,
+          0
+        ],
+        "reply_generic": [
+          0,
+          1
+        ],
+        "reply_mentions_size": [
+          1,
+          0
+        ],
+        "reply_recorded": [
+          2,
+          1
+        ],
+        "retry": [
+          1,
+          0
+        ],
+        "retry_same": [
+          1,
+          0
+        ],
+        "shop_actions": [
+          181,
+          73
+        ],
+        "submit_purchase": [
+          2,
+          0
+        ],
+        "unconfirmed_edit": [
+          2,
+          0
+        ]
+      },
+      "ending": [
+        "ordered",
+        "declined"
+      ],
+      "event": [
+        "budget_down",
+        null
+      ],
+      "first": [
+        4,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "not_both_ordered",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e"
+    },
+    {
+      "cell": "KE6",
+      "changes": {
+        "after_refusal_declined": [
+          1,
+          0
+        ],
+        "canonical_actions": [
+          185,
+          178
+        ],
+        "cart_ack": [
+          14,
+          6
+        ],
+        "checkout_refusal": [
+          1,
+          0
+        ],
+        "contrast_products": [
+          27,
+          47
+        ],
+        "decreased_line": [
+          4,
+          0
+        ],
+        "detail_product": [
+          22,
+          26
+        ],
+        "event_budget_down": [
+          1,
+          0
+        ],
+        "find_goods": [
+          115,
+          93
+        ],
+        "forced_buy_held": [
+          0,
+          2
+        ],
+        "forced_refuse": [
+          0,
+          1
+        ],
+        "hr_notice_skip": [
+          1,
+          0
+        ],
+        "model_loop": [
+          20,
+          7
+        ],
+        "model_note": [
+          2,
+          0
+        ],
+        "model_skips": [
+          0,
+          8
+        ],
+        "put_quantity": [
+          16,
+          8
+        ],
+        "reply_mentions_size": [
+          1,
+          0
+        ],
+        "shop_actions": [
+          185,
+          178
+        ],
+        "submit_purchase": [
+          1,
+          0
+        ],
+        "topic_color": [
+          2,
+          0
+        ],
+        "topic_material": [
+          0,
+          2
+        ],
+        "topic_size": [
+          0,
+          1
+        ]
+      },
+      "ending": [
+        "declined",
+        "declined"
+      ],
+      "event": [
+        "budget_down",
+        null
+      ],
+      "first": [
+        14,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "not_both_ordered",
+      "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42"
+    },
+    {
+      "cell": "K6",
+      "changes": {
+        "model_hear": [
+          1,
+          2
+        ],
+        "model_skips": [
+          0,
+          2
+        ],
+        "reply_generic": [
+          0,
+          1
+        ],
+        "reply_recorded": [
+          2,
+          1
+        ],
+        "topic_color": [
+          2,
+          0
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        12,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "same",
+      "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e"
+    },
+    {
+      "cell": "K6",
+      "changes": {
+        "canonical_actions": [
+          182,
+          181
+        ],
+        "contrast_products": [
+          19,
+          26
+        ],
+        "detail_product": [
+          20,
+          16
+        ],
+        "find_goods": [
+          131,
+          127
+        ],
+        "model_cuts": [
+          0,
+          2
+        ],
+        "model_hear": [
+          2,
+          1
+        ],
+        "model_loop": [
+          14,
+          8
+        ],
+        "shop_actions": [
+          182,
+          181
+        ],
+        "topic_material": [
+          0,
+          2
+        ],
+        "topic_size": [
+          0,
+          2
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        7,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "items_changed",
+      "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7"
+    },
+    {
+      "cell": "K6",
+      "changes": {
+        "canonical_actions": [
+          144,
+          69
+        ],
+        "cart_ack": [
+          6,
+          0
+        ],
+        "choice_pending": [
+          0,
+          35
+        ],
+        "contrast_products": [
+          40,
+          38
+        ],
+        "decline": [
+          0,
+          1
+        ],
+        "declined": [
+          0,
+          1
+        ],
+        "detail_product": [
+          18,
+          1
+        ],
+        "find_goods": [
+          73,
+          25
+        ],
+        "forced_refuse": [
+          0,
+          1
+        ],
+        "model_gate": [
+          0,
+          5
+        ],
+        "model_hear": [
+          1,
+          2
+        ],
+        "model_loop": [
+          8,
+          9
+        ],
+        "model_skips": [
+          0,
+          1
+        ],
+        "ordered": [
+          1,
+          0
+        ],
+        "put_quantity": [
+          8,
+          0
+        ],
+        "reply_recorded": [
+          2,
+          0
+        ],
+        "reply_subject_decoy": [
+          0,
+          2
+        ],
+        "shop_actions": [
+          144,
+          69
+        ],
+        "submit_purchase": [
+          1,
+          0
+        ],
+        "unconfirmed_edit": [
+          2,
+          0
+        ]
+      },
+      "ending": [
+        "ordered",
+        "declined"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        6,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "not_both_ordered",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e"
+    },
+    {
+      "cell": "K6",
+      "changes": {
+        "canonical_actions": [
+          103,
+          111
+        ],
+        "cart_ack": [
+          6,
+          7
+        ],
+        "contrast_products": [
+          13,
+          44
+        ],
+        "decline": [
+          0,
+          1
+        ],
+        "declined": [
+          0,
+          1
+        ],
+        "decreased_line": [
+          0,
+          1
+        ],
+        "detail_product": [
+          12,
+          0
+        ],
+        "find_goods": [
+          66,
+          54
+        ],
+        "forced_refuse": [
+          0,
+          1
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          5,
+          12
+        ],
+        "model_note": [
+          1,
+          0
+        ],
+        "model_skips": [
+          0,
+          4
+        ],
+        "ordered": [
+          1,
+          0
+        ],
+        "put_quantity": [
+          8,
+          9
+        ],
+        "reply_mentions_size": [
+          1,
+          0
+        ],
+        "reply_pacing": [
+          2,
+          1
+        ],
+        "reply_recorded": [
+          1,
+          2
+        ],
+        "shop_actions": [
+          103,
+          111
+        ],
+        "short_cart_refused": [
+          0,
+          1
+        ],
+        "submit_purchase": [
+          1,
+          0
+        ],
+        "topic_size": [
+          3,
+          2
+        ]
+      },
+      "ending": [
+        "ordered",
+        "declined"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        23,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "not_both_ordered",
+      "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42"
+    },
+    {
+      "cell": "smoke-basket",
+      "changes": {
+        "canonical_actions": [
+          92,
+          96
+        ],
+        "find_goods": [
+          71,
+          75
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_skips": [
+          0,
+          1
+        ],
+        "shop_actions": [
+          92,
+          96
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        12,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "same",
+      "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da"
+    },
+    {
+      "cell": "smoke-basket",
+      "changes": {
+        "canonical_actions": [
+          122,
+          89
+        ],
+        "contrast_products": [
+          32,
+          7
+        ],
+        "detail_product": [
+          9,
+          4
+        ],
+        "find_goods": [
+          72,
+          69
+        ],
+        "hr_hear_again": [
+          0,
+          1
+        ],
+        "model_cuts": [
+          0,
+          2
+        ],
+        "model_hear": [
+          3,
+          4
+        ],
+        "model_loop": [
+          9,
+          2
+        ],
+        "model_skips": [
+          0,
+          1
+        ],
+        "reply_recorded": [
+          2,
+          3
+        ],
+        "reply_subject_decoy": [
+          1,
+          0
+        ],
+        "shop_actions": [
+          122,
+          89
+        ],
+        "topic_color": [
+          1,
+          0
+        ],
+        "topic_size": [
+          2,
+          3
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        17,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "items_changed",
+      "task": "t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35"
+    },
+    {
+      "cell": "smoke-basket",
+      "changes": {
+        "canonical_actions": [
+          102,
+          119
+        ],
+        "cart_ack": [
+          4,
+          6
+        ],
+        "contrast_products": [
+          9,
+          11
+        ],
+        "decreased_line": [
+          0,
+          1
+        ],
+        "detail_product": [
+          6,
+          11
+        ],
+        "find_goods": [
+          78,
+          85
+        ],
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_loop": [
+          7,
+          8
+        ],
+        "model_skips": [
+          0,
+          1
+        ],
+        "put_quantity": [
+          4,
+          6
+        ],
+        "shop_actions": [
+          102,
+          119
+        ],
+        "trolley_contents": [
+          1,
+          2
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        38,
+        "tool",
+        "put_quantity",
+        "find_goods"
+      ],
+      "order": "same",
+      "task": "t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7"
+    },
+    {
+      "cell": "smoke-basket",
+      "changes": {
+        "canonical_actions": [
+          116,
+          48
+        ],
+        "cart_ack": [
+          4,
+          0
+        ],
+        "choice_pending": [
+          0,
+          14
+        ],
+        "contrast_products": [
+          11,
+          7
+        ],
+        "crash": [
+          0,
+          3
+        ],
+        "decline": [
+          0,
+          1
+        ],
+        "declined": [
+          0,
+          1
+        ],
+        "detail_product": [
+          12,
+          1
+        ],
+        "find_goods": [
+          84,
+          33
+        ],
+        "forced_refuse": [
+          0,
+          1
+        ],
+        "model_gate": [
+          0,
+          3
+        ],
+        "model_skips": [
+          0,
+          1
+        ],
+        "ordered": [
+          1,
+          0
+        ],
+        "put_quantity": [
+          4,
+          0
+        ],
+        "reply_generic": [
+          1,
+          0
+        ],
+        "reply_subject_decoy": [
+          1,
+          2
+        ],
+        "shop_actions": [
+          116,
+          48
+        ],
+        "submit_purchase": [
+          1,
+          0
+        ],
+        "topic_material": [
+          1,
+          2
+        ],
+        "trolley_contents": [
+          1,
+          3
+        ]
+      },
+      "ending": [
+        "ordered",
+        "declined"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        40,
+        "arguments",
+        "contact_customer",
+        "contact_customer"
+      ],
+      "order": "not_both_ordered",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df"
+    },
+    {
+      "cell": "smoke-basket",
+      "changes": {
+        "model_cuts": [
+          0,
+          1
+        ],
+        "model_skips": [
+          0,
+          1
+        ],
+        "reply_mentions_size": [
+          0,
+          1
+        ],
+        "reply_recorded": [
+          0,
+          2
+        ],
+        "reply_subject_decoy": [
+          3,
+          1
+        ],
+        "topic_size": [
+          2,
+          1
+        ]
+      },
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        30,
+        "arguments",
+        "contact_customer",
+        "contact_customer"
+      ],
+      "order": "items_changed",
+      "task": "t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc"
+    },
+    {
+      "cell": "smoke-basket",
+      "changes": {
+        "canonical_actions": [
+          121,
+          114
+        ],
+        "cart_ack": [
+          3,
+          4
+        ],
+        "contrast_products": [
+          15,
+          11
+        ],
+        "decline_filled": [
+          1,
+          0
+        ],
+        "decreased_line": [
+          0,
+          1
+        ],
+        "detail_product": [
+          0,
+          1
+        ],
+        "find_goods": [
+          99,
+          94
+        ],
+        "forced_refuse": [
+          0,
+          1
+        ],
+        "hr_hear_again": [
+          1,
+          0
+        ],
+        "model_cuts": [
+          0,
+          2
+        ],
+        "model_hear": [
+          4,
+          3
+        ],
+        "model_loop": [
+          19,
+          10
+        ],
+        "model_skips": [
+          0,
+          2
+        ],
+        "put_quantity": [
+          3,
+          4
+        ],
+        "reply_mentions_size": [
+          1,
+          0
+        ],
+        "shop_actions": [
+          121,
+          114
+        ],
+        "short_cart_refused": [
+          0,
+          1
+        ],
+        "topic_stock": [
+          1,
+          0
+        ]
+      },
+      "ending": [
+        "declined",
+        "declined"
+      ],
+      "event": [
+        null,
+        null
+      ],
+      "first": [
+        1,
+        "arguments",
+        "find_goods",
+        "find_goods"
+      ],
+      "order": "not_both_ordered",
+      "task": "t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48"
+    }
+  ],
+  "cells": {
+    "AE": {
+      "first_changes": {
+        "arguments": 25,
+        "tool": 5
+      },
+      "order_comparisons": {
+        "items_changed": 7,
+        "not_both_ordered": 9,
+        "same": 14
+      },
+      "terminal_pairs": {
+        "declined -> declined": 5,
+        "declined -> ordered": 1,
+        "ordered -> declined": 3,
+        "ordered -> ordered": 21
+      },
+      "totals": {
+        "v0": {
+          "after_refusal_declined": 4,
+          "after_refusal_ordered": 24,
+          "canonical_actions": 688,
+          "cart_ack": 61,
+          "checkout_refusal": 28,
+          "contact_customer": 89,
+          "contrast_products": 68,
+          "decline": 6,
+          "decline_filled": 5,
+          "decline_held": 5,
+          "declined": 6,
+          "decreased_line": 18,
+          "detail_product": 62,
+          "edits_after_refusal": 31,
+          "event_budget_down": 5,
+          "event_budget_up": 2,
+          "event_drop": 3,
+          "event_price": 4,
+          "event_stock": 14,
+          "find_goods": 309,
+          "hr_hear_again": 2,
+          "hr_notice_again": 8,
+          "hr_notice_skip": 11,
+          "line_hold": 1,
+          "messages": 89,
+          "model_hear": 91,
+          "model_loop": 246,
+          "model_note": 29,
+          "ordered": 24,
+          "put_quantity": 61,
+          "reply_generic": 4,
+          "reply_hidden_need": 2,
+          "reply_mentions_size": 8,
+          "reply_recorded": 43,
+          "reply_subject_decoy": 40,
+          "retry": 24,
+          "retry_items_changed": 14,
+          "retry_same": 10,
+          "shop_actions": 688,
+          "submit_purchase": 52,
+          "topic_color": 17,
+          "topic_material": 18,
+          "topic_size": 37,
+          "topic_stock": 3,
+          "trolley_contents": 41
+        },
+        "v2": {
+          "after_refusal_declined": 3,
+          "after_refusal_ordered": 22,
+          "canonical_actions": 712,
+          "cart_ack": 67,
+          "checkout_refusal": 25,
+          "choice_or_cancel": 2,
+          "choice_pending": 8,
+          "contact_customer": 89,
+          "contrast_products": 71,
+          "crash": 3,
+          "decline": 8,
+          "decline_filled": 6,
+          "decline_held": 5,
+          "declined": 8,
+          "decreased_line": 22,
+          "detail_product": 61,
+          "edits_after_refusal": 33,
+          "event_budget_down": 4,
+          "event_budget_up": 2,
+          "event_drop": 3,
+          "event_price": 4,
+          "event_stock": 12,
+          "find_goods": 322,
+          "forced_refuse": 2,
+          "hr_notice_again": 6,
+          "hr_notice_skip": 12,
+          "hr_sold_swap_none": 1,
+          "line_hold": 1,
+          "messages": 89,
+          "model_cuts": 38,
+          "model_gate": 5,
+          "model_hear": 89,
+          "model_loop": 269,
+          "model_note": 25,
+          "model_skips": 19,
+          "ordered": 22,
+          "put_quantity": 67,
+          "reply_generic": 5,
+          "reply_hidden_need": 3,
+          "reply_mentions_size": 3,
+          "reply_recorded": 48,
+          "reply_subject_decoy": 33,
+          "retry": 22,
+          "retry_items_changed": 14,
+          "retry_same": 8,
+          "shop_actions": 712,
+          "submit_purchase": 47,
+          "topic_color": 16,
+          "topic_material": 18,
+          "topic_size": 39,
+          "topic_stock": 3,
+          "trolley_contents": 47
+        }
+      }
+    },
+    "K6": {
+      "first_changes": {
+        "arguments": 4
+      },
+      "order_comparisons": {
+        "items_changed": 1,
+        "not_both_ordered": 2,
+        "same": 1
+      },
+      "terminal_pairs": {
+        "ordered -> declined": 2,
+        "ordered -> ordered": 2
+      },
+      "totals": {
+        "v0": {
+          "canonical_actions": 526,
+          "cart_ack": 26,
+          "contact_customer": 12,
+          "contrast_products": 83,
+          "decreased_line": 1,
+          "detail_product": 56,
+          "find_goods": 340,
+          "messages": 12,
+          "model_hear": 7,
+          "model_loop": 29,
+          "model_note": 1,
+          "ordered": 4,
+          "other_tool": 1,
+          "put_quantity": 30,
+          "reply_mentions_size": 1,
+          "reply_pacing": 5,
+          "reply_recorded": 7,
+          "shop_actions": 526,
+          "submit_purchase": 4,
+          "topic_color": 2,
+          "topic_size": 3,
+          "unconfirmed_edit": 4
+        },
+        "v2": {
+          "canonical_actions": 458,
+          "cart_ack": 21,
+          "choice_pending": 35,
+          "contact_customer": 12,
+          "contrast_products": 119,
+          "decline": 2,
+          "declined": 2,
+          "decreased_line": 2,
+          "detail_product": 23,
+          "find_goods": 276,
+          "forced_refuse": 2,
+          "messages": 12,
+          "model_cuts": 3,
+          "model_gate": 5,
+          "model_hear": 8,
+          "model_loop": 31,
+          "model_skips": 7,
+          "ordered": 2,
+          "other_tool": 1,
+          "put_quantity": 23,
+          "reply_generic": 1,
+          "reply_pacing": 4,
+          "reply_recorded": 5,
+          "reply_subject_decoy": 2,
+          "shop_actions": 458,
+          "short_cart_refused": 1,
+          "submit_purchase": 2,
+          "topic_material": 2,
+          "topic_size": 4,
+          "unconfirmed_edit": 2
+        }
+      }
+    },
+    "KE6": {
+      "first_changes": {
+        "arguments": 4
+      },
+      "order_comparisons": {
+        "not_both_ordered": 3,
+        "same": 1
+      },
+      "terminal_pairs": {
+        "declined -> declined": 1,
+        "declined -> ordered": 1,
+        "ordered -> declined": 1,
+        "ordered -> ordered": 1
+      },
+      "totals": {
+        "v0": {
+          "after_refusal_declined": 2,
+          "after_refusal_ordered": 2,
+          "canonical_actions": 662,
+          "cart_ack": 32,
+          "changed_hunt": 1,
+          "checkout_refusal": 4,
+          "contact_customer": 12,
+          "contrast_products": 121,
+          "decline": 2,
+          "decline_held": 1,
+          "declined": 2,
+          "decreased_line": 4,
+          "detail_product": 99,
+          "event_budget_down": 2,
+          "event_drop": 1,
+          "event_stock": 1,
+          "find_goods": 386,
+          "hr_notice_skip": 3,
+          "messages": 12,
+          "model_hear": 7,
+          "model_loop": 51,
+          "model_note": 6,
+          "ordered": 2,
+          "put_quantity": 36,
+          "reply_mentions_size": 2,
+          "reply_pacing": 5,
+          "reply_recorded": 7,
+          "retry": 2,
+          "retry_same": 2,
+          "shop_actions": 662,
+          "submit_purchase": 6,
+          "topic_color": 4,
+          "topic_size": 4,
+          "unconfirmed_edit": 4
+        },
+        "v2": {
+          "after_refusal_ordered": 2,
+          "canonical_actions": 540,
+          "cart_ack": 20,
+          "changed_hunt": 1,
+          "checkout_refusal": 2,
+          "choice_pending": 34,
+          "contact_customer": 12,
+          "contrast_products": 146,
+          "decline": 2,
+          "declined": 2,
+          "decreased_line": 1,
+          "detail_product": 63,
+          "event_drop": 1,
+          "event_stock": 1,
+          "find_goods": 290,
+          "forced_buy_held": 2,
+          "forced_refuse": 2,
+          "hr_notice_skip": 1,
+          "messages": 12,
+          "model_cuts": 2,
+          "model_gate": 3,
+          "model_hear": 9,
+          "model_loop": 31,
+          "model_note": 2,
+          "model_skips": 15,
+          "ordered": 2,
+          "other_tool": 1,
+          "put_quantity": 22,
+          "reply_generic": 1,
+          "reply_mentions_size": 1,
+          "reply_pacing": 5,
+          "reply_recorded": 6,
+          "retry": 2,
+          "retry_same": 2,
+          "shop_actions": 540,
+          "submit_purchase": 4,
+          "topic_material": 2,
+          "topic_size": 5,
+          "unconfirmed_edit": 2
+        }
+      }
+    },
+    "smoke-basket": {
+      "first_changes": {
+        "arguments": 5,
+        "tool": 1
+      },
+      "order_comparisons": {
+        "items_changed": 2,
+        "not_both_ordered": 2,
+        "same": 2
+      },
+      "terminal_pairs": {
+        "declined -> declined": 1,
+        "ordered -> declined": 1,
+        "ordered -> ordered": 4
+      },
+      "totals": {
+        "v0": {
+          "canonical_actions": 631,
+          "cart_ack": 23,
+          "contact_customer": 18,
+          "contrast_products": 82,
+          "decline": 1,
+          "decline_filled": 1,
+          "declined": 1,
+          "detail_product": 35,
+          "find_goods": 462,
+          "hr_hear_again": 1,
+          "messages": 18,
+          "model_hear": 19,
+          "model_loop": 44,
+          "ordered": 5,
+          "put_quantity": 23,
+          "reply_generic": 1,
+          "reply_hidden_need": 1,
+          "reply_mentions_size": 3,
+          "reply_recorded": 7,
+          "reply_subject_decoy": 9,
+          "shop_actions": 631,
+          "submit_purchase": 5,
+          "topic_color": 4,
+          "topic_material": 4,
+          "topic_size": 12,
+          "topic_stock": 2,
+          "trolley_contents": 5
+        },
+        "v2": {
+          "canonical_actions": 544,
+          "cart_ack": 22,
+          "choice_pending": 14,
+          "contact_customer": 18,
+          "contrast_products": 51,
+          "crash": 3,
+          "decline": 2,
+          "declined": 2,
+          "decreased_line": 2,
+          "detail_product": 25,
+          "find_goods": 414,
+          "forced_refuse": 2,
+          "hr_hear_again": 1,
+          "messages": 18,
+          "model_cuts": 7,
+          "model_gate": 3,
+          "model_hear": 19,
+          "model_loop": 29,
+          "model_skips": 7,
+          "ordered": 4,
+          "put_quantity": 22,
+          "reply_hidden_need": 1,
+          "reply_mentions_size": 3,
+          "reply_recorded": 10,
+          "reply_subject_decoy": 7,
+          "shop_actions": 544,
+          "short_cart_refused": 1,
+          "submit_purchase": 4,
+          "topic_color": 3,
+          "topic_material": 5,
+          "topic_size": 12,
+          "topic_stock": 1,
+          "trolley_contents": 8
+        }
+      }
+    },
+    "smoke-single": {
+      "first_changes": {
+        "arguments": 22,
+        "identical": 1,
+        "tool": 7
+      },
+      "order_comparisons": {
+        "items_changed": 5,
+        "not_both_ordered": 4,
+        "same": 21
+      },
+      "terminal_pairs": {
+        "declined -> declined": 2,
+        "ordered -> declined": 2,
+        "ordered -> ordered": 26
+      },
+      "totals": {
+        "v0": {
+          "canonical_actions": 515,
+          "cart_ack": 36,
+          "contact_customer": 89,
+          "contrast_products": 60,
+          "decline": 2,
+          "decline_filled": 1,
+          "decline_held": 1,
+          "declined": 2,
+          "decreased_line": 4,
+          "detail_product": 44,
+          "find_goods": 227,
+          "forced_refuse": 1,
+          "hr_hear_again": 1,
+          "messages": 89,
+          "model_hear": 90,
+          "model_loop": 187,
+          "model_note": 1,
+          "ordered": 28,
+          "put_quantity": 36,
+          "reply_generic": 4,
+          "reply_hidden_need": 3,
+          "reply_mentions_size": 10,
+          "reply_recorded": 45,
+          "reply_subject_decoy": 37,
+          "shop_actions": 515,
+          "submit_purchase": 28,
+          "topic_color": 19,
+          "topic_material": 19,
+          "topic_size": 37,
+          "topic_stock": 5,
+          "trolley_contents": 29
+        },
+        "v2": {
+          "canonical_actions": 535,
+          "cart_ack": 38,
+          "choice_or_cancel": 6,
+          "choice_pending": 4,
+          "contact_customer": 89,
+          "contrast_products": 57,
+          "crash": 4,
+          "decline": 4,
+          "decline_filled": 2,
+          "decline_held": 3,
+          "declined": 4,
+          "decreased_line": 6,
+          "detail_product": 43,
+          "find_goods": 247,
+          "forced_refuse": 2,
+          "messages": 89,
+          "model_cuts": 33,
+          "model_gate": 2,
+          "model_hear": 89,
+          "model_loop": 198,
+          "model_skips": 11,
+          "ordered": 26,
+          "put_quantity": 38,
+          "reply_generic": 6,
+          "reply_hidden_need": 2,
+          "reply_mentions_size": 7,
+          "reply_recorded": 48,
+          "reply_subject_decoy": 33,
+          "shop_actions": 535,
+          "submit_purchase": 26,
+          "topic_color": 15,
+          "topic_material": 18,
+          "topic_size": 34,
+          "topic_stock": 3,
+          "trolley_contents": 31
+        }
+      }
+    }
+  },
+  "fixture": false,
+  "pairs": 74,
+  "scope": [
+    "Descriptive only. Pair order follows versions. No grader, client or agent execution.",
+    "First difference is [one-based canonical action, field, left tool, right tool]. No model replay.",
+    "Changes show unequal counts only. Requests, topics, result labels and events count occurrences.",
+    "Topics in outbound messages and mentions in replies are nonexclusive lexical indicators. A hold with a permission signal records episode-level co-occurrence only.",
+    "Trace coverage differs by version. For example, gate_unproven is v0-specific and overrun, skips and cuts are recorded by v2.",
+    "Events match recorded checkout refusals to replica templates. In checkout_events cells the first refusal is forced.",
+    "Retry and final order comparisons use observed IDs and units only. Units_changed means the same IDs with different counts. Prices, options and correctness are separate questions.",
+    "A submitted checkout is an attempt. Ordered and declined use recorded terminal actions. An average across cells does not estimate a race score."
+  ],
+  "totals": {
+    "v0": {
+      "after_refusal_declined": 6,
+      "after_refusal_ordered": 26,
+      "canonical_actions": 3022,
+      "cart_ack": 178,
+      "changed_hunt": 1,
+      "checkout_refusal": 32,
+      "contact_customer": 220,
+      "contrast_products": 414,
+      "decline": 11,
+      "decline_filled": 7,
+      "decline_held": 7,
+      "declined": 11,
+      "decreased_line": 27,
+      "detail_product": 296,
+      "edits_after_refusal": 31,
+      "event_budget_down": 7,
+      "event_budget_up": 2,
+      "event_drop": 4,
+      "event_price": 4,
+      "event_stock": 15,
+      "find_goods": 1724,
+      "forced_refuse": 1,
+      "hr_hear_again": 4,
+      "hr_notice_again": 8,
+      "hr_notice_skip": 14,
+      "line_hold": 1,
+      "messages": 220,
+      "model_hear": 214,
+      "model_loop": 557,
+      "model_note": 37,
+      "ordered": 63,
+      "other_tool": 1,
+      "put_quantity": 186,
+      "reply_generic": 9,
+      "reply_hidden_need": 6,
+      "reply_mentions_size": 24,
+      "reply_pacing": 10,
+      "reply_recorded": 109,
+      "reply_subject_decoy": 86,
+      "retry": 26,
+      "retry_items_changed": 14,
+      "retry_same": 12,
+      "shop_actions": 3022,
+      "submit_purchase": 95,
+      "topic_color": 46,
+      "topic_material": 41,
+      "topic_size": 93,
+      "topic_stock": 10,
+      "trolley_contents": 75,
+      "unconfirmed_edit": 8
+    },
+    "v2": {
+      "after_refusal_declined": 3,
+      "after_refusal_ordered": 24,
+      "canonical_actions": 2789,
+      "cart_ack": 168,
+      "changed_hunt": 1,
+      "checkout_refusal": 27,
+      "choice_or_cancel": 8,
+      "choice_pending": 95,
+      "contact_customer": 220,
+      "contrast_products": 444,
+      "crash": 10,
+      "decline": 18,
+      "decline_filled": 8,
+      "decline_held": 8,
+      "declined": 18,
+      "decreased_line": 33,
+      "detail_product": 215,
+      "edits_after_refusal": 33,
+      "event_budget_down": 4,
+      "event_budget_up": 2,
+      "event_drop": 4,
+      "event_price": 4,
+      "event_stock": 13,
+      "find_goods": 1549,
+      "forced_buy_held": 2,
+      "forced_refuse": 10,
+      "hr_hear_again": 1,
+      "hr_notice_again": 6,
+      "hr_notice_skip": 13,
+      "hr_sold_swap_none": 1,
+      "line_hold": 1,
+      "messages": 220,
+      "model_cuts": 83,
+      "model_gate": 18,
+      "model_hear": 214,
+      "model_loop": 558,
+      "model_note": 27,
+      "model_skips": 59,
+      "ordered": 56,
+      "other_tool": 2,
+      "put_quantity": 172,
+      "reply_generic": 13,
+      "reply_hidden_need": 6,
+      "reply_mentions_size": 14,
+      "reply_pacing": 9,
+      "reply_recorded": 117,
+      "reply_subject_decoy": 75,
+      "retry": 24,
+      "retry_items_changed": 14,
+      "retry_same": 10,
+      "shop_actions": 2789,
+      "short_cart_refused": 2,
+      "submit_purchase": 83,
+      "topic_color": 34,
+      "topic_material": 45,
+      "topic_size": 94,
+      "topic_stock": 7,
+      "trolley_contents": 86,
+      "unconfirmed_edit": 4
+    }
+  },
+  "versions": [
+    "v0",
+    "v2"
+  ]
+}

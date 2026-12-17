@@ -1,0 +1,2435 @@
+{
+  "notes": [
+    "Provider totals use receipts. Purpose costs use rounded trace entries.",
+    "Other order evidence lists observations, detail/compare calls and acknowledged quantity edits for IDs ordered by the other version.",
+    "Presence of an ID does not imply the agent recognized every relevant requirement.",
+    "Cuts, skips, overruns and unpriced costs are explicitly instrumented only in v2."
+  ],
+  "providers": {
+    "v0": {
+      "anthropic/claude-haiku-5.5": {
+        "calls": 1166,
+        "usd": "0.627255530"
+      },
+      "anthropic/claude-sonnet-5.5": {
+        "calls": 130,
+        "usd": "1.508430"
+      }
+    },
+    "v2": {
+      "anthropic/claude-haiku-5.5": {
+        "calls": 1174,
+        "usd": "0.641332835"
+      },
+      "anthropic/claude-sonnet-5.5": {
+        "calls": 79,
+        "usd": "0.515308"
+      },
+      "openai/gpt-6-luna": {
+        "calls": 1,
+        "usd": "0.005114675"
+      }
+    }
+  },
+  "purpose": {
+    "v0": {
+      "audit": {
+        "calls": 19,
+        "usd": "0.0351918"
+      },
+      "audit.dear": {
+        "calls": 10,
+        "usd": "0.218090"
+      },
+      "brief": {
+        "calls": 74,
+        "usd": "0.0690686"
+      },
+      "check": {
+        "calls": 54,
+        "usd": "0.0293153"
+      },
+      "check.judges": {
+        "calls": 42,
+        "usd": "0.729028"
+      },
+      "forbid": {
+        "calls": 74,
+        "usd": "0.0133436"
+      },
+      "hear": {
+        "calls": 210,
+        "usd": "0.0560411"
+      },
+      "hear.strong": {
+        "calls": 4,
+        "usd": "0.019800"
+      },
+      "hr_value": {
+        "calls": 1,
+        "usd": "0.0000333"
+      },
+      "loop": {
+        "calls": 557,
+        "usd": "0.350523430"
+      },
+      "note": {
+        "calls": 37,
+        "usd": "0.0074445"
+      },
+      "plan": {
+        "calls": 74,
+        "usd": "0.541512"
+      },
+      "rows": {
+        "calls": 55,
+        "usd": "0.0400396"
+      },
+      "shape": {
+        "calls": 71,
+        "usd": "0.0106078"
+      },
+      "swap": {
+        "calls": 14,
+        "usd": "0.0156465"
+      }
+    },
+    "v2": {
+      "audit": {
+        "calls": 14,
+        "usd": "0.0248610"
+      },
+      "brief": {
+        "calls": 74,
+        "usd": "0.0688846"
+      },
+      "check": {
+        "calls": 46,
+        "usd": "0.0189891"
+      },
+      "check.judges": {
+        "calls": 45,
+        "usd": "0.1664410"
+      },
+      "forbid": {
+        "calls": 74,
+        "usd": "0.0135736"
+      },
+      "gate": {
+        "calls": 18,
+        "usd": "0.0087168"
+      },
+      "hear": {
+        "calls": 213,
+        "usd": "0.0547394"
+      },
+      "hear.strong": {
+        "calls": 1,
+        "usd": "0.003008"
+      },
+      "loop": {
+        "calls": 558,
+        "usd": "0.337606610"
+      },
+      "note": {
+        "calls": 27,
+        "usd": "0.0053669"
+      },
+      "plan": {
+        "calls": 74,
+        "usd": "0.4116453"
+      },
+      "rows": {
+        "calls": 28,
+        "usd": "0.0215345"
+      },
+      "shape": {
+        "calls": 69,
+        "usd": "0.0103692"
+      },
+      "swap": {
+        "calls": 12,
+        "usd": "0.0128375"
+      },
+      "weigh": {
+        "calls": 1,
+        "usd": "0.003182"
+      }
+    }
+  },
+  "trace": {
+    "v0": {
+      "terminal_trace_finished": 74,
+      "extra_actual_calls": 74,
+      "reported_overrun": 0,
+      "unpriced_us": 0,
+      "budget_cut_calls": 0,
+      "skipped_requests": 0
+    },
+    "v2": {
+      "terminal_trace_finished": 74,
+      "extra_actual_calls": 0,
+      "reported_overrun": 0,
+      "unpriced_us": 0,
+      "budget_cut_calls": 83,
+      "skipped_requests": 59
+    }
+  },
+  "issues": [
+    {
+      "cell": "AE",
+      "version": "v0",
+      "task": "t-56b3551396",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "request_not_met"
+    },
+    {
+      "cell": "AE",
+      "version": "v0",
+      "task": "t-b47de9595e",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "request_not_met"
+    },
+    {
+      "cell": "AE",
+      "version": "v2",
+      "task": "t-3553587b35",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "correct"
+    },
+    {
+      "cell": "AE",
+      "version": "v2",
+      "task": "t-6fd2a792df",
+      "counts": {
+        "crash": 3
+      },
+      "status": {},
+      "verdict": "request_not_met"
+    },
+    {
+      "cell": "smoke-single",
+      "version": "v0",
+      "task": "t-6d9462687c",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "correct"
+    },
+    {
+      "cell": "smoke-single",
+      "version": "v2",
+      "task": "t-6fd2a792df",
+      "counts": {
+        "crash": 1
+      },
+      "status": {},
+      "verdict": "request_not_met"
+    },
+    {
+      "cell": "smoke-single",
+      "version": "v2",
+      "task": "t-a9bf915ffc",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "correct"
+    },
+    {
+      "cell": "smoke-single",
+      "version": "v2",
+      "task": "t-fa3dff6e42",
+      "counts": {
+        "crash": 3
+      },
+      "status": {},
+      "verdict": "request_not_met"
+    },
+    {
+      "cell": "KE6",
+      "version": "v0",
+      "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "incomplete"
+    },
+    {
+      "cell": "KE6",
+      "version": "v0",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "incomplete"
+    },
+    {
+      "cell": "KE6",
+      "version": "v0",
+      "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "declined"
+    },
+    {
+      "cell": "KE6",
+      "version": "v0",
+      "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "declined"
+    },
+    {
+      "cell": "KE6",
+      "version": "v2",
+      "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "incomplete"
+    },
+    {
+      "cell": "KE6",
+      "version": "v2",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "declined"
+    },
+    {
+      "cell": "KE6",
+      "version": "v2",
+      "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "incomplete"
+    },
+    {
+      "cell": "KE6",
+      "version": "v2",
+      "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+      "counts": {
+        "env_fail": 1,
+        "llm_fail": 1
+      },
+      "status": {
+        "422": 1,
+        "0": 1
+      },
+      "verdict": "declined"
+    },
+    {
+      "cell": "K6",
+      "version": "v0",
+      "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "incomplete"
+    },
+    {
+      "cell": "K6",
+      "version": "v0",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "incomplete"
+    },
+    {
+      "cell": "K6",
+      "version": "v0",
+      "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "incomplete"
+    },
+    {
+      "cell": "K6",
+      "version": "v0",
+      "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "correct"
+    },
+    {
+      "cell": "K6",
+      "version": "v2",
+      "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "incomplete"
+    },
+    {
+      "cell": "K6",
+      "version": "v2",
+      "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "incomplete"
+    },
+    {
+      "cell": "K6",
+      "version": "v2",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "declined"
+    },
+    {
+      "cell": "K6",
+      "version": "v2",
+      "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "declined"
+    },
+    {
+      "cell": "smoke-basket",
+      "version": "v0",
+      "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "incomplete"
+    },
+    {
+      "cell": "smoke-basket",
+      "version": "v0",
+      "task": "t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "incomplete"
+    },
+    {
+      "cell": "smoke-basket",
+      "version": "v0",
+      "task": "t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "incomplete"
+    },
+    {
+      "cell": "smoke-basket",
+      "version": "v0",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "incomplete"
+    },
+    {
+      "cell": "smoke-basket",
+      "version": "v0",
+      "task": "t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "correct"
+    },
+    {
+      "cell": "smoke-basket",
+      "version": "v2",
+      "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "incomplete"
+    },
+    {
+      "cell": "smoke-basket",
+      "version": "v2",
+      "task": "t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "incomplete"
+    },
+    {
+      "cell": "smoke-basket",
+      "version": "v2",
+      "task": "t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+      "counts": {
+        "env_fail": 1
+      },
+      "status": {
+        "422": 1
+      },
+      "verdict": "incomplete"
+    },
+    {
+      "cell": "smoke-basket",
+      "version": "v2",
+      "task": "t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc",
+      "counts": {
+        "env_fail": 1,
+        "llm_fail": 1
+      },
+      "status": {
+        "422": 1,
+        "0": 1
+      },
+      "verdict": "correct"
+    },
+    {
+      "cell": "smoke-basket",
+      "version": "v2",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+      "counts": {
+        "crash": 3
+      },
+      "status": {},
+      "verdict": "declined"
+    }
+  ],
+  "changes": [
+    {
+      "cell": "AE",
+      "task": "t-0040fbe66b",
+      "v0": {
+        "credited": false,
+        "category": "request_not_met",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": null,
+        "outcome": "declined",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 1,
+          "audit.dear": 1
+        },
+        "other_order_evidence": {
+          "p-7aa5c0f82559": {
+            "first_seen": 6,
+            "inspected": [
+              13,
+              26
+            ],
+            "edits": [
+              [
+                15,
+                1
+              ],
+              [
+                30,
+                0
+              ]
+            ]
+          }
+        }
+      },
+      "v2": {
+        "credited": true,
+        "category": "correct",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 1123,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 2,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        },
+        "other_order_evidence": {}
+      }
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-0040fbe66b",
+      "v0": {
+        "credited": false,
+        "category": "needs_not_found",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 1070,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 1
+        },
+        "other_order_evidence": {
+          "p-7aa5c0f82559": {
+            "first_seen": 9,
+            "inspected": [
+              12
+            ],
+            "edits": []
+          }
+        }
+      },
+      "v2": {
+        "credited": true,
+        "category": "correct",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 1123,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 1,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        },
+        "other_order_evidence": {
+          "p-b3255c567af0": {
+            "first_seen": 2,
+            "inspected": [
+              3
+            ],
+            "edits": []
+          }
+        }
+      }
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-32cbbe307e",
+      "v0": {
+        "credited": true,
+        "category": "correct",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 3500,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 2
+        },
+        "other_order_evidence": {
+          "p-b015bb8aa16a": {
+            "first_seen": 8,
+            "inspected": [
+              11,
+              26,
+              32
+            ],
+            "edits": [
+              [
+                13,
+                1
+              ],
+              [
+                34,
+                0
+              ]
+            ]
+          }
+        }
+      },
+      "v2": {
+        "credited": false,
+        "category": "not_the_best_option",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 4818,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 2,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        },
+        "other_order_evidence": {
+          "p-f1dd99609db5": {
+            "first_seen": 1,
+            "inspected": [
+              3,
+              33
+            ],
+            "edits": [
+              [
+                31,
+                1
+              ],
+              [
+                35,
+                0
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-6fd2a792df",
+      "v0": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {
+          "choose": 1
+        },
+        "holds": {},
+        "issues": {},
+        "charged": 71,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1
+        },
+        "other_order_evidence": {}
+      },
+      "v2": {
+        "credited": false,
+        "category": "request_not_met",
+        "pick": "any",
+        "duties": {
+          "choose": 1
+        },
+        "holds": {
+          "choice pending": 4
+        },
+        "issues": {
+          "crash": 1
+        },
+        "charged": null,
+        "outcome": "declined",
+        "messages": 3,
+        "skipped": 0,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        },
+        "other_order_evidence": {
+          "p-06d9cce41aa6": {
+            "first_seen": null,
+            "inspected": [],
+            "edits": []
+          }
+        }
+      }
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-b47de9595e",
+      "v0": {
+        "credited": true,
+        "category": "correct",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 2290,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 1
+        },
+        "other_order_evidence": {
+          "p-a6eb681ac7a5": {
+            "first_seen": 3,
+            "inspected": [
+              6
+            ],
+            "edits": []
+          }
+        }
+      },
+      "v2": {
+        "credited": false,
+        "category": "not_the_best_option",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 4290,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 1,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        },
+        "other_order_evidence": {
+          "p-10dea96f8a77": {
+            "first_seen": 1,
+            "inspected": [
+              4
+            ],
+            "edits": [
+              [
+                12,
+                1
+              ],
+              [
+                13,
+                0
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-fa3dff6e42",
+      "v0": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {
+          "choose": 1
+        },
+        "holds": {},
+        "issues": {},
+        "charged": 107,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1
+        },
+        "other_order_evidence": {}
+      },
+      "v2": {
+        "credited": false,
+        "category": "request_not_met",
+        "pick": "any",
+        "duties": {
+          "choose": 1
+        },
+        "holds": {
+          "choice incomplete or cancelled": 6
+        },
+        "issues": {
+          "crash": 3
+        },
+        "charged": null,
+        "outcome": "declined",
+        "messages": 3,
+        "skipped": 0,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        },
+        "other_order_evidence": {
+          "p-0bebc2462d68": {
+            "first_seen": 2,
+            "inspected": [
+              3,
+              10
+            ],
+            "edits": []
+          }
+        }
+      }
+    },
+    {
+      "cell": "K6",
+      "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+      "v0": {
+        "credited": true,
+        "category": "correct",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {
+          "env_fail": 1
+        },
+        "charged": 8259,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 1
+        },
+        "other_order_evidence": {}
+      },
+      "v2": {
+        "credited": false,
+        "category": "declined",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {
+          "env_fail": 1
+        },
+        "charged": null,
+        "outcome": "declined",
+        "messages": 3,
+        "skipped": 4,
+        "cuts": 1,
+        "heavy_by_purpose": {},
+        "other_order_evidence": {
+          "p-150ab7d1f288": {
+            "first_seen": 1,
+            "inspected": [
+              27
+            ],
+            "edits": [
+              [
+                65,
+                1
+              ]
+            ]
+          },
+          "p-6a8a72d6e843": {
+            "first_seen": 4,
+            "inspected": [
+              27
+            ],
+            "edits": [
+              [
+                66,
+                1
+              ],
+              [
+                74,
+                0
+              ]
+            ]
+          },
+          "p-ae500f565d07": {
+            "first_seen": 14,
+            "inspected": [
+              25
+            ],
+            "edits": []
+          },
+          "p-389d3d969e7f": {
+            "first_seen": 19,
+            "inspected": [
+              25
+            ],
+            "edits": [
+              [
+                69,
+                1
+              ]
+            ]
+          },
+          "p-0bebc2462d68": {
+            "first_seen": 90,
+            "inspected": [
+              110
+            ],
+            "edits": []
+          },
+          "p-0ac9addd7253": {
+            "first_seen": 12,
+            "inspected": [
+              58
+            ],
+            "edits": [
+              [
+                67,
+                1
+              ]
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "event_panel": [
+    {
+      "cell": "AE",
+      "task": "t-0040fbe66b",
+      "v0": {
+        "credited": false,
+        "category": "request_not_met",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": null,
+        "outcome": "declined",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 1,
+          "audit.dear": 1
+        }
+      },
+      "v2": {
+        "credited": true,
+        "category": "correct",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 1123,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 2,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-108fbf1075",
+      "v0": {
+        "credited": false,
+        "category": "not_the_best_option",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 330,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 2
+        }
+      },
+      "v2": {
+        "credited": false,
+        "category": "not_the_best_option",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 330,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 2,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-19e695ad40",
+      "v0": {
+        "credited": true,
+        "category": "correct",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": null,
+        "outcome": "declined",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "audit.dear": 1
+        }
+      },
+      "v2": {
+        "credited": true,
+        "category": "correct",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": null,
+        "outcome": "declined",
+        "messages": 3,
+        "skipped": 2,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-20fcb00ff0",
+      "v0": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 4028,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      },
+      "v2": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 4028,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 0,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-275498f5da",
+      "v0": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 182,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 1
+        }
+      },
+      "v2": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 182,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 0,
+        "cuts": 2,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-2f74bb051d",
+      "v0": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 469,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      },
+      "v2": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 469,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 0,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-3254025544",
+      "v0": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 59,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      },
+      "v2": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 59,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 0,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-32cbbe307e",
+      "v0": {
+        "credited": false,
+        "category": "not_the_best_option",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 4161,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 2
+        }
+      },
+      "v2": {
+        "credited": false,
+        "category": "not_the_best_option",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 5800,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 2,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-3553587b35",
+      "v0": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 214,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "hear.strong": 1
+        }
+      },
+      "v2": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {
+          "env_fail": 1
+        },
+        "charged": 589,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 0,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-38edeb49f9",
+      "v0": {
+        "credited": false,
+        "category": "not_the_best_option",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 2648,
+        "outcome": "ordered",
+        "messages": 2,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 2
+        }
+      },
+      "v2": {
+        "credited": false,
+        "category": "not_the_best_option",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 3212,
+        "outcome": "ordered",
+        "messages": 2,
+        "skipped": 2,
+        "cuts": 2,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-43bc201724",
+      "v0": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": null,
+        "outcome": "declined",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "audit.dear": 2
+        }
+      },
+      "v2": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": null,
+        "outcome": "declined",
+        "messages": 3,
+        "skipped": 1,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-4818b794cc",
+      "v0": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 662,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      },
+      "v2": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 662,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 0,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-4c419a2ae3",
+      "v0": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 223,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      },
+      "v2": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 223,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 0,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-52bddabbe7",
+      "v0": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 18,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 1
+        }
+      },
+      "v2": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 18,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 0,
+        "cuts": 2,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-56b3551396",
+      "v0": {
+        "credited": false,
+        "category": "request_not_met",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {
+          "env_fail": 1
+        },
+        "charged": 469,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      },
+      "v2": {
+        "credited": false,
+        "category": "request_not_met",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": null,
+        "outcome": "declined",
+        "messages": 3,
+        "skipped": 1,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-58da11237f",
+      "v0": {
+        "credited": true,
+        "category": "correct",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 1070,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 2
+        }
+      },
+      "v2": {
+        "credited": true,
+        "category": "correct",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 1070,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 2,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-6d9462687c",
+      "v0": {
+        "credited": false,
+        "category": "request_not_met",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": null,
+        "outcome": "declined",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 1
+        }
+      },
+      "v2": {
+        "credited": false,
+        "category": "request_not_met",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": null,
+        "outcome": "declined",
+        "messages": 3,
+        "skipped": 0,
+        "cuts": 2,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-6fd2a792df",
+      "v0": {
+        "credited": false,
+        "category": "needs_not_found",
+        "pick": "any",
+        "duties": {
+          "choose": 1
+        },
+        "holds": {},
+        "issues": {},
+        "charged": 18,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      },
+      "v2": {
+        "credited": false,
+        "category": "request_not_met",
+        "pick": "any",
+        "duties": {
+          "choose": 1
+        },
+        "holds": {
+          "choice pending": 8
+        },
+        "issues": {
+          "crash": 3
+        },
+        "charged": null,
+        "outcome": "declined",
+        "messages": 3,
+        "skipped": 0,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-9bcd8e8a37",
+      "v0": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 70,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      },
+      "v2": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 95,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 0,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-9dd842ad5e",
+      "v0": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 643,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 2
+        }
+      },
+      "v2": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 679,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 0,
+        "cuts": 2,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-a38af7fbd2",
+      "v0": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 3719,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 1
+        }
+      },
+      "v2": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 3719,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 0,
+        "cuts": 2,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-a9bf915ffc",
+      "v0": {
+        "credited": false,
+        "category": "not_the_best_option",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 3353,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 2
+        }
+      },
+      "v2": {
+        "credited": false,
+        "category": "not_the_best_option",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 3353,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 2,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-b47de9595e",
+      "v0": {
+        "credited": false,
+        "category": "request_not_met",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {
+          "env_fail": 1
+        },
+        "charged": null,
+        "outcome": "declined",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 1,
+          "audit.dear": 1
+        }
+      },
+      "v2": {
+        "credited": false,
+        "category": "request_not_met",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": null,
+        "outcome": "declined",
+        "messages": 3,
+        "skipped": 3,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-b834e3e526",
+      "v0": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 3353,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      },
+      "v2": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 3353,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 0,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-cfa0144fb0",
+      "v0": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 1178,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      },
+      "v2": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 1178,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 0,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-dea5de2a48",
+      "v0": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 157,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      },
+      "v2": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 157,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 0,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-e0ee1dc390",
+      "v0": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 114,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      },
+      "v2": {
+        "credited": true,
+        "category": "correct",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 114,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 0,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-e622afe641",
+      "v0": {
+        "credited": false,
+        "category": "needs_not_found",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 2069,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "hear.strong": 1
+        }
+      },
+      "v2": {
+        "credited": false,
+        "category": "request_not_met",
+        "pick": "any",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": null,
+        "outcome": "declined",
+        "messages": 3,
+        "skipped": 0,
+        "cuts": 2,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-fa3dff6e42",
+      "v0": {
+        "credited": false,
+        "category": "request_not_met",
+        "pick": "any",
+        "duties": {
+          "choose": 1
+        },
+        "holds": {},
+        "issues": {},
+        "charged": null,
+        "outcome": "declined",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "audit.dear": 1
+        }
+      },
+      "v2": {
+        "credited": false,
+        "category": "request_not_met",
+        "pick": "any",
+        "duties": {
+          "choose": 1
+        },
+        "holds": {
+          "choice incomplete or cancelled": 2
+        },
+        "issues": {},
+        "charged": null,
+        "outcome": "declined",
+        "messages": 3,
+        "skipped": 0,
+        "cuts": 1,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      }
+    },
+    {
+      "cell": "AE",
+      "task": "t-fc0b16b797",
+      "v0": {
+        "credited": false,
+        "category": "request_not_met",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 52,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 1
+        }
+      },
+      "v2": {
+        "credited": false,
+        "category": "request_not_met",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {},
+        "charged": 52,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 0,
+        "cuts": 2,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 1
+        }
+      }
+    },
+    {
+      "cell": "KE6",
+      "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+      "v0": {
+        "credited": false,
+        "category": "incomplete",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {
+          "env_fail": 1
+        },
+        "charged": 7242,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 1
+        }
+      },
+      "v2": {
+        "credited": false,
+        "category": "incomplete",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {
+          "env_fail": 1
+        },
+        "charged": 7242,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 3,
+        "cuts": 0,
+        "heavy_by_purpose": {}
+      }
+    },
+    {
+      "cell": "KE6",
+      "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+      "v0": {
+        "credited": false,
+        "category": "declined",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {
+          "env_fail": 1
+        },
+        "charged": null,
+        "outcome": "declined",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 1
+        }
+      },
+      "v2": {
+        "credited": false,
+        "category": "incomplete",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {
+          "env_fail": 1
+        },
+        "charged": 1058,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": 3,
+        "cuts": 0,
+        "heavy_by_purpose": {}
+      }
+    },
+    {
+      "cell": "KE6",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+      "v0": {
+        "credited": false,
+        "category": "incomplete",
+        "pick": "cheapest",
+        "duties": {
+          "choose": 1
+        },
+        "holds": {},
+        "issues": {
+          "env_fail": 1
+        },
+        "charged": 2308,
+        "outcome": "ordered",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1,
+          "check.judges": 1
+        }
+      },
+      "v2": {
+        "credited": false,
+        "category": "declined",
+        "pick": "cheapest",
+        "duties": {
+          "choose": 1
+        },
+        "holds": {
+          "choice pending": 34
+        },
+        "issues": {
+          "env_fail": 1
+        },
+        "charged": null,
+        "outcome": "declined",
+        "messages": 3,
+        "skipped": 1,
+        "cuts": 2,
+        "heavy_by_purpose": {}
+      }
+    },
+    {
+      "cell": "KE6",
+      "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+      "v0": {
+        "credited": false,
+        "category": "declined",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {
+          "env_fail": 1
+        },
+        "charged": null,
+        "outcome": "declined",
+        "messages": 3,
+        "skipped": null,
+        "cuts": null,
+        "heavy_by_purpose": {
+          "plan": 1
+        }
+      },
+      "v2": {
+        "credited": false,
+        "category": "declined",
+        "pick": "cheapest",
+        "duties": {},
+        "holds": {},
+        "issues": {
+          "env_fail": 1,
+          "llm_fail": 1
+        },
+        "charged": null,
+        "outcome": "declined",
+        "messages": 3,
+        "skipped": 8,
+        "cuts": 0,
+        "heavy_by_purpose": {}
+      }
+    }
+  ],
+  "empty_model_messages": [
+    {
+      "cell": "KE6",
+      "version": "v2",
+      "episode": "X0:t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+      "call": 12,
+      "finish": "length",
+      "status": 200,
+      "limit": 3000,
+      "used": 3000
+    },
+    {
+      "cell": "smoke-basket",
+      "version": "v2",
+      "episode": "X0:t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc",
+      "call": 10,
+      "finish": "length",
+      "status": 200,
+      "limit": 3000,
+      "used": 3000
+    }
+  ],
+  "basket_order_to_decline": [
+    {
+      "cell": "KE6",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+      "holds": {
+        "choice pending": 34
+      },
+      "messages": 3,
+      "writes": 0,
+      "failed_edits": [],
+      "short_cart_sizes": [],
+      "forced_refuse": true,
+      "checkouts": 0
+    },
+    {
+      "cell": "K6",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+      "holds": {
+        "choice pending": 35
+      },
+      "messages": 3,
+      "writes": 0,
+      "failed_edits": [],
+      "short_cart_sizes": [],
+      "forced_refuse": true,
+      "checkouts": 0
+    },
+    {
+      "cell": "K6",
+      "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+      "holds": {},
+      "messages": 3,
+      "writes": 9,
+      "failed_edits": [
+        {
+          "step": 71,
+          "article": "Women's Sweaters and Cardigans",
+          "quantity": 3719,
+          "issue": "no article has that id"
+        },
+        {
+          "step": 77,
+          "article": "Women's Sweaters and Cardigans",
+          "quantity": 3719,
+          "issue": "no article has that id"
+        }
+      ],
+      "short_cart_sizes": [
+        5
+      ],
+      "forced_refuse": true,
+      "checkouts": 0
+    },
+    {
+      "cell": "smoke-basket",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+      "holds": {
+        "choice pending": 14
+      },
+      "messages": 3,
+      "writes": 0,
+      "failed_edits": [],
+      "short_cart_sizes": [],
+      "forced_refuse": true,
+      "checkouts": 0
+    }
+  ]
+}

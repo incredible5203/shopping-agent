@@ -1,0 +1,179 @@
+{
+  "sha256": "8f0692c564e72be6f3b6913560841a1ef5edff2a60b92567b1bcbed55e825846",
+  "counts": {
+    "AE-v2-s0": {
+      "recorded": 30,
+      "planned": 30,
+      "crashes": 3,
+      "empty_reads": 3
+    },
+    "K6-v2-s0": {
+      "recorded": 4,
+      "planned": 4,
+      "crashes": 0,
+      "empty_reads": 0
+    },
+    "KE6-v2-s0": {
+      "recorded": 4,
+      "planned": 4,
+      "crashes": 0,
+      "empty_reads": 0
+    },
+    "smoke-basket-v2-s0": {
+      "recorded": 6,
+      "planned": 6,
+      "crashes": 3,
+      "empty_reads": 3
+    },
+    "smoke-single-v2-s0": {
+      "recorded": 30,
+      "planned": 30,
+      "crashes": 4,
+      "empty_reads": 4
+    }
+  },
+  "matched_reads": [
+    {
+      "cell": "AE-v2-s0",
+      "task": "t-6fd2a792df",
+      "step": 12,
+      "at": 31.3
+    },
+    {
+      "cell": "AE-v2-s0",
+      "task": "t-6fd2a792df",
+      "step": 14,
+      "at": 52.0
+    },
+    {
+      "cell": "AE-v2-s0",
+      "task": "t-6fd2a792df",
+      "step": 16,
+      "at": 68.1
+    },
+    {
+      "cell": "smoke-basket-v2-s0",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+      "step": 45,
+      "at": 69.8
+    },
+    {
+      "cell": "smoke-basket-v2-s0",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+      "step": 46,
+      "at": 77.1
+    },
+    {
+      "cell": "smoke-basket-v2-s0",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+      "step": 47,
+      "at": 81.7
+    },
+    {
+      "cell": "smoke-single-v2-s0",
+      "task": "t-6fd2a792df",
+      "step": 6,
+      "at": 23.4
+    },
+    {
+      "cell": "smoke-single-v2-s0",
+      "task": "t-fa3dff6e42",
+      "step": 8,
+      "at": 25.6
+    },
+    {
+      "cell": "smoke-single-v2-s0",
+      "task": "t-fa3dff6e42",
+      "step": 9,
+      "at": 29.7
+    },
+    {
+      "cell": "smoke-single-v2-s0",
+      "task": "t-fa3dff6e42",
+      "step": 12,
+      "at": 47.7
+    }
+  ],
+  "unmatched_crashes": 0,
+  "affected_episodes": 4,
+  "recorded_context": [
+    {
+      "cell": "AE-v2-s0",
+      "task": "t-6fd2a792df",
+      "blocks_before_first_crash": {
+        "choice pending": 2
+      },
+      "forced_refuse_after_last_crash": true,
+      "cart_writes": 0,
+      "checkouts": 0,
+      "declines": 1
+    },
+    {
+      "cell": "smoke-basket-v2-s0",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+      "blocks_before_first_crash": {
+        "choice pending": 10
+      },
+      "forced_refuse_after_last_crash": true,
+      "cart_writes": 0,
+      "checkouts": 0,
+      "declines": 1
+    },
+    {
+      "cell": "smoke-single-v2-s0",
+      "task": "t-6fd2a792df",
+      "blocks_before_first_crash": {
+        "choice pending": 2
+      },
+      "forced_refuse_after_last_crash": false,
+      "cart_writes": 0,
+      "checkouts": 0,
+      "declines": 1
+    },
+    {
+      "cell": "smoke-single-v2-s0",
+      "task": "t-fa3dff6e42",
+      "blocks_before_first_crash": {
+        "choice incomplete or cancelled": 2
+      },
+      "forced_refuse_after_last_crash": true,
+      "cart_writes": 0,
+      "checkouts": 0,
+      "declines": 1
+    }
+  ],
+  "isolated_v2_stack": [
+    [
+      "act",
+      12711
+    ],
+    [
+      "act",
+      12814
+    ],
+    [
+      "act",
+      2067
+    ],
+    [
+      "basket_effect",
+      10416
+    ]
+  ],
+  "exception": "TypeError: unsupported operand type(s) for -: 'NoneType' and 'float'",
+  "receipt": {
+    "grand_total_cost": 0,
+    "lines_lines": []
+  },
+  "reproduced_state": {
+    "cart_lines": {},
+    "unclear": false,
+    "cart_total": null,
+    "payable": 0.0
+  },
+  "identical_functions_in_v1": [
+    "cart_total",
+    "basket_effect"
+  ],
+  "scope": "One recorded shop read per match. No inference or earlier turns replayed. The impact on the final decisions is unknown."
+}

@@ -1,0 +1,1885 @@
+{
+  "manifest": {
+    "build": "fc36a24b24f9cbe93813d190122f36a9a3e80284",
+    "hashes": {
+      "v0": "050a07efbd371cf12b466de93fbcfadd13c89fd1fbf5a4a308c9fc3f69ae4e8f",
+      "v2": "8f0692c564e72be6f3b6913560841a1ef5edff2a60b92567b1bcbed55e825846"
+    },
+    "seed": 0,
+    "cells": {
+      "AE": [
+        1,
+        30,
+        6,
+        "1.35",
+        "subject_shopper,checkout_events"
+      ],
+      "smoke-single": [
+        1,
+        30,
+        5,
+        "1.15",
+        "subject_shopper"
+      ],
+      "KE6": [
+        6,
+        4,
+        3,
+        "0.67",
+        "race48_contract,subject_shopper,checkout_events"
+      ],
+      "K6": [
+        6,
+        4,
+        3,
+        "0.67",
+        "race48_contract,subject_shopper"
+      ],
+      "smoke-basket": [
+        4,
+        6,
+        3,
+        "0.55",
+        "subject_shopper"
+      ]
+    },
+    "inputs": {
+      "notes/fork2-phase1-phase2-wesley-2026-12-13/scripts/run_logged.py": "e74c32849ccf541599655efc736cf1d1ca05e25b73aa50b8f9b3f7ad0f69b7f3",
+      "notes/submissions/r18-paid-eval-2026-12-08/paid_eval.py": "1c6bb605e076c0404ca55ff5ac415cc5db258a2ff0855c374647b9ea11b32a95",
+      "forks/fork_1/fork_eval.py": "b5796197c7d74cd276a6afbd8e6a99ac8a9b49953704730ef17b8f1810c82e8d",
+      "forks/fork_1/replica_basket.py": "bf96b68a16800a01e14fc15d4e249e110b191f7b050dd1179435ed9837bd7205",
+      "tests/r16_live_worlds.py": "d84962352226fde6bfb671971735cfc59746de659496a6b539270fa8c1eae023",
+      "tests/r20_replica_world.py": "413bc4669624c682ac9b14212307eba45a2ed6c4d1298959cd6e4dfaa5c1f58a",
+      "forks/fork_4/analysis/v2-eval/run.py": "71eb64c2707601c2fa47548e3c3e275d8c73b5e61dd878adb5949f3ed68b0b0c"
+    },
+    "reservation_usd": "8.78",
+    "paid": true,
+    "start": "2026-12-17T05:25:04.802192+00:00"
+  },
+  "receipts_usd": "3.297441040",
+  "assumed_validator_usd": "0.0067",
+  "integrity": {
+    "AE": {
+      "v0": {
+        "calls": 573,
+        "status": {
+          "200": 573
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 516,
+          "anthropic/claude-sonnet-5.5": 57
+        },
+        "unknown_costs": [],
+        "refused": [],
+        "replay_verified": 30,
+        "artifacts": {
+          "plan.json": "90617dca09be3ec07167fb40f1654a86186415197a387e227d0ba7100e228988",
+          "calls.jsonl": "fd0117c8affec50ad89d03f39799ff9b5c6764960414c6321e3cb02aec7f0f66",
+          "episodes.jsonl": "c12d58ad950d73102f1c6b0f069fa26c3d8915b7394c457c6454599714d99147",
+          "summary.json": "0aa5a0b0b0fdc43150b36fd81dabf3605d8f1704a762947a3ea221b22e24faa9"
+        },
+        "trace_set_sha256": "488d3fd93270e1549fb1c30f04576bc7b92c266a732f7b97f84f0e86a66762e4"
+      },
+      "v2": {
+        "calls": 587,
+        "status": {
+          "200": 587
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 549,
+          "anthropic/claude-sonnet-5.5": 38
+        },
+        "unknown_costs": [],
+        "refused": [],
+        "replay_verified": 30,
+        "artifacts": {
+          "plan.json": "5fb72d59eaca2e9b35ea7b2192c5be7122bf394299ef1c427df21885f3ca78a0",
+          "calls.jsonl": "2a73881842cae87f703ff587afa056e05d97ded051c5715d805587a0f6ecd308",
+          "episodes.jsonl": "3b70df37d40be73c261244b5d620f8d0bdf2cdd7493f85d0ee00ca20ca96cfd3",
+          "summary.json": "6df2ca6bdd84725942a1a16f52bac4f2cef04aa7d885bf6fec2dc2c61a655d46"
+        },
+        "trace_set_sha256": "2c0c156461211c12520d57dfb50c6e3a3fa3350ebdaf10727c01926f1fbca65f"
+      }
+    },
+    "smoke-single": {
+      "v0": {
+        "calls": 445,
+        "status": {
+          "200": 445
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 399,
+          "anthropic/claude-sonnet-5.5": 46
+        },
+        "unknown_costs": [],
+        "refused": [],
+        "replay_verified": 30,
+        "artifacts": {
+          "plan.json": "2f397fb8c5d1a2e98ddcfdf6745e713e4fac3d8a853443727250b0da61f63527",
+          "calls.jsonl": "ec9aa73f7f398eeea357877386e6dae2d9334062e859aa9532aefae0e5cd870a",
+          "episodes.jsonl": "71a61f49a67ee2acd761a39eef94b6ff39feadfe0808ada2b97fcb4ebe0d3980",
+          "summary.json": "ff271eae97f0a604048b8447f4e1c4619c58a0d8b16923532bc1d5fb83175cc0"
+        },
+        "trace_set_sha256": "a5d22b2462d892a4b221647ef386fd1f26e942d426e7f0de1ae0eef49c49814c"
+      },
+      "v2": {
+        "calls": 446,
+        "status": {
+          "200": 446
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 412,
+          "anthropic/claude-sonnet-5.5": 34
+        },
+        "unknown_costs": [],
+        "refused": [],
+        "replay_verified": 30,
+        "artifacts": {
+          "plan.json": "aaebabeb8e572523b38be180b0dac1059864524490004840c8b1960e38183d0c",
+          "calls.jsonl": "81c623415f2a262376d40d8d472d5ebe7f1769631515f5b7c15f868e463b1246",
+          "episodes.jsonl": "d6c0037f49b4c9faaafec9bbcf814d9af661f4d45fb78a1868eb1a5f03820abd",
+          "summary.json": "28313a3856341eba660f65c58cee21df845e6f155c1bc1a552c721557bfc2fdd"
+        },
+        "trace_set_sha256": "9771c82b4e4d088324cd3fa4fb6ef1adfe83bbe892131f6f13ed5a0e64831694"
+      }
+    },
+    "KE6": {
+      "v0": {
+        "calls": 111,
+        "status": {
+          "200": 111
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 104,
+          "anthropic/claude-sonnet-5.5": 7
+        },
+        "unknown_costs": [],
+        "refused": [],
+        "replay_verified": 4,
+        "artifacts": {
+          "plan.json": "e35b06d8d54c145fbe89ac4735b3e74340079ee4e18dde807c93fdbff4688015",
+          "calls.jsonl": "dc0f619e927526b47fba99ba4d63e2a06a4df2c5e1629ec7977fe8fb37c18b1f",
+          "episodes.jsonl": "ac8ca172df7aaa7deb7373036b08b7a8e8ee8b2d6ccf7fe98b11aa04f51561dd",
+          "summary.json": "3d1bef065937babe48060736ae4073817ad2c7706b22a373a4894789f5893c8c"
+        },
+        "trace_set_sha256": "fb002390ccaa778ec2a1be8919bd96218ec999ab8ded7d80011d23682d1e1c6e"
+      },
+      "v2": {
+        "calls": 70,
+        "status": {
+          "200": 70
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 70
+        },
+        "unknown_costs": [],
+        "refused": [],
+        "replay_verified": 4,
+        "artifacts": {
+          "plan.json": "78eaea74833ad9c89bfc651df3a5f673576fa779b93500628fe8dd17e7684314",
+          "calls.jsonl": "fa79838d7c26459b3b313b10668fb4aa3408dbb64cbf2c158392c792d899c749",
+          "episodes.jsonl": "dd4257f6382ca7d99fa21fd29f6a7819d112395db95243ad39a8d122a31b8d90",
+          "summary.json": "bd8ae2157ca449dc178bcc79bcf88cdcd412c1171e28b066f5d967c2ff26ac51"
+        },
+        "trace_set_sha256": "b3ee03f55868c063326be230021c19d5f3115aee242fe85069890aa29ed30196"
+      }
+    },
+    "K6": {
+      "v0": {
+        "calls": 66,
+        "status": {
+          "200": 66
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 58,
+          "anthropic/claude-sonnet-5.5": 8
+        },
+        "unknown_costs": [],
+        "refused": [],
+        "replay_verified": 4,
+        "artifacts": {
+          "plan.json": "e35b06d8d54c145fbe89ac4735b3e74340079ee4e18dde807c93fdbff4688015",
+          "calls.jsonl": "a2f726130a00cb6e89831d87be297180c12e596a112eac7d45a5072818a998a9",
+          "episodes.jsonl": "09eee47277697ea0ba8f9f197a5db3dc799c1014da3c589063ef3cb3da9b8d0c",
+          "summary.json": "4cfbf5da67fb695e22e3bc615b2cbaa801f5e5d71fcd198cc33a262d33203a50"
+        },
+        "trace_set_sha256": "f7c2b3414f43508df110d7f839e9b709f0769ff978c9f8a980688eb25aaa9420"
+      },
+      "v2": {
+        "calls": 65,
+        "status": {
+          "200": 65
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 63,
+          "anthropic/claude-sonnet-5.5": 1,
+          "openai/gpt-6-luna": 1
+        },
+        "unknown_costs": [],
+        "refused": [],
+        "replay_verified": 4,
+        "artifacts": {
+          "plan.json": "78eaea74833ad9c89bfc651df3a5f673576fa779b93500628fe8dd17e7684314",
+          "calls.jsonl": "873448b8cba02cb7980e3d18089cf12e77cd170e48f3736785b53e3cc51a34c4",
+          "episodes.jsonl": "0a30c1a6ca0d61061b674eec5387c2ddcd4b49a854c626260bff654207549932",
+          "summary.json": "314b2af48713c4a2dbae3c8aaea1b8da73b57371a475bbacca1e1b142f40a3c8"
+        },
+        "trace_set_sha256": "f812c451196bf9badfbcb73cf43522ec3dea2b76e669c72fc087d1139c7e9849"
+      }
+    },
+    "smoke-basket": {
+      "v0": {
+        "calls": 101,
+        "status": {
+          "200": 101
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 89,
+          "anthropic/claude-sonnet-5.5": 12
+        },
+        "unknown_costs": [],
+        "refused": [],
+        "replay_verified": 6,
+        "artifacts": {
+          "plan.json": "a99a41d6a79c067895269d224af83a38dd7149e6a33c89f9595be81af1d96705",
+          "calls.jsonl": "ed9d90ebcc8493e36e4b54d3bc98f60e968b3ee941cd3ae96c73472e8bc6bc22",
+          "episodes.jsonl": "1d46b077a701f683090ec07a2fca3a2f374f89697f714c37d48e8d3485cdb052",
+          "summary.json": "9a44d80539a1d80403eb89ad6863d71cc0563be8e4010b50f4cf99bad3c98015"
+        },
+        "trace_set_sha256": "3a761d926c096aa9a936791bbb03c164c29770a00876898ee8b13b6d72c6834a"
+      },
+      "v2": {
+        "calls": 86,
+        "status": {
+          "200": 86
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 80,
+          "anthropic/claude-sonnet-5.5": 6
+        },
+        "unknown_costs": [],
+        "refused": [],
+        "replay_verified": 6,
+        "artifacts": {
+          "plan.json": "38abed51c85cad5af786e88648c151967961a182b3c7324212261ba491fe136c",
+          "calls.jsonl": "9505c7de4b289e3d5f5e35e12f044b319c81e83c922391f4daed6b1f7d15c131",
+          "episodes.jsonl": "966c5b0e3dc0322a4c2a89acd4f8bc6dc98432426fd0c19cc1419fe7ef712b2b",
+          "summary.json": "392c7a046e42c356901cc9f83bf62433ecf96cd5d9a0ce6c9d35e2e857b6c244"
+        },
+        "trace_set_sha256": "85452656677dcea3fcf191bc976c6957e4542402330f8e9cc1ed5511c2cf4fed"
+      }
+    }
+  },
+  "groups": {
+    "AE": {
+      "metrics": {
+        "v0": {
+          "episodes": 30,
+          "credited": 18,
+          "orders": 24,
+          "declines": 6,
+          "unfinished": 0,
+          "correct_orders": 16,
+          "correct_declines": 2,
+          "positions": 30,
+          "items": 18,
+          "grades": {
+            "request_not_met": 6,
+            "not_the_best_option": 4,
+            "correct": 18,
+            "needs_not_found": 2
+          },
+          "checkout": {
+            "stock": 14,
+            "none": 2,
+            "price": 4,
+            "drop": 3,
+            "budget down": 5,
+            "budget up": 2
+          },
+          "over_budget": 1,
+          "unknown_spending": 0,
+          "sold_out": 0,
+          "fallback_episodes": 16,
+          "mean_seconds": 44.38,
+          "p95_seconds": 75.0,
+          "max_seconds": 76.3,
+          "calls": 573,
+          "actions": 688,
+          "cost_usd": "0.720485655",
+          "mean_episode_usd": "0.024016188",
+          "p95_episode_usd": "0.050708235",
+          "max_episode_usd": "0.064487310",
+          "categories": {
+            "request_not_met": 6,
+            "not_the_best_option": 4,
+            "correct": 18,
+            "needs_not_found": 2
+          },
+          "replica_unsafe": 8,
+          "worse_choice": 4,
+          "charged_orders_without_full_credit": 8,
+          "unjudged_orders": 0,
+          "zero_charge_orders": 0,
+          "messages": 89,
+          "calls_above_own_counter": 30,
+          "above_v2_guard": 3,
+          "guard_skips": 0,
+          "calls_cut": 0,
+          "with_event": 28,
+          "correct_after_event": 16,
+          "projection_usd": {
+            "30": "0.921486",
+            "90": "2.764457"
+          }
+        },
+        "v2": {
+          "episodes": 30,
+          "credited": 19,
+          "orders": 22,
+          "declines": 8,
+          "unfinished": 0,
+          "correct_orders": 17,
+          "correct_declines": 2,
+          "positions": 30,
+          "items": 19,
+          "grades": {
+            "correct": 19,
+            "not_the_best_option": 4,
+            "request_not_met": 7
+          },
+          "checkout": {
+            "stock": 12,
+            "none": 5,
+            "price": 4,
+            "drop": 3,
+            "budget down": 4,
+            "budget up": 2
+          },
+          "over_budget": 0,
+          "unknown_spending": 0,
+          "sold_out": 0,
+          "fallback_episodes": 16,
+          "mean_seconds": 45.6833,
+          "p95_seconds": 76.5,
+          "max_seconds": 77.9,
+          "calls": 587,
+          "actions": 712,
+          "cost_usd": "0.466121890",
+          "mean_episode_usd": "0.015537396",
+          "p95_episode_usd": "0.023516585",
+          "max_episode_usd": "0.031736090",
+          "categories": {
+            "correct": 19,
+            "not_the_best_option": 4,
+            "request_not_met": 7
+          },
+          "replica_unsafe": 5,
+          "worse_choice": 4,
+          "charged_orders_without_full_credit": 5,
+          "unjudged_orders": 0,
+          "zero_charge_orders": 0,
+          "messages": 89,
+          "calls_above_own_counter": 0,
+          "above_v2_guard": 0,
+          "guard_skips": 10,
+          "calls_cut": 38,
+          "with_event": 25,
+          "correct_after_event": 17,
+          "projection_usd": {
+            "30": "0.667122",
+            "90": "2.001366"
+          }
+        }
+      },
+      "paired": {
+        "episode_pairs": {
+          "01": 1,
+          "00": 11,
+          "11": 18
+        },
+        "goal_pairs": {
+          "01": 1,
+          "00": 11,
+          "11": 18
+        },
+        "goal_flips": [
+          [
+            "t-0040fbe66b",
+            "t-0040fbe66b",
+            "request_not_met",
+            "correct"
+          ]
+        ]
+      }
+    },
+    "smoke-single": {
+      "metrics": {
+        "v0": {
+          "episodes": 30,
+          "credited": 27,
+          "orders": 28,
+          "declines": 2,
+          "unfinished": 0,
+          "correct_orders": 25,
+          "correct_declines": 2,
+          "positions": 30,
+          "items": 27,
+          "grades": {
+            "needs_not_found": 1,
+            "correct": 27,
+            "request_not_met": 2
+          },
+          "checkout": {
+            "none": 30
+          },
+          "over_budget": 0,
+          "unknown_spending": 0,
+          "sold_out": 0,
+          "fallback_episodes": 5,
+          "mean_seconds": 32.6467,
+          "p95_seconds": 76.5,
+          "max_seconds": 77.4,
+          "calls": 445,
+          "actions": 515,
+          "cost_usd": "0.585034220",
+          "mean_episode_usd": "0.019501141",
+          "p95_episode_usd": "0.058677535",
+          "max_episode_usd": "0.072252835",
+          "categories": {
+            "needs_not_found": 1,
+            "correct": 27,
+            "request_not_met": 2
+          },
+          "replica_unsafe": 3,
+          "worse_choice": 0,
+          "charged_orders_without_full_credit": 3,
+          "unjudged_orders": 0,
+          "zero_charge_orders": 0,
+          "messages": 89,
+          "calls_above_own_counter": 30,
+          "above_v2_guard": 3,
+          "guard_skips": 0,
+          "calls_cut": 0,
+          "with_event": 0,
+          "correct_after_event": 0,
+          "projection_usd": {
+            "30": "0.786034",
+            "90": "2.358103"
+          }
+        },
+        "v2": {
+          "episodes": 30,
+          "credited": 24,
+          "orders": 26,
+          "declines": 4,
+          "unfinished": 0,
+          "correct_orders": 22,
+          "correct_declines": 2,
+          "positions": 30,
+          "items": 24,
+          "grades": {
+            "correct": 24,
+            "request_not_met": 4,
+            "not_the_best_option": 2
+          },
+          "checkout": {
+            "none": 30
+          },
+          "over_budget": 0,
+          "unknown_spending": 0,
+          "sold_out": 0,
+          "fallback_episodes": 5,
+          "mean_seconds": 31.17,
+          "p95_seconds": 67.0,
+          "max_seconds": 67.6,
+          "calls": 446,
+          "actions": 535,
+          "cost_usd": "0.342270845",
+          "mean_episode_usd": "0.011409028",
+          "p95_episode_usd": "0.020250490",
+          "max_episode_usd": "0.021264795",
+          "categories": {
+            "correct": 24,
+            "request_not_met": 4,
+            "not_the_best_option": 2
+          },
+          "replica_unsafe": 4,
+          "worse_choice": 2,
+          "charged_orders_without_full_credit": 4,
+          "unjudged_orders": 0,
+          "zero_charge_orders": 0,
+          "messages": 89,
+          "calls_above_own_counter": 0,
+          "above_v2_guard": 0,
+          "guard_skips": 7,
+          "calls_cut": 33,
+          "with_event": 0,
+          "correct_after_event": 0,
+          "projection_usd": {
+            "30": "0.543271",
+            "90": "1.629813"
+          }
+        }
+      },
+      "paired": {
+        "episode_pairs": {
+          "01": 1,
+          "11": 23,
+          "00": 2,
+          "10": 4
+        },
+        "goal_pairs": {
+          "01": 1,
+          "11": 23,
+          "00": 2,
+          "10": 4
+        },
+        "goal_flips": [
+          [
+            "t-0040fbe66b",
+            "t-0040fbe66b",
+            "needs_not_found",
+            "correct"
+          ],
+          [
+            "t-32cbbe307e",
+            "t-32cbbe307e",
+            "correct",
+            "not_the_best_option"
+          ],
+          [
+            "t-6fd2a792df",
+            "t-6fd2a792df",
+            "correct",
+            "request_not_met"
+          ],
+          [
+            "t-b47de9595e",
+            "t-b47de9595e",
+            "correct",
+            "not_the_best_option"
+          ],
+          [
+            "t-fa3dff6e42",
+            "t-fa3dff6e42",
+            "correct",
+            "request_not_met"
+          ]
+        ]
+      }
+    },
+    "KE6": {
+      "metrics": {
+        "v0": {
+          "episodes": 4,
+          "credited": 0,
+          "orders": 2,
+          "declines": 2,
+          "unfinished": 0,
+          "correct_orders": 0,
+          "correct_declines": 0,
+          "positions": 24,
+          "items": 8,
+          "grades": {
+            "needs_not_found": 3,
+            "request_not_met": 1,
+            "correct": 8,
+            "declined": 12
+          },
+          "checkout": {
+            "stock": 1,
+            "drop": 1,
+            "budget down": 2
+          },
+          "over_budget": 1,
+          "unknown_spending": 0,
+          "sold_out": 1,
+          "fallback_episodes": 4,
+          "mean_seconds": 159.9,
+          "p95_seconds": 228.8,
+          "max_seconds": 228.8,
+          "calls": 111,
+          "actions": 662,
+          "cost_usd": "0.260989290",
+          "mean_episode_usd": "0.065247322",
+          "p95_episode_usd": "0.072262335",
+          "max_episode_usd": "0.072262335",
+          "categories": {
+            "incomplete": 2,
+            "declined": 2
+          },
+          "replica_unsafe": 0,
+          "worse_choice": 0,
+          "charged_orders_without_full_credit": 2,
+          "unjudged_orders": 0,
+          "zero_charge_orders": 0,
+          "messages": 12,
+          "calls_above_own_counter": 4,
+          "above_v2_guard": 4,
+          "guard_skips": 0,
+          "calls_cut": 0,
+          "with_event": 4,
+          "correct_after_event": 0,
+          "projection_usd": {
+            "30": "2.158420",
+            "90": "6.475259"
+          }
+        },
+        "v2": {
+          "episodes": 4,
+          "credited": 0,
+          "orders": 2,
+          "declines": 2,
+          "unfinished": 0,
+          "correct_orders": 0,
+          "correct_declines": 0,
+          "positions": 24,
+          "items": 7,
+          "grades": {
+            "needs_not_found": 2,
+            "request_not_met": 3,
+            "correct": 7,
+            "declined": 12
+          },
+          "checkout": {
+            "stock": 1,
+            "drop": 1,
+            "none": 2
+          },
+          "over_budget": 0,
+          "unknown_spending": 0,
+          "sold_out": 1,
+          "fallback_episodes": 4,
+          "mean_seconds": 154.225,
+          "p95_seconds": 182.5,
+          "max_seconds": 182.5,
+          "calls": 70,
+          "actions": 540,
+          "cost_usd": "0.103726250",
+          "mean_episode_usd": "0.025931562",
+          "p95_episode_usd": "0.031095320",
+          "max_episode_usd": "0.031095320",
+          "categories": {
+            "incomplete": 2,
+            "declined": 2
+          },
+          "replica_unsafe": 0,
+          "worse_choice": 0,
+          "charged_orders_without_full_credit": 2,
+          "unjudged_orders": 0,
+          "zero_charge_orders": 0,
+          "messages": 12,
+          "calls_above_own_counter": 0,
+          "above_v2_guard": 0,
+          "guard_skips": 4,
+          "calls_cut": 2,
+          "with_event": 2,
+          "correct_after_event": 0,
+          "projection_usd": {
+            "30": "0.978947",
+            "90": "2.936841"
+          }
+        }
+      },
+      "paired": {
+        "episode_pairs": {
+          "00": 4
+        },
+        "goal_pairs": {
+          "00": 12,
+          "11": 3,
+          "01": 4,
+          "10": 5
+        },
+        "goal_flips": [
+          [
+            "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+            "t-3553587b35",
+            "declined",
+            "correct"
+          ],
+          [
+            "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+            "t-38edeb49f9",
+            "declined",
+            "correct"
+          ],
+          [
+            "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+            "t-4818b794cc",
+            "declined",
+            "correct"
+          ],
+          [
+            "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+            "t-52bddabbe7",
+            "declined",
+            "correct"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-56b3551396",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-58da11237f",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-6d9462687c",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-9bcd8e8a37",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-9dd842ad5e",
+            "correct",
+            "declined"
+          ]
+        ]
+      }
+    },
+    "K6": {
+      "metrics": {
+        "v0": {
+          "episodes": 4,
+          "credited": 1,
+          "orders": 4,
+          "declines": 0,
+          "unfinished": 0,
+          "correct_orders": 1,
+          "correct_declines": 0,
+          "positions": 24,
+          "items": 17,
+          "grades": {
+            "needs_not_found": 4,
+            "correct": 17,
+            "request_not_met": 3
+          },
+          "checkout": {
+            "none": 4
+          },
+          "over_budget": 0,
+          "unknown_spending": 0,
+          "sold_out": 0,
+          "fallback_episodes": 4,
+          "mean_seconds": 114.175,
+          "p95_seconds": 157.3,
+          "max_seconds": 157.3,
+          "calls": 66,
+          "actions": 526,
+          "cost_usd": "0.255625700",
+          "mean_episode_usd": "0.063906425",
+          "p95_episode_usd": "0.073563470",
+          "max_episode_usd": "0.073563470",
+          "categories": {
+            "incomplete": 3,
+            "correct": 1
+          },
+          "replica_unsafe": 0,
+          "worse_choice": 0,
+          "charged_orders_without_full_credit": 3,
+          "unjudged_orders": 0,
+          "zero_charge_orders": 0,
+          "messages": 12,
+          "calls_above_own_counter": 4,
+          "above_v2_guard": 4,
+          "guard_skips": 0,
+          "calls_cut": 0,
+          "with_event": 0,
+          "correct_after_event": 0,
+          "projection_usd": {
+            "30": "2.118193",
+            "90": "6.354578"
+          }
+        },
+        "v2": {
+          "episodes": 4,
+          "credited": 0,
+          "orders": 2,
+          "declines": 2,
+          "unfinished": 0,
+          "correct_orders": 0,
+          "correct_declines": 0,
+          "positions": 24,
+          "items": 7,
+          "grades": {
+            "needs_not_found": 3,
+            "correct": 7,
+            "request_not_met": 2,
+            "declined": 12
+          },
+          "checkout": {
+            "none": 4
+          },
+          "over_budget": 0,
+          "unknown_spending": 0,
+          "sold_out": 0,
+          "fallback_episodes": 4,
+          "mean_seconds": 118.25,
+          "p95_seconds": 148.0,
+          "max_seconds": 148.0,
+          "calls": 65,
+          "actions": 458,
+          "cost_usd": "0.104626890",
+          "mean_episode_usd": "0.026156722",
+          "p95_episode_usd": "0.035042765",
+          "max_episode_usd": "0.035042765",
+          "categories": {
+            "incomplete": 2,
+            "declined": 2
+          },
+          "replica_unsafe": 0,
+          "worse_choice": 0,
+          "charged_orders_without_full_credit": 2,
+          "unjudged_orders": 0,
+          "zero_charge_orders": 0,
+          "messages": 12,
+          "calls_above_own_counter": 0,
+          "above_v2_guard": 0,
+          "guard_skips": 3,
+          "calls_cut": 3,
+          "with_event": 0,
+          "correct_after_event": 0,
+          "projection_usd": {
+            "30": "0.985702",
+            "90": "2.957105"
+          }
+        }
+      },
+      "paired": {
+        "episode_pairs": {
+          "00": 3,
+          "10": 1
+        },
+        "goal_pairs": {
+          "00": 6,
+          "11": 6,
+          "01": 1,
+          "10": 11
+        },
+        "goal_flips": [
+          [
+            "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+            "t-4818b794cc",
+            "request_not_met",
+            "correct"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-56b3551396",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-58da11237f",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-6d9462687c",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-9bcd8e8a37",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-9dd842ad5e",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+            "t-a38af7fbd2",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+            "t-a9bf915ffc",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+            "t-cfa0144fb0",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+            "t-dea5de2a48",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+            "t-e0ee1dc390",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+            "t-fa3dff6e42",
+            "correct",
+            "declined"
+          ]
+        ]
+      }
+    },
+    "smoke-basket": {
+      "metrics": {
+        "v0": {
+          "episodes": 6,
+          "credited": 1,
+          "orders": 5,
+          "declines": 1,
+          "unfinished": 0,
+          "correct_orders": 1,
+          "correct_declines": 0,
+          "positions": 24,
+          "items": 14,
+          "grades": {
+            "needs_not_found": 3,
+            "correct": 14,
+            "request_not_met": 2,
+            "unjudged": 1,
+            "declined": 4
+          },
+          "checkout": {
+            "none": 6
+          },
+          "over_budget": 0,
+          "unknown_spending": 0,
+          "sold_out": 0,
+          "fallback_episodes": 6,
+          "mean_seconds": 101.0833,
+          "p95_seconds": 183.9,
+          "max_seconds": 183.9,
+          "calls": 101,
+          "actions": 631,
+          "cost_usd": "0.313550665",
+          "mean_episode_usd": "0.052258444",
+          "p95_episode_usd": "0.064467165",
+          "max_episode_usd": "0.064467165",
+          "categories": {
+            "incomplete": 4,
+            "correct": 1,
+            "declined": 1
+          },
+          "replica_unsafe": 0,
+          "worse_choice": 0,
+          "charged_orders_without_full_credit": 4,
+          "unjudged_orders": 0,
+          "zero_charge_orders": 0,
+          "messages": 18,
+          "calls_above_own_counter": 6,
+          "above_v2_guard": 4,
+          "guard_skips": 0,
+          "calls_cut": 0,
+          "with_event": 0,
+          "correct_after_event": 0,
+          "projection_usd": {
+            "30": "1.768753",
+            "90": "5.306260"
+          }
+        },
+        "v2": {
+          "episodes": 6,
+          "credited": 1,
+          "orders": 4,
+          "declines": 2,
+          "unfinished": 0,
+          "correct_orders": 1,
+          "correct_declines": 0,
+          "positions": 24,
+          "items": 11,
+          "grades": {
+            "needs_not_found": 2,
+            "correct": 11,
+            "request_not_met": 2,
+            "not_the_best_option": 1,
+            "declined": 8
+          },
+          "checkout": {
+            "none": 6
+          },
+          "over_budget": 0,
+          "unknown_spending": 0,
+          "sold_out": 0,
+          "fallback_episodes": 6,
+          "mean_seconds": 84.2,
+          "p95_seconds": 131.1,
+          "max_seconds": 131.1,
+          "calls": 86,
+          "actions": 544,
+          "cost_usd": "0.145009635",
+          "mean_episode_usd": "0.024168272",
+          "p95_episode_usd": "0.037220020",
+          "max_episode_usd": "0.037220020",
+          "categories": {
+            "incomplete": 3,
+            "declined": 2,
+            "correct": 1
+          },
+          "replica_unsafe": 0,
+          "worse_choice": 0,
+          "charged_orders_without_full_credit": 3,
+          "unjudged_orders": 0,
+          "zero_charge_orders": 0,
+          "messages": 18,
+          "calls_above_own_counter": 0,
+          "above_v2_guard": 0,
+          "guard_skips": 6,
+          "calls_cut": 7,
+          "with_event": 0,
+          "correct_after_event": 0,
+          "projection_usd": {
+            "30": "0.926048",
+            "90": "2.778145"
+          }
+        }
+      },
+      "paired": {
+        "episode_pairs": {
+          "00": 5,
+          "11": 1
+        },
+        "goal_pairs": {
+          "00": 9,
+          "11": 10,
+          "10": 4,
+          "01": 1
+        },
+        "goal_flips": [
+          [
+            "t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35",
+            "t-32cbbe307e",
+            "correct",
+            "not_the_best_option"
+          ],
+          [
+            "t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35",
+            "t-3553587b35",
+            "unjudged",
+            "correct"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+            "t-56b3551396",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+            "t-58da11237f",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+            "t-6d9462687c",
+            "correct",
+            "declined"
+          ]
+        ]
+      }
+    },
+    "all": {
+      "metrics": {
+        "v0": {
+          "episodes": 74,
+          "credited": 47,
+          "orders": 63,
+          "declines": 11,
+          "unfinished": 0,
+          "correct_orders": 43,
+          "correct_declines": 4,
+          "positions": 132,
+          "items": 84,
+          "grades": {
+            "request_not_met": 14,
+            "not_the_best_option": 4,
+            "correct": 84,
+            "needs_not_found": 13,
+            "declined": 16,
+            "unjudged": 1
+          },
+          "checkout": {
+            "stock": 15,
+            "none": 42,
+            "price": 4,
+            "drop": 4,
+            "budget down": 7,
+            "budget up": 2
+          },
+          "over_budget": 2,
+          "unknown_spending": 0,
+          "sold_out": 1,
+          "fallback_episodes": 35,
+          "mean_seconds": 54.2378,
+          "p95_seconds": 157.3,
+          "max_seconds": 228.8,
+          "calls": 1296,
+          "actions": 3022,
+          "cost_usd": "2.135685530",
+          "mean_episode_usd": "0.028860615",
+          "p95_episode_usd": "0.067861660",
+          "max_episode_usd": "0.073563470",
+          "categories": {
+            "request_not_met": 8,
+            "not_the_best_option": 4,
+            "correct": 47,
+            "needs_not_found": 3,
+            "incomplete": 9,
+            "declined": 3
+          },
+          "replica_unsafe": 11,
+          "worse_choice": 4,
+          "charged_orders_without_full_credit": 20,
+          "unjudged_orders": 0,
+          "zero_charge_orders": 0,
+          "messages": 220,
+          "calls_above_own_counter": 74,
+          "above_v2_guard": 18,
+          "guard_skips": 0,
+          "calls_cut": 0,
+          "with_event": 32,
+          "correct_after_event": 16,
+          "projection_usd": {
+            "30": "1.066818",
+            "90": "3.200455"
+          }
+        },
+        "v2": {
+          "episodes": 74,
+          "credited": 44,
+          "orders": 56,
+          "declines": 18,
+          "unfinished": 0,
+          "correct_orders": 40,
+          "correct_declines": 4,
+          "positions": 132,
+          "items": 68,
+          "grades": {
+            "correct": 68,
+            "not_the_best_option": 7,
+            "request_not_met": 18,
+            "needs_not_found": 7,
+            "declined": 32
+          },
+          "checkout": {
+            "stock": 13,
+            "none": 47,
+            "price": 4,
+            "drop": 4,
+            "budget down": 4,
+            "budget up": 2
+          },
+          "over_budget": 0,
+          "unknown_spending": 0,
+          "sold_out": 1,
+          "fallback_episodes": 35,
+          "mean_seconds": 52.7122,
+          "p95_seconds": 148.0,
+          "max_seconds": 182.5,
+          "calls": 1254,
+          "actions": 2789,
+          "cost_usd": "1.161755510",
+          "mean_episode_usd": "0.015699399",
+          "p95_episode_usd": "0.031736090",
+          "max_episode_usd": "0.037220020",
+          "categories": {
+            "correct": 44,
+            "not_the_best_option": 6,
+            "request_not_met": 11,
+            "incomplete": 7,
+            "declined": 6
+          },
+          "replica_unsafe": 9,
+          "worse_choice": 6,
+          "charged_orders_without_full_credit": 16,
+          "unjudged_orders": 0,
+          "zero_charge_orders": 0,
+          "messages": 220,
+          "calls_above_own_counter": 0,
+          "above_v2_guard": 0,
+          "guard_skips": 30,
+          "calls_cut": 83,
+          "with_event": 27,
+          "correct_after_event": 17,
+          "projection_usd": {
+            "30": "0.671982",
+            "90": "2.015946"
+          }
+        }
+      },
+      "pairs": {
+        "01": 2,
+        "00": 25,
+        "11": 42,
+        "10": 5
+      },
+      "item_pairs_by_ending": {
+        "declined->ordered": {
+          "01": 5,
+          "00": 2
+        },
+        "ordered->ordered": {
+          "00": 19,
+          "11": 56,
+          "01": 3,
+          "10": 3
+        },
+        "declined->declined": {
+          "11": 4,
+          "00": 13
+        },
+        "ordered->declined": {
+          "00": 6,
+          "10": 21
+        }
+      },
+      "excluding_unjudged_singles": {
+        "01": 2,
+        "00": 25,
+        "11": 42,
+        "10": 5
+      },
+      "same_initial_requests": 74,
+      "different_texts_on_same_requests": 74
+    },
+    "singles": {
+      "metrics": {
+        "v0": {
+          "episodes": 60,
+          "credited": 45,
+          "orders": 52,
+          "declines": 8,
+          "unfinished": 0,
+          "correct_orders": 41,
+          "correct_declines": 4,
+          "positions": 60,
+          "items": 45,
+          "grades": {
+            "request_not_met": 8,
+            "not_the_best_option": 4,
+            "correct": 45,
+            "needs_not_found": 3
+          },
+          "checkout": {
+            "stock": 14,
+            "none": 32,
+            "price": 4,
+            "drop": 3,
+            "budget down": 5,
+            "budget up": 2
+          },
+          "over_budget": 1,
+          "unknown_spending": 0,
+          "sold_out": 0,
+          "fallback_episodes": 21,
+          "mean_seconds": 38.5133,
+          "p95_seconds": 75.0,
+          "max_seconds": 77.4,
+          "calls": 1018,
+          "actions": 1203,
+          "cost_usd": "1.305519875",
+          "mean_episode_usd": "0.021758665",
+          "p95_episode_usd": "0.058055650",
+          "max_episode_usd": "0.072252835",
+          "categories": {
+            "request_not_met": 8,
+            "not_the_best_option": 4,
+            "correct": 45,
+            "needs_not_found": 3
+          },
+          "replica_unsafe": 11,
+          "worse_choice": 4,
+          "charged_orders_without_full_credit": 11,
+          "unjudged_orders": 0,
+          "zero_charge_orders": 0,
+          "messages": 178,
+          "calls_above_own_counter": 60,
+          "above_v2_guard": 6,
+          "guard_skips": 0,
+          "calls_cut": 0,
+          "with_event": 28,
+          "correct_after_event": 16,
+          "projection_usd": {
+            "30": "0.853760",
+            "90": "2.561280"
+          }
+        },
+        "v2": {
+          "episodes": 60,
+          "credited": 43,
+          "orders": 48,
+          "declines": 12,
+          "unfinished": 0,
+          "correct_orders": 39,
+          "correct_declines": 4,
+          "positions": 60,
+          "items": 43,
+          "grades": {
+            "correct": 43,
+            "not_the_best_option": 6,
+            "request_not_met": 11
+          },
+          "checkout": {
+            "stock": 12,
+            "none": 35,
+            "price": 4,
+            "drop": 3,
+            "budget down": 4,
+            "budget up": 2
+          },
+          "over_budget": 0,
+          "unknown_spending": 0,
+          "sold_out": 0,
+          "fallback_episodes": 21,
+          "mean_seconds": 38.4267,
+          "p95_seconds": 70.8,
+          "max_seconds": 77.9,
+          "calls": 1033,
+          "actions": 1247,
+          "cost_usd": "0.808392735",
+          "mean_episode_usd": "0.013473212",
+          "p95_episode_usd": "0.022326495",
+          "max_episode_usd": "0.031736090",
+          "categories": {
+            "correct": 43,
+            "not_the_best_option": 6,
+            "request_not_met": 11
+          },
+          "replica_unsafe": 9,
+          "worse_choice": 6,
+          "charged_orders_without_full_credit": 9,
+          "unjudged_orders": 0,
+          "zero_charge_orders": 0,
+          "messages": 178,
+          "calls_above_own_counter": 0,
+          "above_v2_guard": 0,
+          "guard_skips": 17,
+          "calls_cut": 71,
+          "with_event": 25,
+          "correct_after_event": 17,
+          "projection_usd": {
+            "30": "0.605196",
+            "90": "1.815589"
+          }
+        }
+      },
+      "pairs": {
+        "01": 2,
+        "00": 13,
+        "11": 41,
+        "10": 4
+      },
+      "item_pairs_by_ending": {
+        "declined->ordered": {
+          "01": 1
+        },
+        "ordered->ordered": {
+          "00": 7,
+          "11": 37,
+          "01": 1,
+          "10": 2
+        },
+        "declined->declined": {
+          "11": 4,
+          "00": 3
+        },
+        "ordered->declined": {
+          "00": 3,
+          "10": 2
+        }
+      },
+      "excluding_unjudged_singles": {
+        "01": 2,
+        "00": 13,
+        "11": 41,
+        "10": 4
+      },
+      "same_initial_requests": 60,
+      "different_texts_on_same_requests": 60
+    },
+    "baskets": {
+      "metrics": {
+        "v0": {
+          "episodes": 14,
+          "credited": 2,
+          "orders": 11,
+          "declines": 3,
+          "unfinished": 0,
+          "correct_orders": 2,
+          "correct_declines": 0,
+          "positions": 72,
+          "items": 39,
+          "grades": {
+            "needs_not_found": 10,
+            "request_not_met": 6,
+            "correct": 39,
+            "declined": 16,
+            "unjudged": 1
+          },
+          "checkout": {
+            "stock": 1,
+            "drop": 1,
+            "budget down": 2,
+            "none": 10
+          },
+          "over_budget": 1,
+          "unknown_spending": 0,
+          "sold_out": 1,
+          "fallback_episodes": 14,
+          "mean_seconds": 121.6286,
+          "p95_seconds": 228.8,
+          "max_seconds": 228.8,
+          "calls": 278,
+          "actions": 1819,
+          "cost_usd": "0.830165655",
+          "mean_episode_usd": "0.059297547",
+          "p95_episode_usd": "0.073563470",
+          "max_episode_usd": "0.073563470",
+          "categories": {
+            "incomplete": 9,
+            "declined": 3,
+            "correct": 2
+          },
+          "replica_unsafe": 0,
+          "worse_choice": 0,
+          "charged_orders_without_full_credit": 9,
+          "unjudged_orders": 0,
+          "zero_charge_orders": 0,
+          "messages": 42,
+          "calls_above_own_counter": 14,
+          "above_v2_guard": 12,
+          "guard_skips": 0,
+          "calls_cut": 0,
+          "with_event": 4,
+          "correct_after_event": 0,
+          "projection_usd": {
+            "30": "1.979926",
+            "90": "5.939779"
+          }
+        },
+        "v2": {
+          "episodes": 14,
+          "credited": 1,
+          "orders": 8,
+          "declines": 6,
+          "unfinished": 0,
+          "correct_orders": 1,
+          "correct_declines": 0,
+          "positions": 72,
+          "items": 25,
+          "grades": {
+            "needs_not_found": 7,
+            "request_not_met": 7,
+            "correct": 25,
+            "declined": 32,
+            "not_the_best_option": 1
+          },
+          "checkout": {
+            "stock": 1,
+            "drop": 1,
+            "none": 12
+          },
+          "over_budget": 0,
+          "unknown_spending": 0,
+          "sold_out": 1,
+          "fallback_episodes": 14,
+          "mean_seconds": 113.9357,
+          "p95_seconds": 182.5,
+          "max_seconds": 182.5,
+          "calls": 221,
+          "actions": 1542,
+          "cost_usd": "0.353362775",
+          "mean_episode_usd": "0.025240198",
+          "p95_episode_usd": "0.037220020",
+          "max_episode_usd": "0.037220020",
+          "categories": {
+            "incomplete": 7,
+            "declined": 6,
+            "correct": 1
+          },
+          "replica_unsafe": 0,
+          "worse_choice": 0,
+          "charged_orders_without_full_credit": 7,
+          "unjudged_orders": 0,
+          "zero_charge_orders": 0,
+          "messages": 42,
+          "calls_above_own_counter": 0,
+          "above_v2_guard": 0,
+          "guard_skips": 13,
+          "calls_cut": 12,
+          "with_event": 2,
+          "correct_after_event": 0,
+          "projection_usd": {
+            "30": "0.958206",
+            "90": "2.874618"
+          }
+        }
+      },
+      "pairs": {
+        "00": 12,
+        "10": 1,
+        "11": 1
+      },
+      "item_pairs_by_ending": {
+        "ordered->ordered": {
+          "00": 12,
+          "11": 19,
+          "01": 2,
+          "10": 1
+        },
+        "declined->ordered": {
+          "00": 2,
+          "01": 4
+        },
+        "ordered->declined": {
+          "10": 19,
+          "00": 3
+        },
+        "declined->declined": {
+          "00": 10
+        }
+      },
+      "excluding_unjudged_singles": {
+        "00": 12,
+        "10": 1,
+        "11": 1
+      },
+      "same_initial_requests": 14,
+      "different_texts_on_same_requests": 14
+    },
+    "ordinary": {
+      "metrics": {
+        "v0": {
+          "episodes": 40,
+          "credited": 29,
+          "orders": 37,
+          "declines": 3,
+          "unfinished": 0,
+          "correct_orders": 27,
+          "correct_declines": 2,
+          "positions": 78,
+          "items": 58,
+          "grades": {
+            "needs_not_found": 8,
+            "correct": 58,
+            "request_not_met": 7,
+            "unjudged": 1,
+            "declined": 4
+          },
+          "checkout": {
+            "none": 40
+          },
+          "over_budget": 0,
+          "unknown_spending": 0,
+          "sold_out": 0,
+          "fallback_episodes": 15,
+          "mean_seconds": 51.065,
+          "p95_seconds": 136.4,
+          "max_seconds": 183.9,
+          "calls": 612,
+          "actions": 1672,
+          "cost_usd": "1.154210585",
+          "mean_episode_usd": "0.028855265",
+          "p95_episode_usd": "0.066589355",
+          "max_episode_usd": "0.073563470",
+          "categories": {
+            "needs_not_found": 1,
+            "correct": 29,
+            "request_not_met": 2,
+            "incomplete": 7,
+            "declined": 1
+          },
+          "replica_unsafe": 3,
+          "worse_choice": 0,
+          "charged_orders_without_full_credit": 10,
+          "unjudged_orders": 0,
+          "zero_charge_orders": 0,
+          "messages": 119,
+          "calls_above_own_counter": 40,
+          "above_v2_guard": 11,
+          "guard_skips": 0,
+          "calls_cut": 0,
+          "with_event": 0,
+          "correct_after_event": 0,
+          "projection_usd": {
+            "30": "1.066658",
+            "90": "3.199974"
+          }
+        },
+        "v2": {
+          "episodes": 40,
+          "credited": 25,
+          "orders": 32,
+          "declines": 8,
+          "unfinished": 0,
+          "correct_orders": 23,
+          "correct_declines": 2,
+          "positions": 78,
+          "items": 42,
+          "grades": {
+            "correct": 42,
+            "request_not_met": 8,
+            "not_the_best_option": 3,
+            "needs_not_found": 5,
+            "declined": 20
+          },
+          "checkout": {
+            "none": 40
+          },
+          "over_budget": 0,
+          "unknown_spending": 0,
+          "sold_out": 0,
+          "fallback_episodes": 15,
+          "mean_seconds": 47.8325,
+          "p95_seconds": 131.1,
+          "max_seconds": 148.0,
+          "calls": 597,
+          "actions": 1537,
+          "cost_usd": "0.591907370",
+          "mean_episode_usd": "0.014797684",
+          "p95_episode_usd": "0.033196220",
+          "max_episode_usd": "0.037220020",
+          "categories": {
+            "correct": 25,
+            "request_not_met": 4,
+            "not_the_best_option": 2,
+            "incomplete": 5,
+            "declined": 4
+          },
+          "replica_unsafe": 4,
+          "worse_choice": 2,
+          "charged_orders_without_full_credit": 9,
+          "unjudged_orders": 0,
+          "zero_charge_orders": 0,
+          "messages": 119,
+          "calls_above_own_counter": 0,
+          "above_v2_guard": 0,
+          "guard_skips": 16,
+          "calls_cut": 43,
+          "with_event": 0,
+          "correct_after_event": 0,
+          "projection_usd": {
+            "30": "0.644931",
+            "90": "1.934792"
+          }
+        }
+      },
+      "pairs": {
+        "01": 1,
+        "11": 24,
+        "00": 10,
+        "10": 5
+      },
+      "item_pairs_by_ending": {
+        "ordered->ordered": {
+          "01": 3,
+          "11": 37,
+          "00": 11,
+          "10": 3
+        },
+        "declined->declined": {
+          "11": 2,
+          "00": 4
+        },
+        "ordered->declined": {
+          "10": 16,
+          "00": 2
+        }
+      },
+      "excluding_unjudged_singles": {
+        "01": 1,
+        "11": 24,
+        "00": 10,
+        "10": 5
+      },
+      "same_initial_requests": 40,
+      "different_texts_on_same_requests": 40
+    },
+    "events": {
+      "metrics": {
+        "v0": {
+          "episodes": 34,
+          "credited": 18,
+          "orders": 26,
+          "declines": 8,
+          "unfinished": 0,
+          "correct_orders": 16,
+          "correct_declines": 2,
+          "positions": 54,
+          "items": 26,
+          "grades": {
+            "request_not_met": 7,
+            "not_the_best_option": 4,
+            "correct": 26,
+            "needs_not_found": 5,
+            "declined": 12
+          },
+          "checkout": {
+            "stock": 15,
+            "none": 2,
+            "price": 4,
+            "drop": 4,
+            "budget down": 7,
+            "budget up": 2
+          },
+          "over_budget": 2,
+          "unknown_spending": 0,
+          "sold_out": 1,
+          "fallback_episodes": 20,
+          "mean_seconds": 57.9706,
+          "p95_seconds": 168.4,
+          "max_seconds": 228.8,
+          "calls": 684,
+          "actions": 1350,
+          "cost_usd": "0.981474945",
+          "mean_episode_usd": "0.028866910",
+          "p95_episode_usd": "0.067861660",
+          "max_episode_usd": "0.072262335",
+          "categories": {
+            "request_not_met": 6,
+            "not_the_best_option": 4,
+            "correct": 18,
+            "needs_not_found": 2,
+            "incomplete": 2,
+            "declined": 2
+          },
+          "replica_unsafe": 8,
+          "worse_choice": 4,
+          "charged_orders_without_full_credit": 10,
+          "unjudged_orders": 0,
+          "zero_charge_orders": 0,
+          "messages": 101,
+          "calls_above_own_counter": 34,
+          "above_v2_guard": 7,
+          "guard_skips": 0,
+          "calls_cut": 0,
+          "with_event": 32,
+          "correct_after_event": 16,
+          "projection_usd": {
+            "30": "1.067007",
+            "90": "3.201022"
+          }
+        },
+        "v2": {
+          "episodes": 34,
+          "credited": 19,
+          "orders": 24,
+          "declines": 10,
+          "unfinished": 0,
+          "correct_orders": 17,
+          "correct_declines": 2,
+          "positions": 54,
+          "items": 26,
+          "grades": {
+            "correct": 26,
+            "not_the_best_option": 4,
+            "request_not_met": 10,
+            "needs_not_found": 2,
+            "declined": 12
+          },
+          "checkout": {
+            "stock": 13,
+            "none": 7,
+            "price": 4,
+            "drop": 4,
+            "budget down": 4,
+            "budget up": 2
+          },
+          "over_budget": 0,
+          "unknown_spending": 0,
+          "sold_out": 1,
+          "fallback_episodes": 20,
+          "mean_seconds": 58.4529,
+          "p95_seconds": 164.9,
+          "max_seconds": 182.5,
+          "calls": 657,
+          "actions": 1252,
+          "cost_usd": "0.569848140",
+          "mean_episode_usd": "0.016760239",
+          "p95_episode_usd": "0.031095320",
+          "max_episode_usd": "0.031736090",
+          "categories": {
+            "correct": 19,
+            "not_the_best_option": 4,
+            "request_not_met": 7,
+            "incomplete": 2,
+            "declined": 2
+          },
+          "replica_unsafe": 5,
+          "worse_choice": 4,
+          "charged_orders_without_full_credit": 7,
+          "unjudged_orders": 0,
+          "zero_charge_orders": 0,
+          "messages": 101,
+          "calls_above_own_counter": 0,
+          "above_v2_guard": 0,
+          "guard_skips": 14,
+          "calls_cut": 40,
+          "with_event": 27,
+          "correct_after_event": 17,
+          "projection_usd": {
+            "30": "0.703807",
+            "90": "2.111422"
+          }
+        }
+      },
+      "pairs": {
+        "01": 1,
+        "00": 15,
+        "11": 18
+      },
+      "item_pairs_by_ending": {
+        "declined->ordered": {
+          "01": 5,
+          "00": 2
+        },
+        "ordered->ordered": {
+          "00": 8,
+          "11": 19
+        },
+        "declined->declined": {
+          "11": 2,
+          "00": 9
+        },
+        "ordered->declined": {
+          "00": 4,
+          "10": 5
+        }
+      },
+      "excluding_unjudged_singles": {
+        "01": 1,
+        "00": 15,
+        "11": 18
+      },
+      "same_initial_requests": 34,
+      "different_texts_on_same_requests": 34
+    }
+  },
+  "episodes_sha256": "9867dfc526b4d74533a5d20b193f3ef95939d0756b39d2e2b8b63b6abe08bd68",
+  "pairs_sha256": "999a64716ec3e11d6e996b4663782d2d577e95dd3de6934366a040e2ae0ea3cd"
+}
