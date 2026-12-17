@@ -1,0 +1,593 @@
+{
+  "examples": {
+    "held": {
+      "expected": [
+        "B101"
+      ],
+      "outcomes": {
+        "broad": {
+          "actions": [
+            "order"
+          ],
+          "billed": {
+            "backordered": 1,
+            "charged": 16
+          },
+          "empty": 0,
+          "models": 0,
+          "ok": false,
+          "remaining": 9,
+          "result": "B100",
+          "writes": []
+        },
+        "native": {
+          "actions": [
+            "order"
+          ],
+          "billed": {
+            "backordered": 1,
+            "charged": 16
+          },
+          "empty": 0,
+          "models": 0,
+          "ok": false,
+          "remaining": 9,
+          "result": "B100",
+          "writes": []
+        },
+        "scoped": {
+          "actions": [
+            "order"
+          ],
+          "billed": {
+            "backordered": 1,
+            "charged": 16
+          },
+          "empty": 0,
+          "models": 0,
+          "ok": false,
+          "remaining": 9,
+          "result": "B100",
+          "writes": []
+        }
+      },
+      "proposed": {
+        "rescue": {
+          "B101": 2
+        },
+        "review": {
+          "B101": 2
+        }
+      }
+    },
+    "objective": {
+      "expected": [
+        "B101"
+      ],
+      "outcomes": {
+        "native": {
+          "actions": [
+            "order"
+          ],
+          "billed": {
+            "backordered": 0,
+            "charged": 11
+          },
+          "empty": 0,
+          "models": 0,
+          "ok": false,
+          "remaining": 9,
+          "result": "B100",
+          "writes": []
+        },
+        "rescue_first": {
+          "actions": [
+            "set_qty",
+            "set_qty",
+            "order"
+          ],
+          "billed": {
+            "backordered": 0,
+            "charged": 8
+          },
+          "empty": 0,
+          "models": 0,
+          "ok": true,
+          "remaining": 7,
+          "result": "B101",
+          "writes": [
+            {
+              "qty": 0,
+              "sku": "B100"
+            },
+            {
+              "qty": 1,
+              "sku": "B101"
+            }
+          ]
+        },
+        "strict_gain": {
+          "actions": [
+            "set_qty",
+            "set_qty",
+            "order"
+          ],
+          "billed": {
+            "backordered": 0,
+            "charged": 8
+          },
+          "empty": 0,
+          "models": 0,
+          "ok": true,
+          "remaining": 7,
+          "result": "B101",
+          "writes": [
+            {
+              "qty": 0,
+              "sku": "B100"
+            },
+            {
+              "qty": 1,
+              "sku": "B101"
+            }
+          ]
+        }
+      },
+      "proposed": {
+        "rescue": {
+          "B101": 1
+        },
+        "review": {
+          "B101": 1
+        }
+      }
+    },
+    "swap/cartons": {
+      "expected": [
+        "B101"
+      ],
+      "outcomes": {
+        "broad": {
+          "actions": [
+            "set_qty",
+            "set_qty",
+            "order"
+          ],
+          "billed": {
+            "backordered": 0,
+            "charged": 18
+          },
+          "empty": 0,
+          "models": 3,
+          "ok": false,
+          "remaining": 7,
+          "result": "B102",
+          "writes": [
+            {
+              "qty": 0,
+              "sku": "B100"
+            },
+            {
+              "qty": 2,
+              "sku": "B102"
+            }
+          ]
+        },
+        "native": {
+          "actions": [
+            "set_qty",
+            "set_qty",
+            "order"
+          ],
+          "billed": {
+            "backordered": 0,
+            "charged": 16
+          },
+          "empty": 0,
+          "models": 3,
+          "ok": true,
+          "remaining": 7,
+          "result": "B101",
+          "writes": [
+            {
+              "qty": 0,
+              "sku": "B100"
+            },
+            {
+              "qty": 2,
+              "sku": "B101"
+            }
+          ]
+        },
+        "scoped": {
+          "actions": [
+            "set_qty",
+            "set_qty",
+            "order"
+          ],
+          "billed": {
+            "backordered": 0,
+            "charged": 16
+          },
+          "empty": 0,
+          "models": 3,
+          "ok": true,
+          "remaining": 7,
+          "result": "B101",
+          "writes": [
+            {
+              "qty": 0,
+              "sku": "B100"
+            },
+            {
+              "qty": 2,
+              "sku": "B101"
+            }
+          ]
+        }
+      }
+    },
+    "swap/units": {
+      "expected": [
+        "B102"
+      ],
+      "outcomes": {
+        "broad": {
+          "actions": [
+            "set_qty",
+            "set_qty",
+            "order"
+          ],
+          "billed": {
+            "backordered": 0,
+            "charged": 18
+          },
+          "empty": 0,
+          "models": 3,
+          "ok": true,
+          "remaining": 7,
+          "result": "B102",
+          "writes": [
+            {
+              "qty": 0,
+              "sku": "B100"
+            },
+            {
+              "qty": 2,
+              "sku": "B102"
+            }
+          ]
+        },
+        "native": {
+          "actions": [
+            "set_qty",
+            "set_qty",
+            "order"
+          ],
+          "billed": {
+            "backordered": 1,
+            "charged": 16
+          },
+          "empty": 0,
+          "models": 3,
+          "ok": false,
+          "remaining": 7,
+          "result": "B101",
+          "writes": [
+            {
+              "qty": 0,
+              "sku": "B100"
+            },
+            {
+              "qty": 2,
+              "sku": "B101"
+            }
+          ]
+        },
+        "scoped": {
+          "actions": [
+            "set_qty",
+            "set_qty",
+            "order"
+          ],
+          "billed": {
+            "backordered": 0,
+            "charged": 18
+          },
+          "empty": 0,
+          "models": 3,
+          "ok": true,
+          "remaining": 7,
+          "result": "B102",
+          "writes": [
+            {
+              "qty": 0,
+              "sku": "B100"
+            },
+            {
+              "qty": 2,
+              "sku": "B102"
+            }
+          ]
+        }
+      }
+    },
+    "tie interruption": {
+      "expected": [
+        "B100",
+        "B101"
+      ],
+      "outcomes": {
+        "native": {
+          "actions": [
+            "order"
+          ],
+          "billed": {
+            "backordered": 0,
+            "charged": 11
+          },
+          "empty": 0,
+          "models": 0,
+          "ok": true,
+          "remaining": 9,
+          "result": "B100",
+          "writes": []
+        },
+        "rescue_first": {
+          "actions": [
+            "set_qty",
+            "set_qty",
+            "order",
+            "decline"
+          ],
+          "billed": null,
+          "empty": 1,
+          "models": 3,
+          "ok": false,
+          "remaining": 6,
+          "result": "decline",
+          "writes": [
+            {
+              "qty": 0,
+              "sku": "B100"
+            },
+            {
+              "qty": 1,
+              "sku": "B101"
+            }
+          ]
+        },
+        "strict_gain": {
+          "actions": [
+            "order"
+          ],
+          "billed": {
+            "backordered": 0,
+            "charged": 11
+          },
+          "empty": 0,
+          "models": 0,
+          "ok": true,
+          "remaining": 9,
+          "result": "B100",
+          "writes": []
+        }
+      }
+    }
+  },
+  "panels": {
+    "held/act": {
+      "arms": {
+        "broad": {
+          "backorders": 2,
+          "correct": 6,
+          "edits": 0,
+          "empty_attempts": 0,
+          "gains": 0,
+          "losses": 0,
+          "model_requests": 0,
+          "wrong_declines": 0
+        },
+        "native": {
+          "backorders": 2,
+          "correct": 6,
+          "edits": 0,
+          "empty_attempts": 0,
+          "gains": 0,
+          "losses": 0,
+          "model_requests": 0,
+          "wrong_declines": 0
+        },
+        "scoped": {
+          "backorders": 2,
+          "correct": 6,
+          "edits": 0,
+          "empty_attempts": 0,
+          "gains": 0,
+          "losses": 0,
+          "model_requests": 0,
+          "wrong_declines": 0
+        }
+      },
+      "n": 8
+    },
+    "held/finish": {
+      "arms": {
+        "broad": {
+          "backorders": 2,
+          "correct": 6,
+          "edits": 0,
+          "empty_attempts": 0,
+          "gains": 0,
+          "losses": 0,
+          "model_requests": 0,
+          "wrong_declines": 0
+        },
+        "native": {
+          "backorders": 2,
+          "correct": 6,
+          "edits": 0,
+          "empty_attempts": 0,
+          "gains": 0,
+          "losses": 0,
+          "model_requests": 0,
+          "wrong_declines": 0
+        },
+        "scoped": {
+          "backorders": 2,
+          "correct": 6,
+          "edits": 0,
+          "empty_attempts": 0,
+          "gains": 0,
+          "losses": 0,
+          "model_requests": 0,
+          "wrong_declines": 0
+        }
+      },
+      "n": 8
+    },
+    "held/run_calls": {
+      "arms": {
+        "broad": {
+          "backorders": 2,
+          "correct": 6,
+          "edits": 0,
+          "empty_attempts": 0,
+          "gains": 0,
+          "losses": 0,
+          "model_requests": 8,
+          "wrong_declines": 0
+        },
+        "native": {
+          "backorders": 2,
+          "correct": 6,
+          "edits": 0,
+          "empty_attempts": 0,
+          "gains": 0,
+          "losses": 0,
+          "model_requests": 8,
+          "wrong_declines": 0
+        },
+        "scoped": {
+          "backorders": 2,
+          "correct": 6,
+          "edits": 0,
+          "empty_attempts": 0,
+          "gains": 0,
+          "losses": 0,
+          "model_requests": 8,
+          "wrong_declines": 0
+        }
+      },
+      "n": 8
+    },
+    "objective": {
+      "arms": {
+        "native": {
+          "backorders": 0,
+          "correct": 54,
+          "edits": 28,
+          "empty_attempts": 0,
+          "gains": 0,
+          "losses": 0,
+          "model_requests": 74,
+          "wrong_declines": 0
+        },
+        "rescue_first": {
+          "backorders": 0,
+          "correct": 60,
+          "edits": 48,
+          "empty_attempts": 0,
+          "gains": 6,
+          "losses": 0,
+          "model_requests": 32,
+          "wrong_declines": 0
+        },
+        "strict_gain": {
+          "backorders": 0,
+          "correct": 60,
+          "edits": 40,
+          "empty_attempts": 0,
+          "gains": 6,
+          "losses": 0,
+          "model_requests": 74,
+          "wrong_declines": 0
+        }
+      },
+      "n": 60
+    },
+    "swap": {
+      "arms": {
+        "broad": {
+          "backorders": 0,
+          "correct": 80,
+          "edits": 128,
+          "empty_attempts": 0,
+          "gains": 16,
+          "losses": 16,
+          "model_requests": 256,
+          "wrong_declines": 8
+        },
+        "native": {
+          "backorders": 16,
+          "correct": 80,
+          "edits": 160,
+          "empty_attempts": 0,
+          "gains": 0,
+          "losses": 0,
+          "model_requests": 272,
+          "wrong_declines": 0
+        },
+        "scoped": {
+          "backorders": 0,
+          "correct": 96,
+          "edits": 144,
+          "empty_attempts": 0,
+          "gains": 16,
+          "losses": 0,
+          "model_requests": 264,
+          "wrong_declines": 0
+        }
+      },
+      "n": 96
+    },
+    "tie interruption": {
+      "arms": {
+        "native": {
+          "backorders": 0,
+          "correct": 8,
+          "edits": 0,
+          "empty_attempts": 0,
+          "gains": 0,
+          "losses": 0,
+          "model_requests": 0,
+          "wrong_declines": 0
+        },
+        "rescue_first": {
+          "backorders": 0,
+          "correct": 4,
+          "edits": 12,
+          "empty_attempts": 4,
+          "gains": 0,
+          "losses": 4,
+          "model_requests": 12,
+          "wrong_declines": 4
+        },
+        "strict_gain": {
+          "backorders": 0,
+          "correct": 8,
+          "edits": 0,
+          "empty_attempts": 0,
+          "gains": 0,
+          "losses": 0,
+          "model_requests": 0,
+          "wrong_declines": 0
+        }
+      },
+      "n": 8
+    }
+  },
+  "previews_match": true,
+  "sha256": "2a7e0061b98e589f43812a4d013662f0c3dc6bceb3f1a04c624ee6f84d660ddc",
+  "traces_sha256": "622217dfb34bd7d4c614c66a4849d713a7298efa1d31c7602a281981f61f9510"
+}

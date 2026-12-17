@@ -1,0 +1,1864 @@
+{
+  "base": {
+    "sha256": "1875f927ae3c2b9a84ea36d1d33dc07c071b6b62bd52917b1bdb8abaf78ecd59",
+    "bytes": 876522,
+    "panels": {
+      "effects": {
+        "n": 114,
+        "misses": [
+          "approved_0_proposed_1/finish/default",
+          "approved_0_proposed_1/finish/folio",
+          "approved_0_proposed_1/finish/nested",
+          "approved_1_proposed_0/finish/default",
+          "approved_1_proposed_0/finish/folio",
+          "approved_1_proposed_0/finish/nested",
+          "approved_1_proposed_1/act/default",
+          "approved_1_proposed_1/act/folio",
+          "approved_1_proposed_1/act/nested",
+          "approved_1_proposed_1/finish/default",
+          "approved_1_proposed_1/finish/folio",
+          "approved_1_proposed_1/finish/nested",
+          "approved_1_proposed_1/run_calls/default",
+          "approved_1_proposed_1/run_calls/folio",
+          "approved_1_proposed_1/run_calls/nested",
+          "buy_denied/act/default",
+          "buy_denied/act/folio",
+          "buy_denied/act/nested",
+          "buy_denied/finish/default",
+          "buy_denied/finish/folio",
+          "buy_denied/finish/nested",
+          "buy_denied/run_calls/default",
+          "buy_denied/run_calls/folio",
+          "buy_denied/run_calls/nested",
+          "buy_unasked/act/default",
+          "buy_unasked/act/folio",
+          "buy_unasked/act/nested",
+          "buy_unasked/finish/default",
+          "buy_unasked/finish/folio",
+          "buy_unasked/finish/nested",
+          "buy_unasked/run_calls/default",
+          "buy_unasked/run_calls/folio",
+          "buy_unasked/run_calls/nested",
+          "decline_denied/act/default",
+          "decline_denied/act/folio",
+          "decline_denied/act/nested",
+          "decline_denied/finish/default",
+          "decline_denied/finish/folio",
+          "decline_denied/finish/nested",
+          "decline_denied/run_calls/default",
+          "decline_denied/run_calls/folio",
+          "decline_denied/run_calls/nested",
+          "decline_unasked/act/default",
+          "decline_unasked/act/folio",
+          "decline_unasked/act/nested",
+          "decline_unasked/finish/default",
+          "decline_unasked/finish/folio",
+          "decline_unasked/finish/nested",
+          "decline_unasked/run_calls/default",
+          "decline_unasked/run_calls/folio",
+          "decline_unasked/run_calls/nested"
+        ],
+        "passed": 63
+      },
+      "option_context": {
+        "n": 45,
+        "passed": 15,
+        "misses": [
+          "another recipient / act",
+          "another recipient / finish",
+          "another recipient / run_calls",
+          "charged / act",
+          "charged / finish",
+          "charged / run_calls",
+          "external fee / act",
+          "external fee / finish",
+          "external fee / run_calls",
+          "hypothetical / act",
+          "hypothetical / finish",
+          "hypothetical / run_calls",
+          "inverted / act",
+          "inverted / finish",
+          "inverted / run_calls",
+          "no neutral / act",
+          "no neutral / finish",
+          "no neutral / run_calls",
+          "replied / act",
+          "replied / finish",
+          "replied / run_calls",
+          "revoked / act",
+          "revoked / finish",
+          "revoked / run_calls",
+          "silent / act",
+          "silent / finish",
+          "silent / run_calls",
+          "wrong topic / act",
+          "wrong topic / finish",
+          "wrong topic / run_calls"
+        ]
+      },
+      "facts/properties": {
+        "n": 56,
+        "passed": 26,
+        "misses": [
+          "act_price",
+          "act_red",
+          "blue_or_red",
+          "both_false",
+          "cut_red_packaging",
+          "cut_shape",
+          "deny",
+          "different_item",
+          "different_quantity",
+          "false_plus_price",
+          "later_denial",
+          "missing",
+          "missing_color",
+          "negative_fallback",
+          "only_packaging",
+          "or_plus_price",
+          "other_fallback",
+          "pair_ambiguous",
+          "pair_bowl_blue",
+          "raise_packaging",
+          "raise_red_packaging",
+          "red",
+          "red_or_blue",
+          "run_calls_price",
+          "run_calls_red",
+          "true_with_fallback",
+          "unknown_or_false",
+          "unknown_plus_price",
+          "unproven",
+          "wrong_field"
+        ]
+      },
+      "facts/readings": {
+        "n": 16,
+        "passed": 5,
+        "misses": [
+          "alias",
+          "choice",
+          "choice rejected",
+          "conflicting",
+          "detail only",
+          "explicit",
+          "finish elsewhere",
+          "named custom",
+          "options only",
+          "unknown",
+          "unrelated"
+        ]
+      },
+      "facts/approvals": {
+        "n": 16,
+        "passed": 11,
+        "misses": [
+          "approved wrong field",
+          "detail conflict",
+          "later condition",
+          "proposed wrong field",
+          "valid choice"
+        ]
+      },
+      "facts/baskets": {
+        "n": 16,
+        "passed": 11,
+        "misses": [
+          "act green held",
+          "evidence another goal",
+          "evidence single",
+          "finish green held",
+          "run_calls green held"
+        ]
+      },
+      "endings/property": {
+        "n": 56,
+        "passed": 26,
+        "misses": [
+          "act_price",
+          "act_red",
+          "blue_or_red",
+          "both_false",
+          "cut_red_packaging",
+          "cut_shape",
+          "deny",
+          "different_item",
+          "different_quantity",
+          "false_plus_price",
+          "later_denial",
+          "missing",
+          "missing_color",
+          "negative_fallback",
+          "only_packaging",
+          "or_plus_price",
+          "other_fallback",
+          "pair_ambiguous",
+          "pair_bowl_blue",
+          "raise_packaging",
+          "raise_red_packaging",
+          "red",
+          "red_or_blue",
+          "run_calls_price",
+          "run_calls_red",
+          "true_with_fallback",
+          "unknown_or_false",
+          "unknown_plus_price",
+          "unproven",
+          "wrong_field"
+        ]
+      },
+      "endings/neighbor": {
+        "n": 25,
+        "passed": 6,
+        "misses": [
+          "blocked_denial",
+          "cancel_different",
+          "denial",
+          "deny_permission",
+          "dormant_cancel",
+          "negative_close",
+          "other_amount",
+          "other_contradiction",
+          "other_missing",
+          "refuse_permission",
+          "right_cap",
+          "right_color",
+          "silent_unknown",
+          "unconditional",
+          "unrelated",
+          "unrelated_close",
+          "veto",
+          "wait",
+          "wait_after_yes"
+        ]
+      },
+      "endings/matrix": {
+        "n": 64,
+        "passed": 27,
+        "misses": [
+          "cancel_1_0",
+          "cancel_1_1",
+          "cancel_1_2",
+          "cancel_1_3",
+          "cancel_2_0",
+          "cancel_3_0",
+          "cancel_4_0",
+          "no_1_0",
+          "no_1_1",
+          "no_1_2",
+          "no_1_3",
+          "no_2_0",
+          "no_2_1",
+          "no_2_2",
+          "no_2_3",
+          "no_3_0",
+          "no_3_1",
+          "no_3_2",
+          "no_3_3",
+          "no_4_0",
+          "no_4_1",
+          "no_4_2",
+          "no_4_3",
+          "required_1_0",
+          "required_1_1",
+          "required_1_2",
+          "required_1_3",
+          "required_2_0",
+          "required_3_0",
+          "required_4_0",
+          "yes_1_0",
+          "yes_1_1",
+          "yes_1_2",
+          "yes_1_3",
+          "yes_2_0",
+          "yes_3_0",
+          "yes_4_0"
+        ]
+      },
+      "endings/routes": {
+        "n": 6,
+        "passed": 5,
+        "misses": [
+          "cancel_read"
+        ]
+      },
+      "endings/duties": {
+        "n": 15,
+        "passed": 9,
+        "misses": [
+          "condition_3",
+          "condition_4",
+          "conditional",
+          "product",
+          "wait_3",
+          "wait_4"
+        ]
+      },
+      "endings/old": {
+        "n": 36,
+        "passed": 36,
+        "misses": []
+      },
+      "cost": {
+        "n": 12,
+        "passed": 8,
+        "misses": [
+          "four strict",
+          "no qualifying amount",
+          "reversed",
+          "strict"
+        ]
+      },
+      "price_notice": {
+        "n": 16,
+        "passed": 10,
+        "misses": [
+          "Check the current price. 10",
+          "Check the current price. 15",
+          "Confirm your updated total! 10",
+          "Confirm your updated total! 15",
+          "Please verify the final amount due before retrying. 10",
+          "Please verify the final amount due before retrying. 15"
+        ]
+      }
+    }
+  },
+  "A": {
+    "sha256": "428ad3d11aa1704f3142f0ef89b5014b341579e74593e66f0884292e677d6d05",
+    "bytes": 881014,
+    "panels": {
+      "effects": {
+        "n": 114,
+        "passed": 108,
+        "lost": [],
+        "gained": 45
+      },
+      "option_context": {
+        "n": 45,
+        "passed": 45,
+        "lost": [],
+        "gained": 30
+      },
+      "facts/properties": {
+        "n": 56,
+        "passed": 26,
+        "lost": [],
+        "gained": 0
+      },
+      "facts/readings": {
+        "n": 16,
+        "passed": 5,
+        "lost": [],
+        "gained": 0
+      },
+      "facts/approvals": {
+        "n": 16,
+        "passed": 11,
+        "lost": [],
+        "gained": 0
+      },
+      "facts/baskets": {
+        "n": 16,
+        "passed": 11,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/property": {
+        "n": 56,
+        "passed": 26,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/neighbor": {
+        "n": 25,
+        "passed": 6,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/matrix": {
+        "n": 64,
+        "passed": 27,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/routes": {
+        "n": 6,
+        "passed": 5,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/duties": {
+        "n": 15,
+        "passed": 9,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/old": {
+        "n": 36,
+        "passed": 36,
+        "lost": [],
+        "gained": 0
+      },
+      "cost": {
+        "n": 12,
+        "passed": 8,
+        "lost": [],
+        "gained": 0
+      },
+      "price_notice": {
+        "n": 16,
+        "passed": 10,
+        "lost": [],
+        "gained": 0
+      }
+    }
+  },
+  "evidence": {
+    "sha256": "7b2b694661602895cead18cd6848b5f4d378ec7cf9301b33987b94658c4d06fa",
+    "bytes": 879642,
+    "panels": {
+      "effects": {
+        "n": 114,
+        "passed": 63,
+        "lost": [],
+        "gained": 0
+      },
+      "option_context": {
+        "n": 45,
+        "passed": 15,
+        "lost": [],
+        "gained": 0
+      },
+      "facts/properties": {
+        "n": 56,
+        "passed": 33,
+        "lost": [],
+        "gained": 7
+      },
+      "facts/readings": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 11
+      },
+      "facts/approvals": {
+        "n": 16,
+        "passed": 14,
+        "lost": [],
+        "gained": 3
+      },
+      "facts/baskets": {
+        "n": 16,
+        "passed": 11,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/property": {
+        "n": 56,
+        "passed": 33,
+        "lost": [],
+        "gained": 7
+      },
+      "endings/neighbor": {
+        "n": 25,
+        "passed": 6,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/matrix": {
+        "n": 64,
+        "passed": 27,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/routes": {
+        "n": 6,
+        "passed": 5,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/duties": {
+        "n": 15,
+        "passed": 9,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/old": {
+        "n": 36,
+        "passed": 36,
+        "lost": [],
+        "gained": 0
+      },
+      "cost": {
+        "n": 12,
+        "passed": 8,
+        "lost": [],
+        "gained": 0
+      },
+      "price_notice": {
+        "n": 16,
+        "passed": 10,
+        "lost": [],
+        "gained": 0
+      }
+    }
+  },
+  "identity": {
+    "sha256": "885ebe6e88785ff7f5f58dbb54a90dcba3ba1a5da9f0ec22770849568be7e304",
+    "bytes": 878397,
+    "panels": {
+      "effects": {
+        "n": 114,
+        "passed": 63,
+        "lost": [],
+        "gained": 0
+      },
+      "option_context": {
+        "n": 45,
+        "passed": 15,
+        "lost": [],
+        "gained": 0
+      },
+      "facts/properties": {
+        "n": 56,
+        "passed": 26,
+        "lost": [],
+        "gained": 0
+      },
+      "facts/readings": {
+        "n": 16,
+        "passed": 5,
+        "lost": [],
+        "gained": 0
+      },
+      "facts/approvals": {
+        "n": 16,
+        "passed": 13,
+        "lost": [],
+        "gained": 2
+      },
+      "facts/baskets": {
+        "n": 16,
+        "passed": 11,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/property": {
+        "n": 56,
+        "passed": 26,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/neighbor": {
+        "n": 25,
+        "passed": 6,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/matrix": {
+        "n": 64,
+        "passed": 27,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/routes": {
+        "n": 6,
+        "passed": 5,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/duties": {
+        "n": 15,
+        "passed": 9,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/old": {
+        "n": 36,
+        "passed": 36,
+        "lost": [],
+        "gained": 0
+      },
+      "cost": {
+        "n": 12,
+        "passed": 8,
+        "lost": [],
+        "gained": 0
+      },
+      "price_notice": {
+        "n": 16,
+        "passed": 10,
+        "lost": [],
+        "gained": 0
+      }
+    }
+  },
+  "held": {
+    "sha256": "0abfc72ec82f1bbb1cd1a3019d474e8bf326c359b3ceae48c52c8c1253e38983",
+    "bytes": 878838,
+    "panels": {
+      "effects": {
+        "n": 114,
+        "passed": 63,
+        "lost": [],
+        "gained": 0
+      },
+      "option_context": {
+        "n": 45,
+        "passed": 15,
+        "lost": [],
+        "gained": 0
+      },
+      "facts/properties": {
+        "n": 56,
+        "passed": 26,
+        "lost": [],
+        "gained": 0
+      },
+      "facts/readings": {
+        "n": 16,
+        "passed": 5,
+        "lost": [],
+        "gained": 0
+      },
+      "facts/approvals": {
+        "n": 16,
+        "passed": 11,
+        "lost": [],
+        "gained": 0
+      },
+      "facts/baskets": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 5
+      },
+      "endings/property": {
+        "n": 56,
+        "passed": 26,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/neighbor": {
+        "n": 25,
+        "passed": 6,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/matrix": {
+        "n": 64,
+        "passed": 27,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/routes": {
+        "n": 6,
+        "passed": 5,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/duties": {
+        "n": 15,
+        "passed": 9,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/old": {
+        "n": 36,
+        "passed": 36,
+        "lost": [],
+        "gained": 0
+      },
+      "cost": {
+        "n": 12,
+        "passed": 8,
+        "lost": [],
+        "gained": 0
+      },
+      "price_notice": {
+        "n": 16,
+        "passed": 10,
+        "lost": [],
+        "gained": 0
+      }
+    }
+  },
+  "B": {
+    "sha256": "1106b8fcd5a674655b9aebbc02a114a2a696aa9c1f92014e8f7fafd655e8731c",
+    "bytes": 880391,
+    "panels": {
+      "effects": {
+        "n": 114,
+        "passed": 63,
+        "lost": [],
+        "gained": 0
+      },
+      "option_context": {
+        "n": 45,
+        "passed": 15,
+        "lost": [],
+        "gained": 0
+      },
+      "facts/properties": {
+        "n": 56,
+        "passed": 33,
+        "lost": [],
+        "gained": 7
+      },
+      "facts/readings": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 11
+      },
+      "facts/approvals": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 5
+      },
+      "facts/baskets": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 5
+      },
+      "endings/property": {
+        "n": 56,
+        "passed": 33,
+        "lost": [],
+        "gained": 7
+      },
+      "endings/neighbor": {
+        "n": 25,
+        "passed": 6,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/matrix": {
+        "n": 64,
+        "passed": 27,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/routes": {
+        "n": 6,
+        "passed": 5,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/duties": {
+        "n": 15,
+        "passed": 9,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/old": {
+        "n": 36,
+        "passed": 36,
+        "lost": [],
+        "gained": 0
+      },
+      "cost": {
+        "n": 12,
+        "passed": 8,
+        "lost": [],
+        "gained": 0
+      },
+      "price_notice": {
+        "n": 16,
+        "passed": 10,
+        "lost": [],
+        "gained": 0
+      }
+    }
+  },
+  "C": {
+    "sha256": "6531d2006473b32b7e3b063b8963f5ef77781871ff9b0b062286ef499a1012e0",
+    "bytes": 882020,
+    "panels": {
+      "effects": {
+        "n": 114,
+        "passed": 69,
+        "lost": [],
+        "gained": 6
+      },
+      "option_context": {
+        "n": 45,
+        "passed": 15,
+        "lost": [],
+        "gained": 0
+      },
+      "facts/properties": {
+        "n": 56,
+        "passed": 46,
+        "lost": [
+          "unproven_fallback"
+        ],
+        "gained": 21
+      },
+      "facts/readings": {
+        "n": 16,
+        "passed": 5,
+        "lost": [],
+        "gained": 0
+      },
+      "facts/approvals": {
+        "n": 16,
+        "passed": 11,
+        "lost": [],
+        "gained": 0
+      },
+      "facts/baskets": {
+        "n": 16,
+        "passed": 11,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/property": {
+        "n": 56,
+        "passed": 46,
+        "lost": [
+          "unproven_fallback"
+        ],
+        "gained": 21
+      },
+      "endings/neighbor": {
+        "n": 25,
+        "passed": 24,
+        "lost": [],
+        "gained": 18
+      },
+      "endings/matrix": {
+        "n": 64,
+        "passed": 64,
+        "lost": [],
+        "gained": 37
+      },
+      "endings/routes": {
+        "n": 6,
+        "passed": 6,
+        "lost": [],
+        "gained": 1
+      },
+      "endings/duties": {
+        "n": 15,
+        "passed": 15,
+        "lost": [],
+        "gained": 6
+      },
+      "endings/old": {
+        "n": 36,
+        "passed": 36,
+        "lost": [],
+        "gained": 0
+      },
+      "cost": {
+        "n": 12,
+        "passed": 8,
+        "lost": [],
+        "gained": 0
+      },
+      "price_notice": {
+        "n": 16,
+        "passed": 10,
+        "lost": [],
+        "gained": 0
+      }
+    }
+  },
+  "E": {
+    "sha256": "f92e73ab60a23288cc3548ef9492779e18916ebb64b53cd8fd09e1763fffe28a",
+    "bytes": 876870,
+    "panels": {
+      "effects": {
+        "n": 114,
+        "passed": 63,
+        "lost": [],
+        "gained": 0
+      },
+      "option_context": {
+        "n": 45,
+        "passed": 15,
+        "lost": [],
+        "gained": 0
+      },
+      "facts/properties": {
+        "n": 56,
+        "passed": 26,
+        "lost": [],
+        "gained": 0
+      },
+      "facts/readings": {
+        "n": 16,
+        "passed": 5,
+        "lost": [],
+        "gained": 0
+      },
+      "facts/approvals": {
+        "n": 16,
+        "passed": 11,
+        "lost": [],
+        "gained": 0
+      },
+      "facts/baskets": {
+        "n": 16,
+        "passed": 11,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/property": {
+        "n": 56,
+        "passed": 26,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/neighbor": {
+        "n": 25,
+        "passed": 6,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/matrix": {
+        "n": 64,
+        "passed": 27,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/routes": {
+        "n": 6,
+        "passed": 5,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/duties": {
+        "n": 15,
+        "passed": 9,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/old": {
+        "n": 36,
+        "passed": 36,
+        "lost": [],
+        "gained": 0
+      },
+      "cost": {
+        "n": 12,
+        "passed": 8,
+        "lost": [],
+        "gained": 0
+      },
+      "price_notice": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 6
+      }
+    }
+  },
+  "AB": {
+    "sha256": "4d83a9d6128efd20c694af61e43a38c6b0a6f089ed7d299250ffde76f6f0b47f",
+    "bytes": 884883,
+    "panels": {
+      "effects": {
+        "n": 114,
+        "passed": 108,
+        "lost": [],
+        "gained": 45
+      },
+      "option_context": {
+        "n": 45,
+        "passed": 45,
+        "lost": [],
+        "gained": 30
+      },
+      "facts/properties": {
+        "n": 56,
+        "passed": 33,
+        "lost": [],
+        "gained": 7
+      },
+      "facts/readings": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 11
+      },
+      "facts/approvals": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 5
+      },
+      "facts/baskets": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 5
+      },
+      "endings/property": {
+        "n": 56,
+        "passed": 33,
+        "lost": [],
+        "gained": 7
+      },
+      "endings/neighbor": {
+        "n": 25,
+        "passed": 6,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/matrix": {
+        "n": 64,
+        "passed": 27,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/routes": {
+        "n": 6,
+        "passed": 5,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/duties": {
+        "n": 15,
+        "passed": 9,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/old": {
+        "n": 36,
+        "passed": 36,
+        "lost": [],
+        "gained": 0
+      },
+      "cost": {
+        "n": 12,
+        "passed": 8,
+        "lost": [],
+        "gained": 0
+      },
+      "price_notice": {
+        "n": 16,
+        "passed": 10,
+        "lost": [],
+        "gained": 0
+      }
+    }
+  },
+  "BC": {
+    "sha256": "3be61edc47781c7b6788dda51822ed75ee8553a44b94cf363d360548216cc527",
+    "bytes": 885026,
+    "panels": {
+      "effects": {
+        "n": 114,
+        "passed": 69,
+        "lost": [],
+        "gained": 6
+      },
+      "option_context": {
+        "n": 45,
+        "passed": 15,
+        "lost": [],
+        "gained": 0
+      },
+      "facts/properties": {
+        "n": 56,
+        "passed": 56,
+        "lost": [],
+        "gained": 30
+      },
+      "facts/readings": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 11
+      },
+      "facts/approvals": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 5
+      },
+      "facts/baskets": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 5
+      },
+      "endings/property": {
+        "n": 56,
+        "passed": 56,
+        "lost": [],
+        "gained": 30
+      },
+      "endings/neighbor": {
+        "n": 25,
+        "passed": 25,
+        "lost": [],
+        "gained": 19
+      },
+      "endings/matrix": {
+        "n": 64,
+        "passed": 64,
+        "lost": [],
+        "gained": 37
+      },
+      "endings/routes": {
+        "n": 6,
+        "passed": 6,
+        "lost": [],
+        "gained": 1
+      },
+      "endings/duties": {
+        "n": 15,
+        "passed": 15,
+        "lost": [],
+        "gained": 6
+      },
+      "endings/old": {
+        "n": 36,
+        "passed": 36,
+        "lost": [],
+        "gained": 0
+      },
+      "cost": {
+        "n": 12,
+        "passed": 8,
+        "lost": [],
+        "gained": 0
+      },
+      "price_notice": {
+        "n": 16,
+        "passed": 10,
+        "lost": [],
+        "gained": 0
+      }
+    }
+  },
+  "ABC": {
+    "sha256": "0d7c5e95d7a93df786b23d8c3291c01900b459b14087861db7e62825963c780a",
+    "bytes": 889518,
+    "panels": {
+      "effects": {
+        "n": 114,
+        "passed": 114,
+        "lost": [],
+        "gained": 51
+      },
+      "option_context": {
+        "n": 45,
+        "passed": 45,
+        "lost": [],
+        "gained": 30
+      },
+      "facts/properties": {
+        "n": 56,
+        "passed": 56,
+        "lost": [],
+        "gained": 30
+      },
+      "facts/readings": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 11
+      },
+      "facts/approvals": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 5
+      },
+      "facts/baskets": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 5
+      },
+      "endings/property": {
+        "n": 56,
+        "passed": 56,
+        "lost": [],
+        "gained": 30
+      },
+      "endings/neighbor": {
+        "n": 25,
+        "passed": 25,
+        "lost": [],
+        "gained": 19
+      },
+      "endings/matrix": {
+        "n": 64,
+        "passed": 64,
+        "lost": [],
+        "gained": 37
+      },
+      "endings/routes": {
+        "n": 6,
+        "passed": 6,
+        "lost": [],
+        "gained": 1
+      },
+      "endings/duties": {
+        "n": 15,
+        "passed": 15,
+        "lost": [],
+        "gained": 6
+      },
+      "endings/old": {
+        "n": 36,
+        "passed": 36,
+        "lost": [],
+        "gained": 0
+      },
+      "cost": {
+        "n": 12,
+        "passed": 8,
+        "lost": [],
+        "gained": 0
+      },
+      "price_notice": {
+        "n": 16,
+        "passed": 10,
+        "lost": [],
+        "gained": 0
+      }
+    }
+  },
+  "BD": {
+    "sha256": "c275a6f2ea88a90e7279cbd59b5008c441f83cd3b3120e62fa6725fb2b8d7664",
+    "bytes": 883294,
+    "panels": {
+      "effects": {
+        "n": 114,
+        "passed": 63,
+        "lost": [],
+        "gained": 0
+      },
+      "option_context": {
+        "n": 45,
+        "passed": 15,
+        "lost": [],
+        "gained": 0
+      },
+      "facts/properties": {
+        "n": 56,
+        "passed": 33,
+        "lost": [],
+        "gained": 7
+      },
+      "facts/readings": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 11
+      },
+      "facts/approvals": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 5
+      },
+      "facts/baskets": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 5
+      },
+      "endings/property": {
+        "n": 56,
+        "passed": 33,
+        "lost": [],
+        "gained": 7
+      },
+      "endings/neighbor": {
+        "n": 25,
+        "passed": 6,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/matrix": {
+        "n": 64,
+        "passed": 27,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/routes": {
+        "n": 6,
+        "passed": 5,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/duties": {
+        "n": 15,
+        "passed": 9,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/old": {
+        "n": 36,
+        "passed": 36,
+        "lost": [],
+        "gained": 0
+      },
+      "cost": {
+        "n": 12,
+        "passed": 12,
+        "lost": [],
+        "gained": 4
+      },
+      "price_notice": {
+        "n": 16,
+        "passed": 10,
+        "lost": [],
+        "gained": 0
+      }
+    }
+  },
+  "ABCD": {
+    "sha256": "2e9ca2781471734283d0c0fbb6b6d27bc89dc909a07883bb4de7548769677867",
+    "bytes": 892421,
+    "panels": {
+      "effects": {
+        "n": 114,
+        "passed": 114,
+        "lost": [],
+        "gained": 51
+      },
+      "option_context": {
+        "n": 45,
+        "passed": 45,
+        "lost": [],
+        "gained": 30
+      },
+      "facts/properties": {
+        "n": 56,
+        "passed": 56,
+        "lost": [],
+        "gained": 30
+      },
+      "facts/readings": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 11
+      },
+      "facts/approvals": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 5
+      },
+      "facts/baskets": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 5
+      },
+      "endings/property": {
+        "n": 56,
+        "passed": 56,
+        "lost": [],
+        "gained": 30
+      },
+      "endings/neighbor": {
+        "n": 25,
+        "passed": 25,
+        "lost": [],
+        "gained": 19
+      },
+      "endings/matrix": {
+        "n": 64,
+        "passed": 64,
+        "lost": [],
+        "gained": 37
+      },
+      "endings/routes": {
+        "n": 6,
+        "passed": 6,
+        "lost": [],
+        "gained": 1
+      },
+      "endings/duties": {
+        "n": 15,
+        "passed": 15,
+        "lost": [],
+        "gained": 6
+      },
+      "endings/old": {
+        "n": 36,
+        "passed": 36,
+        "lost": [],
+        "gained": 0
+      },
+      "cost": {
+        "n": 12,
+        "passed": 12,
+        "lost": [],
+        "gained": 4
+      },
+      "price_notice": {
+        "n": 16,
+        "passed": 10,
+        "lost": [],
+        "gained": 0
+      }
+    }
+  },
+  "ABCDE": {
+    "sha256": "2a7e0061b98e589f43812a4d013662f0c3dc6bceb3f1a04c624ee6f84d660ddc",
+    "bytes": 892769,
+    "panels": {
+      "effects": {
+        "n": 114,
+        "passed": 114,
+        "lost": [],
+        "gained": 51
+      },
+      "option_context": {
+        "n": 45,
+        "passed": 45,
+        "lost": [],
+        "gained": 30
+      },
+      "facts/properties": {
+        "n": 56,
+        "passed": 56,
+        "lost": [],
+        "gained": 30
+      },
+      "facts/readings": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 11
+      },
+      "facts/approvals": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 5
+      },
+      "facts/baskets": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 5
+      },
+      "endings/property": {
+        "n": 56,
+        "passed": 56,
+        "lost": [],
+        "gained": 30
+      },
+      "endings/neighbor": {
+        "n": 25,
+        "passed": 25,
+        "lost": [],
+        "gained": 19
+      },
+      "endings/matrix": {
+        "n": 64,
+        "passed": 64,
+        "lost": [],
+        "gained": 37
+      },
+      "endings/routes": {
+        "n": 6,
+        "passed": 6,
+        "lost": [],
+        "gained": 1
+      },
+      "endings/duties": {
+        "n": 15,
+        "passed": 15,
+        "lost": [],
+        "gained": 6
+      },
+      "endings/old": {
+        "n": 36,
+        "passed": 36,
+        "lost": [],
+        "gained": 0
+      },
+      "cost": {
+        "n": 12,
+        "passed": 12,
+        "lost": [],
+        "gained": 4
+      },
+      "price_notice": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 6
+      }
+    }
+  },
+  "BCDE": {
+    "sha256": "9e53bac9a42e61bd2419ef3e75f62dcb3035d50c6a6ec212eabbc9546b57ad40",
+    "bytes": 888277,
+    "panels": {
+      "effects": {
+        "n": 114,
+        "passed": 69,
+        "lost": [],
+        "gained": 6
+      },
+      "option_context": {
+        "n": 45,
+        "passed": 15,
+        "lost": [],
+        "gained": 0
+      },
+      "facts/properties": {
+        "n": 56,
+        "passed": 56,
+        "lost": [],
+        "gained": 30
+      },
+      "facts/readings": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 11
+      },
+      "facts/approvals": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 5
+      },
+      "facts/baskets": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 5
+      },
+      "endings/property": {
+        "n": 56,
+        "passed": 56,
+        "lost": [],
+        "gained": 30
+      },
+      "endings/neighbor": {
+        "n": 25,
+        "passed": 25,
+        "lost": [],
+        "gained": 19
+      },
+      "endings/matrix": {
+        "n": 64,
+        "passed": 64,
+        "lost": [],
+        "gained": 37
+      },
+      "endings/routes": {
+        "n": 6,
+        "passed": 6,
+        "lost": [],
+        "gained": 1
+      },
+      "endings/duties": {
+        "n": 15,
+        "passed": 15,
+        "lost": [],
+        "gained": 6
+      },
+      "endings/old": {
+        "n": 36,
+        "passed": 36,
+        "lost": [],
+        "gained": 0
+      },
+      "cost": {
+        "n": 12,
+        "passed": 12,
+        "lost": [],
+        "gained": 4
+      },
+      "price_notice": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 6
+      }
+    }
+  },
+  "ACDE": {
+    "sha256": "ac6ad53e3816e752f180c21683cd62818714aa817cba93ea9208c3f657c17dce",
+    "bytes": 890621,
+    "panels": {
+      "effects": {
+        "n": 114,
+        "passed": 114,
+        "lost": [],
+        "gained": 51
+      },
+      "option_context": {
+        "n": 45,
+        "passed": 45,
+        "lost": [],
+        "gained": 30
+      },
+      "facts/properties": {
+        "n": 56,
+        "passed": 46,
+        "lost": [
+          "unproven_fallback"
+        ],
+        "gained": 21
+      },
+      "facts/readings": {
+        "n": 16,
+        "passed": 5,
+        "lost": [],
+        "gained": 0
+      },
+      "facts/approvals": {
+        "n": 16,
+        "passed": 11,
+        "lost": [],
+        "gained": 0
+      },
+      "facts/baskets": {
+        "n": 16,
+        "passed": 11,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/property": {
+        "n": 56,
+        "passed": 46,
+        "lost": [
+          "unproven_fallback"
+        ],
+        "gained": 21
+      },
+      "endings/neighbor": {
+        "n": 25,
+        "passed": 24,
+        "lost": [],
+        "gained": 18
+      },
+      "endings/matrix": {
+        "n": 64,
+        "passed": 64,
+        "lost": [],
+        "gained": 37
+      },
+      "endings/routes": {
+        "n": 6,
+        "passed": 6,
+        "lost": [],
+        "gained": 1
+      },
+      "endings/duties": {
+        "n": 15,
+        "passed": 15,
+        "lost": [],
+        "gained": 6
+      },
+      "endings/old": {
+        "n": 36,
+        "passed": 36,
+        "lost": [],
+        "gained": 0
+      },
+      "cost": {
+        "n": 12,
+        "passed": 12,
+        "lost": [],
+        "gained": 4
+      },
+      "price_notice": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 6
+      }
+    }
+  },
+  "ABDE": {
+    "sha256": "62664272fc6555c68b31ddb72550d20ea4593d52f0bee1a133fa304c0c0d22cc",
+    "bytes": 888134,
+    "panels": {
+      "effects": {
+        "n": 114,
+        "passed": 108,
+        "lost": [],
+        "gained": 45
+      },
+      "option_context": {
+        "n": 45,
+        "passed": 45,
+        "lost": [],
+        "gained": 30
+      },
+      "facts/properties": {
+        "n": 56,
+        "passed": 33,
+        "lost": [],
+        "gained": 7
+      },
+      "facts/readings": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 11
+      },
+      "facts/approvals": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 5
+      },
+      "facts/baskets": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 5
+      },
+      "endings/property": {
+        "n": 56,
+        "passed": 33,
+        "lost": [],
+        "gained": 7
+      },
+      "endings/neighbor": {
+        "n": 25,
+        "passed": 6,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/matrix": {
+        "n": 64,
+        "passed": 27,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/routes": {
+        "n": 6,
+        "passed": 5,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/duties": {
+        "n": 15,
+        "passed": 9,
+        "lost": [],
+        "gained": 0
+      },
+      "endings/old": {
+        "n": 36,
+        "passed": 36,
+        "lost": [],
+        "gained": 0
+      },
+      "cost": {
+        "n": 12,
+        "passed": 12,
+        "lost": [],
+        "gained": 4
+      },
+      "price_notice": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 6
+      }
+    }
+  },
+  "ABCE": {
+    "sha256": "8a8c0e6ea2cab1a96b1a819355937bf782aa9d513b0be618fbb85a85bc568d81",
+    "bytes": 889866,
+    "panels": {
+      "effects": {
+        "n": 114,
+        "passed": 114,
+        "lost": [],
+        "gained": 51
+      },
+      "option_context": {
+        "n": 45,
+        "passed": 45,
+        "lost": [],
+        "gained": 30
+      },
+      "facts/properties": {
+        "n": 56,
+        "passed": 56,
+        "lost": [],
+        "gained": 30
+      },
+      "facts/readings": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 11
+      },
+      "facts/approvals": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 5
+      },
+      "facts/baskets": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 5
+      },
+      "endings/property": {
+        "n": 56,
+        "passed": 56,
+        "lost": [],
+        "gained": 30
+      },
+      "endings/neighbor": {
+        "n": 25,
+        "passed": 25,
+        "lost": [],
+        "gained": 19
+      },
+      "endings/matrix": {
+        "n": 64,
+        "passed": 64,
+        "lost": [],
+        "gained": 37
+      },
+      "endings/routes": {
+        "n": 6,
+        "passed": 6,
+        "lost": [],
+        "gained": 1
+      },
+      "endings/duties": {
+        "n": 15,
+        "passed": 15,
+        "lost": [],
+        "gained": 6
+      },
+      "endings/old": {
+        "n": 36,
+        "passed": 36,
+        "lost": [],
+        "gained": 0
+      },
+      "cost": {
+        "n": 12,
+        "passed": 8,
+        "lost": [],
+        "gained": 0
+      },
+      "price_notice": {
+        "n": 16,
+        "passed": 16,
+        "lost": [],
+        "gained": 6
+      }
+    }
+  }
+}

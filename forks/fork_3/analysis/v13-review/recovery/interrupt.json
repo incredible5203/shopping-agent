@@ -1,0 +1,515 @@
+{
+  "v13": "2a7e0061b98e589f43812a4d013662f0c3dc6bceb3f1a04c624ee6f84d660ddc",
+  "rows": [
+    {
+      "pick": "cheapest",
+      "reverse": false,
+      "refused": 1,
+      "native": {
+        "result": "B100",
+        "ok": false,
+        "actions": [
+          "order"
+        ],
+        "writes": [],
+        "models": 0,
+        "billed": {
+          "charged": 11,
+          "backordered": 0
+        },
+        "remaining": 9,
+        "empty": 0
+      },
+      "strict_gain": {
+        "result": "B100",
+        "ok": false,
+        "actions": [
+          "set_qty",
+          "order"
+        ],
+        "writes": [
+          {
+            "sku": "B100",
+            "qty": 0
+          }
+        ],
+        "models": 0,
+        "billed": {
+          "charged": 11,
+          "backordered": 0
+        },
+        "remaining": 8,
+        "empty": 0
+      }
+    },
+    {
+      "pick": "cheapest",
+      "reverse": false,
+      "refused": 2,
+      "native": {
+        "result": "B100",
+        "ok": false,
+        "actions": [
+          "order"
+        ],
+        "writes": [],
+        "models": 0,
+        "billed": {
+          "charged": 11,
+          "backordered": 0
+        },
+        "remaining": 9,
+        "empty": 0
+      },
+      "strict_gain": {
+        "result": "decline",
+        "ok": false,
+        "actions": [
+          "set_qty",
+          "set_qty",
+          "order",
+          "decline"
+        ],
+        "writes": [
+          {
+            "sku": "B100",
+            "qty": 0
+          },
+          {
+            "sku": "B101",
+            "qty": 1
+          }
+        ],
+        "models": 3,
+        "billed": null,
+        "remaining": 6,
+        "empty": 1
+      }
+    },
+    {
+      "pick": "cheapest",
+      "reverse": true,
+      "refused": 1,
+      "native": {
+        "result": "B100",
+        "ok": false,
+        "actions": [
+          "order"
+        ],
+        "writes": [],
+        "models": 0,
+        "billed": {
+          "charged": 11,
+          "backordered": 0
+        },
+        "remaining": 9,
+        "empty": 0
+      },
+      "strict_gain": {
+        "result": "B100",
+        "ok": false,
+        "actions": [
+          "set_qty",
+          "order"
+        ],
+        "writes": [
+          {
+            "sku": "B100",
+            "qty": 0
+          }
+        ],
+        "models": 0,
+        "billed": {
+          "charged": 11,
+          "backordered": 0
+        },
+        "remaining": 8,
+        "empty": 0
+      }
+    },
+    {
+      "pick": "cheapest",
+      "reverse": true,
+      "refused": 2,
+      "native": {
+        "result": "B100",
+        "ok": false,
+        "actions": [
+          "order"
+        ],
+        "writes": [],
+        "models": 0,
+        "billed": {
+          "charged": 11,
+          "backordered": 0
+        },
+        "remaining": 9,
+        "empty": 0
+      },
+      "strict_gain": {
+        "result": "decline",
+        "ok": false,
+        "actions": [
+          "set_qty",
+          "set_qty",
+          "order",
+          "decline"
+        ],
+        "writes": [
+          {
+            "sku": "B100",
+            "qty": 0
+          },
+          {
+            "sku": "B101",
+            "qty": 1
+          }
+        ],
+        "models": 3,
+        "billed": null,
+        "remaining": 6,
+        "empty": 1
+      }
+    },
+    {
+      "pick": "most",
+      "reverse": false,
+      "refused": 1,
+      "native": {
+        "result": "B100",
+        "ok": false,
+        "actions": [
+          "order"
+        ],
+        "writes": [],
+        "models": 0,
+        "billed": {
+          "charged": 11,
+          "backordered": 0
+        },
+        "remaining": 9,
+        "empty": 0
+      },
+      "strict_gain": {
+        "result": "B100",
+        "ok": false,
+        "actions": [
+          "set_qty",
+          "order"
+        ],
+        "writes": [
+          {
+            "sku": "B100",
+            "qty": 0
+          }
+        ],
+        "models": 0,
+        "billed": {
+          "charged": 11,
+          "backordered": 0
+        },
+        "remaining": 8,
+        "empty": 0
+      }
+    },
+    {
+      "pick": "most",
+      "reverse": false,
+      "refused": 2,
+      "native": {
+        "result": "B100",
+        "ok": false,
+        "actions": [
+          "order"
+        ],
+        "writes": [],
+        "models": 0,
+        "billed": {
+          "charged": 11,
+          "backordered": 0
+        },
+        "remaining": 9,
+        "empty": 0
+      },
+      "strict_gain": {
+        "result": "decline",
+        "ok": false,
+        "actions": [
+          "set_qty",
+          "set_qty",
+          "order",
+          "decline"
+        ],
+        "writes": [
+          {
+            "sku": "B100",
+            "qty": 0
+          },
+          {
+            "sku": "B101",
+            "qty": 1
+          }
+        ],
+        "models": 3,
+        "billed": null,
+        "remaining": 6,
+        "empty": 1
+      }
+    },
+    {
+      "pick": "most",
+      "reverse": true,
+      "refused": 1,
+      "native": {
+        "result": "B100",
+        "ok": false,
+        "actions": [
+          "order"
+        ],
+        "writes": [],
+        "models": 0,
+        "billed": {
+          "charged": 11,
+          "backordered": 0
+        },
+        "remaining": 9,
+        "empty": 0
+      },
+      "strict_gain": {
+        "result": "B100",
+        "ok": false,
+        "actions": [
+          "set_qty",
+          "order"
+        ],
+        "writes": [
+          {
+            "sku": "B100",
+            "qty": 0
+          }
+        ],
+        "models": 0,
+        "billed": {
+          "charged": 11,
+          "backordered": 0
+        },
+        "remaining": 8,
+        "empty": 0
+      }
+    },
+    {
+      "pick": "most",
+      "reverse": true,
+      "refused": 2,
+      "native": {
+        "result": "B100",
+        "ok": false,
+        "actions": [
+          "order"
+        ],
+        "writes": [],
+        "models": 0,
+        "billed": {
+          "charged": 11,
+          "backordered": 0
+        },
+        "remaining": 9,
+        "empty": 0
+      },
+      "strict_gain": {
+        "result": "decline",
+        "ok": false,
+        "actions": [
+          "set_qty",
+          "set_qty",
+          "order",
+          "decline"
+        ],
+        "writes": [
+          {
+            "sku": "B100",
+            "qty": 0
+          },
+          {
+            "sku": "B101",
+            "qty": 1
+          }
+        ],
+        "models": 3,
+        "billed": null,
+        "remaining": 6,
+        "empty": 1
+      }
+    },
+    {
+      "pick": "least",
+      "reverse": false,
+      "refused": 1,
+      "native": {
+        "result": "B100",
+        "ok": false,
+        "actions": [
+          "order"
+        ],
+        "writes": [],
+        "models": 0,
+        "billed": {
+          "charged": 11,
+          "backordered": 0
+        },
+        "remaining": 9,
+        "empty": 0
+      },
+      "strict_gain": {
+        "result": "B100",
+        "ok": false,
+        "actions": [
+          "set_qty",
+          "order"
+        ],
+        "writes": [
+          {
+            "sku": "B100",
+            "qty": 0
+          }
+        ],
+        "models": 0,
+        "billed": {
+          "charged": 11,
+          "backordered": 0
+        },
+        "remaining": 8,
+        "empty": 0
+      }
+    },
+    {
+      "pick": "least",
+      "reverse": false,
+      "refused": 2,
+      "native": {
+        "result": "B100",
+        "ok": false,
+        "actions": [
+          "order"
+        ],
+        "writes": [],
+        "models": 0,
+        "billed": {
+          "charged": 11,
+          "backordered": 0
+        },
+        "remaining": 9,
+        "empty": 0
+      },
+      "strict_gain": {
+        "result": "decline",
+        "ok": false,
+        "actions": [
+          "set_qty",
+          "set_qty",
+          "order",
+          "decline"
+        ],
+        "writes": [
+          {
+            "sku": "B100",
+            "qty": 0
+          },
+          {
+            "sku": "B101",
+            "qty": 1
+          }
+        ],
+        "models": 3,
+        "billed": null,
+        "remaining": 6,
+        "empty": 1
+      }
+    },
+    {
+      "pick": "least",
+      "reverse": true,
+      "refused": 1,
+      "native": {
+        "result": "B100",
+        "ok": false,
+        "actions": [
+          "order"
+        ],
+        "writes": [],
+        "models": 0,
+        "billed": {
+          "charged": 11,
+          "backordered": 0
+        },
+        "remaining": 9,
+        "empty": 0
+      },
+      "strict_gain": {
+        "result": "B100",
+        "ok": false,
+        "actions": [
+          "set_qty",
+          "order"
+        ],
+        "writes": [
+          {
+            "sku": "B100",
+            "qty": 0
+          }
+        ],
+        "models": 0,
+        "billed": {
+          "charged": 11,
+          "backordered": 0
+        },
+        "remaining": 8,
+        "empty": 0
+      }
+    },
+    {
+      "pick": "least",
+      "reverse": true,
+      "refused": 2,
+      "native": {
+        "result": "B100",
+        "ok": false,
+        "actions": [
+          "order"
+        ],
+        "writes": [],
+        "models": 0,
+        "billed": {
+          "charged": 11,
+          "backordered": 0
+        },
+        "remaining": 9,
+        "empty": 0
+      },
+      "strict_gain": {
+        "result": "decline",
+        "ok": false,
+        "actions": [
+          "set_qty",
+          "set_qty",
+          "order",
+          "decline"
+        ],
+        "writes": [
+          {
+            "sku": "B100",
+            "qty": 0
+          },
+          {
+            "sku": "B101",
+            "qty": 1
+          }
+        ],
+        "models": 3,
+        "billed": null,
+        "remaining": 6,
+        "empty": 1
+      }
+    }
+  ]
+}

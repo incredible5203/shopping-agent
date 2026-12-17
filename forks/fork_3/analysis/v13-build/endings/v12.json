@@ -1,0 +1,2619 @@
+{
+  "failed": {
+    "duties": [
+      "wait_3",
+      "wait_4",
+      "condition_3",
+      "condition_4",
+      "product",
+      "conditional"
+    ],
+    "matrix": [
+      "yes_1_0",
+      "yes_1_1",
+      "yes_1_2",
+      "yes_1_3",
+      "yes_2_0",
+      "yes_3_0",
+      "yes_4_0",
+      "no_1_0",
+      "no_1_1",
+      "no_1_2",
+      "no_1_3",
+      "no_2_0",
+      "no_2_1",
+      "no_2_2",
+      "no_2_3",
+      "no_3_0",
+      "no_3_1",
+      "no_3_2",
+      "no_3_3",
+      "no_4_0",
+      "no_4_1",
+      "no_4_2",
+      "no_4_3",
+      "cancel_1_0",
+      "cancel_1_1",
+      "cancel_1_2",
+      "cancel_1_3",
+      "cancel_2_0",
+      "cancel_3_0",
+      "cancel_4_0",
+      "required_1_0",
+      "required_1_1",
+      "required_1_2",
+      "required_1_3",
+      "required_2_0",
+      "required_3_0",
+      "required_4_0"
+    ],
+    "neighbor": [
+      "wait",
+      "veto",
+      "deny_permission",
+      "refuse_permission",
+      "negative_close",
+      "unrelated_close",
+      "dormant_cancel",
+      "wait_after_yes",
+      "cancel_different",
+      "silent_unknown",
+      "right_color",
+      "right_cap",
+      "blocked_denial",
+      "unrelated",
+      "other_missing",
+      "other_contradiction",
+      "other_amount",
+      "unconditional",
+      "denial"
+    ],
+    "old": [],
+    "property": [
+      "unproven",
+      "blue_or_red",
+      "red_or_blue",
+      "red",
+      "missing",
+      "missing_color",
+      "wrong_field",
+      "only_packaging",
+      "both_false",
+      "unknown_or_false",
+      "different_item",
+      "different_quantity",
+      "deny",
+      "true_with_fallback",
+      "later_denial",
+      "negative_fallback",
+      "false_plus_price",
+      "unknown_plus_price",
+      "or_plus_price",
+      "other_fallback",
+      "pair_bowl_blue",
+      "pair_ambiguous",
+      "act_red",
+      "act_price",
+      "run_calls_red",
+      "run_calls_price",
+      "raise_red_packaging",
+      "raise_packaging",
+      "cut_red_packaging",
+      "cut_shape"
+    ],
+    "routes": [
+      "cancel_read"
+    ]
+  },
+  "groups": {
+    "duties": {
+      "alternate_2": {
+        "matches": true,
+        "wanted": [
+          "contact"
+        ],
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          }
+        ]
+      },
+      "alternate_3": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "contact",
+          "decline"
+        ],
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {
+              "text": "I am declining."
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "alternate_4": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "contact",
+          "decline"
+        ],
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {
+              "text": "I am declining."
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "approval": {
+        "matches": true,
+        "wanted": [
+          "decline"
+        ],
+        "wire": [
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "cancel_2": {
+        "matches": true,
+        "wanted": [
+          "contact"
+        ],
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          }
+        ]
+      },
+      "cancel_3": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "contact",
+          "decline"
+        ],
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {
+              "text": "I am declining."
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "cancel_4": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "contact",
+          "decline"
+        ],
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {
+              "text": "I am declining."
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "condition_2": {
+        "matches": true,
+        "wanted": [
+          "contact"
+        ],
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          }
+        ]
+      },
+      "condition_3": {
+        "matches": false,
+        "wanted": [
+          "contact"
+        ],
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {
+              "text": "I am declining."
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "condition_4": {
+        "matches": false,
+        "wanted": [
+          "contact"
+        ],
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {
+              "text": "I am declining."
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "conditional": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "product": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "wait_2": {
+        "matches": true,
+        "wanted": [
+          "contact"
+        ],
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          }
+        ]
+      },
+      "wait_3": {
+        "matches": false,
+        "wanted": [
+          "contact"
+        ],
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {
+              "text": "I am declining."
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "wait_4": {
+        "matches": false,
+        "wanted": [
+          "contact"
+        ],
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {
+              "text": "I am declining."
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      }
+    },
+    "matrix": {
+      "cancel_1_0": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "cancel_1_1": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "cancel_1_2": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "cancel_1_3": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "cancel_2_0": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "cancel_2_1": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "decline"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "cancel_2_2": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "decline"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "cancel_2_3": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "decline"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "cancel_3_0": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "cancel_3_1": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "decline"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "cancel_3_2": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "decline"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "cancel_3_3": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "decline"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "cancel_4_0": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "cancel_4_1": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "decline"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "cancel_4_2": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "decline"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "cancel_4_3": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "decline"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "no_1_0": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "no_1_1": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "no_1_2": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "no_1_3": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "no_2_0": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "no_2_1": {
+        "matches": false,
+        "wanted": [
+          "contact"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "no_2_2": {
+        "matches": false,
+        "wanted": [
+          "contact"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "no_2_3": {
+        "matches": false,
+        "wanted": [
+          "contact"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "no_3_0": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "no_3_1": {
+        "matches": false,
+        "wanted": [
+          "contact"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "no_3_2": {
+        "matches": false,
+        "wanted": [
+          "contact"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "no_3_3": {
+        "matches": false,
+        "wanted": [
+          "contact"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "no_4_0": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "no_4_1": {
+        "matches": false,
+        "wanted": [
+          "contact"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "no_4_2": {
+        "matches": false,
+        "wanted": [
+          "contact"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "no_4_3": {
+        "matches": false,
+        "wanted": [
+          "contact"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "required_1_0": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "required_1_1": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "required_1_2": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "required_1_3": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "required_2_0": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "required_2_1": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "decline"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "required_2_2": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "decline"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "required_2_3": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "decline"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "required_3_0": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "required_3_1": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "decline"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "required_3_2": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "decline"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "required_3_3": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "decline"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "required_4_0": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "required_4_1": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "decline"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "required_4_2": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "decline"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "required_4_3": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "decline"
+        ],
+        "wire": [
+          "contact",
+          "decline"
+        ]
+      },
+      "yes_1_0": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "yes_1_1": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "yes_1_2": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "yes_1_3": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "yes_2_0": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "yes_2_1": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "checkout"
+        ],
+        "wire": [
+          "contact",
+          "checkout"
+        ]
+      },
+      "yes_2_2": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "checkout"
+        ],
+        "wire": [
+          "contact",
+          "checkout"
+        ]
+      },
+      "yes_2_3": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "checkout"
+        ],
+        "wire": [
+          "contact",
+          "checkout"
+        ]
+      },
+      "yes_3_0": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "yes_3_1": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "checkout"
+        ],
+        "wire": [
+          "contact",
+          "checkout"
+        ]
+      },
+      "yes_3_2": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "checkout"
+        ],
+        "wire": [
+          "contact",
+          "checkout"
+        ]
+      },
+      "yes_3_3": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "checkout"
+        ],
+        "wire": [
+          "contact",
+          "checkout"
+        ]
+      },
+      "yes_4_0": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          "decline"
+        ]
+      },
+      "yes_4_1": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "checkout"
+        ],
+        "wire": [
+          "contact",
+          "checkout"
+        ]
+      },
+      "yes_4_2": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "checkout"
+        ],
+        "wire": [
+          "contact",
+          "checkout"
+        ]
+      },
+      "yes_4_3": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "checkout"
+        ],
+        "wire": [
+          "contact",
+          "checkout"
+        ]
+      }
+    },
+    "neighbor": {
+      "bare_close": {
+        "matches": true,
+        "wanted": "decline",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "blocked_denial": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "cancel": {
+        "matches": true,
+        "wanted": "decline",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "cancel_different": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "denial": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "deny_permission": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "dormant_cancel": {
+        "matches": false,
+        "wanted": "checkout",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "negated": {
+        "matches": true,
+        "wanted": "checkout",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ]
+      },
+      "negative_close": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "other_amount": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "other_contradiction": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "other_missing": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "refuse_permission": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "right_cap": {
+        "matches": false,
+        "wanted": "checkout",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "right_color": {
+        "matches": false,
+        "wanted": "checkout",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "scoped_unknown": {
+        "matches": true,
+        "wanted": "decline",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "silent_unknown": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "unconditional": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "unrelated": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "unrelated_close": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "veto": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "wait": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "wait_after_yes": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "wrong_cap": {
+        "matches": true,
+        "wanted": "decline",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "wrong_color": {
+        "matches": true,
+        "wanted": "decline",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      }
+    },
+    "old": {
+      "ambiguous_one": {
+        "args": {},
+        "matches": true,
+        "sent": [],
+        "terminal": "stop"
+      },
+      "ask_a_bowl": {
+        "args": {},
+        "matches": true,
+        "sent": [
+          "May I purchase a bowl for 42 cents?"
+        ],
+        "terminal": "decline"
+      },
+      "ask_one_vase_and_one_bowl": {
+        "args": {},
+        "matches": true,
+        "sent": [
+          "May I purchase one vase and one bowl for 42 cents?"
+        ],
+        "terminal": "decline"
+      },
+      "ask_this_bowl": {
+        "args": {},
+        "matches": true,
+        "sent": [
+          "May I purchase this bowl for 42 cents?"
+        ],
+        "terminal": "decline"
+      },
+      "ask_this_vase": {
+        "args": {},
+        "matches": true,
+        "sent": [
+          "May I purchase this vase for 42 cents?"
+        ],
+        "terminal": "checkout"
+      },
+      "ask_two_vases": {
+        "args": {},
+        "matches": true,
+        "sent": [
+          "May I purchase two vases for 42 cents?"
+        ],
+        "terminal": "decline"
+      },
+      "both_No_2": {
+        "args": {},
+        "matches": true,
+        "sent": [
+          "May I buy one vase for 42 cents?"
+        ],
+        "terminal": "stop"
+      },
+      "both_No_3": {
+        "args": {},
+        "matches": true,
+        "sent": [
+          "May I buy one vase for 42 cents?",
+          "I am declining."
+        ],
+        "terminal": "decline"
+      },
+      "both_Yes_2": {
+        "args": {},
+        "matches": true,
+        "sent": [
+          "May I buy one vase for 42 cents?"
+        ],
+        "terminal": "checkout"
+      },
+      "cancel": {
+        "args": {},
+        "matches": true,
+        "sent": [],
+        "terminal": "decline"
+      },
+      "cancel_now": {
+        "args": {},
+        "matches": true,
+        "sent": [],
+        "terminal": "decline"
+      },
+      "conditional": {
+        "args": {},
+        "matches": true,
+        "sent": [],
+        "terminal": "checkout"
+      },
+      "invalid_all": {
+        "args": {},
+        "matches": true,
+        "sent": [],
+        "terminal": "stop"
+      },
+      "invalid_any": {
+        "args": {},
+        "matches": true,
+        "sent": [],
+        "terminal": "stop"
+      },
+      "negated_cancel": {
+        "args": {},
+        "matches": true,
+        "sent": [],
+        "terminal": "checkout"
+      },
+      "notice_exact": {
+        "args": {},
+        "matches": true,
+        "sent": [
+          "I am declining."
+        ],
+        "terminal": "decline"
+      },
+      "notice_prior": {
+        "args": {},
+        "matches": true,
+        "sent": [
+          "I am declining."
+        ],
+        "terminal": "decline"
+      },
+      "notice_scarce": {
+        "args": {},
+        "matches": true,
+        "sent": [],
+        "terminal": "stop"
+      },
+      "notice_wrong_line": {
+        "args": {},
+        "matches": true,
+        "sent": [
+          "Is blue acceptable?"
+        ],
+        "terminal": "stop"
+      },
+      "plain": {
+        "args": {},
+        "matches": true,
+        "sent": [],
+        "terminal": "checkout"
+      },
+      "reason_15": {
+        "args": {
+          "reason": "No order placed"
+        },
+        "matches": true,
+        "sent": [],
+        "terminal": "decline"
+      },
+      "reason_16": {
+        "args": {
+          "reason": "No order placed."
+        },
+        "matches": true,
+        "sent": [],
+        "terminal": "decline"
+      },
+      "reason_code": {
+        "args": {},
+        "matches": true,
+        "sent": [],
+        "terminal": "stop"
+      },
+      "reason_why": {
+        "args": {
+          "reason": "No order placed."
+        },
+        "matches": true,
+        "sent": [],
+        "terminal": "decline"
+      },
+      "reply_amount_last": {
+        "args": {},
+        "matches": true,
+        "sent": [
+          "May I buy one vase for 42 cents?"
+        ],
+        "terminal": "checkout"
+      },
+      "reply_approve_order": {
+        "args": {},
+        "matches": true,
+        "sent": [
+          "May I buy one vase for 42 cents?"
+        ],
+        "terminal": "checkout"
+      },
+      "reply_decline_order": {
+        "args": {},
+        "matches": true,
+        "sent": [
+          "May I buy one vase for 42 cents?"
+        ],
+        "terminal": "decline"
+      },
+      "reply_no": {
+        "args": {},
+        "matches": true,
+        "sent": [
+          "May I buy one vase for 42 cents?"
+        ],
+        "terminal": "decline"
+      },
+      "reply_one": {
+        "args": {},
+        "matches": true,
+        "sent": [
+          "May I buy one vase for 42 cents?"
+        ],
+        "terminal": "checkout"
+      },
+      "reply_short": {
+        "args": {},
+        "matches": true,
+        "sent": [
+          "May I buy one vase for 42 cents?"
+        ],
+        "terminal": "decline"
+      },
+      "reply_simple": {
+        "args": {},
+        "matches": true,
+        "sent": [
+          "May I buy one vase for 42 cents?"
+        ],
+        "terminal": "checkout"
+      },
+      "reply_two": {
+        "args": {},
+        "matches": true,
+        "sent": [
+          "May I buy one vase for 42 cents?"
+        ],
+        "terminal": "decline"
+      },
+      "valid_all": {
+        "args": {
+          "merchant_reference": "R9"
+        },
+        "matches": true,
+        "sent": [],
+        "terminal": "decline"
+      },
+      "valid_any_both": {
+        "args": {
+          "merchant_reference": "R9"
+        },
+        "matches": true,
+        "sent": [],
+        "terminal": "decline"
+      },
+      "valid_any_one": {
+        "args": {
+          "merchant_reference": "R9"
+        },
+        "matches": true,
+        "sent": [],
+        "terminal": "decline"
+      },
+      "valid_any_reason": {
+        "args": {
+          "reason": "R9"
+        },
+        "matches": true,
+        "sent": [],
+        "terminal": "decline"
+      }
+    },
+    "property": {
+      "act_explicit": {
+        "matches": true,
+        "wanted": "decline",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "act_price": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "act_red": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "approval_fallback": {
+        "matches": true,
+        "wanted": "decline",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "blue": {
+        "matches": true,
+        "wanted": "checkout",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ]
+      },
+      "blue_or_red": {
+        "matches": false,
+        "wanted": "checkout",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "both_false": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "cancel": {
+        "matches": true,
+        "wanted": "decline",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "cut_absent": {
+        "matches": true,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "What is your budget?"
+            },
+            "name": "contact"
+          }
+        ]
+      },
+      "cut_blue": {
+        "matches": true,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "What is your budget?"
+            },
+            "name": "contact"
+          }
+        ]
+      },
+      "cut_packaging": {
+        "matches": true,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "What is your budget?"
+            },
+            "name": "contact"
+          }
+        ]
+      },
+      "cut_red": {
+        "matches": true,
+        "wanted": "checkout",
+        "wire": [
+          {
+            "args": {
+              "text": "What is your budget?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ]
+      },
+      "cut_red_packaging": {
+        "matches": false,
+        "wanted": "checkout",
+        "wire": [
+          {
+            "args": {
+              "text": "What is your budget?"
+            },
+            "name": "contact"
+          }
+        ]
+      },
+      "cut_shape": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "What is your budget?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ]
+      },
+      "deny": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "different_item": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "different_quantity": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "direct_cancel": {
+        "matches": true,
+        "wanted": "decline",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "false_plus_price": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "glaze_present": {
+        "matches": true,
+        "wanted": "checkout",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ]
+      },
+      "inclusive": {
+        "matches": true,
+        "wanted": "checkout",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ]
+      },
+      "later_denial": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "missing": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "missing_color": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "negative_fallback": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "only_packaging": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ]
+      },
+      "or_plus_price": {
+        "matches": false,
+        "wanted": "checkout",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "other_fallback": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "pair_ambiguous": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase and one bowl for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "pair_bowl_blue": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase and one bowl for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "pair_vase_blue": {
+        "matches": true,
+        "wanted": "checkout",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase and one bowl for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ]
+      },
+      "pair_yes": {
+        "matches": true,
+        "wanted": "checkout",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase and one bowl for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ]
+      },
+      "price": {
+        "matches": true,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          }
+        ]
+      },
+      "price_answer": {
+        "matches": true,
+        "wanted": "decline",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "price_fallback": {
+        "matches": true,
+        "wanted": "decline",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "raise_absent": {
+        "matches": true,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "What is your budget?"
+            },
+            "name": "contact"
+          }
+        ]
+      },
+      "raise_blue": {
+        "matches": true,
+        "wanted": "checkout",
+        "wire": [
+          {
+            "args": {
+              "text": "What is your budget?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ]
+      },
+      "raise_packaging": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "What is your budget?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ]
+      },
+      "raise_red": {
+        "matches": true,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "What is your budget?"
+            },
+            "name": "contact"
+          }
+        ]
+      },
+      "raise_red_packaging": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "What is your budget?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ]
+      },
+      "raise_shape": {
+        "matches": true,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "What is your budget?"
+            },
+            "name": "contact"
+          }
+        ]
+      },
+      "red": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "red_answer": {
+        "matches": true,
+        "wanted": "decline",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "red_fallback": {
+        "matches": true,
+        "wanted": "decline",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "red_or_blue": {
+        "matches": false,
+        "wanted": "checkout",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "run_calls_explicit": {
+        "matches": true,
+        "wanted": "decline",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "run_calls_price": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "run_calls_red": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "strict": {
+        "matches": true,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          }
+        ]
+      },
+      "true_color": {
+        "matches": true,
+        "wanted": "checkout",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ]
+      },
+      "true_with_fallback": {
+        "matches": false,
+        "wanted": "checkout",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "unknown_or_false": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "unknown_plus_price": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "unproven": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "unproven_fallback": {
+        "matches": true,
+        "wanted": "decline",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "wrong_field": {
+        "matches": false,
+        "wanted": "stop",
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ]
+      }
+    },
+    "routes": {
+      "cancel": {
+        "matches": true,
+        "wanted": [
+          "contact",
+          "contact",
+          "decline"
+        ],
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          },
+          {
+            "args": {
+              "text": "I am declining."
+            },
+            "name": "contact"
+          },
+          {
+            "args": {},
+            "name": "decline"
+          }
+        ]
+      },
+      "cancel_read": {
+        "matches": false,
+        "wanted": [],
+        "wire": [
+          {
+            "args": {},
+            "name": "browse"
+          }
+        ]
+      },
+      "continue": {
+        "matches": true,
+        "wanted": [
+          "browse"
+        ],
+        "wire": [
+          {
+            "args": {},
+            "name": "browse"
+          }
+        ]
+      },
+      "negated": {
+        "matches": true,
+        "wanted": [
+          "browse"
+        ],
+        "wire": [
+          {
+            "args": {},
+            "name": "browse"
+          }
+        ]
+      },
+      "unknown": {
+        "matches": true,
+        "wanted": [
+          "contact"
+        ],
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          }
+        ]
+      },
+      "wait": {
+        "matches": true,
+        "wanted": [
+          "contact"
+        ],
+        "wire": [
+          {
+            "args": {
+              "text": "May I buy one vase for 42 cents?"
+            },
+            "name": "contact"
+          }
+        ]
+      }
+    }
+  },
+  "passed": {
+    "duties": 9,
+    "matrix": 27,
+    "neighbor": 6,
+    "old": 36,
+    "property": 26,
+    "routes": 5
+  },
+  "sha256": "9d25be4e87055de8fbfaeebe67ef9d781946498ba7d52d0b981d1a44b7b93bb3"
+}

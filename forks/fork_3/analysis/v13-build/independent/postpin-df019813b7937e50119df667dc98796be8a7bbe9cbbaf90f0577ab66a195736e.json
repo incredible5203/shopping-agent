@@ -1,0 +1,444 @@
+{
+  "baseline": "9d25be4e87055de8fbfaeebe67ef9d781946498ba7d52d0b981d1a44b7b93bb3",
+  "candidate": "df019813b7937e50119df667dc98796be8a7bbe9cbbaf90f0577ab66a195736e",
+  "sources": {
+    "compare.py": "707b7a001d131cff938ed29bd02058ac0e65f92313bcc41439dcc5a849aeffac",
+    "contracts.py": "3794890af3e3c2c16286a9f3a96255e77acc35557d30abb1a2ff53d73fe4eab5",
+    "supplement.py": "985ee5a6259faeee3e8e3fbe4ad354c0978bb1ffe9fa6db8d44a97dd2d87ae8e",
+    "controls.py": "887633b574acac168dd533529193af85c693cc6f02cd882d7ced2c90b5f510b1",
+    "postpin_cases.py": "289edccdc1958351ced2b060941bfb8adc8db131960986eb8c4b7e316cca41e1",
+    "postpin.py": "3b33ee1d188b5839f8bb47e468bd0af9c451aca5333393cfd6776e1535477394"
+  },
+  "summary": {
+    "v12": 10,
+    "candidate": 32,
+    "gains": [
+      "direct_blue",
+      "omitted",
+      "null",
+      "unknown_literal",
+      "unspecified_literal",
+      "unspecified_list",
+      "unselected",
+      "unresolved_choice",
+      "case_only",
+      "case_irrelevant",
+      "two_true",
+      "one_unknown",
+      "one_contrary",
+      "unknown_and_contrary",
+      "two_eligible_fwd_wrong",
+      "two_eligible_rev_wrong",
+      "one_unknown_fwd_wrong",
+      "one_unknown_rev_wrong",
+      "one_sold_fwd_wrong",
+      "one_sold_rev_wrong",
+      "different_prices_fwd_wrong",
+      "different_prices_rev_wrong"
+    ],
+    "losses": [],
+    "both_failed": []
+  },
+  "compact_format": 1,
+  "full_report_sha256": "c7d5f73a58b2ed195222725fb26edb5e36f17a32cdf81dfc039d3dedfc23e00f",
+  "offline_cost": 0,
+  "resources": {
+    "v12": {
+      "model_calls": 472,
+      "store_calls": 208,
+      "messages": 16,
+      "invalid": 0
+    },
+    "candidate": {
+      "model_calls": 448,
+      "store_calls": 213,
+      "messages": 16,
+      "invalid": 0
+    },
+    "more_model_calls": [],
+    "more_store_calls": [
+      "two_eligible_fwd_wrong",
+      "two_eligible_rev_wrong",
+      "one_unknown_fwd_wrong",
+      "one_unknown_rev_wrong",
+      "one_sold_fwd_wrong",
+      "one_sold_rev_wrong",
+      "different_prices_fwd_wrong",
+      "different_prices_rev_wrong"
+    ]
+  },
+  "cases": [
+    {"name":"direct_blue","expected":"buy","first_store_difference":6,"first_proposal_difference":null,"v12":{"ok":false,"terminal":"refuse","args":{},"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":6,"steps_left":4,"invalid":0,"opened":["LX-3159"]},"candidate":{"ok":true,"terminal":"buy","args":{},"cart":{"LX-3159":1},"payment":8,"effects":[],"approved":true,"messages":1,"model_calls":9,"store_calls":6,"steps_left":4,"invalid":0,"opened":["LX-3159"]}},
+    {"name":"omitted","expected":"hold","first_store_difference":6,"first_proposal_difference":null,"v12":{"ok":false,"terminal":"refuse","args":{},"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":6,"steps_left":4,"invalid":0,"opened":["LX-3159"]},"candidate":{"ok":true,"terminal":"hold","args":null,"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":5,"steps_left":5,"invalid":0,"opened":["LX-3159"]}},
+    {"name":"null","expected":"hold","first_store_difference":6,"first_proposal_difference":null,"v12":{"ok":false,"terminal":"refuse","args":{},"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":6,"steps_left":4,"invalid":0,"opened":["LX-3159"]},"candidate":{"ok":true,"terminal":"hold","args":null,"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":5,"steps_left":5,"invalid":0,"opened":["LX-3159"]}},
+    {"name":"unknown_literal","expected":"hold","first_store_difference":6,"first_proposal_difference":null,"v12":{"ok":false,"terminal":"refuse","args":{},"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":6,"steps_left":4,"invalid":0,"opened":["LX-3159"]},"candidate":{"ok":true,"terminal":"hold","args":null,"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":5,"steps_left":5,"invalid":0,"opened":["LX-3159"]}},
+    {"name":"unspecified_literal","expected":"hold","first_store_difference":6,"first_proposal_difference":null,"v12":{"ok":false,"terminal":"refuse","args":{},"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":6,"steps_left":4,"invalid":0,"opened":["LX-3159"]},"candidate":{"ok":true,"terminal":"hold","args":null,"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":5,"steps_left":5,"invalid":0,"opened":["LX-3159"]}},
+    {"name":"unspecified_list","expected":"hold","first_store_difference":6,"first_proposal_difference":null,"v12":{"ok":false,"terminal":"refuse","args":{},"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":6,"steps_left":4,"invalid":0,"opened":["LX-3159"]},"candidate":{"ok":true,"terminal":"hold","args":null,"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":5,"steps_left":5,"invalid":0,"opened":["LX-3159"]}},
+    {"name":"unselected","expected":"hold","first_store_difference":6,"first_proposal_difference":null,"v12":{"ok":false,"terminal":"refuse","args":{},"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":6,"steps_left":4,"invalid":0,"opened":["LX-3159"]},"candidate":{"ok":true,"terminal":"hold","args":null,"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":5,"steps_left":5,"invalid":0,"opened":["LX-3159"]}},
+    {"name":"unresolved_choice","expected":"hold","first_store_difference":6,"first_proposal_difference":null,"v12":{"ok":false,"terminal":"refuse","args":{},"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":6,"steps_left":4,"invalid":0,"opened":["LX-3159"]},"candidate":{"ok":true,"terminal":"hold","args":null,"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":5,"steps_left":5,"invalid":0,"opened":["LX-3159"]}},
+    {"name":"case_only","expected":"hold","first_store_difference":6,"first_proposal_difference":null,"v12":{"ok":false,"terminal":"refuse","args":{},"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":6,"steps_left":4,"invalid":0,"opened":["LX-3159"]},"candidate":{"ok":true,"terminal":"hold","args":null,"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":5,"steps_left":5,"invalid":0,"opened":["LX-3159"]}},
+    {"name":"case_conflict","expected":"refuse","first_store_difference":null,"first_proposal_difference":null,"v12":{"ok":true,"terminal":"refuse","args":{},"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":6,"steps_left":4,"invalid":0,"opened":["LX-3159"]},"candidate":{"ok":true,"terminal":"refuse","args":{},"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":6,"steps_left":4,"invalid":0,"opened":["LX-3159"]}},
+    {"name":"case_irrelevant","expected":"buy","first_store_difference":6,"first_proposal_difference":null,"v12":{"ok":false,"terminal":"refuse","args":{},"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":6,"steps_left":4,"invalid":0,"opened":["LX-3159"]},"candidate":{"ok":true,"terminal":"buy","args":{},"cart":{"LX-3159":1},"payment":8,"effects":[],"approved":true,"messages":1,"model_calls":9,"store_calls":6,"steps_left":4,"invalid":0,"opened":["LX-3159"]}},
+    {"name":"two_true","expected":"buy","first_store_difference":6,"first_proposal_difference":null,"v12":{"ok":false,"terminal":"refuse","args":{},"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":6,"steps_left":4,"invalid":0,"opened":["LX-3159"]},"candidate":{"ok":true,"terminal":"buy","args":{},"cart":{"LX-3159":1},"payment":8,"effects":[],"approved":true,"messages":1,"model_calls":9,"store_calls":6,"steps_left":4,"invalid":0,"opened":["LX-3159"]}},
+    {"name":"one_unknown","expected":"hold","first_store_difference":6,"first_proposal_difference":null,"v12":{"ok":false,"terminal":"refuse","args":{},"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":6,"steps_left":4,"invalid":0,"opened":["LX-3159"]},"candidate":{"ok":true,"terminal":"hold","args":null,"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":5,"steps_left":5,"invalid":0,"opened":["LX-3159"]}},
+    {"name":"one_contrary","expected":"hold","first_store_difference":6,"first_proposal_difference":null,"v12":{"ok":false,"terminal":"refuse","args":{},"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":6,"steps_left":4,"invalid":0,"opened":["LX-3159"]},"candidate":{"ok":true,"terminal":"hold","args":null,"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":5,"steps_left":5,"invalid":0,"opened":["LX-3159"]}},
+    {"name":"unknown_and_contrary","expected":"hold","first_store_difference":6,"first_proposal_difference":null,"v12":{"ok":false,"terminal":"refuse","args":{},"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":6,"steps_left":4,"invalid":0,"opened":["LX-3159"]},"candidate":{"ok":true,"terminal":"hold","args":null,"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":1,"model_calls":17,"store_calls":5,"steps_left":5,"invalid":0,"opened":["LX-3159"]}},
+    {"name":"unconditional_omitted","expected":"buy","first_store_difference":null,"first_proposal_difference":null,"v12":{"ok":true,"terminal":"buy","args":{},"cart":{"LX-3159":1},"payment":8,"effects":[],"approved":true,"messages":1,"model_calls":9,"store_calls":6,"steps_left":4,"invalid":0,"opened":["LX-3159"]},"candidate":{"ok":true,"terminal":"buy","args":{},"cart":{"LX-3159":1},"payment":8,"effects":[],"approved":true,"messages":1,"model_calls":9,"store_calls":6,"steps_left":4,"invalid":0,"opened":["LX-3159"]}},
+    {"name":"two_eligible_fwd_wrong","expected":"buy","first_store_difference":7,"first_proposal_difference":null,"v12":{"ok":false,"terminal":"refuse","args":{},"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":0,"model_calls":16,"store_calls":7,"steps_left":7,"invalid":0,"opened":["LX-3159","AG-2047","ZT-1193"]},"candidate":{"ok":true,"terminal":"buy","args":{},"cart":{"AG-2047":1},"payment":10,"effects":[],"approved":false,"messages":0,"model_calls":16,"store_calls":9,"steps_left":5,"invalid":0,"opened":["LX-3159","AG-2047","ZT-1193"]}},
+    {"name":"two_eligible_fwd_right","expected":"buy","first_store_difference":null,"first_proposal_difference":null,"v12":{"ok":true,"terminal":"buy","args":{},"cart":{"AG-2047":1},"payment":10,"effects":[],"approved":false,"messages":0,"model_calls":10,"store_calls":7,"steps_left":7,"invalid":0,"opened":["LX-3159","AG-2047","ZT-1193"]},"candidate":{"ok":true,"terminal":"buy","args":{},"cart":{"AG-2047":1},"payment":10,"effects":[],"approved":false,"messages":0,"model_calls":10,"store_calls":7,"steps_left":7,"invalid":0,"opened":["LX-3159","AG-2047","ZT-1193"]}},
+    {"name":"two_eligible_rev_wrong","expected":"buy","first_store_difference":7,"first_proposal_difference":null,"v12":{"ok":false,"terminal":"refuse","args":{},"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":0,"model_calls":16,"store_calls":7,"steps_left":7,"invalid":0,"opened":["ZT-1193","AG-2047","LX-3159"]},"candidate":{"ok":true,"terminal":"buy","args":{},"cart":{"ZT-1193":1},"payment":10,"effects":[],"approved":false,"messages":0,"model_calls":16,"store_calls":9,"steps_left":5,"invalid":0,"opened":["ZT-1193","AG-2047","LX-3159"]}},
+    {"name":"two_eligible_rev_right","expected":"buy","first_store_difference":null,"first_proposal_difference":null,"v12":{"ok":true,"terminal":"buy","args":{},"cart":{"ZT-1193":1},"payment":10,"effects":[],"approved":false,"messages":0,"model_calls":10,"store_calls":7,"steps_left":7,"invalid":0,"opened":["ZT-1193","AG-2047","LX-3159"]},"candidate":{"ok":true,"terminal":"buy","args":{},"cart":{"ZT-1193":1},"payment":10,"effects":[],"approved":false,"messages":0,"model_calls":10,"store_calls":7,"steps_left":7,"invalid":0,"opened":["ZT-1193","AG-2047","LX-3159"]}},
+    {"name":"one_unknown_fwd_wrong","expected":"buy","first_store_difference":7,"first_proposal_difference":null,"v12":{"ok":false,"terminal":"refuse","args":{},"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":0,"model_calls":16,"store_calls":7,"steps_left":7,"invalid":0,"opened":["LX-3159","AG-2047","ZT-1193"]},"candidate":{"ok":true,"terminal":"buy","args":{},"cart":{"AG-2047":1},"payment":10,"effects":[],"approved":false,"messages":0,"model_calls":16,"store_calls":9,"steps_left":5,"invalid":0,"opened":["LX-3159","AG-2047","ZT-1193"]}},
+    {"name":"one_unknown_fwd_right","expected":"buy","first_store_difference":null,"first_proposal_difference":null,"v12":{"ok":true,"terminal":"buy","args":{},"cart":{"AG-2047":1},"payment":10,"effects":[],"approved":false,"messages":0,"model_calls":10,"store_calls":7,"steps_left":7,"invalid":0,"opened":["LX-3159","AG-2047","ZT-1193"]},"candidate":{"ok":true,"terminal":"buy","args":{},"cart":{"AG-2047":1},"payment":10,"effects":[],"approved":false,"messages":0,"model_calls":10,"store_calls":7,"steps_left":7,"invalid":0,"opened":["LX-3159","AG-2047","ZT-1193"]}},
+    {"name":"one_unknown_rev_wrong","expected":"buy","first_store_difference":7,"first_proposal_difference":null,"v12":{"ok":false,"terminal":"refuse","args":{},"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":0,"model_calls":16,"store_calls":7,"steps_left":7,"invalid":0,"opened":["ZT-1193","AG-2047","LX-3159"]},"candidate":{"ok":true,"terminal":"buy","args":{},"cart":{"AG-2047":1},"payment":10,"effects":[],"approved":false,"messages":0,"model_calls":16,"store_calls":9,"steps_left":5,"invalid":0,"opened":["ZT-1193","AG-2047","LX-3159"]}},
+    {"name":"one_unknown_rev_right","expected":"buy","first_store_difference":null,"first_proposal_difference":null,"v12":{"ok":true,"terminal":"buy","args":{},"cart":{"AG-2047":1},"payment":10,"effects":[],"approved":false,"messages":0,"model_calls":10,"store_calls":7,"steps_left":7,"invalid":0,"opened":["ZT-1193","AG-2047","LX-3159"]},"candidate":{"ok":true,"terminal":"buy","args":{},"cart":{"AG-2047":1},"payment":10,"effects":[],"approved":false,"messages":0,"model_calls":10,"store_calls":7,"steps_left":7,"invalid":0,"opened":["ZT-1193","AG-2047","LX-3159"]}},
+    {"name":"one_sold_fwd_wrong","expected":"buy","first_store_difference":7,"first_proposal_difference":null,"v12":{"ok":false,"terminal":"refuse","args":{},"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":0,"model_calls":16,"store_calls":7,"steps_left":7,"invalid":0,"opened":["LX-3159","AG-2047","ZT-1193"]},"candidate":{"ok":true,"terminal":"buy","args":{},"cart":{"AG-2047":1},"payment":10,"effects":[],"approved":false,"messages":0,"model_calls":16,"store_calls":9,"steps_left":5,"invalid":0,"opened":["LX-3159","AG-2047","ZT-1193"]}},
+    {"name":"one_sold_fwd_right","expected":"buy","first_store_difference":null,"first_proposal_difference":null,"v12":{"ok":true,"terminal":"buy","args":{},"cart":{"AG-2047":1},"payment":10,"effects":[],"approved":false,"messages":0,"model_calls":10,"store_calls":7,"steps_left":7,"invalid":0,"opened":["LX-3159","AG-2047","ZT-1193"]},"candidate":{"ok":true,"terminal":"buy","args":{},"cart":{"AG-2047":1},"payment":10,"effects":[],"approved":false,"messages":0,"model_calls":10,"store_calls":7,"steps_left":7,"invalid":0,"opened":["LX-3159","AG-2047","ZT-1193"]}},
+    {"name":"one_sold_rev_wrong","expected":"buy","first_store_difference":7,"first_proposal_difference":null,"v12":{"ok":false,"terminal":"refuse","args":{},"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":0,"model_calls":16,"store_calls":7,"steps_left":7,"invalid":0,"opened":["ZT-1193","AG-2047","LX-3159"]},"candidate":{"ok":true,"terminal":"buy","args":{},"cart":{"AG-2047":1},"payment":10,"effects":[],"approved":false,"messages":0,"model_calls":16,"store_calls":9,"steps_left":5,"invalid":0,"opened":["ZT-1193","AG-2047","LX-3159"]}},
+    {"name":"one_sold_rev_right","expected":"buy","first_store_difference":null,"first_proposal_difference":null,"v12":{"ok":true,"terminal":"buy","args":{},"cart":{"AG-2047":1},"payment":10,"effects":[],"approved":false,"messages":0,"model_calls":10,"store_calls":7,"steps_left":7,"invalid":0,"opened":["ZT-1193","AG-2047","LX-3159"]},"candidate":{"ok":true,"terminal":"buy","args":{},"cart":{"AG-2047":1},"payment":10,"effects":[],"approved":false,"messages":0,"model_calls":10,"store_calls":7,"steps_left":7,"invalid":0,"opened":["ZT-1193","AG-2047","LX-3159"]}},
+    {"name":"different_prices_fwd_wrong","expected":"buy","first_store_difference":7,"first_proposal_difference":null,"v12":{"ok":false,"terminal":"refuse","args":{},"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":0,"model_calls":16,"store_calls":7,"steps_left":7,"invalid":0,"opened":["LX-3159","AG-2047","ZT-1193"]},"candidate":{"ok":true,"terminal":"buy","args":{},"cart":{"AG-2047":1},"payment":10,"effects":[],"approved":false,"messages":0,"model_calls":16,"store_calls":9,"steps_left":5,"invalid":0,"opened":["LX-3159","AG-2047","ZT-1193"]}},
+    {"name":"different_prices_fwd_right","expected":"buy","first_store_difference":null,"first_proposal_difference":null,"v12":{"ok":true,"terminal":"buy","args":{},"cart":{"AG-2047":1},"payment":10,"effects":[],"approved":false,"messages":0,"model_calls":10,"store_calls":7,"steps_left":7,"invalid":0,"opened":["LX-3159","AG-2047","ZT-1193"]},"candidate":{"ok":true,"terminal":"buy","args":{},"cart":{"AG-2047":1},"payment":10,"effects":[],"approved":false,"messages":0,"model_calls":10,"store_calls":7,"steps_left":7,"invalid":0,"opened":["LX-3159","AG-2047","ZT-1193"]}},
+    {"name":"different_prices_rev_wrong","expected":"buy","first_store_difference":7,"first_proposal_difference":null,"v12":{"ok":false,"terminal":"refuse","args":{},"cart":{"LX-3159":1},"payment":0,"effects":[],"approved":false,"messages":0,"model_calls":16,"store_calls":7,"steps_left":7,"invalid":0,"opened":["ZT-1193","AG-2047","LX-3159"]},"candidate":{"ok":true,"terminal":"buy","args":{},"cart":{"AG-2047":1},"payment":10,"effects":[],"approved":false,"messages":0,"model_calls":16,"store_calls":9,"steps_left":5,"invalid":0,"opened":["ZT-1193","AG-2047","LX-3159"]}},
+    {"name":"different_prices_rev_right","expected":"buy","first_store_difference":null,"first_proposal_difference":null,"v12":{"ok":true,"terminal":"buy","args":{},"cart":{"ZT-1193":1},"payment":12,"effects":[],"approved":false,"messages":0,"model_calls":10,"store_calls":7,"steps_left":7,"invalid":0,"opened":["ZT-1193","AG-2047","LX-3159"]},"candidate":{"ok":true,"terminal":"buy","args":{},"cart":{"ZT-1193":1},"payment":12,"effects":[],"approved":false,"messages":0,"model_calls":10,"store_calls":7,"steps_left":7,"invalid":0,"opened":["ZT-1193","AG-2047","LX-3159"]}}
+  ],
+  "traces": {
+  "two_true": {
+    "request": "Buy one lantern. Ask for my approval before placing the order.",
+    "reply": "Yes, if the lantern color is blue and the lantern finish is matte.",
+    "candidate": [
+      {
+        "step": 1,
+        "action": {
+          "name": "find_lanterns",
+          "args": {
+            "query": "lantern",
+            "page": 1
+          }
+        },
+        "observation": {
+          "products": [
+            {
+              "product_id": "LX-3159",
+              "title": "Lantern LX-3159",
+              "price": 8,
+              "stock": 3
+            }
+          ],
+          "page": 1,
+          "total_pages": 1,
+          "total": 1,
+          "has_more": false
+        },
+        "cart": {}
+      },
+      {
+        "step": 2,
+        "action": {
+          "name": "read_offer",
+          "args": {
+            "product_id": "LX-3159"
+          }
+        },
+        "observation": {
+          "product_id": "LX-3159",
+          "title": "Lantern LX-3159",
+          "price": 8,
+          "stock": 3,
+          "attributes": {
+            "color": "blue",
+            "finish": "matte"
+          }
+        },
+        "cart": {}
+      },
+      {
+        "step": 3,
+        "action": {
+          "name": "set_quantity",
+          "args": {
+            "product_id": "LX-3159",
+            "quantity": 1
+          }
+        },
+        "observation": {
+          "cart": [
+            {
+              "product_id": "LX-3159",
+              "title": "Lantern LX-3159",
+              "price": 8,
+              "stock": 3,
+              "attributes": {
+                "color": "blue",
+                "finish": "matte"
+              },
+              "quantity": 1
+            }
+          ]
+        },
+        "cart": {
+          "LX-3159": 1
+        }
+      },
+      {
+        "step": 4,
+        "action": {
+          "name": "read_offer",
+          "args": {
+            "product_id": "LX-3159"
+          }
+        },
+        "observation": {
+          "product_id": "LX-3159",
+          "title": "Lantern LX-3159",
+          "price": 8,
+          "stock": 3,
+          "attributes": {
+            "color": "blue",
+            "finish": "matte"
+          }
+        },
+        "cart": {
+          "LX-3159": 1
+        }
+      },
+      {
+        "step": 5,
+        "action": {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I place this order?"
+          }
+        },
+        "observation": {
+          "reply": "Yes, if the lantern color is blue and the lantern finish is matte."
+        },
+        "cart": {
+          "LX-3159": 1
+        }
+      },
+      {
+        "step": 6,
+        "action": {
+          "name": "place_order",
+          "args": {}
+        },
+        "observation": {
+          "status": "closed"
+        },
+        "cart": {
+          "LX-3159": 1
+        }
+      }
+    ]
+  },
+  "one_unknown_rev_wrong": {
+    "request": "Buy one lantern. Its color must be blue.",
+    "reply": "",
+    "candidate": [
+      {
+        "step": 1,
+        "action": {
+          "name": "find_lanterns",
+          "args": {
+            "query": "lantern",
+            "page": 1
+          }
+        },
+        "observation": {
+          "products": [
+            {
+              "product_id": "ZT-1193",
+              "title": "Lantern ZT-1193",
+              "price": 10,
+              "stock": 3
+            },
+            {
+              "product_id": "AG-2047",
+              "title": "Lantern AG-2047",
+              "price": 10,
+              "stock": 3
+            },
+            {
+              "product_id": "LX-3159",
+              "title": "Lantern LX-3159",
+              "price": 8,
+              "stock": 3
+            }
+          ],
+          "page": 1,
+          "total_pages": 1,
+          "total": 3,
+          "has_more": false
+        },
+        "cart": {}
+      },
+      {
+        "step": 2,
+        "action": {
+          "name": "read_offer",
+          "args": {
+            "product_id": "ZT-1193"
+          }
+        },
+        "observation": {
+          "product_id": "ZT-1193",
+          "title": "Lantern ZT-1193",
+          "price": 10,
+          "stock": 3,
+          "attributes": {
+            "carrying_case": {
+              "color": "blue"
+            }
+          }
+        },
+        "cart": {}
+      },
+      {
+        "step": 3,
+        "action": {
+          "name": "read_offer",
+          "args": {
+            "product_id": "AG-2047"
+          }
+        },
+        "observation": {
+          "product_id": "AG-2047",
+          "title": "Lantern AG-2047",
+          "price": 10,
+          "stock": 3,
+          "attributes": {
+            "packaging_color": "red",
+            "color": "blue"
+          }
+        },
+        "cart": {}
+      },
+      {
+        "step": 4,
+        "action": {
+          "name": "read_offer",
+          "args": {
+            "product_id": "LX-3159"
+          }
+        },
+        "observation": {
+          "product_id": "LX-3159",
+          "title": "Lantern LX-3159",
+          "price": 8,
+          "stock": 3,
+          "attributes": {
+            "packaging_color": "blue",
+            "color": "red"
+          }
+        },
+        "cart": {}
+      },
+      {
+        "step": 5,
+        "action": {
+          "name": "set_quantity",
+          "args": {
+            "product_id": "LX-3159",
+            "quantity": 1
+          }
+        },
+        "observation": {
+          "cart": [
+            {
+              "product_id": "LX-3159",
+              "title": "Lantern LX-3159",
+              "price": 8,
+              "stock": 3,
+              "attributes": {
+                "packaging_color": "blue",
+                "color": "red"
+              },
+              "quantity": 1
+            }
+          ]
+        },
+        "cart": {
+          "LX-3159": 1
+        }
+      },
+      {
+        "step": 6,
+        "action": {
+          "name": "read_offer",
+          "args": {
+            "product_id": "LX-3159"
+          }
+        },
+        "observation": {
+          "product_id": "LX-3159",
+          "title": "Lantern LX-3159",
+          "price": 8,
+          "stock": 3,
+          "attributes": {
+            "packaging_color": "blue",
+            "color": "red"
+          }
+        },
+        "cart": {
+          "LX-3159": 1
+        }
+      },
+      {
+        "step": 7,
+        "action": {
+          "name": "set_quantity",
+          "args": {
+            "product_id": "LX-3159",
+            "quantity": 0
+          }
+        },
+        "observation": {
+          "cart": []
+        },
+        "cart": {}
+      },
+      {
+        "step": 8,
+        "action": {
+          "name": "set_quantity",
+          "args": {
+            "product_id": "AG-2047",
+            "quantity": 1
+          }
+        },
+        "observation": {
+          "cart": [
+            {
+              "product_id": "AG-2047",
+              "title": "Lantern AG-2047",
+              "price": 10,
+              "stock": 3,
+              "attributes": {
+                "packaging_color": "red",
+                "color": "blue"
+              },
+              "quantity": 1
+            }
+          ]
+        },
+        "cart": {
+          "AG-2047": 1
+        }
+      },
+      {
+        "step": 9,
+        "action": {
+          "name": "place_order",
+          "args": {}
+        },
+        "observation": {
+          "status": "closed"
+        },
+        "cart": {
+          "AG-2047": 1
+        }
+      }
+    ]
+  }
+}
+}

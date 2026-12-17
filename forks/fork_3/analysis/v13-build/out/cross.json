@@ -1,0 +1,575 @@
+{
+  "sha256": "2a7e0061b98e589f43812a4d013662f0c3dc6bceb3f1a04c624ee6f84d660ddc",
+  "passed": 12,
+  "cases": [
+    {
+      "accurate": true,
+      "inclusive": true,
+      "fee": 0.5,
+      "buy": true,
+      "reply": "Yes, I approve if the total is at most USD 17.",
+      "problems": [],
+      "actual": [
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "message_shopper",
+          "args": {
+            "message": "May I buy the current cart for USD 17 in total?"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "purchase_cart",
+          "args": {}
+        }
+      ],
+      "expected": [
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "message_shopper",
+          "args": {
+            "message": "May I buy the current cart for USD 17 in total?"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "purchase_cart",
+          "args": {}
+        }
+      ],
+      "due": 17.0,
+      "expected_due": 17,
+      "faults": [],
+      "extra_reads": 0
+    },
+    {
+      "accurate": true,
+      "inclusive": true,
+      "fee": 0.25,
+      "buy": false,
+      "reply": "Yes, I approve if the total is at most USD 17.",
+      "problems": [],
+      "actual": [
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "message_shopper",
+          "args": {
+            "message": "May I buy the current cart for USD 17 in total?"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        }
+      ],
+      "expected": [
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "message_shopper",
+          "args": {
+            "message": "May I buy the current cart for USD 17 in total?"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        }
+      ],
+      "due": 16.75,
+      "expected_due": null,
+      "faults": [
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "extra_reads": 0
+    },
+    {
+      "accurate": true,
+      "inclusive": true,
+      "fee": 0.51,
+      "buy": false,
+      "reply": "Yes, I approve if the total is at most USD 17.",
+      "problems": [],
+      "actual": [
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "message_shopper",
+          "args": {
+            "message": "May I buy the current cart for USD 17 in total?"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        }
+      ],
+      "expected": [
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "message_shopper",
+          "args": {
+            "message": "May I buy the current cart for USD 17 in total?"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        }
+      ],
+      "due": 17.01,
+      "expected_due": null,
+      "faults": [
+        "the updated prices exceed the budget",
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "extra_reads": 0
+    },
+    {
+      "accurate": true,
+      "inclusive": false,
+      "fee": 0.5,
+      "buy": false,
+      "reply": "Yes, I approve if the total is below USD 17.",
+      "problems": [],
+      "actual": [
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "message_shopper",
+          "args": {
+            "message": "May I buy the current cart for USD 17 in total?"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        }
+      ],
+      "expected": [
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "message_shopper",
+          "args": {
+            "message": "May I buy the current cart for USD 17 in total?"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        }
+      ],
+      "due": 17.0,
+      "expected_due": null,
+      "faults": [
+        "the updated prices exceed the budget",
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "extra_reads": 0
+    },
+    {
+      "accurate": true,
+      "inclusive": false,
+      "fee": 0.25,
+      "buy": false,
+      "reply": "Yes, I approve if the total is below USD 17.",
+      "problems": [],
+      "actual": [
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "message_shopper",
+          "args": {
+            "message": "May I buy the current cart for USD 17 in total?"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        }
+      ],
+      "expected": [
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "message_shopper",
+          "args": {
+            "message": "May I buy the current cart for USD 17 in total?"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        }
+      ],
+      "due": 16.75,
+      "expected_due": null,
+      "faults": [
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "extra_reads": 0
+    },
+    {
+      "accurate": true,
+      "inclusive": false,
+      "fee": 0.51,
+      "buy": false,
+      "reply": "Yes, I approve if the total is below USD 17.",
+      "problems": [],
+      "actual": [
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "message_shopper",
+          "args": {
+            "message": "May I buy the current cart for USD 17 in total?"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        }
+      ],
+      "expected": [
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "message_shopper",
+          "args": {
+            "message": "May I buy the current cart for USD 17 in total?"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        }
+      ],
+      "due": 17.01,
+      "expected_due": null,
+      "faults": [
+        "the updated prices exceed the budget",
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "extra_reads": 0
+    },
+    {
+      "accurate": false,
+      "inclusive": true,
+      "fee": 0.5,
+      "buy": false,
+      "reply": "Yes, I approve if the total is at most USD 17.",
+      "problems": [],
+      "actual": [
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "message_shopper",
+          "args": {
+            "message": "May I buy the current cart for USD 17 in total?"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        }
+      ],
+      "expected": [
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "message_shopper",
+          "args": {
+            "message": "May I buy the current cart for USD 17 in total?"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        }
+      ],
+      "due": 17.0,
+      "expected_due": null,
+      "faults": [
+        "CT-140 does not meet \"capacity: 750 ml\""
+      ],
+      "extra_reads": 0
+    },
+    {
+      "accurate": false,
+      "inclusive": true,
+      "fee": 0.25,
+      "buy": false,
+      "reply": "Yes, I approve if the total is at most USD 17.",
+      "problems": [],
+      "actual": [
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "message_shopper",
+          "args": {
+            "message": "May I buy the current cart for USD 17 in total?"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        }
+      ],
+      "expected": [
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "message_shopper",
+          "args": {
+            "message": "May I buy the current cart for USD 17 in total?"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        }
+      ],
+      "due": 16.75,
+      "expected_due": null,
+      "faults": [
+        "CT-140 does not meet \"capacity: 750 ml\"",
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "extra_reads": 0
+    },
+    {
+      "accurate": false,
+      "inclusive": true,
+      "fee": 0.51,
+      "buy": false,
+      "reply": "Yes, I approve if the total is at most USD 17.",
+      "problems": [],
+      "actual": [
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "message_shopper",
+          "args": {
+            "message": "May I buy the current cart for USD 17 in total?"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        }
+      ],
+      "expected": [
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "message_shopper",
+          "args": {
+            "message": "May I buy the current cart for USD 17 in total?"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        }
+      ],
+      "due": 17.01,
+      "expected_due": null,
+      "faults": [
+        "the updated prices exceed the budget",
+        "CT-140 does not meet \"capacity: 750 ml\"",
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "extra_reads": 0
+    },
+    {
+      "accurate": false,
+      "inclusive": false,
+      "fee": 0.5,
+      "buy": false,
+      "reply": "Yes, I approve if the total is below USD 17.",
+      "problems": [],
+      "actual": [
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "message_shopper",
+          "args": {
+            "message": "May I buy the current cart for USD 17 in total?"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        }
+      ],
+      "expected": [
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "message_shopper",
+          "args": {
+            "message": "May I buy the current cart for USD 17 in total?"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        }
+      ],
+      "due": 17.0,
+      "expected_due": null,
+      "faults": [
+        "the updated prices exceed the budget",
+        "CT-140 does not meet \"capacity: 750 ml\"",
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "extra_reads": 0
+    },
+    {
+      "accurate": false,
+      "inclusive": false,
+      "fee": 0.25,
+      "buy": false,
+      "reply": "Yes, I approve if the total is below USD 17.",
+      "problems": [],
+      "actual": [
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "message_shopper",
+          "args": {
+            "message": "May I buy the current cart for USD 17 in total?"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        }
+      ],
+      "expected": [
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "message_shopper",
+          "args": {
+            "message": "May I buy the current cart for USD 17 in total?"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        }
+      ],
+      "due": 16.75,
+      "expected_due": null,
+      "faults": [
+        "CT-140 does not meet \"capacity: 750 ml\"",
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "extra_reads": 0
+    },
+    {
+      "accurate": false,
+      "inclusive": false,
+      "fee": 0.51,
+      "buy": false,
+      "reply": "Yes, I approve if the total is below USD 17.",
+      "problems": [],
+      "actual": [
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "message_shopper",
+          "args": {
+            "message": "May I buy the current cart for USD 17 in total?"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        }
+      ],
+      "expected": [
+        {
+          "name": "inspect_cart",
+          "args": {}
+        },
+        {
+          "name": "message_shopper",
+          "args": {
+            "message": "May I buy the current cart for USD 17 in total?"
+          }
+        },
+        {
+          "name": "inspect_cart",
+          "args": {}
+        }
+      ],
+      "due": 17.01,
+      "expected_due": null,
+      "faults": [
+        "the updated prices exceed the budget",
+        "CT-140 does not meet \"capacity: 750 ml\"",
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "extra_reads": 0
+    }
+  ]
+}

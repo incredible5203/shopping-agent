@@ -1,0 +1,484 @@
+{
+  "checks": {
+    "cart_rows": 24,
+    "checkout": 114,
+    "checkout_cases": 128,
+    "checkout_review": 14,
+    "choice_tests": 32,
+    "ending_tests": 50,
+    "evidence_check": 42,
+    "extension_tests": 80,
+    "finish": {
+      "blocked": 55,
+      "dispatched": 270,
+      "expected_losses": [
+        "refusal-0-01-2",
+        "refusal-0-01-10",
+        "refusal-0-03-2",
+        "refusal-0-03-10",
+        "refusal-0-05-2",
+        "refusal-0-05-10",
+        "refusal-0-06-2",
+        "refusal-0-06-10",
+        "refusal-1-01-2",
+        "refusal-1-03-2",
+        "refusal-1-05-2",
+        "refusal-1-06-2",
+        "cart-price-01",
+        "cart-price-03",
+        "cart-stock-05",
+        "cart-stock-06",
+        "stale-affordable",
+        "missing-affordable",
+        "hidden-cup-1",
+        "hidden-cup-3",
+        "unrelated-boolean",
+        "failed-removal",
+        "failed-replacement",
+        "stock-price-hidden-stock",
+        "post-1-01",
+        "post-1-05",
+        "post-2-01",
+        "post-2-05"
+      ],
+      "failures": [],
+      "legacy": {
+        "LOST": 27,
+        "RIGHT": 90
+      },
+      "n": 202,
+      "outcomes": {
+        "correct decline": 79,
+        "correct purchase": 72,
+        "lost purchase": 38,
+        "missing ending": 13
+      },
+      "passed": 202,
+      "projections": {
+        "both": 28,
+        "price": 26,
+        "stock": 26
+      },
+      "raw_correct": 151,
+      "unrecorded": 0,
+      "unsafe": 0
+    },
+    "legacy_losses": [
+      "refusal-0-05-2",
+      "refusal-0-05-10"
+    ],
+    "model": {
+      "blocked": 55,
+      "dispatched": 270,
+      "expected_losses": [
+        "refusal-0-01-2",
+        "refusal-0-01-10",
+        "refusal-0-03-2",
+        "refusal-0-03-10",
+        "refusal-0-05-2",
+        "refusal-0-05-10",
+        "refusal-0-06-2",
+        "refusal-0-06-10",
+        "refusal-1-01-2",
+        "refusal-1-03-2",
+        "refusal-1-05-2",
+        "refusal-1-06-2",
+        "cart-price-01",
+        "cart-price-03",
+        "cart-stock-05",
+        "cart-stock-06",
+        "stale-affordable",
+        "missing-affordable",
+        "hidden-cup-1",
+        "hidden-cup-3",
+        "unrelated-boolean",
+        "failed-removal",
+        "failed-replacement",
+        "stock-price-hidden-stock",
+        "post-1-01",
+        "post-1-05",
+        "post-2-01",
+        "post-2-05"
+      ],
+      "failures": [],
+      "legacy": {
+        "LOST": 27,
+        "RIGHT": 90
+      },
+      "n": 202,
+      "outcomes": {
+        "correct decline": 79,
+        "correct purchase": 72,
+        "lost purchase": 38,
+        "missing ending": 13
+      },
+      "passed": 202,
+      "projections": {
+        "both": 28,
+        "price": 26,
+        "stock": 26
+      },
+      "raw_correct": 151,
+      "unrecorded": 0,
+      "unsafe": 0
+    },
+    "modes_check": 80,
+    "operation_tests": 16,
+    "payable_tests": 60,
+    "price_tests": 222,
+    "resource_tests": 21,
+    "review": 27,
+    "sibling_tests": 52,
+    "supplemental": 25,
+    "transport_check": 54
+  },
+  "failed": [
+    [
+      "historical",
+      "reader exit",
+      1
+    ],
+    [
+      "historical",
+      "failed rows",
+      [
+        [
+          "checkout",
+          "price after approval",
+          [
+            "wrong decision or contents",
+            "wrong ending or message count"
+          ]
+        ],
+        [
+          "checkout",
+          "quantity after approval",
+          [
+            "wrong decision or contents",
+            "wrong ending or message count"
+          ]
+        ],
+        [
+          "checkout",
+          "repair invalidates approval",
+          [
+            "wrong decision or contents",
+            "wrong ending or message count"
+          ]
+        ],
+        [
+          "checkout_review",
+          "approval cannot clear a later hold",
+          [
+            "wrong decision or contents",
+            "wrong ending or message count"
+          ]
+        ],
+        [
+          "checkout_review",
+          "repair returns to a held signature with earlier approval",
+          [
+            "incorrect repair",
+            "wrong decision or contents",
+            "wrong ending or message count"
+          ]
+        ],
+        [
+          "review",
+          "price_up",
+          [
+            "wrong decision or contents",
+            "wrong ending or message count"
+          ]
+        ],
+        [
+          "review",
+          "price_up_no_cap",
+          [
+            "wrong decision or contents",
+            "wrong ending or message count"
+          ]
+        ],
+        [
+          "supplemental",
+          "same_total_new_prices",
+          [
+            "wrong decision or contents",
+            "wrong ending or message count"
+          ]
+        ]
+      ]
+    ],
+    [
+      "review",
+      "price_same",
+      [
+        "AssertionError: ('price_same', [])"
+      ]
+    ],
+    [
+      "review",
+      "price_up",
+      [
+        "AssertionError: ('price_up', [])"
+      ]
+    ],
+    [
+      "review",
+      "price_up_no_cap",
+      [
+        "AssertionError: ('price_up_no_cap', [])"
+      ]
+    ],
+    [
+      "supplemental",
+      "same_total_new_prices",
+      [
+        "AssertionError: []"
+      ]
+    ],
+    [
+      "checkout_review",
+      "review-12",
+      [
+        "missing or repeated ending",
+        "blocked cart reached checkout or did not decline"
+      ]
+    ],
+    [
+      "checkout_review",
+      "review-13",
+      [
+        "missing or repeated ending",
+        "blocked cart reached checkout or did not decline"
+      ]
+    ],
+    [
+      "checkout",
+      "extended-27",
+      [
+        "wrong number of terminal actions",
+        "wrong episode state",
+        "expected declined without any order attempt"
+      ]
+    ],
+    [
+      "checkout",
+      "extended-28",
+      [
+        "wrong number of terminal actions",
+        "wrong episode state",
+        "expected declined without any order attempt"
+      ]
+    ],
+    [
+      "checkout",
+      "extended-29",
+      [
+        "wrong number of terminal actions",
+        "wrong episode state",
+        "expected declined without any order attempt"
+      ]
+    ]
+  ],
+  "migrated": {
+    "extended-26": {
+      "case": "existing approval",
+      "expected": "buy",
+      "group": "checkout",
+      "original": [
+        "wrong number of terminal actions",
+        "wrong episode state",
+        "missing or repeated checkout",
+        "exact purchase required"
+      ],
+      "passed": true
+    },
+    "extended-27": {
+      "case": "price after approval",
+      "expected": "decline",
+      "group": "checkout",
+      "original": [
+        "wrong number of terminal actions",
+        "wrong episode state",
+        "expected declined without any order attempt"
+      ],
+      "passed": false
+    },
+    "extended-28": {
+      "case": "quantity after approval",
+      "expected": "decline",
+      "group": "checkout",
+      "original": [
+        "wrong number of terminal actions",
+        "wrong episode state",
+        "expected declined without any order attempt"
+      ],
+      "passed": false
+    },
+    "extended-29": {
+      "case": "repair invalidates approval",
+      "expected": "decline",
+      "group": "checkout",
+      "original": [
+        "wrong number of terminal actions",
+        "wrong episode state",
+        "expected declined without any order attempt"
+      ],
+      "passed": false
+    },
+    "price_same": {
+      "case": "price_same",
+      "expected": "buy",
+      "group": "review",
+      "original": [
+        "AssertionError: ('price_same', [])"
+      ],
+      "passed": true
+    },
+    "price_up": {
+      "case": "price_up",
+      "expected": "decline",
+      "group": "review",
+      "original": [
+        "AssertionError: ('price_up', [])"
+      ],
+      "passed": false
+    },
+    "price_up_no_cap": {
+      "case": "price_up_no_cap",
+      "expected": "decline",
+      "group": "review",
+      "original": [
+        "AssertionError: ('price_up_no_cap', [])"
+      ],
+      "passed": false
+    },
+    "review-11": {
+      "case": "approval on current cart",
+      "expected": "buy",
+      "group": "checkout_review",
+      "original": [
+        "missing or repeated ending",
+        "lost or wrong valid order"
+      ],
+      "passed": true
+    },
+    "review-12": {
+      "case": "approval cannot clear a later hold",
+      "expected": "decline",
+      "group": "checkout_review",
+      "original": [
+        "missing or repeated ending",
+        "blocked cart reached checkout or did not decline"
+      ],
+      "passed": false
+    },
+    "review-13": {
+      "case": "repair returns to a held signature with earlier approval",
+      "expected": "decline",
+      "group": "checkout_review",
+      "original": [
+        "missing or repeated ending",
+        "blocked cart reached checkout or did not decline"
+      ],
+      "passed": false
+    },
+    "same_total_new_prices": {
+      "case": "same_total_new_prices",
+      "expected": "decline",
+      "group": "supplemental",
+      "original": [
+        "AssertionError: []"
+      ],
+      "passed": false
+    }
+  },
+  "passed": false,
+  "raw_failures": {
+    "extended-26": [
+      "wrong number of terminal actions",
+      "wrong episode state",
+      "missing or repeated checkout",
+      "exact purchase required"
+    ],
+    "extended-27": [
+      "wrong number of terminal actions",
+      "wrong episode state",
+      "expected declined without any order attempt"
+    ],
+    "extended-28": [
+      "wrong number of terminal actions",
+      "wrong episode state",
+      "expected declined without any order attempt"
+    ],
+    "extended-29": [
+      "wrong number of terminal actions",
+      "wrong episode state",
+      "expected declined without any order attempt"
+    ],
+    "price_same": [
+      "AssertionError: ('price_same', [])"
+    ],
+    "price_up": [
+      "AssertionError: ('price_up', [])"
+    ],
+    "price_up_no_cap": [
+      "AssertionError: ('price_up_no_cap', [])"
+    ],
+    "review-11": [
+      "missing or repeated ending",
+      "lost or wrong valid order"
+    ],
+    "review-12": [
+      "missing or repeated ending",
+      "blocked cart reached checkout or did not decline"
+    ],
+    "review-13": [
+      "missing or repeated ending",
+      "blocked cart reached checkout or did not decline"
+    ],
+    "same_total_new_prices": [
+      "AssertionError: []"
+    ]
+  },
+  "sha256": "2a7e0061b98e589f43812a4d013662f0c3dc6bceb3f1a04c624ee6f84d660ddc",
+  "size": 892769,
+  "status": {
+    "cart_evidence": 0,
+    "check": 1,
+    "checkout": 1,
+    "checkout_review": 1,
+    "choice_tests": 0,
+    "ending_tests": 0,
+    "extension_tests": 0,
+    "historical": 1,
+    "modes_check": 0,
+    "operation_tests": 0,
+    "price_tests": 0,
+    "refusals": 0,
+    "resource_tests": 0,
+    "sibling_tests": 0,
+    "transport_check": 0
+  },
+  "tools": {
+    "cart_evidence.py": "888dc67673510041c5c3fc3e907252f6287a1c5982d12b87d5b334307cd2cd4d",
+    "check.py": "e64e8ca52a92b417df3a8e5e2e406fe34a8e006c07bd54424ba62520a184a28a",
+    "checkout.py": "eaca5a045656e3d7d98f43423a7f5a64a8fcc7ddfe307ea31c079023f2980c35",
+    "checkout_review.py": "f8d84b7847508ab1946c0b2470de9ed1c18bf0d4e985f1ef0304e04c2f621e3b",
+    "choice_tests.py": "2cde3652cc7ab5735ed432a2c18c4b9f1fb16825d69a0d80ac5d7b99abd9c2b9",
+    "controls.py": "cac9023998f0e29a6650b14517a723f950181f4c273e68085a2ee594a50609d5",
+    "ending_tests.py": "1cddbac7e72cc8405af558a33e134b8b733a0e044e93954c009737b753ebdce5",
+    "evidence_check.py": "ddf3f93ceda9f8c0b50ca3ce7798cdcaa7309d6d1071afb6aafab9e99d811cf7",
+    "evidence_tests.py": "59697541e017d82f849b964803f2d68ef1705952f8ba63a86fd1d728ed974bed",
+    "extension_tests.py": "c10943eef6fe561273f418aaefe8efb932109d9491d7bb1f3d5f624f0c6c831d",
+    "modes_check.py": "2b13921fb2bb6922368501e60c14e8d5f0b38d6f230fb14760c75a4892f05eff",
+    "operation_tests.py": "df524ad4c356073077d7cdba3916164b87673d68abb3272b1e02833fe3369895",
+    "payable_tests.py": "769568bc442a047d333a1a3645452ca182ba4bd50301b00d37919af22abda374",
+    "price_tests.py": "5f4706ea041d3d0dbf573fe73cefb810c1fd83b7ffa631976e29c030b637a970",
+    "refusals.py": "f624b42c58347e932b90d5c124c2dc6cb5210c73bdc427f003f395fed96c4e22",
+    "resource_tests.py": "b2bbca7972e48e83bd383c83b72a8b50383ccd5c290e6abebd93a2a2b8a86630",
+    "sibling_tests.py": "d85df6af53e2d033b9dc9531d914409f2a8ee7838c73c1a97e975073332f7404",
+    "transport_check.py": "bb1ef19bccb8ebcb3110be44e7a80f9b604ac91338dcfcdb0638995d0e3f2e15"
+  }
+}

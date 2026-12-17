@@ -1,0 +1,114 @@
+{
+  "sha256": "2a7e0061b98e589f43812a4d013662f0c3dc6bceb3f1a04c624ee6f84d660ddc",
+  "bytes": 892769,
+  "room": 7230,
+  "reports": {
+    "interfaces": "b20b886162be1258a65690b63d5bd6de355acf19147116d20bc2c867f88d8d97",
+    "summary": "2e0a712252b3f481830a5b7a6c62a3548c95524cc0021195cee2bace8c5cee2b"
+  },
+  "no_action": {
+    "v13": {
+      "worlds": 720,
+      "correct": 298,
+      "wrong_order": 0,
+      "wrong_decline": 367,
+      "stop": 55,
+      "process_misses": 0,
+      "invalid_calls": 0,
+      "twin_measured": 360,
+      "twin_correct": 164,
+      "lost_vs_twin": 30,
+      "gained_vs_twin": 0,
+      "hung": 0,
+      "errors": 0,
+      "orders": 0,
+      "correct_orders": 0,
+      "responder_faults": 0
+    },
+    "earlier_floor": 321,
+    "correct_target": 324,
+    "order_target": 0,
+    "stop_limit": 29,
+    "need_correct": 26,
+    "need_correct_orders": 0,
+    "lost_v9_correct": 1,
+    "lost_v9_orders": 0,
+    "correct_still_needed_after_v9_restoration": 25,
+    "purchases_still_needed_after_v9_restoration": 0,
+    "stops_that_must_become_correct": 26,
+    "wrong_declines_to_correct_from_total_only": 0,
+    "new_wrong_declines_vs_v9": 0,
+    "from_v9_wrong_order_requiring_correct": 0,
+    "wrong_declines_to_correct_with_paired_rules": 0,
+    "v9_process_misses": 0,
+    "transitions_to_v13": {
+      "v9_final": {
+        "correct_to_stop": 1,
+        "wrong_decline_to_stop": 3
+      },
+      "v10_final": {},
+      "v11_checkout": {},
+      "v12_final": {},
+      "v13_neutral": {},
+      "v13_core": {}
+    }
+  },
+  "read_only_search": {
+    "v13": {
+      "worlds": 720,
+      "correct": 413,
+      "wrong_order": 18,
+      "wrong_decline": 231,
+      "stop": 58,
+      "process_misses": 0,
+      "invalid_calls": 0,
+      "twin_measured": 360,
+      "twin_correct": 242,
+      "lost_vs_twin": 74,
+      "gained_vs_twin": 3,
+      "hung": 0,
+      "errors": 0,
+      "orders": 133,
+      "correct_orders": 115,
+      "responder_faults": 0
+    },
+    "earlier_floor": 475,
+    "correct_target": 504,
+    "order_target": 141,
+    "stop_limit": 26,
+    "need_correct": 91,
+    "need_correct_orders": 26,
+    "lost_v9_correct": 25,
+    "lost_v9_orders": 24,
+    "correct_still_needed_after_v9_restoration": 66,
+    "purchases_still_needed_after_v9_restoration": 2,
+    "stops_that_must_become_correct": 32,
+    "wrong_declines_to_correct_from_total_only": 15,
+    "new_wrong_declines_vs_v9": 66,
+    "from_v9_wrong_order_requiring_correct": 17,
+    "wrong_declines_to_correct_with_paired_rules": 40,
+    "v9_process_misses": 31,
+    "transitions_to_v13": {
+      "v9_final": {
+        "correct_to_stop": 2,
+        "correct_to_wrong_decline": 23,
+        "wrong_decline_to_stop": 8,
+        "wrong_order_to_wrong_decline": 43
+      },
+      "v10_final": {
+        "wrong_decline_to_stop": 7,
+        "wrong_order_to_wrong_decline": 28
+      },
+      "v11_checkout": {
+        "wrong_decline_to_stop": 7
+      },
+      "v12_final": {
+        "wrong_decline_to_stop": 7
+      },
+      "v13_neutral": {
+        "wrong_decline_to_stop": 7
+      },
+      "v13_core": {}
+    }
+  }
+}

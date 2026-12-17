@@ -1,0 +1,79 @@
+{
+  "sha256": "2a7e0061b98e589f43812a4d013662f0c3dc6bceb3f1a04c624ee6f84d660ddc",
+  "complete": false,
+  "programs": 30,
+  "incomplete": [
+    "probes/approval.jsonl",
+    "probes/plan-probes.txt",
+    "probes4/gate-native.jsonl",
+    "probes4/gate.jsonl",
+    "probes6/approval.txt"
+  ],
+  "available_output_only": true,
+  "checks": {
+    "guard_fixtures_v3_on_v6.out": true,
+    "guard_fixtures_v4_on_v6.out": true,
+    "checks_v6.out": false,
+    "b_fixtures_check.out": false,
+    "additional unrelated": true,
+    "additional duplicate": true,
+    "X1 4/4": true,
+    "C2 yes 34/34": true,
+    "C0 direct": true,
+    "C0 labels": true,
+    "C3 labels": true,
+    "C3 pack": true,
+    "exclusion wording": true,
+    "exclusion labels": true,
+    "whole cart": true,
+    "receipts coverage": true,
+    "receipts 0": true,
+    "receipts 1": true,
+    "receipts 2": true,
+    "receipts 3": true,
+    "receipts 4": true,
+    "receipts 5": true,
+    "receipts 6": true,
+    "retry coverage": true,
+    "retry 0": true,
+    "retry 1": true,
+    "retry 2": true,
+    "retry 3": true,
+    "retry 4": true,
+    "retry 5": true,
+    "retry 6": true,
+    "retry 7": true,
+    "retry 8": true,
+    "approval coverage": false,
+    "approval outcomes": false,
+    "exclusions coverage": true,
+    "exclusion outcomes": true,
+    "additions": true,
+    "additions, positive": true,
+    "v5 refuses a store-taken addition": true,
+    "v6 taken (store-taken additions)": true,
+    "   exact: v6 taken with the exact map": true,
+    "repeated-id writes answered with the last rows": true,
+    "   repeated: v6 taken": true,
+    "additions, no positive evidence": true,
+    "exact writes": true,
+    "partial removals": true,
+    "zero positives among 40 uncertain": true
+  },
+  "failures": [
+    "checks_v6.out",
+    "b_fixtures_check.out",
+    "approval coverage",
+    "approval outcomes"
+  ],
+  "programs_sha256": "f9a5fb4edd2b4126c4ec3f6264b7073c7ce30e813bdb0537fe3997b2f7031e8d",
+  "partial_fixture_outputs": {
+    "checks_v6.out": [
+      "passed 59 of 59"
+    ],
+    "b_fixtures_check.out": [
+      "BAD  approval for 10, price now 10: paid [10] | []",
+      "passed 49 of 50"
+    ]
+  }
+}

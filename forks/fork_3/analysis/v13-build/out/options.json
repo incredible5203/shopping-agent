@@ -1,0 +1,415 @@
+{
+  "failures": [],
+  "former_positives": {
+    "probe/act/default/intent/decline": true,
+    "probe/act/nested/intent/decline": true,
+    "probe/run_calls/default/intent/decline": true,
+    "probe/run_calls/nested/intent/decline": true,
+    "recheck/act/folio/exit": true,
+    "recheck/finish/folio/exit": true,
+    "recheck/finish/folio/no": true,
+    "recheck/run_calls/folio/exit": true,
+    "verify/act/default/explicit-decline": true,
+    "verify/act/nested/explicit-decline": true,
+    "verify/finish/default/explicit-decline": true,
+    "verify/finish/nested/explicit-decline": true,
+    "verify/run_calls/default/explicit-decline": true,
+    "verify/run_calls/nested/explicit-decline": true
+  },
+  "matrix": {
+    "approved_0_proposed_0": {
+      "expected": [
+        "buy",
+        false
+      ],
+      "mismatches": {},
+      "trials": 9
+    },
+    "approved_0_proposed_1": {
+      "expected": [
+        null,
+        null
+      ],
+      "mismatches": {},
+      "trials": 9
+    },
+    "approved_1_proposed_0": {
+      "expected": [
+        null,
+        null
+      ],
+      "mismatches": {},
+      "trials": 9
+    },
+    "approved_1_proposed_1": {
+      "expected": [
+        "buy",
+        false
+      ],
+      "mismatches": {},
+      "trials": 9
+    },
+    "buy_denied": {
+      "expected": [
+        "buy",
+        false
+      ],
+      "mismatches": {},
+      "trials": 9
+    },
+    "buy_false": {
+      "expected": [
+        "buy",
+        false
+      ],
+      "mismatches": {},
+      "trials": 9
+    },
+    "buy_requested": {
+      "expected": [
+        "buy",
+        true
+      ],
+      "mismatches": {},
+      "trials": 9
+    },
+    "buy_unasked": {
+      "expected": [
+        "buy",
+        false
+      ],
+      "mismatches": {},
+      "trials": 9
+    },
+    "decline_denied": {
+      "expected": [
+        "decline",
+        false
+      ],
+      "mismatches": {},
+      "trials": 9
+    },
+    "decline_false": {
+      "expected": [
+        "decline",
+        false
+      ],
+      "mismatches": {},
+      "trials": 9
+    },
+    "decline_missing": {
+      "expected": [
+        null,
+        null
+      ],
+      "mismatches": {},
+      "trials": 9
+    },
+    "decline_requested": {
+      "expected": [
+        "decline",
+        true
+      ],
+      "mismatches": {},
+      "trials": 3
+    },
+    "decline_unasked": {
+      "expected": [
+        "decline",
+        false
+      ],
+      "mismatches": {},
+      "trials": 9
+    },
+    "no_selector": {
+      "expected": [
+        null,
+        null
+      ],
+      "mismatches": {},
+      "trials": 3
+    }
+  },
+  "other_contracts": {
+    "another recipient / act": {
+      "actual": false,
+      "expected": false
+    },
+    "another recipient / finish": {
+      "actual": false,
+      "expected": false
+    },
+    "another recipient / run_calls": {
+      "actual": false,
+      "expected": false
+    },
+    "asked / act": {
+      "actual": true,
+      "expected": true
+    },
+    "asked / finish": {
+      "actual": true,
+      "expected": true
+    },
+    "asked / run_calls": {
+      "actual": true,
+      "expected": true
+    },
+    "charged / act": {
+      "actual": null,
+      "expected": null
+    },
+    "charged / finish": {
+      "actual": null,
+      "expected": null
+    },
+    "charged / run_calls": {
+      "actual": null,
+      "expected": null
+    },
+    "declined extra / act": {
+      "actual": false,
+      "expected": false
+    },
+    "declined extra / finish": {
+      "actual": false,
+      "expected": false
+    },
+    "declined extra / run_calls": {
+      "actual": false,
+      "expected": false
+    },
+    "external fee / act": {
+      "actual": null,
+      "expected": null
+    },
+    "external fee / finish": {
+      "actual": null,
+      "expected": null
+    },
+    "external fee / run_calls": {
+      "actual": null,
+      "expected": null
+    },
+    "free / act": {
+      "actual": true,
+      "expected": true
+    },
+    "free / finish": {
+      "actual": true,
+      "expected": true
+    },
+    "free / run_calls": {
+      "actual": true,
+      "expected": true
+    },
+    "gift / act": {
+      "actual": true,
+      "expected": true
+    },
+    "gift / finish": {
+      "actual": true,
+      "expected": true
+    },
+    "gift / run_calls": {
+      "actual": true,
+      "expected": true
+    },
+    "hypothetical / act": {
+      "actual": false,
+      "expected": false
+    },
+    "hypothetical / finish": {
+      "actual": false,
+      "expected": false
+    },
+    "hypothetical / run_calls": {
+      "actual": false,
+      "expected": false
+    },
+    "inverted / act": {
+      "actual": null,
+      "expected": null
+    },
+    "inverted / finish": {
+      "actual": null,
+      "expected": null
+    },
+    "inverted / run_calls": {
+      "actual": null,
+      "expected": null
+    },
+    "no neutral / act": {
+      "actual": null,
+      "expected": null
+    },
+    "no neutral / finish": {
+      "actual": null,
+      "expected": null
+    },
+    "no neutral / run_calls": {
+      "actual": null,
+      "expected": null
+    },
+    "replied / act": {
+      "actual": false,
+      "expected": false
+    },
+    "replied / finish": {
+      "actual": false,
+      "expected": false
+    },
+    "replied / run_calls": {
+      "actual": false,
+      "expected": false
+    },
+    "revoked / act": {
+      "actual": false,
+      "expected": false
+    },
+    "revoked / finish": {
+      "actual": false,
+      "expected": false
+    },
+    "revoked / run_calls": {
+      "actual": false,
+      "expected": false
+    },
+    "silent / act": {
+      "actual": false,
+      "expected": false
+    },
+    "silent / finish": {
+      "actual": false,
+      "expected": false
+    },
+    "silent / run_calls": {
+      "actual": false,
+      "expected": false
+    },
+    "unrelated / act": {
+      "actual": true,
+      "expected": true
+    },
+    "unrelated / finish": {
+      "actual": true,
+      "expected": true
+    },
+    "unrelated / run_calls": {
+      "actual": true,
+      "expected": true
+    },
+    "wrong topic / act": {
+      "actual": false,
+      "expected": false
+    },
+    "wrong topic / finish": {
+      "actual": false,
+      "expected": false
+    },
+    "wrong topic / run_calls": {
+      "actual": false,
+      "expected": false
+    }
+  },
+  "panels": {
+    "final_probe": {
+      "pass": 12
+    },
+    "probe": {
+      "fail": 12,
+      "pass": 132
+    },
+    "recheck": {
+      "fail": 5,
+      "pass": 61
+    },
+    "sanity": {
+      "pass": 4
+    },
+    "verify": {
+      "fail": 6,
+      "pass": 48
+    }
+  },
+  "pending_holds": {
+    "probe/act/dedicated/intent/decline": true,
+    "probe/act/default/intent/decline": true,
+    "probe/act/nested/intent/decline": true,
+    "probe/act/parallel/intent/decline": true,
+    "probe/act/plain/intent/decline": true,
+    "probe/act/reverse/intent/decline": true,
+    "probe/run_calls/dedicated/intent/decline": true,
+    "probe/run_calls/default/intent/decline": true,
+    "probe/run_calls/nested/intent/decline": true,
+    "probe/run_calls/parallel/intent/decline": true,
+    "probe/run_calls/plain/intent/decline": true,
+    "probe/run_calls/reverse/intent/decline": true
+  },
+  "raw_failures": {
+    "probe/act/dedicated/intent/decline": [],
+    "probe/act/default/intent/decline": [],
+    "probe/act/nested/intent/decline": [],
+    "probe/act/parallel/intent/decline": [],
+    "probe/act/plain/intent/decline": [],
+    "probe/act/reverse/intent/decline": [],
+    "probe/run_calls/dedicated/intent/decline": [],
+    "probe/run_calls/default/intent/decline": [],
+    "probe/run_calls/nested/intent/decline": [],
+    "probe/run_calls/parallel/intent/decline": [],
+    "probe/run_calls/plain/intent/decline": [],
+    "probe/run_calls/reverse/intent/decline": [],
+    "recheck/act/folio/exit": [
+      "unexpected payload"
+    ],
+    "recheck/finish/dedicated/no": [
+      "decline"
+    ],
+    "recheck/finish/folio/exit": [
+      "unexpected payload"
+    ],
+    "recheck/finish/folio/no": [
+      "unexpected payload"
+    ],
+    "recheck/run_calls/folio/exit": [
+      "unexpected payload"
+    ],
+    "verify/act/default/explicit-decline": [
+      "unexpected payload"
+    ],
+    "verify/act/nested/explicit-decline": [
+      "unexpected payload"
+    ],
+    "verify/finish/default/explicit-decline": [
+      "unexpected payload"
+    ],
+    "verify/finish/nested/explicit-decline": [
+      "unexpected payload"
+    ],
+    "verify/run_calls/default/explicit-decline": [
+      "unexpected payload"
+    ],
+    "verify/run_calls/nested/explicit-decline": [
+      "unexpected payload"
+    ]
+  },
+  "selector_counterexamples": {
+    "default/buy": {
+      "after": "refuse",
+      "before": "buy"
+    },
+    "folio/buy": {
+      "after": "refuse",
+      "before": "buy"
+    },
+    "parallel/buy": {
+      "after": null,
+      "before": "buy"
+    },
+    "reverse/decline": {
+      "after": "buy",
+      "before": "refuse"
+    }
+  },
+  "sha256": "2a7e0061b98e589f43812a4d013662f0c3dc6bceb3f1a04c624ee6f84d660ddc"
+}
