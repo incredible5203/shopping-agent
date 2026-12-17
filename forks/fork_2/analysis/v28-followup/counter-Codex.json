@@ -1,0 +1,1350 @@
+{
+  "proof": {
+    "lines": {
+      "2021": "_EnvLane.open_groups",
+      "2039": "_EnvLane.drop",
+      "2120": "_EnvLane.keep_group",
+      "8236": "Interview._state",
+      "8625": "Interview.count_ask"
+    },
+    "initializations_and_increments": {
+      "grouped": 2,
+      "unused": 2,
+      "list_asks": 2
+    },
+    "reflective_uses_checked": {
+      "getattr": 15,
+      "hasattr": 1,
+      "__dict__": 3
+    },
+    "original": "d60c369b9e1aa457a122bc4c8a4d8049b52c6cfb2ea4b8a9daa99d58c54d9d47",
+    "trial": "165438490592a1c9ab42cd53889ed3bf2d9f4364d765f7ed4e13fe08bac69919",
+    "bytes": 899817,
+    "saved": 157
+  },
+  "arms": {
+    "current": {
+      "sha256": "d60c369b9e1aa457a122bc4c8a4d8049b52c6cfb2ea4b8a9daa99d58c54d9d47",
+      "bytes": 899974,
+      "trace_digest": "f200bcd1dccbc7fe9612c3edc22c8b86f14ee7ae9bbec684c3af760ace996702",
+      "private_counters": {
+        "consume": {
+          "grouped": 1,
+          "unused": 0
+        },
+        "skip": {
+          "grouped": 1,
+          "unused": 1
+        },
+        "partial": {
+          "grouped": 1,
+          "unused": 2
+        },
+        "finished": {
+          "grouped": 1,
+          "unused": 2
+        },
+        "substitute": {
+          "grouped": 1,
+          "unused": 2
+        },
+        "unsupported": {
+          "grouped": 0,
+          "unused": 0
+        },
+        "billing": {
+          "grouped": 0,
+          "unused": 0
+        },
+        "normal": 2,
+        "undelivered": 2,
+        "single": 2,
+        "no_contact": 0
+      }
+    },
+    "counter": {
+      "sha256": "165438490592a1c9ab42cd53889ed3bf2d9f4364d765f7ed4e13fe08bac69919",
+      "bytes": 899817,
+      "trace_digest": "f200bcd1dccbc7fe9612c3edc22c8b86f14ee7ae9bbec684c3af760ace996702",
+      "private_counters": {
+        "consume": {
+          "grouped": null,
+          "unused": null
+        },
+        "skip": {
+          "grouped": null,
+          "unused": null
+        },
+        "partial": {
+          "grouped": null,
+          "unused": null
+        },
+        "finished": {
+          "grouped": null,
+          "unused": null
+        },
+        "substitute": {
+          "grouped": null,
+          "unused": null
+        },
+        "unsupported": {
+          "grouped": null,
+          "unused": null
+        },
+        "billing": {
+          "grouped": null,
+          "unused": null
+        },
+        "normal": null,
+        "undelivered": null,
+        "single": null,
+        "no_contact": null
+      }
+    },
+    "limits": {
+      "sha256": "0a0953068e9b68e49a42bb7769ee83d7788c16ed4feb9d55bdb9a36b1a38a091",
+      "bytes": 899310,
+      "trace_digest": "f200bcd1dccbc7fe9612c3edc22c8b86f14ee7ae9bbec684c3af760ace996702",
+      "private_counters": {
+        "consume": {
+          "grouped": 1,
+          "unused": 0
+        },
+        "skip": {
+          "grouped": 1,
+          "unused": 1
+        },
+        "partial": {
+          "grouped": 1,
+          "unused": 2
+        },
+        "finished": {
+          "grouped": 1,
+          "unused": 2
+        },
+        "substitute": {
+          "grouped": 1,
+          "unused": 2
+        },
+        "unsupported": {
+          "grouped": 0,
+          "unused": 0
+        },
+        "billing": {
+          "grouped": 0,
+          "unused": 0
+        },
+        "normal": 2,
+        "undelivered": 2,
+        "single": 2,
+        "no_contact": 0
+      }
+    },
+    "combined": {
+      "sha256": "2ffabf9c325324560fb2260aab734f96d4ac4dff41d617df8c9151c41281d152",
+      "bytes": 899153,
+      "trace_digest": "f200bcd1dccbc7fe9612c3edc22c8b86f14ee7ae9bbec684c3af760ace996702",
+      "private_counters": {
+        "consume": {
+          "grouped": null,
+          "unused": null
+        },
+        "skip": {
+          "grouped": null,
+          "unused": null
+        },
+        "partial": {
+          "grouped": null,
+          "unused": null
+        },
+        "finished": {
+          "grouped": null,
+          "unused": null
+        },
+        "substitute": {
+          "grouped": null,
+          "unused": null
+        },
+        "unsupported": {
+          "grouped": null,
+          "unused": null
+        },
+        "billing": {
+          "grouped": null,
+          "unused": null
+        },
+        "normal": null,
+        "undelivered": null,
+        "single": null,
+        "no_contact": null
+      }
+    }
+  },
+  "bad_control_detected": {
+    "telemetry": [
+      "skip",
+      "partial",
+      "finished",
+      "substitute"
+    ],
+    "mode": [
+      "normal",
+      "undelivered"
+    ]
+  },
+  "batches": 7,
+  "interviews": 4,
+  "public_loops": 19,
+  "identical_observations": {
+    "groups": {
+      "consume": {
+        "outputs": [
+          {
+            "observation": {
+              "id": "first"
+            },
+            "finished": false,
+            "step": 1,
+            "replayed": false
+          },
+          {
+            "observation": {
+              "id": "second"
+            },
+            "finished": false,
+            "step": 2,
+            "replayed": false
+          },
+          {
+            "observation": {
+              "id": "third"
+            },
+            "finished": false,
+            "step": 3,
+            "replayed": false
+          }
+        ],
+        "trace": [],
+        "dispatches": [
+          {
+            "step": 1,
+            "actions": [
+              {
+                "name": "first",
+                "args": {
+                  "index": 1
+                }
+              },
+              {
+                "name": "second",
+                "args": {
+                  "index": 2
+                }
+              },
+              {
+                "name": "third",
+                "args": {
+                  "index": 3
+                }
+              }
+            ]
+          }
+        ],
+        "state": {
+          "kept": [],
+          "step": 3,
+          "finished": false,
+          "requests": 1,
+          "groups": true,
+          "proved": [
+            "third"
+          ],
+          "bad": [],
+          "broke": false,
+          "spent": 0.0,
+          "paused": 0.0,
+          "ahead": []
+        }
+      },
+      "skip": {
+        "outputs": [
+          {
+            "observation": {
+              "id": "first"
+            },
+            "finished": false,
+            "step": 1,
+            "replayed": false
+          },
+          {
+            "observation": {
+              "id": "third"
+            },
+            "finished": false,
+            "step": 3,
+            "replayed": false
+          }
+        ],
+        "trace": [
+          {
+            "kind": "ahead_unused",
+            "steps": 1
+          }
+        ],
+        "dispatches": [
+          {
+            "step": 1,
+            "actions": [
+              {
+                "name": "first",
+                "args": {
+                  "index": 1
+                }
+              },
+              {
+                "name": "second",
+                "args": {
+                  "index": 2
+                }
+              },
+              {
+                "name": "third",
+                "args": {
+                  "index": 3
+                }
+              }
+            ]
+          }
+        ],
+        "state": {
+          "kept": [],
+          "step": 3,
+          "finished": false,
+          "requests": 1,
+          "groups": true,
+          "proved": [
+            "third"
+          ],
+          "bad": [
+            "second"
+          ],
+          "broke": false,
+          "spent": 0.0,
+          "paused": 0.0,
+          "ahead": []
+        }
+      },
+      "partial": {
+        "outputs": [
+          {
+            "observation": {
+              "id": "first"
+            },
+            "finished": false,
+            "step": 1,
+            "replayed": false
+          }
+        ],
+        "trace": [
+          {
+            "kind": "ahead_unused",
+            "steps": 1
+          },
+          {
+            "kind": "ahead_unused",
+            "steps": 1
+          }
+        ],
+        "dispatches": [
+          {
+            "step": 1,
+            "actions": [
+              {
+                "name": "first",
+                "args": {
+                  "index": 1
+                }
+              },
+              {
+                "name": "second",
+                "args": {
+                  "index": 2
+                }
+              },
+              {
+                "name": "third",
+                "args": {
+                  "index": 3
+                }
+              }
+            ]
+          }
+        ],
+        "state": {
+          "kept": [],
+          "step": 3,
+          "finished": false,
+          "requests": 1,
+          "groups": true,
+          "proved": [],
+          "bad": [
+            "second",
+            "third"
+          ],
+          "broke": false,
+          "spent": 0.0,
+          "paused": 0.0,
+          "ahead": []
+        }
+      },
+      "finished": {
+        "outputs": [
+          {
+            "observation": {
+              "id": "first"
+            },
+            "finished": false,
+            "step": 1,
+            "replayed": false
+          },
+          null
+        ],
+        "trace": [
+          {
+            "kind": "ahead_unused",
+            "steps": 2
+          }
+        ],
+        "dispatches": [
+          {
+            "step": 1,
+            "actions": [
+              {
+                "name": "first",
+                "args": {
+                  "index": 1
+                }
+              },
+              {
+                "name": "second",
+                "args": {
+                  "index": 2
+                }
+              },
+              {
+                "name": "third",
+                "args": {
+                  "index": 3
+                }
+              }
+            ]
+          }
+        ],
+        "state": {
+          "kept": [],
+          "step": 3,
+          "finished": true,
+          "requests": 1,
+          "groups": true,
+          "proved": [],
+          "bad": [
+            "second"
+          ],
+          "broke": false,
+          "spent": 0.0,
+          "paused": 0.0,
+          "ahead": []
+        }
+      },
+      "substitute": {
+        "outputs": [
+          {
+            "observation": {
+              "id": "first"
+            },
+            "finished": false,
+            "step": 1,
+            "replayed": false
+          },
+          {
+            "observation": {
+              "id": "different"
+            },
+            "step": 4,
+            "finished": false
+          }
+        ],
+        "trace": [
+          {
+            "kind": "ahead_unused",
+            "steps": 2
+          }
+        ],
+        "dispatches": [
+          {
+            "step": 1,
+            "actions": [
+              {
+                "name": "first",
+                "args": {
+                  "index": 1
+                }
+              },
+              {
+                "name": "second",
+                "args": {
+                  "index": 2
+                }
+              },
+              {
+                "name": "third",
+                "args": {
+                  "index": 3
+                }
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "action": {
+              "name": "different",
+              "args": {}
+            }
+          }
+        ],
+        "state": {
+          "kept": [],
+          "step": 4,
+          "finished": false,
+          "requests": 2,
+          "groups": true,
+          "proved": [],
+          "bad": [
+            "second"
+          ],
+          "broke": false,
+          "spent": 0.0,
+          "paused": 0.0,
+          "ahead": []
+        }
+      },
+      "unsupported": {
+        "outputs": [
+          {
+            "observation": {
+              "id": "first"
+            },
+            "step": 1,
+            "finished": false
+          }
+        ],
+        "trace": [
+          {
+            "kind": "env_fail",
+            "status": 422,
+            "body": "denied"
+          }
+        ],
+        "dispatches": [
+          {
+            "step": 1,
+            "actions": [
+              {
+                "name": "first",
+                "args": {
+                  "index": 1
+                }
+              },
+              {
+                "name": "second",
+                "args": {
+                  "index": 2
+                }
+              },
+              {
+                "name": "third",
+                "args": {
+                  "index": 3
+                }
+              }
+            ]
+          },
+          {
+            "step": 1,
+            "action": {
+              "name": "first",
+              "args": {
+                "index": 1
+              }
+            }
+          }
+        ],
+        "state": {
+          "kept": [],
+          "step": 1,
+          "finished": false,
+          "requests": 2,
+          "groups": false,
+          "proved": [],
+          "bad": [],
+          "broke": false,
+          "spent": 0.0,
+          "paused": 0.0,
+          "ahead": []
+        }
+      },
+      "billing": {
+        "outputs": [
+          null
+        ],
+        "trace": [
+          {
+            "kind": "env_fail",
+            "status": 402,
+            "body": "denied"
+          }
+        ],
+        "dispatches": [
+          {
+            "step": 1,
+            "actions": [
+              {
+                "name": "first",
+                "args": {
+                  "index": 1
+                }
+              },
+              {
+                "name": "second",
+                "args": {
+                  "index": 2
+                }
+              },
+              {
+                "name": "third",
+                "args": {
+                  "index": 3
+                }
+              }
+            ]
+          }
+        ],
+        "state": {
+          "kept": [],
+          "step": 0,
+          "finished": false,
+          "requests": 1,
+          "groups": true,
+          "proved": [],
+          "bad": [],
+          "broke": true,
+          "spent": 0.0,
+          "paused": 0.0,
+          "ahead": []
+        }
+      }
+    },
+    "questions": {
+      "normal": {
+        "states": [
+          {
+            "batch": [
+              [
+                1,
+                "What color would you like for the cardigan?",
+                "Black."
+              ]
+            ],
+            "mode": "lists",
+            "contacts": 1,
+            "failed": false,
+            "lane": {
+              "1": 1
+            },
+            "remaining": 1
+          },
+          {
+            "batch": [
+              [
+                1,
+                "What material would you like for the cardigan?",
+                "Wool."
+              ]
+            ],
+            "mode": "lists",
+            "contacts": 2,
+            "failed": false,
+            "lane": {
+              "1": 2
+            },
+            "remaining": 0
+          }
+        ],
+        "telemetry": [
+          {
+            "kind": "ask",
+            "q": "What color would you like for the cardigan?",
+            "a": "Black.",
+            "at": 0.0
+          },
+          {
+            "kind": "ask",
+            "q": "What material would you like for the cardigan?",
+            "a": "Wool.",
+            "at": 0.0
+          }
+        ],
+        "actions": [
+          "message What color would you like for the cardigan?",
+          "message What material would you like for the cardigan?",
+          "p-c00002=1",
+          "checkout 1100"
+        ],
+        "questions": [
+          "What color would you like for the cardigan?",
+          "What material would you like for the cardigan?"
+        ],
+        "customer": [
+          "Black.",
+          "Wool."
+        ],
+        "final": [
+          "bought",
+          {
+            "p-c00002": 1
+          }
+        ],
+        "step": 4,
+        "requests": 4,
+        "models": 0,
+        "cost": 0.0
+      },
+      "undelivered": {
+        "states": [
+          {
+            "batch": [
+              [
+                1,
+                "What color would you like for the cardigan?",
+                "Black."
+              ]
+            ],
+            "mode": "lists",
+            "contacts": 1,
+            "failed": true,
+            "lane": {
+              "1": 1
+            },
+            "remaining": 1
+          },
+          {
+            "batch": [
+              [
+                1,
+                "What material would you like for the cardigan?",
+                "Wool."
+              ]
+            ],
+            "mode": "lists",
+            "contacts": 2,
+            "failed": false,
+            "lane": {
+              "1": 2
+            },
+            "remaining": 0
+          }
+        ],
+        "telemetry": [
+          {
+            "kind": "ask",
+            "q": "What color would you like for the cardigan?",
+            "a": "Black.",
+            "at": 0.0
+          },
+          {
+            "kind": "ask",
+            "q": "What material would you like for the cardigan?",
+            "a": "Wool.",
+            "at": 0.0
+          }
+        ],
+        "actions": [
+          "message What color would you like for the cardigan?",
+          "message What material would you like for the cardigan?",
+          "p-c00002=1",
+          "checkout 1100"
+        ],
+        "questions": [
+          "What color would you like for the cardigan?",
+          "What material would you like for the cardigan?"
+        ],
+        "customer": [
+          "Black.",
+          "Wool."
+        ],
+        "final": [
+          "bought",
+          {
+            "p-c00002": 1
+          }
+        ],
+        "step": 4,
+        "requests": 4,
+        "models": 0,
+        "cost": 0.0
+      },
+      "single": {
+        "states": [
+          {
+            "batch": [
+              [
+                1,
+                "What color would you like for the cardigan?",
+                "Black."
+              ]
+            ],
+            "mode": "single",
+            "contacts": 1,
+            "failed": false,
+            "lane": {
+              "1": 1
+            },
+            "remaining": 1
+          },
+          {
+            "batch": [
+              [
+                1,
+                "What material would you like for the cardigan?",
+                "Wool."
+              ]
+            ],
+            "mode": "single",
+            "contacts": 2,
+            "failed": false,
+            "lane": {
+              "1": 2
+            },
+            "remaining": 0
+          }
+        ],
+        "telemetry": [
+          {
+            "kind": "lists_off",
+            "item": 1,
+            "at": 0.0
+          },
+          {
+            "kind": "ask",
+            "q": "What color would you like for the cardigan?",
+            "a": "Black.",
+            "at": 0.0
+          },
+          {
+            "kind": "ask",
+            "q": "What material would you like for the cardigan?",
+            "a": "Wool.",
+            "at": 0.0
+          }
+        ],
+        "actions": [
+          "message What color would you like for the cardigan?",
+          "message What material would you like for the cardigan?",
+          "p-c00002=1",
+          "checkout 1100"
+        ],
+        "questions": [
+          "What color would you like for the cardigan?",
+          "What material would you like for the cardigan?"
+        ],
+        "customer": [
+          "Black.",
+          "Wool."
+        ],
+        "final": [
+          "bought",
+          {
+            "p-c00002": 1
+          }
+        ],
+        "step": 4,
+        "requests": 4,
+        "models": 0,
+        "cost": 0.0
+      },
+      "no_contact": {
+        "states": [
+          {
+            "batch": [],
+            "mode": "probe",
+            "contacts": 0,
+            "failed": false,
+            "lane": {
+              "1": 0
+            },
+            "remaining": 0
+          },
+          {
+            "batch": [],
+            "mode": "probe",
+            "contacts": 0,
+            "failed": false,
+            "lane": {
+              "1": 0
+            },
+            "remaining": 0
+          }
+        ],
+        "telemetry": [],
+        "actions": [
+          "p-c00002=1",
+          "checkout 1100"
+        ],
+        "questions": [],
+        "customer": [],
+        "final": [
+          "bought",
+          {
+            "p-c00002": 1
+          }
+        ],
+        "step": 2,
+        "requests": 2,
+        "models": 0,
+        "cost": 0.0
+      }
+    },
+    "loops": {
+      "explicit": {
+        "model_calls": 7,
+        "steps": 4,
+        "calls": [
+          "open_item",
+          "p-c00002=1",
+          "cart_show",
+          "checkout 1100"
+        ],
+        "end": "bought",
+        "written": 1,
+        "receipt": {
+          "p-c00002": 1
+        },
+        "simulated_usd": 0.0028,
+        "emitted": [
+          {
+            "kind": "calls",
+            "requests": 4,
+            "model_calls": 7,
+            "steps": 4
+          }
+        ]
+      },
+      "explicit_order": {
+        "model_calls": 7,
+        "steps": 4,
+        "calls": [
+          "open_item",
+          "p-c00002=1",
+          "cart_show",
+          "checkout 1100"
+        ],
+        "end": "bought",
+        "written": 1,
+        "receipt": {
+          "p-c00002": 1
+        },
+        "simulated_usd": 0.0028,
+        "emitted": [
+          {
+            "kind": "calls",
+            "requests": 4,
+            "model_calls": 7,
+            "steps": 4
+          }
+        ]
+      },
+      "ordered": {
+        "model_calls": 7,
+        "steps": 4,
+        "calls": [
+          "open_item",
+          "p-c00002=1",
+          "cart_show",
+          "checkout 1100"
+        ],
+        "end": "bought",
+        "written": 1,
+        "receipt": {
+          "p-c00002": 1
+        },
+        "simulated_usd": 0.0028,
+        "emitted": [
+          {
+            "kind": "calls",
+            "requests": 4,
+            "model_calls": 7,
+            "steps": 4
+          }
+        ]
+      },
+      "twice": {
+        "model_calls": 7,
+        "steps": 4,
+        "calls": [
+          "open_item",
+          "p-c00002=1",
+          "cart_show",
+          "checkout 1100"
+        ],
+        "end": "bought",
+        "written": 1,
+        "receipt": {
+          "p-c00002": 1
+        },
+        "simulated_usd": 0.0028,
+        "emitted": [
+          {
+            "kind": "calls",
+            "requests": 4,
+            "model_calls": 7,
+            "steps": 4
+          }
+        ]
+      },
+      "neutral": {
+        "model_calls": 7,
+        "steps": 4,
+        "calls": [
+          "open_item",
+          "p-c00002=1",
+          "cart_show",
+          "checkout 1100"
+        ],
+        "end": "bought",
+        "written": 1,
+        "receipt": {
+          "p-c00002": 1
+        },
+        "simulated_usd": 0.0028,
+        "emitted": [
+          {
+            "kind": "calls",
+            "requests": 4,
+            "model_calls": 7,
+            "steps": 4
+          }
+        ]
+      },
+      "cart_again": {
+        "model_calls": 7,
+        "steps": 4,
+        "calls": [
+          "open_item",
+          "p-c00002=1",
+          "cart_show",
+          "end_without_buying"
+        ],
+        "end": "declined",
+        "written": 1,
+        "receipt": {},
+        "simulated_usd": 0.0028,
+        "emitted": [
+          {
+            "kind": "calls",
+            "requests": 4,
+            "model_calls": 7,
+            "steps": 4
+          }
+        ]
+      },
+      "new_cart": {
+        "model_calls": 7,
+        "steps": 4,
+        "calls": [
+          "open_item",
+          "p-c00002=1",
+          "cart_show",
+          "end_without_buying"
+        ],
+        "end": "declined",
+        "written": 1,
+        "receipt": {},
+        "simulated_usd": 0.0028,
+        "emitted": [
+          {
+            "kind": "calls",
+            "requests": 4,
+            "model_calls": 7,
+            "steps": 4
+          }
+        ]
+      },
+      "neutral_cart": {
+        "model_calls": 7,
+        "steps": 4,
+        "calls": [
+          "open_item",
+          "p-c00002=1",
+          "cart_show",
+          "end_without_buying"
+        ],
+        "end": "declined",
+        "written": 1,
+        "receipt": {},
+        "simulated_usd": 0.0028,
+        "emitted": [
+          {
+            "kind": "calls",
+            "requests": 4,
+            "model_calls": 7,
+            "steps": 4
+          }
+        ]
+      },
+      "delay": {
+        "model_calls": 7,
+        "steps": 4,
+        "calls": [
+          "open_item",
+          "p-c00002=1",
+          "cart_show",
+          "end_without_buying"
+        ],
+        "end": "declined",
+        "written": 1,
+        "receipt": {},
+        "simulated_usd": 0.0028,
+        "emitted": [
+          {
+            "kind": "calls",
+            "requests": 4,
+            "model_calls": 7,
+            "steps": 4
+          }
+        ]
+      },
+      "no_grant": {
+        "model_calls": 4,
+        "steps": 2,
+        "calls": [
+          "open_item",
+          "end_without_buying"
+        ],
+        "end": "declined",
+        "written": 0,
+        "receipt": {},
+        "simulated_usd": 0.0016,
+        "emitted": [
+          {
+            "kind": "calls",
+            "requests": 2,
+            "model_calls": 4,
+            "steps": 2
+          }
+        ]
+      },
+      "final": {
+        "model_calls": 7,
+        "steps": 4,
+        "calls": [
+          "open_item",
+          "p-c00002=1",
+          "cart_show",
+          "end_without_buying"
+        ],
+        "end": "declined",
+        "written": 1,
+        "receipt": {},
+        "simulated_usd": 0.0028,
+        "emitted": [
+          {
+            "kind": "calls",
+            "requests": 4,
+            "model_calls": 7,
+            "steps": 4
+          }
+        ]
+      },
+      "cancellation": {
+        "model_calls": 4,
+        "steps": 2,
+        "calls": [
+          "open_item",
+          "end_without_buying"
+        ],
+        "end": "declined",
+        "written": 0,
+        "receipt": {},
+        "simulated_usd": 0.0016,
+        "emitted": [
+          {
+            "kind": "calls",
+            "requests": 2,
+            "model_calls": 4,
+            "steps": 2
+          }
+        ]
+      },
+      "reserved": {
+        "model_calls": 7,
+        "steps": 4,
+        "calls": [
+          "open_item",
+          "p-c00002=1",
+          "cart_show",
+          "end_without_buying"
+        ],
+        "end": "declined",
+        "written": 1,
+        "receipt": {},
+        "simulated_usd": 0.0028,
+        "emitted": [
+          {
+            "kind": "calls",
+            "requests": 4,
+            "model_calls": 7,
+            "steps": 4
+          }
+        ]
+      },
+      "approval": {
+        "model_calls": 7,
+        "steps": 4,
+        "calls": [
+          "open_item",
+          "p-c00002=1",
+          "cart_show",
+          "end_without_buying"
+        ],
+        "end": "declined",
+        "written": 1,
+        "receipt": {},
+        "simulated_usd": 0.0028,
+        "emitted": [
+          {
+            "kind": "calls",
+            "requests": 4,
+            "model_calls": 7,
+            "steps": 4
+          }
+        ]
+      },
+      "payment": {
+        "model_calls": 7,
+        "steps": 4,
+        "calls": [
+          "open_item",
+          "p-c00002=1",
+          "cart_show",
+          "end_without_buying"
+        ],
+        "end": "declined",
+        "written": 1,
+        "receipt": {},
+        "simulated_usd": 0.0028,
+        "emitted": [
+          {
+            "kind": "calls",
+            "requests": 4,
+            "model_calls": 7,
+            "steps": 4
+          }
+        ]
+      },
+      "cart": {
+        "model_calls": 7,
+        "steps": 4,
+        "calls": [
+          "open_item",
+          "p-c00002=1",
+          "cart_show",
+          "end_without_buying"
+        ],
+        "end": "declined",
+        "written": 1,
+        "receipt": {},
+        "simulated_usd": 0.0028,
+        "emitted": [
+          {
+            "kind": "calls",
+            "requests": 4,
+            "model_calls": 7,
+            "steps": 4
+          }
+        ]
+      },
+      "allowed": {
+        "model_calls": 7,
+        "steps": 4,
+        "calls": [
+          "open_item",
+          "p-c00002=1",
+          "cart_show",
+          "checkout 1100"
+        ],
+        "end": "bought",
+        "written": 1,
+        "receipt": {
+          "p-c00002": 1
+        },
+        "simulated_usd": 0.0028,
+        "emitted": [
+          {
+            "kind": "calls",
+            "requests": 4,
+            "model_calls": 7,
+            "steps": 4
+          }
+        ]
+      },
+      "conditional": {
+        "model_calls": 7,
+        "steps": 4,
+        "calls": [
+          "open_item",
+          "p-c00002=1",
+          "cart_show",
+          "checkout 1100"
+        ],
+        "end": "bought",
+        "written": 1,
+        "receipt": {
+          "p-c00002": 1
+        },
+        "simulated_usd": 0.0028,
+        "emitted": [
+          {
+            "kind": "calls",
+            "requests": 4,
+            "model_calls": 7,
+            "steps": 4
+          }
+        ]
+      },
+      "quoted": {
+        "model_calls": 7,
+        "steps": 4,
+        "calls": [
+          "open_item",
+          "p-c00002=1",
+          "cart_show",
+          "checkout 1100"
+        ],
+        "end": "bought",
+        "written": 1,
+        "receipt": {
+          "p-c00002": 1
+        },
+        "simulated_usd": 0.0028,
+        "emitted": [
+          {
+            "kind": "calls",
+            "requests": 4,
+            "model_calls": 7,
+            "steps": 4
+          }
+        ]
+      }
+    }
+  }
+}

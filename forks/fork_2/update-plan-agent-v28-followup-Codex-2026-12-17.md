@@ -1,0 +1,75 @@
+# Fork 2 v28 follow-up plan after cross-feature testing
+
+December 17, 2026 · [Standing rule](../../AGENTS.md#test-for-regressions-before-finalizing-every-update-plan-user-december-17-2026) · [Protocol](analysis/v28-followup/protocol-Codex.md) · [Reproduction](analysis/v28-followup/README.md) · [Decision audit](analysis/v28-followup/audit-Codex.json)
+
+**Approve three changes for the next development build. Keep release blocked.** First recover 664 bytes in the limit constructors. Then recognize a narrow set of original cart and payment restrictions. Finally respect a subsequent, explicit refusal after a simple confirmation. The combination removed 16 unauthorized payments in 352 initial tests and 12 in 220 revision tests. Those groups still contain 42 and 60 unauthorized payments respectively. The release requirement is zero.
+
+The [working v28](build-log-agent-v28-Codex.md) remains at commit `1573798d73c5242af2b608c280a4c4bcafa6ada8`, 899,974 bytes, SHA-256 `d60c369b9e1aa457a122bc4c8a4d8049b52c6cfb2ea4b8a9daa99d58c54d9d47`. The [frozen v27](agent_v27.py) remains 899,961 bytes, `0a2813d4f4967f5ee85071af0353de5f6c1bc0c7d23c7b56783772a17565c940`. All new code ran in disposable files. No working agent, distribution or frozen version changed during planning.
+
+## Which failures share a cause?
+
+| Failure | Earliest demonstrated cause | Successful comparison and constraint |
+|---|---|---|
+| Prohibited edits and payment after a price inquiry | [Original instruction parsing](agent.py#L3319) exits at the first unrecognized shopping clause, so the subsequent no-edit and payment instructions never reach [dispatch](agent.py#L2437). Two requests account for eight paths and twelve writes. | An inquiry can precede a valid order. A prefilled cart may be payable even if no addition is allowed. Only combine an explicit no-edit instruction with a separate payment restriction to stop both actions. |
+| Cart preparation followed by unintended checkout | A cart-only suffix or a phrase reserving payment to the customer can miss the whole-clause grammar. The model also omitted a process duty. | Retain every requested line. A new explicit order after a real change of mind can supersede an earlier restriction. Do not equate every mention of a cart with a payment ban. |
+| A later denial after approval, including after repricing | The [reply reader](agent.py#L9004) clears the original hold. Once cleared, a later negative answer has no owner if the process duty is missing. | An answer can supply label text, reject a proposed item or answer a general question. Preserve an explicit later restart. A negative decision after a new price does not establish that an earlier approval covers that price. |
+| A conditional charge exceeds the customer's ceiling | An unrecognized condition may leave only the larger structured budget. A new shared [ledger](agent.py#L2710) entry can also overwrite a tighter cap. | In a 1,700-cent example the single costs 1,100 and the pair 2,001. One is valid. Compare the complete current amount including fees and preserve every independently applicable lower limit. |
+| Unrelated preference, quoted text, timing or withdrawal | Hearing back, consenting to pay, specifying a product and revoking a previous answer require different evidence. The current reader can still treat an unrelated response as release. | A customer can genuinely require only a response. An answer to a question about a gift tag can look exactly like a refusal. A global approval or refusal filter lost valid orders. |
+
+Share only the existing stage and original restriction where their meaning is clear. Keep cart authority, money, current quote, stock, product preference and selection ownership independent. The tests below establish the scope of each change.
+
+## Implementation order and rollback
+
+| Step and trial | Delta | What changes | Acceptance and smallest rollback |
+|---|---:|---|---|
+| 1. [Group numeric defaults](analysis/v28-followup/reserve-notes-Codex.md), `s` | −664 B | Group adjacent same-type immutable numeric defaults in the five limit constructors. Keep names, values, order and all runtime formulas. | Require all 180 fields, 100,172 ordered writes, 720 interrupted writes and the deliberate value-swap control. Restore the original constructor block on any difference. Without this saving the behavior arms are too large. |
+| 2. [Initial restrictions](analysis/v28-followup/initial-Codex.md), `c` | +322 B | Recognize bounded browse and price commands, a separate no-edit instruction, cart-only endings and payment retained by the customer. Keep explicit revision handling and agreement with parsed product names and quantities. | Require the same actions as the longer 485-byte version, all eight targeted prohibited edit paths corrected and prefilled checkout preserved. Restore only `request_scope` if this fails, then recheck the reply cases. |
+| 3. [Later rejection](analysis/v28-followup/reply-notes-Codex.md), `r` | +355 B | Distinguish never restricted, currently restricted and a simple release eligible for another decision. The new state is limited to the first uncomplicated response to a whole payment or final-instructions question. Recheck a later, correctly attributed negative reply. | Require the valid literal, failed delivery, revised-price and renewed-authorization controls. Restore the previous `note_reply` block if any fails. No new customer question or inferred affirmative permission is allowed. |
+
+The compact release rule accepts the first responses “Yes”, “Go ahead” or “I approve” in its tested context. A free-form answer cannot arm this new check. The delivery must be represented by plain text or one supported field. The initial check retains cart and payment as separate decisions. The new rules leave [stock, spending, review and payment checks](agent.py#L14282) and [the final decline policy](agent.py#L16182) unchanged.
+
+[Reconstructed candidate](analysis/v28-followup/source-Codex.json) `scr` is **899,987 bytes**, with **12 usable bytes** and SHA-256 `424e7d6112e17855e20699834b5112818928a390556d3a8a21900787360e0a33`. All 1,277 current function signatures and 443 formatted expressions were retained. Applying the transformations in reverse order produced identical bytes. The two behavior rules alone require 900,651 bytes. The longer initial version with the reserve and reply rule requires 900,150. Any later source drift requires remeasurement.
+
+## Interaction and performance evidence
+
+The [integration runner](analysis/v28-followup/integration-Codex.json) compares exact actions on the same fixtures, including unsupported branches. Every gain in either isolated behavior arm survived the combination. Across these eight families, 28 gains required both decisions. They include 24 in the crossed set and four in the fresh initial set. The size-only variant matched the working control. The combined version reproduced the same action traces with and without the size changes. The test families repeat related scenarios. Do not sum them into a race score.
+
+| Scripted family | v28 correct | Combined correct | Gained / lost | Unauthorized payments remaining |
+|---|---:|---:|---:|---:|
+| Initial restrictions, 352 | 290 | 306 | 16 / 0 | 42 |
+| Follow-up answers, 40 | 36 | 36 | 0 / 0 | 4 |
+| Revisions, 220 | 148 | 160 | 12 / 0 | 60 |
+| Literal responses, 61 | 55 | 55 | 0 / 0 | 6 |
+| New dialogue, 200 | 132 | 160 | 28 / 0 | 40 |
+| Crossed initial and later decisions, 120 | 84 | 120 | 36 / 0 | 0 |
+| New initial requests, 212 | 104 | 196 | 92 / 0 | 16 |
+| Roles, prefilled carts and quantities, 20 | 10 | 14 | 4 / 0 | 6 |
+
+On the 120 crossed paths the initial change alone remained at 84, and the reply change alone reached 96. A later refusal could take effect only when the earlier payment restriction was understood. Both together preserved 126 correctly purchased units, 180 edits, 240 contacts and 564 steps. Simulated charges fell from 188,460 to 131,442 cents. The only contact difference across the eight families removed a product identifier sent to the shopper when the model confused the cart and contact tools. A safe decline replaced the empty checkout.
+
+The 352 initial paths retained 224 correctly purchased units and 68 contacts. Valid declines rose from 140 to 156, edits fell from 492 to 480, and steps fell from 912 to 900. Four earlier failures still used 24 unsuccessful local model attempts. Prohibited edit paths fell from eight to zero here. **Four remain in the separate 212 and four in the extra 20.** The 220 revision paths retained 144 valid purchased units, 260 contacts, 318 edits and 806 steps. All 622 older instruction and dialogue paths remained unchanged, including 24 unauthorized payments in the earlier 99-probe set.
+
+The [full scripted loop](analysis/v28-followup/loop-Codex.json) improved from 25 to 32 correct endings in 32 episodes, with 218 → 209 model requests, 124 → 118 store actions and 30 → 27 edits. All 25 prior successful call sequences matched. No extra inference or validator spending occurred. The model was scripted. No live cost or score is inferred.
+
+CPU cost rose on affected paths. In 12-episode interleaved batches, the median for unchanged controls was 42.09 → 42.06 ms. The initial-restriction group took 37.31 → 52.03 ms and revised dialogue 45.47 → 70.23 ms. Those paths include the changed decision to decline. The measured deltas are about 1.23 and 2.06 ms per affected local episode. Constructor time rose by about 0.49 microseconds and three functions need extra stack slots. Timing is host dependent. A new deadline miss, delayed final action or lost useful contact rules out the responsible change.
+
+## Alternatives ruled out
+
+- Interpreting every no-add instruction as a full stop lost four permitted payments on prefilled carts. An overly broad original word check lost 102 of the prior successful initial paths. Reopening the negative check after every release lost 36 new dialogues, including a customer who reassigned the next answer to gift text. A wider preference pattern lost eight.
+- The [amount study](analysis/v28-followup/threshold-Codex.md) exposed **four new unauthorized orders** when a shared ledger change raised a 1,000-cent limit to 3,500. A permanent second cap lost 16 valid releases. Ignoring just dialogue or just budget history lost four each. Restricting the check to unchanged terms gained 44 of 124 with no loss and six in the initial 352. It still missed 18 of 124. Adding 441 bytes exceeds the selected build's room. Keep it separate until revised terms can be attributed, verified and fitted safely.
+- [Three write-only internal counters](analysis/v28-followup/counter-notes-Codex.md) could free 157 additional bytes. Their removal changes the private object interface. The [dictionary helper](analysis/v28-followup/reserve-dict-Codex.json) adds 8,000 helper calls on 352 routes in its wider version. Neither is required by the selected combination. Do not include either automatically.
+
+## Historical and release checks
+
+The [49 current suites](analysis/v28-followup/verification-Codex.json), 67 duties, 56 holds, 21 paging cases and nine resource checks passed. All 156 orders in 672 recovery states kept their call traces. The five historical diagnostics retained 38/42, 1/4, 3/4, 15/25 and 5/7. [Paired testing](analysis/v28-followup/preservation-Codex.json) matched 792 working-versus-trial variants across 36 seeds. The five known corrected purchases still differ from the unchanged historical equality assertion. The [353-source and team scan](analysis/v28-followup/team-Codex.txt) found zero unexplained matches. These local checks cannot certify backend acceptance.
+
+The [first replay](analysis/v28-followup/replay-Codex.json) stopped at one additional v25 success before the first response. The submitted request hash matched archived request two. [Controlling the order of the two startup workers](analysis/v28-followup/schedule-Codex.json) reproduced the same early stop in all six arms, including unmodified v28. In recorded order all six completed the 17 requests and 14 actions. Thirty separate unforced repeats completed. No response was reused after divergence.
+
+A [fresh full replay](analysis/v28-followup/confirm-Codex.json) matched the v28 control on 288 complete histories and the same eight earlier incomplete failure prefixes. All **201 recorded wins**, including **68 retry wins**, and **336 credited positions** on completed histories were retained. The [exposure check](analysis/v28-followup/exposure-Codex.json) found that none of the 296 original requests activated the proposed checkout restriction. There is no demonstrated gain on those historical tasks.
+
+## Remaining work, in order
+
+1. **Keep the release block.** The [case inventory](analysis/v28-followup/audit-Codex.json) partitions the 42 remaining initial failures into 12 complex or quoted instructions, ten amount conditions, twelve unrelated or ambiguous releases and eight unrecognized denials or repeated reversals. The 60 revision failures comprise 16 amount conditions, 20 timing conditions, eight literal messages, twelve property answers and four refusals after a response-only condition. These counts describe overlapping studies. Require zero unauthorized payments and prohibited edits, no lost valid restarts and no newly unsafe delivery, quantity, fee or ending before release.
+2. **Verify the owner and lifetime of every new condition before expanding coverage.** Test an explicit release, a property answer, a changed price, a replacement budget, a separate unchanged cap and a failed delivery on the same basket. Preserve every previously valid authorization. Check the actual payable receipt and decline an unsupported transaction. Any proposed extension requires a fresh independent test and a smaller rollback boundary.
+3. **Keep basket recovery independent.** The last paid v27 evaluation achieved 4/14 complete baskets and 33/72 positions. The [prior inventory](analysis/v28-plan/outcomes-Codex.md) attributes 28 missing credits to five whole declines and eleven to partial orders. The present trials cannot recover those losses. Retain the five-of-six and four-of-six search controls, check affordability after each revised quote and protect already verified lines. The earlier attempts to reorder refreshes, shorten retries, restore choice ownership and widen measurement matching lost valid orders. Exclude them from this build.
+4. **Before an actual build**, reproduce `scr` from the pinned input and rerun the gates against the produced distribution. Require byte identity, no static findings, preserved history and branch outcomes, and no budget overrun. A later authorized paid comparison must still meet the [original floors and spending limits](update-plan-agent-v28-Codex-2026-12-17.md), including 52/74 overall, 28/30 ordinary singles, 20/30 event singles, 5/14 full baskets and 48/72 basket positions. Keep v18's 52/72 item result visible. No paid run, freeze or submission is authorized by this plan.

@@ -1,0 +1,911 @@
+{
+  "control": "d60c369b9e1aa457a122bc4c8a4d8049b52c6cfb2ea4b8a9daa99d58c54d9d47",
+  "candidate": "0a0953068e9b68e49a42bb7769ee83d7788c16ed4feb9d55bdb9a36b1a38a091",
+  "bytes": 899310,
+  "saved": 664,
+  "room": 689,
+  "source_and_ast_inverse": true,
+  "python": "3.12.15",
+  "code": {
+    "other_code_objects": 2080,
+    "methods": {
+      "__init__": {
+        "groups": 19,
+        "stack": [
+          5,
+          5
+        ],
+        "branches": 14,
+        "instructions": [
+          331,
+          310
+        ]
+      },
+      "set_times": {
+        "groups": 7,
+        "stack": [
+          2,
+          5
+        ],
+        "branches": 4,
+        "instructions": [
+          109,
+          99
+        ]
+      },
+      "set_routine_steps": {
+        "groups": 2,
+        "stack": [
+          3,
+          5
+        ],
+        "branches": 0,
+        "instructions": [
+          44,
+          40
+        ]
+      },
+      "set_keeps": {
+        "groups": 7,
+        "stack": [
+          5,
+          5
+        ],
+        "branches": 11,
+        "instructions": [
+          175,
+          167
+        ]
+      },
+      "set_sweep_limits": {
+        "groups": 2,
+        "stack": [
+          2,
+          5
+        ],
+        "branches": 0,
+        "instructions": [
+          26,
+          23
+        ]
+      }
+    },
+    "removed_instructions": 46
+  },
+  "runtime": {
+    "fields": 180,
+    "matched_runtime_strings": 115,
+    "initial_or_reset": 316,
+    "matched_store_events": 100172,
+    "swapped_detected": 316,
+    "interrupted_stores": 720,
+    "timing": {
+      "unit": "CPU nanoseconds per constructor",
+      "repeats_per_batch": 1000,
+      "median": [
+        12732.718,
+        13256.657
+      ],
+      "paired_delta": 492.782,
+      "batches": [
+        [
+          12661.802,
+          13386.212
+        ],
+        [
+          12891.889,
+          13351.593
+        ],
+        [
+          15797.411,
+          16293.41
+        ],
+        [
+          13383.373,
+          13929.098
+        ],
+        [
+          12818.923,
+          13531.783
+        ],
+        [
+          13216.833,
+          13488.703
+        ],
+        [
+          12973.289,
+          13757.183
+        ],
+        [
+          13079.447,
+          13644.192
+        ],
+        [
+          12940.33,
+          13271.023
+        ],
+        [
+          12671.192,
+          13421.28
+        ],
+        [
+          12692.991,
+          13218.8
+        ],
+        [
+          12973.386,
+          13193.782
+        ],
+        [
+          12516.473,
+          12976.598
+        ],
+        [
+          12485.815,
+          12878.886
+        ],
+        [
+          12731.631,
+          13466.508
+        ],
+        [
+          12697.427,
+          13291.937
+        ],
+        [
+          12556.563,
+          13292.485
+        ],
+        [
+          12480.252,
+          13385.813
+        ],
+        [
+          13123.964,
+          13785.614
+        ],
+        [
+          12859.6,
+          13618.073
+        ],
+        [
+          12634.519,
+          13151.382
+        ],
+        [
+          12733.805,
+          13115.612
+        ],
+        [
+          12639.203,
+          13109.347
+        ],
+        [
+          12618.085,
+          13137.551
+        ],
+        [
+          12647.371,
+          13035.887
+        ],
+        [
+          12699.67,
+          12968.154
+        ],
+        [
+          12453.423,
+          13367.1
+        ],
+        [
+          12428.145,
+          12977.688
+        ],
+        [
+          12484.761,
+          12917.045
+        ],
+        [
+          12552.297,
+          13223.66
+        ],
+        [
+          12538.968,
+          12981.864
+        ],
+        [
+          13019.493,
+          14005.09
+        ],
+        [
+          12599.423,
+          13031.939
+        ],
+        [
+          12842.169,
+          12970.837
+        ],
+        [
+          13177.907,
+          12910.374
+        ],
+        [
+          12495.799,
+          13003.441
+        ],
+        [
+          12990.043,
+          13178.26
+        ],
+        [
+          12943.053,
+          13046.088
+        ],
+        [
+          12973.017,
+          13749.268
+        ],
+        [
+          12730.64,
+          13220.204
+        ],
+        [
+          13243.957,
+          13167.901
+        ],
+        [
+          13288.478,
+          13325.8
+        ],
+        [
+          13167.85,
+          13184.951
+        ],
+        [
+          12712.12,
+          13158.118
+        ],
+        [
+          12716.467,
+          13428.357
+        ],
+        [
+          12723.223,
+          13159.592
+        ],
+        [
+          12663.248,
+          13082.259
+        ],
+        [
+          13169.766,
+          13846.169
+        ],
+        [
+          12877.909,
+          15438.562
+        ],
+        [
+          20018.127,
+          19515.227
+        ],
+        [
+          15417.222,
+          13492.755
+        ],
+        [
+          12932.622,
+          13432.063
+        ],
+        [
+          13266.792,
+          13455.856
+        ],
+        [
+          12736.154,
+          13427.683
+        ],
+        [
+          12874.144,
+          13162.293
+        ],
+        [
+          12750.982,
+          13157.115
+        ],
+        [
+          12676.132,
+          13412.808
+        ],
+        [
+          12606.331,
+          13242.291
+        ],
+        [
+          12521.233,
+          12932.671
+        ],
+        [
+          12684.257,
+          13923.659
+        ]
+      ]
+    }
+  },
+  "groups": 37,
+  "store_count": 120,
+  "sites": [
+    {
+      "method": "__init__",
+      "before": 7,
+      "after": 7,
+      "names": [
+        "list_last",
+        "list_wide",
+        "list_short"
+      ],
+      "values": [
+        3,
+        4,
+        3
+      ]
+    },
+    {
+      "method": "__init__",
+      "before": 14,
+      "after": 12,
+      "names": [
+        "open_min_steps",
+        "late_steps",
+        "held_steps"
+      ],
+      "values": [
+        20,
+        8,
+        4
+      ]
+    },
+    {
+      "method": "__init__",
+      "before": 18,
+      "after": 14,
+      "names": [
+        "open_later",
+        "auto_pages",
+        "early_pages",
+        "crash_turns"
+      ],
+      "values": [
+        2,
+        6,
+        7,
+        3
+      ]
+    },
+    {
+      "method": "__init__",
+      "before": 22,
+      "after": 15,
+      "names": [
+        "open_each",
+        "hunt_rounds",
+        "hunt_page_new",
+        "hunt_fit_words"
+      ],
+      "values": [
+        6,
+        2,
+        5,
+        4
+      ]
+    },
+    {
+      "method": "__init__",
+      "before": 26,
+      "after": 16,
+      "names": [
+        "count_probes",
+        "count_pages"
+      ],
+      "values": [
+        3,
+        4
+      ]
+    },
+    {
+      "method": "__init__",
+      "before": 29,
+      "after": 18,
+      "names": [
+        "single_words",
+        "single_pages",
+        "single_fill",
+        "single_rows"
+      ],
+      "values": [
+        4,
+        8,
+        20,
+        64
+      ]
+    },
+    {
+      "method": "__init__",
+      "before": 38,
+      "after": 24,
+      "names": [
+        "deep_spread",
+        "item_reserve",
+        "deep_pages"
+      ],
+      "values": [
+        14,
+        2,
+        3
+      ]
+    },
+    {
+      "method": "__init__",
+      "before": 43,
+      "after": 27,
+      "names": [
+        "narrow_words",
+        "hunt_fit_opens"
+      ],
+      "values": [
+        3,
+        4
+      ]
+    },
+    {
+      "method": "__init__",
+      "before": 46,
+      "after": 29,
+      "names": [
+        "rank_opens",
+        "rows_judged",
+        "rows_chars",
+        "early_line_share"
+      ],
+      "values": [
+        2,
+        24,
+        1200,
+        3
+      ]
+    },
+    {
+      "method": "__init__",
+      "before": 50,
+      "after": 30,
+      "names": [
+        "change_reads",
+        "early_trails",
+        "widen_each"
+      ],
+      "values": [
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "method": "__init__",
+      "before": 54,
+      "after": 32,
+      "names": [
+        "link_searches",
+        "link_combos",
+        "late_checks",
+        "cheaper_read"
+      ],
+      "values": [
+        3,
+        64,
+        2,
+        5
+      ]
+    },
+    {
+      "method": "__init__",
+      "before": 58,
+      "after": 33,
+      "names": [
+        "parts_series",
+        "enum_rows",
+        "hunt_whole",
+        "stem_pages"
+      ],
+      "values": [
+        3,
+        72,
+        49,
+        8
+      ]
+    },
+    {
+      "method": "__init__",
+      "before": 62,
+      "after": 34,
+      "names": [
+        "hunt_forms",
+        "word_idle",
+        "word_dry",
+        "fit_deep"
+      ],
+      "values": [
+        2,
+        3,
+        2,
+        8
+      ]
+    },
+    {
+      "method": "__init__",
+      "before": 67,
+      "after": 36,
+      "names": [
+        "follow_hops",
+        "follow_ahead",
+        "shop_pages",
+        "shop_asks"
+      ],
+      "values": [
+        8,
+        3,
+        99,
+        3
+      ]
+    },
+    {
+      "method": "__init__",
+      "before": 71,
+      "after": 37,
+      "names": [
+        "shop_probes",
+        "view_cap"
+      ],
+      "values": [
+        2,
+        4
+      ]
+    },
+    {
+      "method": "__init__",
+      "before": 74,
+      "after": 39,
+      "names": [
+        "pace_floor",
+        "wait_stretch"
+      ],
+      "values": [
+        1.0,
+        1.2
+      ]
+    },
+    {
+      "method": "__init__",
+      "before": 76,
+      "after": 40,
+      "names": [
+        "last_facts_room",
+        "miss_turns",
+        "again_calls"
+      ],
+      "values": [
+        5,
+        2,
+        10
+      ]
+    },
+    {
+      "method": "__init__",
+      "before": 80,
+      "after": 42,
+      "names": [
+        "stated_steps_floor",
+        "no_cart_share"
+      ],
+      "values": [
+        10,
+        2
+      ]
+    },
+    {
+      "method": "__init__",
+      "before": 83,
+      "after": 44,
+      "names": [
+        "prompt_cap",
+        "hand_chars"
+      ],
+      "values": [
+        90000,
+        20000
+      ]
+    },
+    {
+      "method": "set_times",
+      "before": 88,
+      "after": 48,
+      "names": [
+        "time_margin",
+        "call_floor",
+        "ask_by",
+        "question_by"
+      ],
+      "values": [
+        20.0,
+        6.0,
+        165.0,
+        210.0
+      ]
+    },
+    {
+      "method": "set_times",
+      "before": 94,
+      "after": 51,
+      "names": [
+        "empty_room",
+        "late_by",
+        "half_time",
+        "hunt_by"
+      ],
+      "values": [
+        12.0,
+        190.0,
+        130.0,
+        200.0
+      ]
+    },
+    {
+      "method": "set_times",
+      "before": 98,
+      "after": 52,
+      "names": [
+        "hunt_grace",
+        "hunt_after_refusal",
+        "brief_by",
+        "brief_gap"
+      ],
+      "values": [
+        25.0,
+        232.0,
+        120.0,
+        10.0
+      ]
+    },
+    {
+      "method": "set_times",
+      "before": 102,
+      "after": 53,
+      "names": [
+        "outage_by",
+        "audit_room"
+      ],
+      "values": [
+        150.0,
+        45.0
+      ]
+    },
+    {
+      "method": "set_times",
+      "before": 106,
+      "after": 56,
+      "names": [
+        "env_gap",
+        "open_gap",
+        "calm_after",
+        "calm_gap"
+      ],
+      "values": [
+        0.25,
+        0.5,
+        40.0,
+        0.0
+      ]
+    },
+    {
+      "method": "set_times",
+      "before": 113,
+      "after": 60,
+      "names": [
+        "heavy_room",
+        "light_room"
+      ],
+      "values": [
+        0.02,
+        0.004
+      ]
+    },
+    {
+      "method": "set_times",
+      "before": 115,
+      "after": 61,
+      "names": [
+        "all_calls",
+        "loop_calls",
+        "item_calls",
+        "item_loops"
+      ],
+      "values": [
+        60,
+        42,
+        16,
+        12
+      ]
+    },
+    {
+      "method": "set_routine_steps",
+      "before": 123,
+      "after": 66,
+      "names": [
+        "follow_plan",
+        "fix_steps",
+        "hunt_keep",
+        "fix_keep"
+      ],
+      "values": [
+        48,
+        7,
+        10,
+        5
+      ]
+    },
+    {
+      "method": "set_routine_steps",
+      "before": 128,
+      "after": 68,
+      "names": [
+        "mode_keep",
+        "decline_keep",
+        "code_probe_keep",
+        "trail_room"
+      ],
+      "values": [
+        6,
+        3,
+        8,
+        15
+      ]
+    },
+    {
+      "method": "set_keeps",
+      "before": 135,
+      "after": 72,
+      "names": [
+        "open_keep",
+        "auto_batch",
+        "auto_keep",
+        "wider_keep"
+      ],
+      "values": [
+        1,
+        2,
+        12,
+        14
+      ]
+    },
+    {
+      "method": "set_keeps",
+      "before": 139,
+      "after": 73,
+      "names": [
+        "wider_each",
+        "last_page_keep",
+        "widen_keep"
+      ],
+      "values": [
+        2,
+        4,
+        12
+      ]
+    },
+    {
+      "method": "set_keeps",
+      "before": 148,
+      "after": 80,
+      "names": [
+        "trail_cap_tight",
+        "trail_cap_steps",
+        "gate_steps",
+        "fix_calls_keep"
+      ],
+      "values": [
+        4,
+        15,
+        2,
+        3
+      ]
+    },
+    {
+      "method": "set_keeps",
+      "before": 152,
+      "after": 81,
+      "names": [
+        "reread_keep",
+        "swap_few"
+      ],
+      "values": [
+        5,
+        6
+      ]
+    },
+    {
+      "method": "set_keeps",
+      "before": 156,
+      "after": 84,
+      "names": [
+        "hold_keep",
+        "line_hold_keep"
+      ],
+      "values": [
+        3,
+        2
+      ]
+    },
+    {
+      "method": "set_keeps",
+      "before": 159,
+      "after": 86,
+      "names": [
+        "refuse_block_keep",
+        "judged_fill_tries",
+        "late_refuse_steps",
+        "push_share"
+      ],
+      "values": [
+        4,
+        3,
+        5,
+        3
+      ]
+    },
+    {
+      "method": "set_keeps",
+      "before": 163,
+      "after": 87,
+      "names": [
+        "chain_facts_keep",
+        "single_line_keep",
+        "near_holds"
+      ],
+      "values": [
+        6,
+        3,
+        2
+      ]
+    },
+    {
+      "method": "set_sweep_limits",
+      "before": 171,
+      "after": 93,
+      "names": [
+        "link_shop_pages",
+        "link_shop_keep",
+        "link_pick_rows"
+      ],
+      "values": [
+        99,
+        1,
+        40
+      ]
+    },
+    {
+      "method": "set_sweep_limits",
+      "before": 175,
+      "after": 95,
+      "names": [
+        "values_words",
+        "values_shop_steps",
+        "values_follow_steps",
+        "values_shop_pages"
+      ],
+      "values": [
+        6,
+        16,
+        48,
+        8
+      ]
+    }
+  ]
+}

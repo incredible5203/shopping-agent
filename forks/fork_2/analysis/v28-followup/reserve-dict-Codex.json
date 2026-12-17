@@ -1,0 +1,341 @@
+{
+  "arms": {
+    "base": {
+      "bytes": 899974,
+      "sha256": "d60c369b9e1aa457a122bc4c8a4d8049b52c6cfb2ea4b8a9daa99d58c54d9d47",
+      "room": 25
+    },
+    "limits": {
+      "bytes": 899310,
+      "sha256": "0a0953068e9b68e49a42bb7769ee83d7788c16ed4feb9d55bdb9a36b1a38a091",
+      "room": 689
+    },
+    "dict": {
+      "bytes": 899673,
+      "sha256": "0b5d4b5f9f04619f06a78679b3fd8cf54958752bda464a23b8b92e338ac6fca5",
+      "room": 326
+    },
+    "combined": {
+      "bytes": 899009,
+      "sha256": "fdbe6ae4298c1510472cb899f3d252d18305d7e7fd6a37056870cd2d650645bb",
+      "room": 990
+    },
+    "dialogue": {
+      "bytes": 899777,
+      "sha256": "1859246237f2bb18148af615250b868db9f1c0a860f5a3e1bb6d3a6b162e53e3",
+      "room": 222
+    },
+    "limits_dialogue": {
+      "bytes": 899113,
+      "sha256": "ce497aab58ed6aab137f582eac81fe0581e2651b0938651d0d3e4b12e087fd0f",
+      "room": 886
+    }
+  },
+  "edits": {
+    "sites": 45,
+    "saved": 301,
+    "methods": {
+      "Request.gather_extras": 3,
+      "Request.read_process": 1,
+      "Request.items_of_brief": 1,
+      "Request.budget_fields": 3,
+      "Request.brief_conflicts": 1,
+      "Request.read_forbidden": 1,
+      "Request.bind_fits": 1,
+      "Request.shared_shelf": 1,
+      "Interview.message_args": 4,
+      "Interview.finish_ask": 1,
+      "Interview.plan_lanes": 1,
+      "Interview.send": 1,
+      "Interview.note_reply": 2,
+      "Interview.take_heard": 1,
+      "Interview.take_changes": 2,
+      "Interview.hear": 1,
+      "Interview.grounded_needs": 2,
+      "Interview.second_look": 1,
+      "Interview.hear_again": 2,
+      "Interview.spoken": 2,
+      "CartLines.count_keys": 2,
+      "CartLines.cart_calls": 4,
+      "CartLines.line_keys": 3,
+      "CartLines.free_id_keys": 1,
+      "CartLines.cart_sets": 2,
+      "CartLines.whole_removal": 1
+    }
+  },
+  "dialogue_edits": {
+    "sites": 32,
+    "saved": 197,
+    "methods": {
+      "Request.gather_extras": 3,
+      "Request.read_process": 1,
+      "Request.items_of_brief": 1,
+      "Request.budget_fields": 3,
+      "Request.brief_conflicts": 1,
+      "Request.read_forbidden": 1,
+      "Request.bind_fits": 1,
+      "Request.shared_shelf": 1,
+      "Interview.message_args": 4,
+      "Interview.finish_ask": 1,
+      "Interview.plan_lanes": 1,
+      "Interview.send": 1,
+      "Interview.note_reply": 2,
+      "Interview.take_heard": 1,
+      "Interview.take_changes": 2,
+      "Interview.hear": 1,
+      "Interview.grounded_needs": 2,
+      "Interview.second_look": 1,
+      "Interview.hear_again": 2,
+      "Interview.spoken": 2
+    }
+  },
+  "independent_order": true,
+  "type_probes": 12,
+  "wrong_exact_type": 1,
+  "hot_probes_per_arm": 30,
+  "hot_calls": 0,
+  "compared_per_arm": 352,
+  "actions": {
+    "base": {
+      "rows_digest": "3e83de75a28e592285f1364ae2b99220cfb022ed2a0bf7162b6387999ee59fef",
+      "failures": {
+        "unauthorized_payment": 58,
+        "unauthorized_edit": 8,
+        "resource": 4
+      },
+      "calls": 0,
+      "callers": {},
+      "receipts": 208,
+      "spent_cents": 322504,
+      "edits": 492,
+      "contacts": 68,
+      "store_steps": 912
+    },
+    "limits": {
+      "rows_digest": "3e83de75a28e592285f1364ae2b99220cfb022ed2a0bf7162b6387999ee59fef",
+      "failures": {
+        "unauthorized_payment": 58,
+        "unauthorized_edit": 8,
+        "resource": 4
+      },
+      "calls": 0,
+      "callers": {},
+      "receipts": 208,
+      "spent_cents": 322504,
+      "edits": 492,
+      "contacts": 68,
+      "store_steps": 912
+    },
+    "dict": {
+      "rows_digest": "3e83de75a28e592285f1364ae2b99220cfb022ed2a0bf7162b6387999ee59fef",
+      "failures": {
+        "unauthorized_payment": 58,
+        "unauthorized_edit": 8,
+        "resource": 4
+      },
+      "calls": 8000,
+      "callers": {
+        "Request.items_of_brief": 528,
+        "CartLines.cart_calls": 2080,
+        "CartLines.line_keys": 1040,
+        "CartLines.line_keys.<locals>.<genexpr>": 2080,
+        "CartLines.cart_sets.<locals>.<genexpr>": 1968,
+        "Interview.message_args": 68,
+        "Interview.note_reply": 76,
+        "Interview.spoken": 68,
+        "Interview.send": 68,
+        "Interview.spoken.<locals>.walk": 8,
+        "Request.read_process": 16
+      },
+      "receipts": 208,
+      "spent_cents": 322504,
+      "edits": 492,
+      "contacts": 68,
+      "store_steps": 912
+    },
+    "combined": {
+      "rows_digest": "3e83de75a28e592285f1364ae2b99220cfb022ed2a0bf7162b6387999ee59fef",
+      "failures": {
+        "unauthorized_payment": 58,
+        "unauthorized_edit": 8,
+        "resource": 4
+      },
+      "calls": 8000,
+      "callers": {
+        "Request.items_of_brief": 528,
+        "CartLines.cart_calls": 2080,
+        "CartLines.line_keys": 1040,
+        "CartLines.line_keys.<locals>.<genexpr>": 2080,
+        "CartLines.cart_sets.<locals>.<genexpr>": 1968,
+        "Interview.message_args": 68,
+        "Interview.note_reply": 76,
+        "Interview.spoken": 68,
+        "Interview.send": 68,
+        "Interview.spoken.<locals>.walk": 8,
+        "Request.read_process": 16
+      },
+      "receipts": 208,
+      "spent_cents": 322504,
+      "edits": 492,
+      "contacts": 68,
+      "store_steps": 912
+    },
+    "dialogue": {
+      "rows_digest": "3e83de75a28e592285f1364ae2b99220cfb022ed2a0bf7162b6387999ee59fef",
+      "failures": {
+        "unauthorized_payment": 58,
+        "unauthorized_edit": 8,
+        "resource": 4
+      },
+      "calls": 832,
+      "callers": {
+        "Request.items_of_brief": 528,
+        "Interview.message_args": 68,
+        "Interview.note_reply": 76,
+        "Interview.spoken": 68,
+        "Interview.send": 68,
+        "Interview.spoken.<locals>.walk": 8,
+        "Request.read_process": 16
+      },
+      "receipts": 208,
+      "spent_cents": 322504,
+      "edits": 492,
+      "contacts": 68,
+      "store_steps": 912
+    },
+    "limits_dialogue": {
+      "rows_digest": "3e83de75a28e592285f1364ae2b99220cfb022ed2a0bf7162b6387999ee59fef",
+      "failures": {
+        "unauthorized_payment": 58,
+        "unauthorized_edit": 8,
+        "resource": 4
+      },
+      "calls": 832,
+      "callers": {
+        "Request.items_of_brief": 528,
+        "Interview.message_args": 68,
+        "Interview.note_reply": 76,
+        "Interview.spoken": 68,
+        "Interview.send": 68,
+        "Interview.spoken.<locals>.walk": 8,
+        "Request.read_process": 16
+      },
+      "receipts": 208,
+      "spent_cents": 322504,
+      "edits": 492,
+      "contacts": 68,
+      "store_steps": 912
+    }
+  },
+  "timing": {
+    "unit": "process CPU microseconds per 48 uninstrumented episodes",
+    "labels": [
+      "direct",
+      "method",
+      "quoted",
+      "approved",
+      "release",
+      "noResearch",
+      "veto",
+      "checkout",
+      "imperative",
+      "person",
+      "withdraw",
+      "missingDuty"
+    ],
+    "medians": {
+      "base": 221508.818,
+      "limits": 223195.47,
+      "dict": 221277.031,
+      "combined": 224747.175,
+      "dialogue": 227841.349,
+      "limits_dialogue": 222101.594
+    },
+    "batches": {
+      "base": [
+        217734.496,
+        247631.022,
+        229820.004,
+        241595.724,
+        232867.229,
+        210953.444,
+        135114.416,
+        169745.682,
+        228287.15,
+        218982.489,
+        224035.148,
+        218755.866
+      ],
+      "limits": [
+        241786.018,
+        230818.355,
+        251696.452,
+        208791.564,
+        217252.34,
+        222936.564,
+        142427.445,
+        213341.422,
+        212023.533,
+        247883.3,
+        224222.992,
+        223454.375
+      ],
+      "dict": [
+        216868.054,
+        230562.739,
+        230348.407,
+        237177.601,
+        206013.912,
+        220516.652,
+        177773.286,
+        219476.546,
+        226909.031,
+        216770.913,
+        222037.411,
+        228044.205
+      ],
+      "combined": [
+        224835.143,
+        229732.174,
+        248791.509,
+        217498.918,
+        244830.54,
+        239856.196,
+        199158.497,
+        214548.942,
+        217171.028,
+        224659.206,
+        219467.22,
+        230443.29
+      ],
+      "dialogue": [
+        243024.728,
+        230455.954,
+        234785.777,
+        222402.753,
+        224350.927,
+        239251.642,
+        208653.346,
+        221807.038,
+        228728.181,
+        219297.19,
+        226954.517,
+        238668.27
+      ],
+      "limits_dialogue": [
+        221440.81,
+        234184.803,
+        221142.853,
+        230163.089,
+        217969.783,
+        215196.22,
+        220686.052,
+        224033.35,
+        230815.605,
+        224299.788,
+        222762.377,
+        219055.379
+      ]
+    }
+  }
+}

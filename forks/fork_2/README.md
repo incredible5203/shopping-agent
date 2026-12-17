@@ -10,6 +10,14 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 17, 2026.** The [v28 follow-up plan](update-plan-agent-v28-followup-Codex-2026-12-17.md)
+recovers 664 bytes for two changes to the handling of customer instructions.
+The [combined offline trial](analysis/v28-followup/README.md) improved initial
+decisions from 290 to 306 of 352 and later decisions from 148 to 160 of 220.
+It retained all 201 recorded wins on repeat replay. The remaining 42 and 60
+unauthorized payments block release. The working agent remains at `1573798d7`.
+No paid score improvement has been established.
+
 **December 17, 2026.** The [v28 development build](build-log-agent-v28-Codex.md)
 is 899,974 bytes. It checks explicit customer restrictions even when the
 model omits an approval step. [Offline tests](analysis/v28-build/README.md)
