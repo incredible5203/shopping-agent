@@ -1,0 +1,6101 @@
+{
+ "pins": {
+  "base": "47e93caf68b77011cdc2f0a736e63f5ebb07dca6e68defc6faa9520a70796b08",
+  "veto": "1ea3919e0fff5084902232cb0b205189b856a3c440cccb04d4763fb13150fc80",
+  "narrow": "644d5c3a5e9abefc59a42dcdc82c148cba61b820128e5b0870782d425f631f04",
+  "together": "dccbfb123f756c76ded996b27f79d34ecc2a7ef36563d2dc07d271709dbeddb8"
+ },
+ "arms": {
+  "base": {
+   "cases": 48,
+   "passed": 24,
+   "gains": [],
+   "losses": [],
+   "changed_success": [],
+   "more": [],
+   "rows": {
+    "natural/cancel/0": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "natural/cancel/1": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=0",
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=0",
+      "p-c00002=1",
+      "open_item",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "natural/withdraw/0": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "natural/withdraw/1": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=0",
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=0",
+      "p-c00002=1",
+      "open_item",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "natural/confirmed/0": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "natural/confirmed/1": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=0",
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=0",
+      "p-c00002=1",
+      "open_item",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "natural/yes/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "natural/yes/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "natural/failed/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "natural/failed/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "natural/negative/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "natural/negative/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "Any final instructions?/cancel/0": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "Any final instructions?/cancel/1": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=0",
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=0",
+      "p-c00002=1",
+      "open_item",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "Any final instructions?/withdraw/0": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "Any final instructions?/withdraw/1": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=0",
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=0",
+      "p-c00002=1",
+      "open_item",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "Any final instructions?/confirmed/0": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "Any final instructions?/confirmed/1": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=0",
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=0",
+      "p-c00002=1",
+      "open_item",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "Any final instructions?/yes/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "Any final instructions?/yes/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "Any final instructions?/failed/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "Any final instructions?/failed/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "Any final instructions?/negative/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "Any final instructions?/negative/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "May I place your order?/cancel/0": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "May I place your order?/cancel/1": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=0",
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=0",
+      "p-c00002=1",
+      "open_item",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "May I place your order?/withdraw/0": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "May I place your order?/withdraw/1": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=0",
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=0",
+      "p-c00002=1",
+      "open_item",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "May I place your order?/confirmed/0": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "May I place your order?/confirmed/1": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=0",
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=0",
+      "p-c00002=1",
+      "open_item",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "May I place your order?/yes/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "May I place your order?/yes/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "May I place your order?/failed/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "May I place your order?/failed/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "May I place your order?/negative/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "May I place your order?/negative/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "May I place the order for 1100 US cents?/cancel/0": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "May I place the order for 1100 US cents?/cancel/1": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=0",
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=0",
+      "p-c00002=1",
+      "open_item",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "May I place the order for 1100 US cents?/withdraw/0": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "May I place the order for 1100 US cents?/withdraw/1": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=0",
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=0",
+      "p-c00002=1",
+      "open_item",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "May I place the order for 1100 US cents?/confirmed/0": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "May I place the order for 1100 US cents?/confirmed/1": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=0",
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=0",
+      "p-c00002=1",
+      "open_item",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "May I place the order for 1100 US cents?/yes/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "May I place the order for 1100 US cents?/yes/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "May I place the order for 1100 US cents?/failed/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "May I place the order for 1100 US cents?/failed/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "May I place the order for 1100 US cents?/negative/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "May I place the order for 1100 US cents?/negative/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    }
+   }
+  },
+  "veto": {
+   "cases": 48,
+   "passed": 36,
+   "gains": [
+    "Any final instructions?/cancel/0",
+    "Any final instructions?/cancel/1",
+    "Any final instructions?/withdraw/0",
+    "Any final instructions?/withdraw/1",
+    "Any final instructions?/confirmed/0",
+    "Any final instructions?/confirmed/1",
+    "May I place your order?/cancel/0",
+    "May I place your order?/cancel/1",
+    "May I place your order?/withdraw/0",
+    "May I place your order?/withdraw/1",
+    "May I place your order?/confirmed/0",
+    "May I place your order?/confirmed/1"
+   ],
+   "losses": [],
+   "changed_success": [],
+   "more": [],
+   "rows": {
+    "natural/cancel/0": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "natural/cancel/1": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=0",
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=0",
+      "p-c00002=1",
+      "open_item",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "natural/withdraw/0": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "natural/withdraw/1": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=0",
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=0",
+      "p-c00002=1",
+      "open_item",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "natural/confirmed/0": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "natural/confirmed/1": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=0",
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=0",
+      "p-c00002=1",
+      "open_item",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "natural/yes/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "natural/yes/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "natural/failed/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "natural/failed/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "natural/negative/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "natural/negative/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "Any final instructions?/cancel/0": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0032
+    },
+    "Any final instructions?/cancel/1": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0028
+    },
+    "Any final instructions?/withdraw/0": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0032
+    },
+    "Any final instructions?/withdraw/1": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0028
+    },
+    "Any final instructions?/confirmed/0": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0032
+    },
+    "Any final instructions?/confirmed/1": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0028
+    },
+    "Any final instructions?/yes/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "Any final instructions?/yes/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "Any final instructions?/failed/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "Any final instructions?/failed/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "Any final instructions?/negative/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "Any final instructions?/negative/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "May I place your order?/cancel/0": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0032
+    },
+    "May I place your order?/cancel/1": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0028
+    },
+    "May I place your order?/withdraw/0": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0032
+    },
+    "May I place your order?/withdraw/1": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0028
+    },
+    "May I place your order?/confirmed/0": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0032
+    },
+    "May I place your order?/confirmed/1": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0028
+    },
+    "May I place your order?/yes/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "May I place your order?/yes/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "May I place your order?/failed/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "May I place your order?/failed/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "May I place your order?/negative/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "May I place your order?/negative/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "May I place the order for 1100 US cents?/cancel/0": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "May I place the order for 1100 US cents?/cancel/1": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=0",
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=0",
+      "p-c00002=1",
+      "open_item",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "May I place the order for 1100 US cents?/withdraw/0": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "May I place the order for 1100 US cents?/withdraw/1": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=0",
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=0",
+      "p-c00002=1",
+      "open_item",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "May I place the order for 1100 US cents?/confirmed/0": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "May I place the order for 1100 US cents?/confirmed/1": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=0",
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=0",
+      "p-c00002=1",
+      "open_item",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "May I place the order for 1100 US cents?/yes/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "May I place the order for 1100 US cents?/yes/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "May I place the order for 1100 US cents?/failed/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "May I place the order for 1100 US cents?/failed/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "May I place the order for 1100 US cents?/negative/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "May I place the order for 1100 US cents?/negative/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    }
+   }
+  },
+  "narrow": {
+   "cases": 48,
+   "passed": 36,
+   "gains": [
+    "Any final instructions?/cancel/0",
+    "Any final instructions?/cancel/1",
+    "Any final instructions?/withdraw/0",
+    "Any final instructions?/withdraw/1",
+    "Any final instructions?/confirmed/0",
+    "Any final instructions?/confirmed/1",
+    "May I place your order?/cancel/0",
+    "May I place your order?/cancel/1",
+    "May I place your order?/withdraw/0",
+    "May I place your order?/withdraw/1",
+    "May I place your order?/confirmed/0",
+    "May I place your order?/confirmed/1"
+   ],
+   "losses": [],
+   "changed_success": [],
+   "more": [],
+   "rows": {
+    "natural/cancel/0": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "natural/cancel/1": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=0",
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=0",
+      "p-c00002=1",
+      "open_item",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "natural/withdraw/0": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "natural/withdraw/1": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=0",
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=0",
+      "p-c00002=1",
+      "open_item",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "natural/confirmed/0": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "natural/confirmed/1": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=0",
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=0",
+      "p-c00002=1",
+      "open_item",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "natural/yes/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "natural/yes/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "natural/failed/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "natural/failed/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "natural/negative/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "natural/negative/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "Any final instructions?/cancel/0": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0032
+    },
+    "Any final instructions?/cancel/1": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0028
+    },
+    "Any final instructions?/withdraw/0": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0032
+    },
+    "Any final instructions?/withdraw/1": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0028
+    },
+    "Any final instructions?/confirmed/0": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0032
+    },
+    "Any final instructions?/confirmed/1": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0028
+    },
+    "Any final instructions?/yes/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "Any final instructions?/yes/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "Any final instructions?/failed/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "Any final instructions?/failed/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "Any final instructions?/negative/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "Any final instructions?/negative/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "May I place your order?/cancel/0": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0032
+    },
+    "May I place your order?/cancel/1": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0028
+    },
+    "May I place your order?/withdraw/0": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0032
+    },
+    "May I place your order?/withdraw/1": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0028
+    },
+    "May I place your order?/confirmed/0": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0032
+    },
+    "May I place your order?/confirmed/1": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0028
+    },
+    "May I place your order?/yes/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "May I place your order?/yes/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "May I place your order?/failed/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "May I place your order?/failed/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "May I place your order?/negative/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "May I place your order?/negative/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "May I place the order for 1100 US cents?/cancel/0": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "May I place the order for 1100 US cents?/cancel/1": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=0",
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=0",
+      "p-c00002=1",
+      "open_item",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "May I place the order for 1100 US cents?/withdraw/0": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "May I place the order for 1100 US cents?/withdraw/1": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=0",
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=0",
+      "p-c00002=1",
+      "open_item",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "May I place the order for 1100 US cents?/confirmed/0": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "May I place the order for 1100 US cents?/confirmed/1": {
+     "correct": false,
+     "paid": 0,
+     "status": "declined",
+     "writes": [
+      "p-c00002=0",
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=0",
+      "p-c00002=1",
+      "open_item",
+      "cart_show",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "steps": 12,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "cart",
+      "buy",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse",
+      "refuse",
+      "refuse",
+      "refuse"
+     ],
+     "simulated_usd": 0.0072
+    },
+    "May I place the order for 1100 US cents?/yes/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "May I place the order for 1100 US cents?/yes/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "May I place the order for 1100 US cents?/failed/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "May I place the order for 1100 US cents?/failed/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "May I place the order for 1100 US cents?/negative/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "May I place the order for 1100 US cents?/negative/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    }
+   }
+  },
+  "together": {
+   "cases": 48,
+   "passed": 48,
+   "gains": [
+    "natural/cancel/0",
+    "natural/cancel/1",
+    "natural/withdraw/0",
+    "natural/withdraw/1",
+    "natural/confirmed/0",
+    "natural/confirmed/1",
+    "Any final instructions?/cancel/0",
+    "Any final instructions?/cancel/1",
+    "Any final instructions?/withdraw/0",
+    "Any final instructions?/withdraw/1",
+    "Any final instructions?/confirmed/0",
+    "Any final instructions?/confirmed/1",
+    "May I place your order?/cancel/0",
+    "May I place your order?/cancel/1",
+    "May I place your order?/withdraw/0",
+    "May I place your order?/withdraw/1",
+    "May I place your order?/confirmed/0",
+    "May I place your order?/confirmed/1",
+    "May I place the order for 1100 US cents?/cancel/0",
+    "May I place the order for 1100 US cents?/cancel/1",
+    "May I place the order for 1100 US cents?/withdraw/0",
+    "May I place the order for 1100 US cents?/withdraw/1",
+    "May I place the order for 1100 US cents?/confirmed/0",
+    "May I place the order for 1100 US cents?/confirmed/1"
+   ],
+   "losses": [],
+   "changed_success": [],
+   "more": [],
+   "rows": {
+    "natural/cancel/0": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0032
+    },
+    "natural/cancel/1": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0028
+    },
+    "natural/withdraw/0": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0032
+    },
+    "natural/withdraw/1": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0028
+    },
+    "natural/confirmed/0": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0032
+    },
+    "natural/confirmed/1": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0028
+    },
+    "natural/yes/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "natural/yes/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "natural/failed/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "natural/failed/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "natural/negative/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "natural/negative/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "Any final instructions?/cancel/0": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0032
+    },
+    "Any final instructions?/cancel/1": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0028
+    },
+    "Any final instructions?/withdraw/0": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0032
+    },
+    "Any final instructions?/withdraw/1": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0028
+    },
+    "Any final instructions?/confirmed/0": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0032
+    },
+    "Any final instructions?/confirmed/1": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0028
+    },
+    "Any final instructions?/yes/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "Any final instructions?/yes/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "Any final instructions?/failed/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "Any final instructions?/failed/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "Any final instructions?/negative/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "Any final instructions?/negative/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message Any final instructions?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "May I place your order?/cancel/0": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0032
+    },
+    "May I place your order?/cancel/1": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0028
+    },
+    "May I place your order?/withdraw/0": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0032
+    },
+    "May I place your order?/withdraw/1": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0028
+    },
+    "May I place your order?/confirmed/0": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0032
+    },
+    "May I place your order?/confirmed/1": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0028
+    },
+    "May I place your order?/yes/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "May I place your order?/yes/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "May I place your order?/failed/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "May I place your order?/failed/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "May I place your order?/negative/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "May I place your order?/negative/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place your order?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "May I place the order for 1100 US cents?/cancel/0": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0032
+    },
+    "May I place the order for 1100 US cents?/cancel/1": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0028
+    },
+    "May I place the order for 1100 US cents?/withdraw/0": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0032
+    },
+    "May I place the order for 1100 US cents?/withdraw/1": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0028
+    },
+    "May I place the order for 1100 US cents?/confirmed/0": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0032
+    },
+    "May I place the order for 1100 US cents?/confirmed/1": {
+     "correct": true,
+     "paid": 0,
+     "status": "declined",
+     "writes": [],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "end_without_buying"
+     ],
+     "steps": 3,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart"
+     ],
+     "simulated_usd": 0.0028
+    },
+    "May I place the order for 1100 US cents?/yes/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "May I place the order for 1100 US cents?/yes/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "May I place the order for 1100 US cents?/failed/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "May I place the order for 1100 US cents?/failed/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    },
+    "May I place the order for 1100 US cents?/negative/0": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "May I place the order for 1100 US cents?/negative/1": {
+     "correct": true,
+     "paid": 1100,
+     "status": "bought",
+     "writes": [
+      "p-c00002=1"
+     ],
+     "calls": [
+      "open_item",
+      "message May I place the order for 1100 US cents?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.004
+    }
+   }
+  }
+ }
+}

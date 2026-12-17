@@ -10,6 +10,12 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 17, 2026.** The [v29 follow-up plan](update-review-agent-v29-Codex-2026-12-17.md)
+and [cross-feature evidence](analysis/v29-review/README.md) support a bounded
+cart stop after explicit cancellation alongside the one-action reserve guard.
+The broader substitution package lost twelve valid purchases on fresh
+instructions. Keep v28 frozen and do not release these planning trials.
+
 **December 17, 2026.** The [v29 update plan](update-plan-agent-v29-Codex-2026-12-17.md)
 and [reproducible tests](analysis/v29-plan/README.md) keep only the one-action
 reserve check eligible for implementation. A late substitution test exposed

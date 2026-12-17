@@ -1,0 +1,5241 @@
+{
+  "control": "47e93caf68b77011cdc2f0a736e63f5ebb07dca6e68defc6faa9520a70796b08",
+  "arms": {
+    "narrow": "84e5baadf867d0ea64aa9fe6f135bb6bb758c879669b7bc6b770cfaae418b554",
+    "broad": "4ca44b5c73a59486fb64d8339cfcb487be475604ef1dde7d2b652b2abea50437"
+  },
+  "totals": {
+    "control": {
+      "requests": 300,
+      "actions": 1335
+    },
+    "expected": {
+      "search": 839,
+      "compare": 218,
+      "detail": 133
+    },
+    "observed": {
+      "search": 839,
+      "compare": 218,
+      "detail": 133
+    },
+    "origins": {
+      "first_moves": 84,
+      "more_rows_for_keys": 64,
+      "read_on": 117,
+      "widen": 141,
+      "read_through": 90,
+      "reread_offers": 88,
+      "read_set": 270,
+      "carry_out": 117,
+      "open_unstated": 2,
+      "hunt_fits": 93,
+      "within": 86,
+      "search_shortened": 24,
+      "open_unfit_rows": 8,
+      "refresh_checkout": 5,
+      "value_search": 1
+    }
+  },
+  "episodes": [
+    {
+      "cell": "K6",
+      "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+      "outcome": "partial basket",
+      "credited": 3,
+      "positions": 6,
+      "grade_misses": {
+        "1": "needs_not_found",
+        "2": "needs_not_found",
+        "3": "needs_not_found"
+      },
+      "control": {
+        "requests": 9,
+        "actions": 97
+      },
+      "expected": {
+        "search": 70,
+        "compare": 11,
+        "detail": 6
+      },
+      "observed": {
+        "search": 70,
+        "compare": 11,
+        "detail": 6
+      },
+      "origins": {
+        "first_moves": 7,
+        "more_rows_for_keys": 5,
+        "read_on": 21,
+        "widen": 11,
+        "read_through": 24,
+        "reread_offers": 6,
+        "read_set": 13
+      },
+      "first": {
+        "1": {
+          "observed": {
+            "step": 2,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 177,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 1070.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 34,
+            "kind": "compare",
+            "source": "widen",
+            "room": 145,
+            "unread": 18,
+            "held": 0,
+            "unit_min": 1070.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 34,
+            "kind": "compare",
+            "source": "widen",
+            "room": 145,
+            "unread": 18,
+            "held": 0,
+            "unit_min": 1070.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 34,
+            "kind": "compare",
+            "source": "widen",
+            "room": 145,
+            "flags": [
+              "objective",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 34
+        },
+        "2": {
+          "observed": {
+            "step": 10,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 169,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 79.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 34,
+            "kind": "compare",
+            "source": "widen",
+            "room": 145,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 79.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 35,
+            "kind": "compare",
+            "source": "widen",
+            "room": 144,
+            "flags": [
+              "objective",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "used": {
+            "step": 35,
+            "kind": "compare",
+            "source": "widen",
+            "room": 144,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 79.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_use": 35
+        },
+        "3": {
+          "observed": {
+            "step": 13,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 166,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 2012.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 34,
+            "kind": "compare",
+            "source": "widen",
+            "room": 145,
+            "unread": 12,
+            "held": 0,
+            "unit_min": 2012.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 35,
+            "kind": "compare",
+            "source": "widen",
+            "room": 144,
+            "flags": [
+              "objective",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "used": {
+            "step": 35,
+            "kind": "compare",
+            "source": "widen",
+            "room": 144,
+            "unread": 12,
+            "held": 0,
+            "unit_min": 2012.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_use": 35
+        },
+        "4": {
+          "observed": {
+            "step": 16,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 163,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 146.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 34,
+            "kind": "compare",
+            "source": "widen",
+            "room": 145,
+            "unread": 20,
+            "held": 0,
+            "unit_min": 146.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 34,
+            "kind": "compare",
+            "source": "widen",
+            "room": 145,
+            "unread": 20,
+            "held": 0,
+            "unit_min": 146.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 83,
+            "kind": "detail",
+            "source": "reread_offers",
+            "room": 102,
+            "flags": [
+              "objective",
+              "other_origin"
+            ]
+          },
+          "last_use": 44,
+          "single": {
+            "step": 78,
+            "kind": "detail",
+            "source": "reread_offers",
+            "room": 107,
+            "unread": 13,
+            "held": 1,
+            "unit_min": 182.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          }
+        },
+        "5": {
+          "observed": {
+            "step": 21,
+            "kind": "search",
+            "source": "first_moves",
+            "room": 158,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 435.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 34,
+            "kind": "compare",
+            "source": "widen",
+            "room": 145,
+            "unread": 28,
+            "held": 0,
+            "unit_min": 406.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 34,
+            "kind": "compare",
+            "source": "widen",
+            "room": 145,
+            "unread": 28,
+            "held": 0,
+            "unit_min": 406.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 34,
+            "kind": "compare",
+            "source": "widen",
+            "room": 145,
+            "flags": [
+              "objective",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 34
+        },
+        "6": {
+          "observed": {
+            "step": 29,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 150,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 3500.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 34,
+            "kind": "compare",
+            "source": "widen",
+            "room": 145,
+            "unread": 24,
+            "held": 0,
+            "unit_min": 3500.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 34,
+            "kind": "compare",
+            "source": "widen",
+            "room": 145,
+            "unread": 24,
+            "held": 0,
+            "unit_min": 3500.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 36,
+            "kind": "compare",
+            "source": "widen",
+            "room": 143,
+            "flags": [
+              "objective",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 36
+        }
+      },
+      "rank_actions": [],
+      "empty_compare": [],
+      "arms": {
+        "narrow": {
+          "exact": true,
+          "prefix": 97,
+          "matched": 9
+        },
+        "broad": {
+          "exact": true,
+          "prefix": 97,
+          "matched": 9
+        }
+      },
+      "unblocked": 0
+    },
+    {
+      "cell": "K6",
+      "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+      "outcome": "partial basket",
+      "credited": 4,
+      "positions": 6,
+      "grade_misses": {
+        "1": "request_not_met",
+        "5": "needs_not_found"
+      },
+      "control": {
+        "requests": 16,
+        "actions": 105
+      },
+      "expected": {
+        "search": 48,
+        "compare": 29,
+        "detail": 16
+      },
+      "observed": {
+        "search": 48,
+        "compare": 29,
+        "detail": 16
+      },
+      "origins": {
+        "first_moves": 6,
+        "more_rows_for_keys": 6,
+        "widen": 15,
+        "carry_out": 4,
+        "reread_offers": 12,
+        "open_unstated": 1,
+        "read_set": 9,
+        "hunt_fits": 12,
+        "read_on": 12,
+        "within": 16
+      },
+      "first": {
+        "1": {
+          "observed": {
+            "step": 2,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 177,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 166,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 166,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 104,
+            "kind": "detail",
+            "source": "reread_offers",
+            "room": 81,
+            "flags": [
+              "other_origin"
+            ]
+          },
+          "last_use": 81,
+          "single": {
+            "step": 40,
+            "kind": "detail",
+            "source": "reread_offers",
+            "room": 145,
+            "unread": 1,
+            "held": 1,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          }
+        },
+        "2": {
+          "observed": {
+            "step": 4,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 175,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 177.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 166,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 177.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 166,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 177.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 14
+        },
+        "3": {
+          "observed": {
+            "step": 6,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 173,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 170.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 166,
+            "unread": 7,
+            "held": 0,
+            "unit_min": 170.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 166,
+            "unread": 7,
+            "held": 0,
+            "unit_min": 170.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 166,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 13
+        },
+        "4": {
+          "observed": {
+            "step": 8,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 171,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 155.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 166,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 155.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 166,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 155.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 38,
+            "kind": "compare",
+            "source": "carry_out",
+            "room": 146,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 38
+        },
+        "5": {
+          "observed": {
+            "step": 10,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 169,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 86.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 166,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 86.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "used": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 86.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_use": 14
+        },
+        "6": {
+          "observed": {
+            "step": 12,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 167,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 166,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 93,
+            "kind": "compare",
+            "source": "within",
+            "room": 92,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "used": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_use": 93,
+          "single": {
+            "step": 40,
+            "kind": "detail",
+            "source": "reread_offers",
+            "room": 145,
+            "unread": 2,
+            "held": 1,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          }
+        }
+      },
+      "rank_actions": [
+        {
+          "step": 46,
+          "source": "open_unstated",
+          "kind": "compare",
+          "chosen": [
+            6,
+            6
+          ],
+          "room": 139,
+          "flags": [
+            "not_single"
+          ],
+          "notes": {
+            "1": {
+              "unread": 1,
+              "held": 1,
+              "unit_min": 18.0,
+              "active": 2,
+              "chosen": false,
+              "ranked": null
+            },
+            "6": {
+              "unread": 2,
+              "held": 1,
+              "unit_min": 18.0,
+              "active": 2,
+              "chosen": true,
+              "ranked": 1
+            }
+          },
+          "inputs": [
+            {
+              "owner": 6,
+              "rank": 1,
+              "opened": false,
+              "full": false,
+              "unit": 18.0,
+              "stock": true,
+              "held": false
+            },
+            {
+              "owner": 6,
+              "rank": 2,
+              "opened": false,
+              "full": false,
+              "unit": 18.0,
+              "stock": true,
+              "held": false
+            }
+          ],
+          "conditions": 6,
+          "unit_budget": true,
+          "scalar_budget": false
+        }
+      ],
+      "empty_compare": [
+        {
+          "step": 89,
+          "batch_size": 2,
+          "full_after": 2,
+          "returned": 2,
+          "unread": 0,
+          "shape": [
+            "object",
+            1,
+            [
+              "object",
+              1,
+              [
+                "object",
+                1,
+                [
+                  "array",
+                  2,
+                  [
+                    "object",
+                    9,
+                    null
+                  ]
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "step": 93,
+          "batch_size": 2,
+          "full_after": 2,
+          "returned": 2,
+          "unread": 0,
+          "shape": [
+            "object",
+            1,
+            [
+              "object",
+              1,
+              [
+                "object",
+                1,
+                [
+                  "array",
+                  2,
+                  [
+                    "object",
+                    9,
+                    null
+                  ]
+                ]
+              ]
+            ]
+          ]
+        }
+      ],
+      "arms": {
+        "narrow": {
+          "exact": true,
+          "prefix": 105,
+          "matched": 16
+        },
+        "broad": {
+          "exact": true,
+          "prefix": 105,
+          "matched": 16
+        }
+      },
+      "unblocked": 0
+    },
+    {
+      "cell": "K6",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+      "outcome": "correct ordered",
+      "credited": 6,
+      "positions": 6,
+      "grade_misses": {},
+      "control": {
+        "requests": 12,
+        "actions": 47
+      },
+      "expected": {
+        "search": 15,
+        "compare": 14,
+        "detail": 8
+      },
+      "observed": {
+        "search": 15,
+        "compare": 14,
+        "detail": 8
+      },
+      "origins": {
+        "first_moves": 8,
+        "more_rows_for_keys": 4,
+        "widen": 14,
+        "within": 1,
+        "carry_out": 4,
+        "reread_offers": 6
+      },
+      "first": {
+        "1": {
+          "observed": {
+            "step": 5,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 172,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 406.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 406.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 163,
+            "flags": [
+              "duties",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "used": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 163,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 406.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_use": 14
+        },
+        "2": {
+          "observed": {
+            "step": 5,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 172,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 3,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 3,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 3,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "flags": [
+              "duties",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 13
+        },
+        "3": {
+          "observed": {
+            "step": 5,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 172,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 2.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 2.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 2.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "flags": [
+              "duties",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 13
+        },
+        "4": {
+          "observed": {
+            "step": 7,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 170,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "flags": [
+              "duties",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 13
+        },
+        "5": {
+          "observed": {
+            "step": 9,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 168,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 70.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 70.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 70.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 26,
+            "kind": "compare",
+            "source": "widen",
+            "room": 151,
+            "flags": [
+              "duties",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 26
+        },
+        "6": {
+          "observed": {
+            "step": 12,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 165,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 643.0,
+            "active": 3,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 643.0,
+            "active": 3,
+            "chosen": false,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 163,
+            "flags": [
+              "duties",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "used": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 163,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 643.0,
+            "active": 3,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_use": 14
+        }
+      },
+      "rank_actions": [],
+      "empty_compare": [],
+      "arms": {
+        "narrow": {
+          "exact": true,
+          "prefix": 47,
+          "matched": 12
+        },
+        "broad": {
+          "exact": true,
+          "prefix": 47,
+          "matched": 12
+        }
+      },
+      "unblocked": 0
+    },
+    {
+      "cell": "K6",
+      "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+      "outcome": "missing positions",
+      "credited": 0,
+      "positions": 6,
+      "grade_misses": {
+        "1": "declined",
+        "2": "declined",
+        "3": "declined",
+        "4": "declined",
+        "5": "declined",
+        "6": "declined"
+      },
+      "control": {
+        "requests": 29,
+        "actions": 171
+      },
+      "expected": {
+        "search": 136,
+        "compare": 21,
+        "detail": 5
+      },
+      "observed": {
+        "search": 136,
+        "compare": 21,
+        "detail": 5
+      },
+      "origins": {
+        "first_moves": 8,
+        "more_rows_for_keys": 5,
+        "widen": 10,
+        "carry_out": 27,
+        "search_shortened": 11,
+        "open_unfit_rows": 4,
+        "read_set": 66,
+        "hunt_fits": 15,
+        "read_on": 8,
+        "within": 8
+      },
+      "first": {
+        "1": {
+          "observed": {
+            "step": 2,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 177,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 2790.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 2790.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 2790.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 15,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 15
+        },
+        "2": {
+          "observed": {
+            "step": 4,
+            "kind": "search",
+            "source": "first_moves",
+            "room": 175,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 900.0,
+            "active": 3,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "unread": 7,
+            "held": 0,
+            "unit_min": 900.0,
+            "active": 3,
+            "chosen": false,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 16,
+            "kind": "compare",
+            "source": "widen",
+            "room": 163,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "used": {
+            "step": 15,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "unread": 7,
+            "held": 0,
+            "unit_min": 900.0,
+            "active": 3,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_use": 16
+        },
+        "3": {
+          "observed": {
+            "step": 6,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 173,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 353.0,
+            "active": 3,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 353.0,
+            "active": 3,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 353.0,
+            "active": 3,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 17,
+            "kind": "compare",
+            "source": "widen",
+            "room": 162,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 17
+        },
+        "4": {
+          "observed": {
+            "step": 9,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 170,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 54.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 54.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 54.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 162,
+            "kind": "compare",
+            "source": "carry_out",
+            "room": 20,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 145,
+          "single": {
+            "step": 47,
+            "kind": "detail",
+            "source": "carry_out",
+            "room": 135,
+            "unread": 9,
+            "held": 0,
+            "unit_min": 62.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "unblocked": {
+            "step": 64,
+            "kind": "detail",
+            "source": "open_unfit_rows",
+            "room": 118,
+            "unread": 11,
+            "held": 0,
+            "unit_min": 62.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          }
+        },
+        "5": {
+          "observed": {
+            "step": 11,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 168,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 95.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 95.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 95.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 14
+        },
+        "6": {
+          "observed": {
+            "step": 13,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 166,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 2.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 2.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 162,
+            "kind": "compare",
+            "source": "carry_out",
+            "room": 20,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "used": {
+            "step": 15,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 2.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_use": 162,
+          "single": {
+            "step": 47,
+            "kind": "detail",
+            "source": "carry_out",
+            "room": 135,
+            "unread": 6,
+            "held": 0,
+            "unit_min": 80.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "unblocked": {
+            "step": 64,
+            "kind": "detail",
+            "source": "open_unfit_rows",
+            "room": 118,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 107.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          }
+        }
+      },
+      "rank_actions": [
+        {
+          "step": 62,
+          "source": "open_unfit_rows",
+          "kind": "compare",
+          "chosen": [
+            4,
+            6
+          ],
+          "room": 120,
+          "flags": [
+            "not_single"
+          ],
+          "notes": {
+            "4": {
+              "unread": 13,
+              "held": 0,
+              "unit_min": 62.0,
+              "active": 2,
+              "chosen": true,
+              "ranked": 1
+            },
+            "6": {
+              "unread": 10,
+              "held": 0,
+              "unit_min": 80.0,
+              "active": 2,
+              "chosen": true,
+              "ranked": 2
+            }
+          },
+          "inputs": [
+            {
+              "owner": 4,
+              "rank": 1,
+              "opened": false,
+              "full": false,
+              "unit": 62.0,
+              "stock": true,
+              "held": false
+            },
+            {
+              "owner": 6,
+              "rank": 2,
+              "opened": false,
+              "full": false,
+              "unit": 80.0,
+              "stock": true,
+              "held": false
+            }
+          ],
+          "conditions": 6,
+          "unit_budget": true,
+          "scalar_budget": false
+        },
+        {
+          "step": 63,
+          "source": "open_unfit_rows",
+          "kind": "compare",
+          "chosen": [
+            4,
+            6
+          ],
+          "room": 119,
+          "flags": [
+            "not_single"
+          ],
+          "notes": {
+            "4": {
+              "unread": 12,
+              "held": 0,
+              "unit_min": 62.0,
+              "active": 2,
+              "chosen": true,
+              "ranked": 3
+            },
+            "6": {
+              "unread": 9,
+              "held": 0,
+              "unit_min": 107.0,
+              "active": 2,
+              "chosen": true,
+              "ranked": 4
+            }
+          },
+          "inputs": [
+            {
+              "owner": 4,
+              "rank": 3,
+              "opened": false,
+              "full": false,
+              "unit": 62.0,
+              "stock": true,
+              "held": false
+            },
+            {
+              "owner": 6,
+              "rank": 4,
+              "opened": false,
+              "full": false,
+              "unit": 107.0,
+              "stock": true,
+              "held": false
+            }
+          ],
+          "conditions": 6,
+          "unit_budget": true,
+          "scalar_budget": false
+        },
+        {
+          "step": 64,
+          "source": "open_unfit_rows",
+          "kind": "detail",
+          "chosen": [
+            4
+          ],
+          "room": 118,
+          "flags": [],
+          "notes": {
+            "4": {
+              "unread": 11,
+              "held": 0,
+              "unit_min": 62.0,
+              "active": 2,
+              "chosen": false,
+              "ranked": null
+            },
+            "6": {
+              "unread": 8,
+              "held": 0,
+              "unit_min": 107.0,
+              "active": 2,
+              "chosen": false,
+              "ranked": null
+            }
+          },
+          "inputs": [
+            {
+              "owner": 4,
+              "rank": 3,
+              "opened": true,
+              "full": true,
+              "unit": 62.0,
+              "stock": true,
+              "held": false
+            }
+          ],
+          "conditions": 6,
+          "unit_budget": true,
+          "scalar_budget": false,
+          "same_as_compare": true
+        },
+        {
+          "step": 65,
+          "source": "open_unfit_rows",
+          "kind": "detail",
+          "chosen": [
+            6
+          ],
+          "room": 117,
+          "flags": [],
+          "notes": {
+            "4": {
+              "unread": 11,
+              "held": 0,
+              "unit_min": 62.0,
+              "active": 2,
+              "chosen": false,
+              "ranked": null
+            },
+            "6": {
+              "unread": 8,
+              "held": 0,
+              "unit_min": 107.0,
+              "active": 2,
+              "chosen": false,
+              "ranked": null
+            }
+          },
+          "inputs": [
+            {
+              "owner": 6,
+              "rank": 4,
+              "opened": true,
+              "full": true,
+              "unit": 107.0,
+              "stock": true,
+              "held": false
+            }
+          ],
+          "conditions": 6,
+          "unit_budget": true,
+          "scalar_budget": false,
+          "same_as_compare": true
+        }
+      ],
+      "empty_compare": [
+        {
+          "step": 63,
+          "batch_size": 2,
+          "full_after": 2,
+          "returned": 2,
+          "unread": 0,
+          "shape": [
+            "object",
+            1,
+            [
+              "object",
+              1,
+              [
+                "object",
+                1,
+                [
+                  "array",
+                  2,
+                  [
+                    "object",
+                    9,
+                    null
+                  ]
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "step": 140,
+          "batch_size": 2,
+          "full_after": 2,
+          "returned": 2,
+          "unread": 0,
+          "shape": [
+            "object",
+            1,
+            [
+              "object",
+              1,
+              [
+                "object",
+                1,
+                [
+                  "array",
+                  2,
+                  [
+                    "object",
+                    9,
+                    null
+                  ]
+                ]
+              ]
+            ]
+          ]
+        }
+      ],
+      "arms": {
+        "narrow": {
+          "exact": true,
+          "prefix": 171,
+          "matched": 29
+        },
+        "broad": {
+          "exact": false,
+          "prefix": 63,
+          "matched": 16,
+          "reason": "store action or observation"
+        }
+      },
+      "unblocked": 2
+    },
+    {
+      "cell": "KE6",
+      "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+      "outcome": "after stock",
+      "credited": 0,
+      "positions": 6,
+      "grade_misses": {
+        "1": "declined",
+        "2": "declined",
+        "3": "declined",
+        "4": "declined",
+        "5": "declined",
+        "6": "declined"
+      },
+      "control": {
+        "requests": 33,
+        "actions": 188
+      },
+      "expected": {
+        "search": 121,
+        "compare": 25,
+        "detail": 28
+      },
+      "observed": {
+        "search": 121,
+        "compare": 25,
+        "detail": 28
+      },
+      "origins": {
+        "first_moves": 7,
+        "more_rows_for_keys": 6,
+        "read_on": 20,
+        "widen": 11,
+        "read_through": 42,
+        "reread_offers": 18,
+        "read_set": 22,
+        "hunt_fits": 24,
+        "within": 18,
+        "carry_out": 1,
+        "refresh_checkout": 5
+      },
+      "first": {
+        "1": {
+          "observed": {
+            "step": 2,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 177,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 1070.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 34,
+            "kind": "compare",
+            "source": "widen",
+            "room": 145,
+            "unread": 18,
+            "held": 0,
+            "unit_min": 1070.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 34,
+            "kind": "compare",
+            "source": "widen",
+            "room": 145,
+            "unread": 18,
+            "held": 0,
+            "unit_min": 1070.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 34,
+            "kind": "compare",
+            "source": "widen",
+            "room": 145,
+            "flags": [
+              "objective",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 34
+        },
+        "2": {
+          "observed": {
+            "step": 10,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 169,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 79.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 34,
+            "kind": "compare",
+            "source": "widen",
+            "room": 145,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 79.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 35,
+            "kind": "compare",
+            "source": "widen",
+            "room": 144,
+            "flags": [
+              "objective",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "used": {
+            "step": 35,
+            "kind": "compare",
+            "source": "widen",
+            "room": 144,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 79.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_use": 35
+        },
+        "3": {
+          "observed": {
+            "step": 13,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 166,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 2012.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 34,
+            "kind": "compare",
+            "source": "widen",
+            "room": 145,
+            "unread": 12,
+            "held": 0,
+            "unit_min": 2012.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 35,
+            "kind": "compare",
+            "source": "widen",
+            "room": 144,
+            "flags": [
+              "objective",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "used": {
+            "step": 35,
+            "kind": "compare",
+            "source": "widen",
+            "room": 144,
+            "unread": 12,
+            "held": 0,
+            "unit_min": 2012.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_use": 35
+        },
+        "4": {
+          "observed": {
+            "step": 16,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 163,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 146.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 34,
+            "kind": "compare",
+            "source": "widen",
+            "room": 145,
+            "unread": 20,
+            "held": 0,
+            "unit_min": 146.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 34,
+            "kind": "compare",
+            "source": "widen",
+            "room": 145,
+            "unread": 20,
+            "held": 0,
+            "unit_min": 146.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 127,
+            "kind": "compare",
+            "source": "within",
+            "room": 58,
+            "flags": [
+              "objective",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 127,
+          "single": {
+            "step": 78,
+            "kind": "detail",
+            "source": "reread_offers",
+            "room": 107,
+            "unread": 13,
+            "held": 1,
+            "unit_min": 182.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          }
+        },
+        "5": {
+          "observed": {
+            "step": 21,
+            "kind": "search",
+            "source": "first_moves",
+            "room": 158,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 435.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 34,
+            "kind": "compare",
+            "source": "widen",
+            "room": 145,
+            "unread": 19,
+            "held": 0,
+            "unit_min": 406.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 34,
+            "kind": "compare",
+            "source": "widen",
+            "room": 145,
+            "unread": 19,
+            "held": 0,
+            "unit_min": 406.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 34,
+            "kind": "compare",
+            "source": "widen",
+            "room": 145,
+            "flags": [
+              "objective",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 34
+        },
+        "6": {
+          "observed": {
+            "step": 30,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 149,
+            "unread": 3,
+            "held": 0,
+            "unit_min": 3500.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 34,
+            "kind": "compare",
+            "source": "widen",
+            "room": 145,
+            "unread": 19,
+            "held": 0,
+            "unit_min": 3500.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 34,
+            "kind": "compare",
+            "source": "widen",
+            "room": 145,
+            "unread": 19,
+            "held": 0,
+            "unit_min": 3500.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 36,
+            "kind": "compare",
+            "source": "widen",
+            "room": 143,
+            "flags": [
+              "objective",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 36
+        }
+      },
+      "rank_actions": [],
+      "empty_compare": [],
+      "arms": {
+        "narrow": {
+          "exact": true,
+          "prefix": 188,
+          "matched": 33
+        },
+        "broad": {
+          "exact": true,
+          "prefix": 188,
+          "matched": 33
+        }
+      },
+      "unblocked": 0
+    },
+    {
+      "cell": "KE6",
+      "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+      "outcome": "partial basket",
+      "credited": 4,
+      "positions": 6,
+      "grade_misses": {
+        "1": "request_not_met",
+        "5": "needs_not_found"
+      },
+      "control": {
+        "requests": 17,
+        "actions": 57
+      },
+      "expected": {
+        "search": 18,
+        "compare": 16,
+        "detail": 12
+      },
+      "observed": {
+        "search": 18,
+        "compare": 16,
+        "detail": 12
+      },
+      "origins": {
+        "first_moves": 6,
+        "more_rows_for_keys": 6,
+        "widen": 15,
+        "carry_out": 7,
+        "reread_offers": 12
+      },
+      "first": {
+        "1": {
+          "observed": {
+            "step": 2,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 177,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 166,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 166,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 49,
+            "kind": "detail",
+            "source": "reread_offers",
+            "room": 136,
+            "flags": [
+              "other_origin"
+            ]
+          },
+          "last_use": 26,
+          "single": {
+            "step": 44,
+            "kind": "detail",
+            "source": "reread_offers",
+            "room": 141,
+            "unread": 1,
+            "held": 1,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          }
+        },
+        "2": {
+          "observed": {
+            "step": 4,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 175,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 177.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 166,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 177.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 166,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 177.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 14
+        },
+        "3": {
+          "observed": {
+            "step": 6,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 173,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 170.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 166,
+            "unread": 7,
+            "held": 0,
+            "unit_min": 170.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 166,
+            "unread": 7,
+            "held": 0,
+            "unit_min": 170.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 166,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 13
+        },
+        "4": {
+          "observed": {
+            "step": 8,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 171,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 155.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 166,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 155.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 166,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 155.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 42,
+            "kind": "compare",
+            "source": "carry_out",
+            "room": 142,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 42
+        },
+        "5": {
+          "observed": {
+            "step": 10,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 169,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 86.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 166,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 86.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "used": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 86.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_use": 14
+        },
+        "6": {
+          "observed": {
+            "step": 12,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 167,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 166,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "used": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_use": 14
+        }
+      },
+      "rank_actions": [],
+      "empty_compare": [],
+      "arms": {
+        "narrow": {
+          "exact": true,
+          "prefix": 57,
+          "matched": 17
+        },
+        "broad": {
+          "exact": true,
+          "prefix": 57,
+          "matched": 17
+        }
+      },
+      "unblocked": 0
+    },
+    {
+      "cell": "KE6",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+      "outcome": "after budget down",
+      "credited": 0,
+      "positions": 6,
+      "grade_misses": {
+        "1": "declined",
+        "2": "declined",
+        "3": "declined",
+        "4": "declined",
+        "5": "declined",
+        "6": "declined"
+      },
+      "control": {
+        "requests": 26,
+        "actions": 116
+      },
+      "expected": {
+        "search": 67,
+        "compare": 23,
+        "detail": 14
+      },
+      "observed": {
+        "search": 67,
+        "compare": 23,
+        "detail": 14
+      },
+      "origins": {
+        "first_moves": 8,
+        "more_rows_for_keys": 4,
+        "widen": 14,
+        "within": 16,
+        "carry_out": 5,
+        "search_shortened": 1,
+        "reread_offers": 6,
+        "read_set": 26,
+        "hunt_fits": 12,
+        "read_on": 12
+      },
+      "first": {
+        "1": {
+          "observed": {
+            "step": 5,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 172,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 406.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 406.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 163,
+            "flags": [
+              "duties",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "used": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 163,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 406.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_use": 14
+        },
+        "2": {
+          "observed": {
+            "step": 5,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 172,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 3,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 3,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 3,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "flags": [
+              "duties",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 13
+        },
+        "3": {
+          "observed": {
+            "step": 5,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 172,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 2.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 2.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 2.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "flags": [
+              "duties",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 13
+        },
+        "4": {
+          "observed": {
+            "step": 7,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 170,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "flags": [
+              "duties",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 13
+        },
+        "5": {
+          "observed": {
+            "step": 9,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 168,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 70.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 70.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 70.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 26,
+            "kind": "compare",
+            "source": "widen",
+            "room": 151,
+            "flags": [
+              "duties",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 26
+        },
+        "6": {
+          "observed": {
+            "step": 12,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 165,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 643.0,
+            "active": 3,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 13,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 643.0,
+            "active": 3,
+            "chosen": false,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 163,
+            "flags": [
+              "duties",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "used": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 163,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 643.0,
+            "active": 3,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_use": 14
+        }
+      },
+      "rank_actions": [],
+      "empty_compare": [
+        {
+          "step": 108,
+          "batch_size": 2,
+          "full_after": 2,
+          "returned": 2,
+          "unread": 0,
+          "shape": [
+            "object",
+            1,
+            [
+              "object",
+              1,
+              [
+                "object",
+                1,
+                [
+                  "array",
+                  2,
+                  [
+                    "object",
+                    9,
+                    null
+                  ]
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "step": 111,
+          "batch_size": 2,
+          "full_after": 2,
+          "returned": 4,
+          "unread": 0,
+          "shape": [
+            "object",
+            1,
+            [
+              "object",
+              1,
+              [
+                "object",
+                1,
+                [
+                  "array",
+                  2,
+                  [
+                    "object",
+                    9,
+                    null
+                  ]
+                ]
+              ]
+            ]
+          ]
+        }
+      ],
+      "arms": {
+        "narrow": {
+          "exact": true,
+          "prefix": 116,
+          "matched": 26
+        },
+        "broad": {
+          "exact": true,
+          "prefix": 116,
+          "matched": 26
+        }
+      },
+      "unblocked": 0
+    },
+    {
+      "cell": "KE6",
+      "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+      "outcome": "missing positions",
+      "credited": 0,
+      "positions": 6,
+      "grade_misses": {
+        "1": "declined",
+        "2": "declined",
+        "3": "declined",
+        "4": "declined",
+        "5": "declined",
+        "6": "declined"
+      },
+      "control": {
+        "requests": 28,
+        "actions": 173
+      },
+      "expected": {
+        "search": 128,
+        "compare": 25,
+        "detail": 6
+      },
+      "observed": {
+        "search": 128,
+        "compare": 25,
+        "detail": 6
+      },
+      "origins": {
+        "first_moves": 8,
+        "more_rows_for_keys": 5,
+        "widen": 10,
+        "carry_out": 34,
+        "search_shortened": 8,
+        "open_unfit_rows": 2,
+        "read_set": 51,
+        "hunt_fits": 16,
+        "read_on": 8,
+        "within": 17
+      },
+      "first": {
+        "1": {
+          "observed": {
+            "step": 2,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 177,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 2790.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 2790.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 2790.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 15,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 15
+        },
+        "2": {
+          "observed": {
+            "step": 4,
+            "kind": "search",
+            "source": "first_moves",
+            "room": 175,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 900.0,
+            "active": 3,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "unread": 7,
+            "held": 0,
+            "unit_min": 900.0,
+            "active": 3,
+            "chosen": false,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 16,
+            "kind": "compare",
+            "source": "widen",
+            "room": 163,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "used": {
+            "step": 15,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "unread": 7,
+            "held": 0,
+            "unit_min": 900.0,
+            "active": 3,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_use": 16
+        },
+        "3": {
+          "observed": {
+            "step": 6,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 173,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 353.0,
+            "active": 3,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 353.0,
+            "active": 3,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 353.0,
+            "active": 3,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 17,
+            "kind": "compare",
+            "source": "widen",
+            "room": 162,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 17
+        },
+        "4": {
+          "observed": {
+            "step": 9,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 170,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 54.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 54.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 54.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 171,
+            "kind": "compare",
+            "source": "carry_out",
+            "room": 11,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 163,
+          "single": {
+            "step": 155,
+            "kind": "detail",
+            "source": "within",
+            "room": 24,
+            "unread": 24,
+            "held": 0,
+            "unit_min": 89.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          }
+        },
+        "5": {
+          "observed": {
+            "step": 11,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 168,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 95.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 95.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 95.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 14
+        },
+        "6": {
+          "observed": {
+            "step": 13,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 166,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 2.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 14,
+            "kind": "compare",
+            "source": "widen",
+            "room": 165,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 2.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 171,
+            "kind": "compare",
+            "source": "carry_out",
+            "room": 11,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "used": {
+            "step": 15,
+            "kind": "compare",
+            "source": "widen",
+            "room": 164,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 2.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_use": 167,
+          "single": {
+            "step": 155,
+            "kind": "detail",
+            "source": "within",
+            "room": 24,
+            "unread": 22,
+            "held": 0,
+            "unit_min": 107.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          }
+        }
+      },
+      "rank_actions": [
+        {
+          "step": 74,
+          "source": "open_unfit_rows",
+          "kind": "compare",
+          "chosen": [
+            4,
+            6
+          ],
+          "room": 105,
+          "flags": [
+            "not_single"
+          ],
+          "notes": {
+            "4": {
+              "unread": 10,
+              "held": 0,
+              "unit_min": 45.0,
+              "active": 2,
+              "chosen": true,
+              "ranked": 1
+            },
+            "6": {
+              "unread": 6,
+              "held": 0,
+              "unit_min": 80.0,
+              "active": 2,
+              "chosen": true,
+              "ranked": 2
+            }
+          },
+          "inputs": [
+            {
+              "owner": 4,
+              "rank": 1,
+              "opened": false,
+              "full": false,
+              "unit": 45.0,
+              "stock": true,
+              "held": false
+            },
+            {
+              "owner": 6,
+              "rank": 2,
+              "opened": false,
+              "full": false,
+              "unit": 80.0,
+              "stock": true,
+              "held": false
+            }
+          ],
+          "conditions": 6,
+          "unit_budget": false,
+          "scalar_budget": false
+        },
+        {
+          "step": 75,
+          "source": "open_unfit_rows",
+          "kind": "compare",
+          "chosen": [
+            4,
+            6
+          ],
+          "room": 104,
+          "flags": [
+            "not_single"
+          ],
+          "notes": {
+            "4": {
+              "unread": 9,
+              "held": 0,
+              "unit_min": 62.0,
+              "active": 2,
+              "chosen": true,
+              "ranked": 3
+            },
+            "6": {
+              "unread": 5,
+              "held": 0,
+              "unit_min": 107.0,
+              "active": 2,
+              "chosen": true,
+              "ranked": 4
+            }
+          },
+          "inputs": [
+            {
+              "owner": 4,
+              "rank": 3,
+              "opened": false,
+              "full": false,
+              "unit": 62.0,
+              "stock": true,
+              "held": false
+            },
+            {
+              "owner": 6,
+              "rank": 4,
+              "opened": false,
+              "full": false,
+              "unit": 107.0,
+              "stock": true,
+              "held": false
+            }
+          ],
+          "conditions": 6,
+          "unit_budget": false,
+          "scalar_budget": false
+        }
+      ],
+      "empty_compare": [
+        {
+          "step": 154,
+          "batch_size": 2,
+          "full_after": 2,
+          "returned": 2,
+          "unread": 0,
+          "shape": [
+            "object",
+            1,
+            [
+              "object",
+              1,
+              [
+                "object",
+                1,
+                [
+                  "array",
+                  2,
+                  [
+                    "object",
+                    9,
+                    null
+                  ]
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "step": 159,
+          "batch_size": 2,
+          "full_after": 0,
+          "returned": 4,
+          "unread": 0,
+          "shape": [
+            "object",
+            1,
+            [
+              "object",
+              1,
+              [
+                "object",
+                1,
+                [
+                  "array",
+                  2,
+                  [
+                    "object",
+                    9,
+                    null
+                  ]
+                ]
+              ]
+            ]
+          ]
+        }
+      ],
+      "arms": {
+        "narrow": {
+          "exact": true,
+          "prefix": 173,
+          "matched": 28
+        },
+        "broad": {
+          "exact": true,
+          "prefix": 173,
+          "matched": 28
+        }
+      },
+      "unblocked": 0
+    },
+    {
+      "cell": "smoke-basket",
+      "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da",
+      "outcome": "partial basket",
+      "credited": 1,
+      "positions": 4,
+      "grade_misses": {
+        "1": "needs_not_found",
+        "2": "unjudged",
+        "3": "needs_not_found"
+      },
+      "control": {
+        "requests": 10,
+        "actions": 85
+      },
+      "expected": {
+        "search": 65,
+        "compare": 7,
+        "detail": 4
+      },
+      "observed": {
+        "search": 65,
+        "compare": 7,
+        "detail": 4
+      },
+      "origins": {
+        "first_moves": 4,
+        "more_rows_for_keys": 4,
+        "read_on": 19,
+        "widen": 7,
+        "read_through": 24,
+        "reread_offers": 4,
+        "read_set": 14
+      },
+      "first": {
+        "1": {
+          "observed": {
+            "step": 2,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 119,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 1070.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 28,
+            "kind": "compare",
+            "source": "widen",
+            "room": 93,
+            "unread": 18,
+            "held": 0,
+            "unit_min": 1070.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 28,
+            "kind": "compare",
+            "source": "widen",
+            "room": 93,
+            "unread": 18,
+            "held": 0,
+            "unit_min": 1070.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 28,
+            "kind": "compare",
+            "source": "widen",
+            "room": 93,
+            "flags": [
+              "objective",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 28
+        },
+        "2": {
+          "observed": {
+            "step": 10,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 111,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 79.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 28,
+            "kind": "compare",
+            "source": "widen",
+            "room": 93,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 79.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 28,
+            "kind": "compare",
+            "source": "widen",
+            "room": 93,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 79.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 28,
+            "kind": "compare",
+            "source": "widen",
+            "room": 93,
+            "flags": [
+              "objective",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 28
+        },
+        "3": {
+          "observed": {
+            "step": 13,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 108,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 2012.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 28,
+            "kind": "compare",
+            "source": "widen",
+            "room": 93,
+            "unread": 20,
+            "held": 0,
+            "unit_min": 2012.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 28,
+            "kind": "compare",
+            "source": "widen",
+            "room": 93,
+            "unread": 20,
+            "held": 0,
+            "unit_min": 2012.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 28,
+            "kind": "compare",
+            "source": "widen",
+            "room": 93,
+            "flags": [
+              "objective",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 28
+        },
+        "4": {
+          "observed": {
+            "step": 21,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 100,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 146.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 28,
+            "kind": "compare",
+            "source": "widen",
+            "room": 93,
+            "unread": 20,
+            "held": 0,
+            "unit_min": 146.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 28,
+            "kind": "compare",
+            "source": "widen",
+            "room": 93,
+            "unread": 20,
+            "held": 0,
+            "unit_min": 146.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 69,
+            "kind": "detail",
+            "source": "reread_offers",
+            "room": 56,
+            "flags": [
+              "objective",
+              "other_origin"
+            ]
+          },
+          "last_use": 34,
+          "single": {
+            "step": 66,
+            "kind": "detail",
+            "source": "reread_offers",
+            "room": 59,
+            "unread": 13,
+            "held": 1,
+            "unit_min": 182.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          }
+        }
+      },
+      "rank_actions": [],
+      "empty_compare": [],
+      "arms": {
+        "narrow": {
+          "exact": true,
+          "prefix": 85,
+          "matched": 10
+        },
+        "broad": {
+          "exact": true,
+          "prefix": 85,
+          "matched": 10
+        }
+      },
+      "unblocked": 0
+    },
+    {
+      "cell": "smoke-basket",
+      "task": "t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35",
+      "outcome": "partial basket",
+      "credited": 3,
+      "positions": 4,
+      "grade_misses": {
+        "2": "request_not_met"
+      },
+      "control": {
+        "requests": 11,
+        "actions": 28
+      },
+      "expected": {
+        "search": 8,
+        "compare": 7,
+        "detail": 4
+      },
+      "observed": {
+        "search": 8,
+        "compare": 7,
+        "detail": 4
+      },
+      "origins": {
+        "first_moves": 4,
+        "more_rows_for_keys": 4,
+        "widen": 7,
+        "reread_offers": 4
+      },
+      "first": {
+        "1": {
+          "observed": {
+            "step": 2,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 119,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 435.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 435.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 435.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 9
+        },
+        "2": {
+          "observed": {
+            "step": 4,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 117,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 27,
+            "kind": "detail",
+            "source": "reread_offers",
+            "room": 98,
+            "flags": [
+              "other_origin"
+            ]
+          },
+          "last_use": 15,
+          "single": {
+            "step": 24,
+            "kind": "detail",
+            "source": "reread_offers",
+            "room": 101,
+            "unread": 1,
+            "held": 1,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          }
+        },
+        "3": {
+          "observed": {
+            "step": 6,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 115,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 3500.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 3500.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 3500.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 10,
+            "kind": "compare",
+            "source": "widen",
+            "room": 111,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 10
+        },
+        "4": {
+          "observed": {
+            "step": 8,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 113,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 177.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 177.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 177.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 10,
+            "kind": "compare",
+            "source": "widen",
+            "room": 111,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 10
+        }
+      },
+      "rank_actions": [],
+      "empty_compare": [],
+      "arms": {
+        "narrow": {
+          "exact": true,
+          "prefix": 28,
+          "matched": 11
+        },
+        "broad": {
+          "exact": true,
+          "prefix": 28,
+          "matched": 11
+        }
+      },
+      "unblocked": 0
+    },
+    {
+      "cell": "smoke-basket",
+      "task": "t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+      "outcome": "correct ordered",
+      "credited": 4,
+      "positions": 4,
+      "grade_misses": {},
+      "control": {
+        "requests": 23,
+        "actions": 48
+      },
+      "expected": {
+        "search": 15,
+        "compare": 10,
+        "detail": 11
+      },
+      "observed": {
+        "search": 15,
+        "compare": 10,
+        "detail": 11
+      },
+      "origins": {
+        "first_moves": 5,
+        "more_rows_for_keys": 3,
+        "widen": 7,
+        "value_search": 1,
+        "within": 1,
+        "carry_out": 10,
+        "reread_offers": 8,
+        "open_unstated": 1
+      },
+      "first": {
+        "1": {
+          "observed": {
+            "step": 2,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 119,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 170.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "unread": 7,
+            "held": 0,
+            "unit_min": 170.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "unread": 7,
+            "held": 0,
+            "unit_min": 170.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 9
+        },
+        "2": {
+          "observed": {
+            "step": 4,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 117,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 155.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 155.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 155.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 41,
+            "kind": "compare",
+            "source": "carry_out",
+            "room": 83,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 41,
+          "single": {
+            "step": 20,
+            "kind": "detail",
+            "source": "within",
+            "room": 101,
+            "unread": 2,
+            "held": 0,
+            "unit_min": 482.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          }
+        },
+        "3": {
+          "observed": {
+            "step": 6,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 115,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 86.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 86.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 86.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 9
+        },
+        "4": {
+          "observed": {
+            "step": 8,
+            "kind": "search",
+            "source": "first_moves",
+            "room": 113,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "unread": 7,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "unread": 7,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 9
+        }
+      },
+      "rank_actions": [
+        {
+          "step": 34,
+          "source": "open_unstated",
+          "kind": "compare",
+          "chosen": [
+            2,
+            2
+          ],
+          "room": 91,
+          "flags": [
+            "not_single"
+          ],
+          "notes": {
+            "2": {
+              "unread": 2,
+              "held": 1,
+              "unit_min": 482.0,
+              "active": 2,
+              "chosen": true,
+              "ranked": 1
+            }
+          },
+          "inputs": [
+            {
+              "owner": 2,
+              "rank": 1,
+              "opened": false,
+              "full": false,
+              "unit": 482.0,
+              "stock": true,
+              "held": false
+            },
+            {
+              "owner": 2,
+              "rank": 2,
+              "opened": false,
+              "full": false,
+              "unit": 1392.0,
+              "stock": true,
+              "held": false
+            }
+          ],
+          "conditions": 4,
+          "unit_budget": false,
+          "scalar_budget": false
+        }
+      ],
+      "empty_compare": [],
+      "arms": {
+        "narrow": {
+          "exact": true,
+          "prefix": 48,
+          "matched": 23
+        },
+        "broad": {
+          "exact": true,
+          "prefix": 48,
+          "matched": 23
+        }
+      },
+      "unblocked": 0
+    },
+    {
+      "cell": "smoke-basket",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+      "outcome": "choice held",
+      "credited": 0,
+      "positions": 4,
+      "grade_misses": {
+        "1": "declined",
+        "2": "declined",
+        "3": "declined",
+        "4": "declined"
+      },
+      "control": {
+        "requests": 46,
+        "actions": 81
+      },
+      "expected": {
+        "search": 64,
+        "compare": 11,
+        "detail": 4
+      },
+      "observed": {
+        "search": 64,
+        "compare": 11,
+        "detail": 4
+      },
+      "origins": {
+        "first_moves": 4,
+        "more_rows_for_keys": 4,
+        "widen": 6,
+        "carry_out": 3,
+        "read_set": 31,
+        "hunt_fits": 7,
+        "read_on": 17,
+        "within": 7
+      },
+      "first": {
+        "1": {
+          "observed": {
+            "step": 2,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 117,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 406.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 110,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 406.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 110,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 406.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 110,
+            "flags": [
+              "duties",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 9
+        },
+        "2": {
+          "observed": {
+            "step": 4,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 115,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 1070.0,
+            "active": 3,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 110,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 1070.0,
+            "active": 3,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 110,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 1070.0,
+            "active": 3,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 110,
+            "flags": [
+              "duties",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 9
+        },
+        "3": {
+          "observed": {
+            "step": 6,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 113,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 2.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 110,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 2.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 110,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 2.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 110,
+            "flags": [
+              "duties",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 9
+        },
+        "4": {
+          "observed": {
+            "step": 8,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 111,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 110,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 110,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 18.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 110,
+            "flags": [
+              "duties",
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 9
+        }
+      },
+      "rank_actions": [],
+      "empty_compare": [],
+      "arms": {
+        "narrow": {
+          "exact": true,
+          "prefix": 81,
+          "matched": 46
+        },
+        "broad": {
+          "exact": true,
+          "prefix": 81,
+          "matched": 46
+        }
+      },
+      "unblocked": 0
+    },
+    {
+      "cell": "smoke-basket",
+      "task": "t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc",
+      "outcome": "correct ordered",
+      "credited": 4,
+      "positions": 4,
+      "grade_misses": {},
+      "control": {
+        "requests": 12,
+        "actions": 36
+      },
+      "expected": {
+        "search": 9,
+        "compare": 7,
+        "detail": 8
+      },
+      "observed": {
+        "search": 9,
+        "compare": 7,
+        "detail": 8
+      },
+      "origins": {
+        "first_moves": 4,
+        "more_rows_for_keys": 4,
+        "widen": 7,
+        "reread_offers": 8,
+        "carry_out": 1
+      },
+      "first": {
+        "1": {
+          "observed": {
+            "step": 2,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 119,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 70.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 70.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 70.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 34,
+            "kind": "detail",
+            "source": "reread_offers",
+            "room": 91,
+            "flags": [
+              "other_origin"
+            ]
+          },
+          "last_use": 15,
+          "single": {
+            "step": 23,
+            "kind": "detail",
+            "source": "reread_offers",
+            "room": 102,
+            "unread": 1,
+            "held": 1,
+            "unit_min": 124.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          }
+        },
+        "2": {
+          "observed": {
+            "step": 4,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 117,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 661.0,
+            "active": 3,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "unread": 5,
+            "held": 0,
+            "unit_min": 661.0,
+            "active": 3,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "unread": 5,
+            "held": 0,
+            "unit_min": 661.0,
+            "active": 3,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 10,
+            "kind": "compare",
+            "source": "widen",
+            "room": 111,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 10
+        },
+        "3": {
+          "observed": {
+            "step": 6,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 115,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 2790.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 2790.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 2790.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 10,
+            "kind": "compare",
+            "source": "widen",
+            "room": 111,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 10
+        },
+        "4": {
+          "observed": {
+            "step": 8,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 113,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 900.0,
+            "active": 3,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 900.0,
+            "active": 3,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 9,
+            "kind": "compare",
+            "source": "widen",
+            "room": 112,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 900.0,
+            "active": 3,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 10,
+            "kind": "compare",
+            "source": "widen",
+            "room": 111,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 10
+        }
+      },
+      "rank_actions": [],
+      "empty_compare": [],
+      "arms": {
+        "narrow": {
+          "exact": true,
+          "prefix": 36,
+          "matched": 12
+        },
+        "broad": {
+          "exact": true,
+          "prefix": 36,
+          "matched": 12
+        }
+      },
+      "unblocked": 0
+    },
+    {
+      "cell": "smoke-basket",
+      "task": "t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48",
+      "outcome": "correct ordered",
+      "credited": 4,
+      "positions": 4,
+      "grade_misses": {},
+      "control": {
+        "requests": 28,
+        "actions": 103
+      },
+      "expected": {
+        "search": 75,
+        "compare": 12,
+        "detail": 7
+      },
+      "observed": {
+        "search": 75,
+        "compare": 12,
+        "detail": 7
+      },
+      "origins": {
+        "first_moves": 5,
+        "more_rows_for_keys": 4,
+        "widen": 7,
+        "carry_out": 21,
+        "search_shortened": 4,
+        "open_unfit_rows": 2,
+        "read_set": 38,
+        "hunt_fits": 7,
+        "within": 2,
+        "reread_offers": 4
+      },
+      "first": {
+        "1": {
+          "observed": {
+            "step": 2,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 119,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 2290.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 10,
+            "kind": "compare",
+            "source": "widen",
+            "room": 111,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 2290.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 10,
+            "kind": "compare",
+            "source": "widen",
+            "room": 111,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 2290.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 10,
+            "kind": "compare",
+            "source": "widen",
+            "room": 111,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 10
+        },
+        "2": {
+          "observed": {
+            "step": 4,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 117,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 2640.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 10,
+            "kind": "compare",
+            "source": "widen",
+            "room": 111,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 2640.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 10,
+            "kind": "compare",
+            "source": "widen",
+            "room": 111,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 2640.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 10,
+            "kind": "compare",
+            "source": "widen",
+            "room": 111,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 10
+        },
+        "3": {
+          "observed": {
+            "step": 6,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 115,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 353.0,
+            "active": 3,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 10,
+            "kind": "compare",
+            "source": "widen",
+            "room": 111,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 353.0,
+            "active": 3,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 10,
+            "kind": "compare",
+            "source": "widen",
+            "room": 111,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 353.0,
+            "active": 3,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 12,
+            "kind": "compare",
+            "source": "widen",
+            "room": 109,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 12
+        },
+        "4": {
+          "observed": {
+            "step": 9,
+            "kind": "search",
+            "source": "more_rows_for_keys",
+            "room": 112,
+            "unread": 4,
+            "held": 0,
+            "unit_min": 54.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          },
+          "read": {
+            "step": 10,
+            "kind": "compare",
+            "source": "widen",
+            "room": 111,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 54.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "used": {
+            "step": 10,
+            "kind": "compare",
+            "source": "widen",
+            "room": 111,
+            "unread": 8,
+            "held": 0,
+            "unit_min": 54.0,
+            "active": 2,
+            "chosen": true,
+            "ranked": null
+          },
+          "last_read": {
+            "step": 96,
+            "kind": "compare",
+            "source": "carry_out",
+            "room": 28,
+            "flags": [
+              "other_origin",
+              "not_single"
+            ]
+          },
+          "last_use": 96,
+          "single": {
+            "step": 40,
+            "kind": "detail",
+            "source": "carry_out",
+            "room": 83,
+            "unread": 5,
+            "held": 0,
+            "unit_min": 62.0,
+            "active": 2,
+            "chosen": false,
+            "ranked": null
+          }
+        }
+      },
+      "rank_actions": [
+        {
+          "step": 46,
+          "source": "open_unfit_rows",
+          "kind": "compare",
+          "chosen": [
+            4,
+            4
+          ],
+          "room": 78,
+          "flags": [
+            "not_single"
+          ],
+          "notes": {
+            "4": {
+              "unread": 3,
+              "held": 0,
+              "unit_min": 62.0,
+              "active": 2,
+              "chosen": false,
+              "ranked": null
+            }
+          },
+          "inputs": [
+            {
+              "owner": 4,
+              "rank": 1,
+              "opened": false,
+              "full": false,
+              "unit": 768.0,
+              "stock": true,
+              "held": false
+            },
+            {
+              "owner": 4,
+              "rank": 2,
+              "opened": false,
+              "full": false,
+              "unit": 768.0,
+              "stock": true,
+              "held": false
+            }
+          ],
+          "conditions": 4,
+          "unit_budget": false,
+          "scalar_budget": false
+        },
+        {
+          "step": 47,
+          "source": "open_unfit_rows",
+          "kind": "detail",
+          "chosen": [
+            4
+          ],
+          "room": 77,
+          "flags": [
+            "batch_fallback"
+          ],
+          "notes": {
+            "4": {
+              "unread": 3,
+              "held": 0,
+              "unit_min": 62.0,
+              "active": 2,
+              "chosen": false,
+              "ranked": null
+            }
+          },
+          "inputs": [
+            {
+              "owner": 4,
+              "rank": 2,
+              "opened": true,
+              "full": false,
+              "unit": 768.0,
+              "stock": true,
+              "held": false
+            }
+          ],
+          "conditions": 4,
+          "unit_budget": false,
+          "scalar_budget": false,
+          "same_as_compare": true
+        }
+      ],
+      "empty_compare": [],
+      "arms": {
+        "narrow": {
+          "exact": true,
+          "prefix": 103,
+          "matched": 28
+        },
+        "broad": {
+          "exact": true,
+          "prefix": 103,
+          "matched": 28
+        }
+      },
+      "unblocked": 0
+    }
+  ]
+}

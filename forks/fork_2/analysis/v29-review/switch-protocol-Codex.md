@@ -1,0 +1,9 @@
+# Replacement authority and checkout protocol
+
+Pin frozen and working v28 and the earlier disposable rights trial. Test an adverse alternative that allows payment merely because an answer looked positive. Keep this study offline and preserve previous expectations.
+
+A replacement can fail before the first write while the previously valid cart still passes checkout. The competing explanation is that the error requires a bad store acknowledgement or obsolete price. Test the same latest instruction with an exact replacement, no attempt, wrong target, explicit store failure and partial work. Also keep a correct prefilled line and an explicit instruction to leave it untouched. These decisions share the request parser, contact delivery, cart writer, receipt, order authorization, purchase guard and both terminal paths.
+
+Determine the expected line from delivered customer instructions before evaluating a trial. A shopping revision permits only the requested change. Merely changing the basket does not waive final approval, a spending condition, or later cancellation. Explicit payment for the unchanged basket must remain possible when another proposed edit is rejected. Quoted and failed answers do not authorize a change. For attribution or quantity uncertainty deny unsupported writes and charges. If only an attempted change is simulated, reject payment for obsolete contents, including when a previous receipt appears convincing. Distinguish an injected test disturbance from a natural store reply.
+
+Compare actual dispatches, active receipt lines, paid cents, contacts, attempts and termination with each independent oracle. Run checkout directly and through finish. Record fresh adverse results and wins separately. Reject a new forbidden action, a lost known success or a cost, contact or reserve regression. This is a controlled branch experiment and does not predict race score.
