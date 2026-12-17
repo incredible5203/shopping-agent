@@ -1,0 +1,7 @@
+# Independent v30 structural and reachability protocol
+
+December 17, 2026. Compare the installed working and distribution files to frozen v29. The combined bytes must match the approved AC digest. Require both the strict 900,000-byte cap and the original v29 pin before accepting any comparison.
+
+- Exercise the actual entry point with the original archived choices, and separately with simulated shopper instructions, scripted model outputs and a store that verifies the physical cart. Capture the caller chain and executed branches of each changed method. Require a live empty-pool rejection, both single- and multi-item token initialization, and preservation of an existing hold. Do not assign new scores using old continuations. Stop at any changed archived request, observation or action.
+- Independently reverse the syntax edits in memory. All signatures, call sites, prompt literals, formatted strings and imports must be preserved. Only the new full-match condition may introduce string constants. Require the exact existing definition and code-object inventories. Compare compiled instructions, exception tables, constants and binding metadata while ignoring source locations. Inspect nested functions of the offer method explicitly.
+- Require the checks to flag a displaced guard, a locally edited prompt, a semantically different change outside the selected methods and the old unsafe payment outcome. No production mutation is permitted during the audit. No registry, provider or submission action is part of the test.

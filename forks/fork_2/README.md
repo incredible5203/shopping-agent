@@ -10,6 +10,16 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 17, 2026.** The [v30 development build](build-log-agent-v30-Codex.md)
+matches the approved 896,335-byte candidate. It preserves an existing
+restriction when a shopper explicitly leaves instructions unchanged and
+avoids repeated processing of the same choice instruction. The
+[independent receipt tests](analysis/v30-build/payment-results-Codex.md)
+prevented 64 prohibited payments and retained every prior success on that
+panel. Twenty-four unsafe cases remain. The [checks and reproduction](analysis/v30-build/README.md)
+include historical replay and fresh store controls. No v30 freeze or paid
+evaluation has taken place. Keep submission blocked.
+
 **December 17, 2026.** The [v29 failure analysis and final v30 plan](update-plan-agent-v30-Codex-2026-12-17.md)
 limits the next build to retaining an existing restriction on explicitly
 unchanged instructions and reducing repeated work inside one choice.

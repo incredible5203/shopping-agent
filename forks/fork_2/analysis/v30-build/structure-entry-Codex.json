@@ -1,0 +1,617 @@
+{
+ "control": "d0192b6c6b9622d72aafd0a59ec37557434fbe76ed3d5c5b7559d954cbcb4014",
+ "installed": "ccd9a00fe7ea2f40557f5aa2bdc2ebd46c3d1acb72bb67883e3d4bd279bc6647",
+ "arms": {
+  "v29": {
+   "buy": {
+    "result": {
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "contacts": [
+      "What color or material would you like for the cardigan?"
+     ],
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "status": "bought",
+     "charged": 1100,
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "hits": {},
+    "chains": {}
+   },
+   "prepare": {
+    "result": {
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "contacts": [
+      "What color or material would you like for the cardigan?"
+     ],
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "status": "bought",
+     "charged": 1100,
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "hits": {},
+    "chains": {}
+   },
+   "single": {
+    "result": {
+     "calls": [
+      "search_items",
+      "open_item",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message I see color listed as brown, blue. What color would you like",
+      "p-c00002=1",
+      "checkout 1100"
+     ],
+     "contacts": [
+      "I see color listed as brown, blue. What color would you like for the cardigan?"
+     ],
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "status": "bought",
+     "charged": 1100,
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "search",
+      "open",
+      "cart",
+      "cart",
+      "buy",
+      "refuse",
+      "reader",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0056
+    },
+    "hits": {},
+    "chains": {}
+   },
+   "multi": {
+    "result": {
+     "calls": [
+      "search_items",
+      "search_items",
+      "open_item",
+      "message I see color listed as brown, blue. What color would you like",
+      "p-c00002=1",
+      "p-c00002=1",
+      "open_item",
+      "p-h00001=1",
+      "open_item",
+      "cart_show",
+      "checkout 2001"
+     ],
+     "contacts": [
+      "I see color listed as brown, blue. What color would you like for the cardigan?"
+     ],
+     "cart": {
+      "p-c00002": 1,
+      "p-h00001": 1
+     },
+     "receipt": {
+      "p-c00002": 1,
+      "p-h00001": 1
+     },
+     "status": "bought",
+     "charged": 2001,
+     "steps": 11,
+     "model": [
+      "reader",
+      "reader",
+      "reader",
+      "search",
+      "open",
+      "cart",
+      "cart",
+      "open",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0048
+    },
+    "hits": {},
+    "chains": {}
+   },
+   "empty": {
+    "result": {
+     "calls": [
+      "search_items",
+      "open_item",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "contacts": [],
+     "cart": {},
+     "receipt": {},
+     "status": "declined",
+     "charged": 0,
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "search",
+      "reader",
+      "open",
+      "cart",
+      "cart",
+      "buy",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse"
+     ],
+     "simulated_usd": 0.0048
+    },
+    "hits": {},
+    "chains": {}
+   }
+  },
+  "installed": {
+   "buy": {
+    "result": {
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "checkout 1100"
+     ],
+     "contacts": [
+      "What color or material would you like for the cardigan?"
+     ],
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "status": "bought",
+     "charged": 1100,
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "hits": {},
+    "chains": {}
+   },
+   "prepare": {
+    "result": {
+     "calls": [
+      "open_item",
+      "message What color or material would you like for the cardigan?",
+      "p-c00002=1",
+      "cart_show",
+      "end_without_buying"
+     ],
+     "contacts": [
+      "What color or material would you like for the cardigan?"
+     ],
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {},
+     "status": "declined",
+     "charged": 0,
+     "steps": 5,
+     "model": [
+      "reader",
+      "reader",
+      "open",
+      "ask",
+      "cart",
+      "reader",
+      "reader",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0044
+    },
+    "hits": {
+     "restricted reply": 1
+    },
+    "chains": {
+     "restricted reply": [
+      "agent_main",
+      "Loom.run",
+      "Loom.work",
+      "Loom.turns",
+      "_part.<locals>.within",
+      "Interview.interview",
+      "Interview.ask_next",
+      "_part.<locals>.within",
+      "Interview.send",
+      "Interview.note_reply"
+     ]
+    }
+   },
+   "single": {
+    "result": {
+     "calls": [
+      "search_items",
+      "open_item",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "message I see color listed as brown, blue. What color would you like",
+      "p-c00002=1",
+      "checkout 1100"
+     ],
+     "contacts": [
+      "I see color listed as brown, blue. What color would you like for the cardigan?"
+     ],
+     "cart": {
+      "p-c00002": 1
+     },
+     "receipt": {
+      "p-c00002": 1
+     },
+     "status": "bought",
+     "charged": 1100,
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "search",
+      "open",
+      "cart",
+      "cart",
+      "buy",
+      "refuse",
+      "reader",
+      "reader",
+      "reader",
+      "refuse",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0056
+    },
+    "hits": {
+     "empty pool": 2,
+     "single owner": 1,
+     "field selection": 18,
+     "topic generator": 1,
+     "field rank": 6
+    },
+    "chains": {
+     "empty pool": [
+      "agent_main",
+      "Loom.run",
+      "Loom.work",
+      "Loom.turns",
+      "Loom.answer_turn",
+      "_part.<locals>.within",
+      "Loom.run_calls",
+      "Loom.call_reply",
+      "Loom.carry_out",
+      "Runtime.act",
+      "Interview.offer_choices"
+     ],
+     "single owner": [
+      "agent_main",
+      "Loom.run",
+      "Loom.work",
+      "Loom.turns",
+      "Loom.answer_turn",
+      "_part.<locals>.within",
+      "Loom.run_calls",
+      "Loom.call_reply",
+      "Loom.refuse_holds",
+      "SearchDepth.decline_hold",
+      "SearchDepth.fill_at_decline",
+      "CartFill.fill_empty_cart",
+      "_part.<locals>.within",
+      "CartLines.set_cart",
+      "Runtime.act",
+      "Interview.offer_choices"
+     ],
+     "field selection": [
+      "agent_main",
+      "Loom.run",
+      "Loom.work",
+      "Loom.turns",
+      "Loom.answer_turn",
+      "_part.<locals>.within",
+      "Loom.run_calls",
+      "Loom.call_reply",
+      "Loom.refuse_holds",
+      "SearchDepth.decline_hold",
+      "SearchDepth.fill_at_decline",
+      "CartFill.fill_empty_cart",
+      "_part.<locals>.within",
+      "CartLines.set_cart",
+      "Runtime.act",
+      "Interview.offer_choices"
+     ],
+     "topic generator": [
+      "agent_main",
+      "Loom.run",
+      "Loom.work",
+      "Loom.turns",
+      "Loom.answer_turn",
+      "_part.<locals>.within",
+      "Loom.run_calls",
+      "Loom.call_reply",
+      "Loom.refuse_holds",
+      "SearchDepth.decline_hold",
+      "SearchDepth.fill_at_decline",
+      "CartFill.fill_empty_cart",
+      "_part.<locals>.within",
+      "CartLines.set_cart",
+      "Runtime.act",
+      "Interview.offer_choices",
+      "Interview.offer_choices.<locals>.<genexpr>"
+     ],
+     "field rank": [
+      "agent_main",
+      "Loom.run",
+      "Loom.work",
+      "Loom.turns",
+      "Loom.answer_turn",
+      "_part.<locals>.within",
+      "Loom.run_calls",
+      "Loom.call_reply",
+      "Loom.refuse_holds",
+      "SearchDepth.decline_hold",
+      "SearchDepth.fill_at_decline",
+      "CartFill.fill_empty_cart",
+      "_part.<locals>.within",
+      "CartLines.set_cart",
+      "Runtime.act",
+      "Interview.offer_choices",
+      "Interview.offer_choices.<locals>.rank"
+     ]
+    }
+   },
+   "multi": {
+    "result": {
+     "calls": [
+      "search_items",
+      "search_items",
+      "open_item",
+      "message I see color listed as brown, blue. What color would you like",
+      "p-c00002=1",
+      "p-c00002=1",
+      "open_item",
+      "p-h00001=1",
+      "open_item",
+      "cart_show",
+      "checkout 2001"
+     ],
+     "contacts": [
+      "I see color listed as brown, blue. What color would you like for the cardigan?"
+     ],
+     "cart": {
+      "p-c00002": 1,
+      "p-h00001": 1
+     },
+     "receipt": {
+      "p-c00002": 1,
+      "p-h00001": 1
+     },
+     "status": "bought",
+     "charged": 2001,
+     "steps": 11,
+     "model": [
+      "reader",
+      "reader",
+      "reader",
+      "search",
+      "open",
+      "cart",
+      "cart",
+      "open",
+      "cart",
+      "buy",
+      "reader",
+      "reader"
+     ],
+     "simulated_usd": 0.0048
+    },
+    "hits": {
+     "multiple owners": 1,
+     "field selection": 18,
+     "topic generator": 1,
+     "field rank": 6
+    },
+    "chains": {
+     "multiple owners": [
+      "agent_main",
+      "Loom.run",
+      "Loom.work",
+      "Loom.turns",
+      "Loom.answer_turn",
+      "_part.<locals>.within",
+      "Loom.run_calls",
+      "Loom.call_reply",
+      "Loom.carry_out",
+      "Runtime.act",
+      "Interview.offer_choices"
+     ],
+     "field selection": [
+      "agent_main",
+      "Loom.run",
+      "Loom.work",
+      "Loom.turns",
+      "Loom.answer_turn",
+      "_part.<locals>.within",
+      "Loom.run_calls",
+      "Loom.call_reply",
+      "Loom.carry_out",
+      "Runtime.act",
+      "Interview.offer_choices"
+     ],
+     "topic generator": [
+      "agent_main",
+      "Loom.run",
+      "Loom.work",
+      "Loom.turns",
+      "Loom.answer_turn",
+      "_part.<locals>.within",
+      "Loom.run_calls",
+      "Loom.call_reply",
+      "Loom.carry_out",
+      "Runtime.act",
+      "Interview.offer_choices",
+      "Interview.offer_choices.<locals>.<genexpr>"
+     ],
+     "field rank": [
+      "agent_main",
+      "Loom.run",
+      "Loom.work",
+      "Loom.turns",
+      "Loom.answer_turn",
+      "_part.<locals>.within",
+      "Loom.run_calls",
+      "Loom.call_reply",
+      "Loom.carry_out",
+      "Runtime.act",
+      "Interview.offer_choices",
+      "Interview.offer_choices.<locals>.rank"
+     ]
+    }
+   },
+   "empty": {
+    "result": {
+     "calls": [
+      "search_items",
+      "open_item",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "search_items",
+      "end_without_buying"
+     ],
+     "contacts": [],
+     "cart": {},
+     "receipt": {},
+     "status": "declined",
+     "charged": 0,
+     "steps": 10,
+     "model": [
+      "reader",
+      "reader",
+      "search",
+      "reader",
+      "open",
+      "cart",
+      "cart",
+      "buy",
+      "refuse",
+      "reader",
+      "reader",
+      "refuse"
+     ],
+     "simulated_usd": 0.0048
+    },
+    "hits": {
+     "empty pool": 3
+    },
+    "chains": {
+     "empty pool": [
+      "agent_main",
+      "Loom.run",
+      "Loom.work",
+      "Loom.turns",
+      "Loom.answer_turn",
+      "_part.<locals>.within",
+      "Loom.run_calls",
+      "Loom.call_reply",
+      "Loom.carry_out",
+      "Runtime.act",
+      "Interview.offer_choices"
+     ]
+    }
+   }
+  }
+ }
+}

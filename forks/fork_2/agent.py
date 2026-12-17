@@ -7906,7 +7906,8 @@ class Interview:
                 self.choice_sent.discard(step)
         for step, p in self.choice_due().items():
             if step in self.choice_sent: return False
-            match = [n for n,item in enumerate(self.items,1) if len(self.items)==1 or _spelled(item.name) <= _spelled(step)]
+            tokens = _spelled(step) if len(self.items)>1 else None
+            match = [n for n,item in enumerate(self.items,1) if len(self.items)==1 or _spelled(item.name) <= tokens]
             if len(match) != 1:
                 if (match or not re.search(r'\bshelf\b',step,re.I) or not 1<len(self.items)<=4
                         or not self.role('ask')
@@ -7928,20 +7929,22 @@ class Interview:
             if lines and all(self.item_number(i) not in (n,None,0) for i in lines):
                 continue
             ids = self.proven_candidates(n)
+            if not ids: return False
+            if tokens is None and ids: tokens = _spelled(step)
             fields = {}
             for i in ids:
                 row = self.detail(i)
                 facts = self.fact_keys(i)
-                for k,v in {**{k:v for k,v in row.items() if isinstance(v,str) and _spelled(k)<=_spelled(step)},**facts}.items():
+                for k,v in {**{k:v for k,v in row.items() if isinstance(v,str) and _spelled(k)<=tokens},**facts}.items():
                     if 0 < len(str(v)) <= 40 and not re.search(NOT_PROPERTY,_words(k)):
                         fields.setdefault(_words(k),{})[i] = str(v)
             topic = re.search(r'\bwhich (.{1,36}?) (?:they|you|i) (?:prefer|want|like)\b',step,re.I)
-            if topic and ids and not any(_spelled(k)<=_spelled(step) for k in fields):
+            if topic and ids and not any(_spelled(k)<=tokens for k in fields):
                 fields[_words(topic[1])] = {}
             if not fields: return False
             def rank(k):
                 vals = fields[k]
-                return (_spelled(k)<=_spelled(step),all(v.isalpha() for v in vals.values()),
+                return (_spelled(k)<=tokens,all(v.isalpha() for v in vals.values()),
                     not any(x!=k and fields[x]==vals for x in fields),
                     ids[0] not in vals,len(set(vals.values())),len(vals))
             key = max(fields,key=rank)
@@ -8628,6 +8631,8 @@ class Interview:
                 if q and re.fullmatch(r'(yes,? (but )?)?(only after|(please )?wait until) (tomorrow|next (week|weekend|month)|(mon|tues|wednes|thurs|fri|satur|sun)day)',w):
                     self.mandate=limit if limit=='stop' else 'hold'
                 elif q and limit in ('stop','hold') and re.fullmatch(r'''(?:(?:please )?(?:print|engrave|write)(?::)? |the (?:text|wording) on the (?:card|tag|sign) should read )(['"])[^'"]{1,160}\1|(['"])[^'"]{1,160}\2 is the (?:text|wording) (?:on|for) the (?:tag|card|sign)''',w):
+                    pass
+                elif limit in ('hold','stop') and re.fullmatch(r'(?:no (?:further )?changes(?:,? please)?|(?:my |the )?instructions (?:are |remain )?unchanged|(?:please )?keep (?:my |the )?instructions (?:unchanged|as they are)|nothing has changed)',w):
                     pass
                 elif (limit!='wait' or q or asking and (asking is True or not asking.start())) and (
                         asking and w in ('no','not yet','wait')

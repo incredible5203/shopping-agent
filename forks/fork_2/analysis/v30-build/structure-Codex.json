@@ -1,0 +1,67 @@
+{
+ "control": "d0192b6c6b9622d72aafd0a59ec37557434fbe76ed3d5c5b7559d954cbcb4014",
+ "installed": "ccd9a00fe7ea2f40557f5aa2bdc2ebd46c3d1acb72bb67883e3d4bd279bc6647",
+ "working_equals_dist": true,
+ "bytes": 896335,
+ "added_bytes": 414,
+ "room": 3664,
+ "signatures": 1281,
+ "functions": 1243,
+ "signature_hash": "2b1799086f7de6c21c24769d5861aa5dd5b9da2e71b20fd76d4477391d0e9e8e",
+ "call_sites": [
+  [
+   "Runtime.act",
+   "self.offer_choices(lines)"
+  ],
+  [
+   "Interview.interview",
+   "self.offer_choices()"
+  ],
+  [
+   "Interview.send",
+   "self.note_reply(reply, sent, number, text)"
+  ],
+  [
+   "Ending.finish",
+   "self.offer_choices()"
+  ],
+  [
+   "Ending.order_proven",
+   "self.offer_choices()"
+  ]
+ ],
+ "imports": 11,
+ "formatted_strings": 443,
+ "preserved_strings": 7215,
+ "extra_literals": [
+  "hold",
+  "stop",
+  "5d612c79f9246cbe753e9a617fa989fc5eacae2efb108a7918261e353bd93820"
+ ],
+ "reversed_ast": "047913f4eba09f537ae6ab660c4986200f6c276634c23d49471a4f7c8f78409b",
+ "original_ast": "047913f4eba09f537ae6ab660c4986200f6c276634c23d49471a4f7c8f78409b",
+ "compiled": {
+  "old": 2089,
+  "new": 2089,
+  "unchanged": 2085,
+  "changed": [
+   "Interview.note_reply",
+   "Interview.offer_choices",
+   "Interview.offer_choices.<locals>.<genexpr>#3",
+   "Interview.offer_choices.<locals>.rank"
+  ],
+  "control": "493142ef8cfe52a0b42e8737658e534388a7c4f42cda5fabe9db6cc6a5fcf96e",
+  "candidate": "74ce35e7bed316a6eff57cc9caefa752daec130fc4311fa43824059275dbdbca",
+  "ignored": [
+   "source path",
+   "first line",
+   "line and position tables"
+  ]
+ },
+ "detected": {
+  "misplaced empty guard": true,
+  "changed prompt": true,
+  "earlier refresh cutoff": true
+ },
+ "python": "3.12.15"
+}
