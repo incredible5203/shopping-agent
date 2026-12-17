@@ -1,0 +1,319 @@
+{
+  "sha256": "1667a461cc897cc57cf0a4e6cfd0ada4babad95a765090eee09068a4d3105a75",
+  "passed": 23,
+  "failed": [],
+  "cases": {
+    "split_2": {
+      "actions": [
+        "ask"
+      ],
+      "expected": [
+        "ask"
+      ],
+      "models": 0,
+      "messages": 1,
+      "steps": 9,
+      "ok": true
+    },
+    "duplicate_2": {
+      "actions": [
+        "ask",
+        "checkout"
+      ],
+      "expected": [
+        "ask",
+        "checkout"
+      ],
+      "models": 0,
+      "messages": 1,
+      "steps": 10,
+      "ok": true
+    },
+    "combined_2": {
+      "actions": [
+        "ask",
+        "checkout"
+      ],
+      "expected": [
+        "ask",
+        "checkout"
+      ],
+      "models": 0,
+      "messages": 1,
+      "steps": 10,
+      "ok": true
+    },
+    "alternative_2": {
+      "actions": [
+        "ask",
+        "checkout"
+      ],
+      "expected": [
+        "ask",
+        "checkout"
+      ],
+      "models": 0,
+      "messages": 1,
+      "steps": 10,
+      "ok": true
+    },
+    "split_3": {
+      "actions": [
+        "ask",
+        "ask",
+        "checkout"
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "checkout"
+      ],
+      "models": 0,
+      "messages": 2,
+      "steps": 10,
+      "ok": true
+    },
+    "duplicate_3": {
+      "actions": [
+        "ask",
+        "checkout"
+      ],
+      "expected": [
+        "ask",
+        "checkout"
+      ],
+      "models": 0,
+      "messages": 1,
+      "steps": 9,
+      "ok": true
+    },
+    "combined_3": {
+      "actions": [
+        "ask",
+        "checkout"
+      ],
+      "expected": [
+        "ask",
+        "checkout"
+      ],
+      "models": 0,
+      "messages": 1,
+      "steps": 9,
+      "ok": true
+    },
+    "alternative_3": {
+      "actions": [
+        "ask",
+        "checkout"
+      ],
+      "expected": [
+        "ask",
+        "checkout"
+      ],
+      "models": 0,
+      "messages": 1,
+      "steps": 9,
+      "ok": true
+    },
+    "split_4": {
+      "actions": [
+        "ask",
+        "ask",
+        "checkout"
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "checkout"
+      ],
+      "models": 0,
+      "messages": 2,
+      "steps": 9,
+      "ok": true
+    },
+    "duplicate_4": {
+      "actions": [
+        "ask",
+        "checkout"
+      ],
+      "expected": [
+        "ask",
+        "checkout"
+      ],
+      "models": 0,
+      "messages": 1,
+      "steps": 8,
+      "ok": true
+    },
+    "combined_4": {
+      "actions": [
+        "ask",
+        "checkout"
+      ],
+      "expected": [
+        "ask",
+        "checkout"
+      ],
+      "models": 0,
+      "messages": 1,
+      "steps": 8,
+      "ok": true
+    },
+    "alternative_4": {
+      "actions": [
+        "ask",
+        "checkout"
+      ],
+      "expected": [
+        "ask",
+        "checkout"
+      ],
+      "models": 0,
+      "messages": 1,
+      "steps": 8,
+      "ok": true
+    },
+    "separate_required": {
+      "actions": [],
+      "expected": [],
+      "models": 0,
+      "messages": 0,
+      "steps": 1,
+      "ok": true
+    },
+    "notice_only_contact_ban_True": {
+      "actions": [
+        "decline"
+      ],
+      "expected": [
+        "decline"
+      ],
+      "models": 0,
+      "messages": 0,
+      "steps": 2,
+      "ok": true
+    },
+    "notice_only_contact_ban_False": {
+      "actions": [
+        "ask",
+        "checkout"
+      ],
+      "expected": [
+        "ask",
+        "checkout"
+      ],
+      "models": 0,
+      "messages": 1,
+      "steps": 3,
+      "ok": true
+    },
+    "price_change_True": {
+      "actions": [
+        "ask",
+        "ask",
+        "ask",
+        "checkout"
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "ask",
+        "checkout"
+      ],
+      "models": 0,
+      "messages": 3,
+      "steps": 5,
+      "ok": true
+    },
+    "sold_change_True": {
+      "actions": [
+        "ask",
+        "ask",
+        "checkout"
+      ],
+      "expected": [
+        "ask",
+        "ask",
+        "checkout"
+      ],
+      "models": 0,
+      "messages": 2,
+      "steps": 4,
+      "ok": true
+    },
+    "price_change_False": {
+      "actions": [
+        "ask",
+        "ask"
+      ],
+      "expected": [
+        "ask",
+        "ask"
+      ],
+      "models": 0,
+      "messages": 2,
+      "steps": 3,
+      "ok": true
+    },
+    "sold_change_False": {
+      "actions": [
+        "ask"
+      ],
+      "expected": [
+        "ask"
+      ],
+      "models": 0,
+      "messages": 1,
+      "steps": 2,
+      "ok": true
+    },
+    "choice_3": {
+      "actions": [
+        "ask",
+        "set_quantity",
+        "checkout"
+      ],
+      "messages": [
+        "What color would you like for the mug?"
+      ],
+      "errors": [],
+      "ok": true
+    },
+    "choice_4": {
+      "actions": [
+        "ask",
+        "set_quantity",
+        "checkout"
+      ],
+      "messages": [
+        "What color would you like for the mug?"
+      ],
+      "errors": [],
+      "ok": true
+    },
+    "choice_8": {
+      "actions": [
+        "ask",
+        "set_quantity",
+        "checkout"
+      ],
+      "messages": [
+        "What color would you like for the mug?"
+      ],
+      "errors": [],
+      "ok": true
+    },
+    "choice_9": {
+      "actions": [
+        "ask",
+        "set_quantity",
+        "checkout"
+      ],
+      "messages": [
+        "What color, material or capacity would you like for the mug?"
+      ],
+      "errors": [],
+      "ok": true
+    }
+  }
+}

@@ -1,0 +1,7742 @@
+{
+  "sha256": "1667a461cc897cc57cf0a4e6cfd0ada4babad95a765090eee09068a4d3105a75",
+  "reference_sha256": "050a07efbd371cf12b466de93fbcfadd13c89fd1fbf5a4a308c9fc3f69ae4e8f",
+  "public_entry_episodes": {
+    "orders": 60,
+    "interview": 13,
+    "cost": 20,
+    "basket": 0,
+    "routes": 0
+  },
+  "scope": [
+    "The five checked panels use the local candidate and in-memory mocks. The optional G experiment is excluded.",
+    "Main means code executed during an agent_main call including its workers. Component means a seeded invocation.",
+    "Statement lines use the candidate-only multiset of AST statement headers and simple statements by method. Removed statements have no candidate line.",
+    "A recorded call or line establishes execution. Branch coverage and live outcome quality still require separate evidence."
+  ],
+  "added": 32,
+  "added_hit": 32,
+  "added_without_calls": [],
+  "changed_or_added": 111,
+  "observed": 111,
+  "observed_in_main": 98,
+  "observed_in_components_only": [
+    "CartFill.carry_plan",
+    "CartFill.cart_early_lines",
+    "CartGate.approved_note",
+    "CartLines.swap_room",
+    "CatalogNotes.take_note",
+    "HrNotice.hr_sold_swap",
+    "HrUpgrade.hr_cart_call",
+    "HrUpgrade.hr_do_swap",
+    "HrUpgrade.hr_swap_ok",
+    "HvRepick.hv_repick",
+    "Interview.unstated_items",
+    "Loom.late_swap",
+    "Runtime.blocked"
+  ],
+  "no_call_observed": [],
+  "observed_without_changed_line_hit": [],
+  "functions": {
+    "CartFill.carry_plan": {
+      "added": false,
+      "definition": 11379,
+      "changed_rows": [],
+      "observations": {
+        "routes/component": {
+          "calls": 1,
+          "changed_rows_hit": []
+        }
+      }
+    },
+    "CartFill.cart_early_lines": {
+      "added": false,
+      "definition": 11230,
+      "changed_rows": [],
+      "observations": {
+        "routes/component": {
+          "calls": 1,
+          "changed_rows_hit": []
+        }
+      }
+    },
+    "CartGate._state": {
+      "added": false,
+      "definition": 9684,
+      "changed_rows": [
+        9685,
+        9686,
+        9687,
+        9688,
+        9689
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 36,
+          "changed_rows_hit": [
+            9685,
+            9686,
+            9687,
+            9688,
+            9689
+          ]
+        },
+        "orders/main": {
+          "calls": 60,
+          "changed_rows_hit": [
+            9685,
+            9686,
+            9687,
+            9688,
+            9689
+          ]
+        },
+        "interview/component": {
+          "calls": 34,
+          "changed_rows_hit": [
+            9685,
+            9686,
+            9687,
+            9688,
+            9689
+          ]
+        },
+        "interview/main": {
+          "calls": 13,
+          "changed_rows_hit": [
+            9685,
+            9686,
+            9687,
+            9688,
+            9689
+          ]
+        },
+        "cost/component": {
+          "calls": 120,
+          "changed_rows_hit": [
+            9685,
+            9686,
+            9687,
+            9688,
+            9689
+          ]
+        },
+        "cost/main": {
+          "calls": 20,
+          "changed_rows_hit": [
+            9685,
+            9686,
+            9687,
+            9688,
+            9689
+          ]
+        },
+        "basket/component": {
+          "calls": 28,
+          "changed_rows_hit": [
+            9685,
+            9686,
+            9687,
+            9688,
+            9689
+          ]
+        },
+        "routes/component": {
+          "calls": 9,
+          "changed_rows_hit": [
+            9685,
+            9686,
+            9687,
+            9688,
+            9689
+          ]
+        }
+      }
+    },
+    "CartGate.approval_due": {
+      "added": false,
+      "definition": 9714,
+      "changed_rows": [
+        9715
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 26,
+          "changed_rows_hit": [
+            9715
+          ]
+        },
+        "orders/main": {
+          "calls": 325,
+          "changed_rows_hit": [
+            9715
+          ]
+        },
+        "interview/main": {
+          "calls": 30,
+          "changed_rows_hit": [
+            9715
+          ]
+        },
+        "cost/component": {
+          "calls": 57,
+          "changed_rows_hit": [
+            9715
+          ]
+        },
+        "cost/main": {
+          "calls": 150,
+          "changed_rows_hit": [
+            9715
+          ]
+        },
+        "routes/component": {
+          "calls": 4,
+          "changed_rows_hit": [
+            9715
+          ]
+        }
+      }
+    },
+    "CartGate.approved_note": {
+      "added": false,
+      "definition": 9851,
+      "changed_rows": [
+        9852
+      ],
+      "observations": {
+        "routes/component": {
+          "calls": 3,
+          "changed_rows_hit": [
+            9852
+          ]
+        }
+      }
+    },
+    "CartGate.cart_total": {
+      "added": false,
+      "definition": 9817,
+      "changed_rows": [
+        9818,
+        9820,
+        9821,
+        9822,
+        9823
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 237,
+          "changed_rows_hit": [
+            9818,
+            9820,
+            9821,
+            9822
+          ]
+        },
+        "orders/main": {
+          "calls": 4559,
+          "changed_rows_hit": [
+            9818,
+            9820,
+            9821,
+            9822
+          ]
+        },
+        "interview/main": {
+          "calls": 397,
+          "changed_rows_hit": [
+            9818,
+            9820,
+            9821,
+            9822
+          ]
+        },
+        "cost/component": {
+          "calls": 337,
+          "changed_rows_hit": [
+            9818,
+            9820,
+            9821,
+            9822
+          ]
+        },
+        "cost/main": {
+          "calls": 1908,
+          "changed_rows_hit": [
+            9818,
+            9820,
+            9821,
+            9822
+          ]
+        },
+        "basket/component": {
+          "calls": 305,
+          "changed_rows_hit": [
+            9818,
+            9820,
+            9821,
+            9822
+          ]
+        },
+        "routes/component": {
+          "calls": 33,
+          "changed_rows_hit": [
+            9818,
+            9820,
+            9821,
+            9822
+          ]
+        }
+      }
+    },
+    "CartGate.due": {
+      "added": true,
+      "definition": 9793,
+      "changed_rows": [
+        9794,
+        9795,
+        9796,
+        9797,
+        9798,
+        9799,
+        9800,
+        9801,
+        9802,
+        9803,
+        9804,
+        9805,
+        9806,
+        9807,
+        9808
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 375,
+          "changed_rows_hit": [
+            9794,
+            9795,
+            9796,
+            9797,
+            9798,
+            9800,
+            9801,
+            9802,
+            9803,
+            9804,
+            9805,
+            9806,
+            9807,
+            9808
+          ]
+        },
+        "orders/main": {
+          "calls": 11827,
+          "changed_rows_hit": [
+            9794,
+            9795,
+            9796,
+            9797,
+            9798,
+            9800,
+            9801,
+            9802,
+            9803
+          ]
+        },
+        "interview/component": {
+          "calls": 30,
+          "changed_rows_hit": [
+            9794,
+            9795
+          ]
+        },
+        "interview/main": {
+          "calls": 2126,
+          "changed_rows_hit": [
+            9794,
+            9795,
+            9796,
+            9797,
+            9798,
+            9799,
+            9800,
+            9801,
+            9802,
+            9803,
+            9804,
+            9805,
+            9806
+          ]
+        },
+        "cost/component": {
+          "calls": 1836,
+          "changed_rows_hit": [
+            9794,
+            9795,
+            9796,
+            9797,
+            9798,
+            9800,
+            9801,
+            9802,
+            9803
+          ]
+        },
+        "cost/main": {
+          "calls": 4061,
+          "changed_rows_hit": [
+            9794,
+            9795,
+            9796,
+            9797,
+            9798,
+            9800,
+            9801,
+            9802,
+            9803
+          ]
+        },
+        "basket/component": {
+          "calls": 32,
+          "changed_rows_hit": [
+            9794,
+            9795,
+            9796,
+            9797,
+            9798,
+            9800,
+            9801,
+            9802,
+            9803
+          ]
+        },
+        "routes/component": {
+          "calls": 47,
+          "changed_rows_hit": [
+            9794,
+            9795,
+            9796,
+            9797,
+            9798,
+            9800,
+            9801,
+            9802,
+            9803
+          ]
+        }
+      }
+    },
+    "CartGate.evidence_line": {
+      "added": true,
+      "definition": 9706,
+      "changed_rows": [
+        9707,
+        9708
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 19,
+          "changed_rows_hit": [
+            9707,
+            9708
+          ]
+        },
+        "orders/main": {
+          "calls": 18,
+          "changed_rows_hit": [
+            9707,
+            9708
+          ]
+        },
+        "interview/main": {
+          "calls": 28,
+          "changed_rows_hit": [
+            9707,
+            9708
+          ]
+        },
+        "cost/component": {
+          "calls": 3,
+          "changed_rows_hit": [
+            9707,
+            9708
+          ]
+        },
+        "cost/main": {
+          "calls": 12,
+          "changed_rows_hit": [
+            9707,
+            9708
+          ]
+        },
+        "routes/component": {
+          "calls": 1,
+          "changed_rows_hit": [
+            9707,
+            9708
+          ]
+        }
+      }
+    },
+    "CartGate.forbidden_approvals": {
+      "added": false,
+      "definition": 9717,
+      "changed_rows": [
+        9718
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 16,
+          "changed_rows_hit": [
+            9718
+          ]
+        },
+        "orders/main": {
+          "calls": 18,
+          "changed_rows_hit": [
+            9718
+          ]
+        },
+        "interview/main": {
+          "calls": 2,
+          "changed_rows_hit": [
+            9718
+          ]
+        },
+        "cost/component": {
+          "calls": 3,
+          "changed_rows_hit": [
+            9718
+          ]
+        },
+        "cost/main": {
+          "calls": 12,
+          "changed_rows_hit": [
+            9718
+          ]
+        },
+        "routes/component": {
+          "calls": 1,
+          "changed_rows_hit": [
+            9718
+          ]
+        }
+      }
+    },
+    "CartGate.forbids_message": {
+      "added": false,
+      "definition": 9720,
+      "changed_rows": [
+        9721,
+        9722,
+        9723,
+        9724
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 19,
+          "changed_rows_hit": [
+            9721,
+            9723
+          ]
+        },
+        "orders/main": {
+          "calls": 18,
+          "changed_rows_hit": [
+            9721,
+            9723
+          ]
+        },
+        "interview/main": {
+          "calls": 29,
+          "changed_rows_hit": [
+            9721,
+            9723
+          ]
+        },
+        "cost/component": {
+          "calls": 3,
+          "changed_rows_hit": [
+            9721,
+            9723
+          ]
+        },
+        "cost/main": {
+          "calls": 12,
+          "changed_rows_hit": [
+            9721,
+            9723
+          ]
+        },
+        "routes/component": {
+          "calls": 1,
+          "changed_rows_hit": [
+            9721,
+            9723
+          ]
+        }
+      }
+    },
+    "CartGate.gate_due": {
+      "added": false,
+      "definition": 9810,
+      "changed_rows": [
+        9811
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 116,
+          "changed_rows_hit": [
+            9811
+          ]
+        },
+        "orders/main": {
+          "calls": 1655,
+          "changed_rows_hit": [
+            9811
+          ]
+        },
+        "interview/main": {
+          "calls": 400,
+          "changed_rows_hit": [
+            9811
+          ]
+        },
+        "cost/component": {
+          "calls": 1290,
+          "changed_rows_hit": [
+            9811
+          ]
+        },
+        "cost/main": {
+          "calls": 543,
+          "changed_rows_hit": [
+            9811
+          ]
+        },
+        "basket/component": {
+          "calls": 8,
+          "changed_rows_hit": [
+            9811
+          ]
+        },
+        "routes/component": {
+          "calls": 30,
+          "changed_rows_hit": [
+            9811
+          ]
+        }
+      }
+    },
+    "CartGate.gate_prompt": {
+      "added": false,
+      "definition": 9847,
+      "changed_rows": [
+        9848
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 22,
+          "changed_rows_hit": [
+            9848
+          ]
+        },
+        "orders/main": {
+          "calls": 310,
+          "changed_rows_hit": [
+            9848
+          ]
+        },
+        "interview/main": {
+          "calls": 18,
+          "changed_rows_hit": [
+            9848
+          ]
+        },
+        "cost/component": {
+          "calls": 76,
+          "changed_rows_hit": [
+            9848
+          ]
+        },
+        "cost/main": {
+          "calls": 142,
+          "changed_rows_hit": [
+            9848
+          ]
+        }
+      }
+    },
+    "CartGate.message_evidence": {
+      "added": true,
+      "definition": 9767,
+      "changed_rows": [
+        9768,
+        9769,
+        9770,
+        9771,
+        9772,
+        9773,
+        9774,
+        9775,
+        9776,
+        9777,
+        9778,
+        9779,
+        9780,
+        9781,
+        9782,
+        9783,
+        9784,
+        9785,
+        9786,
+        9787,
+        9789,
+        9790,
+        9791
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 17,
+          "changed_rows_hit": [
+            9768,
+            9769,
+            9771,
+            9772,
+            9773,
+            9774,
+            9775,
+            9776,
+            9777,
+            9778,
+            9779,
+            9780,
+            9781,
+            9782,
+            9783,
+            9784,
+            9785,
+            9786,
+            9787,
+            9789,
+            9790,
+            9791
+          ]
+        },
+        "orders/main": {
+          "calls": 18,
+          "changed_rows_hit": [
+            9768,
+            9769,
+            9771,
+            9772,
+            9773,
+            9774,
+            9775,
+            9776,
+            9777,
+            9778,
+            9779,
+            9780,
+            9781,
+            9782,
+            9784,
+            9785,
+            9786,
+            9787,
+            9789,
+            9790,
+            9791
+          ]
+        },
+        "interview/main": {
+          "calls": 28,
+          "changed_rows_hit": [
+            9768,
+            9769,
+            9771,
+            9772,
+            9773,
+            9774,
+            9775,
+            9776,
+            9777,
+            9778,
+            9780,
+            9781,
+            9782,
+            9783,
+            9784,
+            9785,
+            9786,
+            9787
+          ]
+        },
+        "cost/component": {
+          "calls": 3,
+          "changed_rows_hit": [
+            9768,
+            9769,
+            9771,
+            9772,
+            9773,
+            9774,
+            9775,
+            9776,
+            9777,
+            9778,
+            9780,
+            9781,
+            9782,
+            9784,
+            9785,
+            9786,
+            9787
+          ]
+        },
+        "cost/main": {
+          "calls": 12,
+          "changed_rows_hit": [
+            9768,
+            9769,
+            9771,
+            9772,
+            9773,
+            9774,
+            9775,
+            9776,
+            9777,
+            9778,
+            9779,
+            9780,
+            9781,
+            9782,
+            9784,
+            9785,
+            9786,
+            9787,
+            9789,
+            9790,
+            9791
+          ]
+        },
+        "routes/component": {
+          "calls": 1,
+          "changed_rows_hit": [
+            9768,
+            9769,
+            9771,
+            9772,
+            9773,
+            9774,
+            9775,
+            9776,
+            9777,
+            9778,
+            9780,
+            9781,
+            9782,
+            9784,
+            9785,
+            9786,
+            9787
+          ]
+        }
+      }
+    },
+    "CartGate.order_key": {
+      "added": true,
+      "definition": 9700,
+      "changed_rows": [
+        9701
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 206,
+          "changed_rows_hit": [
+            9701
+          ]
+        },
+        "orders/main": {
+          "calls": 4385,
+          "changed_rows_hit": [
+            9701
+          ]
+        },
+        "interview/main": {
+          "calls": 352,
+          "changed_rows_hit": [
+            9701
+          ]
+        },
+        "cost/component": {
+          "calls": 328,
+          "changed_rows_hit": [
+            9701
+          ]
+        },
+        "cost/main": {
+          "calls": 1848,
+          "changed_rows_hit": [
+            9701
+          ]
+        },
+        "basket/component": {
+          "calls": 2,
+          "changed_rows_hit": [
+            9701
+          ]
+        },
+        "routes/component": {
+          "calls": 8,
+          "changed_rows_hit": [
+            9701
+          ]
+        }
+      }
+    },
+    "CartGate.order_question": {
+      "added": true,
+      "definition": 9744,
+      "changed_rows": [
+        9745
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 34,
+          "changed_rows_hit": [
+            9745
+          ]
+        },
+        "orders/main": {
+          "calls": 36,
+          "changed_rows_hit": [
+            9745
+          ]
+        },
+        "interview/main": {
+          "calls": 56,
+          "changed_rows_hit": [
+            9745
+          ]
+        },
+        "cost/component": {
+          "calls": 6,
+          "changed_rows_hit": [
+            9745
+          ]
+        },
+        "cost/main": {
+          "calls": 24,
+          "changed_rows_hit": [
+            9745
+          ]
+        },
+        "routes/component": {
+          "calls": 2,
+          "changed_rows_hit": [
+            9745
+          ]
+        }
+      }
+    },
+    "CartGate.permission": {
+      "added": true,
+      "definition": 9710,
+      "changed_rows": [
+        9711
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 279,
+          "changed_rows_hit": [
+            9711
+          ]
+        },
+        "orders/main": {
+          "calls": 6670,
+          "changed_rows_hit": [
+            9711
+          ]
+        },
+        "interview/main": {
+          "calls": 616,
+          "changed_rows_hit": [
+            9711
+          ]
+        },
+        "cost/component": {
+          "calls": 510,
+          "changed_rows_hit": [
+            9711
+          ]
+        },
+        "cost/main": {
+          "calls": 2858,
+          "changed_rows_hit": [
+            9711
+          ]
+        },
+        "basket/component": {
+          "calls": 3,
+          "changed_rows_hit": [
+            9711
+          ]
+        },
+        "routes/component": {
+          "calls": 11,
+          "changed_rows_hit": [
+            9711
+          ]
+        }
+      }
+    },
+    "CartGate.quote_matches": {
+      "added": true,
+      "definition": 9747,
+      "changed_rows": [
+        9748,
+        9749,
+        9750,
+        9751,
+        9752,
+        9753,
+        9754,
+        9755,
+        9756,
+        9757,
+        9758,
+        9759,
+        9760,
+        9761,
+        9762,
+        9763,
+        9764,
+        9765
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 26,
+          "changed_rows_hit": [
+            9748,
+            9749,
+            9750,
+            9751,
+            9752,
+            9753,
+            9754,
+            9756,
+            9758,
+            9759,
+            9761,
+            9762,
+            9763,
+            9765
+          ]
+        },
+        "orders/main": {
+          "calls": 30,
+          "changed_rows_hit": [
+            9748,
+            9749,
+            9750,
+            9751,
+            9752,
+            9753,
+            9754,
+            9756,
+            9758,
+            9759,
+            9761,
+            9762,
+            9763,
+            9765
+          ]
+        },
+        "interview/main": {
+          "calls": 8,
+          "changed_rows_hit": [
+            9748,
+            9749,
+            9750,
+            9751,
+            9752,
+            9753,
+            9754,
+            9756,
+            9758,
+            9759,
+            9761,
+            9762,
+            9763,
+            9765
+          ]
+        },
+        "cost/component": {
+          "calls": 9,
+          "changed_rows_hit": [
+            9748,
+            9749,
+            9750,
+            9751,
+            9752,
+            9753,
+            9754,
+            9756,
+            9758,
+            9759,
+            9761,
+            9762,
+            9763,
+            9765
+          ]
+        },
+        "cost/main": {
+          "calls": 24,
+          "changed_rows_hit": [
+            9748,
+            9749,
+            9750,
+            9751,
+            9752,
+            9753,
+            9754,
+            9756,
+            9758,
+            9759,
+            9761,
+            9762,
+            9763,
+            9765
+          ]
+        },
+        "routes/component": {
+          "calls": 3,
+          "changed_rows_hit": [
+            9748,
+            9749,
+            9750,
+            9751,
+            9752,
+            9753,
+            9754,
+            9756,
+            9758,
+            9759,
+            9761,
+            9762,
+            9763,
+            9765
+          ]
+        }
+      }
+    },
+    "CartGate.send_allowed": {
+      "added": true,
+      "definition": 9727,
+      "changed_rows": [
+        9728,
+        9729,
+        9730,
+        9731,
+        9732,
+        9733,
+        9734,
+        9735,
+        9736,
+        9737,
+        9738,
+        9739,
+        9740,
+        9741,
+        9742
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 17,
+          "changed_rows_hit": [
+            9728,
+            9730,
+            9731,
+            9733,
+            9734,
+            9736,
+            9737,
+            9738,
+            9740,
+            9742
+          ]
+        },
+        "orders/main": {
+          "calls": 18,
+          "changed_rows_hit": [
+            9728,
+            9730,
+            9731,
+            9733,
+            9734,
+            9736,
+            9737
+          ]
+        },
+        "interview/main": {
+          "calls": 28,
+          "changed_rows_hit": [
+            9728,
+            9730,
+            9731,
+            9733,
+            9734,
+            9736,
+            9737,
+            9738,
+            9739,
+            9740,
+            9742
+          ]
+        },
+        "cost/component": {
+          "calls": 3,
+          "changed_rows_hit": [
+            9728,
+            9730,
+            9731,
+            9733,
+            9734,
+            9736,
+            9737
+          ]
+        },
+        "cost/main": {
+          "calls": 12,
+          "changed_rows_hit": [
+            9728,
+            9730,
+            9731,
+            9733,
+            9734,
+            9736,
+            9737
+          ]
+        },
+        "routes/component": {
+          "calls": 1,
+          "changed_rows_hit": [
+            9728,
+            9730,
+            9731,
+            9733,
+            9734,
+            9736,
+            9737
+          ]
+        }
+      }
+    },
+    "CartGate.stopped": {
+      "added": true,
+      "definition": 9703,
+      "changed_rows": [
+        9704
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 64,
+          "changed_rows_hit": [
+            9704
+          ]
+        },
+        "orders/main": {
+          "calls": 222,
+          "changed_rows_hit": [
+            9704
+          ]
+        },
+        "interview/main": {
+          "calls": 35,
+          "changed_rows_hit": [
+            9704
+          ]
+        },
+        "cost/component": {
+          "calls": 56,
+          "changed_rows_hit": [
+            9704
+          ]
+        },
+        "cost/main": {
+          "calls": 84,
+          "changed_rows_hit": [
+            9704
+          ]
+        },
+        "routes/component": {
+          "calls": 10,
+          "changed_rows_hit": [
+            9704
+          ]
+        }
+      }
+    },
+    "CartGate.tell_total": {
+      "added": false,
+      "definition": 9827,
+      "changed_rows": [
+        9831,
+        9840
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 10,
+          "changed_rows_hit": []
+        },
+        "orders/main": {
+          "calls": 63,
+          "changed_rows_hit": []
+        },
+        "interview/main": {
+          "calls": 2,
+          "changed_rows_hit": [
+            9831,
+            9840
+          ]
+        },
+        "cost/component": {
+          "calls": 22,
+          "changed_rows_hit": []
+        },
+        "cost/main": {
+          "calls": 24,
+          "changed_rows_hit": []
+        }
+      }
+    },
+    "CartLines._state": {
+      "added": false,
+      "definition": 9870,
+      "changed_rows": [
+        9878,
+        9879,
+        9880,
+        9881
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 36,
+          "changed_rows_hit": [
+            9878,
+            9879,
+            9880,
+            9881
+          ]
+        },
+        "orders/main": {
+          "calls": 60,
+          "changed_rows_hit": [
+            9878,
+            9879,
+            9880,
+            9881
+          ]
+        },
+        "interview/component": {
+          "calls": 34,
+          "changed_rows_hit": [
+            9878,
+            9879,
+            9880,
+            9881
+          ]
+        },
+        "interview/main": {
+          "calls": 13,
+          "changed_rows_hit": [
+            9878,
+            9879,
+            9880,
+            9881
+          ]
+        },
+        "cost/component": {
+          "calls": 120,
+          "changed_rows_hit": [
+            9878,
+            9879,
+            9880,
+            9881
+          ]
+        },
+        "cost/main": {
+          "calls": 20,
+          "changed_rows_hit": [
+            9878,
+            9879,
+            9880,
+            9881
+          ]
+        },
+        "basket/component": {
+          "calls": 28,
+          "changed_rows_hit": [
+            9878,
+            9879,
+            9880,
+            9881
+          ]
+        },
+        "routes/component": {
+          "calls": 9,
+          "changed_rows_hit": [
+            9878,
+            9879,
+            9880,
+            9881
+          ]
+        }
+      }
+    },
+    "CartLines.basket_effect": {
+      "added": true,
+      "definition": 10135,
+      "changed_rows": [
+        10136,
+        10137,
+        10138,
+        10139,
+        10140,
+        10141,
+        10142,
+        10143,
+        10144,
+        10145,
+        10146,
+        10147,
+        10148,
+        10149,
+        10150,
+        10151,
+        10152,
+        10153,
+        10154,
+        10155,
+        10156,
+        10157,
+        10158,
+        10159,
+        10160,
+        10161,
+        10162,
+        10163,
+        10164,
+        10165,
+        10166,
+        10167,
+        10168,
+        10170,
+        10171,
+        10172,
+        10173,
+        10174,
+        10175,
+        10176,
+        10177,
+        10178,
+        10179,
+        10180,
+        10181,
+        10182,
+        10183,
+        10184,
+        10185,
+        10186,
+        10187,
+        10188,
+        10189,
+        10190,
+        10191,
+        10192,
+        10193,
+        10194,
+        10195,
+        10196,
+        10197,
+        10198,
+        10199,
+        10200,
+        10201,
+        10202,
+        10203,
+        10204,
+        10205,
+        10206,
+        10207,
+        10208,
+        10209,
+        10210,
+        10211,
+        10212,
+        10213,
+        10214,
+        10215,
+        10217,
+        10218,
+        10219,
+        10220,
+        10221,
+        10222,
+        10223,
+        10224,
+        10225,
+        10226,
+        10227,
+        10228,
+        10229,
+        10230,
+        10232,
+        10233,
+        10234,
+        10235,
+        10236,
+        10237,
+        10238,
+        10239,
+        10240,
+        10241,
+        10242,
+        10243,
+        10244,
+        10245,
+        10246,
+        10247,
+        10248,
+        10249,
+        10250,
+        10251,
+        10252,
+        10253,
+        10254,
+        10255,
+        10256,
+        10257,
+        10258,
+        10259,
+        10260,
+        10261,
+        10262,
+        10263,
+        10264,
+        10265,
+        10266,
+        10267,
+        10268
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 23,
+          "changed_rows_hit": [
+            10136,
+            10137,
+            10138,
+            10139,
+            10140,
+            10142,
+            10144,
+            10145,
+            10146,
+            10148,
+            10149,
+            10158,
+            10159,
+            10160,
+            10163,
+            10164,
+            10165,
+            10166,
+            10167,
+            10168,
+            10171,
+            10172,
+            10174,
+            10175,
+            10177,
+            10178,
+            10179,
+            10181,
+            10182,
+            10183,
+            10185,
+            10186,
+            10187,
+            10189,
+            10190,
+            10191,
+            10192,
+            10193,
+            10194,
+            10195,
+            10197,
+            10198,
+            10199,
+            10200,
+            10201,
+            10203,
+            10205,
+            10206,
+            10207,
+            10209,
+            10211,
+            10212,
+            10214,
+            10215,
+            10218,
+            10219,
+            10220,
+            10222,
+            10223,
+            10224,
+            10228,
+            10230,
+            10236,
+            10237,
+            10238,
+            10240,
+            10242,
+            10243,
+            10244,
+            10245,
+            10250,
+            10251,
+            10252,
+            10253,
+            10254,
+            10255,
+            10259,
+            10264,
+            10265,
+            10267,
+            10268
+          ]
+        },
+        "orders/main": {
+          "calls": 132,
+          "changed_rows_hit": [
+            10136,
+            10137,
+            10138,
+            10139,
+            10140,
+            10142,
+            10144,
+            10145,
+            10146,
+            10148,
+            10149,
+            10158,
+            10159,
+            10160,
+            10163,
+            10164,
+            10165,
+            10166,
+            10167,
+            10168,
+            10171,
+            10172,
+            10174,
+            10175,
+            10177,
+            10178,
+            10179,
+            10181,
+            10182,
+            10183,
+            10185,
+            10186,
+            10187,
+            10189,
+            10190,
+            10191,
+            10192,
+            10193,
+            10194,
+            10195,
+            10197,
+            10198,
+            10199,
+            10200,
+            10201,
+            10203,
+            10205,
+            10206,
+            10207,
+            10209,
+            10211,
+            10212,
+            10214,
+            10215,
+            10218,
+            10219,
+            10220,
+            10222,
+            10223,
+            10224,
+            10228,
+            10230,
+            10236,
+            10237,
+            10238,
+            10240,
+            10242,
+            10243,
+            10244,
+            10245,
+            10250,
+            10251,
+            10252,
+            10253,
+            10254,
+            10255,
+            10259,
+            10264,
+            10265,
+            10267,
+            10268
+          ]
+        },
+        "interview/main": {
+          "calls": 30,
+          "changed_rows_hit": [
+            10136,
+            10137,
+            10138,
+            10139,
+            10140,
+            10142,
+            10144,
+            10145,
+            10146,
+            10148,
+            10149,
+            10158,
+            10159,
+            10160,
+            10163,
+            10164,
+            10165,
+            10166,
+            10167,
+            10168,
+            10171,
+            10172,
+            10174,
+            10175,
+            10177,
+            10178,
+            10179,
+            10181,
+            10182,
+            10183,
+            10185,
+            10186,
+            10187,
+            10189,
+            10190,
+            10191,
+            10192,
+            10193,
+            10194,
+            10195,
+            10197,
+            10198,
+            10199,
+            10200,
+            10201,
+            10203,
+            10205,
+            10206,
+            10207,
+            10209,
+            10211,
+            10212,
+            10214,
+            10215,
+            10218,
+            10219,
+            10220,
+            10222,
+            10223,
+            10224,
+            10228,
+            10230,
+            10236,
+            10237,
+            10238,
+            10240,
+            10242,
+            10243,
+            10244,
+            10245,
+            10250,
+            10251,
+            10252,
+            10253,
+            10254,
+            10255,
+            10259,
+            10264,
+            10265,
+            10267,
+            10268
+          ]
+        },
+        "cost/component": {
+          "calls": 22,
+          "changed_rows_hit": [
+            10136,
+            10137,
+            10138,
+            10139,
+            10140,
+            10142,
+            10144,
+            10145,
+            10146,
+            10148,
+            10149,
+            10158
+          ]
+        },
+        "cost/main": {
+          "calls": 36,
+          "changed_rows_hit": [
+            10136,
+            10137,
+            10138,
+            10139,
+            10140,
+            10142,
+            10144,
+            10145,
+            10146,
+            10148,
+            10149,
+            10158,
+            10159,
+            10160,
+            10163,
+            10164,
+            10165,
+            10166,
+            10167,
+            10168,
+            10171,
+            10172,
+            10174,
+            10175,
+            10177,
+            10178,
+            10179,
+            10181,
+            10182,
+            10183,
+            10185,
+            10186,
+            10187,
+            10189,
+            10190,
+            10191,
+            10192,
+            10193,
+            10194,
+            10195,
+            10197,
+            10198,
+            10199,
+            10200,
+            10201,
+            10203,
+            10205,
+            10206,
+            10207,
+            10209,
+            10211,
+            10212,
+            10214,
+            10215,
+            10218,
+            10219,
+            10220,
+            10222,
+            10223,
+            10224,
+            10228,
+            10230,
+            10236,
+            10237,
+            10238,
+            10240,
+            10242,
+            10243,
+            10244,
+            10245,
+            10250,
+            10251,
+            10252,
+            10253,
+            10254,
+            10255,
+            10259,
+            10264,
+            10265,
+            10267,
+            10268
+          ]
+        },
+        "basket/component": {
+          "calls": 68,
+          "changed_rows_hit": [
+            10136,
+            10137,
+            10138,
+            10139,
+            10140,
+            10142,
+            10143,
+            10144,
+            10145,
+            10146,
+            10147,
+            10148,
+            10149,
+            10150,
+            10151,
+            10152,
+            10153,
+            10154,
+            10155,
+            10156,
+            10157,
+            10158,
+            10159,
+            10160,
+            10161,
+            10162,
+            10163,
+            10164,
+            10165,
+            10166,
+            10167,
+            10168,
+            10170,
+            10171,
+            10172,
+            10174,
+            10175,
+            10177,
+            10178,
+            10179,
+            10181,
+            10182,
+            10183,
+            10184,
+            10185,
+            10186,
+            10187,
+            10189,
+            10190,
+            10191,
+            10192,
+            10193,
+            10194,
+            10195,
+            10197,
+            10198,
+            10199,
+            10200,
+            10201,
+            10203,
+            10204,
+            10205,
+            10206,
+            10207,
+            10208,
+            10209,
+            10211,
+            10212,
+            10214,
+            10215,
+            10217,
+            10218,
+            10219,
+            10220,
+            10222,
+            10223,
+            10224,
+            10225,
+            10227,
+            10228,
+            10229,
+            10230,
+            10232,
+            10233,
+            10235,
+            10236,
+            10237,
+            10238,
+            10239,
+            10240,
+            10241,
+            10242,
+            10243,
+            10244,
+            10245,
+            10246,
+            10247,
+            10248,
+            10249,
+            10250,
+            10251,
+            10252,
+            10253,
+            10254,
+            10255,
+            10256,
+            10257,
+            10259,
+            10260,
+            10261,
+            10263,
+            10264,
+            10265,
+            10266,
+            10267,
+            10268
+          ]
+        },
+        "routes/component": {
+          "calls": 15,
+          "changed_rows_hit": [
+            10136,
+            10137,
+            10138,
+            10139,
+            10140,
+            10142,
+            10144,
+            10145,
+            10146,
+            10148,
+            10149,
+            10158,
+            10159,
+            10160,
+            10161,
+            10162,
+            10163,
+            10164,
+            10165,
+            10166,
+            10167,
+            10168,
+            10171,
+            10172,
+            10174,
+            10175,
+            10177,
+            10178,
+            10179,
+            10181,
+            10182,
+            10183,
+            10185,
+            10186,
+            10187,
+            10189,
+            10190,
+            10191,
+            10192,
+            10193,
+            10194,
+            10195,
+            10197,
+            10198,
+            10199,
+            10200,
+            10201,
+            10203,
+            10205,
+            10206,
+            10207,
+            10209,
+            10211,
+            10212,
+            10214,
+            10215,
+            10218,
+            10219,
+            10220,
+            10222,
+            10223,
+            10224,
+            10228,
+            10230,
+            10236,
+            10237,
+            10238,
+            10240,
+            10242,
+            10243,
+            10244,
+            10245,
+            10250,
+            10251,
+            10252,
+            10253,
+            10254,
+            10255,
+            10259,
+            10264,
+            10265,
+            10267,
+            10268
+          ]
+        }
+      }
+    },
+    "CartLines.basket_key": {
+      "added": true,
+      "definition": 10131,
+      "changed_rows": [
+        10132
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 210,
+          "changed_rows_hit": [
+            10132
+          ]
+        },
+        "orders/main": {
+          "calls": 4529,
+          "changed_rows_hit": [
+            10132
+          ]
+        },
+        "interview/main": {
+          "calls": 386,
+          "changed_rows_hit": [
+            10132
+          ]
+        },
+        "cost/component": {
+          "calls": 328,
+          "changed_rows_hit": [
+            10132
+          ]
+        },
+        "cost/main": {
+          "calls": 1884,
+          "changed_rows_hit": [
+            10132
+          ]
+        },
+        "basket/component": {
+          "calls": 210,
+          "changed_rows_hit": [
+            10132
+          ]
+        },
+        "routes/component": {
+          "calls": 24,
+          "changed_rows_hit": [
+            10132
+          ]
+        }
+      }
+    },
+    "CartLines.basket_ok": {
+      "added": true,
+      "definition": 10277,
+      "changed_rows": [
+        10278,
+        10279,
+        10280,
+        10281,
+        10282,
+        10283,
+        10284,
+        10285,
+        10286,
+        10287,
+        10288,
+        10289,
+        10290,
+        10291,
+        10292,
+        10293,
+        10294,
+        10295,
+        10296,
+        10298,
+        10299,
+        10300,
+        10301,
+        10302,
+        10305,
+        10306,
+        10307,
+        10308,
+        10309,
+        10310,
+        10311,
+        10312,
+        10313,
+        10314,
+        10315,
+        10316,
+        10317,
+        10318,
+        10319,
+        10320,
+        10321,
+        10322,
+        10324,
+        10325,
+        10326,
+        10327,
+        10328,
+        10330,
+        10331,
+        10332,
+        10333,
+        10334,
+        10335,
+        10336,
+        10337,
+        10338,
+        10339,
+        10340
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 62,
+          "changed_rows_hit": [
+            10278,
+            10280,
+            10281,
+            10282,
+            10283,
+            10285,
+            10286,
+            10287,
+            10288,
+            10289,
+            10291,
+            10292,
+            10293,
+            10294,
+            10296,
+            10299,
+            10300,
+            10301,
+            10305,
+            10306,
+            10307,
+            10309,
+            10310,
+            10312,
+            10313,
+            10314,
+            10315,
+            10316,
+            10317,
+            10319,
+            10320,
+            10321,
+            10322,
+            10331,
+            10332,
+            10334,
+            10335,
+            10336,
+            10337,
+            10339,
+            10340
+          ]
+        },
+        "orders/main": {
+          "calls": 291,
+          "changed_rows_hit": [
+            10278,
+            10280,
+            10281,
+            10282,
+            10283,
+            10285,
+            10286,
+            10287,
+            10288,
+            10289,
+            10291,
+            10292,
+            10293,
+            10294,
+            10296,
+            10299,
+            10300,
+            10301,
+            10305,
+            10306,
+            10307,
+            10309,
+            10310,
+            10312,
+            10313,
+            10314,
+            10315,
+            10316,
+            10317,
+            10319,
+            10320,
+            10321,
+            10322,
+            10331,
+            10332,
+            10334,
+            10335,
+            10336,
+            10337,
+            10339,
+            10340
+          ]
+        },
+        "interview/main": {
+          "calls": 46,
+          "changed_rows_hit": [
+            10278,
+            10280,
+            10281,
+            10282,
+            10283,
+            10285,
+            10286,
+            10287,
+            10288,
+            10289,
+            10291,
+            10292,
+            10293,
+            10294,
+            10296,
+            10299,
+            10300,
+            10301,
+            10305,
+            10306,
+            10307,
+            10309,
+            10310,
+            10312,
+            10314,
+            10315,
+            10316,
+            10317,
+            10319,
+            10320,
+            10321,
+            10322,
+            10331,
+            10332,
+            10334,
+            10335,
+            10336,
+            10337,
+            10339,
+            10340
+          ]
+        },
+        "cost/component": {
+          "calls": 75,
+          "changed_rows_hit": [
+            10278,
+            10280,
+            10281,
+            10282,
+            10283,
+            10285,
+            10286,
+            10287,
+            10288,
+            10289,
+            10291,
+            10292,
+            10293,
+            10294,
+            10296,
+            10299,
+            10300,
+            10301,
+            10305,
+            10306,
+            10307,
+            10309,
+            10310,
+            10312,
+            10314,
+            10315,
+            10316,
+            10317,
+            10319,
+            10320,
+            10321,
+            10322,
+            10331,
+            10332,
+            10334,
+            10335,
+            10336,
+            10337,
+            10339,
+            10340
+          ]
+        },
+        "cost/main": {
+          "calls": 96,
+          "changed_rows_hit": [
+            10278,
+            10280,
+            10281,
+            10282,
+            10283,
+            10285,
+            10286,
+            10287,
+            10288,
+            10289,
+            10291,
+            10292,
+            10293,
+            10294,
+            10296,
+            10299,
+            10300,
+            10301,
+            10305,
+            10306,
+            10307,
+            10309,
+            10310,
+            10312,
+            10314,
+            10315,
+            10316,
+            10317,
+            10319,
+            10320,
+            10321,
+            10322,
+            10331,
+            10332,
+            10334,
+            10335,
+            10336,
+            10337,
+            10339,
+            10340
+          ]
+        },
+        "basket/component": {
+          "calls": 89,
+          "changed_rows_hit": [
+            10278,
+            10279,
+            10280,
+            10281,
+            10282,
+            10283,
+            10284,
+            10285,
+            10286,
+            10287,
+            10288,
+            10289,
+            10290,
+            10291,
+            10292,
+            10293,
+            10294,
+            10296,
+            10298,
+            10299,
+            10300,
+            10301,
+            10302,
+            10305,
+            10306,
+            10307,
+            10308,
+            10309,
+            10310,
+            10311,
+            10312,
+            10313,
+            10314,
+            10315,
+            10316,
+            10317,
+            10318,
+            10319,
+            10320,
+            10321,
+            10322,
+            10324,
+            10325,
+            10326,
+            10327,
+            10328,
+            10330,
+            10331,
+            10332,
+            10333,
+            10334,
+            10335,
+            10336,
+            10337,
+            10338,
+            10339,
+            10340
+          ]
+        },
+        "routes/component": {
+          "calls": 14,
+          "changed_rows_hit": [
+            10278,
+            10279,
+            10280,
+            10281,
+            10282,
+            10283,
+            10285,
+            10286,
+            10287,
+            10288,
+            10289,
+            10291,
+            10292,
+            10293,
+            10294,
+            10296,
+            10299,
+            10300,
+            10301,
+            10305,
+            10306,
+            10307,
+            10309,
+            10310,
+            10312,
+            10314,
+            10315,
+            10316,
+            10317,
+            10319,
+            10320,
+            10321,
+            10322,
+            10331,
+            10332,
+            10334,
+            10335,
+            10336,
+            10337,
+            10339,
+            10340
+          ]
+        }
+      }
+    },
+    "CartLines.basket_owners": {
+      "added": true,
+      "definition": 10270,
+      "changed_rows": [
+        10271,
+        10272,
+        10273,
+        10274,
+        10275
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 62,
+          "changed_rows_hit": [
+            10271,
+            10272,
+            10273,
+            10274
+          ]
+        },
+        "orders/main": {
+          "calls": 301,
+          "changed_rows_hit": [
+            10271,
+            10272,
+            10273,
+            10274
+          ]
+        },
+        "interview/main": {
+          "calls": 58,
+          "changed_rows_hit": [
+            10271,
+            10272,
+            10273,
+            10274
+          ]
+        },
+        "cost/component": {
+          "calls": 75,
+          "changed_rows_hit": [
+            10271,
+            10272,
+            10273,
+            10274
+          ]
+        },
+        "cost/main": {
+          "calls": 96,
+          "changed_rows_hit": [
+            10271,
+            10272,
+            10273,
+            10274
+          ]
+        },
+        "basket/component": {
+          "calls": 75,
+          "changed_rows_hit": [
+            10271,
+            10272,
+            10273,
+            10274
+          ]
+        },
+        "routes/component": {
+          "calls": 13,
+          "changed_rows_hit": [
+            10271,
+            10272,
+            10273,
+            10274
+          ]
+        }
+      }
+    },
+    "CartLines.basket_price": {
+      "added": true,
+      "definition": 10127,
+      "changed_rows": [
+        10128,
+        10129
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 509,
+          "changed_rows_hit": [
+            10128,
+            10129
+          ]
+        },
+        "orders/main": {
+          "calls": 7531,
+          "changed_rows_hit": [
+            10128,
+            10129
+          ]
+        },
+        "interview/main": {
+          "calls": 463,
+          "changed_rows_hit": [
+            10128,
+            10129
+          ]
+        },
+        "cost/component": {
+          "calls": 740,
+          "changed_rows_hit": [
+            10128,
+            10129
+          ]
+        },
+        "cost/main": {
+          "calls": 2916,
+          "changed_rows_hit": [
+            10128,
+            10129
+          ]
+        },
+        "basket/component": {
+          "calls": 624,
+          "changed_rows_hit": [
+            10128,
+            10129
+          ]
+        },
+        "routes/component": {
+          "calls": 77,
+          "changed_rows_hit": [
+            10128,
+            10129
+          ]
+        }
+      }
+    },
+    "CartLines.basket_ready": {
+      "added": true,
+      "definition": 10345,
+      "changed_rows": [
+        10346,
+        10347,
+        10348,
+        10349,
+        10350,
+        10351,
+        10352,
+        10353,
+        10354,
+        10355,
+        10356,
+        10357,
+        10358,
+        10359
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 10,
+          "changed_rows_hit": [
+            10346,
+            10359
+          ]
+        },
+        "orders/main": {
+          "calls": 87,
+          "changed_rows_hit": [
+            10346,
+            10347,
+            10352,
+            10353,
+            10354,
+            10355,
+            10356,
+            10357,
+            10358,
+            10359
+          ]
+        },
+        "interview/main": {
+          "calls": 13,
+          "changed_rows_hit": [
+            10346,
+            10359
+          ]
+        },
+        "cost/component": {
+          "calls": 22,
+          "changed_rows_hit": [
+            10346,
+            10359
+          ]
+        },
+        "cost/main": {
+          "calls": 24,
+          "changed_rows_hit": [
+            10346,
+            10359
+          ]
+        },
+        "basket/component": {
+          "calls": 11,
+          "changed_rows_hit": [
+            10346,
+            10347,
+            10348,
+            10349,
+            10350,
+            10351,
+            10352,
+            10353,
+            10354,
+            10355,
+            10356,
+            10357,
+            10358,
+            10359
+          ]
+        },
+        "routes/component": {
+          "calls": 4,
+          "changed_rows_hit": [
+            10346,
+            10359
+          ]
+        }
+      }
+    },
+    "CartLines.cart_calls": {
+      "added": false,
+      "definition": 10035,
+      "changed_rows": [
+        10036,
+        10037,
+        10038,
+        10039,
+        10040,
+        10041,
+        10042,
+        10043,
+        10044,
+        10045,
+        10046,
+        10047,
+        10048,
+        10049,
+        10050,
+        10051,
+        10052,
+        10053,
+        10054,
+        10055,
+        10056,
+        10058,
+        10059,
+        10060,
+        10061,
+        10062,
+        10063,
+        10064,
+        10065,
+        10066,
+        10067,
+        10068,
+        10069,
+        10070,
+        10071
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 4,
+          "changed_rows_hit": [
+            10036,
+            10037,
+            10038,
+            10039,
+            10041,
+            10042,
+            10043,
+            10044,
+            10045,
+            10047,
+            10048,
+            10049,
+            10050,
+            10051,
+            10052,
+            10053,
+            10054,
+            10055,
+            10056,
+            10063,
+            10064,
+            10065,
+            10067,
+            10070,
+            10071
+          ]
+        },
+        "orders/main": {
+          "calls": 1108,
+          "changed_rows_hit": [
+            10036,
+            10037,
+            10038,
+            10039,
+            10041,
+            10042,
+            10043,
+            10044,
+            10045,
+            10047,
+            10048,
+            10049,
+            10050,
+            10051,
+            10052,
+            10053,
+            10054,
+            10055,
+            10056,
+            10063,
+            10064,
+            10065,
+            10067,
+            10070,
+            10071
+          ]
+        },
+        "interview/main": {
+          "calls": 117,
+          "changed_rows_hit": [
+            10036,
+            10037,
+            10038,
+            10039,
+            10041,
+            10042,
+            10043,
+            10044,
+            10045,
+            10047,
+            10048,
+            10049,
+            10050,
+            10051,
+            10052,
+            10053,
+            10054,
+            10055,
+            10056,
+            10063,
+            10064,
+            10065,
+            10067,
+            10070,
+            10071
+          ]
+        },
+        "cost/component": {
+          "calls": 26,
+          "changed_rows_hit": [
+            10036,
+            10037,
+            10038,
+            10039,
+            10041,
+            10042,
+            10043,
+            10044,
+            10045,
+            10047,
+            10048,
+            10049,
+            10050,
+            10051,
+            10052,
+            10053,
+            10054,
+            10055,
+            10056,
+            10063,
+            10064,
+            10065,
+            10067,
+            10070,
+            10071
+          ]
+        },
+        "cost/main": {
+          "calls": 336,
+          "changed_rows_hit": [
+            10036,
+            10037,
+            10038,
+            10039,
+            10041,
+            10042,
+            10043,
+            10044,
+            10045,
+            10047,
+            10048,
+            10049,
+            10050,
+            10051,
+            10052,
+            10053,
+            10054,
+            10055,
+            10056,
+            10063,
+            10064,
+            10065,
+            10067,
+            10070,
+            10071
+          ]
+        },
+        "basket/component": {
+          "calls": 10,
+          "changed_rows_hit": [
+            10036,
+            10037,
+            10038,
+            10039,
+            10041,
+            10042,
+            10043,
+            10044,
+            10045,
+            10047,
+            10048,
+            10049,
+            10050,
+            10051,
+            10052,
+            10053,
+            10054,
+            10055,
+            10056,
+            10058,
+            10059,
+            10061,
+            10062,
+            10063,
+            10064,
+            10065,
+            10067,
+            10070,
+            10071
+          ]
+        },
+        "routes/component": {
+          "calls": 10,
+          "changed_rows_hit": [
+            10036,
+            10037,
+            10038,
+            10039,
+            10041,
+            10042,
+            10043,
+            10044,
+            10045,
+            10047,
+            10048,
+            10049,
+            10050,
+            10051,
+            10052,
+            10053,
+            10055,
+            10056,
+            10063,
+            10064,
+            10065,
+            10067,
+            10070,
+            10071
+          ]
+        }
+      }
+    },
+    "CartLines.cart_ids": {
+      "added": false,
+      "definition": 9938,
+      "changed_rows": [],
+      "observations": {
+        "orders/component": {
+          "calls": 21,
+          "changed_rows_hit": []
+        },
+        "orders/main": {
+          "calls": 5044,
+          "changed_rows_hit": []
+        },
+        "interview/component": {
+          "calls": 2,
+          "changed_rows_hit": []
+        },
+        "interview/main": {
+          "calls": 871,
+          "changed_rows_hit": []
+        },
+        "cost/component": {
+          "calls": 91,
+          "changed_rows_hit": []
+        },
+        "cost/main": {
+          "calls": 1474,
+          "changed_rows_hit": []
+        },
+        "basket/component": {
+          "calls": 6,
+          "changed_rows_hit": []
+        },
+        "routes/component": {
+          "calls": 16,
+          "changed_rows_hit": []
+        }
+      }
+    },
+    "CartLines.edit_kind": {
+      "added": true,
+      "definition": 10111,
+      "changed_rows": [
+        10112,
+        10113,
+        10114,
+        10115,
+        10116
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 6,
+          "changed_rows_hit": [
+            10112,
+            10113,
+            10114,
+            10116
+          ]
+        },
+        "orders/main": {
+          "calls": 1240,
+          "changed_rows_hit": [
+            10112,
+            10113,
+            10114,
+            10116
+          ]
+        },
+        "interview/main": {
+          "calls": 155,
+          "changed_rows_hit": [
+            10112,
+            10113,
+            10114,
+            10116
+          ]
+        },
+        "cost/component": {
+          "calls": 26,
+          "changed_rows_hit": [
+            10112,
+            10113,
+            10116
+          ]
+        },
+        "cost/main": {
+          "calls": 372,
+          "changed_rows_hit": [
+            10112,
+            10113,
+            10114,
+            10116
+          ]
+        },
+        "basket/component": {
+          "calls": 70,
+          "changed_rows_hit": [
+            10112,
+            10113,
+            10114,
+            10115,
+            10116
+          ]
+        },
+        "routes/component": {
+          "calls": 20,
+          "changed_rows_hit": [
+            10112,
+            10113,
+            10114,
+            10116
+          ]
+        }
+      }
+    },
+    "CartLines.fix_counts": {
+      "added": false,
+      "definition": 10012,
+      "changed_rows": [
+        10013,
+        10014,
+        10015,
+        10017
+      ],
+      "observations": {
+        "orders/main": {
+          "calls": 2,
+          "changed_rows_hit": [
+            10013,
+            10014,
+            10015,
+            10017
+          ]
+        }
+      }
+    },
+    "CartLines.held_units": {
+      "added": false,
+      "definition": 9935,
+      "changed_rows": [
+        9936
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 12,
+          "changed_rows_hit": [
+            9936
+          ]
+        },
+        "orders/main": {
+          "calls": 3322,
+          "changed_rows_hit": [
+            9936
+          ]
+        },
+        "interview/main": {
+          "calls": 533,
+          "changed_rows_hit": [
+            9936
+          ]
+        },
+        "cost/component": {
+          "calls": 78,
+          "changed_rows_hit": [
+            9936
+          ]
+        },
+        "cost/main": {
+          "calls": 1008,
+          "changed_rows_hit": [
+            9936
+          ]
+        },
+        "basket/component": {
+          "calls": 4,
+          "changed_rows_hit": [
+            9936
+          ]
+        },
+        "routes/component": {
+          "calls": 12,
+          "changed_rows_hit": [
+            9936
+          ]
+        }
+      }
+    },
+    "CartLines.run_count_calls": {
+      "added": false,
+      "definition": 10019,
+      "changed_rows": [],
+      "observations": {
+        "orders/main": {
+          "calls": 2,
+          "changed_rows_hit": []
+        }
+      }
+    },
+    "CartLines.set_cart": {
+      "added": false,
+      "definition": 9981,
+      "changed_rows": [
+        9990,
+        9992
+      ],
+      "observations": {
+        "orders/main": {
+          "calls": 10,
+          "changed_rows_hit": [
+            9990,
+            9992
+          ]
+        },
+        "basket/component": {
+          "calls": 1,
+          "changed_rows_hit": [
+            9990,
+            9992
+          ]
+        }
+      }
+    },
+    "CartLines.swap_room": {
+      "added": true,
+      "definition": 10342,
+      "changed_rows": [
+        10343
+      ],
+      "observations": {
+        "basket/component": {
+          "calls": 4,
+          "changed_rows_hit": [
+            10343
+          ]
+        },
+        "routes/component": {
+          "calls": 6,
+          "changed_rows_hit": [
+            10343
+          ]
+        }
+      }
+    },
+    "CartLines.whole_removal": {
+      "added": false,
+      "definition": 10118,
+      "changed_rows": [
+        10119,
+        10120,
+        10121,
+        10122,
+        10123,
+        10124,
+        10125
+      ],
+      "observations": {
+        "orders/main": {
+          "calls": 60,
+          "changed_rows_hit": [
+            10119,
+            10125
+          ]
+        },
+        "interview/main": {
+          "calls": 17,
+          "changed_rows_hit": [
+            10119,
+            10125
+          ]
+        },
+        "cost/main": {
+          "calls": 18,
+          "changed_rows_hit": [
+            10119,
+            10125
+          ]
+        }
+      }
+    },
+    "CatalogNotes.take_note": {
+      "added": false,
+      "definition": 3592,
+      "changed_rows": [
+        3608,
+        3609,
+        3610
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 1,
+          "changed_rows_hit": []
+        },
+        "routes/component": {
+          "calls": 1,
+          "changed_rows_hit": [
+            3608,
+            3609,
+            3610
+          ]
+        }
+      }
+    },
+    "Ending.decline_now": {
+      "added": false,
+      "definition": 11757,
+      "changed_rows": [
+        11763,
+        11764
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 12,
+          "changed_rows_hit": [
+            11763
+          ]
+        },
+        "orders/main": {
+          "calls": 30,
+          "changed_rows_hit": [
+            11763
+          ]
+        },
+        "cost/component": {
+          "calls": 19,
+          "changed_rows_hit": [
+            11763
+          ]
+        },
+        "cost/main": {
+          "calls": 16,
+          "changed_rows_hit": [
+            11763
+          ]
+        }
+      }
+    },
+    "Ending.finish": {
+      "added": false,
+      "definition": 11703,
+      "changed_rows": [
+        11707,
+        11708,
+        11721,
+        11722,
+        11723
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 16,
+          "changed_rows_hit": [
+            11707,
+            11721,
+            11722
+          ]
+        },
+        "orders/main": {
+          "calls": 67,
+          "changed_rows_hit": [
+            11707,
+            11708,
+            11721,
+            11722,
+            11723
+          ]
+        },
+        "cost/component": {
+          "calls": 22,
+          "changed_rows_hit": [
+            11707,
+            11721,
+            11722
+          ]
+        },
+        "cost/main": {
+          "calls": 28,
+          "changed_rows_hit": [
+            11707,
+            11721,
+            11722,
+            11723
+          ]
+        }
+      }
+    },
+    "Ending.is_buy": {
+      "added": false,
+      "definition": 11646,
+      "changed_rows": [
+        11650
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 43,
+          "changed_rows_hit": [
+            11650
+          ]
+        },
+        "orders/main": {
+          "calls": 484,
+          "changed_rows_hit": [
+            11650
+          ]
+        },
+        "interview/main": {
+          "calls": 189,
+          "changed_rows_hit": [
+            11650
+          ]
+        },
+        "cost/component": {
+          "calls": 22,
+          "changed_rows_hit": [
+            11650
+          ]
+        },
+        "cost/main": {
+          "calls": 108,
+          "changed_rows_hit": [
+            11650
+          ]
+        },
+        "routes/component": {
+          "calls": 5,
+          "changed_rows_hit": [
+            11650
+          ]
+        }
+      }
+    },
+    "Ending.is_refuse": {
+      "added": false,
+      "definition": 11652,
+      "changed_rows": [
+        11656
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 47,
+          "changed_rows_hit": [
+            11656
+          ]
+        },
+        "orders/main": {
+          "calls": 523,
+          "changed_rows_hit": [
+            11656
+          ]
+        },
+        "interview/main": {
+          "calls": 180,
+          "changed_rows_hit": []
+        },
+        "cost/component": {
+          "calls": 22,
+          "changed_rows_hit": [
+            11656
+          ]
+        },
+        "cost/main": {
+          "calls": 126,
+          "changed_rows_hit": [
+            11656
+          ]
+        },
+        "routes/component": {
+          "calls": 5,
+          "changed_rows_hit": []
+        }
+      }
+    },
+    "HrCore.carry_out": {
+      "added": false,
+      "definition": 16180,
+      "changed_rows": [
+        16186,
+        16187
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 2,
+          "changed_rows_hit": [
+            16186,
+            16187
+          ]
+        },
+        "orders/main": {
+          "calls": 71,
+          "changed_rows_hit": []
+        },
+        "interview/main": {
+          "calls": 30,
+          "changed_rows_hit": []
+        },
+        "cost/main": {
+          "calls": 18,
+          "changed_rows_hit": []
+        }
+      }
+    },
+    "HrCore.check_duties": {
+      "added": true,
+      "definition": 16370,
+      "changed_rows": [
+        16371,
+        16372,
+        16373,
+        16374,
+        16375,
+        16376,
+        16377,
+        16378,
+        16379,
+        16380,
+        16381,
+        16382,
+        16383,
+        16384,
+        16385,
+        16386,
+        16387,
+        16388,
+        16389,
+        16390,
+        16391,
+        16392,
+        16393,
+        16394,
+        16395,
+        16396,
+        16397,
+        16398,
+        16399,
+        16400,
+        16401,
+        16402,
+        16403,
+        16404,
+        16405,
+        16406,
+        16407,
+        16408,
+        16409,
+        16410,
+        16411,
+        16412,
+        16413,
+        16414,
+        16415,
+        16416,
+        16418,
+        16419,
+        16420,
+        16421,
+        16422,
+        16423,
+        16424,
+        16425
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 10,
+          "changed_rows_hit": [
+            16371,
+            16372,
+            16373,
+            16374,
+            16375,
+            16376,
+            16377,
+            16379,
+            16380,
+            16381,
+            16382,
+            16383,
+            16385,
+            16386,
+            16387,
+            16391,
+            16392,
+            16393,
+            16394,
+            16395,
+            16396,
+            16397,
+            16398,
+            16404,
+            16405,
+            16407,
+            16408,
+            16410,
+            16411,
+            16412,
+            16414,
+            16415,
+            16418,
+            16420,
+            16422,
+            16423,
+            16424,
+            16425
+          ]
+        },
+        "orders/main": {
+          "calls": 63,
+          "changed_rows_hit": [
+            16371,
+            16372,
+            16373,
+            16374,
+            16375,
+            16376,
+            16377,
+            16379,
+            16380,
+            16381,
+            16382,
+            16383,
+            16384,
+            16385,
+            16386,
+            16387,
+            16388,
+            16389,
+            16390,
+            16391,
+            16392,
+            16393,
+            16404,
+            16405,
+            16406,
+            16407,
+            16408,
+            16410,
+            16411,
+            16412,
+            16414,
+            16415,
+            16423,
+            16424,
+            16425
+          ]
+        },
+        "interview/main": {
+          "calls": 2,
+          "changed_rows_hit": [
+            16371,
+            16372,
+            16373,
+            16374,
+            16375,
+            16376,
+            16377,
+            16378,
+            16379,
+            16380,
+            16381,
+            16382,
+            16383,
+            16385,
+            16386,
+            16387,
+            16391,
+            16392,
+            16393,
+            16394,
+            16395,
+            16396,
+            16397,
+            16398,
+            16404,
+            16405,
+            16407,
+            16408,
+            16410,
+            16411,
+            16412,
+            16414,
+            16415,
+            16423,
+            16424,
+            16425
+          ]
+        },
+        "cost/component": {
+          "calls": 22,
+          "changed_rows_hit": [
+            16371,
+            16372,
+            16373,
+            16374,
+            16375,
+            16376,
+            16377,
+            16379,
+            16380,
+            16381,
+            16382,
+            16383,
+            16385,
+            16386,
+            16387,
+            16388,
+            16390,
+            16391,
+            16392,
+            16393,
+            16404,
+            16405,
+            16407,
+            16408,
+            16410,
+            16411,
+            16412,
+            16414,
+            16415,
+            16423,
+            16424,
+            16425
+          ]
+        },
+        "cost/main": {
+          "calls": 24,
+          "changed_rows_hit": [
+            16371,
+            16372,
+            16373,
+            16374,
+            16375,
+            16376,
+            16377,
+            16379,
+            16380,
+            16381,
+            16382,
+            16383,
+            16384,
+            16385,
+            16386,
+            16387,
+            16388,
+            16389,
+            16390,
+            16391,
+            16392,
+            16393,
+            16404,
+            16405,
+            16407,
+            16408,
+            16410,
+            16411,
+            16412,
+            16414,
+            16415,
+            16423,
+            16424,
+            16425
+          ]
+        }
+      }
+    },
+    "HrCore.gate": {
+      "added": false,
+      "definition": 16357,
+      "changed_rows": [
+        16358,
+        16359,
+        16360,
+        16361,
+        16362,
+        16364,
+        16365,
+        16366,
+        16368
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 15,
+          "changed_rows_hit": [
+            16358,
+            16360,
+            16362,
+            16364,
+            16365,
+            16366,
+            16368
+          ]
+        },
+        "orders/main": {
+          "calls": 113,
+          "changed_rows_hit": [
+            16358,
+            16360,
+            16362,
+            16364,
+            16365,
+            16366,
+            16368
+          ]
+        },
+        "interview/main": {
+          "calls": 13,
+          "changed_rows_hit": [
+            16358,
+            16360,
+            16362,
+            16364,
+            16365,
+            16366,
+            16368
+          ]
+        },
+        "cost/component": {
+          "calls": 41,
+          "changed_rows_hit": [
+            16358,
+            16360,
+            16362,
+            16364,
+            16365,
+            16366,
+            16368
+          ]
+        },
+        "cost/main": {
+          "calls": 33,
+          "changed_rows_hit": [
+            16358,
+            16360,
+            16362,
+            16364,
+            16365,
+            16366,
+            16368
+          ]
+        },
+        "routes/component": {
+          "calls": 4,
+          "changed_rows_hit": [
+            16358,
+            16360,
+            16362
+          ]
+        }
+      }
+    },
+    "HrCore.hr_carry_cart": {
+      "added": false,
+      "definition": 16256,
+      "changed_rows": [],
+      "observations": {
+        "orders/component": {
+          "calls": 1,
+          "changed_rows_hit": []
+        },
+        "orders/main": {
+          "calls": 71,
+          "changed_rows_hit": []
+        },
+        "interview/main": {
+          "calls": 30,
+          "changed_rows_hit": []
+        },
+        "cost/main": {
+          "calls": 18,
+          "changed_rows_hit": []
+        }
+      }
+    },
+    "HrCore.hr_turn_finish": {
+      "added": false,
+      "definition": 15957,
+      "changed_rows": [
+        15959,
+        15961,
+        15988
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 2,
+          "changed_rows_hit": [
+            15959
+          ]
+        },
+        "orders/main": {
+          "calls": 87,
+          "changed_rows_hit": [
+            15959
+          ]
+        },
+        "interview/main": {
+          "calls": 30,
+          "changed_rows_hit": [
+            15959
+          ]
+        },
+        "cost/main": {
+          "calls": 18,
+          "changed_rows_hit": [
+            15959
+          ]
+        }
+      }
+    },
+    "HrCore.verify_lines": {
+      "added": true,
+      "definition": 16427,
+      "changed_rows": [
+        16428,
+        16429,
+        16430,
+        16431,
+        16432,
+        16433,
+        16434,
+        16435,
+        16436,
+        16437,
+        16438,
+        16439,
+        16440,
+        16441,
+        16442,
+        16443,
+        16444,
+        16445,
+        16446,
+        16447,
+        16449,
+        16450,
+        16451,
+        16452,
+        16453,
+        16454
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 11,
+          "changed_rows_hit": [
+            16428,
+            16429,
+            16430,
+            16431,
+            16432,
+            16433
+          ]
+        },
+        "orders/main": {
+          "calls": 48,
+          "changed_rows_hit": [
+            16428,
+            16429,
+            16430,
+            16431,
+            16432,
+            16433
+          ]
+        },
+        "interview/main": {
+          "calls": 3,
+          "changed_rows_hit": [
+            16428,
+            16429,
+            16430,
+            16431,
+            16432,
+            16433
+          ]
+        },
+        "cost/component": {
+          "calls": 3,
+          "changed_rows_hit": [
+            16428,
+            16429,
+            16430,
+            16431,
+            16432,
+            16433
+          ]
+        },
+        "cost/main": {
+          "calls": 12,
+          "changed_rows_hit": [
+            16428,
+            16429,
+            16430,
+            16431,
+            16432,
+            16433
+          ]
+        }
+      }
+    },
+    "HrNotice.carry_out": {
+      "added": false,
+      "definition": 14857,
+      "changed_rows": [
+        14864
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 2,
+          "changed_rows_hit": [
+            14864
+          ]
+        },
+        "orders/main": {
+          "calls": 71,
+          "changed_rows_hit": [
+            14864
+          ]
+        },
+        "interview/main": {
+          "calls": 30,
+          "changed_rows_hit": [
+            14864
+          ]
+        },
+        "cost/main": {
+          "calls": 18,
+          "changed_rows_hit": [
+            14864
+          ]
+        }
+      }
+    },
+    "HrNotice.hr_sold_swap": {
+      "added": false,
+      "definition": 14892,
+      "changed_rows": [
+        14935,
+        14939
+      ],
+      "observations": {
+        "routes/component": {
+          "calls": 2,
+          "changed_rows_hit": [
+            14935,
+            14939
+          ]
+        }
+      }
+    },
+    "HrTidy.hr_take_changes": {
+      "added": false,
+      "definition": 13495,
+      "changed_rows": [],
+      "observations": {
+        "orders/component": {
+          "calls": 1,
+          "changed_rows_hit": []
+        },
+        "interview/component": {
+          "calls": 34,
+          "changed_rows_hit": []
+        },
+        "interview/main": {
+          "calls": 26,
+          "changed_rows_hit": []
+        }
+      }
+    },
+    "HrTidy.take_heard": {
+      "added": false,
+      "definition": 13451,
+      "changed_rows": [
+        13455,
+        13463,
+        13464
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 1,
+          "changed_rows_hit": [
+            13455
+          ]
+        },
+        "interview/component": {
+          "calls": 34,
+          "changed_rows_hit": [
+            13455,
+            13463,
+            13464
+          ]
+        },
+        "interview/main": {
+          "calls": 26,
+          "changed_rows_hit": [
+            13455,
+            13463,
+            13464
+          ]
+        }
+      }
+    },
+    "HrUpgrade.hr_cart_call": {
+      "added": false,
+      "definition": 14406,
+      "changed_rows": [
+        14416
+      ],
+      "observations": {
+        "basket/component": {
+          "calls": 7,
+          "changed_rows_hit": [
+            14416
+          ]
+        },
+        "routes/component": {
+          "calls": 6,
+          "changed_rows_hit": [
+            14416
+          ]
+        }
+      }
+    },
+    "HrUpgrade.hr_do_swap": {
+      "added": false,
+      "definition": 14418,
+      "changed_rows": [
+        14429,
+        14439,
+        14448
+      ],
+      "observations": {
+        "basket/component": {
+          "calls": 4,
+          "changed_rows_hit": [
+            14429,
+            14439,
+            14448
+          ]
+        }
+      }
+    },
+    "HrUpgrade.hr_swap_ok": {
+      "added": false,
+      "definition": 14390,
+      "changed_rows": [
+        14395
+      ],
+      "observations": {
+        "routes/component": {
+          "calls": 2,
+          "changed_rows_hit": [
+            14395
+          ]
+        }
+      }
+    },
+    "HvRepick.hv_repick": {
+      "added": false,
+      "definition": 14559,
+      "changed_rows": [
+        14596,
+        14600
+      ],
+      "observations": {
+        "routes/component": {
+          "calls": 2,
+          "changed_rows_hit": [
+            14596,
+            14600
+          ]
+        }
+      }
+    },
+    "HwReach.list_now": {
+      "added": false,
+      "definition": 12507,
+      "changed_rows": [
+        12509,
+        12510,
+        12511,
+        12512,
+        12513,
+        12514,
+        12515,
+        12516,
+        12519
+      ],
+      "observations": {
+        "interview/component": {
+          "calls": 12,
+          "changed_rows_hit": [
+            12509,
+            12510,
+            12511,
+            12516,
+            12519
+          ]
+        },
+        "interview/main": {
+          "calls": 17,
+          "changed_rows_hit": [
+            12509,
+            12510,
+            12511,
+            12516,
+            12519
+          ]
+        }
+      }
+    },
+    "HwReach.settle": {
+      "added": false,
+      "definition": 12484,
+      "changed_rows": [
+        12488,
+        12491,
+        12492,
+        12493,
+        12494,
+        12495,
+        12496,
+        12497,
+        12498,
+        12499,
+        12500,
+        12501,
+        12502,
+        12503,
+        12504
+      ],
+      "observations": {
+        "interview/component": {
+          "calls": 34,
+          "changed_rows_hit": [
+            12488,
+            12491,
+            12492,
+            12493,
+            12494,
+            12495,
+            12496,
+            12497,
+            12498,
+            12499,
+            12500,
+            12501,
+            12503,
+            12504
+          ]
+        },
+        "interview/main": {
+          "calls": 24,
+          "changed_rows_hit": [
+            12488,
+            12491,
+            12492,
+            12493,
+            12494,
+            12495,
+            12496,
+            12497,
+            12498,
+            12499,
+            12500,
+            12501,
+            12503,
+            12504
+          ]
+        }
+      }
+    },
+    "Interview._state": {
+      "added": false,
+      "definition": 7041,
+      "changed_rows": [
+        7049,
+        7050,
+        7051
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 36,
+          "changed_rows_hit": [
+            7049,
+            7050,
+            7051
+          ]
+        },
+        "orders/main": {
+          "calls": 60,
+          "changed_rows_hit": [
+            7049,
+            7050,
+            7051
+          ]
+        },
+        "interview/component": {
+          "calls": 34,
+          "changed_rows_hit": [
+            7049,
+            7050,
+            7051
+          ]
+        },
+        "interview/main": {
+          "calls": 13,
+          "changed_rows_hit": [
+            7049,
+            7050,
+            7051
+          ]
+        },
+        "cost/component": {
+          "calls": 120,
+          "changed_rows_hit": [
+            7049,
+            7050,
+            7051
+          ]
+        },
+        "cost/main": {
+          "calls": 20,
+          "changed_rows_hit": [
+            7049,
+            7050,
+            7051
+          ]
+        },
+        "basket/component": {
+          "calls": 28,
+          "changed_rows_hit": [
+            7049,
+            7050,
+            7051
+          ]
+        },
+        "routes/component": {
+          "calls": 9,
+          "changed_rows_hit": [
+            7049,
+            7050,
+            7051
+          ]
+        }
+      }
+    },
+    "Interview.ask_next": {
+      "added": false,
+      "definition": 7384,
+      "changed_rows": [
+        7387,
+        7400
+      ],
+      "observations": {
+        "interview/component": {
+          "calls": 24,
+          "changed_rows_hit": [
+            7387
+          ]
+        },
+        "interview/main": {
+          "calls": 24,
+          "changed_rows_hit": [
+            7387
+          ]
+        }
+      }
+    },
+    "Interview.choice_due": {
+      "added": true,
+      "definition": 7256,
+      "changed_rows": [
+        7257,
+        7258,
+        7259,
+        7260,
+        7261,
+        7262
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 26,
+          "changed_rows_hit": [
+            7257,
+            7258
+          ]
+        },
+        "orders/main": {
+          "calls": 379,
+          "changed_rows_hit": [
+            7257,
+            7258
+          ]
+        },
+        "interview/component": {
+          "calls": 119,
+          "changed_rows_hit": [
+            7257,
+            7258,
+            7259,
+            7260,
+            7261,
+            7262
+          ]
+        },
+        "interview/main": {
+          "calls": 107,
+          "changed_rows_hit": [
+            7257,
+            7258,
+            7259,
+            7260,
+            7261,
+            7262
+          ]
+        },
+        "cost/component": {
+          "calls": 25,
+          "changed_rows_hit": [
+            7257,
+            7258
+          ]
+        },
+        "cost/main": {
+          "calls": 94,
+          "changed_rows_hit": [
+            7257,
+            7258
+          ]
+        },
+        "basket/component": {
+          "calls": 8,
+          "changed_rows_hit": [
+            7257
+          ]
+        },
+        "routes/component": {
+          "calls": 19,
+          "changed_rows_hit": [
+            7257
+          ]
+        }
+      }
+    },
+    "Interview.choice_fields": {
+      "added": true,
+      "definition": 7237,
+      "changed_rows": [
+        7238,
+        7239,
+        7240,
+        7241,
+        7242,
+        7243,
+        7244,
+        7245,
+        7246,
+        7247,
+        7248,
+        7249,
+        7250,
+        7251,
+        7252,
+        7253,
+        7254
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 22,
+          "changed_rows_hit": [
+            7238,
+            7239,
+            7241,
+            7242
+          ]
+        },
+        "orders/main": {
+          "calls": 235,
+          "changed_rows_hit": [
+            7238,
+            7239,
+            7241,
+            7242
+          ]
+        },
+        "interview/component": {
+          "calls": 63,
+          "changed_rows_hit": [
+            7238,
+            7239,
+            7240,
+            7241,
+            7243,
+            7244,
+            7246,
+            7247,
+            7248,
+            7249,
+            7250,
+            7254
+          ]
+        },
+        "interview/main": {
+          "calls": 225,
+          "changed_rows_hit": [
+            7238,
+            7239,
+            7241,
+            7242,
+            7243,
+            7244,
+            7246,
+            7247,
+            7248,
+            7250,
+            7254
+          ]
+        },
+        "cost/component": {
+          "calls": 25,
+          "changed_rows_hit": [
+            7238,
+            7239,
+            7241,
+            7242
+          ]
+        },
+        "cost/main": {
+          "calls": 94,
+          "changed_rows_hit": [
+            7238,
+            7239,
+            7241,
+            7242
+          ]
+        }
+      }
+    },
+    "Interview.choice_ready": {
+      "added": true,
+      "definition": 7264,
+      "changed_rows": [
+        7265
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 26,
+          "changed_rows_hit": [
+            7265
+          ]
+        },
+        "orders/main": {
+          "calls": 379,
+          "changed_rows_hit": [
+            7265
+          ]
+        },
+        "interview/component": {
+          "calls": 43,
+          "changed_rows_hit": [
+            7265
+          ]
+        },
+        "interview/main": {
+          "calls": 53,
+          "changed_rows_hit": [
+            7265
+          ]
+        },
+        "cost/component": {
+          "calls": 25,
+          "changed_rows_hit": [
+            7265
+          ]
+        },
+        "cost/main": {
+          "calls": 94,
+          "changed_rows_hit": [
+            7265
+          ]
+        },
+        "basket/component": {
+          "calls": 8,
+          "changed_rows_hit": [
+            7265
+          ]
+        },
+        "routes/component": {
+          "calls": 19,
+          "changed_rows_hit": [
+            7265
+          ]
+        }
+      }
+    },
+    "Interview.finish_ask": {
+      "added": false,
+      "definition": 7267,
+      "changed_rows": [
+        7270,
+        7271,
+        7272,
+        7273,
+        7274,
+        7275,
+        7276,
+        7277,
+        7278,
+        7279,
+        7280,
+        7281,
+        7282,
+        7283,
+        7285,
+        7286,
+        7287,
+        7288,
+        7290,
+        7291,
+        7292,
+        7293,
+        7294,
+        7295,
+        7296,
+        7297,
+        7299
+      ],
+      "observations": {
+        "interview/component": {
+          "calls": 34,
+          "changed_rows_hit": [
+            7270,
+            7271,
+            7272,
+            7273,
+            7274,
+            7275,
+            7276,
+            7277,
+            7279,
+            7280,
+            7281,
+            7282,
+            7283,
+            7285,
+            7286,
+            7287,
+            7288,
+            7290,
+            7291,
+            7292,
+            7293,
+            7294,
+            7295,
+            7296,
+            7297,
+            7299
+          ]
+        },
+        "interview/main": {
+          "calls": 24,
+          "changed_rows_hit": [
+            7270,
+            7271,
+            7272,
+            7273,
+            7274,
+            7275,
+            7276,
+            7277,
+            7279,
+            7280,
+            7281,
+            7282,
+            7283,
+            7285,
+            7286,
+            7287,
+            7288,
+            7290,
+            7291,
+            7292,
+            7293,
+            7294,
+            7295,
+            7296,
+            7297,
+            7299
+          ]
+        }
+      }
+    },
+    "Interview.fit_ask": {
+      "added": false,
+      "definition": 7371,
+      "changed_rows": [
+        7377,
+        7378,
+        7379,
+        7380,
+        7381
+      ],
+      "observations": {
+        "interview/component": {
+          "calls": 24,
+          "changed_rows_hit": [
+            7377,
+            7378,
+            7379,
+            7380,
+            7381
+          ]
+        },
+        "interview/main": {
+          "calls": 24,
+          "changed_rows_hit": []
+        }
+      }
+    },
+    "Interview.late_question": {
+      "added": false,
+      "definition": 7137,
+      "changed_rows": [
+        7148
+      ],
+      "observations": {
+        "orders/main": {
+          "calls": 23,
+          "changed_rows_hit": []
+        },
+        "interview/main": {
+          "calls": 13,
+          "changed_rows_hit": []
+        },
+        "routes/component": {
+          "calls": 1,
+          "changed_rows_hit": [
+            7148
+          ]
+        }
+      }
+    },
+    "Interview.next_ask": {
+      "added": false,
+      "definition": 7343,
+      "changed_rows": [
+        7344,
+        7345,
+        7346,
+        7347,
+        7348,
+        7349,
+        7350,
+        7351,
+        7352,
+        7353
+      ],
+      "observations": {
+        "interview/component": {
+          "calls": 23,
+          "changed_rows_hit": [
+            7344,
+            7345,
+            7346,
+            7347,
+            7348,
+            7349,
+            7350,
+            7351,
+            7352,
+            7353
+          ]
+        },
+        "interview/main": {
+          "calls": 24,
+          "changed_rows_hit": [
+            7344,
+            7345,
+            7346,
+            7347,
+            7348,
+            7349,
+            7350,
+            7351,
+            7352,
+            7353
+          ]
+        }
+      }
+    },
+    "Interview.note_reply": {
+      "added": false,
+      "definition": 7590,
+      "changed_rows": [
+        7592,
+        7593
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 9,
+          "changed_rows_hit": [
+            7592,
+            7593
+          ]
+        },
+        "orders/main": {
+          "calls": 18,
+          "changed_rows_hit": [
+            7592,
+            7593
+          ]
+        },
+        "interview/main": {
+          "calls": 28,
+          "changed_rows_hit": [
+            7592,
+            7593
+          ]
+        },
+        "cost/component": {
+          "calls": 3,
+          "changed_rows_hit": [
+            7592,
+            7593
+          ]
+        },
+        "cost/main": {
+          "calls": 12,
+          "changed_rows_hit": [
+            7592,
+            7593
+          ]
+        }
+      }
+    },
+    "Interview.quiet_reply": {
+      "added": false,
+      "definition": 7648,
+      "changed_rows": [
+        7649
+      ],
+      "observations": {
+        "interview/main": {
+          "calls": 7,
+          "changed_rows_hit": [
+            7649
+          ]
+        }
+      }
+    },
+    "Interview.told_about": {
+      "added": false,
+      "definition": 7361,
+      "changed_rows": [
+        7363,
+        7364
+      ],
+      "observations": {
+        "interview/component": {
+          "calls": 29,
+          "changed_rows_hit": [
+            7363,
+            7364
+          ]
+        },
+        "interview/main": {
+          "calls": 128,
+          "changed_rows_hit": [
+            7363,
+            7364
+          ]
+        }
+      }
+    },
+    "Interview.unstated_items": {
+      "added": false,
+      "definition": 7197,
+      "changed_rows": [
+        7201
+      ],
+      "observations": {
+        "interview/component": {
+          "calls": 2,
+          "changed_rows_hit": [
+            7201
+          ]
+        }
+      }
+    },
+    "Item.__init__": {
+      "added": false,
+      "definition": 1181,
+      "changed_rows": [],
+      "observations": {
+        "orders/component": {
+          "calls": 36,
+          "changed_rows_hit": []
+        },
+        "orders/main": {
+          "calls": 60,
+          "changed_rows_hit": []
+        },
+        "interview/component": {
+          "calls": 68,
+          "changed_rows_hit": []
+        },
+        "interview/main": {
+          "calls": 17,
+          "changed_rows_hit": []
+        },
+        "cost/component": {
+          "calls": 120,
+          "changed_rows_hit": []
+        },
+        "cost/main": {
+          "calls": 20,
+          "changed_rows_hit": []
+        },
+        "basket/component": {
+          "calls": 34,
+          "changed_rows_hit": []
+        },
+        "routes/component": {
+          "calls": 9,
+          "changed_rows_hit": []
+        }
+      }
+    },
+    "Loom.cart_moves": {
+      "added": false,
+      "definition": 11887,
+      "changed_rows": [
+        11889
+      ],
+      "observations": {
+        "interview/main": {
+          "calls": 4,
+          "changed_rows_hit": [
+            11889
+          ]
+        }
+      }
+    },
+    "Loom.end_episode": {
+      "added": false,
+      "definition": 12162,
+      "changed_rows": [
+        12167
+      ],
+      "observations": {
+        "orders/main": {
+          "calls": 60,
+          "changed_rows_hit": [
+            12167
+          ]
+        },
+        "interview/main": {
+          "calls": 13,
+          "changed_rows_hit": []
+        },
+        "cost/main": {
+          "calls": 20,
+          "changed_rows_hit": [
+            12167
+          ]
+        }
+      }
+    },
+    "Loom.late_swap": {
+      "added": false,
+      "definition": 12062,
+      "changed_rows": [
+        12074,
+        12077,
+        12083
+      ],
+      "observations": {
+        "routes/component": {
+          "calls": 2,
+          "changed_rows_hit": [
+            12074,
+            12077,
+            12083
+          ]
+        }
+      }
+    },
+    "Loom.run": {
+      "added": false,
+      "definition": 12134,
+      "changed_rows": [
+        12149
+      ],
+      "observations": {
+        "orders/main": {
+          "calls": 60,
+          "changed_rows_hit": [
+            12149
+          ]
+        },
+        "interview/main": {
+          "calls": 13,
+          "changed_rows_hit": [
+            12149
+          ]
+        },
+        "cost/main": {
+          "calls": 20,
+          "changed_rows_hit": [
+            12149
+          ]
+        }
+      }
+    },
+    "Loom.turns": {
+      "added": false,
+      "definition": 12192,
+      "changed_rows": [
+        12193,
+        12195,
+        12196,
+        12197,
+        12198,
+        12199,
+        12200,
+        12201,
+        12202,
+        12213,
+        12218,
+        12245,
+        12247,
+        12248
+      ],
+      "observations": {
+        "orders/main": {
+          "calls": 78,
+          "changed_rows_hit": [
+            12193,
+            12195,
+            12245,
+            12247,
+            12248
+          ]
+        },
+        "interview/main": {
+          "calls": 13,
+          "changed_rows_hit": [
+            12193,
+            12195,
+            12245,
+            12247,
+            12248
+          ]
+        },
+        "cost/component": {
+          "calls": 46,
+          "changed_rows_hit": [
+            12193,
+            12195,
+            12213
+          ]
+        },
+        "cost/main": {
+          "calls": 26,
+          "changed_rows_hit": [
+            12193,
+            12195,
+            12213,
+            12245,
+            12247,
+            12248
+          ]
+        }
+      }
+    },
+    "Request._state": {
+      "added": false,
+      "definition": 2119,
+      "changed_rows": [
+        2128,
+        2129,
+        2130
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 36,
+          "changed_rows_hit": [
+            2128,
+            2129,
+            2130
+          ]
+        },
+        "orders/main": {
+          "calls": 60,
+          "changed_rows_hit": [
+            2128,
+            2129,
+            2130
+          ]
+        },
+        "interview/component": {
+          "calls": 34,
+          "changed_rows_hit": [
+            2128,
+            2129,
+            2130
+          ]
+        },
+        "interview/main": {
+          "calls": 13,
+          "changed_rows_hit": [
+            2128,
+            2129,
+            2130
+          ]
+        },
+        "cost/component": {
+          "calls": 120,
+          "changed_rows_hit": [
+            2128,
+            2129,
+            2130
+          ]
+        },
+        "cost/main": {
+          "calls": 20,
+          "changed_rows_hit": [
+            2128,
+            2129,
+            2130
+          ]
+        },
+        "basket/component": {
+          "calls": 28,
+          "changed_rows_hit": [
+            2128,
+            2129,
+            2130
+          ]
+        },
+        "routes/component": {
+          "calls": 9,
+          "changed_rows_hit": [
+            2128,
+            2129,
+            2130
+          ]
+        }
+      }
+    },
+    "Request.ask_brief": {
+      "added": false,
+      "definition": 2249,
+      "changed_rows": [
+        2251,
+        2252,
+        2255,
+        2256,
+        2257,
+        2259
+      ],
+      "observations": {
+        "orders/main": {
+          "calls": 60,
+          "changed_rows_hit": [
+            2251,
+            2252,
+            2255,
+            2256,
+            2259
+          ]
+        },
+        "interview/main": {
+          "calls": 13,
+          "changed_rows_hit": [
+            2251,
+            2252,
+            2255,
+            2256,
+            2259
+          ]
+        },
+        "cost/component": {
+          "calls": 7,
+          "changed_rows_hit": [
+            2251,
+            2252,
+            2255,
+            2256,
+            2259
+          ]
+        },
+        "cost/main": {
+          "calls": 20,
+          "changed_rows_hit": [
+            2251,
+            2252,
+            2255,
+            2256,
+            2259
+          ]
+        }
+      }
+    },
+    "Request.keep_messages": {
+      "added": false,
+      "definition": 2206,
+      "changed_rows": [
+        2208
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 4,
+          "changed_rows_hit": [
+            2208
+          ]
+        },
+        "orders/main": {
+          "calls": 60,
+          "changed_rows_hit": [
+            2208
+          ]
+        },
+        "interview/main": {
+          "calls": 13,
+          "changed_rows_hit": [
+            2208
+          ]
+        },
+        "cost/main": {
+          "calls": 20,
+          "changed_rows_hit": [
+            2208
+          ]
+        }
+      }
+    },
+    "Request.read_forbidden": {
+      "added": false,
+      "definition": 2295,
+      "changed_rows": [
+        2296,
+        2297,
+        2299
+      ],
+      "observations": {
+        "orders/main": {
+          "calls": 60,
+          "changed_rows_hit": [
+            2296,
+            2297,
+            2299
+          ]
+        },
+        "interview/main": {
+          "calls": 13,
+          "changed_rows_hit": [
+            2296,
+            2297,
+            2299
+          ]
+        },
+        "cost/component": {
+          "calls": 13,
+          "changed_rows_hit": [
+            2296,
+            2297,
+            2299
+          ]
+        },
+        "cost/main": {
+          "calls": 20,
+          "changed_rows_hit": [
+            2296,
+            2297,
+            2299
+          ]
+        }
+      }
+    },
+    "Request.read_limits": {
+      "added": false,
+      "definition": 2169,
+      "changed_rows": [],
+      "observations": {
+        "orders/main": {
+          "calls": 60,
+          "changed_rows_hit": []
+        },
+        "interview/main": {
+          "calls": 13,
+          "changed_rows_hit": []
+        },
+        "cost/main": {
+          "calls": 20,
+          "changed_rows_hit": []
+        }
+      }
+    },
+    "Request.read_process": {
+      "added": false,
+      "definition": 2194,
+      "changed_rows": [
+        2200,
+        2201,
+        2203,
+        2204
+      ],
+      "observations": {
+        "orders/main": {
+          "calls": 60,
+          "changed_rows_hit": [
+            2200,
+            2203
+          ]
+        },
+        "interview/main": {
+          "calls": 13,
+          "changed_rows_hit": [
+            2200,
+            2203
+          ]
+        },
+        "cost/main": {
+          "calls": 20,
+          "changed_rows_hit": [
+            2200,
+            2201,
+            2203
+          ]
+        }
+      }
+    },
+    "Request.start_forbid": {
+      "added": false,
+      "definition": 2285,
+      "changed_rows": [
+        2289,
+        2290,
+        2291,
+        2292
+      ],
+      "observations": {
+        "orders/main": {
+          "calls": 60,
+          "changed_rows_hit": [
+            2289,
+            2291,
+            2292
+          ]
+        },
+        "interview/main": {
+          "calls": 13,
+          "changed_rows_hit": [
+            2289,
+            2291,
+            2292
+          ]
+        },
+        "cost/component": {
+          "calls": 22,
+          "changed_rows_hit": [
+            2289,
+            2291,
+            2292
+          ]
+        },
+        "cost/main": {
+          "calls": 20,
+          "changed_rows_hit": [
+            2289,
+            2291,
+            2292
+          ]
+        }
+      }
+    },
+    "Runtime.account": {
+      "added": false,
+      "definition": 1928,
+      "changed_rows": [
+        1929,
+        1930,
+        1931,
+        1933,
+        1934,
+        1935,
+        1936,
+        1937,
+        1938,
+        1939,
+        1940,
+        1941,
+        1942,
+        1943,
+        1945,
+        1946,
+        1947,
+        1948,
+        1950,
+        1951,
+        1952,
+        1955,
+        1956,
+        1957,
+        1958,
+        1960,
+        1961,
+        1962,
+        1963,
+        1964,
+        1965,
+        1966,
+        1967,
+        1968
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 12,
+          "changed_rows_hit": [
+            1929,
+            1930,
+            1931,
+            1933,
+            1934,
+            1939,
+            1940,
+            1941,
+            1942,
+            1943,
+            1945,
+            1946,
+            1947,
+            1948,
+            1952,
+            1955,
+            1956,
+            1957,
+            1958
+          ]
+        },
+        "orders/main": {
+          "calls": 459,
+          "changed_rows_hit": [
+            1929,
+            1930,
+            1931,
+            1933,
+            1934,
+            1939,
+            1940,
+            1941,
+            1942,
+            1943,
+            1945,
+            1946,
+            1947,
+            1948,
+            1950,
+            1951,
+            1952,
+            1955,
+            1956,
+            1957,
+            1958,
+            1960,
+            1961,
+            1962,
+            1963,
+            1968
+          ]
+        },
+        "interview/main": {
+          "calls": 122,
+          "changed_rows_hit": [
+            1929,
+            1930,
+            1931,
+            1933,
+            1934,
+            1939,
+            1940,
+            1941,
+            1942,
+            1943,
+            1945,
+            1946,
+            1947,
+            1948,
+            1952,
+            1955,
+            1956,
+            1957,
+            1958
+          ]
+        },
+        "cost/component": {
+          "calls": 75,
+          "changed_rows_hit": [
+            1929,
+            1930,
+            1931,
+            1933,
+            1934,
+            1935,
+            1936,
+            1937,
+            1938,
+            1939,
+            1940,
+            1941,
+            1942,
+            1943,
+            1945,
+            1946,
+            1947,
+            1948,
+            1950,
+            1951,
+            1952,
+            1955,
+            1956,
+            1957,
+            1958,
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968
+          ]
+        },
+        "cost/main": {
+          "calls": 152,
+          "changed_rows_hit": [
+            1929,
+            1930,
+            1931,
+            1933,
+            1934,
+            1939,
+            1940,
+            1941,
+            1942,
+            1943,
+            1945,
+            1946,
+            1947,
+            1948,
+            1950,
+            1951,
+            1952,
+            1955,
+            1956,
+            1957,
+            1958,
+            1960,
+            1961,
+            1962,
+            1963,
+            1968
+          ]
+        },
+        "routes/component": {
+          "calls": 1,
+          "changed_rows_hit": [
+            1929,
+            1930,
+            1931,
+            1933,
+            1934,
+            1939,
+            1940,
+            1941,
+            1942,
+            1943,
+            1945,
+            1946,
+            1947,
+            1948,
+            1952,
+            1955,
+            1956,
+            1957,
+            1958
+          ]
+        }
+      }
+    },
+    "Runtime.act": {
+      "added": false,
+      "definition": 2008,
+      "changed_rows": [
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027,
+        2028,
+        2029,
+        2030,
+        2031,
+        2032,
+        2033,
+        2034,
+        2035,
+        2037,
+        2038,
+        2041,
+        2042,
+        2043,
+        2045,
+        2046,
+        2047,
+        2048,
+        2049,
+        2051,
+        2053,
+        2054,
+        2056,
+        2057,
+        2058,
+        2059
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 55,
+          "changed_rows_hit": [
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2017,
+            2020,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026,
+            2027,
+            2028,
+            2029,
+            2030,
+            2032,
+            2033,
+            2034,
+            2035,
+            2037,
+            2038,
+            2045,
+            2046,
+            2047,
+            2048,
+            2049,
+            2051,
+            2053,
+            2054,
+            2056,
+            2057,
+            2058,
+            2059
+          ]
+        },
+        "orders/main": {
+          "calls": 150,
+          "changed_rows_hit": [
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2017,
+            2020,
+            2022,
+            2023,
+            2024,
+            2026,
+            2028,
+            2030,
+            2032,
+            2033,
+            2034,
+            2037,
+            2038,
+            2045,
+            2046,
+            2047,
+            2048,
+            2049,
+            2051,
+            2053,
+            2054,
+            2056
+          ]
+        },
+        "interview/main": {
+          "calls": 58,
+          "changed_rows_hit": [
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2017,
+            2020,
+            2022,
+            2023,
+            2024,
+            2026,
+            2028,
+            2030,
+            2032,
+            2033,
+            2034,
+            2037,
+            2038,
+            2045,
+            2046,
+            2047,
+            2048,
+            2049,
+            2051,
+            2053,
+            2054,
+            2056
+          ]
+        },
+        "cost/component": {
+          "calls": 25,
+          "changed_rows_hit": [
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2017,
+            2020,
+            2022,
+            2023,
+            2024,
+            2026,
+            2028,
+            2030,
+            2032,
+            2033,
+            2034,
+            2037,
+            2038,
+            2045,
+            2046,
+            2047,
+            2048,
+            2049,
+            2051,
+            2053,
+            2054,
+            2056
+          ]
+        },
+        "cost/main": {
+          "calls": 48,
+          "changed_rows_hit": [
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2017,
+            2020,
+            2022,
+            2023,
+            2024,
+            2026,
+            2028,
+            2030,
+            2032,
+            2033,
+            2034,
+            2037,
+            2038,
+            2045,
+            2046,
+            2047,
+            2048,
+            2049,
+            2051,
+            2053,
+            2054,
+            2056
+          ]
+        },
+        "basket/component": {
+          "calls": 13,
+          "changed_rows_hit": [
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2017,
+            2020,
+            2022,
+            2030,
+            2032,
+            2037,
+            2038,
+            2045,
+            2051,
+            2053,
+            2054,
+            2056
+          ]
+        },
+        "routes/component": {
+          "calls": 17,
+          "changed_rows_hit": [
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2017,
+            2020,
+            2022,
+            2023,
+            2024,
+            2026,
+            2027,
+            2028,
+            2030,
+            2032,
+            2033,
+            2034,
+            2037,
+            2038,
+            2045,
+            2046,
+            2047,
+            2048,
+            2049,
+            2051,
+            2053,
+            2054,
+            2056
+          ]
+        }
+      }
+    },
+    "Runtime.ask": {
+      "added": false,
+      "definition": 1980,
+      "changed_rows": [
+        1982,
+        1983
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 12,
+          "changed_rows_hit": []
+        },
+        "orders/main": {
+          "calls": 192,
+          "changed_rows_hit": [
+            1982
+          ]
+        },
+        "interview/main": {
+          "calls": 79,
+          "changed_rows_hit": []
+        },
+        "cost/component": {
+          "calls": 44,
+          "changed_rows_hit": [
+            1982,
+            1983
+          ]
+        },
+        "cost/main": {
+          "calls": 60,
+          "changed_rows_hit": []
+        },
+        "routes/component": {
+          "calls": 1,
+          "changed_rows_hit": []
+        }
+      }
+    },
+    "Runtime.ask_models": {
+      "added": false,
+      "definition": 1988,
+      "changed_rows": [
+        1991,
+        2000
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 12,
+          "changed_rows_hit": []
+        },
+        "orders/main": {
+          "calls": 174,
+          "changed_rows_hit": [
+            1991,
+            2000
+          ]
+        },
+        "interview/main": {
+          "calls": 79,
+          "changed_rows_hit": [
+            1991
+          ]
+        },
+        "cost/component": {
+          "calls": 42,
+          "changed_rows_hit": [
+            1991,
+            2000
+          ]
+        },
+        "cost/main": {
+          "calls": 60,
+          "changed_rows_hit": [
+            1991,
+            2000
+          ]
+        },
+        "routes/component": {
+          "calls": 1,
+          "changed_rows_hit": []
+        }
+      }
+    },
+    "Runtime.blocked": {
+      "added": true,
+      "definition": 2004,
+      "changed_rows": [
+        2005,
+        2006
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 15,
+          "changed_rows_hit": [
+            2005,
+            2006
+          ]
+        },
+        "routes/component": {
+          "calls": 1,
+          "changed_rows_hit": [
+            2005,
+            2006
+          ]
+        }
+      }
+    },
+    "Runtime.can_model": {
+      "added": true,
+      "definition": 1857,
+      "changed_rows": [
+        1858
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 24,
+          "changed_rows_hit": [
+            1858
+          ]
+        },
+        "orders/main": {
+          "calls": 918,
+          "changed_rows_hit": [
+            1858
+          ]
+        },
+        "interview/main": {
+          "calls": 244,
+          "changed_rows_hit": [
+            1858
+          ]
+        },
+        "cost/component": {
+          "calls": 519,
+          "changed_rows_hit": [
+            1858
+          ]
+        },
+        "cost/main": {
+          "calls": 314,
+          "changed_rows_hit": [
+            1858
+          ]
+        },
+        "routes/component": {
+          "calls": 2,
+          "changed_rows_hit": [
+            1858
+          ]
+        }
+      }
+    },
+    "Runtime.check_bill": {
+      "added": true,
+      "definition": 1911,
+      "changed_rows": [
+        1912,
+        1913,
+        1914,
+        1915,
+        1916,
+        1917,
+        1918,
+        1919,
+        1920,
+        1921,
+        1922,
+        1923,
+        1924,
+        1925,
+        1926
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 12,
+          "changed_rows_hit": [
+            1912,
+            1913,
+            1914,
+            1915,
+            1916,
+            1917,
+            1918,
+            1919,
+            1921,
+            1922,
+            1923,
+            1924,
+            1925
+          ]
+        },
+        "orders/main": {
+          "calls": 459,
+          "changed_rows_hit": [
+            1912,
+            1913,
+            1914,
+            1915,
+            1916,
+            1917,
+            1918,
+            1919,
+            1921,
+            1922,
+            1923,
+            1924,
+            1925
+          ]
+        },
+        "interview/main": {
+          "calls": 122,
+          "changed_rows_hit": [
+            1912,
+            1913,
+            1914,
+            1915,
+            1916,
+            1917,
+            1918,
+            1919,
+            1921,
+            1922,
+            1923,
+            1924,
+            1925
+          ]
+        },
+        "cost/component": {
+          "calls": 66,
+          "changed_rows_hit": [
+            1912,
+            1913,
+            1914,
+            1915,
+            1916,
+            1917,
+            1918,
+            1919,
+            1920,
+            1921,
+            1922,
+            1923,
+            1924,
+            1925,
+            1926
+          ]
+        },
+        "cost/main": {
+          "calls": 152,
+          "changed_rows_hit": [
+            1912,
+            1913,
+            1914,
+            1915,
+            1916,
+            1917,
+            1918,
+            1919,
+            1920,
+            1921,
+            1922,
+            1923,
+            1924,
+            1925
+          ]
+        },
+        "routes/component": {
+          "calls": 1,
+          "changed_rows_hit": [
+            1912,
+            1913,
+            1914,
+            1915,
+            1916,
+            1917,
+            1918,
+            1919,
+            1921,
+            1922,
+            1923,
+            1924,
+            1925
+          ]
+        }
+      }
+    },
+    "Runtime.funds_due": {
+      "added": true,
+      "definition": 1860,
+      "changed_rows": [
+        1861,
+        1862,
+        1863,
+        1864,
+        1865,
+        1866,
+        1867,
+        1868,
+        1869,
+        1870,
+        1871,
+        1872,
+        1873,
+        1874,
+        1875,
+        1876,
+        1877,
+        1878,
+        1879,
+        1880,
+        1881,
+        1883,
+        1884
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 12,
+          "changed_rows_hit": [
+            1861,
+            1863,
+            1864,
+            1865,
+            1866,
+            1867,
+            1868,
+            1869,
+            1870,
+            1871,
+            1873,
+            1874,
+            1875,
+            1876,
+            1877,
+            1878,
+            1879,
+            1880,
+            1883,
+            1884
+          ]
+        },
+        "orders/main": {
+          "calls": 459,
+          "changed_rows_hit": [
+            1861,
+            1862,
+            1863,
+            1864,
+            1865,
+            1866,
+            1867,
+            1868,
+            1869,
+            1870,
+            1871,
+            1873,
+            1874,
+            1875,
+            1876,
+            1877,
+            1878,
+            1879,
+            1880,
+            1883,
+            1884
+          ]
+        },
+        "interview/main": {
+          "calls": 122,
+          "changed_rows_hit": [
+            1861,
+            1862,
+            1863,
+            1864,
+            1865,
+            1866,
+            1867,
+            1868,
+            1869,
+            1870,
+            1871,
+            1873,
+            1874,
+            1875,
+            1876,
+            1877,
+            1878,
+            1879,
+            1880,
+            1883,
+            1884
+          ]
+        },
+        "cost/component": {
+          "calls": 447,
+          "changed_rows_hit": [
+            1861,
+            1862,
+            1863,
+            1864,
+            1865,
+            1866,
+            1867,
+            1868,
+            1869,
+            1870,
+            1871,
+            1873,
+            1874,
+            1875,
+            1876,
+            1877,
+            1878,
+            1879,
+            1880,
+            1883,
+            1884
+          ]
+        },
+        "cost/main": {
+          "calls": 162,
+          "changed_rows_hit": [
+            1861,
+            1862,
+            1863,
+            1864,
+            1865,
+            1866,
+            1867,
+            1868,
+            1869,
+            1870,
+            1871,
+            1873,
+            1874,
+            1875,
+            1876,
+            1877,
+            1878,
+            1879,
+            1880,
+            1883,
+            1884
+          ]
+        },
+        "routes/component": {
+          "calls": 1,
+          "changed_rows_hit": [
+            1861,
+            1863,
+            1864,
+            1865,
+            1866,
+            1868,
+            1869,
+            1884
+          ]
+        }
+      }
+    },
+    "Runtime.issue": {
+      "added": true,
+      "definition": 1886,
+      "changed_rows": [
+        1887,
+        1888,
+        1889,
+        1890,
+        1891,
+        1892,
+        1893,
+        1894,
+        1895,
+        1896,
+        1897,
+        1898,
+        1899,
+        1900,
+        1901,
+        1902,
+        1903,
+        1904,
+        1905,
+        1906,
+        1907,
+        1908,
+        1909
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 12,
+          "changed_rows_hit": [
+            1887,
+            1888,
+            1889,
+            1890,
+            1891,
+            1892,
+            1893,
+            1894,
+            1895,
+            1896,
+            1899,
+            1902,
+            1903,
+            1904,
+            1905,
+            1906,
+            1907,
+            1908
+          ]
+        },
+        "orders/main": {
+          "calls": 459,
+          "changed_rows_hit": [
+            1887,
+            1888,
+            1889,
+            1890,
+            1891,
+            1892,
+            1893,
+            1894,
+            1895,
+            1896,
+            1899,
+            1900,
+            1901,
+            1902,
+            1903,
+            1904,
+            1905,
+            1906,
+            1907,
+            1908
+          ]
+        },
+        "interview/main": {
+          "calls": 122,
+          "changed_rows_hit": [
+            1887,
+            1888,
+            1889,
+            1890,
+            1891,
+            1892,
+            1893,
+            1894,
+            1895,
+            1896,
+            1899,
+            1900,
+            1901,
+            1902,
+            1903,
+            1904,
+            1905,
+            1906,
+            1907,
+            1908
+          ]
+        },
+        "cost/component": {
+          "calls": 447,
+          "changed_rows_hit": [
+            1887,
+            1888,
+            1889,
+            1890,
+            1891,
+            1892,
+            1893,
+            1894,
+            1895,
+            1896,
+            1897,
+            1898,
+            1899,
+            1900,
+            1901,
+            1902,
+            1903,
+            1904,
+            1905,
+            1906,
+            1907,
+            1908,
+            1909
+          ]
+        },
+        "cost/main": {
+          "calls": 162,
+          "changed_rows_hit": [
+            1887,
+            1888,
+            1889,
+            1890,
+            1891,
+            1892,
+            1893,
+            1894,
+            1895,
+            1896,
+            1899,
+            1900,
+            1901,
+            1902,
+            1903,
+            1904,
+            1905,
+            1906,
+            1907,
+            1908,
+            1909
+          ]
+        },
+        "routes/component": {
+          "calls": 1,
+          "changed_rows_hit": [
+            1887,
+            1888,
+            1889,
+            1890,
+            1891,
+            1892,
+            1893,
+            1894,
+            1895,
+            1896,
+            1899,
+            1902,
+            1903,
+            1904,
+            1905,
+            1906,
+            1907,
+            1908
+          ]
+        }
+      }
+    },
+    "Runtime.judges": {
+      "added": false,
+      "definition": 1817,
+      "changed_rows": [
+        1822
+      ],
+      "observations": {
+        "orders/main": {
+          "calls": 34,
+          "changed_rows_hit": []
+        },
+        "interview/main": {
+          "calls": 50,
+          "changed_rows_hit": []
+        },
+        "routes/component": {
+          "calls": 2,
+          "changed_rows_hit": [
+            1822
+          ]
+        }
+      }
+    },
+    "Runtime.msgs_free": {
+      "added": false,
+      "definition": 1804,
+      "changed_rows": [
+        1805
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 4,
+          "changed_rows_hit": [
+            1805
+          ]
+        },
+        "orders/main": {
+          "calls": 366,
+          "changed_rows_hit": [
+            1805
+          ]
+        },
+        "interview/component": {
+          "calls": 15,
+          "changed_rows_hit": [
+            1805
+          ]
+        },
+        "interview/main": {
+          "calls": 97,
+          "changed_rows_hit": [
+            1805
+          ]
+        },
+        "cost/component": {
+          "calls": 11,
+          "changed_rows_hit": [
+            1805
+          ]
+        },
+        "cost/main": {
+          "calls": 108,
+          "changed_rows_hit": [
+            1805
+          ]
+        }
+      }
+    },
+    "Runtime.note_usage": {
+      "added": false,
+      "definition": 1970,
+      "changed_rows": [
+        1975,
+        1977
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 12,
+          "changed_rows_hit": [
+            1975,
+            1977
+          ]
+        },
+        "orders/main": {
+          "calls": 459,
+          "changed_rows_hit": [
+            1975,
+            1977
+          ]
+        },
+        "interview/main": {
+          "calls": 122,
+          "changed_rows_hit": [
+            1975,
+            1977
+          ]
+        },
+        "cost/component": {
+          "calls": 68,
+          "changed_rows_hit": [
+            1975,
+            1977
+          ]
+        },
+        "cost/main": {
+          "calls": 152,
+          "changed_rows_hit": [
+            1975,
+            1977
+          ]
+        },
+        "routes/component": {
+          "calls": 1,
+          "changed_rows_hit": [
+            1975,
+            1977
+          ]
+        }
+      }
+    },
+    "Runtime.remaining_sends": {
+      "added": true,
+      "definition": 1786,
+      "changed_rows": [
+        1787,
+        1788,
+        1789,
+        1790,
+        1791,
+        1792,
+        1793,
+        1794,
+        1795,
+        1796,
+        1797,
+        1798,
+        1799
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 47,
+          "changed_rows_hit": [
+            1787,
+            1788,
+            1789,
+            1790,
+            1791,
+            1792,
+            1794,
+            1795,
+            1798,
+            1799
+          ]
+        },
+        "orders/main": {
+          "calls": 3313,
+          "changed_rows_hit": [
+            1787,
+            1788,
+            1789,
+            1790,
+            1791,
+            1792,
+            1794,
+            1795,
+            1798,
+            1799
+          ]
+        },
+        "interview/component": {
+          "calls": 30,
+          "changed_rows_hit": [
+            1787,
+            1788,
+            1799
+          ]
+        },
+        "interview/main": {
+          "calls": 837,
+          "changed_rows_hit": [
+            1787,
+            1788,
+            1789,
+            1790,
+            1791,
+            1792,
+            1793,
+            1794,
+            1795,
+            1798,
+            1799
+          ]
+        },
+        "cost/component": {
+          "calls": 115,
+          "changed_rows_hit": [
+            1787,
+            1788,
+            1789,
+            1790,
+            1791,
+            1792,
+            1794,
+            1795,
+            1798,
+            1799
+          ]
+        },
+        "cost/main": {
+          "calls": 964,
+          "changed_rows_hit": [
+            1787,
+            1788,
+            1789,
+            1790,
+            1791,
+            1792,
+            1794,
+            1795,
+            1798,
+            1799
+          ]
+        },
+        "basket/component": {
+          "calls": 11,
+          "changed_rows_hit": [
+            1787,
+            1788,
+            1789,
+            1790,
+            1791,
+            1792,
+            1794,
+            1795,
+            1798,
+            1799
+          ]
+        },
+        "routes/component": {
+          "calls": 8,
+          "changed_rows_hit": [
+            1787,
+            1788,
+            1789,
+            1790,
+            1791,
+            1792,
+            1794,
+            1795,
+            1798,
+            1799
+          ]
+        }
+      }
+    },
+    "Runtime.reserved": {
+      "added": true,
+      "definition": 1801,
+      "changed_rows": [
+        1802
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 10,
+          "changed_rows_hit": [
+            1802
+          ]
+        },
+        "orders/main": {
+          "calls": 426,
+          "changed_rows_hit": [
+            1802
+          ]
+        },
+        "interview/component": {
+          "calls": 15,
+          "changed_rows_hit": [
+            1802
+          ]
+        },
+        "interview/main": {
+          "calls": 134,
+          "changed_rows_hit": [
+            1802
+          ]
+        },
+        "cost/component": {
+          "calls": 11,
+          "changed_rows_hit": [
+            1802
+          ]
+        },
+        "cost/main": {
+          "calls": 126,
+          "changed_rows_hit": [
+            1802
+          ]
+        },
+        "routes/component": {
+          "calls": 1,
+          "changed_rows_hit": [
+            1802
+          ]
+        }
+      }
+    },
+    "Runtime.start_counts": {
+      "added": false,
+      "definition": 1740,
+      "changed_rows": [
+        1746,
+        1747
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 36,
+          "changed_rows_hit": [
+            1746,
+            1747
+          ]
+        },
+        "orders/main": {
+          "calls": 60,
+          "changed_rows_hit": [
+            1746,
+            1747
+          ]
+        },
+        "interview/component": {
+          "calls": 34,
+          "changed_rows_hit": [
+            1746,
+            1747
+          ]
+        },
+        "interview/main": {
+          "calls": 13,
+          "changed_rows_hit": [
+            1746,
+            1747
+          ]
+        },
+        "cost/component": {
+          "calls": 120,
+          "changed_rows_hit": [
+            1746,
+            1747
+          ]
+        },
+        "cost/main": {
+          "calls": 20,
+          "changed_rows_hit": [
+            1746,
+            1747
+          ]
+        },
+        "basket/component": {
+          "calls": 28,
+          "changed_rows_hit": [
+            1746,
+            1747
+          ]
+        },
+        "routes/component": {
+          "calls": 9,
+          "changed_rows_hit": [
+            1746,
+            1747
+          ]
+        }
+      }
+    },
+    "Runtime.tail": {
+      "added": false,
+      "definition": 1807,
+      "changed_rows": [
+        1808,
+        1809,
+        1810
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 16,
+          "changed_rows_hit": [
+            1808,
+            1809,
+            1810
+          ]
+        },
+        "orders/main": {
+          "calls": 2214,
+          "changed_rows_hit": [
+            1808,
+            1809,
+            1810
+          ]
+        },
+        "interview/main": {
+          "calls": 554,
+          "changed_rows_hit": [
+            1808,
+            1809,
+            1810
+          ]
+        },
+        "cost/component": {
+          "calls": 39,
+          "changed_rows_hit": [
+            1808,
+            1809,
+            1810
+          ]
+        },
+        "cost/main": {
+          "calls": 594,
+          "changed_rows_hit": [
+            1808,
+            1809,
+            1810
+          ]
+        },
+        "basket/component": {
+          "calls": 11,
+          "changed_rows_hit": [
+            1808,
+            1809,
+            1810
+          ]
+        },
+        "routes/component": {
+          "calls": 6,
+          "changed_rows_hit": [
+            1808,
+            1809,
+            1810
+          ]
+        }
+      }
+    },
+    "Runtime.think": {
+      "added": false,
+      "definition": 1827,
+      "changed_rows": [
+        1830,
+        1831,
+        1832,
+        1834,
+        1835,
+        1836,
+        1838,
+        1839,
+        1841,
+        1842,
+        1844,
+        1845,
+        1847,
+        1848,
+        1849,
+        1853
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 12,
+          "changed_rows_hit": [
+            1830,
+            1831,
+            1832,
+            1834,
+            1838,
+            1839,
+            1841,
+            1842
+          ]
+        },
+        "orders/main": {
+          "calls": 459,
+          "changed_rows_hit": [
+            1830,
+            1831,
+            1832,
+            1834,
+            1835,
+            1836,
+            1838,
+            1839,
+            1841,
+            1842,
+            1844,
+            1847
+          ]
+        },
+        "interview/main": {
+          "calls": 122,
+          "changed_rows_hit": [
+            1830,
+            1831,
+            1832,
+            1834,
+            1835,
+            1836,
+            1838,
+            1839,
+            1841,
+            1842
+          ]
+        },
+        "cost/component": {
+          "calls": 315,
+          "changed_rows_hit": [
+            1830,
+            1831,
+            1832,
+            1834,
+            1835,
+            1836,
+            1838,
+            1839,
+            1841,
+            1842,
+            1844,
+            1845,
+            1847,
+            1848,
+            1849,
+            1853
+          ]
+        },
+        "cost/main": {
+          "calls": 160,
+          "changed_rows_hit": [
+            1830,
+            1831,
+            1832,
+            1834,
+            1835,
+            1836,
+            1838,
+            1839,
+            1841,
+            1842,
+            1844,
+            1847
+          ]
+        },
+        "routes/component": {
+          "calls": 1,
+          "changed_rows_hit": [
+            1830,
+            1831,
+            1832,
+            1834,
+            1838,
+            1839,
+            1841,
+            1842
+          ]
+        }
+      }
+    },
+    "_EnvLane.__init__": {
+      "added": false,
+      "definition": 1574,
+      "changed_rows": [
+        1588
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 36,
+          "changed_rows_hit": [
+            1588
+          ]
+        },
+        "orders/main": {
+          "calls": 60,
+          "changed_rows_hit": [
+            1588
+          ]
+        },
+        "interview/component": {
+          "calls": 34,
+          "changed_rows_hit": [
+            1588
+          ]
+        },
+        "interview/main": {
+          "calls": 13,
+          "changed_rows_hit": [
+            1588
+          ]
+        },
+        "cost/component": {
+          "calls": 120,
+          "changed_rows_hit": [
+            1588
+          ]
+        },
+        "cost/main": {
+          "calls": 20,
+          "changed_rows_hit": [
+            1588
+          ]
+        },
+        "basket/component": {
+          "calls": 28,
+          "changed_rows_hit": [
+            1588
+          ]
+        },
+        "routes/component": {
+          "calls": 9,
+          "changed_rows_hit": [
+            1588
+          ]
+        }
+      }
+    },
+    "_EnvLane.call": {
+      "added": false,
+      "definition": 1620,
+      "changed_rows": [
+        1660,
+        1667,
+        1686
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 40,
+          "changed_rows_hit": [
+            1660
+          ]
+        },
+        "orders/main": {
+          "calls": 150,
+          "changed_rows_hit": []
+        },
+        "interview/main": {
+          "calls": 58,
+          "changed_rows_hit": []
+        },
+        "cost/component": {
+          "calls": 25,
+          "changed_rows_hit": []
+        },
+        "cost/main": {
+          "calls": 48,
+          "changed_rows_hit": []
+        },
+        "basket/component": {
+          "calls": 13,
+          "changed_rows_hit": []
+        },
+        "routes/component": {
+          "calls": 16,
+          "changed_rows_hit": []
+        }
+      }
+    },
+    "_Limits.__init__": {
+      "added": false,
+      "definition": 1233,
+      "changed_rows": [],
+      "observations": {
+        "orders/component": {
+          "calls": 36,
+          "changed_rows_hit": []
+        },
+        "orders/main": {
+          "calls": 60,
+          "changed_rows_hit": []
+        },
+        "interview/component": {
+          "calls": 34,
+          "changed_rows_hit": []
+        },
+        "interview/main": {
+          "calls": 13,
+          "changed_rows_hit": []
+        },
+        "cost/component": {
+          "calls": 120,
+          "changed_rows_hit": []
+        },
+        "cost/main": {
+          "calls": 20,
+          "changed_rows_hit": []
+        },
+        "basket/component": {
+          "calls": 28,
+          "changed_rows_hit": []
+        },
+        "routes/component": {
+          "calls": 9,
+          "changed_rows_hit": []
+        }
+      }
+    },
+    "_Limits.set_times": {
+      "added": false,
+      "definition": 1323,
+      "changed_rows": [
+        1346,
+        1347
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 36,
+          "changed_rows_hit": [
+            1346,
+            1347
+          ]
+        },
+        "orders/main": {
+          "calls": 60,
+          "changed_rows_hit": [
+            1346,
+            1347
+          ]
+        },
+        "interview/component": {
+          "calls": 34,
+          "changed_rows_hit": [
+            1346,
+            1347
+          ]
+        },
+        "interview/main": {
+          "calls": 13,
+          "changed_rows_hit": [
+            1346,
+            1347
+          ]
+        },
+        "cost/component": {
+          "calls": 120,
+          "changed_rows_hit": [
+            1346,
+            1347
+          ]
+        },
+        "cost/main": {
+          "calls": 20,
+          "changed_rows_hit": [
+            1346,
+            1347
+          ]
+        },
+        "basket/component": {
+          "calls": 28,
+          "changed_rows_hit": [
+            1346,
+            1347
+          ]
+        },
+        "routes/component": {
+          "calls": 9,
+          "changed_rows_hit": [
+            1346,
+            1347
+          ]
+        }
+      }
+    },
+    "_ModelLane.carry": {
+      "added": false,
+      "definition": 1555,
+      "changed_rows": [
+        1559,
+        1560,
+        1561,
+        1562,
+        1563,
+        1565,
+        1567
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 12,
+          "changed_rows_hit": [
+            1559,
+            1560,
+            1562,
+            1563,
+            1565
+          ]
+        },
+        "orders/main": {
+          "calls": 459,
+          "changed_rows_hit": [
+            1559,
+            1560,
+            1562,
+            1563,
+            1565
+          ]
+        },
+        "interview/main": {
+          "calls": 122,
+          "changed_rows_hit": [
+            1559,
+            1560,
+            1562,
+            1563,
+            1565
+          ]
+        },
+        "cost/component": {
+          "calls": 74,
+          "changed_rows_hit": [
+            1559,
+            1560,
+            1561,
+            1562,
+            1563,
+            1565,
+            1567
+          ]
+        },
+        "cost/main": {
+          "calls": 152,
+          "changed_rows_hit": [
+            1559,
+            1560,
+            1562,
+            1563,
+            1565
+          ]
+        },
+        "routes/component": {
+          "calls": 1,
+          "changed_rows_hit": [
+            1559,
+            1560,
+            1562,
+            1563,
+            1565
+          ]
+        }
+      }
+    },
+    "_ModelLane.send": {
+      "added": false,
+      "definition": 1547,
+      "changed_rows": [
+        1549,
+        1550,
+        1552
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 12,
+          "changed_rows_hit": [
+            1549,
+            1550
+          ]
+        },
+        "orders/main": {
+          "calls": 459,
+          "changed_rows_hit": [
+            1549,
+            1550
+          ]
+        },
+        "interview/main": {
+          "calls": 122,
+          "changed_rows_hit": [
+            1549,
+            1550
+          ]
+        },
+        "cost/component": {
+          "calls": 74,
+          "changed_rows_hit": [
+            1549,
+            1550
+          ]
+        },
+        "cost/main": {
+          "calls": 152,
+          "changed_rows_hit": [
+            1549,
+            1550
+          ]
+        },
+        "routes/component": {
+          "calls": 1,
+          "changed_rows_hit": [
+            1549,
+            1550
+          ]
+        }
+      }
+    },
+    "_Ticket.__init__": {
+      "added": false,
+      "definition": 1532,
+      "changed_rows": [
+        1535,
+        1536,
+        1537
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 12,
+          "changed_rows_hit": [
+            1535,
+            1536,
+            1537
+          ]
+        },
+        "orders/main": {
+          "calls": 459,
+          "changed_rows_hit": [
+            1535,
+            1536,
+            1537
+          ]
+        },
+        "interview/main": {
+          "calls": 122,
+          "changed_rows_hit": [
+            1535,
+            1536,
+            1537
+          ]
+        },
+        "cost/component": {
+          "calls": 74,
+          "changed_rows_hit": [
+            1535,
+            1536,
+            1537
+          ]
+        },
+        "cost/main": {
+          "calls": 152,
+          "changed_rows_hit": [
+            1535,
+            1536,
+            1537
+          ]
+        },
+        "routes/component": {
+          "calls": 1,
+          "changed_rows_hit": [
+            1535,
+            1536,
+            1537
+          ]
+        }
+      }
+    },
+    "_cart_refused": {
+      "added": false,
+      "definition": 248,
+      "changed_rows": [
+        249,
+        250
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 2,
+          "changed_rows_hit": [
+            249
+          ]
+        },
+        "orders/main": {
+          "calls": 142,
+          "changed_rows_hit": [
+            249
+          ]
+        },
+        "interview/main": {
+          "calls": 34,
+          "changed_rows_hit": [
+            249
+          ]
+        },
+        "cost/main": {
+          "calls": 36,
+          "changed_rows_hit": [
+            249
+          ]
+        },
+        "basket/component": {
+          "calls": 84,
+          "changed_rows_hit": [
+            249,
+            250
+          ]
+        },
+        "routes/component": {
+          "calls": 17,
+          "changed_rows_hit": [
+            249,
+            250
+          ]
+        }
+      }
+    },
+    "_edit": {
+      "added": true,
+      "definition": 9858,
+      "changed_rows": [
+        9859,
+        9860,
+        9861
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 6,
+          "changed_rows_hit": [
+            9859,
+            9860,
+            9861
+          ]
+        },
+        "orders/main": {
+          "calls": 1240,
+          "changed_rows_hit": [
+            9859,
+            9860,
+            9861
+          ]
+        },
+        "interview/main": {
+          "calls": 155,
+          "changed_rows_hit": [
+            9859,
+            9860,
+            9861
+          ]
+        },
+        "cost/component": {
+          "calls": 26,
+          "changed_rows_hit": [
+            9859,
+            9860,
+            9861
+          ]
+        },
+        "cost/main": {
+          "calls": 372,
+          "changed_rows_hit": [
+            9859,
+            9860,
+            9861
+          ]
+        },
+        "basket/component": {
+          "calls": 78,
+          "changed_rows_hit": [
+            9859,
+            9860,
+            9861
+          ]
+        },
+        "routes/component": {
+          "calls": 20,
+          "changed_rows_hit": [
+            9859,
+            9860,
+            9861
+          ]
+        }
+      }
+    },
+    "_micros": {
+      "added": true,
+      "definition": 1525,
+      "changed_rows": [
+        1526,
+        1527,
+        1528
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 36,
+          "changed_rows_hit": [
+            1526,
+            1527,
+            1528
+          ]
+        },
+        "orders/main": {
+          "calls": 1365,
+          "changed_rows_hit": [
+            1526,
+            1527,
+            1528
+          ]
+        },
+        "interview/main": {
+          "calls": 366,
+          "changed_rows_hit": [
+            1526,
+            1527,
+            1528
+          ]
+        },
+        "cost/component": {
+          "calls": 98255,
+          "changed_rows_hit": [
+            1526,
+            1527,
+            1528
+          ]
+        },
+        "cost/main": {
+          "calls": 362,
+          "changed_rows_hit": [
+            1526,
+            1527,
+            1528
+          ]
+        },
+        "routes/component": {
+          "calls": 3,
+          "changed_rows_hit": [
+            1526,
+            1527,
+            1528
+          ]
+        }
+      }
+    },
+    "_units": {
+      "added": true,
+      "definition": 9863,
+      "changed_rows": [
+        9864,
+        9865,
+        9866
+      ],
+      "observations": {
+        "orders/component": {
+          "calls": 8,
+          "changed_rows_hit": [
+            9864,
+            9866
+          ]
+        },
+        "orders/main": {
+          "calls": 1252,
+          "changed_rows_hit": [
+            9864,
+            9866
+          ]
+        },
+        "interview/main": {
+          "calls": 159,
+          "changed_rows_hit": [
+            9864,
+            9866
+          ]
+        },
+        "cost/component": {
+          "calls": 26,
+          "changed_rows_hit": [
+            9864,
+            9866
+          ]
+        },
+        "cost/main": {
+          "calls": 372,
+          "changed_rows_hit": [
+            9864,
+            9866
+          ]
+        },
+        "basket/component": {
+          "calls": 176,
+          "changed_rows_hit": [
+            9864,
+            9865,
+            9866
+          ]
+        },
+        "routes/component": {
+          "calls": 32,
+          "changed_rows_hit": [
+            9864,
+            9866
+          ]
+        }
+      }
+    }
+  }
+}

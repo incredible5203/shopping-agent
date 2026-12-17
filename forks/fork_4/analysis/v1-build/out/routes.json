@@ -1,0 +1,124 @@
+{
+  "sha256": "1667a461cc897cc57cf0a4e6cfd0ada4babad95a765090eee09068a4d3105a75",
+  "passed": 10,
+  "routes": {
+    "early": [
+      {
+        "name": "set_quantity",
+        "args": {
+          "sku": "M-2439",
+          "qty": 1
+        }
+      }
+    ],
+    "review": [
+      {
+        "name": "set_quantity",
+        "args": {
+          "sku": "M-2439",
+          "qty": 1
+        }
+      },
+      {
+        "name": "checkout",
+        "args": {}
+      }
+    ],
+    "sold_accepted": [
+      {
+        "name": "set_quantity",
+        "args": {
+          "sku": "M-24397",
+          "qty": 1
+        }
+      },
+      {
+        "name": "set_quantity",
+        "args": {
+          "sku": "M-2439",
+          "qty": 0
+        }
+      },
+      {
+        "name": "checkout",
+        "args": {}
+      }
+    ],
+    "sold_rejected": [
+      {
+        "name": "set_quantity",
+        "args": {
+          "sku": "M-24397",
+          "qty": 1
+        }
+      }
+    ],
+    "cheaper_accepted": [
+      {
+        "name": "set_quantity",
+        "args": {
+          "sku": "M-24397",
+          "qty": 1
+        }
+      },
+      {
+        "name": "set_quantity",
+        "args": {
+          "sku": "M-2439",
+          "qty": 0
+        }
+      },
+      {
+        "name": "checkout",
+        "args": {}
+      }
+    ],
+    "cheaper_rejected": [
+      {
+        "name": "set_quantity",
+        "args": {
+          "sku": "M-24397",
+          "qty": 1
+        }
+      }
+    ],
+    "late_accepted": [
+      {
+        "name": "set_quantity",
+        "args": {
+          "sku": "M-24397",
+          "qty": 1
+        }
+      },
+      {
+        "name": "set_quantity",
+        "args": {
+          "sku": "M-2439",
+          "qty": 0
+        }
+      },
+      {
+        "name": "checkout",
+        "args": {}
+      }
+    ],
+    "late_rejected": [
+      {
+        "name": "set_quantity",
+        "args": {
+          "sku": "M-24397",
+          "qty": 1
+        }
+      }
+    ],
+    "notice_after_consent": [
+      {
+        "name": "ask",
+        "args": {
+          "message": "May I place this order?"
+        }
+      }
+    ],
+    "budget_boundary": true
+  }
+}

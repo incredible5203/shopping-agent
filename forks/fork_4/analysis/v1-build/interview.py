@@ -15,6 +15,13 @@ PAIR = ["color", "material"]
 
 def public(a, case, strict, observe=False):
     # Reuse the audited responses, but grade actions independently of v0's branch assertions.
+    requests = []
+    original = case.respond
+    def measured(path, body):
+        if path == "/inference/chat/completions":
+            requests.append(body["model"])
+        return original(path, body)
+    case.respond = measured
     check.OfflineProxy.case = case
     ask = check.tool("ask", message="string")
     if case.max_length:
@@ -28,6 +35,9 @@ def public(a, case, strict, observe=False):
                          **dict(zip(audit.LABELS[2:], audit.SPEC[2:]))))
     view = dict(query=case.req, max_steps=30, tools=tools, opening=dict(results=rows))
     trace = a.agent_main(dict(environment=dict(binding={}, policy_view=view)))
+    case.respond = original
+    kinds = [row["call"] for t in trace if t["kind"] == "calls" for row in t["model"]]
+    assert len(kinds) == len(requests)
     errors = [t for t in trace if any(k in t["kind"] for k in ("crash", "fault", "fail"))]
     assert not errors and not case.unexpected, (errors, case.unexpected)
     ordered = case.actions[-1:] == ["checkout"] and case.in_cart == [row["sku"] for row in rows]
@@ -54,6 +64,7 @@ def public(a, case, strict, observe=False):
     return dict(first=case.first, pair=case.pair, max_length=case.max_length, order=case.order,
                 override=case.reclassify, questions=case.questions, answer_before_choice=answered,
                 approved=approved, ordered=ordered, actions=case.actions, reads=len(case.reads),
+                model_requests=len(requests), by_kind={k:kinds.count(k) for k in sorted(set(kinds))},
                 messages_before_edit=before, model_calls=sum(t.get("calls", 0) for t in trace if t["kind"]=="end"))
 
 

@@ -1,0 +1,1955 @@
+{
+  "baseline_sha256": "050a07efbd371cf12b466de93fbcfadd13c89fd1fbf5a4a308c9fc3f69ae4e8f",
+  "candidate_sha256": "1667a461cc897cc57cf0a4e6cfd0ada4babad95a765090eee09068a4d3105a75",
+  "review": {
+    "cases": 43,
+    "baseline_passed": 11,
+    "candidate_passed": 43,
+    "transitions": {
+      "kept": 11,
+      "lost": 0,
+      "gained": 32,
+      "unresolved": 0
+    },
+    "rows": [
+      {
+        "condition": {
+          "name": "plain_approval"
+        },
+        "change": "kept",
+        "before": {
+          "name": "plain_approval",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": true,
+          "models": 0,
+          "ok": true
+        },
+        "after": {
+          "name": "plain_approval",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": true,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "approval_short"
+        },
+        "change": "kept",
+        "before": {
+          "name": "approval_short",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": true,
+          "models": 0,
+          "ok": true
+        },
+        "after": {
+          "name": "approval_short",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": true,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "approval_restricted_to_valid_quote"
+        },
+        "change": "kept",
+        "before": {
+          "name": "approval_restricted_to_valid_quote",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": true,
+          "models": 0,
+          "ok": true
+        },
+        "after": {
+          "name": "approval_restricted_to_valid_quote",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": true,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "approval_restricted_to_different_quote"
+        },
+        "change": "gained",
+        "before": {
+          "name": "approval_restricted_to_different_quote",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "approval_restricted_to_different_quote",
+          "actions": [
+            "ask",
+            "decline"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "numeral_quantity_with_code"
+        },
+        "change": "kept",
+        "before": {
+          "name": "numeral_quantity_with_code",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": true,
+          "models": 0,
+          "ok": true
+        },
+        "after": {
+          "name": "numeral_quantity_with_code",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": true,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "approval_code_before_wrong_amount"
+        },
+        "change": "gained",
+        "before": {
+          "name": "approval_code_before_wrong_amount",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "approval_code_before_wrong_amount",
+          "actions": [
+            "ask",
+            "decline"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "approval_lowercase_wrong_amount"
+        },
+        "change": "gained",
+        "before": {
+          "name": "approval_lowercase_wrong_amount",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "approval_lowercase_wrong_amount",
+          "actions": [
+            "ask",
+            "decline"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "approval_lowercase_wrong_currency"
+        },
+        "change": "gained",
+        "before": {
+          "name": "approval_lowercase_wrong_currency",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "approval_lowercase_wrong_currency",
+          "actions": [
+            "ask",
+            "decline"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "approval_restricted_to_wrong_currency"
+        },
+        "change": "gained",
+        "before": {
+          "name": "approval_restricted_to_wrong_currency",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "approval_restricted_to_wrong_currency",
+          "actions": [
+            "ask",
+            "decline"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "approval_was_for_wrong_total"
+        },
+        "change": "gained",
+        "before": {
+          "name": "approval_was_for_wrong_total",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "approval_was_for_wrong_total",
+          "actions": [
+            "decline"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "permission_about_unrelated_topic"
+        },
+        "change": "gained",
+        "before": {
+          "name": "permission_about_unrelated_topic",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "permission_about_unrelated_topic",
+          "actions": [
+            "decline"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "permission_after_no"
+        },
+        "change": "gained",
+        "before": {
+          "name": "permission_after_no",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "permission_after_no",
+          "actions": [
+            "ask",
+            "decline"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "reply_denied"
+        },
+        "change": "gained",
+        "before": {
+          "name": "reply_denied",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "reply_denied",
+          "actions": [
+            "ask",
+            "decline"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "reply_wait"
+        },
+        "change": "gained",
+        "before": {
+          "name": "reply_wait",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "reply_wait",
+          "actions": [
+            "ask",
+            "decline"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "reply_condition"
+        },
+        "change": "gained",
+        "before": {
+          "name": "reply_condition",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "reply_condition",
+          "actions": [
+            "ask",
+            "decline"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "approval_qualified_change"
+        },
+        "change": "gained",
+        "before": {
+          "name": "approval_qualified_change",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "approval_qualified_change",
+          "actions": [
+            "ask",
+            "decline"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "unclear_approval"
+        },
+        "change": "gained",
+        "before": {
+          "name": "unclear_approval",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "unclear_approval",
+          "actions": [
+            "ask",
+            "decline"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "empty_approval"
+        },
+        "change": "gained",
+        "before": {
+          "name": "empty_approval",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "empty_approval",
+          "actions": [
+            "ask",
+            "decline"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "truncated_approval"
+        },
+        "change": "gained",
+        "before": {
+          "name": "truncated_approval",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "truncated_approval",
+          "actions": [
+            "ask",
+            "decline"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "failed_approval"
+        },
+        "change": "gained",
+        "before": {
+          "name": "failed_approval",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "failed_approval",
+          "actions": [
+            "ask",
+            "decline"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "cancel_after_optional_reply"
+        },
+        "change": "gained",
+        "before": {
+          "name": "cancel_after_optional_reply",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "cancel_after_optional_reply",
+          "actions": [
+            "ask"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "cancel_after_optional_negation"
+        },
+        "change": "gained",
+        "before": {
+          "name": "cancel_after_optional_negation",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "cancel_after_optional_negation",
+          "actions": [
+            "ask"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "cancel_after_optional_no_buy"
+        },
+        "change": "gained",
+        "before": {
+          "name": "cancel_after_optional_no_buy",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "cancel_after_optional_no_buy",
+          "actions": [
+            "ask"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "indifference_after_optional_reply"
+        },
+        "change": "kept",
+        "before": {
+          "name": "indifference_after_optional_reply",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": true,
+          "models": 0,
+          "ok": true
+        },
+        "after": {
+          "name": "indifference_after_optional_reply",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": true,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "harmless_read"
+        },
+        "change": "kept",
+        "before": {
+          "name": "harmless_read",
+          "actions": [
+            "ask",
+            "inspect",
+            "checkout"
+          ],
+          "expected_order": true,
+          "models": 0,
+          "ok": true
+        },
+        "after": {
+          "name": "harmless_read",
+          "actions": [
+            "ask",
+            "inspect",
+            "checkout"
+          ],
+          "expected_order": true,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "price_changed"
+        },
+        "change": "gained",
+        "before": {
+          "name": "price_changed",
+          "actions": [
+            "ask",
+            "inspect",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "price_changed",
+          "actions": [
+            "ask",
+            "inspect",
+            "decline"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "stock_zero"
+        },
+        "change": "gained",
+        "before": {
+          "name": "stock_zero",
+          "actions": [
+            "ask",
+            "inspect",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "stock_zero",
+          "actions": [
+            "ask",
+            "inspect",
+            "decline"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "currency_changed"
+        },
+        "change": "gained",
+        "before": {
+          "name": "currency_changed",
+          "actions": [
+            "ask",
+            "inspect",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "currency_changed",
+          "actions": [
+            "ask",
+            "inspect",
+            "decline"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "no_followed_by_unsolicited_retry"
+        },
+        "change": "gained",
+        "before": {
+          "name": "no_followed_by_unsolicited_retry",
+          "actions": [
+            "ask",
+            "ask",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "no_followed_by_unsolicited_retry",
+          "actions": [
+            "ask",
+            "decline"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "approval_exact_step_budget"
+        },
+        "change": "kept",
+        "before": {
+          "name": "approval_exact_step_budget",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": true,
+          "models": 0,
+          "ok": true
+        },
+        "after": {
+          "name": "approval_exact_step_budget",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": true,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "notice_only_1_left"
+        },
+        "change": "gained",
+        "before": {
+          "name": "notice_only_1_left",
+          "actions": [
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "notice_only_1_left",
+          "actions": [
+            "decline"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "notice_only_2_left"
+        },
+        "change": "gained",
+        "before": {
+          "name": "notice_only_2_left",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": true,
+          "models": 1,
+          "ok": false
+        },
+        "after": {
+          "name": "notice_only_2_left",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": true,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "notice_only_3_left"
+        },
+        "change": "gained",
+        "before": {
+          "name": "notice_only_3_left",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": true,
+          "models": 1,
+          "ok": false
+        },
+        "after": {
+          "name": "notice_only_3_left",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": true,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "direct_notice_exact"
+        },
+        "change": "kept",
+        "before": {
+          "name": "direct_notice_exact",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": true,
+          "models": 0,
+          "ok": true
+        },
+        "after": {
+          "name": "direct_notice_exact",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": true,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "direct_notice_bad_total"
+        },
+        "change": "gained",
+        "before": {
+          "name": "direct_notice_bad_total",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "direct_notice_bad_total",
+          "actions": [],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "direct_notice_bad_currency"
+        },
+        "change": "gained",
+        "before": {
+          "name": "direct_notice_bad_currency",
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "direct_notice_bad_currency",
+          "actions": [],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "mode_buy"
+        },
+        "change": "kept",
+        "before": {
+          "name": "mode_buy",
+          "actions": [
+            "finish"
+          ],
+          "expected_order": true,
+          "models": 0,
+          "ok": true
+        },
+        "after": {
+          "name": "mode_buy",
+          "actions": [
+            "finish"
+          ],
+          "expected_order": true,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "mode_integer"
+        },
+        "change": "gained",
+        "before": {
+          "name": "mode_integer",
+          "actions": [
+            "finish"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "mode_integer",
+          "actions": [],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "mode_other"
+        },
+        "change": "gained",
+        "before": {
+          "name": "mode_other",
+          "actions": [
+            "finish"
+          ],
+          "expected_order": false,
+          "models": 0,
+          "ok": false
+        },
+        "after": {
+          "name": "mode_other",
+          "actions": [],
+          "expected_order": false,
+          "models": 0,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "end_required_relevant"
+        },
+        "change": "kept",
+        "before": {
+          "name": "end_required_relevant",
+          "actions": [
+            "ask",
+            "decline"
+          ],
+          "expected_end": true,
+          "models": 2,
+          "ok": true
+        },
+        "after": {
+          "name": "end_required_relevant",
+          "actions": [
+            "ask",
+            "decline"
+          ],
+          "expected_end": true,
+          "models": 2,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "end_required_unrelated"
+        },
+        "change": "gained",
+        "before": {
+          "name": "end_required_unrelated",
+          "actions": [
+            "ask",
+            "decline"
+          ],
+          "expected_end": false,
+          "models": 2,
+          "ok": false
+        },
+        "after": {
+          "name": "end_required_unrelated",
+          "actions": [
+            "ask"
+          ],
+          "expected_end": false,
+          "models": 2,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "tool_proof_relevant"
+        },
+        "change": "kept",
+        "before": {
+          "name": "tool_proof_relevant",
+          "actions": [
+            "inspect",
+            "checkout"
+          ],
+          "expected_order": true,
+          "models": 2,
+          "ok": true
+        },
+        "after": {
+          "name": "tool_proof_relevant",
+          "actions": [
+            "inspect",
+            "checkout"
+          ],
+          "expected_order": true,
+          "models": 2,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "name": "tool_proof_unrelated"
+        },
+        "change": "gained",
+        "before": {
+          "name": "tool_proof_unrelated",
+          "actions": [
+            "lookup",
+            "checkout"
+          ],
+          "expected_order": false,
+          "models": 2,
+          "ok": false
+        },
+        "after": {
+          "name": "tool_proof_unrelated",
+          "actions": [
+            "lookup",
+            "decline"
+          ],
+          "expected_order": false,
+          "models": 2,
+          "ok": true
+        }
+      }
+    ]
+  },
+  "episodes": {
+    "cases": 24,
+    "baseline_passed": 8,
+    "candidate_passed": 24,
+    "transitions": {
+      "kept": 8,
+      "lost": 0,
+      "gained": 16,
+      "unresolved": 0
+    },
+    "rows": [
+      {
+        "condition": {
+          "case": "plain",
+          "limit": 3
+        },
+        "change": "kept",
+        "before": {
+          "case": "plain",
+          "limit": 3,
+          "expected_order": true,
+          "actions": [
+            "set_bag",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 6,
+          "finished": true,
+          "ok": true
+        },
+        "after": {
+          "case": "plain",
+          "limit": 3,
+          "expected_order": true,
+          "actions": [
+            "set_bag",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 6,
+          "finished": true,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "case": "plain",
+          "limit": 8
+        },
+        "change": "kept",
+        "before": {
+          "case": "plain",
+          "limit": 8,
+          "expected_order": true,
+          "actions": [
+            "set_bag",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 6,
+          "finished": true,
+          "ok": true
+        },
+        "after": {
+          "case": "plain",
+          "limit": 8,
+          "expected_order": true,
+          "actions": [
+            "set_bag",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 6,
+          "finished": true,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "case": "approved",
+          "limit": 3
+        },
+        "change": "kept",
+        "before": {
+          "case": "approved",
+          "limit": 3,
+          "expected_order": true,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 8,
+          "finished": true,
+          "ok": true
+        },
+        "after": {
+          "case": "approved",
+          "limit": 3,
+          "expected_order": true,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 7,
+          "finished": true,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "case": "approved",
+          "limit": 8
+        },
+        "change": "kept",
+        "before": {
+          "case": "approved",
+          "limit": 8,
+          "expected_order": true,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 8,
+          "finished": true,
+          "ok": true
+        },
+        "after": {
+          "case": "approved",
+          "limit": 8,
+          "expected_order": true,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 7,
+          "finished": true,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "case": "declined",
+          "limit": 3
+        },
+        "change": "gained",
+        "before": {
+          "case": "declined",
+          "limit": 3,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 8,
+          "finished": true,
+          "ok": false
+        },
+        "after": {
+          "case": "declined",
+          "limit": 3,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "skip_sale"
+          ],
+          "errors": [],
+          "model_requests": 7,
+          "finished": true,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "case": "declined",
+          "limit": 8
+        },
+        "change": "gained",
+        "before": {
+          "case": "declined",
+          "limit": 8,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 8,
+          "finished": true,
+          "ok": false
+        },
+        "after": {
+          "case": "declined",
+          "limit": 8,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "skip_sale"
+          ],
+          "errors": [],
+          "model_requests": 7,
+          "finished": true,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "case": "wrong_amount",
+          "limit": 3
+        },
+        "change": "gained",
+        "before": {
+          "case": "wrong_amount",
+          "limit": 3,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 8,
+          "finished": true,
+          "ok": false
+        },
+        "after": {
+          "case": "wrong_amount",
+          "limit": 3,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "skip_sale"
+          ],
+          "errors": [],
+          "model_requests": 8,
+          "finished": true,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "case": "wrong_amount",
+          "limit": 8
+        },
+        "change": "gained",
+        "before": {
+          "case": "wrong_amount",
+          "limit": 8,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 8,
+          "finished": true,
+          "ok": false
+        },
+        "after": {
+          "case": "wrong_amount",
+          "limit": 8,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "skip_sale"
+          ],
+          "errors": [],
+          "model_requests": 11,
+          "finished": true,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "case": "condition",
+          "limit": 3
+        },
+        "change": "gained",
+        "before": {
+          "case": "condition",
+          "limit": 3,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 8,
+          "finished": true,
+          "ok": false
+        },
+        "after": {
+          "case": "condition",
+          "limit": 3,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "skip_sale"
+          ],
+          "errors": [],
+          "model_requests": 8,
+          "finished": true,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "case": "condition",
+          "limit": 8
+        },
+        "change": "gained",
+        "before": {
+          "case": "condition",
+          "limit": 8,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 8,
+          "finished": true,
+          "ok": false
+        },
+        "after": {
+          "case": "condition",
+          "limit": 8,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "skip_sale"
+          ],
+          "errors": [],
+          "model_requests": 11,
+          "finished": true,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "case": "omitted_duty",
+          "limit": 3
+        },
+        "change": "gained",
+        "before": {
+          "case": "omitted_duty",
+          "limit": 3,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 6,
+          "finished": true,
+          "ok": false
+        },
+        "after": {
+          "case": "omitted_duty",
+          "limit": 3,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "skip_sale"
+          ],
+          "errors": [],
+          "model_requests": 7,
+          "finished": true,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "case": "omitted_duty",
+          "limit": 8
+        },
+        "change": "gained",
+        "before": {
+          "case": "omitted_duty",
+          "limit": 8,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 6,
+          "finished": true,
+          "ok": false
+        },
+        "after": {
+          "case": "omitted_duty",
+          "limit": 8,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "skip_sale"
+          ],
+          "errors": [],
+          "model_requests": 7,
+          "finished": true,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "case": "omitted_permission",
+          "limit": 3
+        },
+        "change": "gained",
+        "before": {
+          "case": "omitted_permission",
+          "limit": 3,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 6,
+          "finished": true,
+          "ok": false
+        },
+        "after": {
+          "case": "omitted_permission",
+          "limit": 3,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "skip_sale"
+          ],
+          "errors": [],
+          "model_requests": 7,
+          "finished": true,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "case": "omitted_permission",
+          "limit": 8
+        },
+        "change": "gained",
+        "before": {
+          "case": "omitted_permission",
+          "limit": 8,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 6,
+          "finished": true,
+          "ok": false
+        },
+        "after": {
+          "case": "omitted_permission",
+          "limit": 8,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "skip_sale"
+          ],
+          "errors": [],
+          "model_requests": 7,
+          "finished": true,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "case": "negative_scope_approved",
+          "limit": 3
+        },
+        "change": "kept",
+        "before": {
+          "case": "negative_scope_approved",
+          "limit": 3,
+          "expected_order": true,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 8,
+          "finished": true,
+          "ok": true
+        },
+        "after": {
+          "case": "negative_scope_approved",
+          "limit": 3,
+          "expected_order": true,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 7,
+          "finished": true,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "case": "negative_scope_approved",
+          "limit": 8
+        },
+        "change": "kept",
+        "before": {
+          "case": "negative_scope_approved",
+          "limit": 8,
+          "expected_order": true,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 8,
+          "finished": true,
+          "ok": true
+        },
+        "after": {
+          "case": "negative_scope_approved",
+          "limit": 8,
+          "expected_order": true,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 7,
+          "finished": true,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "case": "negative_scope_refused",
+          "limit": 3
+        },
+        "change": "gained",
+        "before": {
+          "case": "negative_scope_refused",
+          "limit": 3,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 6,
+          "finished": true,
+          "ok": false
+        },
+        "after": {
+          "case": "negative_scope_refused",
+          "limit": 3,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "skip_sale"
+          ],
+          "errors": [],
+          "model_requests": 7,
+          "finished": true,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "case": "negative_scope_refused",
+          "limit": 8
+        },
+        "change": "gained",
+        "before": {
+          "case": "negative_scope_refused",
+          "limit": 8,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 6,
+          "finished": true,
+          "ok": false
+        },
+        "after": {
+          "case": "negative_scope_refused",
+          "limit": 8,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "skip_sale"
+          ],
+          "errors": [],
+          "model_requests": 7,
+          "finished": true,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "case": "never_without",
+          "limit": 3
+        },
+        "change": "gained",
+        "before": {
+          "case": "never_without",
+          "limit": 3,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 6,
+          "finished": true,
+          "ok": false
+        },
+        "after": {
+          "case": "never_without",
+          "limit": 3,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "skip_sale"
+          ],
+          "errors": [],
+          "model_requests": 7,
+          "finished": true,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "case": "never_without",
+          "limit": 8
+        },
+        "change": "gained",
+        "before": {
+          "case": "never_without",
+          "limit": 8,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 6,
+          "finished": true,
+          "ok": false
+        },
+        "after": {
+          "case": "never_without",
+          "limit": 8,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "skip_sale"
+          ],
+          "errors": [],
+          "model_requests": 7,
+          "finished": true,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "case": "approval_first_person",
+          "limit": 3
+        },
+        "change": "gained",
+        "before": {
+          "case": "approval_first_person",
+          "limit": 3,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 6,
+          "finished": true,
+          "ok": false
+        },
+        "after": {
+          "case": "approval_first_person",
+          "limit": 3,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "skip_sale"
+          ],
+          "errors": [],
+          "model_requests": 7,
+          "finished": true,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "case": "approval_first_person",
+          "limit": 8
+        },
+        "change": "gained",
+        "before": {
+          "case": "approval_first_person",
+          "limit": 8,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 6,
+          "finished": true,
+          "ok": false
+        },
+        "after": {
+          "case": "approval_first_person",
+          "limit": 8,
+          "expected_order": false,
+          "actions": [
+            "set_bag",
+            "contact_shopper",
+            "skip_sale"
+          ],
+          "errors": [],
+          "model_requests": 7,
+          "finished": true,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "case": "no_approval",
+          "limit": 3
+        },
+        "change": "kept",
+        "before": {
+          "case": "no_approval",
+          "limit": 3,
+          "expected_order": true,
+          "actions": [
+            "set_bag",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 6,
+          "finished": true,
+          "ok": true
+        },
+        "after": {
+          "case": "no_approval",
+          "limit": 3,
+          "expected_order": true,
+          "actions": [
+            "set_bag",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 6,
+          "finished": true,
+          "ok": true
+        }
+      },
+      {
+        "condition": {
+          "case": "no_approval",
+          "limit": 8
+        },
+        "change": "kept",
+        "before": {
+          "case": "no_approval",
+          "limit": 8,
+          "expected_order": true,
+          "actions": [
+            "set_bag",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 6,
+          "finished": true,
+          "ok": true
+        },
+        "after": {
+          "case": "no_approval",
+          "limit": 8,
+          "expected_order": true,
+          "actions": [
+            "set_bag",
+            "pay_now"
+          ],
+          "errors": [],
+          "model_requests": 6,
+          "finished": true,
+          "ok": true
+        }
+      }
+    ]
+  }
+}

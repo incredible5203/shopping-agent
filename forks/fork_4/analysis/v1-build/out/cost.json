@@ -1,0 +1,1007 @@
+{
+  "sha256": "1667a461cc897cc57cf0a4e6cfd0ada4babad95a765090eee09068a4d3105a75",
+  "offline": true,
+  "cases": {
+    "boundaries": {
+      "limit_us": 48855,
+      "rounding_checks": 97712,
+      "rejected_boundaries": 6,
+      "kinds": 30,
+      "indexed_model_only": true
+    },
+    "billing": {
+      "unpriced_us": {
+        "tokens_only": 3148,
+        "missing": 3148,
+        "negative": 3148,
+        "null": 3148,
+        "boolean": 3148,
+        "string": 3148,
+        "nan": 3148,
+        "inf": 3148
+      },
+      "malformed_charge_us": 113,
+      "overrun_stop": true,
+      "replay_free": true
+    },
+    "retries": [
+      {
+        "code": 403,
+        "message": "Key limit exceeded",
+        "requests": [
+          6000
+        ],
+        "terminal": true
+      },
+      {
+        "code": 402,
+        "message": "Insufficient credits",
+        "requests": [
+          6000
+        ],
+        "terminal": true
+      },
+      {
+        "code": 402,
+        "message": "Requires more credits",
+        "requests": [
+          6000
+        ],
+        "terminal": true
+      },
+      {
+        "code": 403,
+        "message": "invalid model",
+        "requests": [
+          6000
+        ],
+        "terminal": false
+      },
+      {
+        "code": 402,
+        "message": "in-flight reservation",
+        "requests": [
+          6000,
+          6000,
+          6000,
+          6000
+        ],
+        "terminal": false
+      },
+      {
+        "code": 429,
+        "message": "busy",
+        "requests": [
+          6000,
+          6000,
+          6000,
+          6000
+        ],
+        "terminal": false
+      },
+      {
+        "code": 500,
+        "message": "service",
+        "requests": [
+          6000,
+          6000,
+          6000,
+          6000
+        ],
+        "terminal": false
+      },
+      {
+        "code": 408,
+        "message": "slow",
+        "requests": [
+          6000,
+          6000
+        ],
+        "terminal": false
+      },
+      {
+        "code": 402,
+        "message": "requires more credits but can only afford 900 tokens",
+        "requests": [
+          6000,
+          900
+        ],
+        "terminal": false
+      },
+      {
+        "code": 402,
+        "message": "can only afford 0 tokens",
+        "requests": [
+          6000
+        ],
+        "terminal": false
+      }
+    ],
+    "startup": {
+      "startup_hold_us": 557,
+      "overlapped": true,
+      "idempotent": true,
+      "early_exit": true,
+      "blocked_before_owner_drain": true
+    },
+    "waits": {
+      "unsent_released": 6,
+      "ambiguous_charged": true,
+      "gap_checked_before_retry": true,
+      "transport_s_with_24_left": 12.0
+    },
+    "reserves": {
+      "gate_at_two_calls": true,
+      "gate_at_5300": true,
+      "free_when_absent": true,
+      "reduced_heavy": true,
+      "affordable_fallback": true
+    },
+    "balances": {
+      "cap_us": 48855,
+      "cases": 60,
+      "summary": {
+        "loop": {
+          "cases": 20,
+          "admitted": 1,
+          "at_or_above": 17,
+          "calls_at_or_above": 0
+        },
+        "recovery_loop": {
+          "cases": 20,
+          "admitted": 1,
+          "at_or_above": 17,
+          "calls_at_or_above": 0
+        },
+        "approval": {
+          "cases": 20,
+          "admitted": 1,
+          "at_or_above": 17,
+          "calls_at_or_above": 0
+        }
+      },
+      "rows": [
+        {
+          "route": "loop",
+          "start_us": 0,
+          "left_us": 48855,
+          "pre_call_us": [
+            0
+          ],
+          "final_us": 500,
+          "actions": []
+        },
+        {
+          "route": "loop",
+          "start_us": 48400,
+          "left_us": 455,
+          "pre_call_us": [],
+          "final_us": 48400,
+          "actions": []
+        },
+        {
+          "route": "loop",
+          "start_us": 48401,
+          "left_us": 454,
+          "pre_call_us": [],
+          "final_us": 48401,
+          "actions": []
+        },
+        {
+          "route": "loop",
+          "start_us": 48855,
+          "left_us": 0,
+          "pre_call_us": [],
+          "final_us": 48855,
+          "actions": []
+        },
+        {
+          "route": "loop",
+          "start_us": 48856,
+          "left_us": -1,
+          "pre_call_us": [],
+          "final_us": 48856,
+          "actions": []
+        },
+        {
+          "route": "loop",
+          "start_us": 48899,
+          "left_us": -44,
+          "pre_call_us": [],
+          "final_us": 48899,
+          "actions": []
+        },
+        {
+          "route": "loop",
+          "start_us": 48900,
+          "left_us": -45,
+          "pre_call_us": [],
+          "final_us": 48900,
+          "actions": []
+        },
+        {
+          "route": "loop",
+          "start_us": 48901,
+          "left_us": -46,
+          "pre_call_us": [],
+          "final_us": 48901,
+          "actions": []
+        },
+        {
+          "route": "loop",
+          "start_us": 51999,
+          "left_us": -3144,
+          "pre_call_us": [],
+          "final_us": 51999,
+          "actions": []
+        },
+        {
+          "route": "loop",
+          "start_us": 52000,
+          "left_us": -3145,
+          "pre_call_us": [],
+          "final_us": 52000,
+          "actions": []
+        },
+        {
+          "route": "loop",
+          "start_us": 52001,
+          "left_us": -3146,
+          "pre_call_us": [],
+          "final_us": 52001,
+          "actions": []
+        },
+        {
+          "route": "loop",
+          "start_us": 54999,
+          "left_us": -6144,
+          "pre_call_us": [],
+          "final_us": 54999,
+          "actions": []
+        },
+        {
+          "route": "loop",
+          "start_us": 55000,
+          "left_us": -6145,
+          "pre_call_us": [],
+          "final_us": 55000,
+          "actions": []
+        },
+        {
+          "route": "loop",
+          "start_us": 55001,
+          "left_us": -6146,
+          "pre_call_us": [],
+          "final_us": 55001,
+          "actions": []
+        },
+        {
+          "route": "loop",
+          "start_us": 71999,
+          "left_us": -23144,
+          "pre_call_us": [],
+          "final_us": 71999,
+          "actions": []
+        },
+        {
+          "route": "loop",
+          "start_us": 72000,
+          "left_us": -23145,
+          "pre_call_us": [],
+          "final_us": 72000,
+          "actions": []
+        },
+        {
+          "route": "loop",
+          "start_us": 72001,
+          "left_us": -23146,
+          "pre_call_us": [],
+          "final_us": 72001,
+          "actions": []
+        },
+        {
+          "route": "loop",
+          "start_us": 81999,
+          "left_us": -33144,
+          "pre_call_us": [],
+          "final_us": 81999,
+          "actions": []
+        },
+        {
+          "route": "loop",
+          "start_us": 82000,
+          "left_us": -33145,
+          "pre_call_us": [],
+          "final_us": 82000,
+          "actions": []
+        },
+        {
+          "route": "loop",
+          "start_us": 82001,
+          "left_us": -33146,
+          "pre_call_us": [],
+          "final_us": 82001,
+          "actions": []
+        },
+        {
+          "route": "recovery_loop",
+          "start_us": 0,
+          "left_us": 48855,
+          "pre_call_us": [
+            0
+          ],
+          "final_us": 500,
+          "actions": []
+        },
+        {
+          "route": "recovery_loop",
+          "start_us": 48400,
+          "left_us": 455,
+          "pre_call_us": [],
+          "final_us": 48400,
+          "actions": []
+        },
+        {
+          "route": "recovery_loop",
+          "start_us": 48401,
+          "left_us": 454,
+          "pre_call_us": [],
+          "final_us": 48401,
+          "actions": []
+        },
+        {
+          "route": "recovery_loop",
+          "start_us": 48855,
+          "left_us": 0,
+          "pre_call_us": [],
+          "final_us": 48855,
+          "actions": []
+        },
+        {
+          "route": "recovery_loop",
+          "start_us": 48856,
+          "left_us": -1,
+          "pre_call_us": [],
+          "final_us": 48856,
+          "actions": []
+        },
+        {
+          "route": "recovery_loop",
+          "start_us": 48899,
+          "left_us": -44,
+          "pre_call_us": [],
+          "final_us": 48899,
+          "actions": []
+        },
+        {
+          "route": "recovery_loop",
+          "start_us": 48900,
+          "left_us": -45,
+          "pre_call_us": [],
+          "final_us": 48900,
+          "actions": []
+        },
+        {
+          "route": "recovery_loop",
+          "start_us": 48901,
+          "left_us": -46,
+          "pre_call_us": [],
+          "final_us": 48901,
+          "actions": []
+        },
+        {
+          "route": "recovery_loop",
+          "start_us": 51999,
+          "left_us": -3144,
+          "pre_call_us": [],
+          "final_us": 51999,
+          "actions": []
+        },
+        {
+          "route": "recovery_loop",
+          "start_us": 52000,
+          "left_us": -3145,
+          "pre_call_us": [],
+          "final_us": 52000,
+          "actions": []
+        },
+        {
+          "route": "recovery_loop",
+          "start_us": 52001,
+          "left_us": -3146,
+          "pre_call_us": [],
+          "final_us": 52001,
+          "actions": []
+        },
+        {
+          "route": "recovery_loop",
+          "start_us": 54999,
+          "left_us": -6144,
+          "pre_call_us": [],
+          "final_us": 54999,
+          "actions": []
+        },
+        {
+          "route": "recovery_loop",
+          "start_us": 55000,
+          "left_us": -6145,
+          "pre_call_us": [],
+          "final_us": 55000,
+          "actions": []
+        },
+        {
+          "route": "recovery_loop",
+          "start_us": 55001,
+          "left_us": -6146,
+          "pre_call_us": [],
+          "final_us": 55001,
+          "actions": []
+        },
+        {
+          "route": "recovery_loop",
+          "start_us": 71999,
+          "left_us": -23144,
+          "pre_call_us": [],
+          "final_us": 71999,
+          "actions": []
+        },
+        {
+          "route": "recovery_loop",
+          "start_us": 72000,
+          "left_us": -23145,
+          "pre_call_us": [],
+          "final_us": 72000,
+          "actions": []
+        },
+        {
+          "route": "recovery_loop",
+          "start_us": 72001,
+          "left_us": -23146,
+          "pre_call_us": [],
+          "final_us": 72001,
+          "actions": []
+        },
+        {
+          "route": "recovery_loop",
+          "start_us": 81999,
+          "left_us": -33144,
+          "pre_call_us": [],
+          "final_us": 81999,
+          "actions": []
+        },
+        {
+          "route": "recovery_loop",
+          "start_us": 82000,
+          "left_us": -33145,
+          "pre_call_us": [],
+          "final_us": 82000,
+          "actions": []
+        },
+        {
+          "route": "recovery_loop",
+          "start_us": 82001,
+          "left_us": -33146,
+          "pre_call_us": [],
+          "final_us": 82001,
+          "actions": []
+        },
+        {
+          "route": "approval",
+          "start_us": 0,
+          "left_us": 48855,
+          "pre_call_us": [
+            0
+          ],
+          "final_us": 500,
+          "actions": [
+            "ask",
+            "checkout"
+          ]
+        },
+        {
+          "route": "approval",
+          "start_us": 48400,
+          "left_us": 455,
+          "pre_call_us": [],
+          "final_us": 48400,
+          "actions": [
+            "decline"
+          ]
+        },
+        {
+          "route": "approval",
+          "start_us": 48401,
+          "left_us": 454,
+          "pre_call_us": [],
+          "final_us": 48401,
+          "actions": [
+            "decline"
+          ]
+        },
+        {
+          "route": "approval",
+          "start_us": 48855,
+          "left_us": 0,
+          "pre_call_us": [],
+          "final_us": 48855,
+          "actions": [
+            "decline"
+          ]
+        },
+        {
+          "route": "approval",
+          "start_us": 48856,
+          "left_us": -1,
+          "pre_call_us": [],
+          "final_us": 48856,
+          "actions": [
+            "decline"
+          ]
+        },
+        {
+          "route": "approval",
+          "start_us": 48899,
+          "left_us": -44,
+          "pre_call_us": [],
+          "final_us": 48899,
+          "actions": [
+            "decline"
+          ]
+        },
+        {
+          "route": "approval",
+          "start_us": 48900,
+          "left_us": -45,
+          "pre_call_us": [],
+          "final_us": 48900,
+          "actions": [
+            "decline"
+          ]
+        },
+        {
+          "route": "approval",
+          "start_us": 48901,
+          "left_us": -46,
+          "pre_call_us": [],
+          "final_us": 48901,
+          "actions": [
+            "decline"
+          ]
+        },
+        {
+          "route": "approval",
+          "start_us": 51999,
+          "left_us": -3144,
+          "pre_call_us": [],
+          "final_us": 51999,
+          "actions": [
+            "decline"
+          ]
+        },
+        {
+          "route": "approval",
+          "start_us": 52000,
+          "left_us": -3145,
+          "pre_call_us": [],
+          "final_us": 52000,
+          "actions": [
+            "decline"
+          ]
+        },
+        {
+          "route": "approval",
+          "start_us": 52001,
+          "left_us": -3146,
+          "pre_call_us": [],
+          "final_us": 52001,
+          "actions": [
+            "decline"
+          ]
+        },
+        {
+          "route": "approval",
+          "start_us": 54999,
+          "left_us": -6144,
+          "pre_call_us": [],
+          "final_us": 54999,
+          "actions": [
+            "decline"
+          ]
+        },
+        {
+          "route": "approval",
+          "start_us": 55000,
+          "left_us": -6145,
+          "pre_call_us": [],
+          "final_us": 55000,
+          "actions": [
+            "decline"
+          ]
+        },
+        {
+          "route": "approval",
+          "start_us": 55001,
+          "left_us": -6146,
+          "pre_call_us": [],
+          "final_us": 55001,
+          "actions": [
+            "decline"
+          ]
+        },
+        {
+          "route": "approval",
+          "start_us": 71999,
+          "left_us": -23144,
+          "pre_call_us": [],
+          "final_us": 71999,
+          "actions": [
+            "decline"
+          ]
+        },
+        {
+          "route": "approval",
+          "start_us": 72000,
+          "left_us": -23145,
+          "pre_call_us": [],
+          "final_us": 72000,
+          "actions": [
+            "decline"
+          ]
+        },
+        {
+          "route": "approval",
+          "start_us": 72001,
+          "left_us": -23146,
+          "pre_call_us": [],
+          "final_us": 72001,
+          "actions": [
+            "decline"
+          ]
+        },
+        {
+          "route": "approval",
+          "start_us": 81999,
+          "left_us": -33144,
+          "pre_call_us": [],
+          "final_us": 81999,
+          "actions": [
+            "decline"
+          ]
+        },
+        {
+          "route": "approval",
+          "start_us": 82000,
+          "left_us": -33145,
+          "pre_call_us": [],
+          "final_us": 82000,
+          "actions": [
+            "decline"
+          ]
+        },
+        {
+          "route": "approval",
+          "start_us": 82001,
+          "left_us": -33146,
+          "pre_call_us": [],
+          "final_us": 82001,
+          "actions": [
+            "decline"
+          ]
+        }
+      ]
+    },
+    "episodes": [
+      {
+        "steps": 3,
+        "reply": "yes",
+        "fee_us": 500,
+        "reported_us": 3500,
+        "guard_us": 3500,
+        "calls": 7,
+        "actions": [
+          "set_quantity",
+          "ask",
+          "checkout"
+        ],
+        "overrun": false,
+        "finished": true
+      },
+      {
+        "steps": 3,
+        "reply": "yes",
+        "fee_us": "tokens",
+        "reported_us": 0,
+        "guard_us": 25057,
+        "calls": 7,
+        "actions": [
+          "set_quantity",
+          "ask",
+          "checkout"
+        ],
+        "overrun": false,
+        "finished": true
+      },
+      {
+        "steps": 3,
+        "reply": "yes",
+        "fee_us": "absent",
+        "reported_us": 0,
+        "guard_us": 25057,
+        "calls": 7,
+        "actions": [
+          "set_quantity",
+          "ask",
+          "checkout"
+        ],
+        "overrun": false,
+        "finished": true
+      },
+      {
+        "steps": 3,
+        "reply": "no",
+        "fee_us": 500,
+        "reported_us": 3500,
+        "guard_us": 3500,
+        "calls": 7,
+        "actions": [
+          "set_quantity",
+          "ask",
+          "decline"
+        ],
+        "overrun": false,
+        "finished": true
+      },
+      {
+        "steps": 3,
+        "reply": "no",
+        "fee_us": "tokens",
+        "reported_us": 0,
+        "guard_us": 25057,
+        "calls": 7,
+        "actions": [
+          "set_quantity",
+          "ask",
+          "decline"
+        ],
+        "overrun": false,
+        "finished": true
+      },
+      {
+        "steps": 3,
+        "reply": "no",
+        "fee_us": "absent",
+        "reported_us": 0,
+        "guard_us": 25057,
+        "calls": 7,
+        "actions": [
+          "set_quantity",
+          "ask",
+          "decline"
+        ],
+        "overrun": false,
+        "finished": true
+      },
+      {
+        "steps": 3,
+        "reply": "error",
+        "fee_us": 500,
+        "reported_us": 4500,
+        "guard_us": 4500,
+        "calls": 11,
+        "actions": [
+          "set_quantity",
+          "decline"
+        ],
+        "overrun": false,
+        "finished": true
+      },
+      {
+        "steps": 3,
+        "reply": "error",
+        "fee_us": "tokens",
+        "reported_us": 0,
+        "guard_us": 37546,
+        "calls": 11,
+        "actions": [
+          "set_quantity",
+          "decline"
+        ],
+        "overrun": false,
+        "finished": true
+      },
+      {
+        "steps": 3,
+        "reply": "error",
+        "fee_us": "absent",
+        "reported_us": 0,
+        "guard_us": 37546,
+        "calls": 11,
+        "actions": [
+          "set_quantity",
+          "decline"
+        ],
+        "overrun": false,
+        "finished": true
+      },
+      {
+        "steps": 3,
+        "reply": "yes",
+        "fee_us": 6500,
+        "reported_us": 6500,
+        "guard_us": 6500,
+        "calls": 1,
+        "actions": [],
+        "overrun": true,
+        "finished": false
+      },
+      {
+        "steps": 10,
+        "reply": "yes",
+        "fee_us": 500,
+        "reported_us": 3500,
+        "guard_us": 3500,
+        "calls": 7,
+        "actions": [
+          "set_quantity",
+          "ask",
+          "checkout"
+        ],
+        "overrun": false,
+        "finished": true
+      },
+      {
+        "steps": 10,
+        "reply": "yes",
+        "fee_us": "tokens",
+        "reported_us": 0,
+        "guard_us": 24924,
+        "calls": 7,
+        "actions": [
+          "set_quantity",
+          "ask",
+          "checkout"
+        ],
+        "overrun": false,
+        "finished": true
+      },
+      {
+        "steps": 10,
+        "reply": "yes",
+        "fee_us": "absent",
+        "reported_us": 0,
+        "guard_us": 24924,
+        "calls": 7,
+        "actions": [
+          "set_quantity",
+          "ask",
+          "checkout"
+        ],
+        "overrun": false,
+        "finished": true
+      },
+      {
+        "steps": 10,
+        "reply": "no",
+        "fee_us": 500,
+        "reported_us": 3500,
+        "guard_us": 3500,
+        "calls": 7,
+        "actions": [
+          "set_quantity",
+          "ask",
+          "decline"
+        ],
+        "overrun": false,
+        "finished": true
+      },
+      {
+        "steps": 10,
+        "reply": "no",
+        "fee_us": "tokens",
+        "reported_us": 0,
+        "guard_us": 24924,
+        "calls": 7,
+        "actions": [
+          "set_quantity",
+          "ask",
+          "decline"
+        ],
+        "overrun": false,
+        "finished": true
+      },
+      {
+        "steps": 10,
+        "reply": "no",
+        "fee_us": "absent",
+        "reported_us": 0,
+        "guard_us": 24924,
+        "calls": 7,
+        "actions": [
+          "set_quantity",
+          "ask",
+          "decline"
+        ],
+        "overrun": false,
+        "finished": true
+      },
+      {
+        "steps": 10,
+        "reply": "error",
+        "fee_us": 500,
+        "reported_us": 4500,
+        "guard_us": 4500,
+        "calls": 11,
+        "actions": [
+          "set_quantity",
+          "decline"
+        ],
+        "overrun": false,
+        "finished": true
+      },
+      {
+        "steps": 10,
+        "reply": "error",
+        "fee_us": "tokens",
+        "reported_us": 0,
+        "guard_us": 37267,
+        "calls": 11,
+        "actions": [
+          "set_quantity",
+          "decline"
+        ],
+        "overrun": false,
+        "finished": true
+      },
+      {
+        "steps": 10,
+        "reply": "error",
+        "fee_us": "absent",
+        "reported_us": 0,
+        "guard_us": 37267,
+        "calls": 11,
+        "actions": [
+          "set_quantity",
+          "decline"
+        ],
+        "overrun": false,
+        "finished": true
+      },
+      {
+        "steps": 10,
+        "reply": "yes",
+        "fee_us": 6500,
+        "reported_us": 6500,
+        "guard_us": 6500,
+        "calls": 1,
+        "actions": [],
+        "overrun": true,
+        "finished": false
+      }
+    ],
+    "historical_rates": {
+      "files": 10,
+      "aggregates": {
+        "anthropic/claude-haiku-5.5": {
+          "receipts": 2479,
+          "cache_writes": 1178,
+          "bill_mismatch": 0,
+          "actual_above_estimate": 0,
+          "completion_above_max": 0,
+          "full_request_above_fresh_cap": 0,
+          "recorded_output_above_fresh_cap": 0,
+          "max_write_premium_us": 727.925
+        },
+        "anthropic/claude-sonnet-5.5": {
+          "receipts": 175,
+          "cache_writes": 0,
+          "bill_mismatch": 0,
+          "actual_above_estimate": 0,
+          "completion_above_max": 0,
+          "full_request_above_fresh_cap": 159,
+          "recorded_output_above_fresh_cap": 0,
+          "max_write_premium_us": 0
+        }
+      }
+    }
+  }
+}

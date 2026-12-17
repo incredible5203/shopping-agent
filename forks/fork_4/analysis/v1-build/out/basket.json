@@ -1,0 +1,447 @@
+{
+  "sha256": "1667a461cc897cc57cf0a4e6cfd0ada4babad95a765090eee09068a4d3105a75",
+  "passed": 62,
+  "cases": {
+    "exact": {
+      "valid": true,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 9.0
+    },
+    "explicit_shelf_over_inferred_height": {
+      "valid": true,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 9.0
+    },
+    "unrelated_shelf_even_if_height_matches": {
+      "valid": false,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 9.0
+    },
+    "idempotent": {
+      "valid": true,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 9.0
+    },
+    "receipt_overrides_args": {
+      "valid": false,
+      "lines": {
+        "M-2439": 2
+      },
+      "total": 18.0
+    },
+    "exact_id_no_substring": {
+      "valid": true,
+      "lines": {
+        "M-24397": 1
+      },
+      "total": 8.0
+    },
+    "extra": {
+      "valid": false,
+      "lines": {
+        "M-2439": 1,
+        "PL-7103": 1
+      },
+      "total": 14.0
+    },
+    "wrong_item": {
+      "valid": false,
+      "lines": {
+        "PL-7103": 1
+      },
+      "total": 5.0
+    },
+    "empty": {
+      "valid": false,
+      "lines": {},
+      "total": null
+    },
+    "under": {
+      "valid": false,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 9.0
+    },
+    "duplicate_lines_aggregate": {
+      "valid": true,
+      "lines": {
+        "M-2439": 2
+      },
+      "total": 18.0
+    },
+    "split": {
+      "valid": true,
+      "lines": {
+        "M-2439": 1,
+        "M-24397": 1
+      },
+      "total": 17.0
+    },
+    "split_prohibited": {
+      "valid": false,
+      "lines": {
+        "M-2439": 1,
+        "M-24397": 1
+      },
+      "total": 17.0
+    },
+    "no_double_allocation": {
+      "valid": false,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 9.0
+    },
+    "shared_sku": {
+      "valid": true,
+      "lines": {
+        "M-2439": 2
+      },
+      "total": 18.0
+    },
+    "unfilled_second_goal": {
+      "valid": false,
+      "lines": {
+        "M-2439": 2
+      },
+      "total": 18.0
+    },
+    "two_goals": {
+      "valid": true,
+      "lines": {
+        "M-2439": 1,
+        "PL-7103": 1
+      },
+      "total": 14.0
+    },
+    "shared_goals_reallocate": {
+      "valid": true,
+      "lines": {
+        "M-2439": 1,
+        "M-24397": 2
+      },
+      "total": 25.0
+    },
+    "shared_goals_conflict": {
+      "valid": false,
+      "lines": {
+        "M-2439": 1,
+        "M-24397": 2
+      },
+      "total": 25.0
+    },
+    "range_1": {
+      "valid": false,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 9.0
+    },
+    "range_2": {
+      "valid": true,
+      "lines": {
+        "M-2439": 2
+      },
+      "total": 18.0
+    },
+    "range_3": {
+      "valid": true,
+      "lines": {
+        "M-2439": 3
+      },
+      "total": 27.0
+    },
+    "range_4": {
+      "valid": false,
+      "lines": {
+        "M-2439": 4
+      },
+      "total": 36.0
+    },
+    "insufficient_stock": {
+      "valid": false,
+      "lines": {
+        "M-2439": 2
+      },
+      "total": 18.0
+    },
+    "shipping_exceeds_budget": {
+      "valid": false,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 11.0
+    },
+    "shipping_fits": {
+      "valid": true,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 10.0
+    },
+    "wrong_currency": {
+      "valid": false,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 10.0
+    },
+    "contradictory_payable": {
+      "valid": false,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": null
+    },
+    "renamed_fields": {
+      "valid": true,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 8.0
+    },
+    "changed_option": {
+      "valid": true,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 8.0
+    },
+    "changed_price": {
+      "valid": false,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 15.0
+    },
+    "amount_is_price": {
+      "valid": true,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 9.0
+    },
+    "line_currency": {
+      "valid": false,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 9.0
+    },
+    "wrong_option": {
+      "valid": false,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 9.0
+    },
+    "required_option": {
+      "valid": true,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 9.0
+    },
+    "stock_event": {
+      "valid": false,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 9.0
+    },
+    "ack_keeps_fees": {
+      "valid": true,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 10.0
+    },
+    "nested_price_change": {
+      "valid": true,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 14.0
+    },
+    "stale": {
+      "valid": false,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": null
+    },
+    "unknown_operation": {
+      "valid": false,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": null
+    },
+    "confirmed_removal": {
+      "valid": false,
+      "lines": {},
+      "total": null
+    },
+    "receipt_currency_stable": {
+      "valid": true,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 9.0
+    },
+    "note_not_identity": {
+      "valid": false,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": null
+    },
+    "rejected_checkout_receipt": {
+      "valid": true,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 9.0
+    },
+    "rejected_checkout_changed": {
+      "valid": false,
+      "lines": {
+        "M-2439": 2
+      },
+      "total": 18.0
+    },
+    "enum_add_once": {
+      "valid": true,
+      "lines": {
+        "M-2439": 2
+      },
+      "total": 18.0
+    },
+    "rejected_removal": {
+      "valid": true,
+      "lines": {
+        "M-2439": 2
+      },
+      "total": 18.0
+    },
+    "enum_remove": {
+      "valid": false,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 9.0
+    },
+    "unrelated_ack": {
+      "valid": false,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 9.0
+    },
+    "delta_once": {
+      "valid": true,
+      "lines": {
+        "M-2439": 2
+      },
+      "total": 18.0
+    },
+    "replace_all": {
+      "valid": true,
+      "lines": {
+        "M-24397": 2
+      },
+      "total": 16.0
+    },
+    "recover_timeout": {
+      "valid": true,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 9.0
+    },
+    "recover_missing_ack": {
+      "valid": true,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 9.0
+    },
+    "recover_missing_qty": {
+      "valid": true,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 9.0
+    },
+    "recover_malformed_qty": {
+      "valid": true,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 9.0
+    },
+    "recover_partial": {
+      "valid": true,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 9.0
+    },
+    "set_absolute": {
+      "valid": false,
+      "lines": {
+        "M-2439": 2
+      },
+      "total": 18.0
+    },
+    "confirmed_correction": {
+      "valid": true,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 9.0
+    },
+    "no_space_for_renewal": {
+      "valid": true,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 9.0
+    },
+    "partial_swap": {
+      "valid": false,
+      "lines": {
+        "M-2439": 1,
+        "M-24397": 1
+      },
+      "total": 17.0
+    },
+    "unconfirmed_add_keeps_old": {
+      "valid": true,
+      "lines": {
+        "M-2439": 1
+      },
+      "total": 9.0
+    },
+    "successful_swap": {
+      "valid": true,
+      "lines": {
+        "M-24397": 1
+      },
+      "total": 8.0
+    }
+  },
+  "released_receipt_parser": {
+    "matched": 181,
+    "no_comparable_receipt": 11
+  }
+}

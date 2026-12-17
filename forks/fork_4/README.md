@@ -1,4 +1,4 @@
-# fork_4 · Hero v1
+# fork_4 · Based on public Hero v1
 
 | Provenance | Record |
 | --- | --- |
@@ -14,10 +14,11 @@
 | Version and date | Build and identity | Bytes and SHA-256 | Checks and paid evaluations | Submission and status |
 | --- | --- | --- | --- | --- |
 | [v0](agent_v0.py) · 2026-12-17 | `c510d5c21af4a67390d0857fa9a82f64ac3230f1` · no added identity | 900,852 · `050a07efbd371cf12b466de93fbcfadd13c89fd1fbf5a4a308c9fc3f69ae4e8f` | [Record](agent_v0.json) · [size failed](analysis/v0/build-gate.json) · no paid evaluation | No submission, wallet or hotkey. **Reference only, release on hold.** |
+| [v1 working build](dist/agent.py) · 2026-12-17 | `63c0c26a2feb21fe53308f07bf8f87e2e5c8f200` · A–F | 898,354 · `1667a461cc897cc57cf0a4e6cfd0ada4babad95a765090eee09068a4d3105a75` | [Build and controls](analysis/v1-build/README.md) · [independent review](analysis/v1-build/independent/README.md) · offline only | **Under review.** No freeze, submission, wallet or hotkey. |
 
-The user requested the exact public artifact as v0. All four files match byte for byte. Preserve this reference and its record. Any behavioral or size change belongs in a subsequent version. There is no earlier build.
+The user requested the exact public artifact as v0. At its build commit all four copies matched byte for byte. The frozen copy and public archive still match. The working source and distribution have advanced to v1.
 
-The internal limit is strictly below 900,000 bytes. A future candidate needs at least 853 bytes removed, checks for inherited comments and docstrings, and substantive reachable changes with execution evidence. The source and prompt comparisons both returned 1.0 against Hero. The builder's diagnostic similarity flag grants no originality clearance.
+The internal limit is strictly below 900,000 bytes. The exact v0 copy needed at least 853 bytes removed. Its source and prompt comparisons both returned 1.0 against Hero. The builder's diagnostic similarity flag grants no originality clearance.
 
 ## Findings and decisions
 
@@ -36,6 +37,10 @@ All findings describe the public source or a local reproduction. No fix is appli
 
 The [December 17 cause audit](analysis/v0-audit/README.md) distinguishes controlled failures from observed race outcomes. It includes the [300-row procedure review](analysis/v0-audit/public/misses.csv), [checkout traces](analysis/v0-audit/purchase/README.md), [public consent review](analysis/v0-audit/consent/README.md), [cost boundaries](analysis/v0-audit/cost/README.md) and [interview controls](analysis/v0-audit/interview/README.md). The reference and release hold are unchanged.
 
-## Proposed v1 update
+## Working v1 · 2026-12-17
 
-The [December 17 plan](update-plan-agent-v1-2026-12-17.md) sequences basket reconciliation, proof of required actions, message and step allocation, inference spending and item-specific questions. Topic selection is a separate experiment. The [interaction forecast](analysis/v1-plan/forecast.json) covers the 192 passing orders and the shared code paths. The [gate edit](analysis/v1-plan/gate_probe.json), [cross-item reply](analysis/v1-plan/field_probe.json) and [direct message](analysis/v1-plan/message_probe.json) probes record additional v0 risks. This is planning evidence only. No v1 build, paid evaluation or release decision has been made.
+The user approved A–F of the [December 17 plan](update-plan-agent-v1-2026-12-17.md). The [interaction forecast](analysis/v1-plan/forecast.json) covers 192 passing orders. The [gate edit](analysis/v1-plan/gate_probe.json), [cross-item reply](analysis/v1-plan/field_probe.json) and [direct message](analysis/v1-plan/message_probe.json) probes preserve the v0 failures.
+
+The [working build](analysis/v1-build/README.md) reconciles the basket, checks required actions and consent at transmission, reserves messages and steps, bounds inference dispatch and directs clarification to the affected item. The 18 positive orders kept their original action sequences. The 60 full order controls went from 40 unsafe purchases to zero. All 13 interview controls satisfied the required sequence, up from eight. Model requests rose on unresolved approval paths. Two deliberately excessive startup charges stopped the run before completion. General search and ranking changes remain deferred.
+
+[Experiment G](analysis/v1-build/out/experiment_g.json) changed only the offline question order. One previously missed topic was recovered and one successful case was lost. G stays outside the agent. Offline results do not establish qualification or race performance.

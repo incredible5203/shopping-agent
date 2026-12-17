@@ -1,0 +1,120 @@
+{
+  "B": {
+    "sha256": "cc17465bcd17517f9b57e3e3cf9cd54bf1790336c8044f2592c550b36d0ed9e7",
+    "lines": [
+      ["v1", 1, 1187],
+      ["A", 1186, 1889],
+      "            self.basket_effect(name,args,None)\n",
+      ["A", 1890, 1892],
+      "        self.basket_effect(name,args,data)\n",
+      ["A", 1893, 3426],
+      ["v1", 3608, 7048],
+      ["A", 6865, 9470],
+      ["v1", 9817, 9824],
+      ["A", 9479, 9525],
+      ["v1", 9858, 11649],
+      ["A", 11173, 11407],
+      ["v1", 11889, 12148],
+      ["A", 11669, 13957],
+      ["v1", 14413, 14863],
+      ["A", 14409, 14479],
+      ["v1", 14935, 15479],
+      ["A", 15025, 15826],
+      ["A", 15828, 16045]
+    ]
+  },
+  "C": {
+    "sha256": "74ae4e5e058fae75d0f877be06469267fee63e3febe6ee87d2efabb9cff3987c",
+    "lines": [
+      ["B", 1, 1580],
+      ["v1", 1588, 1745],
+      ["A", 1733, 1771],
+      "        return self.msg_limit - self.msg_used - self.reserve - self.held\n",
+      ["A", 1773, 1884],
+      ["v1", 2004, 2130],
+      ["A", 1961, 2031],
+      ["v1", 2200, 2207],
+      ["B", 2038, 6862],
+      "    def choice_fields(self,p): return True\n",
+      "    def choice_ready(self): return True\n",
+      ["A", 6948, 6949],
+      ["A", 6857, 7337],
+      ["v1", 7591, 7648],
+      ["A", 7403, 9438],
+      ["v1", 9685, 9727],
+      ["A", 1688, 1689],
+      ["v1", 9744, 12148],
+      ["A", 11669, 11712],
+      ["v1", 12193, 12194],
+      ["A", 11715, 11756],
+      ["v1", 12245, 12480],
+      ["A", 11989, 13939],
+      ["v1", 14395, 15479],
+      ["A", 15025, 15379],
+      ["v1", 15814, 16456],
+      ["A", 16019, 16045]
+    ]
+  },
+  "D": {
+    "sha256": "6463db9a47e566e10c53a5bbc320606cfe72708d015dc7b14b40f8856578d533",
+    "lines": [
+      ["C", 1, 1776],
+      ["v1", 1786, 1821],
+      ["C", 1793, 2096],
+      ["v1", 2208, 2249],
+      ["C", 2140, 7029],
+      ["v1", 7148, 7200],
+      ["C", 7083, 9543],
+      ["v1", 9728, 12148],
+      ["C", 11951, 16335]
+    ]
+  },
+  "E": {
+    "sha256": "3c4e9fdc7dd18dadfec55d9aa5ae4a60fe0fb8628ea699c3795f3f2fb28494a4",
+    "lines": [
+      ["B", 1, 1316],
+      ["v1", 1316, 1857],
+      "        return not (self.finished or self.broke or self.no_credit or self.overrun or getattr(self, 'cancelled', False)) and self.model_room() >= (slots + 1) * self.limits.call_floor + pause * self.limits.wait_stretch\n",
+      ["v1", 1859, 1863],
+      "        active = (getattr(self, 'gate_stage', '') or 'order') if kind == 'gate' else ''\n",
+      ["v1", 1865, 1872],
+      "            sends = getattr(self, 'remaining_sends', lambda stage: 0)(stage)\n",
+      "            read = any(not p['messages'] for p in steps) and not (stage == active and getattr(self, 'in_gate_step', False))\n",
+      ["v1", 1875, 7039],
+      ["D", 6941, 11983],
+      ["v1", 12149, 12194],
+      ["v1", 12203, 12480],
+      ["C", 12275, 16335]
+    ]
+  },
+  "without_E": {
+    "sha256": "109af1be6e38abb408cf3b946505c4515797c71c2e95220787c7dcf556b036c7",
+    "lines": [
+      ["v1", 1, 1315],
+      ["D", 1317, 6940],
+      ["v1", 7040, 12148],
+      ["C", 11951, 11996],
+      ["v1", 12195, 12212],
+      ["C", 12007, 12274],
+      ["v1", 12481, 16483]
+    ]
+  },
+  "without_D": {
+    "sha256": "ed4816833821f90d760679d6cae6de66d7f13fc2458aaac59ae604abaa1c78d1",
+    "lines": [
+      ["v1", 1, 1718],
+      ["v1", 1786, 1786],
+      "        return max([p[\"messages\"] for p in self.due(stage)]+[0])\n",
+      ["A", 6948, 6949],
+      ["v1", 1720, 1785],
+      ["C", 1777, 1792],
+      ["v1", 1822, 2207],
+      ["A", 2034, 2076],
+      ["v1", 2250, 7147],
+      ["A", 6961, 7013],
+      ["v1", 7201, 9727],
+      ["C", 9544, 11950],
+      ["v1", 12149, 16483]
+    ]
+  }
+}
