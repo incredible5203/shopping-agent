@@ -10052,7 +10052,7 @@ class CartGate:
         reply = words.lower().strip().replace('’',"'")
         if answer is not None and any(k.lower() in ('reply','answer','response') and isinstance(v,str) and v!=words and re.fullmatch(r"(?:no[.,! ]+)?(?:please )?(?:cancel (?:my |the |this )?(?:order|purchase)|(?:do not|don't|never) place (?:an? |the |my |this )?order)[.!]*",v.strip().replace('’',"'"),re.I) for k,v in obs.items()):
             self.cancel_at=getattr(self,'cancel_at',self.msg_used if self.gate_stage!='end' else -1)
-        self.received=obs=={'delivered':True} or obs==dict(reply=words) and reply.strip(' .!') in ('ok','okay','thanks','thank you','got it','understood','received')
+        self.received=obs=={'delivered':True} and obs['delivered'] is True or obs==dict(reply=words) and reply.strip(' .!') in ('ok','okay','thanks','thank you','got it','understood','received')
         if self.withdrawn(reply) or hasattr(self,'cancel_at'):
             self.consent=''
             return
