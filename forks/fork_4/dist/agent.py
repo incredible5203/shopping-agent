@@ -1729,7 +1729,20 @@ class _EnvLane:
         self.step = data['step']
         return data
 
+def _fields(schemas, tool):
+    return (schemas.get(tool) or {}).get('properties') or {}
+
+def _checkout_fields(brief, schemas, buy, faults):
+    return _shape(dict(brief.get('buy_args') or {}), schemas.get(buy), 'args', faults)
+
+def _aisle(rows, i, cat_key):
+    return str((rows.get(i) or {}).get(cat_key) or '')
+
 class Runtime:
+
+    @property
+    def by_measure(self):
+        return self.brief.get('pick') in ('most', 'least')
 
     def __init__(self, problem: Row):
         environment = problem['environment']
@@ -2711,7 +2724,7 @@ class CatalogRows:
         return self.titles_to_ids(name, title, args)
 
     def titles_to_ids(self, name, title, args):
-        props = (self.schemas.get(name) or {}).get('properties') or {}
+        props = _fields(self.schemas, name)
 
         def known(value: Any, key: str) -> Any:
             if not isinstance(value, str) or value.strip() in self.rows or (not 3 <= len(value.strip()) <= 30) or (not re.search('\\d', value)) or ('enum' in (props.get(key) or {})):
@@ -3133,7 +3146,7 @@ class CatalogRows:
     def item_ids(self, number: int) -> Texts:
         cat_key = self.category_key()
         item = self.items[number - 1]
-        return [i for i in self.seen_order if cat_key and self.owns(item, str((self.rows.get(i) or {}).get(cat_key) or ''))]
+        return [i for i in self.seen_order if cat_key and self.owns(item, _aisle(self.rows, i, cat_key))]
 
     def part_shelves(self) -> None:
         cat_key = self.category_key()
@@ -3215,7 +3228,7 @@ class CatalogPages:
 
     def shape_named(self, observation, rows, name, got):
         first = observation[rows][0]
-        props = (self.schemas.get(name) or {}).get('properties') or {}
+        props = _fields(self.schemas, name)
 
         def named(key: Any, where: Row) -> str | None:
             return key if isinstance(key, str) and key in where else None
@@ -3310,7 +3323,7 @@ class CatalogPages:
         return list(dict.fromkeys(out))
 
     def call_mark(self, name: str, args: Row) -> str:
-        props = (self.schemas.get(name) or {}).get('properties') or {}
+        props = _fields(self.schemas, name)
         kept: Row = {}
         turn = (self.shapes.get(name) or {}).get('next_arg')
         numbered = (self.page_steps.get(name) or (None, '', 1, 1))[3] == 1
@@ -3799,7 +3812,7 @@ class SearchStore:
         return self.page_reach(name, param, value, shown)
 
     def page_reach(self, name, param, value, shown):
-        spec = ((self.schemas.get(name) or {}).get('properties') or {}).get(param) or {}
+        spec = (_fields(self.schemas, name)).get(param) or {}
         top = spec.get('maximum') if isinstance(spec, dict) else None
         if not isinstance(top, int) or isinstance(top, bool) or (not isinstance(value, int)) or isinstance(value, bool) or (shown <= 0):
             return 0
@@ -4118,7 +4131,7 @@ class SearchStore:
         prices = [self.price_of(i) for i in hits]
         if cap is not None and prices and all((p is not None and p > 10 * cap for p in prices)):
             cap = None
-        rows = [i for i in hits if self.buyable(i) and (not cat_key or self.owns(item, str((self.rows.get(i) or {}).get(cat_key) or ''))) and (cap is None or (self.price_of(i) or 0) <= cap)]
+        rows = [i for i in hits if self.buyable(i) and (not cat_key or self.owns(item, _aisle(self.rows, i, cat_key))) and (cap is None or (self.price_of(i) or 0) <= cap)]
         return rows
 
     def single_values(self, number: int, tool: str, base: Row, field: str, fresh: Texts, budget: int, seen: Texts) -> int:
@@ -4362,7 +4375,7 @@ class SearchDepth:
         return self.query_words(name, args) == 1
 
     def page_top(self, name: str, param: str) -> int | None:
-        spec = ((self.schemas.get(name) or {}).get('properties') or {}).get(param) or {}
+        spec = (_fields(self.schemas, name)).get(param) or {}
         top = spec.get('maximum') if isinstance(spec, dict) else None
         return top if isinstance(top, int) and (not isinstance(top, bool)) else None
 
@@ -4398,7 +4411,7 @@ class SearchDepth:
             return False
         fresh = set(new)
         for number, item in enumerate(self.items, 1):
-            mine = lambda i: self.buyable(i) and self.price_of(i) is not None and (not cat_key or self.owns(item, str((self.rows.get(i) or {}).get(cat_key) or '')))
+            mine = lambda i: self.buyable(i) and self.price_of(i) is not None and (not cat_key or self.owns(item, _aisle(self.rows, i, cat_key)))
             found = [self.price_of(i) or 0.0 for i in new if mine(i)]
             if not found:
                 continue
@@ -4786,7 +4799,7 @@ class SearchCaps:
         self.wider_held = False
 
     def cap_ignored(self, name: str, args: Row, observation: Any) -> str:
-        props = (self.schemas.get(name) or {}).get('properties') or {}
+        props = _fields(self.schemas, name)
 
         def priced(key: str) -> bool:
             spec = props.get(key) if isinstance(props.get(key), dict) else {}
@@ -4829,7 +4842,7 @@ class SearchCaps:
         return f"Not run yet (no step used). {self.left()} steps are left and the pick is the cheapest. Searches may read only part of a listing, so a requirement's value finds only some of the fitting listings, and rows come in no price order. Before checking out, run a few more searches for each item under other names for the product (its plain one-word name, synonyms, words from fitting titles you have seen) and look only at buyable rows priced below the cart's line" + (f" ({'; '.join(lines)})" if lines else '') + '; read the attributes of the cheapest such rows, swap in any that fits, then check out.'
 
     def shelf_by_use(self, tool: str) -> tuple[Texts, Texts]:
-        props = (self.schemas.get(tool) or {}).get('properties') or {}
+        props = _fields(self.schemas, tool)
         plan = self.value_template()
         turns = {self.page_args.get(tool), (self.shapes.get(tool) or {}).get('next_arg')}
         open_ = [k for k in _free_texts(props) if k not in turns and (not re.search(QUERY_WORDS, _snake(k), re.I)) and (not (plan and plan[0] == tool and (plan[2] == k)))]
@@ -4934,7 +4947,9 @@ class SearchCaps:
         return pick
 
     def cap_keys(self, tool: str) -> Texts:
-        props = (self.schemas.get(tool) or {}).get('properties') or {}
+        if tool!=self.roles.get('search') and tool in map(self.roles.get,('cart','ask','buy','refuse')):
+            return []
+        props = _fields(self.schemas, tool)
         numbers = [k for k, v in props.items() if isinstance(v, dict) and {'integer', 'number'} & set(_kinds(v)) and (not re.search(CAP_NOT, k, re.I)) and (not re.search(CAP_LOW, _snake(k), re.I))]
         return self.cap_group(tool, numbers, props)
 
@@ -4949,7 +4964,7 @@ class SearchCaps:
         return []
 
     def unsaid_numbers(self, tool: str) -> Texts:
-        props = (self.schemas.get(tool) or {}).get('properties') or {}
+        props = _fields(self.schemas, tool)
         unsaid = self.unsaid_args(tool, props)
         shown = self.cap_modes(tool)
         failed = {key for (key, _), ok in shown.items() if not ok} - {key for (key, _), ok in shown.items() if ok}
@@ -4963,7 +4978,7 @@ class SearchCaps:
         return unsaid
 
     def cap_modes(self, tool: str) -> dict[tuple[str, tuple[tuple[str, Any], ...]], bool]:
-        props = (self.schemas.get(tool) or {}).get('properties') or {}
+        props = _fields(self.schemas, tool)
         cat_key = self.category_key()
         out: dict[tuple[str, tuple[tuple[str, Any], ...]], bool] = {}
         prices = self.prices_by_kind(cat_key)
@@ -5058,7 +5073,7 @@ class SearchCaps:
         return (cover, key)
 
     def describe_cover(self, cat_key, cover, tool, caps):
-        for label in {str((self.rows.get(i) or {}).get(cat_key) or '') for i in cover.ids} if cat_key else ():
+        for label in {_aisle(self.rows, i, cat_key) for i in cover.ids} if cat_key else ():
             if self.owner_of(label):
                 cover.labels.setdefault(self.owner_of(label), set()).add(label.strip().lower())
         cover.items = set(cover.labels)
@@ -5068,7 +5083,7 @@ class SearchCaps:
         if _fits_kind(limit, 'number'):
             cover.cap = float(limit)
             cover.plain = self.call_mark(tool, {k: v for k, v in cover.args.items() if k != caps[tool][0]})
-        props = (self.schemas.get(tool) or {}).get('properties') or {}
+        props = _fields(self.schemas, tool)
         words = [f'"{v.strip()}"' if isinstance(v, str) else f'{k} {v:g}' for k, v in cover.args.items() if isinstance(v, str) and v.strip() and ('enum' not in (props.get(k) or {})) or (_fits_kind(v, 'number'))]
         cover.said = ', '.join(words) or tool
         cover.known = len(cover.ids)
@@ -5079,7 +5094,7 @@ class SearchCaps:
 
     def reach_rows(self, tool: str, nexts: list[Any], size: int) -> int:
         shape = self.shapes.get(tool) or {}
-        spec = ((self.schemas.get(tool) or {}).get('properties') or {}).get(shape.get('next_arg') or '') or {}
+        spec = (_fields(self.schemas, tool)).get(shape.get('next_arg') or '') or {}
         top = spec.get('maximum') if isinstance(spec, dict) else None
         return self.rows_to_top(nexts, top, size)
 
@@ -5725,7 +5740,7 @@ class SearchHunt:
         return (noun, words)
 
     def query_limit(self, tool: str, field: str) -> int | None:
-        spec = ((self.schemas.get(tool) or {}).get('properties') or {}).get(field) or {}
+        spec = (_fields(self.schemas, tool)).get(field) or {}
         limit = spec.get('maxLength') if isinstance(spec, dict) else None
         return limit if isinstance(limit, int) and (not isinstance(limit, bool)) and (limit > 0) else None
 
@@ -5747,7 +5762,7 @@ class SearchHunt:
         return '\n[Aura] ' + '; '.join(notes) + '.' if notes else ''
 
     def cut_args(self, name, asked, sent):
-        props = (self.schemas.get(name) or {}).get('properties') or {}
+        props = _fields(self.schemas, name)
         notes = []
         for key, value in asked.items():
             now = sent.get(key)
@@ -6304,7 +6319,7 @@ class SearchHunt:
 
     def items_to_hunt(self):
         cat_key = self.category_key()
-        held = [str((self.rows.get(i) or {}).get(cat_key) or '') for i in self.cart_ids() if (self.held_units(i) or 0) > 0] if cat_key else []
+        held = [_aisle(self.rows, i, cat_key) for i in self.cart_ids() if (self.held_units(i) or 0) > 0] if cat_key else []
         numbers = [n for n, item in enumerate(self.items, 1) if not any((self.owns(item, label) for label in held))] or list(range(1, len(self.items) + 1))
         wanted = {number: {w for value, _ in self.value_words(number) for w in _value_tokens(value)} for number in numbers}
         return (cat_key, numbers, wanted)
@@ -6327,7 +6342,7 @@ class SearchHunt:
         picks: Texts = []
         for number in numbers:
             item = self.items[number - 1]
-            pool = [i for i in self.seen_order if i not in self.full and self.buyable(i) and (not cat_key or self.owns(item, str((self.rows.get(i) or {}).get(cat_key) or '')))]
+            pool = [i for i in self.seen_order if i not in self.full and self.buyable(i) and (not cat_key or self.owns(item, _aisle(self.rows, i, cat_key)))]
             cap = self.budget if isinstance(self.budget, (int, float)) else None
             pool = [i for i in pool if cap is None or (self.price_of(i) or 0) <= cap]
             words = wanted.get(number) or set()
@@ -6378,7 +6393,7 @@ class SearchOpening:
         return self.reread_first_page(numeric, props, args, name, shape, rows, observation)
 
     def page_number_args(self, name, args):
-        props = (self.schemas.get(name) or {}).get('properties') or {}
+        props = _fields(self.schemas, name)
         numeric = [k for k, v in args.items() if isinstance(v, int) and (not isinstance(v, bool)) and (k in props) and (v > (props[k].get('minimum') if isinstance(props[k].get('minimum'), int) else 1))]
         return (numeric, props)
 
@@ -6404,7 +6419,7 @@ class SearchOpening:
         key = self.page_args.get(name)
         if not key or not fresh or (not isinstance(args.get(key), int)):
             return args
-        props = (self.schemas.get(name) or {}).get('properties') or {}
+        props = _fields(self.schemas, name)
         low = props.get(key, {}).get('minimum') if isinstance(props.get(key, {}).get('minimum'), int) else 1
         return {**args, key: low}
 
@@ -6920,7 +6935,7 @@ class SearchQuery:
         told = self.brief.get('search_words') if isinstance(self.brief.get('search_words'), dict) else {}
         said, fixed = (told.get('field') if isinstance(told.get('field'), str) else None, told.get('args') if isinstance(told.get('args'), dict) else {})
         named_tool = told.get('tool') if isinstance(told.get('tool'), str) and told.get('tool') in self.schemas else tool
-        spec = (self.schemas.get(named_tool) or {}).get('properties') or {}
+        spec = _fields(self.schemas, named_tool)
         return (fixed, named_tool, said, spec)
 
     def template_by_schema(self, props, required, tool):
@@ -7021,12 +7036,12 @@ class SearchQuery:
         prices = [self.price_of(i) for i in found]
         if cap is not None and prices and all((p is not None and p > 10 * cap for p in prices)):
             cap = None
-        rows = [i for i in found if self.buyable(i) and (not cat_key or self.owns(item, str((self.rows.get(i) or {}).get(cat_key) or ''))) and (cap is None or (self.price_of(i) or 0) <= cap)]
+        rows = [i for i in found if self.buyable(i) and (not cat_key or self.owns(item, _aisle(self.rows, i, cat_key))) and (cap is None or (self.price_of(i) or 0) <= cap)]
         if cheapest:
             rows.sort(key=self.price_rank)
         home = self.home_label(number)
         if cat_key and home:
-            rows.sort(key=lambda i: _words(str((self.rows.get(i) or {}).get(cat_key) or '')) != home)
+            rows.sort(key=lambda i: _words(_aisle(self.rows, i, cat_key)) != home)
         rows = self.open_order(rows, number)
         return rows
 
@@ -10069,7 +10084,7 @@ class CartLines:
 
     def line_owners(self, ids):
         cat_key = self.category_key()
-        owners = {i: [n for n, item in enumerate(self.items, 1) if cat_key and self.owns(item, str((self.rows.get(i) or {}).get(cat_key) or ''))] for i in ids}
+        owners = {i: [n for n, item in enumerate(self.items, 1) if cat_key and self.owns(item, _aisle(self.rows, i, cat_key))] for i in ids}
         return owners
 
     def priced_text(self, ident, total, units, text, priced):
@@ -10156,7 +10171,7 @@ class CartLines:
 
     def sole_owner_lines(self, ident, cat_key):
         owners = [n for n, item in enumerate(self.items, 1) if self.owns(item, str((self.rows.get(ident) or {}).get(cat_key) or ''))]
-        mine = [i for i in self.cart_ids() if (self.cart_lines.get(i, 1) or 0) > 0 and len(owners) == 1 and self.owns(self.items[owners[0] - 1], str((self.rows.get(i) or {}).get(cat_key) or ''))]
+        mine = [i for i in self.cart_ids() if (self.cart_lines.get(i, 1) or 0) > 0 and len(owners) == 1 and self.owns(self.items[owners[0] - 1], _aisle(self.rows, i, cat_key))]
         return (mine, owners)
 
     @_part
@@ -10243,7 +10258,7 @@ class CartLines:
         return self.mend_values(args, free, fix)
 
     def free_id_keys(self, name):
-        props = (self.schemas.get(name) or {}).get('properties') or {}
+        props = _fields(self.schemas, name)
         free = [k for k, v in props.items() if isinstance(v, dict) and ('string' in _kinds(v) or 'array' in _kinds(v)) and ('enum' not in v)]
         return free
 
@@ -10413,7 +10428,7 @@ class CartLines:
                     return
                 self.charges += -cost if 'discount' in key else cost
         self.unclear = False
-        if self.payable is not None and abs(self.cart_total()-self.payable)>1e-6:
+        if self.payable is not None and abs((self.cart_total() if lines else 0)-self.payable)>1e-6:
             self.unclear = True
         if self.basket_key()!=old:
             self.cart_at = self.step
@@ -10824,7 +10839,7 @@ class CartFit:
 
     def unheld_kinds(self, cat_key, ids):
         labels = [str(r.get(cat_key) or '') for r in self.rows.values()]
-        held = [str((self.rows.get(i) or {}).get(cat_key) or '') for i in ids]
+        held = [_aisle(self.rows, i, cat_key) for i in ids]
         return [n for n, item in enumerate(self.items, 1) if any((self.owns(item, label) for label in labels)) and (not any((self.owns(item, label) for label in held)))]
 
     def unheld_items(self) -> Ints:
@@ -10838,7 +10853,7 @@ class CartFit:
     def named_ids(self, number: int) -> Texts:
         cat_key = self.category_key()
         ids = self.item_ids(number)
-        exact = [i for i in ids if cat_key and self.names_item(number, str((self.rows.get(i) or {}).get(cat_key) or ''))]
+        exact = [i for i in ids if cat_key and self.names_item(number, _aisle(self.rows, i, cat_key))]
         return exact or ids
 
     def stated_fit(self, number: int, taken: Any=()) -> str | None:
@@ -10920,7 +10935,7 @@ class CartFit:
         return self.price_faults(known, ids, owner, faults)
 
     def line_kinds(self, cat_key, ids):
-        label = {i: str((self.rows.get(i) or {}).get(cat_key) or '') for i in ids}
+        label = {i: _aisle(self.rows, i, cat_key) for i in ids}
         known = {n for n, item in enumerate(self.items, 1) if any((self.owns(item, str(r.get(cat_key) or '')) for r in self.rows.values()))}
         owner = {i: [n for n, item in enumerate(self.items, 1) if self.owns(item, label[i])] for i in ids}
         return (known, label, owner)
@@ -11548,7 +11563,7 @@ class CartFill:
             self.observe(cart, reply.get('observation'))
             done.append(_dump(args))
         faults = []
-        args = _shape(dict(self.brief.get('buy_args') or {}), self.schemas.get(buy), 'args', faults)
+        args = _checkout_fields(self.brief, self.schemas, buy, faults)
         if faults:
             return ''
         replies = []
@@ -11672,7 +11687,7 @@ class Ending:
         return scope
 
     def items_off_cart(self, cat_key):
-        labels = [str((self.rows.get(i) or {}).get(cat_key) or '') for i in self.cart_ids() if (self.held_units(i) or 0) > 0]
+        labels = [_aisle(self.rows, i, cat_key) for i in self.cart_ids() if (self.held_units(i) or 0) > 0]
         scope = [n for n, item in enumerate(self.items, 1) if not any((self.owns(item, label) for label in labels))]
         return scope
 
@@ -11873,7 +11888,7 @@ class Ending:
             return ''
         if whole and buy and (holding or (self.cart_touched and (not fresh) and (self.left() >= self.limits.blind_buy_steps))):
             faults: Texts = []
-            args = _shape(dict(self.brief.get('buy_args') or {}), self.schemas.get(buy), 'args', faults)
+            args = _checkout_fields(self.brief, self.schemas, buy, faults)
             if not faults:
                 if self.left() >= self.limits.gate_steps:
                     go, said = self.gate('order')
@@ -12048,7 +12063,7 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
         return actions
 
     def cart_moves(self, cart: str, args: Row) -> Flags:
-        spec = (self.schemas.get(cart) or {}).get('properties') or {}
+        spec = _fields(self.schemas, cart)
         off = self.edit_kind(cart,args)=='remove'
         out: Flags = []
 
@@ -12122,7 +12137,7 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
     @_soft(dict)
     def notation_swap(self, calls: Rows) -> TextMap:
         cart = self.roles.get('cart')
-        if not cart or self.brief.get('pick') in ('most', 'least'):
+        if not cart or self.by_measure:
             return {}
         verdict = self.verdicts.get(self.check_key(self.cart_ids()))
         now = [i for i in self.cart_ids() if (self.held_units(i) or 0) > 0 and (not self.sold_out(i))]
@@ -12251,7 +12266,7 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
 
     def swap_checkout(self, buy, line, ident, calls, done):
         faults = []
-        args = _shape(dict(self.brief.get('buy_args') or {}), self.schemas.get(buy), 'args', faults)
+        args = _checkout_fields(self.brief, self.schemas, buy, faults)
         go, said = self.gate('order') if not faults else (False, '')
         self.trace.append({'kind': 'late_swap', 'line': line, 'with': ident, 'calls': len(calls), 'go': go})
         if not go or self.left() < 1:
@@ -14164,7 +14179,7 @@ class HvBestEffort:
 
     def hv_effort_fill(self):
         if (not self.roles.get('cart') or self.cart_ids() or self.cart_lines or self.bound or self.finished
-                or self.brief.get('pick') in ('most', 'least') or not self.know_prices()):
+                or self.by_measure or not self.know_prices()):
             return False
         each = self.brief.get('budget_scope') == 'each'
         capped = _fits_kind(self.budget, 'number')
@@ -14235,7 +14250,7 @@ class HvBestEffort:
         if not self.hr_budget_ok({i: self.held_units(i) or 0 for i in lines}):
             return ''
         faults = []
-        args = _shape(dict(self.brief.get('buy_args') or {}), self.schemas.get(buy), 'args', faults)
+        args = _checkout_fields(self.brief, self.schemas, buy, faults)
         if faults:
             return ''
         self.hv_effort_vetoed = True
@@ -14494,7 +14509,7 @@ class HrVeto:
             self.trace.append({'kind': 'hr_veto_skip', 'why': why})
             return ''
         faults = []
-        args = _shape(dict(self.brief.get('buy_args') or {}), self.schemas.get(buy), 'args', faults)
+        args = _checkout_fields(self.brief, self.schemas, buy, faults)
         if faults:
             return ''
         self.hr_vetoed = 1
@@ -14630,7 +14645,7 @@ class HrUpgrade:
     def hr_upgrade(self):
         done = getattr(self, 'hr_upgrades', 0)
         cart = self.roles.get('cart')
-        if done >= 2 or not cart or self.finished or self.brief.get('pick') in ('most', 'least'):
+        if done >= 2 or not cart or self.finished or self.by_measure:
             return ''
         lines = {i: self.held_units(i) or 0 for i in self.cart_ids() if (self.held_units(i) or 0) > 0}
         cheapest = self.brief.get('pick') == 'cheapest'
@@ -14783,7 +14798,7 @@ class HvRepick:
                 + ', '.join(f'{a} for {b}' for a, b in swaps.items())
                 + ' (the cheapest opened listing whose record states every requirement still in force).')
         faults = []
-        args = _shape(dict(self.brief.get('buy_args') or {}), self.schemas.get(buy), 'args', faults)
+        args = _checkout_fields(self.brief, self.schemas, buy, faults)
         said = ''
         if not faults and self.left() >= self.limits.gate_steps + 1:
             go, said = self.gate('order')
@@ -14888,7 +14903,7 @@ class HxTwin:
         return super().stated_fit(number, taken)
 
     def hx_twin_words(self, lost, picks):
-        if self.brief.get('pick') in ('most', 'least'):
+        if self.by_measure:
             return ''
         words = ''
         said = getattr(self, 'hx_twin_said', None)
@@ -14906,7 +14921,7 @@ class HxTwin:
         return words
 
     def hx_twin_search(self, lost):
-        if (self.brief.get('pick') in ('most', 'least') or getattr(self, 'store_mode', None) == 'single' or self.finished
+        if (self.by_measure or getattr(self, 'store_mode', None) == 'single' or self.finished
                 or self.rushed() or self.left() <= self.limits.swap_few + 1):
             return
         if self.env.kept:
@@ -14945,7 +14960,7 @@ class HxTwin:
         self.hx_twin_said = (self.step, said)
 
     def hx_twin_first(self, lost, picks):
-        if self.brief.get('pick') in ('most', 'least'):
+        if self.by_measure:
             return picks
         avoid = self.hx_twin_avoid(lost)
         twins = []
@@ -14974,7 +14989,7 @@ class HxTwin:
             self.know_prices()
 
     def hx_twin_for(self, number, taken):
-        if self.brief.get('pick') in ('most', 'least'):
+        if self.by_measure:
             return None
         for line in self.cart_ids():
             if (self.held_units(line) or 0) > 0 and self.sold_out(line) and self.hx_twin_owner(line) == number:
@@ -15066,7 +15081,7 @@ class HrNotice:
         buy, cart = self.roles.get('buy'), self.roles.get('cart')
         if getattr(self, 'hr_sold_swaps', 0) >= 1 or not buy or not cart or self.finished:
             return ''
-        if self.left() > self.limits.swap_few or self.left() < 2 or self.brief.get('pick') in ('most', 'least') or self.bound:
+        if self.left() > self.limits.swap_few or self.left() < 2 or self.by_measure or self.bound:
             return ''
         steps = [p for p in self.process if p.get('when') == 'order']
         if self.total_steps(steps) and self.total_told is not None and self.msg_used >= self.msg_limit:
@@ -15129,7 +15144,7 @@ class HrNotice:
         done = (f'\n[Aura] {gone} sold out at the checkout with few steps left, so Aura already put {pick} in its place (the cheapest opened '
                 'listing whose record states every requirement of that item): add no other line for that item.')
         faults = []
-        args = _shape(dict(self.brief.get('buy_args') or {}), self.schemas.get(buy), 'args', faults)
+        args = _checkout_fields(self.brief, self.schemas, buy, faults)
         said = ''
         if not faults and self.left() >= self.limits.gate_steps:
             go, said = self.gate('order')
@@ -15154,7 +15169,7 @@ class HrNotice:
     def hr_recheckout(self, before):
         tries = getattr(self, 'hr_rechecks', 0)
         buy = self.roles.get('buy')
-        if tries >= 2 or not buy or self.left() < 1 or self.brief.get('pick') in ('most', 'least'):
+        if tries >= 2 or not buy or self.left() < 1 or self.by_measure:
             return ''
         after = self.hr_snapshot()
         if after['version'] == before['version'] and after['notes'] == before['notes']:
@@ -15190,7 +15205,7 @@ class HrNotice:
             self.trace.append({'kind': 'hr_notice_skip', 'why': why})
             return ''
         faults = []
-        args = _shape(dict(self.brief.get('buy_args') or {}), self.schemas.get(buy), 'args', faults)
+        args = _checkout_fields(self.brief, self.schemas, buy, faults)
         if faults:
             return ''
         self.hr_rechecks = tries + 1
@@ -15240,7 +15255,7 @@ class HxDeclineNote:
     def hx_decline_note(self, before, step):
         buy = self.roles.get('buy')
         if (self.step == step or getattr(self, 'hx_decline_noted', False) or not buy or self.bound
-                or self.brief.get('pick') in ('most', 'least') or self.cart_ids() or self.cart_lines
+                or self.by_measure or self.cart_ids() or self.cart_lines
                 or self.left() > self.limits.swap_few):
             return ''
         after = self.hr_snapshot()
@@ -15264,7 +15279,7 @@ class HxDeclineNote:
             self.trace.append({'kind': 'hx_decline_skip', 'why': 'a cheaper seen listing may fit', 'left': self.left()})
             return ''
         faults = []
-        args = _shape(dict(self.brief.get('buy_args') or {}), self.schemas.get(buy), 'args', faults)
+        args = _checkout_fields(self.brief, self.schemas, buy, faults)
         if faults:
             return ''
         why = ('(' + ', '.join(sorted(n for _, n in dropped)[:3]) + ' no longer applies)') if dropped else '(the budget was raised)'
@@ -15571,7 +15586,7 @@ class HrEndgame:
             return ''
         if self.cart_ids() or self.cart_lines:
             return self.hr_complete_basket()
-        if (self.chain_waits() or self.brief.get('pick') in ('most', 'least') or getattr(self, 'turn_carted', False)
+        if (self.chain_waits() or self.by_measure or getattr(self, 'turn_carted', False)
                 or getattr(self, 'hr_carted_ever', set())):
             return ''
         self.hr_end_done = True
@@ -15614,7 +15629,7 @@ class HrEndgame:
     def hr_complete_basket(self):
         if len(self.items) < 2 or not self.category_key() or self.bound or self.env.kept:
             return ''
-        if self.brief.get('pick') in ('most', 'least') or getattr(self, 'turn_carted', False):
+        if self.by_measure or getattr(self, 'turn_carted', False):
             return ''
         steps = [p for p in self.process if p.get('when') == 'order']
         if self.total_steps(steps) and self.total_told is not None and self.msg_used >= self.msg_limit:
@@ -16534,6 +16549,8 @@ class HrCore:
             return False, 'Check the basket, selection requirements and shopper reply.'
         if not self.gate_due(stage):
             return True, ''
+        if stage=='choose' and self.msg_used>=self.msg_limit and all(p['messages'] for p in self.due(stage)) and not any(k=='send' and s==stage for _,k,s in self.duty_lines.values()):
+            return False, 'No message left for the required step.'
         self.gate_stage, self.in_gate_step = stage, False
         try:
             return self.check_duties(stage)

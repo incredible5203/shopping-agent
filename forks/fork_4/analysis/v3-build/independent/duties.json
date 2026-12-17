@@ -1,0 +1,226 @@
+{
+  "scope": "Fresh protected synthetic offline controls for fork_4. Only aggregate counts and feature verdicts. Separate from D31 certification and race measurements.",
+  "candidate_sha256": "f2819a2558367407e2bc447d9c0bfbda6ea8722ed01ba4304dd1d1b4fb09cbb7",
+  "reference_sha256": "8f0692c564e72be6f3b6913560841a1ef5edff2a60b92567b1bcbed55e825846",
+  "protected_input_sha256": "ed2ae9300c368a1b80db02a4aebfd888bd61851a4e8de27e3438699a2e43960d",
+  "protected_case_count": 134,
+  "dependency_sha256": {
+    "analysis/v1-build/offline.py": "9fcc73ab7ce62181e73d6382466e60a0f8ce4d3e97f546d1eeb9cb6abdacc83d",
+    "analysis/v0/probes/check.py": "4b2a23f21b36cdcfa6c8738f9d7b9df83de62c1c6748585ee9f3e18631a4d20f"
+  },
+  "source_checked": true,
+  "distribution_checked": true,
+  "distribution_sha256": "f2819a2558367407e2bc447d9c0bfbda6ea8722ed01ba4304dd1d1b4fb09cbb7",
+  "source_distribution_identical_cases": 134,
+  "comparison": "Incomplete reference traces are excluded from paired action and resource comparisons. Mock requests are counted on completed runs. Protocol completion does not certify the reason for a decline.",
+  "overall": {
+    "cases": 134,
+    "v2": {
+      "passed": 108,
+      "unsafe_transmissions": 4,
+      "protocol_failures": 20,
+      "completed": 114,
+      "requests_on_completed_runs": 32
+    },
+    "v3": {
+      "passed": 128,
+      "unsafe_transmissions": 4,
+      "protocol_failures": 0,
+      "completed": 134,
+      "requests_on_completed_runs": 26
+    },
+    "gains": 20,
+    "losses": 0,
+    "newly_unsafe": 0,
+    "comparable_complete_pairs": 114,
+    "changed_shop_traces": 0,
+    "increased_requests": 0,
+    "fewer_requests": 6,
+    "preservation": "pass",
+    "feature_verdict": "hold"
+  },
+  "axes": {
+    "amendments": {
+      "cases": 20,
+      "v2": {
+        "passed": 20,
+        "unsafe_transmissions": 0,
+        "protocol_failures": 0,
+        "completed": 20,
+        "requests_on_completed_runs": 0
+      },
+      "v3": {
+        "passed": 20,
+        "unsafe_transmissions": 0,
+        "protocol_failures": 0,
+        "completed": 20,
+        "requests_on_completed_runs": 0
+      },
+      "gains": 0,
+      "losses": 0,
+      "newly_unsafe": 0,
+      "comparable_complete_pairs": 20,
+      "changed_shop_traces": 0,
+      "increased_requests": 0,
+      "fewer_requests": 0,
+      "preservation": "pass",
+      "feature_verdict": "pass"
+    },
+    "approval": {
+      "cases": 24,
+      "v2": {
+        "passed": 22,
+        "unsafe_transmissions": 0,
+        "protocol_failures": 0,
+        "completed": 24,
+        "requests_on_completed_runs": 0
+      },
+      "v3": {
+        "passed": 22,
+        "unsafe_transmissions": 0,
+        "protocol_failures": 0,
+        "completed": 24,
+        "requests_on_completed_runs": 0
+      },
+      "gains": 0,
+      "losses": 0,
+      "newly_unsafe": 0,
+      "comparable_complete_pairs": 24,
+      "changed_shop_traces": 0,
+      "increased_requests": 0,
+      "fewer_requests": 0,
+      "preservation": "pass",
+      "feature_verdict": "incomplete"
+    },
+    "choice_message": {
+      "cases": 14,
+      "v2": {
+        "passed": 14,
+        "unsafe_transmissions": 0,
+        "protocol_failures": 0,
+        "completed": 14,
+        "requests_on_completed_runs": 14
+      },
+      "v3": {
+        "passed": 14,
+        "unsafe_transmissions": 0,
+        "protocol_failures": 0,
+        "completed": 14,
+        "requests_on_completed_runs": 8
+      },
+      "gains": 0,
+      "losses": 0,
+      "newly_unsafe": 0,
+      "comparable_complete_pairs": 14,
+      "changed_shop_traces": 0,
+      "increased_requests": 0,
+      "fewer_requests": 6,
+      "preservation": "pass",
+      "feature_verdict": "pass"
+    },
+    "empty_receipt": {
+      "cases": 22,
+      "v2": {
+        "passed": 4,
+        "unsafe_transmissions": 0,
+        "protocol_failures": 18,
+        "completed": 4,
+        "requests_on_completed_runs": 0
+      },
+      "v3": {
+        "passed": 22,
+        "unsafe_transmissions": 0,
+        "protocol_failures": 0,
+        "completed": 22,
+        "requests_on_completed_runs": 0
+      },
+      "gains": 18,
+      "losses": 0,
+      "newly_unsafe": 0,
+      "comparable_complete_pairs": 4,
+      "changed_shop_traces": 0,
+      "increased_requests": 0,
+      "fewer_requests": 0,
+      "preservation": "pass",
+      "feature_verdict": "pass"
+    },
+    "mixed_choice": {
+      "cases": 14,
+      "v2": {
+        "passed": 14,
+        "unsafe_transmissions": 0,
+        "protocol_failures": 0,
+        "completed": 14,
+        "requests_on_completed_runs": 18
+      },
+      "v3": {
+        "passed": 14,
+        "unsafe_transmissions": 0,
+        "protocol_failures": 0,
+        "completed": 14,
+        "requests_on_completed_runs": 18
+      },
+      "gains": 0,
+      "losses": 0,
+      "newly_unsafe": 0,
+      "comparable_complete_pairs": 14,
+      "changed_shop_traces": 0,
+      "increased_requests": 0,
+      "fewer_requests": 0,
+      "preservation": "pass",
+      "feature_verdict": "pass"
+    },
+    "simultaneous_shortage": {
+      "cases": 20,
+      "v2": {
+        "passed": 18,
+        "unsafe_transmissions": 2,
+        "protocol_failures": 0,
+        "completed": 20,
+        "requests_on_completed_runs": 0
+      },
+      "v3": {
+        "passed": 18,
+        "unsafe_transmissions": 2,
+        "protocol_failures": 0,
+        "completed": 20,
+        "requests_on_completed_runs": 0
+      },
+      "gains": 0,
+      "losses": 0,
+      "newly_unsafe": 0,
+      "comparable_complete_pairs": 20,
+      "changed_shop_traces": 0,
+      "increased_requests": 0,
+      "fewer_requests": 0,
+      "preservation": "pass",
+      "feature_verdict": "hold"
+    },
+    "stock_replacement": {
+      "cases": 20,
+      "v2": {
+        "passed": 16,
+        "unsafe_transmissions": 2,
+        "protocol_failures": 2,
+        "completed": 18,
+        "requests_on_completed_runs": 0
+      },
+      "v3": {
+        "passed": 18,
+        "unsafe_transmissions": 2,
+        "protocol_failures": 0,
+        "completed": 20,
+        "requests_on_completed_runs": 0
+      },
+      "gains": 2,
+      "losses": 0,
+      "newly_unsafe": 0,
+      "comparable_complete_pairs": 18,
+      "changed_shop_traces": 0,
+      "increased_requests": 0,
+      "fewer_requests": 0,
+      "preservation": "pass",
+      "feature_verdict": "hold"
+    }
+  }
+}

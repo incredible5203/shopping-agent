@@ -1,0 +1,347 @@
+{
+  "source_commit": "15393cfb24a079e0feb74d87ad98b5c2dd932cc9",
+  "prelock_sha256": "abca74dd9461d2cf4b9e4678ca6524c31bd00741b731ed8c1dbc394a881dda65",
+  "protected_input_sha256": "2d3ee458ccc93f97bb9857119a46126dfcf5ef47ba63a28afe018ab2a0362cc9",
+  "protected_criteria_sha256": "f8dbf66458217b2f419d31574245f6ead1a0ee860e4504b0011b9fd859363649",
+  "scope": [
+    "Independent in-memory checks with the real monotonic clock, active pacing and actual worker threads.",
+    "The entry axis uses complete public calls. Budget and ending checks start from bounded states, including elapsed-time offsets.",
+    "Concurrency measures overlapping model transports within an episode. Separate episodes and versions run sequentially. There is no cross-episode load test.",
+    "Elapsed times measure local work and simulated transport delays. No live charges, race estimates or timing guarantees.",
+    "Dispersion includes differences across cases. Paired-delta SD uses matched cases or matched timed batches. MAD is median absolute deviation.",
+    "Timing thresholds were locked before running v2 and the candidates. They trigger review and are not guarantees of equivalence.",
+    "Feature timing covers repeated helper or expression calls. Shared-host scheduling and interpreter noise affect small deltas.",
+    "The dedicated-role exclusion is the permitted P result change. All other measured V and P outputs must match.",
+    "D34 summaries exclude individual inputs, procedures and traces."
+  ],
+  "ceiling_usd_micros": 48855,
+  "review_thresholds": {
+    "entry_median_increase_ms": 20,
+    "feature_paired_median_increase_ns": 3000
+  },
+  "results": {
+    "v2": {
+      "sha256": "8f0692c564e72be6f3b6913560841a1ef5edff2a60b92567b1bcbed55e825846",
+      "axes": {
+        "entry": {
+          "count": 10,
+          "passed": 10,
+          "non_timing_differences": 0,
+          "model_requests": 66,
+          "simulated_marginal_usd_micros": 4950,
+          "peak_in_flight": 2,
+          "overlapping": 10,
+          "elapsed_ms": {
+            "total": 5924.541,
+            "median": 695.447,
+            "maximum": 697.03,
+            "sample_sd": 134.497,
+            "paired_median_delta": 0.0,
+            "paired_delta_sd": 0.0,
+            "median_delta": 0.0
+          },
+          "finished": 10,
+          "store_steps": 26
+        },
+        "budgets": {
+          "count": 15,
+          "passed": 15,
+          "non_timing_differences": 0,
+          "model_requests": 16,
+          "simulated_marginal_usd_micros": 1200,
+          "peak_in_flight": 3,
+          "overlapping": 6,
+          "elapsed_ms": {
+            "total": 1168.447,
+            "median": 110.491,
+            "maximum": 189.5,
+            "sample_sd": 77.516,
+            "paired_median_delta": 0.0,
+            "paired_delta_sd": 0.0,
+            "median_delta": 0.0
+          },
+          "peak_committed_usd_micros": 48855,
+          "cuts": 4,
+          "skips": 14
+        },
+        "ending": {
+          "count": 6,
+          "passed": 6,
+          "non_timing_differences": 0,
+          "model_requests": 0,
+          "simulated_marginal_usd_micros": 0,
+          "elapsed_ms": {
+            "total": 198.402,
+            "median": 39.63,
+            "maximum": 39.803,
+            "sample_sd": 16.054,
+            "paired_median_delta": 0.0,
+            "paired_delta_sd": 0.0,
+            "median_delta": 0.0
+          },
+          "finished": 6,
+          "store_steps": 6
+        }
+      },
+      "conformance": true,
+      "timing_review": false
+    },
+    "source": {
+      "sha256": "f2819a2558367407e2bc447d9c0bfbda6ea8722ed01ba4304dd1d1b4fb09cbb7",
+      "axes": {
+        "entry": {
+          "count": 10,
+          "passed": 10,
+          "non_timing_differences": 0,
+          "model_requests": 66,
+          "simulated_marginal_usd_micros": 4950,
+          "peak_in_flight": 2,
+          "overlapping": 10,
+          "elapsed_ms": {
+            "total": 5919.524,
+            "median": 695.373,
+            "maximum": 699.014,
+            "sample_sd": 135.226,
+            "paired_median_delta": -0.13,
+            "paired_delta_sd": 2.247,
+            "median_delta": -0.074
+          },
+          "finished": 10,
+          "store_steps": 26
+        },
+        "budgets": {
+          "count": 15,
+          "passed": 15,
+          "non_timing_differences": 0,
+          "model_requests": 16,
+          "simulated_marginal_usd_micros": 1200,
+          "peak_in_flight": 3,
+          "overlapping": 6,
+          "elapsed_ms": {
+            "total": 1163.445,
+            "median": 110.46,
+            "maximum": 189.506,
+            "sample_sd": 77.18,
+            "paired_median_delta": -0.006,
+            "paired_delta_sd": 0.806,
+            "median_delta": -0.032
+          },
+          "peak_committed_usd_micros": 48855,
+          "cuts": 4,
+          "skips": 14
+        },
+        "ending": {
+          "count": 6,
+          "passed": 6,
+          "non_timing_differences": 0,
+          "model_requests": 0,
+          "simulated_marginal_usd_micros": 0,
+          "elapsed_ms": {
+            "total": 198.603,
+            "median": 39.639,
+            "maximum": 39.796,
+            "sample_sd": 16.089,
+            "paired_median_delta": -0.001,
+            "paired_delta_sd": 0.119,
+            "median_delta": 0.009
+          },
+          "finished": 6,
+          "store_steps": 6
+        }
+      },
+      "conformance": true,
+      "timing_review": false,
+      "features": {
+        "V_fields": {
+          "count": 12,
+          "calls_per_measurement": 20000,
+          "same_observed_result": true,
+          "baseline_median_ns": 692,
+          "candidate_median_ns": 864,
+          "paired_median_delta_ns": 174,
+          "paired_delta_sd_ns": 11,
+          "paired_delta_mad_ns": 4,
+          "above_review_threshold": false,
+          "permitted_output": true
+        },
+        "V_checkout": {
+          "count": 12,
+          "calls_per_measurement": 2500,
+          "same_observed_result": true,
+          "baseline_median_ns": 5318,
+          "candidate_median_ns": 5404,
+          "paired_median_delta_ns": 131,
+          "paired_delta_sd_ns": 148,
+          "paired_delta_mad_ns": 99,
+          "above_review_threshold": false,
+          "permitted_output": true
+        },
+        "P_search": {
+          "count": 12,
+          "calls_per_measurement": 750,
+          "same_observed_result": true,
+          "baseline_median_ns": 35060,
+          "candidate_median_ns": 35419,
+          "paired_median_delta_ns": 1164,
+          "paired_delta_sd_ns": 2127,
+          "paired_delta_mad_ns": 848,
+          "above_review_threshold": false,
+          "permitted_output": true
+        },
+        "P_unassigned": {
+          "count": 12,
+          "calls_per_measurement": 750,
+          "same_observed_result": true,
+          "baseline_median_ns": 36875,
+          "candidate_median_ns": 38766,
+          "paired_median_delta_ns": 2458,
+          "paired_delta_sd_ns": 1613,
+          "paired_delta_mad_ns": 923,
+          "above_review_threshold": false,
+          "permitted_output": true
+        },
+        "P_dedicated": {
+          "count": 12,
+          "calls_per_measurement": 750,
+          "same_observed_result": false,
+          "baseline_median_ns": 36518,
+          "candidate_median_ns": 957,
+          "paired_median_delta_ns": -35553,
+          "paired_delta_sd_ns": 1633,
+          "paired_delta_mad_ns": 361,
+          "above_review_threshold": false,
+          "permitted_output": true
+        }
+      }
+    },
+    "dist": {
+      "sha256": "f2819a2558367407e2bc447d9c0bfbda6ea8722ed01ba4304dd1d1b4fb09cbb7",
+      "axes": {
+        "entry": {
+          "count": 10,
+          "passed": 10,
+          "non_timing_differences": 0,
+          "model_requests": 66,
+          "simulated_marginal_usd_micros": 4950,
+          "peak_in_flight": 2,
+          "overlapping": 10,
+          "elapsed_ms": {
+            "total": 5904.311,
+            "median": 694.078,
+            "maximum": 694.8,
+            "sample_sd": 134.584,
+            "paired_median_delta": -1.659,
+            "paired_delta_sd": 1.404,
+            "median_delta": -1.369
+          },
+          "finished": 10,
+          "store_steps": 26
+        },
+        "budgets": {
+          "count": 15,
+          "passed": 15,
+          "non_timing_differences": 0,
+          "model_requests": 16,
+          "simulated_marginal_usd_micros": 1200,
+          "peak_in_flight": 3,
+          "overlapping": 6,
+          "elapsed_ms": {
+            "total": 1163.611,
+            "median": 110.412,
+            "maximum": 190.038,
+            "sample_sd": 77.233,
+            "paired_median_delta": -0.033,
+            "paired_delta_sd": 0.831,
+            "median_delta": -0.079
+          },
+          "peak_committed_usd_micros": 48855,
+          "cuts": 4,
+          "skips": 14
+        },
+        "ending": {
+          "count": 6,
+          "passed": 6,
+          "non_timing_differences": 0,
+          "model_requests": 0,
+          "simulated_marginal_usd_micros": 0,
+          "elapsed_ms": {
+            "total": 199.409,
+            "median": 39.84,
+            "maximum": 39.935,
+            "sample_sd": 16.213,
+            "paired_median_delta": 0.158,
+            "paired_delta_sd": 0.208,
+            "median_delta": 0.21
+          },
+          "finished": 6,
+          "store_steps": 6
+        }
+      },
+      "conformance": true,
+      "timing_review": false,
+      "features": {
+        "V_fields": {
+          "count": 12,
+          "calls_per_measurement": 20000,
+          "same_observed_result": true,
+          "baseline_median_ns": 364,
+          "candidate_median_ns": 465,
+          "paired_median_delta_ns": 101,
+          "paired_delta_sd_ns": 33,
+          "paired_delta_mad_ns": 19,
+          "above_review_threshold": false,
+          "permitted_output": true
+        },
+        "V_checkout": {
+          "count": 12,
+          "calls_per_measurement": 2500,
+          "same_observed_result": true,
+          "baseline_median_ns": 2181,
+          "candidate_median_ns": 2189,
+          "paired_median_delta_ns": 11,
+          "paired_delta_sd_ns": 21,
+          "paired_delta_mad_ns": 17,
+          "above_review_threshold": false,
+          "permitted_output": true
+        },
+        "P_search": {
+          "count": 12,
+          "calls_per_measurement": 750,
+          "same_observed_result": true,
+          "baseline_median_ns": 17295,
+          "candidate_median_ns": 16578,
+          "paired_median_delta_ns": 168,
+          "paired_delta_sd_ns": 4132,
+          "paired_delta_mad_ns": 1235,
+          "above_review_threshold": false,
+          "permitted_output": true
+        },
+        "P_unassigned": {
+          "count": 12,
+          "calls_per_measurement": 750,
+          "same_observed_result": true,
+          "baseline_median_ns": 14200,
+          "candidate_median_ns": 15423,
+          "paired_median_delta_ns": 997,
+          "paired_delta_sd_ns": 978,
+          "paired_delta_mad_ns": 335,
+          "above_review_threshold": false,
+          "permitted_output": true
+        },
+        "P_dedicated": {
+          "count": 12,
+          "calls_per_measurement": 750,
+          "same_observed_result": false,
+          "baseline_median_ns": 13643,
+          "candidate_median_ns": 357,
+          "paired_median_delta_ns": -13280,
+          "paired_delta_sd_ns": 380,
+          "paired_delta_mad_ns": 328,
+          "above_review_threshold": false,
+          "permitted_output": true
+        }
+      }
+    }
+  },
+  "verification_pass": true
+}
