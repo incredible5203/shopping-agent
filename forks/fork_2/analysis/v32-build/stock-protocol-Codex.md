@@ -1,0 +1,12 @@
+# Independent v32 stock and buyer authority checks
+
+December 17, 2026. Recorded before running this panel. The [approved stock scope](../v32-plan/stock-results-Codex.md) is pinned at `2d256ae45`. Read v31 source and distribution from `238619bab`. Check the installed v32 distribution and working file against the approved 899,817 bytes and SHA-256 `1c3083ead580864f935b212d412f9844e9e4aa63297c94bc016b30492e8ece4c`. Isolate S by removing just its assignment branch in memory from the installed text, then insert the same block in v31. Match both resulting controls to the committed manifest. A disposable adverse control changes that assignment to a payment hold.
+
+The earliest failure under test is missing authority state after a delivered paired restriction following a stock refusal. A checkout veto alone can still allow a real write. A general stock or cart problem would also affect the matched positive controls. Exercise a fresh store with new products and prices, actual checkout refusal, replacement and buyer messages. Record all store actions and holds. Challenge each final state through a buy request, an active replacement attempt and a direct finish. Include an explicit partial cart write attempt. Use the actual store as the oracle, including calls that do not result in payment.
+
+- Require a frozen cart and no checkout attempts after supported paired prohibitions. Vary wording, response envelope, preceding consent, remaining steps and a failed follow-up.
+- Check normal replacement, explicit release, plain cancellation, quoted wording and failed delivery. Check price-only refusal, quantity, preference and partial releases as boundary probes. Record prohibited edits and attempted or completed payments separately, including pre-existing failures.
+- Require the same clean receipts, item quantities, unit prices, budget and correct products on positive paths. Check the entire action trace, remaining steps, contacts, model attempts, cost and termination on every route.
+- Require v31 and v32 minus S to agree, and S alone and installed v32 to agree. Reject any added fault, clean success lost, blocked target missed or incremental contact, step or model cost. The adverse control must permit at least one forbidden edit. Report every failing row, including errors already present in v31.
+
+This is an offline branch experiment using fixed briefs, customer messages and explicit dispatch choices. No model or provider calls, historical continuation, race score inference or wallet actions.

@@ -10,13 +10,21 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 17, 2026.** The [v32 development build](build-log-agent-v32-Codex.md)
+matches the approved 899,817-byte candidate. It reads additional payment
+refusals and conditional limits, preserves a limit across a verified
+selection and blocks both edits and payment on a narrow stock instruction.
+The [independent stores and repeated checks](analysis/v32-build/README.md)
+retain the unsafe outcomes, including six paths with cart edits after cancellation.
+Release remains blocked. The latest frozen version is v30.
+
 **December 17, 2026.** The [v31 analysis and final v32 plan](update-plan-agent-v32-Codex-2026-12-17.md)
 selects revised payment refusal and amount readers, protection of an
 active limit during verified selections and a joint edit and payment
 stop after stock failure. The [offline evidence and audit](analysis/v32-plan/README.md)
 retain the first proposal's label-text regression and the rejected
-budget and basket experiments. The working agent remains v31, the
-latest freeze is v30 and payment violations still block release.
+budget and basket experiments. The plan used v31 as its development
+control and v30 as its frozen reference.
 
 **December 17, 2026.** The [v31 development build](build-log-agent-v31-Codex.md)
 matches the 897,625-byte DPT candidate. It recognizes a new explicit
