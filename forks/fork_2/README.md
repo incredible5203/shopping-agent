@@ -10,6 +10,14 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 17, 2026.** [v29 paid evaluation](paid-eval-agent-v29-Codex-2026-12-17.md)
+on [the frozen file](agent_v29.py) scored 51/74. Five of 14 baskets
+earned full credit, with 37/72 credited products. Only the complete-basket
+floor passed. The [matched replay](analysis/v29-paid/impact-Codex.json)
+reproduced all 74 histories on v27, v28 and v29. The new cancellation
+stop never activated. D-F2-1 closed at $53.657222695 of $55 after
+$1.299658700 in new charges. Keep v29 frozen for evaluation only.
+
 **December 17, 2026.** [Frozen v29](freeze-agent-v29-Codex-2026-12-17.md)
 preserves the 895,921-byte build for paid evaluation. The [local gate](dist/gate-v29.json)
 passed. The cart-only payment and multi-item cancellation failures remain

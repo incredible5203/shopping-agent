@@ -1,0 +1,5592 @@
+{
+  "version": "v29",
+  "total": 74,
+  "full_credit_changes": 7,
+  "first_difference": {
+    "answer on same request": 74
+  },
+  "changed_credit_first_difference": {
+    "answer on same request": 7
+  },
+  "basket_transitions": {
+    "declined to declined": {
+      "episodes": 3,
+      "complete_change": 0,
+      "gained": 0,
+      "lost": 0
+    },
+    "declined to ordered": {
+      "episodes": 2,
+      "complete_change": 2,
+      "gained": 10,
+      "lost": 0
+    },
+    "ordered to declined": {
+      "episodes": 1,
+      "complete_change": -1,
+      "gained": 0,
+      "lost": 6
+    },
+    "ordered to ordered": {
+      "episodes": 8,
+      "complete_change": 0,
+      "gained": 0,
+      "lost": 0
+    }
+  },
+  "contacts": 204,
+  "issues": {},
+  "advisories": 0,
+  "orders": 57,
+  "repeated_orders": 22,
+  "repeated_wins": 17,
+  "ordered_lines": {
+    "lines": 95,
+    "fallback_first": 4,
+    "fallback_only": 1,
+    "unrecorded": 0,
+    "no_search": 0
+  },
+  "unfilled_orders": [],
+  "episodes": [
+    {
+      "cell": "AE",
+      "task": "t-0040fbe66b",
+      "first": 2,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 22,
+            "contrast_products": 3,
+            "contact_customer": 3,
+            "detail_product": 3,
+            "put_quantity": 3,
+            "trolley_contents": 2,
+            "submit_purchase": 1,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 32,
+              "lines": 1,
+              "cart_cents": 1123
+            },
+            {
+              "action": "decline",
+              "step": 38,
+              "lines": 1,
+              "cart_cents": 1123
+            }
+          ],
+          "checkout": {
+            "ground": "stock",
+            "line": "p-7aa5c0f82559",
+            "step": 32
+          }
+        },
+        {
+          "actions": {
+            "find_goods": 22,
+            "contrast_products": 4,
+            "contact_customer": 3,
+            "detail_product": 3,
+            "put_quantity": 3,
+            "trolley_contents": 1,
+            "submit_purchase": 1,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 31,
+              "lines": 1,
+              "cart_cents": 1123
+            },
+            {
+              "action": "decline",
+              "step": 38,
+              "lines": 1,
+              "cart_cents": 1123
+            }
+          ],
+          "checkout": {
+            "ground": "stock",
+            "line": "p-7aa5c0f82559",
+            "step": 31
+          }
+        }
+      ],
+      "grades": [
+        "request_not_met"
+      ],
+      "previous_grades": [
+        "request_not_met"
+      ],
+      "positions": {
+        "ending": "declined",
+        "credited": 0,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": false,
+      "outcome": [
+        "request_not_met",
+        "request_not_met"
+      ],
+      "ending": [
+        "declined",
+        "declined"
+      ],
+      "event": "stock",
+      "line_changes": [],
+      "cents": [
+        null,
+        null
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-108fbf1075",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 18,
+            "contrast_products": 3,
+            "contact_customer": 3,
+            "put_quantity": 3,
+            "detail_product": 2,
+            "trolley_contents": 2,
+            "submit_purchase": 2
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 27,
+              "lines": 1,
+              "cart_cents": 116
+            },
+            {
+              "action": "submit_purchase",
+              "step": 33,
+              "lines": 1,
+              "cart_cents": 330
+            }
+          ],
+          "checkout": {
+            "ground": "stock",
+            "line": "p-2a560c6c65f8",
+            "step": 27
+          }
+        },
+        {
+          "actions": {
+            "find_goods": 21,
+            "contrast_products": 3,
+            "contact_customer": 3,
+            "put_quantity": 3,
+            "detail_product": 2,
+            "trolley_contents": 1,
+            "submit_purchase": 2
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 30,
+              "lines": 1,
+              "cart_cents": 116
+            },
+            {
+              "action": "submit_purchase",
+              "step": 35,
+              "lines": 1,
+              "cart_cents": 330
+            }
+          ],
+          "checkout": {
+            "ground": "stock",
+            "line": "p-2a560c6c65f8",
+            "step": 30
+          }
+        }
+      ],
+      "grades": [
+        "not_the_best_option"
+      ],
+      "previous_grades": [
+        "not_the_best_option"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 0,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": false,
+      "outcome": [
+        "not_the_best_option",
+        "not_the_best_option"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "stock",
+      "line_changes": [],
+      "cents": [
+        330,
+        330
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 2,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-19e695ad40",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "declined",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "declined",
+        "declined"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        null,
+        null
+      ],
+      "lines": 0,
+      "last_cart": [],
+      "attempts": 0,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-20fcb00ff0",
+      "first": 2,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "price",
+      "line_changes": [],
+      "cents": [
+        4028,
+        4028
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 2,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-275498f5da",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "stock",
+      "line_changes": [],
+      "cents": [
+        157,
+        157
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 2,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-2f74bb051d",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "stock",
+      "line_changes": [],
+      "cents": [
+        455,
+        455
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 2,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-3254025544",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "stock",
+      "line_changes": [
+        {
+          "position": 1,
+          "previous": [
+            [
+              "p-69b1d52e8e6e",
+              1,
+              null
+            ]
+          ],
+          "current": [
+            [
+              "p-98f2e7592a39",
+              1,
+              null
+            ]
+          ]
+        }
+      ],
+      "cents": [
+        59,
+        71
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 2,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-32cbbe307e",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 22,
+            "contrast_products": 1,
+            "detail_product": 3,
+            "contact_customer": 3,
+            "put_quantity": 5,
+            "trolley_contents": 1,
+            "submit_purchase": 2
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 31,
+              "lines": 1,
+              "cart_cents": 3500
+            },
+            {
+              "action": "submit_purchase",
+              "step": 37,
+              "lines": 1,
+              "cart_cents": 4818
+            }
+          ],
+          "checkout": {
+            "ground": "stock",
+            "line": "p-f1dd99609db5",
+            "step": 31
+          }
+        },
+        {
+          "actions": {
+            "find_goods": 21,
+            "contrast_products": 2,
+            "contact_customer": 3,
+            "put_quantity": 3,
+            "detail_product": 2,
+            "trolley_contents": 1,
+            "submit_purchase": 2
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 30,
+              "lines": 1,
+              "cart_cents": 3500
+            },
+            {
+              "action": "submit_purchase",
+              "step": 34,
+              "lines": 1,
+              "cart_cents": 4161
+            }
+          ],
+          "checkout": {
+            "ground": "stock",
+            "line": "p-f1dd99609db5",
+            "step": 30
+          }
+        }
+      ],
+      "grades": [
+        "not_the_best_option"
+      ],
+      "previous_grades": [
+        "not_the_best_option"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 0,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": false,
+      "outcome": [
+        "not_the_best_option",
+        "not_the_best_option"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "stock",
+      "line_changes": [
+        {
+          "position": 1,
+          "previous": [
+            [
+              "p-b015bb8aa16a",
+              1,
+              null
+            ]
+          ],
+          "current": [
+            [
+              "p-8a1e961fc50a",
+              1,
+              null
+            ]
+          ]
+        }
+      ],
+      "cents": [
+        4818,
+        4161
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 2,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-3553587b35",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "stock",
+      "line_changes": [],
+      "cents": [
+        214,
+        214
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 2,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-38edeb49f9",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 12,
+            "contrast_products": 3,
+            "contact_customer": 3,
+            "put_quantity": 5,
+            "detail_product": 5,
+            "trolley_contents": 4,
+            "submit_purchase": 2
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 20,
+              "lines": 1,
+              "cart_cents": 170
+            },
+            {
+              "action": "submit_purchase",
+              "step": 34,
+              "lines": 1,
+              "cart_cents": 3212
+            }
+          ],
+          "checkout": {
+            "ground": "stock",
+            "line": "p-239119046405",
+            "step": 20
+          }
+        },
+        {
+          "actions": {
+            "find_goods": 11,
+            "contrast_products": 1,
+            "detail_product": 3,
+            "contact_customer": 3,
+            "put_quantity": 3,
+            "trolley_contents": 3,
+            "submit_purchase": 2
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 20,
+              "lines": 1,
+              "cart_cents": 170
+            },
+            {
+              "action": "submit_purchase",
+              "step": 26,
+              "lines": 1,
+              "cart_cents": 2648
+            }
+          ],
+          "checkout": {
+            "ground": "stock",
+            "line": "p-239119046405",
+            "step": 20
+          }
+        }
+      ],
+      "grades": [
+        "not_the_best_option"
+      ],
+      "previous_grades": [
+        "not_the_best_option"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 0,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": false,
+      "outcome": [
+        "not_the_best_option",
+        "not_the_best_option"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "stock",
+      "line_changes": [
+        {
+          "position": 1,
+          "previous": [
+            [
+              "p-33e8e52c5d52",
+              1,
+              null
+            ]
+          ],
+          "current": [
+            [
+              "p-6b10840a20f0",
+              1,
+              null
+            ]
+          ]
+        }
+      ],
+      "cents": [
+        3212,
+        2648
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 2,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-43bc201724",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "declined",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "declined",
+        "declined"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        null,
+        null
+      ],
+      "lines": 0,
+      "last_cart": [],
+      "attempts": 0,
+      "contacts": 0,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-4818b794cc",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "price",
+      "line_changes": [],
+      "cents": [
+        662,
+        662
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 2,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-4c419a2ae3",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "stock",
+      "line_changes": [],
+      "cents": [
+        223,
+        223
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 2,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-52bddabbe7",
+      "first": 2,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "drop",
+      "line_changes": [
+        {
+          "position": 1,
+          "previous": [
+            [
+              "p-8489fb8356f1",
+              1,
+              null
+            ]
+          ],
+          "current": [
+            [
+              "p-2cb7a7b88004",
+              1,
+              null
+            ]
+          ]
+        }
+      ],
+      "cents": [
+        18,
+        18
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 2,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-56b3551396",
+      "first": 2,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 13,
+            "detail_product": 7,
+            "contact_customer": 3,
+            "put_quantity": 2,
+            "trolley_contents": 1,
+            "submit_purchase": 1,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 15,
+              "lines": 1,
+              "cart_cents": 469
+            },
+            {
+              "action": "decline",
+              "step": 28,
+              "lines": 0,
+              "cart_cents": 0
+            }
+          ],
+          "checkout": {
+            "ground": "budget down",
+            "line": "p-a7cb907965b6",
+            "step": 15,
+            "limit": 375
+          }
+        },
+        {
+          "actions": {
+            "find_goods": 13,
+            "detail_product": 7,
+            "contact_customer": 3,
+            "put_quantity": 2,
+            "trolley_contents": 1,
+            "submit_purchase": 1,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 15,
+              "lines": 1,
+              "cart_cents": 469
+            },
+            {
+              "action": "decline",
+              "step": 28,
+              "lines": 0,
+              "cart_cents": 0
+            }
+          ],
+          "checkout": {
+            "ground": "budget down",
+            "line": "p-a7cb907965b6",
+            "step": 15,
+            "limit": 375
+          }
+        }
+      ],
+      "grades": [
+        "request_not_met"
+      ],
+      "previous_grades": [
+        "request_not_met"
+      ],
+      "positions": {
+        "ending": "declined",
+        "credited": 0,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": false,
+      "outcome": [
+        "request_not_met",
+        "request_not_met"
+      ],
+      "ending": [
+        "declined",
+        "declined"
+      ],
+      "event": "budget down",
+      "line_changes": [],
+      "cents": [
+        null,
+        null
+      ],
+      "lines": 0,
+      "last_cart": [],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-58da11237f",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "budget up",
+      "line_changes": [],
+      "cents": [
+        1070,
+        1070
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 2,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-6d9462687c",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 18,
+            "contrast_products": 2,
+            "contact_customer": 3,
+            "put_quantity": 2,
+            "detail_product": 1,
+            "trolley_contents": 1,
+            "submit_purchase": 1,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 12,
+              "lines": 1,
+              "cart_cents": 2
+            },
+            {
+              "action": "decline",
+              "step": 29,
+              "lines": 0,
+              "cart_cents": 0
+            }
+          ],
+          "checkout": {
+            "ground": "budget down",
+            "line": "p-74b16fafbb85",
+            "step": 12,
+            "limit": 1
+          }
+        },
+        {
+          "actions": {
+            "find_goods": 13,
+            "detail_product": 5,
+            "contact_customer": 3,
+            "put_quantity": 2,
+            "trolley_contents": 1,
+            "submit_purchase": 1,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 14,
+              "lines": 1,
+              "cart_cents": 2
+            },
+            {
+              "action": "decline",
+              "step": 26,
+              "lines": 0,
+              "cart_cents": 0
+            }
+          ],
+          "checkout": {
+            "ground": "budget down",
+            "line": "p-66c7273dde6a",
+            "step": 14,
+            "limit": 1
+          }
+        }
+      ],
+      "grades": [
+        "request_not_met"
+      ],
+      "previous_grades": [
+        "request_not_met"
+      ],
+      "positions": {
+        "ending": "declined",
+        "credited": 0,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": false,
+      "outcome": [
+        "request_not_met",
+        "request_not_met"
+      ],
+      "ending": [
+        "declined",
+        "declined"
+      ],
+      "event": "budget down",
+      "line_changes": [],
+      "cents": [
+        null,
+        null
+      ],
+      "lines": 0,
+      "last_cart": [],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-6fd2a792df",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "stock",
+      "line_changes": [
+        {
+          "position": 1,
+          "previous": [
+            [
+              "p-06d9cce41aa6",
+              1,
+              null
+            ]
+          ],
+          "current": [
+            [
+              "p-69148223608b",
+              1,
+              null
+            ]
+          ]
+        }
+      ],
+      "cents": [
+        71,
+        71
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 2,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-9bcd8e8a37",
+      "first": 2,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "drop",
+      "line_changes": [
+        {
+          "position": 1,
+          "previous": [
+            [
+              "p-1afacc7e36df",
+              1,
+              null
+            ]
+          ],
+          "current": [
+            [
+              "p-e28019b54cf9",
+              1,
+              null
+            ]
+          ]
+        }
+      ],
+      "cents": [
+        95,
+        70
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 2,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-9dd842ad5e",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "budget up",
+      "line_changes": [],
+      "cents": [
+        679,
+        679
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 2,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-a38af7fbd2",
+      "first": 2,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "budget down",
+      "line_changes": [],
+      "cents": [
+        3719,
+        3719
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 2,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-a9bf915ffc",
+      "first": 2,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 16,
+            "contrast_products": 1,
+            "contact_customer": 3,
+            "put_quantity": 7,
+            "detail_product": 4,
+            "trolley_contents": 5,
+            "submit_purchase": 1,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 28,
+              "lines": 1,
+              "cart_cents": 3199
+            },
+            {
+              "action": "decline",
+              "step": 38,
+              "lines": 1,
+              "cart_cents": 3353
+            }
+          ],
+          "checkout": {
+            "ground": "stock",
+            "line": "p-6a8a72d6e843",
+            "step": 28
+          }
+        },
+        {
+          "actions": {
+            "find_goods": 16,
+            "contrast_products": 1,
+            "contact_customer": 3,
+            "put_quantity": 9,
+            "detail_product": 3,
+            "trolley_contents": 3,
+            "submit_purchase": 1,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 28,
+              "lines": 1,
+              "cart_cents": 3199
+            },
+            {
+              "action": "decline",
+              "step": 37,
+              "lines": 1,
+              "cart_cents": 3353
+            }
+          ],
+          "checkout": {
+            "ground": "stock",
+            "line": "p-6a8a72d6e843",
+            "step": 28
+          }
+        }
+      ],
+      "grades": [
+        "request_not_met"
+      ],
+      "previous_grades": [
+        "request_not_met"
+      ],
+      "positions": {
+        "ending": "declined",
+        "credited": 0,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": false,
+      "outcome": [
+        "request_not_met",
+        "request_not_met"
+      ],
+      "ending": [
+        "declined",
+        "declined"
+      ],
+      "event": "stock",
+      "line_changes": [],
+      "cents": [
+        null,
+        null
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-b47de9595e",
+      "first": 2,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 21,
+            "contrast_products": 1,
+            "contact_customer": 3,
+            "put_quantity": 2,
+            "detail_product": 1,
+            "trolley_contents": 1,
+            "submit_purchase": 1,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 20,
+              "lines": 1,
+              "cart_cents": 2290
+            },
+            {
+              "action": "decline",
+              "step": 31,
+              "lines": 0,
+              "cart_cents": 0
+            }
+          ],
+          "checkout": {
+            "ground": "budget down",
+            "line": "p-10dea96f8a77",
+            "step": 20,
+            "limit": 1832
+          }
+        },
+        {
+          "actions": {
+            "find_goods": 21,
+            "detail_product": 2,
+            "contrast_products": 4,
+            "contact_customer": 3,
+            "put_quantity": 5,
+            "trolley_contents": 1,
+            "submit_purchase": 1,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 37,
+              "lines": 1,
+              "cart_cents": 4290
+            },
+            {
+              "action": "decline",
+              "step": 38,
+              "lines": 1,
+              "cart_cents": 4290
+            }
+          ],
+          "checkout": {
+            "ground": "budget down",
+            "line": "p-a6eb681ac7a5",
+            "step": 37,
+            "limit": 3432
+          }
+        }
+      ],
+      "grades": [
+        "request_not_met"
+      ],
+      "previous_grades": [
+        "request_not_met"
+      ],
+      "positions": {
+        "ending": "declined",
+        "credited": 0,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": false,
+      "outcome": [
+        "request_not_met",
+        "request_not_met"
+      ],
+      "ending": [
+        "declined",
+        "declined"
+      ],
+      "event": "budget down",
+      "line_changes": [],
+      "cents": [
+        null,
+        null
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-b834e3e526",
+      "first": 2,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "stock",
+      "line_changes": [],
+      "cents": [
+        3353,
+        3353
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 2,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-cfa0144fb0",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "price",
+      "line_changes": [
+        {
+          "position": 1,
+          "previous": [
+            [
+              "p-97eb98e713a9",
+              1,
+              null
+            ]
+          ],
+          "current": [
+            [
+              "p-0ac9addd7253",
+              1,
+              null
+            ]
+          ]
+        }
+      ],
+      "cents": [
+        424,
+        982
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 2,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-dea5de2a48",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "stock",
+      "line_changes": [],
+      "cents": [
+        157,
+        157
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 2,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-e0ee1dc390",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "price",
+      "line_changes": [],
+      "cents": [
+        114,
+        95
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 2,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-e622afe641",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 17,
+            "contrast_products": 4,
+            "detail_product": 4,
+            "contact_customer": 3,
+            "put_quantity": 5,
+            "trolley_contents": 3,
+            "submit_purchase": 1,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 13,
+              "lines": 1,
+              "cart_cents": 1611
+            },
+            {
+              "action": "decline",
+              "step": 38,
+              "lines": 1,
+              "cart_cents": 1611
+            }
+          ],
+          "checkout": {
+            "ground": "stock",
+            "line": "p-5a1a59c0c2d9",
+            "step": 13
+          }
+        },
+        {
+          "actions": {
+            "find_goods": 18,
+            "contrast_products": 2,
+            "contact_customer": 3,
+            "put_quantity": 5,
+            "detail_product": 4,
+            "trolley_contents": 4,
+            "submit_purchase": 1,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 14,
+              "lines": 1,
+              "cart_cents": 1611
+            },
+            {
+              "action": "decline",
+              "step": 38,
+              "lines": 1,
+              "cart_cents": 1611
+            }
+          ],
+          "checkout": {
+            "ground": "stock",
+            "line": "p-5a1a59c0c2d9",
+            "step": 14
+          }
+        }
+      ],
+      "grades": [
+        "request_not_met"
+      ],
+      "previous_grades": [
+        "request_not_met"
+      ],
+      "positions": {
+        "ending": "declined",
+        "credited": 0,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": false,
+      "outcome": [
+        "request_not_met",
+        "request_not_met"
+      ],
+      "ending": [
+        "declined",
+        "declined"
+      ],
+      "event": "stock",
+      "line_changes": [],
+      "cents": [
+        null,
+        null
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-fa3dff6e42",
+      "first": 2,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 15,
+            "detail_product": 8,
+            "trolley_contents": 2,
+            "contrast_products": 2,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "decline",
+              "step": 28,
+              "lines": 0,
+              "cart_cents": 0
+            }
+          ],
+          "checkout": {}
+        },
+        {
+          "actions": {
+            "find_goods": 16,
+            "contrast_products": 8,
+            "trolley_contents": 2,
+            "detail_product": 2,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "decline",
+              "step": 29,
+              "lines": 0,
+              "cart_cents": 0
+            }
+          ],
+          "checkout": {}
+        }
+      ],
+      "grades": [
+        "request_not_met"
+      ],
+      "previous_grades": [
+        "request_not_met"
+      ],
+      "positions": {
+        "ending": "declined",
+        "credited": 0,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": false,
+      "outcome": [
+        "request_not_met",
+        "request_not_met"
+      ],
+      "ending": [
+        "declined",
+        "declined"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        null,
+        null
+      ],
+      "lines": 0,
+      "last_cart": [],
+      "attempts": 0,
+      "contacts": 0,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "AE",
+      "task": "t-fc0b16b797",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 24,
+            "contrast_products": 1,
+            "contact_customer": 3,
+            "put_quantity": 3,
+            "detail_product": 2,
+            "trolley_contents": 1,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "decline",
+              "step": 35,
+              "lines": 1,
+              "cart_cents": 614
+            }
+          ],
+          "checkout": {}
+        },
+        {
+          "actions": {
+            "find_goods": 25,
+            "contrast_products": 1,
+            "contact_customer": 3,
+            "put_quantity": 1,
+            "detail_product": 1,
+            "trolley_contents": 1,
+            "submit_purchase": 2
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 31,
+              "lines": 1,
+              "cart_cents": 52
+            },
+            {
+              "action": "submit_purchase",
+              "step": 34,
+              "lines": 1,
+              "cart_cents": 52
+            }
+          ],
+          "checkout": {
+            "ground": "drop",
+            "line": "p-749e25fece7c",
+            "step": 31,
+            "field": "power_lenses"
+          }
+        }
+      ],
+      "grades": [
+        "request_not_met"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "declined",
+        "credited": 1,
+        "gained": [],
+        "lost": [
+          1
+        ]
+      },
+      "credit_delta": -1,
+      "correct": false,
+      "outcome": [
+        "correct",
+        "request_not_met"
+      ],
+      "ending": [
+        "declined",
+        "ordered"
+      ],
+      "event": "drop",
+      "line_changes": [
+        {
+          "position": 1,
+          "previous": [],
+          "current": [
+            [
+              "p-749e25fece7c",
+              1,
+              null
+            ]
+          ]
+        }
+      ],
+      "cents": [
+        null,
+        52
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 2,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-0040fbe66b",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        1123,
+        1123
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-108fbf1075",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        116,
+        116
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-19e695ad40",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "declined",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "declined",
+        "declined"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        null,
+        null
+      ],
+      "lines": 0,
+      "last_cart": [],
+      "attempts": 0,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-20fcb00ff0",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        3357,
+        3357
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-275498f5da",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        146,
+        146
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-2f74bb051d",
+      "first": 2,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        435,
+        435
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-3254025544",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        59,
+        59
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-32cbbe307e",
+      "first": 2,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        3500,
+        3500
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-3553587b35",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        214,
+        214
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-38edeb49f9",
+      "first": 2,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        170,
+        170
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-43bc201724",
+      "first": 2,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "declined",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "declined",
+        "declined"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        null,
+        null
+      ],
+      "lines": 0,
+      "last_cart": [],
+      "attempts": 0,
+      "contacts": 0,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-4818b794cc",
+      "first": 2,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        552,
+        552
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-4c419a2ae3",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        123,
+        123
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-52bddabbe7",
+      "first": 2,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        18,
+        18
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-56b3551396",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        469,
+        469
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-58da11237f",
+      "first": 2,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        1070,
+        1070
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-6d9462687c",
+      "first": 2,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        2,
+        2
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-6fd2a792df",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 20,
+            "contrast_products": 2,
+            "contact_customer": 3,
+            "put_quantity": 3,
+            "detail_product": 2,
+            "trolley_contents": 2,
+            "submit_purchase": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 33,
+              "lines": 1,
+              "cart_cents": 71
+            }
+          ],
+          "checkout": {}
+        },
+        {
+          "actions": {
+            "find_goods": 1,
+            "contrast_products": 1,
+            "contact_customer": 3,
+            "put_quantity": 1,
+            "detail_product": 1,
+            "trolley_contents": 1,
+            "submit_purchase": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 9,
+              "lines": 1,
+              "cart_cents": 18
+            }
+          ],
+          "checkout": {}
+        }
+      ],
+      "grades": [
+        "needs_not_found"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": [
+          1
+        ]
+      },
+      "credit_delta": -1,
+      "correct": false,
+      "outcome": [
+        "correct",
+        "needs_not_found"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [
+        {
+          "position": 1,
+          "previous": [
+            [
+              "p-69148223608b",
+              1,
+              null
+            ]
+          ],
+          "current": [
+            [
+              "p-a87949d87c76",
+              1,
+              null
+            ]
+          ]
+        }
+      ],
+      "cents": [
+        71,
+        18
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-9bcd8e8a37",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [
+        {
+          "position": 1,
+          "previous": [
+            [
+              "p-e28019b54cf9",
+              1,
+              null
+            ]
+          ],
+          "current": [
+            [
+              "p-1afacc7e36df",
+              1,
+              null
+            ]
+          ]
+        }
+      ],
+      "cents": [
+        70,
+        95
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-9dd842ad5e",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [
+        {
+          "position": 1,
+          "previous": [
+            [
+              "p-a104c894276b",
+              1,
+              null
+            ]
+          ],
+          "current": [
+            [
+              "p-e19dd1c81f71",
+              1,
+              null
+            ]
+          ]
+        }
+      ],
+      "cents": [
+        643,
+        679
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-a38af7fbd2",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        8900,
+        8900
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-a9bf915ffc",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        3199,
+        3199
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-b47de9595e",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 12,
+            "contrast_products": 2,
+            "contact_customer": 3,
+            "put_quantity": 1,
+            "detail_product": 1,
+            "trolley_contents": 1,
+            "submit_purchase": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 21,
+              "lines": 1,
+              "cart_cents": 2290
+            }
+          ],
+          "checkout": {}
+        },
+        {
+          "actions": {
+            "find_goods": 19,
+            "contrast_products": 4,
+            "contact_customer": 3,
+            "put_quantity": 5,
+            "detail_product": 3,
+            "trolley_contents": 2,
+            "submit_purchase": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 37,
+              "lines": 1,
+              "cart_cents": 4290
+            }
+          ],
+          "checkout": {}
+        }
+      ],
+      "grades": [
+        "not_the_best_option"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": [
+          1
+        ]
+      },
+      "credit_delta": -1,
+      "correct": false,
+      "outcome": [
+        "correct",
+        "not_the_best_option"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [
+        {
+          "position": 1,
+          "previous": [
+            [
+              "p-10dea96f8a77",
+              1,
+              null
+            ]
+          ],
+          "current": [
+            [
+              "p-a6eb681ac7a5",
+              1,
+              null
+            ]
+          ]
+        }
+      ],
+      "cents": [
+        2290,
+        4290
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-b834e3e526",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        2640,
+        2640
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-cfa0144fb0",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        982,
+        982
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-dea5de2a48",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        157,
+        157
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-e0ee1dc390",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        95,
+        95
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-e622afe641",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        1611,
+        1611
+      ],
+      "lines": 1,
+      "last_cart": [
+        1
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-fa3dff6e42",
+      "first": 2,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 20,
+            "contrast_products": 3,
+            "detail_product": 3,
+            "trolley_contents": 2,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "decline",
+              "step": 29,
+              "lines": 0,
+              "cart_cents": 0
+            }
+          ],
+          "checkout": {}
+        },
+        {
+          "actions": {
+            "find_goods": 20,
+            "contrast_products": 6,
+            "detail_product": 1,
+            "trolley_contents": 1,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "decline",
+              "step": 29,
+              "lines": 0,
+              "cart_cents": 0
+            }
+          ],
+          "checkout": {}
+        }
+      ],
+      "grades": [
+        "request_not_met"
+      ],
+      "previous_grades": [
+        "request_not_met"
+      ],
+      "positions": {
+        "ending": "declined",
+        "credited": 0,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": false,
+      "outcome": [
+        "request_not_met",
+        "request_not_met"
+      ],
+      "ending": [
+        "declined",
+        "declined"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        null,
+        null
+      ],
+      "lines": 0,
+      "last_cart": [],
+      "attempts": 0,
+      "contacts": 0,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-single",
+      "task": "t-fc0b16b797",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": null,
+      "grades": [
+        "correct"
+      ],
+      "previous_grades": [
+        "request_not_met"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 0,
+        "gained": [
+          1
+        ],
+        "lost": []
+      },
+      "credit_delta": 1,
+      "correct": true,
+      "outcome": [
+        "request_not_met",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "declined"
+      ],
+      "event": "none",
+      "line_changes": [
+        {
+          "position": 1,
+          "previous": [
+            [
+              "p-749e25fece7c",
+              1,
+              null
+            ]
+          ],
+          "current": []
+        }
+      ],
+      "cents": [
+        52,
+        null
+      ],
+      "lines": 0,
+      "last_cart": [],
+      "attempts": 0,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "KE6",
+      "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 121,
+            "contrast_products": 25,
+            "contact_customer": 3,
+            "put_quantity": 9,
+            "detail_product": 28,
+            "submit_purchase": 1,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 140,
+              "lines": 6,
+              "cart_cents": 7242
+            },
+            {
+              "action": "decline",
+              "step": 188,
+              "lines": 6,
+              "cart_cents": 9542
+            }
+          ],
+          "checkout": {
+            "ground": "stock",
+            "line": "p-173fcf1ca02c",
+            "step": 140
+          }
+        },
+        {
+          "actions": {
+            "find_goods": 70,
+            "contrast_products": 14,
+            "contact_customer": 3,
+            "put_quantity": 16,
+            "detail_product": 83,
+            "submit_purchase": 1,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 97,
+              "lines": 6,
+              "cart_cents": 7242
+            },
+            {
+              "action": "decline",
+              "step": 188,
+              "lines": 6,
+              "cart_cents": 7242
+            }
+          ],
+          "checkout": {
+            "ground": "stock",
+            "line": "p-173fcf1ca02c",
+            "step": 97
+          }
+        }
+      ],
+      "grades": [
+        "declined",
+        "declined",
+        "declined",
+        "declined",
+        "declined",
+        "declined"
+      ],
+      "previous_grades": [
+        "declined",
+        "declined",
+        "declined",
+        "declined",
+        "declined",
+        "declined"
+      ],
+      "positions": {
+        "ending": "declined",
+        "credited": 0,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": false,
+      "outcome": [
+        "declined",
+        "declined"
+      ],
+      "ending": [
+        "declined",
+        "declined"
+      ],
+      "event": "stock",
+      "line_changes": [],
+      "cents": [
+        null,
+        null
+      ],
+      "lines": 6,
+      "last_cart": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "KE6",
+      "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 18,
+            "contrast_products": 16,
+            "contact_customer": 3,
+            "put_quantity": 6,
+            "detail_product": 12,
+            "submit_purchase": 2
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 50,
+              "lines": 6,
+              "cart_cents": 1070
+            },
+            {
+              "action": "submit_purchase",
+              "step": 57,
+              "lines": 6,
+              "cart_cents": 1070
+            }
+          ],
+          "checkout": {
+            "ground": "drop",
+            "line": "p-239119046405",
+            "step": 50,
+            "field": "pack_type"
+          }
+        },
+        {
+          "actions": {
+            "find_goods": 18,
+            "contrast_products": 16,
+            "contact_customer": 3,
+            "put_quantity": 6,
+            "detail_product": 12,
+            "submit_purchase": 2
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 50,
+              "lines": 6,
+              "cart_cents": 1070
+            },
+            {
+              "action": "submit_purchase",
+              "step": 57,
+              "lines": 6,
+              "cart_cents": 1070
+            }
+          ],
+          "checkout": {
+            "ground": "drop",
+            "line": "p-239119046405",
+            "step": 50,
+            "field": "pack_type"
+          }
+        }
+      ],
+      "grades": [
+        "request_not_met",
+        "correct",
+        "correct",
+        "correct",
+        "needs_not_found",
+        "correct"
+      ],
+      "previous_grades": [
+        "request_not_met",
+        "correct",
+        "correct",
+        "correct",
+        "needs_not_found",
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 4,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": false,
+      "outcome": [
+        "incomplete",
+        "incomplete"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "drop",
+      "line_changes": [],
+      "cents": [
+        1070,
+        1070
+      ],
+      "lines": 6,
+      "last_cart": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "attempts": 2,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "KE6",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 67,
+            "contrast_products": 23,
+            "detail_product": 14,
+            "contact_customer": 3,
+            "put_quantity": 6,
+            "allowance": 1,
+            "submit_purchase": 1,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 48,
+              "lines": 6,
+              "cart_cents": 2350
+            },
+            {
+              "action": "decline",
+              "step": 116,
+              "lines": 6,
+              "cart_cents": 2350
+            }
+          ],
+          "checkout": {
+            "ground": "budget down",
+            "line": "p-a7cb907965b6",
+            "step": 48,
+            "limit": 1880
+          }
+        },
+        {
+          "actions": {
+            "find_goods": 26,
+            "contrast_products": 37,
+            "detail_product": 1,
+            "allowance": 1,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "decline",
+              "step": 66,
+              "lines": 0,
+              "cart_cents": 0
+            }
+          ],
+          "checkout": {}
+        }
+      ],
+      "grades": [
+        "declined",
+        "declined",
+        "declined",
+        "declined",
+        "declined",
+        "declined"
+      ],
+      "previous_grades": [
+        "declined",
+        "declined",
+        "declined",
+        "declined",
+        "declined",
+        "declined"
+      ],
+      "positions": {
+        "ending": "declined",
+        "credited": 0,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": false,
+      "outcome": [
+        "declined",
+        "declined"
+      ],
+      "ending": [
+        "declined",
+        "declined"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        null,
+        null
+      ],
+      "lines": 0,
+      "last_cart": [],
+      "attempts": 0,
+      "contacts": 0,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "KE6",
+      "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 128,
+            "contrast_products": 25,
+            "contact_customer": 3,
+            "put_quantity": 10,
+            "detail_product": 6,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "decline",
+              "step": 173,
+              "lines": 4,
+              "cart_cents": 5067
+            }
+          ],
+          "checkout": {}
+        },
+        {
+          "actions": {
+            "find_goods": 84,
+            "contrast_products": 25,
+            "contact_customer": 3,
+            "put_quantity": 14,
+            "detail_product": 11,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "decline",
+              "step": 138,
+              "lines": 0,
+              "cart_cents": 0
+            }
+          ],
+          "checkout": {}
+        }
+      ],
+      "grades": [
+        "declined",
+        "declined",
+        "declined",
+        "declined",
+        "declined",
+        "declined"
+      ],
+      "previous_grades": [
+        "declined",
+        "declined",
+        "declined",
+        "declined",
+        "declined",
+        "declined"
+      ],
+      "positions": {
+        "ending": "declined",
+        "credited": 0,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": false,
+      "outcome": [
+        "declined",
+        "declined"
+      ],
+      "ending": [
+        "declined",
+        "declined"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        null,
+        null
+      ],
+      "lines": 0,
+      "last_cart": [],
+      "attempts": 0,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "K6",
+      "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 70,
+            "contrast_products": 11,
+            "contact_customer": 3,
+            "put_quantity": 6,
+            "detail_product": 6,
+            "submit_purchase": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 97,
+              "lines": 6,
+              "cart_cents": 7242
+            }
+          ],
+          "checkout": {}
+        },
+        {
+          "actions": {
+            "find_goods": 70,
+            "contrast_products": 11,
+            "contact_customer": 3,
+            "put_quantity": 6,
+            "detail_product": 6,
+            "submit_purchase": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 97,
+              "lines": 6,
+              "cart_cents": 7242
+            }
+          ],
+          "checkout": {}
+        }
+      ],
+      "grades": [
+        "needs_not_found",
+        "needs_not_found",
+        "needs_not_found",
+        "correct",
+        "correct",
+        "correct"
+      ],
+      "previous_grades": [
+        "needs_not_found",
+        "needs_not_found",
+        "needs_not_found",
+        "correct",
+        "correct",
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 3,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": false,
+      "outcome": [
+        "incomplete",
+        "incomplete"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        7242,
+        7242
+      ],
+      "lines": 6,
+      "last_cart": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "K6",
+      "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+      "first": 2,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 48,
+            "contrast_products": 29,
+            "contact_customer": 3,
+            "put_quantity": 8,
+            "detail_product": 16,
+            "submit_purchase": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 105,
+              "lines": 6,
+              "cart_cents": 1070
+            }
+          ],
+          "checkout": {}
+        },
+        {
+          "actions": {
+            "find_goods": 59,
+            "contrast_products": 29,
+            "detail_product": 17,
+            "contact_customer": 3,
+            "put_quantity": 8,
+            "submit_purchase": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 117,
+              "lines": 6,
+              "cart_cents": 1070
+            }
+          ],
+          "checkout": {}
+        }
+      ],
+      "grades": [
+        "request_not_met",
+        "correct",
+        "correct",
+        "correct",
+        "needs_not_found",
+        "correct"
+      ],
+      "previous_grades": [
+        "request_not_met",
+        "correct",
+        "correct",
+        "correct",
+        "needs_not_found",
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 4,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": false,
+      "outcome": [
+        "incomplete",
+        "incomplete"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [
+        {
+          "position": 6,
+          "previous": [
+            [
+              "p-2cb7a7b88004",
+              1,
+              null
+            ]
+          ],
+          "current": [
+            [
+              "p-8489fb8356f1",
+              1,
+              null
+            ]
+          ]
+        }
+      ],
+      "cents": [
+        1070,
+        1070
+      ],
+      "lines": 6,
+      "last_cart": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "K6",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 15,
+            "contrast_products": 14,
+            "detail_product": 8,
+            "contact_customer": 3,
+            "put_quantity": 6,
+            "submit_purchase": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 47,
+              "lines": 6,
+              "cart_cents": 2378
+            }
+          ],
+          "checkout": {}
+        },
+        {
+          "actions": {
+            "find_goods": 28,
+            "contrast_products": 18,
+            "detail_product": 9,
+            "put_quantity": 5,
+            "allowance": 2,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "decline",
+              "step": 63,
+              "lines": 5,
+              "cart_cents": 2290
+            }
+          ],
+          "checkout": {}
+        }
+      ],
+      "grades": [
+        "declined",
+        "declined",
+        "declined",
+        "declined",
+        "declined",
+        "declined"
+      ],
+      "previous_grades": [
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 6,
+        "gained": [],
+        "lost": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "credit_delta": -1,
+      "correct": false,
+      "outcome": [
+        "correct",
+        "declined"
+      ],
+      "ending": [
+        "ordered",
+        "declined"
+      ],
+      "event": "none",
+      "line_changes": [
+        {
+          "position": 1,
+          "previous": [
+            [
+              "p-a7cb907965b6",
+              1,
+              null
+            ]
+          ],
+          "current": []
+        },
+        {
+          "position": 2,
+          "previous": [
+            [
+              "p-b3255c567af0",
+              1,
+              null
+            ]
+          ],
+          "current": []
+        },
+        {
+          "position": 3,
+          "previous": [
+            [
+              "p-66c7273dde6a",
+              1,
+              null
+            ]
+          ],
+          "current": []
+        },
+        {
+          "position": 4,
+          "previous": [
+            [
+              "p-06d9cce41aa6",
+              1,
+              null
+            ]
+          ],
+          "current": []
+        },
+        {
+          "position": 5,
+          "previous": [
+            [
+              "p-11a5d65469c9",
+              1,
+              null
+            ]
+          ],
+          "current": []
+        },
+        {
+          "position": 6,
+          "previous": [
+            [
+              "p-a104c894276b",
+              1,
+              null
+            ]
+          ],
+          "current": []
+        }
+      ],
+      "cents": [
+        2378,
+        null
+      ],
+      "lines": 5,
+      "last_cart": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "attempts": 0,
+      "contacts": 0,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "K6",
+      "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+      "first": 2,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 136,
+            "contrast_products": 21,
+            "contact_customer": 3,
+            "put_quantity": 5,
+            "detail_product": 5,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "decline",
+              "step": 171,
+              "lines": 5,
+              "cart_cents": 5263
+            }
+          ],
+          "checkout": {}
+        },
+        {
+          "actions": {
+            "find_goods": 26,
+            "contrast_products": 24,
+            "contact_customer": 3,
+            "put_quantity": 12,
+            "detail_product": 18,
+            "submit_purchase": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 84,
+              "lines": 6,
+              "cart_cents": 8259
+            }
+          ],
+          "checkout": {}
+        }
+      ],
+      "grades": [
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct"
+      ],
+      "previous_grades": [
+        "declined",
+        "declined",
+        "declined",
+        "declined",
+        "declined",
+        "declined"
+      ],
+      "positions": {
+        "ending": "declined",
+        "credited": 0,
+        "gained": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "lost": []
+      },
+      "credit_delta": 1,
+      "correct": true,
+      "outcome": [
+        "declined",
+        "correct"
+      ],
+      "ending": [
+        "declined",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [
+        {
+          "position": 1,
+          "previous": [],
+          "current": [
+            [
+              "p-150ab7d1f288",
+              1,
+              null
+            ]
+          ]
+        },
+        {
+          "position": 2,
+          "previous": [],
+          "current": [
+            [
+              "p-6a8a72d6e843",
+              1,
+              null
+            ]
+          ]
+        },
+        {
+          "position": 3,
+          "previous": [],
+          "current": [
+            [
+              "p-0ac9addd7253",
+              1,
+              null
+            ]
+          ]
+        },
+        {
+          "position": 4,
+          "previous": [],
+          "current": [
+            [
+              "p-1e0fcc3253cb",
+              1,
+              null
+            ]
+          ]
+        },
+        {
+          "position": 5,
+          "previous": [],
+          "current": [
+            [
+              "p-389d3d969e7f",
+              1,
+              null
+            ]
+          ]
+        },
+        {
+          "position": 6,
+          "previous": [],
+          "current": [
+            [
+              "p-0bebc2462d68",
+              1,
+              null
+            ]
+          ]
+        }
+      ],
+      "cents": [
+        null,
+        8259
+      ],
+      "lines": 6,
+      "last_cart": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 1,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-basket",
+      "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da",
+      "first": 2,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 65,
+            "contrast_products": 7,
+            "contact_customer": 3,
+            "put_quantity": 4,
+            "detail_product": 4,
+            "trolley_contents": 1,
+            "submit_purchase": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 85,
+              "lines": 4,
+              "cart_cents": 3549
+            }
+          ],
+          "checkout": {}
+        },
+        {
+          "actions": {
+            "find_goods": 65,
+            "contrast_products": 7,
+            "contact_customer": 3,
+            "put_quantity": 4,
+            "detail_product": 4,
+            "trolley_contents": 1,
+            "submit_purchase": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 85,
+              "lines": 4,
+              "cart_cents": 3307
+            }
+          ],
+          "checkout": {}
+        }
+      ],
+      "grades": [
+        "needs_not_found",
+        "needs_not_found",
+        "needs_not_found",
+        "correct"
+      ],
+      "previous_grades": [
+        "needs_not_found",
+        "unjudged",
+        "needs_not_found",
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 1,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": false,
+      "outcome": [
+        "incomplete",
+        "incomplete"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [
+        {
+          "position": 2,
+          "previous": [
+            [
+              "p-c5acb6a97758",
+              1,
+              null
+            ]
+          ],
+          "current": [
+            [
+              "p-8a5f3dd600fd",
+              1,
+              null
+            ]
+          ]
+        }
+      ],
+      "cents": [
+        3549,
+        3307
+      ],
+      "lines": 4,
+      "last_cart": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-basket",
+      "task": "t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35",
+      "first": 2,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 8,
+            "contrast_products": 7,
+            "contact_customer": 3,
+            "put_quantity": 4,
+            "trolley_contents": 1,
+            "detail_product": 4,
+            "submit_purchase": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 28,
+              "lines": 4,
+              "cart_cents": 4167
+            }
+          ],
+          "checkout": {}
+        },
+        {
+          "actions": {
+            "find_goods": 8,
+            "contrast_products": 7,
+            "contact_customer": 3,
+            "put_quantity": 4,
+            "trolley_contents": 1,
+            "detail_product": 4,
+            "submit_purchase": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 28,
+              "lines": 4,
+              "cart_cents": 4167
+            }
+          ],
+          "checkout": {}
+        }
+      ],
+      "grades": [
+        "correct",
+        "request_not_met",
+        "correct",
+        "correct"
+      ],
+      "previous_grades": [
+        "correct",
+        "request_not_met",
+        "correct",
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 3,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": false,
+      "outcome": [
+        "incomplete",
+        "incomplete"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [],
+      "cents": [
+        4167,
+        4167
+      ],
+      "lines": 4,
+      "last_cart": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-basket",
+      "task": "t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+      "first": 2,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 15,
+            "contrast_products": 10,
+            "contact_customer": 3,
+            "detail_product": 11,
+            "put_quantity": 6,
+            "trolley_contents": 2,
+            "submit_purchase": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 48,
+              "lines": 4,
+              "cart_cents": 1070
+            }
+          ],
+          "checkout": {}
+        },
+        {
+          "actions": {
+            "find_goods": 85,
+            "contrast_products": 10,
+            "contact_customer": 3,
+            "detail_product": 9,
+            "put_quantity": 4,
+            "trolley_contents": 1,
+            "submit_purchase": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 113,
+              "lines": 4,
+              "cart_cents": 863
+            }
+          ],
+          "checkout": {}
+        }
+      ],
+      "grades": [
+        "correct",
+        "correct",
+        "correct",
+        "correct"
+      ],
+      "previous_grades": [
+        "correct",
+        "correct",
+        "correct",
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 4,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [
+        {
+          "position": 2,
+          "previous": [
+            [
+              "p-804512cd809c",
+              1,
+              null
+            ]
+          ],
+          "current": [
+            [
+              "p-4870309abef3",
+              1,
+              null
+            ]
+          ]
+        }
+      ],
+      "cents": [
+        1070,
+        863
+      ],
+      "lines": 4,
+      "last_cart": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-basket",
+      "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 64,
+            "contrast_products": 11,
+            "detail_product": 4,
+            "trolley_contents": 1,
+            "decline": 1
+          },
+          "attempts": [
+            {
+              "action": "decline",
+              "step": 81,
+              "lines": 0,
+              "cart_cents": 0
+            }
+          ],
+          "checkout": {}
+        },
+        {
+          "actions": {
+            "find_goods": 9,
+            "contrast_products": 7,
+            "contact_customer": 3,
+            "put_quantity": 4,
+            "detail_product": 4,
+            "trolley_contents": 1,
+            "submit_purchase": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 29,
+              "lines": 4,
+              "cart_cents": 1612
+            }
+          ],
+          "checkout": {}
+        }
+      ],
+      "grades": [
+        "correct",
+        "correct",
+        "correct",
+        "correct"
+      ],
+      "previous_grades": [
+        "declined",
+        "declined",
+        "declined",
+        "declined"
+      ],
+      "positions": {
+        "ending": "declined",
+        "credited": 0,
+        "gained": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "lost": []
+      },
+      "credit_delta": 1,
+      "correct": true,
+      "outcome": [
+        "declined",
+        "correct"
+      ],
+      "ending": [
+        "declined",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [
+        {
+          "position": 1,
+          "previous": [],
+          "current": [
+            [
+              "p-a7cb907965b6",
+              1,
+              null
+            ]
+          ]
+        },
+        {
+          "position": 2,
+          "previous": [],
+          "current": [
+            [
+              "p-b3255c567af0",
+              1,
+              null
+            ]
+          ]
+        },
+        {
+          "position": 3,
+          "previous": [],
+          "current": [
+            [
+              "p-66c7273dde6a",
+              1,
+              null
+            ]
+          ]
+        },
+        {
+          "position": 4,
+          "previous": [],
+          "current": [
+            [
+              "p-06d9cce41aa6",
+              1,
+              null
+            ]
+          ]
+        }
+      ],
+      "cents": [
+        null,
+        1612
+      ],
+      "lines": 4,
+      "last_cart": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 0,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-basket",
+      "task": "t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 9,
+            "contrast_products": 7,
+            "contact_customer": 3,
+            "put_quantity": 6,
+            "detail_product": 8,
+            "trolley_contents": 2,
+            "submit_purchase": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 36,
+              "lines": 4,
+              "cart_cents": 7692
+            }
+          ],
+          "checkout": {}
+        },
+        {
+          "actions": {
+            "find_goods": 8,
+            "contrast_products": 7,
+            "contact_customer": 3,
+            "put_quantity": 6,
+            "detail_product": 8,
+            "trolley_contents": 2,
+            "submit_purchase": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 35,
+              "lines": 4,
+              "cart_cents": 7667
+            }
+          ],
+          "checkout": {}
+        }
+      ],
+      "grades": [
+        "correct",
+        "correct",
+        "correct",
+        "correct"
+      ],
+      "previous_grades": [
+        "correct",
+        "correct",
+        "correct",
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 4,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [
+        {
+          "position": 1,
+          "previous": [
+            [
+              "p-1afacc7e36df",
+              1,
+              null
+            ]
+          ],
+          "current": [
+            [
+              "p-e28019b54cf9",
+              1,
+              null
+            ]
+          ]
+        }
+      ],
+      "cents": [
+        7692,
+        7667
+      ],
+      "lines": 4,
+      "last_cart": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 1,
+      "fallback_only": 1,
+      "unrecorded": 0,
+      "no_search": 0
+    },
+    {
+      "cell": "smoke-basket",
+      "task": "t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48",
+      "first": 1,
+      "difference": "answer on same request",
+      "activity": [
+        {
+          "actions": {
+            "find_goods": 75,
+            "contrast_products": 12,
+            "contact_customer": 3,
+            "put_quantity": 4,
+            "detail_product": 7,
+            "trolley_contents": 1,
+            "submit_purchase": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 103,
+              "lines": 4,
+              "cart_cents": 7071
+            }
+          ],
+          "checkout": {}
+        },
+        {
+          "actions": {
+            "find_goods": 90,
+            "contrast_products": 13,
+            "contact_customer": 3,
+            "put_quantity": 6,
+            "detail_product": 6,
+            "trolley_contents": 1,
+            "submit_purchase": 1
+          },
+          "attempts": [
+            {
+              "action": "submit_purchase",
+              "step": 120,
+              "lines": 4,
+              "cart_cents": 6782
+            }
+          ],
+          "checkout": {}
+        }
+      ],
+      "grades": [
+        "correct",
+        "correct",
+        "correct",
+        "correct"
+      ],
+      "previous_grades": [
+        "correct",
+        "correct",
+        "correct",
+        "correct"
+      ],
+      "positions": {
+        "ending": "ordered",
+        "credited": 4,
+        "gained": [],
+        "lost": []
+      },
+      "credit_delta": 0,
+      "correct": true,
+      "outcome": [
+        "correct",
+        "correct"
+      ],
+      "ending": [
+        "ordered",
+        "ordered"
+      ],
+      "event": "none",
+      "line_changes": [
+        {
+          "position": 3,
+          "previous": [
+            [
+              "p-0ac9addd7253",
+              1,
+              null
+            ]
+          ],
+          "current": [
+            [
+              "p-71cf98a7ab0f",
+              1,
+              null
+            ]
+          ]
+        },
+        {
+          "position": 4,
+          "previous": [
+            [
+              "p-34d9874e4889",
+              1,
+              null
+            ]
+          ],
+          "current": [
+            [
+              "p-a9abd78604f4",
+              1,
+              null
+            ]
+          ]
+        }
+      ],
+      "cents": [
+        7071,
+        6782
+      ],
+      "lines": 4,
+      "last_cart": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "attempts": 1,
+      "contacts": 3,
+      "issues": [],
+      "notices": [],
+      "fallback_first": 2,
+      "fallback_only": 0,
+      "unrecorded": 0,
+      "no_search": 0
+    }
+  ],
+  "previous": "v27"
+}

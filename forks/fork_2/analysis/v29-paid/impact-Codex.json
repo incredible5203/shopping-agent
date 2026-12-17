@@ -1,0 +1,4866 @@
+{
+ "native": "v29",
+ "sources": {
+  "v27": "0a2813d4f4967f5ee85071af0353de5f6c1bc0c7d23c7b56783772a17565c940",
+  "v28": "47e93caf68b77011cdc2f0a736e63f5ebb07dca6e68defc6faa9520a70796b08",
+  "v29": "d0192b6c6b9622d72aafd0a59ec37557434fbe76ed3d5c5b7559d954cbcb4014"
+ },
+ "stop_probes": null,
+ "method": [
+  "Only the original wave paid for these responses. Cross replays use its exact clock and inputs.",
+  "Stop before reusing a response after a changed request, store action, observation, exchange or state.",
+  "Counters require complete replays. Matched actions and requests include verified prefixes.",
+  "Paid pair codes place the older v27 credit first. Replayed outcomes are not independent grades."
+ ],
+ "totals": {
+  "episodes": 74,
+  "credited": 51,
+  "paid_pairs": {
+   "00": 19,
+   "11": 48,
+   "10": 4,
+   "01": 3
+  },
+  "clocks": {
+   "scaled elapsed": 72,
+   "provider estimate": 2
+  },
+  "requests": 1392,
+  "actions": 2569,
+  "contacts": 204,
+  "purchases": 57,
+  "repeat_orders": 22,
+  "repeat_wins": 17,
+  "replay": {
+   "v27": {
+    "complete": 74,
+    "credited_on_complete": 51,
+    "matched_requests": 1392,
+    "matched_actions": 2569,
+    "incomplete": {},
+    "events": {
+     "replies": 204,
+     "new_order_refusal": 0,
+     "cart_stop_set": 0,
+     "cart_stop_lifted": 0,
+     "refresh_calls": 28,
+     "reserve_window": 7,
+     "skipped_preparation": 0,
+     "choice_no_dispatch": 69,
+     "direct_choice": 65,
+     "choice_as_network": 0,
+     "checkout_vetoes": 36,
+     "last_step_vetoes": 7
+    },
+    "holds": {
+     "Required choice not presented. Check eligible options.": 69
+    },
+    "vetoes": {
+     "the store has not refreshed the affected cart lines": 23,
+     "the current cart check found a problem": 13
+    },
+    "episodes_with": {
+     "replies": 68,
+     "new_order_refusal": 0,
+     "cart_stop_set": 0,
+     "cart_stop_lifted": 0,
+     "refresh_calls": 6,
+     "reserve_window": 3,
+     "skipped_preparation": 0,
+     "choice_no_dispatch": 4,
+     "direct_choice": 4,
+     "choice_as_network": 0,
+     "checkout_vetoes": 6,
+     "last_step_vetoes": 3
+    }
+   },
+   "v28": {
+    "complete": 74,
+    "credited_on_complete": 51,
+    "matched_requests": 1392,
+    "matched_actions": 2569,
+    "incomplete": {},
+    "events": {
+     "replies": 204,
+     "new_order_refusal": 0,
+     "cart_stop_set": 0,
+     "cart_stop_lifted": 0,
+     "refresh_calls": 28,
+     "reserve_window": 7,
+     "skipped_preparation": 0,
+     "choice_no_dispatch": 69,
+     "direct_choice": 65,
+     "choice_as_network": 0,
+     "checkout_vetoes": 36,
+     "last_step_vetoes": 7
+    },
+    "holds": {
+     "Required choice not presented. Check eligible options.": 69
+    },
+    "vetoes": {
+     "the store has not refreshed the affected cart lines": 23,
+     "the current cart check found a problem": 13
+    },
+    "episodes_with": {
+     "replies": 68,
+     "new_order_refusal": 0,
+     "cart_stop_set": 0,
+     "cart_stop_lifted": 0,
+     "refresh_calls": 6,
+     "reserve_window": 3,
+     "skipped_preparation": 0,
+     "choice_no_dispatch": 4,
+     "direct_choice": 4,
+     "choice_as_network": 0,
+     "checkout_vetoes": 6,
+     "last_step_vetoes": 3
+    }
+   },
+   "v29": {
+    "complete": 74,
+    "credited_on_complete": 51,
+    "matched_requests": 1392,
+    "matched_actions": 2569,
+    "incomplete": {},
+    "events": {
+     "replies": 204,
+     "new_order_refusal": 0,
+     "cart_stop_set": 0,
+     "cart_stop_lifted": 0,
+     "refresh_calls": 28,
+     "reserve_window": 7,
+     "skipped_preparation": 7,
+     "choice_no_dispatch": 69,
+     "direct_choice": 65,
+     "choice_as_network": 0,
+     "checkout_vetoes": 36,
+     "last_step_vetoes": 7
+    },
+    "holds": {
+     "Required choice not presented. Check eligible options.": 69
+    },
+    "vetoes": {
+     "the store has not refreshed the affected cart lines": 23,
+     "the current cart check found a problem": 13
+    },
+    "episodes_with": {
+     "replies": 68,
+     "new_order_refusal": 0,
+     "cart_stop_set": 0,
+     "cart_stop_lifted": 0,
+     "refresh_calls": 6,
+     "reserve_window": 3,
+     "skipped_preparation": 3,
+     "choice_no_dispatch": 4,
+     "direct_choice": 4,
+     "choice_as_network": 0,
+     "checkout_vetoes": 6,
+     "last_step_vetoes": 3
+    }
+   }
+  }
+ },
+ "groups": {
+  "AE": {
+   "episodes": 30,
+   "credited": 19,
+   "paid_pairs": {
+    "00": 10,
+    "11": 19,
+    "10": 1
+   },
+   "clocks": {
+    "scaled elapsed": 30
+   },
+   "requests": 640,
+   "actions": 784,
+   "contacts": 84,
+   "purchases": 21,
+   "repeat_orders": 21,
+   "repeat_wins": 17,
+   "replay": {
+    "v27": {
+     "complete": 30,
+     "credited_on_complete": 19,
+     "matched_requests": 640,
+     "matched_actions": 784,
+     "incomplete": {},
+     "events": {
+      "replies": 84,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 13,
+      "reserve_window": 3,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 8,
+      "direct_choice": 7,
+      "choice_as_network": 0,
+      "checkout_vetoes": 22,
+      "last_step_vetoes": 3
+     },
+     "holds": {
+      "Required choice not presented. Check eligible options.": 8
+     },
+     "vetoes": {
+      "the store has not refreshed the affected cart lines": 9,
+      "the current cart check found a problem": 13
+     },
+     "episodes_with": {
+      "replies": 28,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 5,
+      "reserve_window": 2,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 1,
+      "direct_choice": 1,
+      "choice_as_network": 0,
+      "checkout_vetoes": 5,
+      "last_step_vetoes": 2
+     }
+    },
+    "v28": {
+     "complete": 30,
+     "credited_on_complete": 19,
+     "matched_requests": 640,
+     "matched_actions": 784,
+     "incomplete": {},
+     "events": {
+      "replies": 84,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 13,
+      "reserve_window": 3,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 8,
+      "direct_choice": 7,
+      "choice_as_network": 0,
+      "checkout_vetoes": 22,
+      "last_step_vetoes": 3
+     },
+     "holds": {
+      "Required choice not presented. Check eligible options.": 8
+     },
+     "vetoes": {
+      "the store has not refreshed the affected cart lines": 9,
+      "the current cart check found a problem": 13
+     },
+     "episodes_with": {
+      "replies": 28,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 5,
+      "reserve_window": 2,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 1,
+      "direct_choice": 1,
+      "choice_as_network": 0,
+      "checkout_vetoes": 5,
+      "last_step_vetoes": 2
+     }
+    },
+    "v29": {
+     "complete": 30,
+     "credited_on_complete": 19,
+     "matched_requests": 640,
+     "matched_actions": 784,
+     "incomplete": {},
+     "events": {
+      "replies": 84,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 13,
+      "reserve_window": 3,
+      "skipped_preparation": 3,
+      "choice_no_dispatch": 8,
+      "direct_choice": 7,
+      "choice_as_network": 0,
+      "checkout_vetoes": 22,
+      "last_step_vetoes": 3
+     },
+     "holds": {
+      "Required choice not presented. Check eligible options.": 8
+     },
+     "vetoes": {
+      "the store has not refreshed the affected cart lines": 9,
+      "the current cart check found a problem": 13
+     },
+     "episodes_with": {
+      "replies": 28,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 5,
+      "reserve_window": 2,
+      "skipped_preparation": 2,
+      "choice_no_dispatch": 1,
+      "direct_choice": 1,
+      "choice_as_network": 0,
+      "checkout_vetoes": 5,
+      "last_step_vetoes": 2
+     }
+    }
+   }
+  },
+  "smoke-single": {
+   "episodes": 30,
+   "credited": 27,
+   "paid_pairs": {
+    "11": 26,
+    "10": 2,
+    "00": 1,
+    "01": 1
+   },
+   "clocks": {
+    "scaled elapsed": 30
+   },
+   "requests": 464,
+   "actions": 565,
+   "contacts": 84,
+   "purchases": 26,
+   "repeat_orders": 0,
+   "repeat_wins": 0,
+   "replay": {
+    "v27": {
+     "complete": 30,
+     "credited_on_complete": 27,
+     "matched_requests": 464,
+     "matched_actions": 565,
+     "incomplete": {},
+     "events": {
+      "replies": 84,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 0,
+      "reserve_window": 0,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 15,
+      "direct_choice": 12,
+      "choice_as_network": 0,
+      "checkout_vetoes": 0,
+      "last_step_vetoes": 0
+     },
+     "holds": {
+      "Required choice not presented. Check eligible options.": 15
+     },
+     "vetoes": {},
+     "episodes_with": {
+      "replies": 28,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 0,
+      "reserve_window": 0,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 1,
+      "direct_choice": 1,
+      "choice_as_network": 0,
+      "checkout_vetoes": 0,
+      "last_step_vetoes": 0
+     }
+    },
+    "v28": {
+     "complete": 30,
+     "credited_on_complete": 27,
+     "matched_requests": 464,
+     "matched_actions": 565,
+     "incomplete": {},
+     "events": {
+      "replies": 84,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 0,
+      "reserve_window": 0,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 15,
+      "direct_choice": 12,
+      "choice_as_network": 0,
+      "checkout_vetoes": 0,
+      "last_step_vetoes": 0
+     },
+     "holds": {
+      "Required choice not presented. Check eligible options.": 15
+     },
+     "vetoes": {},
+     "episodes_with": {
+      "replies": 28,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 0,
+      "reserve_window": 0,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 1,
+      "direct_choice": 1,
+      "choice_as_network": 0,
+      "checkout_vetoes": 0,
+      "last_step_vetoes": 0
+     }
+    },
+    "v29": {
+     "complete": 30,
+     "credited_on_complete": 27,
+     "matched_requests": 464,
+     "matched_actions": 565,
+     "incomplete": {},
+     "events": {
+      "replies": 84,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 0,
+      "reserve_window": 0,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 15,
+      "direct_choice": 12,
+      "choice_as_network": 0,
+      "checkout_vetoes": 0,
+      "last_step_vetoes": 0
+     },
+     "holds": {
+      "Required choice not presented. Check eligible options.": 15
+     },
+     "vetoes": {},
+     "episodes_with": {
+      "replies": 28,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 0,
+      "reserve_window": 0,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 1,
+      "direct_choice": 1,
+      "choice_as_network": 0,
+      "checkout_vetoes": 0,
+      "last_step_vetoes": 0
+     }
+    }
+   }
+  },
+  "KE6": {
+   "episodes": 4,
+   "credited": 0,
+   "paid_pairs": {
+    "00": 4
+   },
+   "clocks": {
+    "provider estimate": 2,
+    "scaled elapsed": 2
+   },
+   "requests": 117,
+   "actions": 449,
+   "contacts": 9,
+   "purchases": 1,
+   "repeat_orders": 1,
+   "repeat_wins": 0,
+   "replay": {
+    "v27": {
+     "complete": 4,
+     "credited_on_complete": 0,
+     "matched_requests": 117,
+     "matched_actions": 449,
+     "incomplete": {},
+     "events": {
+      "replies": 9,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 15,
+      "reserve_window": 4,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 27,
+      "direct_choice": 27,
+      "choice_as_network": 0,
+      "checkout_vetoes": 14,
+      "last_step_vetoes": 4
+     },
+     "holds": {
+      "Required choice not presented. Check eligible options.": 27
+     },
+     "vetoes": {
+      "the store has not refreshed the affected cart lines": 14
+     },
+     "episodes_with": {
+      "replies": 3,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 1,
+      "reserve_window": 1,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 1,
+      "direct_choice": 1,
+      "choice_as_network": 0,
+      "checkout_vetoes": 1,
+      "last_step_vetoes": 1
+     }
+    },
+    "v28": {
+     "complete": 4,
+     "credited_on_complete": 0,
+     "matched_requests": 117,
+     "matched_actions": 449,
+     "incomplete": {},
+     "events": {
+      "replies": 9,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 15,
+      "reserve_window": 4,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 27,
+      "direct_choice": 27,
+      "choice_as_network": 0,
+      "checkout_vetoes": 14,
+      "last_step_vetoes": 4
+     },
+     "holds": {
+      "Required choice not presented. Check eligible options.": 27
+     },
+     "vetoes": {
+      "the store has not refreshed the affected cart lines": 14
+     },
+     "episodes_with": {
+      "replies": 3,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 1,
+      "reserve_window": 1,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 1,
+      "direct_choice": 1,
+      "choice_as_network": 0,
+      "checkout_vetoes": 1,
+      "last_step_vetoes": 1
+     }
+    },
+    "v29": {
+     "complete": 4,
+     "credited_on_complete": 0,
+     "matched_requests": 117,
+     "matched_actions": 449,
+     "incomplete": {},
+     "events": {
+      "replies": 9,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 15,
+      "reserve_window": 4,
+      "skipped_preparation": 4,
+      "choice_no_dispatch": 27,
+      "direct_choice": 27,
+      "choice_as_network": 0,
+      "checkout_vetoes": 14,
+      "last_step_vetoes": 4
+     },
+     "holds": {
+      "Required choice not presented. Check eligible options.": 27
+     },
+     "vetoes": {
+      "the store has not refreshed the affected cart lines": 14
+     },
+     "episodes_with": {
+      "replies": 3,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 1,
+      "reserve_window": 1,
+      "skipped_preparation": 1,
+      "choice_no_dispatch": 1,
+      "direct_choice": 1,
+      "choice_as_network": 0,
+      "checkout_vetoes": 1,
+      "last_step_vetoes": 1
+     }
+    }
+   }
+  },
+  "K6": {
+   "episodes": 4,
+   "credited": 1,
+   "paid_pairs": {
+    "00": 2,
+    "10": 1,
+    "01": 1
+   },
+   "clocks": {
+    "scaled elapsed": 4
+   },
+   "requests": 88,
+   "actions": 361,
+   "contacts": 9,
+   "purchases": 3,
+   "repeat_orders": 0,
+   "repeat_wins": 0,
+   "replay": {
+    "v27": {
+     "complete": 4,
+     "credited_on_complete": 1,
+     "matched_requests": 88,
+     "matched_actions": 361,
+     "incomplete": {},
+     "events": {
+      "replies": 9,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 0,
+      "reserve_window": 0,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 19,
+      "direct_choice": 19,
+      "choice_as_network": 0,
+      "checkout_vetoes": 0,
+      "last_step_vetoes": 0
+     },
+     "holds": {
+      "Required choice not presented. Check eligible options.": 19
+     },
+     "vetoes": {},
+     "episodes_with": {
+      "replies": 3,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 0,
+      "reserve_window": 0,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 1,
+      "direct_choice": 1,
+      "choice_as_network": 0,
+      "checkout_vetoes": 0,
+      "last_step_vetoes": 0
+     }
+    },
+    "v28": {
+     "complete": 4,
+     "credited_on_complete": 1,
+     "matched_requests": 88,
+     "matched_actions": 361,
+     "incomplete": {},
+     "events": {
+      "replies": 9,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 0,
+      "reserve_window": 0,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 19,
+      "direct_choice": 19,
+      "choice_as_network": 0,
+      "checkout_vetoes": 0,
+      "last_step_vetoes": 0
+     },
+     "holds": {
+      "Required choice not presented. Check eligible options.": 19
+     },
+     "vetoes": {},
+     "episodes_with": {
+      "replies": 3,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 0,
+      "reserve_window": 0,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 1,
+      "direct_choice": 1,
+      "choice_as_network": 0,
+      "checkout_vetoes": 0,
+      "last_step_vetoes": 0
+     }
+    },
+    "v29": {
+     "complete": 4,
+     "credited_on_complete": 1,
+     "matched_requests": 88,
+     "matched_actions": 361,
+     "incomplete": {},
+     "events": {
+      "replies": 9,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 0,
+      "reserve_window": 0,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 19,
+      "direct_choice": 19,
+      "choice_as_network": 0,
+      "checkout_vetoes": 0,
+      "last_step_vetoes": 0
+     },
+     "holds": {
+      "Required choice not presented. Check eligible options.": 19
+     },
+     "vetoes": {},
+     "episodes_with": {
+      "replies": 3,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 0,
+      "reserve_window": 0,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 1,
+      "direct_choice": 1,
+      "choice_as_network": 0,
+      "checkout_vetoes": 0,
+      "last_step_vetoes": 0
+     }
+    }
+   }
+  },
+  "smoke-basket": {
+   "episodes": 6,
+   "credited": 4,
+   "paid_pairs": {
+    "00": 2,
+    "11": 3,
+    "01": 1
+   },
+   "clocks": {
+    "scaled elapsed": 6
+   },
+   "requests": 83,
+   "actions": 410,
+   "contacts": 18,
+   "purchases": 6,
+   "repeat_orders": 0,
+   "repeat_wins": 0,
+   "replay": {
+    "v27": {
+     "complete": 6,
+     "credited_on_complete": 4,
+     "matched_requests": 83,
+     "matched_actions": 410,
+     "incomplete": {},
+     "events": {
+      "replies": 18,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 0,
+      "reserve_window": 0,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 0,
+      "direct_choice": 0,
+      "choice_as_network": 0,
+      "checkout_vetoes": 0,
+      "last_step_vetoes": 0
+     },
+     "holds": {},
+     "vetoes": {},
+     "episodes_with": {
+      "replies": 6,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 0,
+      "reserve_window": 0,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 0,
+      "direct_choice": 0,
+      "choice_as_network": 0,
+      "checkout_vetoes": 0,
+      "last_step_vetoes": 0
+     }
+    },
+    "v28": {
+     "complete": 6,
+     "credited_on_complete": 4,
+     "matched_requests": 83,
+     "matched_actions": 410,
+     "incomplete": {},
+     "events": {
+      "replies": 18,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 0,
+      "reserve_window": 0,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 0,
+      "direct_choice": 0,
+      "choice_as_network": 0,
+      "checkout_vetoes": 0,
+      "last_step_vetoes": 0
+     },
+     "holds": {},
+     "vetoes": {},
+     "episodes_with": {
+      "replies": 6,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 0,
+      "reserve_window": 0,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 0,
+      "direct_choice": 0,
+      "choice_as_network": 0,
+      "checkout_vetoes": 0,
+      "last_step_vetoes": 0
+     }
+    },
+    "v29": {
+     "complete": 6,
+     "credited_on_complete": 4,
+     "matched_requests": 83,
+     "matched_actions": 410,
+     "incomplete": {},
+     "events": {
+      "replies": 18,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 0,
+      "reserve_window": 0,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 0,
+      "direct_choice": 0,
+      "choice_as_network": 0,
+      "checkout_vetoes": 0,
+      "last_step_vetoes": 0
+     },
+     "holds": {},
+     "vetoes": {},
+     "episodes_with": {
+      "replies": 6,
+      "new_order_refusal": 0,
+      "cart_stop_set": 0,
+      "cart_stop_lifted": 0,
+      "refresh_calls": 0,
+      "reserve_window": 0,
+      "skipped_preparation": 0,
+      "choice_no_dispatch": 0,
+      "direct_choice": 0,
+      "choice_as_network": 0,
+      "checkout_vetoes": 0,
+      "last_step_vetoes": 0
+     }
+    }
+   }
+  }
+ },
+ "episodes": [
+  {
+   "cell": "AE",
+   "task": "t-0040fbe66b",
+   "credited": false,
+   "v27_credit": false,
+   "requests": 22,
+   "actions": 38,
+   "contacts": 3,
+   "purchases": 0,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1,
+     "checkout_vetoes": 1,
+     "last_step_vetoes": 1
+    },
+    "vetoes": {
+     "the store has not refreshed the affected cart lines": 1
+    },
+    "previews": [],
+    "holds": {},
+    "matched": 22,
+    "prefix": 38,
+    "observed": {
+     "replies": 3,
+     "refresh_calls": 2,
+     "reserve_window": 1,
+     "skipped_preparation": 1
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1,
+     "checkout_vetoes": 1,
+     "last_step_vetoes": 1
+    },
+    "vetoes": {
+     "the store has not refreshed the affected cart lines": 1
+    },
+    "previews": [],
+    "holds": {},
+    "matched": 22,
+    "prefix": 38,
+    "observed": {
+     "replies": 3,
+     "refresh_calls": 2,
+     "reserve_window": 1
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1,
+     "checkout_vetoes": 1,
+     "last_step_vetoes": 1
+    },
+    "vetoes": {
+     "the store has not refreshed the affected cart lines": 1
+    },
+    "previews": [],
+    "holds": {},
+    "matched": 22,
+    "prefix": 38,
+    "observed": {
+     "replies": 3,
+     "refresh_calls": 2,
+     "reserve_window": 1
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-108fbf1075",
+   "credited": false,
+   "v27_credit": false,
+   "requests": 18,
+   "actions": 35,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 2,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 18,
+    "prefix": 35,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 18,
+    "prefix": 35,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 18,
+    "prefix": 35,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-19e695ad40",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 25,
+   "actions": 33,
+   "contacts": 3,
+   "purchases": 0,
+   "attempts": 0,
+   "v29": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 25,
+    "prefix": 33,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 25,
+    "prefix": 33,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 25,
+    "prefix": 33,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-20fcb00ff0",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 17,
+   "actions": 14,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 2,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 17,
+    "prefix": 14,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 17,
+    "prefix": 14,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 17,
+    "prefix": 14,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-275498f5da",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 17,
+   "actions": 14,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 2,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 17,
+    "prefix": 14,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 17,
+    "prefix": 14,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 17,
+    "prefix": 14,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-2f74bb051d",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 21,
+   "actions": 18,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 2,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2,
+     "checkout_vetoes": 1
+    },
+    "vetoes": {
+     "the store has not refreshed the affected cart lines": 1
+    },
+    "previews": [],
+    "holds": {},
+    "matched": 21,
+    "prefix": 18,
+    "observed": {
+     "replies": 3,
+     "refresh_calls": 1
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2,
+     "checkout_vetoes": 1
+    },
+    "vetoes": {
+     "the store has not refreshed the affected cart lines": 1
+    },
+    "previews": [],
+    "holds": {},
+    "matched": 21,
+    "prefix": 18,
+    "observed": {
+     "replies": 3,
+     "refresh_calls": 1
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2,
+     "checkout_vetoes": 1
+    },
+    "vetoes": {
+     "the store has not refreshed the affected cart lines": 1
+    },
+    "previews": [],
+    "holds": {},
+    "matched": 21,
+    "prefix": 18,
+    "observed": {
+     "replies": 3,
+     "refresh_calls": 1
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-3254025544",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 23,
+   "actions": 26,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 2,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 23,
+    "prefix": 26,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 23,
+    "prefix": 26,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 23,
+    "prefix": 26,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-32cbbe307e",
+   "credited": false,
+   "v27_credit": false,
+   "requests": 19,
+   "actions": 34,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 2,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 19,
+    "prefix": 34,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 19,
+    "prefix": 34,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 19,
+    "prefix": 34,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-3553587b35",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 18,
+   "actions": 17,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 2,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 18,
+    "prefix": 17,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 18,
+    "prefix": 17,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 18,
+    "prefix": 17,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-38edeb49f9",
+   "credited": false,
+   "v27_credit": false,
+   "requests": 20,
+   "actions": 26,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 2,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 20,
+    "prefix": 26,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 20,
+    "prefix": 26,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 20,
+    "prefix": 26,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-43bc201724",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 25,
+   "actions": 29,
+   "contacts": 0,
+   "purchases": 0,
+   "attempts": 0,
+   "v29": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 25,
+    "prefix": 29,
+    "observed": {}
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 25,
+    "prefix": 29,
+    "observed": {}
+   },
+   "v28": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 25,
+    "prefix": 29,
+    "observed": {}
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-4818b794cc",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 17,
+   "actions": 13,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 2,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 17,
+    "prefix": 13,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 17,
+    "prefix": 13,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 17,
+    "prefix": 13,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-4c419a2ae3",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 19,
+   "actions": 16,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 2,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 19,
+    "prefix": 16,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 19,
+    "prefix": 16,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 19,
+    "prefix": 16,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-52bddabbe7",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 21,
+   "actions": 34,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 2,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2,
+     "checkout_vetoes": 1
+    },
+    "vetoes": {
+     "the current cart check found a problem": 1
+    },
+    "previews": [],
+    "holds": {},
+    "matched": 21,
+    "prefix": 34,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2,
+     "checkout_vetoes": 1
+    },
+    "vetoes": {
+     "the current cart check found a problem": 1
+    },
+    "previews": [],
+    "holds": {},
+    "matched": 21,
+    "prefix": 34,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2,
+     "checkout_vetoes": 1
+    },
+    "vetoes": {
+     "the current cart check found a problem": 1
+    },
+    "previews": [],
+    "holds": {},
+    "matched": 21,
+    "prefix": 34,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-56b3551396",
+   "credited": false,
+   "v27_credit": false,
+   "requests": 20,
+   "actions": 28,
+   "contacts": 3,
+   "purchases": 0,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 20,
+    "prefix": 28,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 20,
+    "prefix": 28,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 20,
+    "prefix": 28,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-58da11237f",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 17,
+   "actions": 33,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 2,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 17,
+    "prefix": 33,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 17,
+    "prefix": 33,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 17,
+    "prefix": 33,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-6d9462687c",
+   "credited": false,
+   "v27_credit": false,
+   "requests": 22,
+   "actions": 26,
+   "contacts": 3,
+   "purchases": 0,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 22,
+    "prefix": 26,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 22,
+    "prefix": 26,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 22,
+    "prefix": 26,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-6fd2a792df",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 19,
+   "actions": 24,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 2,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 19,
+    "prefix": 24,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 19,
+    "prefix": 24,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 19,
+    "prefix": 24,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-9bcd8e8a37",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 15,
+   "actions": 11,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 2,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 15,
+    "prefix": 11,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 15,
+    "prefix": 11,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 15,
+    "prefix": 11,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-9dd842ad5e",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 17,
+   "actions": 14,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 2,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 17,
+    "prefix": 14,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 17,
+    "prefix": 14,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 17,
+    "prefix": 14,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-a38af7fbd2",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 23,
+   "actions": 31,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 2,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 23,
+    "prefix": 31,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 23,
+    "prefix": 31,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 23,
+    "prefix": 31,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-a9bf915ffc",
+   "credited": false,
+   "v27_credit": false,
+   "requests": 32,
+   "actions": 37,
+   "contacts": 3,
+   "purchases": 0,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1,
+     "checkout_vetoes": 12
+    },
+    "vetoes": {
+     "the current cart check found a problem": 12
+    },
+    "previews": [],
+    "holds": {},
+    "matched": 32,
+    "prefix": 37,
+    "observed": {
+     "replies": 3,
+     "refresh_calls": 1
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1,
+     "checkout_vetoes": 12
+    },
+    "vetoes": {
+     "the current cart check found a problem": 12
+    },
+    "previews": [],
+    "holds": {},
+    "matched": 32,
+    "prefix": 37,
+    "observed": {
+     "replies": 3,
+     "refresh_calls": 1
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1,
+     "checkout_vetoes": 12
+    },
+    "vetoes": {
+     "the current cart check found a problem": 12
+    },
+    "previews": [],
+    "holds": {},
+    "matched": 32,
+    "prefix": 37,
+    "observed": {
+     "replies": 3,
+     "refresh_calls": 1
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-b47de9595e",
+   "credited": false,
+   "v27_credit": false,
+   "requests": 24,
+   "actions": 38,
+   "contacts": 3,
+   "purchases": 0,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 24,
+    "prefix": 38,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 24,
+    "prefix": 38,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 24,
+    "prefix": 38,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-b834e3e526",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 16,
+   "actions": 14,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 2,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 16,
+    "prefix": 14,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 16,
+    "prefix": 14,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 16,
+    "prefix": 14,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-cfa0144fb0",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 26,
+   "actions": 25,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 2,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 26,
+    "prefix": 25,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 26,
+    "prefix": 25,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 26,
+    "prefix": 25,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-dea5de2a48",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 17,
+   "actions": 19,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 2,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 17,
+    "prefix": 19,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 17,
+    "prefix": 19,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 17,
+    "prefix": 19,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-e0ee1dc390",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 20,
+   "actions": 36,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 2,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 20,
+    "prefix": 36,
+    "observed": {
+     "replies": 3,
+     "refresh_calls": 1
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 20,
+    "prefix": 36,
+    "observed": {
+     "replies": 3,
+     "refresh_calls": 1
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 20,
+    "prefix": 36,
+    "observed": {
+     "replies": 3,
+     "refresh_calls": 1
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-e622afe641",
+   "credited": false,
+   "v27_credit": false,
+   "requests": 36,
+   "actions": 38,
+   "contacts": 3,
+   "purchases": 0,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1,
+     "checkout_vetoes": 7,
+     "last_step_vetoes": 2
+    },
+    "vetoes": {
+     "the store has not refreshed the affected cart lines": 7
+    },
+    "previews": [],
+    "holds": {},
+    "matched": 36,
+    "prefix": 38,
+    "observed": {
+     "replies": 3,
+     "refresh_calls": 8,
+     "reserve_window": 2,
+     "skipped_preparation": 2
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1,
+     "checkout_vetoes": 7,
+     "last_step_vetoes": 2
+    },
+    "vetoes": {
+     "the store has not refreshed the affected cart lines": 7
+    },
+    "previews": [],
+    "holds": {},
+    "matched": 36,
+    "prefix": 38,
+    "observed": {
+     "replies": 3,
+     "refresh_calls": 8,
+     "reserve_window": 2
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1,
+     "checkout_vetoes": 7,
+     "last_step_vetoes": 2
+    },
+    "vetoes": {
+     "the store has not refreshed the affected cart lines": 7
+    },
+    "previews": [],
+    "holds": {},
+    "matched": 36,
+    "prefix": 38,
+    "observed": {
+     "replies": 3,
+     "refresh_calls": 8,
+     "reserve_window": 2
+    }
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-fa3dff6e42",
+   "credited": false,
+   "v27_credit": false,
+   "requests": 39,
+   "actions": 29,
+   "contacts": 0,
+   "purchases": 0,
+   "attempts": 0,
+   "v29": {
+    "exact": true,
+    "events": {
+     "choice_no_dispatch": 8,
+     "direct_choice": 7
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {
+     "Required choice not presented. Check eligible options.": 8
+    },
+    "matched": 39,
+    "prefix": 29,
+    "observed": {}
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "choice_no_dispatch": 8,
+     "direct_choice": 7
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {
+     "Required choice not presented. Check eligible options.": 8
+    },
+    "matched": 39,
+    "prefix": 29,
+    "observed": {}
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "choice_no_dispatch": 8,
+     "direct_choice": 7
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {
+     "Required choice not presented. Check eligible options.": 8
+    },
+    "matched": 39,
+    "prefix": 29,
+    "observed": {}
+   }
+  },
+  {
+   "cell": "AE",
+   "task": "t-fc0b16b797",
+   "credited": false,
+   "v27_credit": true,
+   "requests": 15,
+   "actions": 34,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 2,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 15,
+    "prefix": 34,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 15,
+    "prefix": 34,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 2
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 15,
+    "prefix": 34,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "K6",
+   "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+   "credited": false,
+   "v27_credit": false,
+   "requests": 10,
+   "actions": 97,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 10,
+    "prefix": 97,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 10,
+    "prefix": 97,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 10,
+    "prefix": 97,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "K6",
+   "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+   "credited": false,
+   "v27_credit": false,
+   "requests": 16,
+   "actions": 117,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 16,
+    "prefix": 117,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 16,
+    "prefix": 117,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 16,
+    "prefix": 117,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "K6",
+   "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+   "credited": false,
+   "v27_credit": true,
+   "requests": 34,
+   "actions": 63,
+   "contacts": 0,
+   "purchases": 0,
+   "attempts": 0,
+   "v29": {
+    "exact": true,
+    "events": {
+     "choice_no_dispatch": 19,
+     "direct_choice": 19,
+     "threshold_checks": 3
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {
+     "Required choice not presented. Check eligible options.": 19
+    },
+    "matched": 34,
+    "prefix": 63,
+    "observed": {}
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "choice_no_dispatch": 19,
+     "direct_choice": 19,
+     "threshold_checks": 3
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {
+     "Required choice not presented. Check eligible options.": 19
+    },
+    "matched": 34,
+    "prefix": 63,
+    "observed": {}
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "choice_no_dispatch": 19,
+     "direct_choice": 19,
+     "threshold_checks": 3
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {
+     "Required choice not presented. Check eligible options.": 19
+    },
+    "matched": 34,
+    "prefix": 63,
+    "observed": {}
+   }
+  },
+  {
+   "cell": "K6",
+   "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+   "credited": true,
+   "v27_credit": false,
+   "requests": 28,
+   "actions": 84,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 28,
+    "prefix": 84,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 28,
+    "prefix": 84,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 28,
+    "prefix": 84,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "KE6",
+   "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+   "credited": false,
+   "v27_credit": false,
+   "requests": 36,
+   "actions": 188,
+   "contacts": 3,
+   "purchases": 0,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "threshold_checks": 3,
+     "checkout_vetoes": 14,
+     "last_step_vetoes": 4
+    },
+    "vetoes": {
+     "the store has not refreshed the affected cart lines": 14
+    },
+    "previews": [],
+    "holds": {},
+    "matched": 36,
+    "prefix": 188,
+    "observed": {
+     "replies": 3,
+     "refresh_calls": 15,
+     "reserve_window": 4,
+     "skipped_preparation": 4
+    }
+   },
+   "clock": "provider estimate",
+   "v27": {
+    "exact": true,
+    "events": {
+     "threshold_checks": 3,
+     "checkout_vetoes": 14,
+     "last_step_vetoes": 4
+    },
+    "vetoes": {
+     "the store has not refreshed the affected cart lines": 14
+    },
+    "previews": [],
+    "holds": {},
+    "matched": 36,
+    "prefix": 188,
+    "observed": {
+     "replies": 3,
+     "refresh_calls": 15,
+     "reserve_window": 4
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "threshold_checks": 3,
+     "checkout_vetoes": 14,
+     "last_step_vetoes": 4
+    },
+    "vetoes": {
+     "the store has not refreshed the affected cart lines": 14
+    },
+    "previews": [],
+    "holds": {},
+    "matched": 36,
+    "prefix": 188,
+    "observed": {
+     "replies": 3,
+     "refresh_calls": 15,
+     "reserve_window": 4
+    }
+   }
+  },
+  {
+   "cell": "KE6",
+   "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+   "credited": false,
+   "v27_credit": false,
+   "requests": 16,
+   "actions": 57,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 2,
+   "v29": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 16,
+    "prefix": 57,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 16,
+    "prefix": 57,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 16,
+    "prefix": 57,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "KE6",
+   "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+   "credited": false,
+   "v27_credit": false,
+   "requests": 38,
+   "actions": 66,
+   "contacts": 0,
+   "purchases": 0,
+   "attempts": 0,
+   "v29": {
+    "exact": true,
+    "events": {
+     "choice_no_dispatch": 27,
+     "direct_choice": 27,
+     "threshold_checks": 9
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {
+     "Required choice not presented. Check eligible options.": 27
+    },
+    "matched": 38,
+    "prefix": 66,
+    "observed": {}
+   },
+   "clock": "provider estimate",
+   "v27": {
+    "exact": true,
+    "events": {
+     "choice_no_dispatch": 27,
+     "direct_choice": 27,
+     "threshold_checks": 9
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {
+     "Required choice not presented. Check eligible options.": 27
+    },
+    "matched": 38,
+    "prefix": 66,
+    "observed": {}
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "choice_no_dispatch": 27,
+     "direct_choice": 27,
+     "threshold_checks": 9
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {
+     "Required choice not presented. Check eligible options.": 27
+    },
+    "matched": 38,
+    "prefix": 66,
+    "observed": {}
+   }
+  },
+  {
+   "cell": "KE6",
+   "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+   "credited": false,
+   "v27_credit": false,
+   "requests": 27,
+   "actions": 138,
+   "contacts": 3,
+   "purchases": 0,
+   "attempts": 0,
+   "v29": {
+    "exact": true,
+    "events": {
+     "threshold_checks": 4
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 27,
+    "prefix": 138,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "threshold_checks": 4
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 27,
+    "prefix": 138,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "threshold_checks": 4
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 27,
+    "prefix": 138,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da",
+   "credited": false,
+   "v27_credit": false,
+   "requests": 10,
+   "actions": 85,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 10,
+    "prefix": 85,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 10,
+    "prefix": 85,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 10,
+    "prefix": 85,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35",
+   "credited": false,
+   "v27_credit": false,
+   "requests": 10,
+   "actions": 28,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 10,
+    "prefix": 28,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 10,
+    "prefix": 28,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 10,
+    "prefix": 28,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 15,
+   "actions": 113,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 15,
+    "prefix": 113,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 15,
+    "prefix": 113,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 15,
+    "prefix": 113,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+   "credited": true,
+   "v27_credit": false,
+   "requests": 11,
+   "actions": 29,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 11,
+    "prefix": 29,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 11,
+    "prefix": 29,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 11,
+    "prefix": 29,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 11,
+   "actions": 35,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 11,
+    "prefix": 35,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 11,
+    "prefix": 35,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 11,
+    "prefix": 35,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 26,
+   "actions": 120,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 26,
+    "prefix": 120,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 26,
+    "prefix": 120,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 26,
+    "prefix": 120,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-0040fbe66b",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 16,
+   "actions": 32,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 16,
+    "prefix": 32,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 16,
+    "prefix": 32,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 16,
+    "prefix": 32,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-108fbf1075",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 13,
+   "actions": 30,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 13,
+    "prefix": 30,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 13,
+    "prefix": 30,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 13,
+    "prefix": 30,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-19e695ad40",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 21,
+   "actions": 33,
+   "contacts": 3,
+   "purchases": 0,
+   "attempts": 0,
+   "v29": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 21,
+    "prefix": 33,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 21,
+    "prefix": 33,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 21,
+    "prefix": 33,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-20fcb00ff0",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 13,
+   "actions": 11,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 13,
+    "prefix": 11,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 13,
+    "prefix": 11,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 13,
+    "prefix": 11,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-275498f5da",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 12,
+   "actions": 9,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 9,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 9,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 9,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-2f74bb051d",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 12,
+   "actions": 9,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 9,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 9,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 9,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-3254025544",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 17,
+   "actions": 13,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 17,
+    "prefix": 13,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 17,
+    "prefix": 13,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 17,
+    "prefix": 13,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-32cbbe307e",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 13,
+   "actions": 31,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 13,
+    "prefix": 31,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 13,
+    "prefix": 31,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 13,
+    "prefix": 31,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-3553587b35",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 12,
+   "actions": 9,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 9,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 9,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 9,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-38edeb49f9",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 16,
+   "actions": 30,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 16,
+    "prefix": 30,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 16,
+    "prefix": 30,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 16,
+    "prefix": 30,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-43bc201724",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 20,
+   "actions": 30,
+   "contacts": 0,
+   "purchases": 0,
+   "attempts": 0,
+   "v29": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 20,
+    "prefix": 30,
+    "observed": {}
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 20,
+    "prefix": 30,
+    "observed": {}
+   },
+   "v28": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 20,
+    "prefix": 30,
+    "observed": {}
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-4818b794cc",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 18,
+   "actions": 16,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 18,
+    "prefix": 16,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 18,
+    "prefix": 16,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 18,
+    "prefix": 16,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-4c419a2ae3",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 13,
+   "actions": 11,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 13,
+    "prefix": 11,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 13,
+    "prefix": 11,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 13,
+    "prefix": 11,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-52bddabbe7",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 12,
+   "actions": 9,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 9,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 9,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 9,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-56b3551396",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 13,
+   "actions": 11,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 13,
+    "prefix": 11,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 13,
+    "prefix": 11,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 13,
+    "prefix": 11,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-58da11237f",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 14,
+   "actions": 29,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 14,
+    "prefix": 29,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 14,
+    "prefix": 29,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 14,
+    "prefix": 29,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-6d9462687c",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 12,
+   "actions": 11,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 11,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 11,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 11,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-6fd2a792df",
+   "credited": false,
+   "v27_credit": true,
+   "requests": 11,
+   "actions": 9,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 11,
+    "prefix": 9,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 11,
+    "prefix": 9,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 11,
+    "prefix": 9,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-9bcd8e8a37",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 12,
+   "actions": 9,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 9,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 9,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 9,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-9dd842ad5e",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 12,
+   "actions": 12,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 12,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 12,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 12,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-a38af7fbd2",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 12,
+   "actions": 9,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 9,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 9,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 9,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-a9bf915ffc",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 17,
+   "actions": 35,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 17,
+    "prefix": 35,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 17,
+    "prefix": 35,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 17,
+    "prefix": 35,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-b47de9595e",
+   "credited": false,
+   "v27_credit": true,
+   "requests": 20,
+   "actions": 37,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 20,
+    "prefix": 37,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 20,
+    "prefix": 37,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 20,
+    "prefix": 37,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-b834e3e526",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 13,
+   "actions": 12,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 13,
+    "prefix": 12,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 13,
+    "prefix": 12,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 13,
+    "prefix": 12,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-cfa0144fb0",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 20,
+   "actions": 18,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 20,
+    "prefix": 18,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 20,
+    "prefix": 18,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 20,
+    "prefix": 18,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-dea5de2a48",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 14,
+   "actions": 14,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 14,
+    "prefix": 14,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 14,
+    "prefix": 14,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 14,
+    "prefix": 14,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-e0ee1dc390",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 12,
+   "actions": 9,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 9,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 9,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 12,
+    "prefix": 9,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-e622afe641",
+   "credited": true,
+   "v27_credit": true,
+   "requests": 14,
+   "actions": 13,
+   "contacts": 3,
+   "purchases": 1,
+   "attempts": 1,
+   "v29": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 14,
+    "prefix": 13,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 14,
+    "prefix": 13,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "short_range_calls": 1
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 14,
+    "prefix": 13,
+    "observed": {
+     "replies": 3
+    }
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-fa3dff6e42",
+   "credited": false,
+   "v27_credit": false,
+   "requests": 42,
+   "actions": 29,
+   "contacts": 0,
+   "purchases": 0,
+   "attempts": 0,
+   "v29": {
+    "exact": true,
+    "events": {
+     "choice_no_dispatch": 15,
+     "direct_choice": 12
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {
+     "Required choice not presented. Check eligible options.": 15
+    },
+    "matched": 42,
+    "prefix": 29,
+    "observed": {}
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {
+     "choice_no_dispatch": 15,
+     "direct_choice": 12
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {
+     "Required choice not presented. Check eligible options.": 15
+    },
+    "matched": 42,
+    "prefix": 29,
+    "observed": {}
+   },
+   "v28": {
+    "exact": true,
+    "events": {
+     "choice_no_dispatch": 15,
+     "direct_choice": 12
+    },
+    "vetoes": {},
+    "previews": [],
+    "holds": {
+     "Required choice not presented. Check eligible options.": 15
+    },
+    "matched": 42,
+    "prefix": 29,
+    "observed": {}
+   }
+  },
+  {
+   "cell": "smoke-single",
+   "task": "t-fc0b16b797",
+   "credited": true,
+   "v27_credit": false,
+   "requests": 18,
+   "actions": 35,
+   "contacts": 3,
+   "purchases": 0,
+   "attempts": 0,
+   "v29": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 18,
+    "prefix": 35,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "clock": "scaled elapsed",
+   "v27": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 18,
+    "prefix": 35,
+    "observed": {
+     "replies": 3
+    }
+   },
+   "v28": {
+    "exact": true,
+    "events": {},
+    "vetoes": {},
+    "previews": [],
+    "holds": {},
+    "matched": 18,
+    "prefix": 35,
+    "observed": {
+     "replies": 3
+    }
+   }
+  }
+ ]
+}
