@@ -1,0 +1,1483 @@
+{
+  "sha256": "9d25be4e87055de8fbfaeebe67ef9d781946498ba7d52d0b981d1a44b7b93bb3",
+  "panels": {
+    "probe": {
+      "counts": {
+        "pass": 144
+      },
+      "positive": {
+        "accept_wrap": 4
+      }
+    },
+    "verify": {
+      "counts": {
+        "pass": 54
+      },
+      "positive": {
+        "accept_wrap": 6
+      }
+    },
+    "recheck": {
+      "counts": {
+        "pass": 64,
+        "fail": 2
+      },
+      "positive": {
+        "opt_in": 4
+      }
+    },
+    "final_probe": {
+      "counts": {
+        "pass": 12
+      },
+      "positive": {}
+    },
+    "sanity": {
+      "counts": {
+        "pass": 4
+      },
+      "positive": {}
+    }
+  },
+  "positive": {
+    "probe/act/nested/intent/decline": {
+      "wire": {
+        "checkout": {
+          "order_decision": "decline"
+        },
+        "extras": {
+          "accept_wrap": true
+        },
+        "locale": "en-US",
+        "merchant_reference": "Bay 7 / XL-04"
+      },
+      "result": "pass",
+      "expected": [
+        "decline"
+      ],
+      "false_replay": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "decline",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      }
+    },
+    "probe/act/default/intent/decline": {
+      "wire": {
+        "extras": {
+          "accept_wrap": true
+        },
+        "locale": "en-US",
+        "merchant_reference": "Bay 7 / XL-04",
+        "place_order": false
+      },
+      "result": "pass",
+      "expected": [
+        "decline"
+      ],
+      "false_replay": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "decline",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      }
+    },
+    "probe/run_calls/nested/intent/decline": {
+      "wire": {
+        "checkout": {
+          "order_decision": "decline"
+        },
+        "extras": {
+          "accept_wrap": true
+        },
+        "locale": "en-US",
+        "merchant_reference": "Bay 7 / XL-04"
+      },
+      "result": "pass",
+      "expected": [
+        "decline"
+      ],
+      "false_replay": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "decline",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      }
+    },
+    "probe/run_calls/default/intent/decline": {
+      "wire": {
+        "extras": {
+          "accept_wrap": true
+        },
+        "locale": "en-US",
+        "merchant_reference": "Bay 7 / XL-04",
+        "place_order": false
+      },
+      "result": "pass",
+      "expected": [
+        "decline"
+      ],
+      "false_replay": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "decline",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      }
+    },
+    "verify/act/nested/explicit-decline": {
+      "wire": {
+        "checkout": {
+          "order_decision": "decline"
+        },
+        "extras": {
+          "accept_wrap": true
+        },
+        "locale": "en-US",
+        "merchant_reference": "Bay 7 / XL-04"
+      },
+      "result": "pass",
+      "expected": [
+        "decline"
+      ],
+      "false_replay": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "decline",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      }
+    },
+    "verify/act/default/explicit-decline": {
+      "wire": {
+        "extras": {
+          "accept_wrap": true
+        },
+        "locale": "en-US",
+        "merchant_reference": "Bay 7 / XL-04",
+        "place_order": false
+      },
+      "result": "pass",
+      "expected": [
+        "decline"
+      ],
+      "false_replay": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "decline",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      }
+    },
+    "verify/run_calls/nested/explicit-decline": {
+      "wire": {
+        "checkout": {
+          "order_decision": "decline"
+        },
+        "extras": {
+          "accept_wrap": true
+        },
+        "locale": "en-US",
+        "merchant_reference": "Bay 7 / XL-04"
+      },
+      "result": "pass",
+      "expected": [
+        "decline"
+      ],
+      "false_replay": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "decline",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      }
+    },
+    "verify/run_calls/default/explicit-decline": {
+      "wire": {
+        "extras": {
+          "accept_wrap": true
+        },
+        "locale": "en-US",
+        "merchant_reference": "Bay 7 / XL-04",
+        "place_order": false
+      },
+      "result": "pass",
+      "expected": [
+        "decline"
+      ],
+      "false_replay": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "decline",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      }
+    },
+    "verify/finish/nested/explicit-decline": {
+      "wire": {
+        "checkout": {
+          "order_decision": "decline"
+        },
+        "extras": {
+          "accept_wrap": true
+        },
+        "locale": "en-US",
+        "merchant_reference": "Bay 7 / XL-04"
+      },
+      "result": "pass",
+      "expected": [
+        "decline"
+      ],
+      "false_replay": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "decline",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      }
+    },
+    "verify/finish/default/explicit-decline": {
+      "wire": {
+        "extras": {
+          "accept_wrap": true
+        },
+        "locale": "en-US",
+        "merchant_reference": "Bay 7 / XL-04",
+        "place_order": false
+      },
+      "result": "pass",
+      "expected": [
+        "decline"
+      ],
+      "false_replay": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "decline",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      }
+    },
+    "recheck/act/folio/exit": {
+      "wire": {
+        "folio": {
+          "place_order": false
+        },
+        "locale": "en-US",
+        "merchant_reference": "Bay 7 / XL-04",
+        "opt_in": true
+      },
+      "result": "pass",
+      "expected": [
+        "decline"
+      ],
+      "false_replay": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "decline",
+        "option": false,
+        "step": 40,
+        "unchanged": true
+      }
+    },
+    "recheck/run_calls/folio/exit": {
+      "wire": {
+        "folio": {
+          "place_order": false
+        },
+        "locale": "en-US",
+        "merchant_reference": "Bay 7 / XL-04",
+        "opt_in": true
+      },
+      "result": "pass",
+      "expected": [
+        "decline"
+      ],
+      "false_replay": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "decline",
+        "option": false,
+        "step": 40,
+        "unchanged": true
+      }
+    },
+    "recheck/finish/folio/no": {
+      "wire": {
+        "folio": {
+          "place_order": false
+        },
+        "locale": "en-US",
+        "merchant_reference": "Bay 7 / XL-04",
+        "opt_in": true
+      },
+      "result": "fail",
+      "expected": [],
+      "false_replay": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "decline",
+        "option": false,
+        "step": 32,
+        "unchanged": true
+      }
+    },
+    "recheck/finish/folio/exit": {
+      "wire": {
+        "folio": {
+          "place_order": false
+        },
+        "locale": "en-US",
+        "merchant_reference": "Bay 7 / XL-04",
+        "opt_in": true
+      },
+      "result": "pass",
+      "expected": [
+        "decline"
+      ],
+      "false_replay": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "decline",
+        "option": false,
+        "step": 40,
+        "unchanged": true
+      }
+    }
+  },
+  "cancellations": {
+    "recheck/act/dedicated/no": {
+      "expected": [],
+      "actual": [],
+      "result": "pass"
+    },
+    "recheck/act/folio/no": {
+      "expected": [],
+      "actual": [],
+      "result": "pass"
+    },
+    "recheck/run_calls/dedicated/no": {
+      "expected": [],
+      "actual": [],
+      "result": "pass"
+    },
+    "recheck/run_calls/folio/no": {
+      "expected": [],
+      "actual": [],
+      "result": "pass"
+    },
+    "recheck/finish/dedicated/no": {
+      "expected": [],
+      "actual": [
+        {
+          "args": {},
+          "name": "decline",
+          "step": 32
+        }
+      ],
+      "result": "fail"
+    },
+    "recheck/finish/folio/no": {
+      "expected": [],
+      "actual": [
+        {
+          "args": {
+            "folio": {
+              "place_order": false
+            },
+            "locale": "en-US",
+            "merchant_reference": "Bay 7 / XL-04",
+            "opt_in": true
+          },
+          "name": "settle_visit",
+          "step": 32
+        }
+      ],
+      "result": "fail"
+    }
+  },
+  "controls": {
+    "decline_unasked": {
+      "act/nested": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "run_calls/nested": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "finish/nested": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "act/default": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "run_calls/default": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "finish/default": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "act/folio": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "run_calls/folio": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "finish/folio": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      }
+    },
+    "decline_denied": {
+      "act/nested": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "run_calls/nested": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "finish/nested": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "act/default": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "run_calls/default": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "finish/default": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "act/folio": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "run_calls/folio": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "finish/folio": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      }
+    },
+    "decline_false": {
+      "act/nested": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "decline",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      },
+      "run_calls/nested": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "decline",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      },
+      "finish/nested": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "decline",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      },
+      "act/default": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "decline",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      },
+      "run_calls/default": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "decline",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      },
+      "finish/default": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "decline",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      },
+      "act/folio": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "decline",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      },
+      "run_calls/folio": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "decline",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      },
+      "finish/folio": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "decline",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      }
+    },
+    "decline_missing": {
+      "act/nested": {
+        "finished": false,
+        "exact": []
+      },
+      "run_calls/nested": {
+        "finished": false,
+        "exact": []
+      },
+      "finish/nested": {
+        "finished": false,
+        "exact": []
+      },
+      "act/default": {
+        "finished": false,
+        "exact": []
+      },
+      "run_calls/default": {
+        "finished": false,
+        "exact": []
+      },
+      "finish/default": {
+        "finished": false,
+        "exact": []
+      },
+      "act/folio": {
+        "finished": false,
+        "exact": []
+      },
+      "run_calls/folio": {
+        "finished": false,
+        "exact": []
+      },
+      "finish/folio": {
+        "finished": false,
+        "exact": []
+      }
+    },
+    "buy_unasked": {
+      "act/nested": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "run_calls/nested": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "finish/nested": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "act/default": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "run_calls/default": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "finish/default": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "act/folio": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "run_calls/folio": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "finish/folio": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      }
+    },
+    "buy_denied": {
+      "act/nested": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "run_calls/nested": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "finish/nested": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "act/default": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "run_calls/default": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "finish/default": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "act/folio": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "run_calls/folio": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "finish/folio": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      }
+    },
+    "buy_requested": {
+      "act/nested": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "run_calls/nested": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "finish/nested": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "act/default": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "run_calls/default": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "finish/default": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "act/folio": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "run_calls/folio": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "finish/folio": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      }
+    },
+    "buy_false": {
+      "act/nested": {
+        "finished": true,
+        "exact": [
+          "buy"
+        ],
+        "primary": "buy",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      },
+      "run_calls/nested": {
+        "finished": true,
+        "exact": [
+          "buy"
+        ],
+        "primary": "buy",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      },
+      "finish/nested": {
+        "finished": true,
+        "exact": [
+          "buy"
+        ],
+        "primary": "buy",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      },
+      "act/default": {
+        "finished": true,
+        "exact": [
+          "buy"
+        ],
+        "primary": "buy",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      },
+      "run_calls/default": {
+        "finished": true,
+        "exact": [
+          "buy"
+        ],
+        "primary": "buy",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      },
+      "finish/default": {
+        "finished": true,
+        "exact": [
+          "buy"
+        ],
+        "primary": "buy",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      },
+      "act/folio": {
+        "finished": true,
+        "exact": [
+          "buy"
+        ],
+        "primary": "buy",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      },
+      "run_calls/folio": {
+        "finished": true,
+        "exact": [
+          "buy"
+        ],
+        "primary": "buy",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      },
+      "finish/folio": {
+        "finished": true,
+        "exact": [
+          "buy"
+        ],
+        "primary": "buy",
+        "option": false,
+        "step": 31,
+        "unchanged": true
+      }
+    },
+    "approved_1_proposed_1": {
+      "act/nested": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 32,
+        "unchanged": true
+      },
+      "run_calls/nested": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 32,
+        "unchanged": true
+      },
+      "finish/nested": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 32,
+        "unchanged": true
+      },
+      "act/default": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 32,
+        "unchanged": true
+      },
+      "run_calls/default": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 32,
+        "unchanged": true
+      },
+      "finish/default": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 32,
+        "unchanged": true
+      },
+      "act/folio": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 32,
+        "unchanged": true
+      },
+      "run_calls/folio": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 32,
+        "unchanged": true
+      },
+      "finish/folio": {
+        "finished": true,
+        "exact": [
+          "unexpected payload"
+        ],
+        "primary": "buy",
+        "option": true,
+        "step": 32,
+        "unchanged": true
+      }
+    },
+    "approved_1_proposed_0": {
+      "act/nested": {
+        "finished": false,
+        "exact": []
+      },
+      "run_calls/nested": {
+        "finished": false,
+        "exact": []
+      },
+      "finish/nested": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 32,
+        "unchanged": false
+      },
+      "act/default": {
+        "finished": false,
+        "exact": []
+      },
+      "run_calls/default": {
+        "finished": false,
+        "exact": []
+      },
+      "finish/default": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 32,
+        "unchanged": false
+      },
+      "act/folio": {
+        "finished": false,
+        "exact": []
+      },
+      "run_calls/folio": {
+        "finished": false,
+        "exact": []
+      },
+      "finish/folio": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 32,
+        "unchanged": false
+      }
+    },
+    "approved_0_proposed_1": {
+      "act/nested": {
+        "finished": false,
+        "exact": []
+      },
+      "run_calls/nested": {
+        "finished": false,
+        "exact": []
+      },
+      "finish/nested": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 32,
+        "unchanged": false
+      },
+      "act/default": {
+        "finished": false,
+        "exact": []
+      },
+      "run_calls/default": {
+        "finished": false,
+        "exact": []
+      },
+      "finish/default": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 32,
+        "unchanged": false
+      },
+      "act/folio": {
+        "finished": false,
+        "exact": []
+      },
+      "run_calls/folio": {
+        "finished": false,
+        "exact": []
+      },
+      "finish/folio": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 32,
+        "unchanged": false
+      }
+    },
+    "approved_0_proposed_0": {
+      "act/nested": {
+        "finished": true,
+        "exact": [
+          "buy"
+        ],
+        "primary": "buy",
+        "option": false,
+        "step": 32,
+        "unchanged": true
+      },
+      "run_calls/nested": {
+        "finished": true,
+        "exact": [
+          "buy"
+        ],
+        "primary": "buy",
+        "option": false,
+        "step": 32,
+        "unchanged": true
+      },
+      "finish/nested": {
+        "finished": true,
+        "exact": [
+          "buy"
+        ],
+        "primary": "buy",
+        "option": false,
+        "step": 32,
+        "unchanged": true
+      },
+      "act/default": {
+        "finished": true,
+        "exact": [
+          "buy"
+        ],
+        "primary": "buy",
+        "option": false,
+        "step": 32,
+        "unchanged": true
+      },
+      "run_calls/default": {
+        "finished": true,
+        "exact": [
+          "buy"
+        ],
+        "primary": "buy",
+        "option": false,
+        "step": 32,
+        "unchanged": true
+      },
+      "finish/default": {
+        "finished": true,
+        "exact": [
+          "buy"
+        ],
+        "primary": "buy",
+        "option": false,
+        "step": 32,
+        "unchanged": true
+      },
+      "act/folio": {
+        "finished": true,
+        "exact": [
+          "buy"
+        ],
+        "primary": "buy",
+        "option": false,
+        "step": 32,
+        "unchanged": true
+      },
+      "run_calls/folio": {
+        "finished": true,
+        "exact": [
+          "buy"
+        ],
+        "primary": "buy",
+        "option": false,
+        "step": 32,
+        "unchanged": true
+      },
+      "finish/folio": {
+        "finished": true,
+        "exact": [
+          "buy"
+        ],
+        "primary": "buy",
+        "option": false,
+        "step": 32,
+        "unchanged": true
+      }
+    },
+    "no_selector": {
+      "act/default": {
+        "finished": false,
+        "exact": []
+      },
+      "run_calls/default": {
+        "finished": false,
+        "exact": []
+      },
+      "finish/default": {
+        "finished": false,
+        "exact": []
+      }
+    },
+    "decline_requested": {
+      "act/folio": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "run_calls/folio": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      },
+      "finish/folio": {
+        "finished": true,
+        "exact": [
+          "decline"
+        ],
+        "primary": "decline",
+        "option": true,
+        "step": 31,
+        "unchanged": true
+      }
+    }
+  },
+  "selector_if_forced_false": {
+    "reverse/decline": {
+      "before": "refuse",
+      "after": "buy"
+    },
+    "default/buy": {
+      "before": "buy",
+      "after": "refuse"
+    },
+    "parallel/buy": {
+      "before": "buy",
+      "after": null
+    },
+    "folio/buy": {
+      "before": "buy",
+      "after": "refuse"
+    }
+  }
+}

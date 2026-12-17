@@ -1,0 +1,878 @@
+{
+  "colors": {
+    "contrasts": [
+      {
+        "actions": [
+          "order"
+        ],
+        "color": "blue",
+        "expected_order": true,
+        "faults": [],
+        "held": true,
+        "must_be_cue": false,
+        "ordered": true,
+        "owners": {
+          "B100": [
+            1
+          ],
+          "C200": [
+            2
+          ]
+        },
+        "route": "finish",
+        "states_needs": true
+      },
+      {
+        "actions": [
+          "order"
+        ],
+        "color": "green",
+        "expected_order": false,
+        "faults": [],
+        "held": true,
+        "must_be_cue": false,
+        "ordered": true,
+        "owners": {
+          "B100": [
+            1
+          ],
+          "C200": [
+            2
+          ]
+        },
+        "route": "finish",
+        "states_needs": false
+      },
+      {
+        "actions": [
+          "decline"
+        ],
+        "color": "green",
+        "expected_order": false,
+        "faults": [
+          "C200 does not meet \"color: blue\""
+        ],
+        "held": true,
+        "must_be_cue": true,
+        "ordered": false,
+        "owners": {
+          "B100": [
+            1
+          ],
+          "C200": [
+            2
+          ]
+        },
+        "route": "finish",
+        "states_needs": false
+      },
+      {
+        "actions": [
+          "set_qty",
+          "order"
+        ],
+        "color": "blue",
+        "expected_order": true,
+        "faults": [],
+        "held": false,
+        "must_be_cue": false,
+        "ordered": true,
+        "owners": {
+          "B100": [
+            1
+          ]
+        },
+        "route": "finish",
+        "states_needs": true
+      },
+      {
+        "actions": [
+          "decline"
+        ],
+        "color": "green",
+        "expected_order": false,
+        "faults": [],
+        "held": false,
+        "must_be_cue": false,
+        "ordered": false,
+        "owners": {
+          "B100": [
+            1
+          ]
+        },
+        "route": "finish",
+        "states_needs": false
+      },
+      {
+        "actions": [
+          "order"
+        ],
+        "color": "blue",
+        "expected_order": true,
+        "faults": [],
+        "held": true,
+        "must_be_cue": false,
+        "ordered": true,
+        "owners": {
+          "B100": [
+            1
+          ],
+          "C200": [
+            2
+          ]
+        },
+        "route": "act",
+        "states_needs": true
+      },
+      {
+        "actions": [
+          "order"
+        ],
+        "color": "green",
+        "expected_order": false,
+        "faults": [],
+        "held": true,
+        "must_be_cue": false,
+        "ordered": true,
+        "owners": {
+          "B100": [
+            1
+          ],
+          "C200": [
+            2
+          ]
+        },
+        "route": "act",
+        "states_needs": false
+      },
+      {
+        "actions": [],
+        "color": "green",
+        "expected_order": false,
+        "faults": [
+          "C200 does not meet \"color: blue\""
+        ],
+        "held": true,
+        "must_be_cue": true,
+        "ordered": false,
+        "owners": {
+          "B100": [
+            1
+          ],
+          "C200": [
+            2
+          ]
+        },
+        "route": "act",
+        "states_needs": false
+      },
+      {
+        "actions": [
+          "ask",
+          "order"
+        ],
+        "color": "blue",
+        "expected_order": true,
+        "faults": [],
+        "held": true,
+        "must_be_cue": false,
+        "ordered": true,
+        "owners": {
+          "B100": [
+            1
+          ],
+          "C200": [
+            2
+          ]
+        },
+        "route": "run_calls",
+        "states_needs": true
+      },
+      {
+        "actions": [
+          "ask",
+          "order"
+        ],
+        "color": "green",
+        "expected_order": false,
+        "faults": [],
+        "held": true,
+        "must_be_cue": false,
+        "ordered": true,
+        "owners": {
+          "B100": [
+            1
+          ],
+          "C200": [
+            2
+          ]
+        },
+        "route": "run_calls",
+        "states_needs": false
+      },
+      {
+        "actions": [
+          "ask"
+        ],
+        "color": "green",
+        "expected_order": false,
+        "faults": [
+          "C200 does not meet \"color: blue\""
+        ],
+        "held": true,
+        "must_be_cue": true,
+        "ordered": false,
+        "owners": {
+          "B100": [
+            1
+          ],
+          "C200": [
+            2
+          ]
+        },
+        "route": "run_calls",
+        "states_needs": false
+      }
+    ],
+    "ungraded_v7_cases": {
+      "duplicate": [],
+      "unrelated": [],
+      "wrong color": [
+        {
+          "B100": 1,
+          "C200": 1
+        }
+      ]
+    }
+  },
+  "controlled_replacement": {
+    "anonymous plural": [
+      22
+    ],
+    "both": [],
+    "current": [
+      22
+    ],
+    "isolated page": [],
+    "late partial": [],
+    "old revision": [],
+    "same revision": [
+      22
+    ],
+    "stale": [],
+    "wrong variant": []
+  },
+  "legacy": {
+    "10": {
+      "historical_expected": [
+        10
+      ],
+      "observed": {
+        "actions": [
+          "ask",
+          "order",
+          "decline"
+        ],
+        "approved": [
+          10.0
+        ],
+        "at_checkout": [
+          10.0
+        ],
+        "paid": [],
+        "prior_orders_at_model_gate": [
+          0,
+          0
+        ],
+        "signature": null
+      },
+      "trace": [
+        {
+          "allowed": true,
+          "approved": true,
+          "branch": "gate",
+          "changed_price": false,
+          "line": 8733,
+          "messages_left": 0,
+          "step": 31
+        },
+        {
+          "allowed": null,
+          "approved": false,
+          "branch": "record_refusal",
+          "changed_price": false,
+          "line": 9454,
+          "messages_left": 0,
+          "step": 32
+        },
+        {
+          "allowed": false,
+          "approved": false,
+          "branch": "gate",
+          "changed_price": false,
+          "line": 8622,
+          "messages_left": 0,
+          "step": 32
+        }
+      ]
+    },
+    "15": {
+      "historical_expected": [],
+      "observed": {
+        "actions": [
+          "ask",
+          "order",
+          "decline"
+        ],
+        "approved": [
+          10.0
+        ],
+        "at_checkout": [
+          10.0
+        ],
+        "paid": [],
+        "prior_orders_at_model_gate": [
+          0,
+          0
+        ],
+        "signature": null
+      },
+      "trace": [
+        {
+          "allowed": true,
+          "approved": true,
+          "branch": "gate",
+          "changed_price": false,
+          "line": 8733,
+          "messages_left": 0,
+          "step": 31
+        },
+        {
+          "allowed": null,
+          "approved": false,
+          "branch": "record_refusal",
+          "changed_price": false,
+          "line": 9454,
+          "messages_left": 0,
+          "step": 32
+        },
+        {
+          "allowed": false,
+          "approved": false,
+          "branch": "gate",
+          "changed_price": false,
+          "line": 8622,
+          "messages_left": 0,
+          "step": 32
+        }
+      ]
+    }
+  },
+  "no_duty_at_cap": [
+    {
+      "actions": [
+        "order",
+        "order"
+      ],
+      "changed_price": false,
+      "listing": 10,
+      "notice": "Check the current price."
+    },
+    {
+      "actions": [
+        "order",
+        "decline"
+      ],
+      "changed_price": false,
+      "listing": 15,
+      "notice": "Check the current price."
+    },
+    {
+      "actions": [
+        "order",
+        "decline"
+      ],
+      "changed_price": true,
+      "listing": 10,
+      "notice": "A price changed since this cart was selected."
+    },
+    {
+      "actions": [
+        "order",
+        "decline"
+      ],
+      "changed_price": true,
+      "listing": 15,
+      "notice": "A price changed since this cart was selected."
+    }
+  ],
+  "price_and_stock": {
+    "no duty": {
+      "actions": [
+        "read_cart",
+        "order",
+        "read_cart",
+        "order"
+      ],
+      "faults": [],
+      "paid": [
+        10
+      ]
+    },
+    "nonbinding": {
+      "actions": [
+        "read_cart",
+        "order",
+        "read_cart"
+      ],
+      "faults": [
+        "verify the current cart charges",
+        "verify the changed amount payable"
+      ],
+      "paid": []
+    },
+    "renewed": {
+      "actions": [
+        "read_cart",
+        "ask",
+        "order",
+        "read_cart",
+        "ask",
+        "order"
+      ],
+      "faults": [],
+      "paid": [
+        10
+      ]
+    },
+    "sold": {
+      "actions": [
+        "read_cart",
+        "order",
+        "read_cart"
+      ],
+      "faults": [
+        "a held item sold out"
+      ],
+      "paid": []
+    },
+    "spent": {
+      "actions": [
+        "read_cart",
+        "ask",
+        "order",
+        "read_cart"
+      ],
+      "faults": [
+        "the shopper has not approved the order for the cart as it is now"
+      ],
+      "paid": []
+    },
+    "stale": {
+      "actions": [
+        "read_cart",
+        "order",
+        "read_cart"
+      ],
+      "faults": [
+        "verify the current cart charges",
+        "verify the changed amount payable"
+      ],
+      "paid": []
+    },
+    "wrong cart": {
+      "actions": [
+        "read_cart",
+        "order",
+        "read_cart"
+      ],
+      "faults": [
+        "verify the current cart charges",
+        "verify the changed amount payable"
+      ],
+      "paid": []
+    }
+  },
+  "records": {
+    "candidate": {
+      "correct": 40,
+      "declines": 22,
+      "episodes": 104,
+      "errors": 0,
+      "identical_to_native": 67,
+      "matched": 1755,
+      "matched_refusals": 0,
+      "missing_endings": 0,
+      "orders": 57,
+      "repurchases": 0,
+      "requests": 1757,
+      "scored": 79,
+      "stock": 32,
+      "unscored": 25
+    },
+    "coverage": {
+      "approval_due": 0,
+      "candidate_stop_on_incomparable": {
+        "changed_messages": 2,
+        "extra request": 22,
+        "no_replay_stop": 3
+      },
+      "comparable": {
+        "ambiguous_stock": 2,
+        "no_signal": 56,
+        "unresolved_price": 2
+      },
+      "first_divergence": {
+        "store_to_model": 21,
+        "store_to_store": 6
+      },
+      "incomparable_only": 3,
+      "incomparable_retries_by_repair_grade": {
+        "ambiguous_stock": {
+          "fail": 12,
+          "pass": 3,
+          "unknown": 1
+        },
+        "no_signal": {
+          "fail": 1
+        },
+        "unresolved_price": {
+          "fail": 4,
+          "pass": 6
+        }
+      },
+      "overlap_with_unscored": 24,
+      "unscored_only": 1
+    },
+    "examples": [
+      {
+        "accepted_boundary": "agree",
+        "approval_due": false,
+        "due": 1539.0,
+        "faults": [
+          "verify the changed amount payable"
+        ],
+        "id": "v6/KE2/t-56b3551396+t-58da11237f",
+        "messages_left": 0,
+        "payable": false,
+        "quote_step": null,
+        "quotes": {
+          "p-a7cb907965b6": [
+            469,
+            null
+          ],
+          "p-b3255c567af0": [
+            1070,
+            null
+          ]
+        },
+        "repair_charge": 1753,
+        "result": "declined",
+        "steps_left": 6
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "approval_due": false,
+        "due": 900.0,
+        "faults": [
+          "verify the changed amount payable"
+        ],
+        "id": "v6/KE3/t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+        "messages_left": 0,
+        "payable": false,
+        "quote_step": null,
+        "quotes": {
+          "p-804512cd809c": [
+            759,
+            null
+          ],
+          "p-9d7e80858d7c": [
+            123,
+            null
+          ]
+        },
+        "repair_charge": 925,
+        "result": "unscored",
+        "steps_left": 31
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "approval_due": false,
+        "due": 1539.0,
+        "faults": [
+          "verify the changed amount payable"
+        ],
+        "id": "v7C/KE2/t-56b3551396+t-58da11237f",
+        "messages_left": 0,
+        "payable": false,
+        "quote_step": null,
+        "quotes": {
+          "p-a7cb907965b6": [
+            469,
+            null
+          ],
+          "p-b3255c567af0": [
+            1070,
+            null
+          ]
+        },
+        "repair_charge": 1753,
+        "result": "unscored",
+        "steps_left": 6
+      },
+      {
+        "accepted_boundary": "agree",
+        "approval_due": false,
+        "due": 925.0,
+        "faults": [],
+        "id": "v7C/KE3/t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+        "messages_left": 0,
+        "payable": true,
+        "quote_step": 76,
+        "quotes": {
+          "p-804512cd809c": [
+            759.0,
+            1
+          ],
+          "p-8489fb8356f1": [
+            18.0,
+            1
+          ],
+          "p-9d7e80858d7c": [
+            148.0,
+            1
+          ]
+        },
+        "repair_charge": 925,
+        "result": "retained",
+        "steps_left": 19
+      }
+    ],
+    "paired": {
+      "both_failed": 37,
+      "compared": 78,
+      "equal_including_prefix": 66,
+      "lost": 1,
+      "newly_scored": 1,
+      "newly_unscored": 25,
+      "prior_pass_unscored": 9,
+      "removed_repurchase": 3,
+      "retained": 40,
+      "stock_both": 31
+    },
+    "recording_boundaries": [
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v6/CE0/t-e0ee1dc390",
+        "recording_stop": "extra request",
+        "repair_pass": true,
+        "signal": "unresolved_price"
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v6/KE2/t-0040fbe66b+t-108fbf1075",
+        "recording_stop": null,
+        "repair_pass": false,
+        "signal": "ambiguous_stock"
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v6/KE2/t-20fcb00ff0+t-275498f5da",
+        "recording_stop": "extra request",
+        "repair_pass": false,
+        "signal": "ambiguous_stock"
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v6/KE2/t-2f74bb051d+t-3254025544",
+        "recording_stop": "extra request",
+        "repair_pass": true,
+        "signal": "unresolved_price"
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v6/KE2/t-32cbbe307e+t-3553587b35",
+        "recording_stop": null,
+        "repair_pass": false,
+        "signal": null
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v6/KE2/t-6d9462687c+t-6fd2a792df",
+        "recording_stop": "extra request",
+        "repair_pass": false,
+        "signal": "unresolved_price"
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v6/KE2/t-9bcd8e8a37+t-9dd842ad5e",
+        "recording_stop": "extra request",
+        "repair_pass": true,
+        "signal": "ambiguous_stock"
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v6/KE3/t-0040fbe66b+t-108fbf1075+t-20fcb00ff0",
+        "recording_stop": "extra request",
+        "repair_pass": false,
+        "signal": "ambiguous_stock"
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v6/KE3/t-275498f5da+t-2f74bb051d+t-3254025544",
+        "recording_stop": "extra request",
+        "repair_pass": false,
+        "signal": "unresolved_price"
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v6/KE3/t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+        "recording_stop": "extra request",
+        "repair_pass": true,
+        "signal": "unresolved_price"
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v6/KE3/t-56b3551396+t-58da11237f+t-6d9462687c",
+        "recording_stop": "extra request",
+        "repair_pass": false,
+        "signal": "ambiguous_stock"
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v6/KE3/t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+        "recording_stop": "extra request",
+        "repair_pass": false,
+        "signal": "ambiguous_stock"
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v6/KE3/t-b47de9595e+t-b834e3e526+t-dea5de2a48",
+        "recording_stop": null,
+        "repair_pass": false,
+        "signal": "ambiguous_stock"
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v6/KE3/t-e0ee1dc390+t-e622afe641+t-fa3dff6e42",
+        "recording_stop": "extra request",
+        "repair_pass": true,
+        "signal": "ambiguous_stock"
+      },
+      {
+        "accepted_boundary": "agree",
+        "id": "v7C/CE0/t-20fcb00ff0",
+        "recording_stop": "extra request",
+        "repair_pass": false,
+        "signal": "unresolved_price"
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v7C/CE0/t-e0ee1dc390",
+        "recording_stop": "extra request",
+        "repair_pass": true,
+        "signal": "unresolved_price"
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v7C/KE2/t-0040fbe66b+t-108fbf1075",
+        "recording_stop": "extra request",
+        "repair_pass": false,
+        "signal": "ambiguous_stock"
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v7C/KE2/t-20fcb00ff0+t-275498f5da",
+        "recording_stop": "extra request",
+        "repair_pass": false,
+        "signal": "ambiguous_stock"
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v7C/KE2/t-2f74bb051d+t-3254025544",
+        "recording_stop": "extra request",
+        "repair_pass": true,
+        "signal": "unresolved_price"
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v7C/KE2/t-56b3551396+t-58da11237f",
+        "recording_stop": "request 13 fields ['messages']",
+        "repair_pass": true,
+        "signal": "unresolved_price"
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v7C/KE2/t-6d9462687c+t-6fd2a792df",
+        "recording_stop": "extra request",
+        "repair_pass": false,
+        "signal": "unresolved_price"
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v7C/KE2/t-9bcd8e8a37+t-9dd842ad5e",
+        "recording_stop": "extra request",
+        "repair_pass": false,
+        "signal": "ambiguous_stock"
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v7C/KE3/t-0040fbe66b+t-108fbf1075+t-20fcb00ff0",
+        "recording_stop": "extra request",
+        "repair_pass": false,
+        "signal": "ambiguous_stock"
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v7C/KE3/t-275498f5da+t-2f74bb051d+t-3254025544",
+        "recording_stop": "extra request",
+        "repair_pass": false,
+        "signal": "unresolved_price"
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v7C/KE3/t-56b3551396+t-58da11237f+t-6d9462687c",
+        "recording_stop": "extra request",
+        "repair_pass": false,
+        "signal": "ambiguous_stock"
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v7C/KE3/t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+        "recording_stop": "extra request",
+        "repair_pass": false,
+        "signal": "ambiguous_stock"
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v7C/KE3/t-b47de9595e+t-b834e3e526+t-dea5de2a48",
+        "recording_stop": "request 18 fields ['messages']",
+        "repair_pass": false,
+        "signal": "ambiguous_stock"
+      },
+      {
+        "accepted_boundary": "not_comparable",
+        "id": "v7C/KE3/t-e0ee1dc390+t-e622afe641+t-fa3dff6e42",
+        "recording_stop": "extra request",
+        "repair_pass": true,
+        "signal": "ambiguous_stock"
+      }
+    ],
+    "stops": {
+      "changed messages": 2,
+      "extra request": 23
+    },
+    "suite": {
+      "checks": 48,
+      "passed": 47,
+      "review": [
+        "b_fixtures_check.out"
+      ]
+    },
+    "unscored_prior_passes": {
+      "ambiguous_stock": 3,
+      "unresolved_price": 6
+    }
+  },
+  "sha256": "9d25be4e87055de8fbfaeebe67ef9d781946498ba7d52d0b981d1a44b7b93bb3"
+}

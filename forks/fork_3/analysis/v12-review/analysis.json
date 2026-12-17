@@ -1,0 +1,163 @@
+{
+  "accepted_preflight": {
+    "agree": 60,
+    "not_comparable": 27
+  },
+  "archive": {
+    "CE": {
+      "correct": 40,
+      "declines": 22,
+      "episodes": 104,
+      "errors": 0,
+      "identical_to_native": 67,
+      "matched": 1755,
+      "matched_refusals": 0,
+      "missing_endings": 0,
+      "orders": 57,
+      "repurchases": 0,
+      "requests": 1757,
+      "scored": 79,
+      "stock": 32,
+      "unscored": 25
+    },
+    "KL": {
+      "correct": 11,
+      "declines": 0,
+      "episodes": 22,
+      "errors": 0,
+      "identical_to_native": 22,
+      "matched": 251,
+      "matched_refusals": 2,
+      "missing_endings": 0,
+      "orders": 22,
+      "repurchases": 0,
+      "requests": 251,
+      "scored": 22,
+      "stock": 0,
+      "unscored": 0
+    }
+  },
+  "bounds": {
+    "no_action": {
+      "additional_correct": 26,
+      "additional_correct_after_restoring_v9": 25,
+      "additional_orders_after_restoring_v9": 0,
+      "correct": 298,
+      "correct_orders": 0,
+      "earlier_floor": 321,
+      "intersection_wrong_declines": 367,
+      "min_current_stops_to_correct": 26,
+      "min_suppressed_to_correct_if_no_new_stops_vs_v12": 0,
+      "min_suppressed_wrong_orders_to_correct": 0,
+      "min_v9_stops_to_correct": 22,
+      "no_change_across_v11_and_v12_pairs": 6,
+      "paired_floor": 324,
+      "restore_v9_orders": 0,
+      "restore_v9_successes": 1,
+      "stop_cap": 29,
+      "stops": 55,
+      "transitions_from_v9": {
+        "correct_to_stop": 1,
+        "wrong_decline_to_stop": 3
+      },
+      "wrong_declines": 367,
+      "wrong_orders": 0
+    },
+    "supplemental_read_only_search": {
+      "additional_correct": 91,
+      "additional_correct_after_restoring_v9": 66,
+      "additional_orders_after_restoring_v9": 2,
+      "correct": 413,
+      "correct_orders": 115,
+      "earlier_floor": 475,
+      "intersection_wrong_declines": 172,
+      "min_current_stops_to_correct": 25,
+      "min_suppressed_to_correct_if_no_new_stops_vs_v12": 43,
+      "min_suppressed_wrong_orders_to_correct": 17,
+      "min_v9_stops_to_correct": 22,
+      "no_change_across_v11_and_v12_pairs": 6,
+      "paired_floor": 504,
+      "restore_v9_orders": 24,
+      "restore_v9_successes": 25,
+      "stop_cap": 26,
+      "stops": 51,
+      "transitions_from_v9": {
+        "correct_to_stop": 2,
+        "correct_to_wrong_decline": 23,
+        "wrong_decline_to_stop": 1,
+        "wrong_order_to_wrong_decline": 43
+      },
+      "wrong_declines": 238,
+      "wrong_orders": 18
+    }
+  },
+  "bytes": 898616,
+  "checked_comparisons_per_script": 28,
+  "common_runs": [
+    23,
+    18
+  ],
+  "inputs": {
+    "v11-review/analysis.json": "bcc30faf1b6bc672c79e8bffe39f0fb7613bd1ecb7449a72d06fd7792a56bb7c",
+    "v11-review/interfaces.json": "b04e969f9513551447bf426892852abcb18132235a324499924d7e310a5c261c",
+    "v12-build/out/interfaces.json": "1bcddde745cb468115a04eea54551ae56d039b8d58e70ceb1ed7a64106d2c2a1",
+    "v12-build/out/inventory.json": "38c86472072d81a7db451ef16685940a070222df94b231fb45bac887abf2fbb0",
+    "v12-build/out/summary.json": "53ae80f41e82340b690c6053e1f8942591f2803052e308c7402fd6f8fcb20b1f"
+  },
+  "ordinary": {
+    "matched": 605,
+    "model_requests": 8207,
+    "native_passes": 441,
+    "retained": 441,
+    "total": 634
+  },
+  "remaining": 1383,
+  "sha256": "9d25be4e87055de8fbfaeebe67ef9d781946498ba7d52d0b981d1a44b7b93bb3",
+  "source_spans_not_savings": {
+    "Cairn.allocation_faults": {
+      "bytes": 963,
+      "end": 10118,
+      "start": 10105
+    },
+    "Cairn.approval_proof": {
+      "bytes": 2292,
+      "end": 8763,
+      "start": 8735
+    },
+    "Cairn.finish": {
+      "bytes": 7758,
+      "end": 13186,
+      "start": 13064
+    },
+    "Cairn.price_limit": {
+      "bytes": 2685,
+      "end": 9848,
+      "start": 9802
+    },
+    "Cairn.review_plan": {
+      "bytes": 1720,
+      "end": 12149,
+      "start": 12118
+    },
+    "Cairn.shortlist": {
+      "bytes": 1562,
+      "end": 12110,
+      "start": 12079
+    },
+    "Cairn.stated_items": {
+      "bytes": 1485,
+      "end": 8561,
+      "start": 8542
+    },
+    "_condition": {
+      "bytes": 886,
+      "end": 4186,
+      "start": 4170
+    },
+    "_v16_rescue_plan": {
+      "bytes": 2533,
+      "end": 1439,
+      "start": 1382
+    }
+  }
+}

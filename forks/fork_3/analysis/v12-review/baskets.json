@@ -1,0 +1,558 @@
+{
+  "previews_match_native_wire": true,
+  "rows": {
+    "already cheaper": {
+      "bound": "less than",
+      "case": "already cheaper",
+      "cents": 21,
+      "feasible": [
+        [
+          "B102",
+          20
+        ]
+      ],
+      "initial": {
+        "B102": 1,
+        "C200": 1
+      },
+      "observed": {
+        "limit": "",
+        "rescue": {
+          "B102": 1,
+          "C200": 1
+        },
+        "review": {
+          "B102": 1,
+          "C200": 1
+        }
+      },
+      "steps": 10,
+      "wire": {
+        "actions": [
+          "order"
+        ],
+        "bills": [
+          20
+        ],
+        "cart": {
+          "B102": 1,
+          "C200": 1
+        },
+        "edits": [],
+        "model_calls": 0,
+        "remaining": 9,
+        "rescue_entered": false
+      }
+    },
+    "equality allowed": {
+      "bound": "at most",
+      "case": "equality allowed",
+      "cents": 21,
+      "feasible": [
+        [
+          "B100",
+          21
+        ],
+        [
+          "B102",
+          20
+        ]
+      ],
+      "initial": {
+        "B100": 1,
+        "C200": 1
+      },
+      "observed": {
+        "limit": "",
+        "rescue": {
+          "B100": 1,
+          "C200": 1
+        },
+        "review": {
+          "B100": 1,
+          "C200": 1
+        }
+      },
+      "steps": 10,
+      "wire": {
+        "actions": [
+          "order"
+        ],
+        "bills": [
+          21
+        ],
+        "cart": {
+          "B100": 1,
+          "C200": 1
+        },
+        "edits": [],
+        "model_calls": 0,
+        "remaining": 9,
+        "rescue_entered": false
+      }
+    },
+    "equivalent": {
+      "bound": "at most",
+      "case": "equivalent",
+      "cents": 20,
+      "feasible": [
+        [
+          "B102",
+          20
+        ]
+      ],
+      "initial": {
+        "B100": 1,
+        "C200": 1
+      },
+      "observed": {
+        "limit": "the updated prices exceed the budget",
+        "rescue": {
+          "B102": 1,
+          "C200": 1
+        },
+        "review": {}
+      },
+      "steps": 10,
+      "wire": {
+        "actions": [
+          "set_qty",
+          "set_qty",
+          "order"
+        ],
+        "bills": [
+          20
+        ],
+        "cart": {
+          "B102": 1,
+          "C200": 1
+        },
+        "edits": [
+          {
+            "qty": 0,
+            "sku": "B100"
+          },
+          {
+            "qty": 1,
+            "sku": "B102"
+          }
+        ],
+        "model_calls": 2,
+        "remaining": 7,
+        "rescue_entered": true
+      }
+    },
+    "four equivalent": {
+      "bound": "at most",
+      "case": "four equivalent",
+      "cents": 20,
+      "feasible": [
+        [
+          "B102",
+          20
+        ]
+      ],
+      "initial": {
+        "B100": 1,
+        "C200": 1
+      },
+      "observed": {
+        "limit": "the updated prices exceed the budget",
+        "rescue": {
+          "B102": 1,
+          "C200": 1
+        },
+        "review": {}
+      },
+      "steps": 4,
+      "wire": {
+        "actions": [
+          "set_qty",
+          "set_qty",
+          "order"
+        ],
+        "bills": [
+          20
+        ],
+        "cart": {
+          "B102": 1,
+          "C200": 1
+        },
+        "edits": [
+          {
+            "qty": 0,
+            "sku": "B100"
+          },
+          {
+            "qty": 1,
+            "sku": "B102"
+          }
+        ],
+        "model_calls": 2,
+        "remaining": 1,
+        "rescue_entered": true
+      }
+    },
+    "four strict": {
+      "bound": "less than",
+      "case": "four strict",
+      "cents": 21,
+      "feasible": [
+        [
+          "B102",
+          20
+        ]
+      ],
+      "initial": {
+        "B100": 1,
+        "C200": 1
+      },
+      "observed": {
+        "limit": "the updated prices exceed the budget",
+        "rescue": {
+          "B100": 1,
+          "C200": 1
+        },
+        "review": {
+          "B100": 1,
+          "C200": 1
+        }
+      },
+      "steps": 4,
+      "wire": {
+        "actions": [
+          "decline"
+        ],
+        "bills": [],
+        "cart": {
+          "B100": 1,
+          "C200": 1
+        },
+        "edits": [],
+        "model_calls": 3,
+        "remaining": 3,
+        "rescue_entered": true
+      }
+    },
+    "missing": {
+      "bound": "less than",
+      "case": "missing",
+      "cents": 21,
+      "feasible": [],
+      "initial": {
+        "B100": 1,
+        "C200": 1
+      },
+      "observed": {
+        "limit": "the updated prices exceed the budget",
+        "rescue": {
+          "B100": 1,
+          "C200": 1
+        },
+        "review": {
+          "B100": 1,
+          "C200": 1
+        }
+      },
+      "steps": 10,
+      "wire": {
+        "actions": [
+          "decline"
+        ],
+        "bills": [],
+        "cart": {
+          "B100": 1,
+          "C200": 1
+        },
+        "edits": [],
+        "model_calls": 3,
+        "remaining": 9,
+        "rescue_entered": true
+      }
+    },
+    "no qualifying amount": {
+      "bound": "less than",
+      "case": "no qualifying amount",
+      "cents": 20,
+      "feasible": [],
+      "initial": {
+        "B100": 1,
+        "C200": 1
+      },
+      "observed": {
+        "limit": "the updated prices exceed the budget",
+        "rescue": {
+          "B102": 1,
+          "C200": 1
+        },
+        "review": {}
+      },
+      "steps": 10,
+      "wire": {
+        "actions": [
+          "set_qty",
+          "set_qty",
+          "decline"
+        ],
+        "bills": [],
+        "cart": {
+          "B102": 1,
+          "C200": 1
+        },
+        "edits": [
+          {
+            "qty": 0,
+            "sku": "B100"
+          },
+          {
+            "qty": 1,
+            "sku": "B102"
+          }
+        ],
+        "model_calls": 2,
+        "remaining": 7,
+        "rescue_entered": true
+      }
+    },
+    "reversed": {
+      "bound": "less than",
+      "case": "reversed",
+      "cents": 21,
+      "feasible": [
+        [
+          "B102",
+          20
+        ]
+      ],
+      "initial": {
+        "B100": 1,
+        "C200": 1
+      },
+      "observed": {
+        "limit": "the updated prices exceed the budget",
+        "rescue": {
+          "B100": 1,
+          "C200": 1
+        },
+        "review": {
+          "B100": 1,
+          "C200": 1
+        }
+      },
+      "steps": 10,
+      "wire": {
+        "actions": [
+          "decline"
+        ],
+        "bills": [],
+        "cart": {
+          "B100": 1,
+          "C200": 1
+        },
+        "edits": [],
+        "model_calls": 3,
+        "remaining": 9,
+        "rescue_entered": true
+      }
+    },
+    "sold": {
+      "bound": "less than",
+      "case": "sold",
+      "cents": 21,
+      "feasible": [],
+      "initial": {
+        "B100": 1,
+        "C200": 1
+      },
+      "observed": {
+        "limit": "the updated prices exceed the budget",
+        "rescue": {
+          "B100": 1,
+          "C200": 1
+        },
+        "review": {
+          "B100": 1,
+          "C200": 1
+        }
+      },
+      "steps": 10,
+      "wire": {
+        "actions": [
+          "decline"
+        ],
+        "bills": [],
+        "cart": {
+          "B100": 1,
+          "C200": 1
+        },
+        "edits": [],
+        "model_calls": 3,
+        "remaining": 9,
+        "rescue_entered": true
+      }
+    },
+    "strict": {
+      "bound": "less than",
+      "case": "strict",
+      "cents": 21,
+      "feasible": [
+        [
+          "B102",
+          20
+        ]
+      ],
+      "initial": {
+        "B100": 1,
+        "C200": 1
+      },
+      "observed": {
+        "limit": "the updated prices exceed the budget",
+        "rescue": {
+          "B100": 1,
+          "C200": 1
+        },
+        "review": {
+          "B100": 1,
+          "C200": 1
+        }
+      },
+      "steps": 10,
+      "wire": {
+        "actions": [
+          "decline"
+        ],
+        "bills": [],
+        "cart": {
+          "B100": 1,
+          "C200": 1
+        },
+        "edits": [],
+        "model_calls": 3,
+        "remaining": 9,
+        "rescue_entered": true
+      }
+    },
+    "strict higher": {
+      "bound": "less than",
+      "case": "strict higher",
+      "cents": 22,
+      "feasible": [
+        [
+          "B100",
+          21
+        ],
+        [
+          "B102",
+          20
+        ]
+      ],
+      "initial": {
+        "B100": 1,
+        "C200": 1
+      },
+      "observed": {
+        "limit": "",
+        "rescue": {
+          "B100": 1,
+          "C200": 1
+        },
+        "review": {
+          "B100": 1,
+          "C200": 1
+        }
+      },
+      "steps": 10,
+      "wire": {
+        "actions": [
+          "order"
+        ],
+        "bills": [
+          21
+        ],
+        "cart": {
+          "B100": 1,
+          "C200": 1
+        },
+        "edits": [],
+        "model_calls": 0,
+        "remaining": 9,
+        "rescue_entered": false
+      }
+    },
+    "three equivalent": {
+      "bound": "at most",
+      "case": "three equivalent",
+      "cents": 20,
+      "feasible": [
+        [
+          "B102",
+          20
+        ]
+      ],
+      "initial": {
+        "B100": 1,
+        "C200": 1
+      },
+      "observed": {
+        "limit": "the updated prices exceed the budget",
+        "rescue": {
+          "B102": 1,
+          "C200": 1
+        },
+        "review": {}
+      },
+      "steps": 3,
+      "wire": {
+        "actions": [
+          "decline"
+        ],
+        "bills": [],
+        "cart": {
+          "B100": 1,
+          "C200": 1
+        },
+        "edits": [],
+        "model_calls": 2,
+        "remaining": 2,
+        "rescue_entered": false
+      }
+    },
+    "wrong color": {
+      "bound": "less than",
+      "case": "wrong color",
+      "cents": 21,
+      "feasible": [],
+      "initial": {
+        "B100": 1,
+        "C200": 1
+      },
+      "observed": {
+        "limit": "the updated prices exceed the budget",
+        "rescue": {
+          "B100": 1,
+          "C200": 1
+        },
+        "review": {
+          "B100": 1,
+          "C200": 1
+        }
+      },
+      "steps": 10,
+      "wire": {
+        "actions": [
+          "decline"
+        ],
+        "bills": [],
+        "cart": {
+          "B100": 1,
+          "C200": 1
+        },
+        "edits": [],
+        "model_calls": 3,
+        "remaining": 9,
+        "rescue_entered": true
+      }
+    }
+  },
+  "sha256": "9d25be4e87055de8fbfaeebe67ef9d781946498ba7d52d0b981d1a44b7b93bb3"
+}

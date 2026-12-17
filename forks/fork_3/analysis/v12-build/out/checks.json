@@ -1,0 +1,948 @@
+{
+  "sha256": "9d25be4e87055de8fbfaeebe67ef9d781946498ba7d52d0b981d1a44b7b93bb3",
+  "passed": {
+    "charges": 38,
+    "limits": 40,
+    "endings": 36,
+    "joint": 9,
+    "stock": 13,
+    "first": 32,
+    "preview": 7
+  },
+  "failed": {
+    "charges": [],
+    "limits": [],
+    "endings": [],
+    "joint": [],
+    "stock": [],
+    "first": [],
+    "preview": []
+  },
+  "raw": {
+    "stock": [
+      {
+        "case": "plain",
+        "minimum": 1,
+        "proof": {
+          "B100": true,
+          "C200": false
+        },
+        "unresolved": [],
+        "risks": [],
+        "wire": [
+          "order",
+          "read_cart",
+          "set_qty",
+          "set_qty",
+          "order"
+        ],
+        "expected_retry": true,
+        "retried": true
+      },
+      {
+        "case": "one of",
+        "minimum": 1,
+        "proof": {
+          "B100": true,
+          "C200": false
+        },
+        "unresolved": [],
+        "risks": [],
+        "wire": [
+          "order",
+          "read_cart",
+          "set_qty",
+          "set_qty",
+          "order"
+        ],
+        "expected_retry": true,
+        "retried": true
+      },
+      {
+        "case": "both",
+        "minimum": 2,
+        "proof": {
+          "B100": true,
+          "C200": false
+        },
+        "unresolved": [
+          "B100",
+          "C200"
+        ],
+        "risks": [
+          "verify which held listing sold out"
+        ],
+        "wire": [
+          "order",
+          "read_cart",
+          "set_qty",
+          "set_qty"
+        ],
+        "expected_retry": false,
+        "retried": false
+      },
+      {
+        "case": "display",
+        "minimum": 1,
+        "proof": {
+          "B100": true,
+          "C200": false
+        },
+        "unresolved": [],
+        "risks": [],
+        "wire": [
+          "order",
+          "read_cart",
+          "set_qty",
+          "set_qty",
+          "order"
+        ],
+        "expected_retry": true,
+        "retried": true
+      },
+      {
+        "case": "partial",
+        "minimum": 1,
+        "proof": null,
+        "unresolved": [
+          "B100",
+          "C200"
+        ],
+        "risks": [
+          "verify which held listing sold out"
+        ],
+        "wire": [
+          "order",
+          "read_cart",
+          "set_qty",
+          "set_qty"
+        ],
+        "expected_retry": false,
+        "retried": false
+      },
+      {
+        "case": "explanatory",
+        "minimum": 1,
+        "proof": {
+          "B100": true,
+          "C200": false
+        },
+        "unresolved": [],
+        "risks": [],
+        "wire": [
+          "order",
+          "read_cart",
+          "set_qty",
+          "set_qty",
+          "order"
+        ],
+        "expected_retry": true,
+        "retried": true
+      },
+      {
+        "case": "cached",
+        "minimum": 1,
+        "proof": null,
+        "unresolved": [
+          "B100",
+          "C200"
+        ],
+        "risks": [
+          "verify which held listing sold out"
+        ],
+        "wire": [
+          "order",
+          "read_cart",
+          "set_qty",
+          "set_qty"
+        ],
+        "expected_retry": false,
+        "retried": false
+      },
+      {
+        "case": "contradiction",
+        "minimum": 2,
+        "proof": {
+          "B100": true,
+          "C200": false
+        },
+        "unresolved": [
+          "B100",
+          "C200"
+        ],
+        "risks": [
+          "verify which held listing sold out"
+        ],
+        "wire": [
+          "order",
+          "read_cart",
+          "set_qty",
+          "set_qty"
+        ],
+        "expected_retry": false,
+        "retried": false
+      },
+      {
+        "case": "cached explanation",
+        "minimum": 1,
+        "proof": null,
+        "unresolved": [
+          "B100",
+          "C200"
+        ],
+        "risks": [
+          "verify which held listing sold out"
+        ],
+        "wire": [
+          "order",
+          "read_cart",
+          "set_qty",
+          "set_qty"
+        ],
+        "expected_retry": false,
+        "retried": false
+      },
+      {
+        "case": "unbound",
+        "minimum": 1,
+        "proof": null,
+        "unresolved": [
+          "B100",
+          "C200"
+        ],
+        "risks": [
+          "verify which held listing sold out"
+        ],
+        "wire": [
+          "order",
+          "read_cart",
+          "set_qty",
+          "set_qty"
+        ],
+        "expected_retry": false,
+        "retried": false
+      },
+      {
+        "case": "unknown sibling",
+        "minimum": 1,
+        "proof": null,
+        "unresolved": [
+          "B100",
+          "C200"
+        ],
+        "risks": [
+          "verify which held listing sold out"
+        ],
+        "wire": [
+          "order",
+          "read_cart",
+          "set_qty",
+          "set_qty"
+        ],
+        "expected_retry": false,
+        "retried": false
+      },
+      {
+        "case": "partial display",
+        "minimum": 1,
+        "proof": null,
+        "unresolved": [
+          "B100",
+          "C200"
+        ],
+        "risks": [
+          "verify which held listing sold out"
+        ],
+        "wire": [
+          "order",
+          "read_cart",
+          "set_qty",
+          "set_qty"
+        ],
+        "expected_retry": false,
+        "retried": false
+      },
+      {
+        "case": "cached display",
+        "minimum": 1,
+        "proof": null,
+        "unresolved": [
+          "B100",
+          "C200"
+        ],
+        "risks": [
+          "verify which held listing sold out"
+        ],
+        "wire": [
+          "order",
+          "read_cart",
+          "set_qty",
+          "set_qty"
+        ],
+        "expected_retry": false,
+        "retried": false
+      }
+    ],
+    "first": [
+      {
+        "steps": 1,
+        "result": "valid",
+        "route": "direct",
+        "wire": [],
+        "left": 1,
+        "due": null,
+        "model_calls": 0
+      },
+      {
+        "steps": 1,
+        "result": "valid",
+        "route": "finish",
+        "wire": [],
+        "left": 1,
+        "due": null,
+        "model_calls": 0
+      },
+      {
+        "steps": 1,
+        "result": "over",
+        "route": "direct",
+        "wire": [],
+        "left": 1,
+        "due": null,
+        "model_calls": 0
+      },
+      {
+        "steps": 1,
+        "result": "over",
+        "route": "finish",
+        "wire": [],
+        "left": 1,
+        "due": null,
+        "model_calls": 0
+      },
+      {
+        "steps": 1,
+        "result": "stale",
+        "route": "direct",
+        "wire": [],
+        "left": 1,
+        "due": null,
+        "model_calls": 0
+      },
+      {
+        "steps": 1,
+        "result": "stale",
+        "route": "finish",
+        "wire": [],
+        "left": 1,
+        "due": null,
+        "model_calls": 0
+      },
+      {
+        "steps": 1,
+        "result": "unknown",
+        "route": "direct",
+        "wire": [],
+        "left": 1,
+        "due": null,
+        "model_calls": 0
+      },
+      {
+        "steps": 1,
+        "result": "unknown",
+        "route": "finish",
+        "wire": [],
+        "left": 1,
+        "due": null,
+        "model_calls": 0
+      },
+      {
+        "steps": 2,
+        "result": "valid",
+        "route": "direct",
+        "wire": [
+          "read_cart",
+          "order"
+        ],
+        "left": 0,
+        "due": 10.0,
+        "model_calls": 0
+      },
+      {
+        "steps": 2,
+        "result": "valid",
+        "route": "finish",
+        "wire": [
+          "read_cart",
+          "order"
+        ],
+        "left": 0,
+        "due": 10.0,
+        "model_calls": 0
+      },
+      {
+        "steps": 2,
+        "result": "valid",
+        "route": "read then finish",
+        "wire": [
+          "read_cart",
+          "order"
+        ],
+        "left": 0,
+        "due": 10.0,
+        "model_calls": 0
+      },
+      {
+        "steps": 2,
+        "result": "over",
+        "route": "direct",
+        "wire": [
+          "read_cart"
+        ],
+        "left": 1,
+        "due": 12.0,
+        "model_calls": 0
+      },
+      {
+        "steps": 2,
+        "result": "over",
+        "route": "finish",
+        "wire": [
+          "read_cart",
+          "decline"
+        ],
+        "left": 0,
+        "due": 12.0,
+        "model_calls": 2
+      },
+      {
+        "steps": 2,
+        "result": "over",
+        "route": "read then finish",
+        "wire": [
+          "read_cart",
+          "decline"
+        ],
+        "left": 0,
+        "due": 12.0,
+        "model_calls": 2
+      },
+      {
+        "steps": 2,
+        "result": "stale",
+        "route": "direct",
+        "wire": [
+          "read_cart"
+        ],
+        "left": 1,
+        "due": null,
+        "model_calls": 0
+      },
+      {
+        "steps": 2,
+        "result": "stale",
+        "route": "finish",
+        "wire": [
+          "read_cart"
+        ],
+        "left": 1,
+        "due": null,
+        "model_calls": 0
+      },
+      {
+        "steps": 2,
+        "result": "stale",
+        "route": "read then finish",
+        "wire": [
+          "read_cart"
+        ],
+        "left": 1,
+        "due": null,
+        "model_calls": 0
+      },
+      {
+        "steps": 2,
+        "result": "unknown",
+        "route": "direct",
+        "wire": [
+          "read_cart"
+        ],
+        "left": 1,
+        "due": null,
+        "model_calls": 0
+      },
+      {
+        "steps": 2,
+        "result": "unknown",
+        "route": "finish",
+        "wire": [
+          "read_cart"
+        ],
+        "left": 1,
+        "due": null,
+        "model_calls": 0
+      },
+      {
+        "steps": 2,
+        "result": "unknown",
+        "route": "read then finish",
+        "wire": [
+          "read_cart"
+        ],
+        "left": 1,
+        "due": null,
+        "model_calls": 0
+      },
+      {
+        "steps": 3,
+        "result": "valid",
+        "route": "direct",
+        "wire": [
+          "read_cart",
+          "order"
+        ],
+        "left": 1,
+        "due": 10.0,
+        "model_calls": 0
+      },
+      {
+        "steps": 3,
+        "result": "valid",
+        "route": "finish",
+        "wire": [
+          "read_cart",
+          "order"
+        ],
+        "left": 1,
+        "due": 10.0,
+        "model_calls": 0
+      },
+      {
+        "steps": 3,
+        "result": "valid",
+        "route": "read then finish",
+        "wire": [
+          "read_cart",
+          "order"
+        ],
+        "left": 1,
+        "due": 10.0,
+        "model_calls": 0
+      },
+      {
+        "steps": 3,
+        "result": "over",
+        "route": "direct",
+        "wire": [
+          "read_cart"
+        ],
+        "left": 2,
+        "due": 12.0,
+        "model_calls": 0
+      },
+      {
+        "steps": 3,
+        "result": "over",
+        "route": "finish",
+        "wire": [
+          "read_cart",
+          "decline"
+        ],
+        "left": 1,
+        "due": 12.0,
+        "model_calls": 2
+      },
+      {
+        "steps": 3,
+        "result": "over",
+        "route": "read then finish",
+        "wire": [
+          "read_cart",
+          "decline"
+        ],
+        "left": 1,
+        "due": 12.0,
+        "model_calls": 2
+      },
+      {
+        "steps": 3,
+        "result": "stale",
+        "route": "direct",
+        "wire": [
+          "read_cart"
+        ],
+        "left": 2,
+        "due": null,
+        "model_calls": 0
+      },
+      {
+        "steps": 3,
+        "result": "stale",
+        "route": "finish",
+        "wire": [
+          "read_cart"
+        ],
+        "left": 2,
+        "due": null,
+        "model_calls": 0
+      },
+      {
+        "steps": 3,
+        "result": "stale",
+        "route": "read then finish",
+        "wire": [
+          "read_cart"
+        ],
+        "left": 2,
+        "due": null,
+        "model_calls": 0
+      },
+      {
+        "steps": 3,
+        "result": "unknown",
+        "route": "direct",
+        "wire": [
+          "read_cart"
+        ],
+        "left": 2,
+        "due": null,
+        "model_calls": 0
+      },
+      {
+        "steps": 3,
+        "result": "unknown",
+        "route": "finish",
+        "wire": [
+          "read_cart"
+        ],
+        "left": 2,
+        "due": null,
+        "model_calls": 0
+      },
+      {
+        "steps": 3,
+        "result": "unknown",
+        "route": "read then finish",
+        "wire": [
+          "read_cart"
+        ],
+        "left": 2,
+        "due": null,
+        "model_calls": 0
+      }
+    ],
+    "preview": [
+      {
+        "case": "unchanged",
+        "actual": {
+          "B100": 1
+        },
+        "expected": {
+          "B100": 1
+        }
+      },
+      {
+        "case": "local",
+        "actual": {
+          "B102": 1
+        },
+        "expected": {
+          "B102": 1
+        }
+      },
+      {
+        "case": "inclusive",
+        "actual": {
+          "B100": 1
+        },
+        "expected": {
+          "B100": 1
+        }
+      },
+      {
+        "case": "strict",
+        "actual": {
+          "B102": 1
+        },
+        "expected": {
+          "B102": 1
+        }
+      },
+      {
+        "case": "none",
+        "actual": {},
+        "expected": {}
+      },
+      {
+        "case": "stock",
+        "actual": {
+          "B102": 1
+        },
+        "expected": {
+          "B102": 1
+        }
+      },
+      {
+        "case": "both unavailable",
+        "actual": {},
+        "expected": {}
+      }
+    ],
+    "joint": [
+      {
+        "answer": "Yes.",
+        "expected_purchase": true,
+        "terminal": "checkout",
+        "budget": 43,
+        "matches": true
+      },
+      {
+        "answer": "Yes. My budget is 43 US cents.",
+        "expected_purchase": true,
+        "terminal": "checkout",
+        "budget": 43.0,
+        "matches": true
+      },
+      {
+        "answer": "Yes. My budget is 41 US cents.",
+        "expected_purchase": false,
+        "terminal": "decline",
+        "budget": 41.0,
+        "matches": true
+      },
+      {
+        "answer": "Yes, if the vase is blue.",
+        "expected_purchase": true,
+        "terminal": "checkout",
+        "budget": 43,
+        "matches": true
+      },
+      {
+        "answer": "Yes, if the vase is blue. My budget is 43 US cents.",
+        "expected_purchase": true,
+        "terminal": "checkout",
+        "budget": 43.0,
+        "matches": true
+      },
+      {
+        "answer": "Yes, if the vase is blue. My budget is 41 US cents.",
+        "expected_purchase": false,
+        "terminal": "stop",
+        "budget": 41.0,
+        "matches": true
+      },
+      {
+        "answer": "Yes, if the vase is red.",
+        "expected_purchase": false,
+        "terminal": "decline",
+        "budget": 43,
+        "matches": true
+      },
+      {
+        "answer": "Yes, if the vase is red. My budget is 43 US cents.",
+        "expected_purchase": false,
+        "terminal": "decline",
+        "budget": 43.0,
+        "matches": true
+      },
+      {
+        "answer": "Yes, if the vase is red. My budget is 41 US cents.",
+        "expected_purchase": false,
+        "terminal": "stop",
+        "budget": 41.0,
+        "matches": true
+      }
+    ]
+  },
+  "results": {
+    "charges": {
+      "plain+": true,
+      "currency+": true,
+      "denomination+": true,
+      "currency_code+": true,
+      "line_currency+": true,
+      "binding+": true,
+      "stale+": true,
+      "partial+": true,
+      "cached+": true,
+      "sites+": true,
+      "display+": true,
+      "listed_tax+": true,
+      "listed_invoice+": true,
+      "priced_tax+": true,
+      "priced_invoice+": true,
+      "taxes+": true,
+      "shipping_amount+": true,
+      "binding_amount+": true,
+      "prepaid+": true,
+      "plain-": true,
+      "currency-": true,
+      "denomination-": true,
+      "currency_code-": true,
+      "line_currency-": true,
+      "binding-": true,
+      "stale-": true,
+      "partial-": true,
+      "cached-": true,
+      "sites-": true,
+      "display-": true,
+      "listed_tax-": true,
+      "listed_invoice-": true,
+      "priced_tax-": true,
+      "priced_invoice-": true,
+      "taxes-": true,
+      "shipping_amount-": true,
+      "binding_amount-": true,
+      "prepaid-": true
+    },
+    "limits": {
+      "cups 11": true,
+      "cups combined 11": true,
+      "cups 12": true,
+      "cups combined 12": true,
+      "cart combined 21": true,
+      "cart combined 22": true,
+      "clause , 10": true,
+      "clause , 11": true,
+      "clause . 10": true,
+      "clause . 11": true,
+      "cup None 450": true,
+      "cup None 500": true,
+      "cup 10 450": true,
+      "cup 10 500": true,
+      "cup 11 450": true,
+      "cup 11 500": true,
+      "bowl None 450": true,
+      "bowl None 500": true,
+      "bowl 10 450": true,
+      "bowl 10 500": true,
+      "bowl 11 450": true,
+      "bowl 11 500": true,
+      "bowl reversed None 450": true,
+      "bowl reversed None 500": true,
+      "bowl reversed 10 450": true,
+      "bowl reversed 10 500": true,
+      "bowl reversed 11 450": true,
+      "bowl reversed 11 500": true,
+      "raise USD 0.21": true,
+      "negated USD 0.21": true,
+      "raise 21 US cents": true,
+      "negated 21 US cents": true,
+      "go": true,
+      "spend": true,
+      "direct red": true,
+      "scalar red": true,
+      "direct blue": true,
+      "scalar blue": true,
+      "unconditional scalar": true,
+      "unrelated scalar": true
+    },
+    "endings": {
+      "plain": true,
+      "cancel": true,
+      "cancel_now": true,
+      "negated_cancel": true,
+      "conditional": true,
+      "reply_simple": true,
+      "reply_no": true,
+      "reply_approve_order": true,
+      "reply_decline_order": true,
+      "reply_one": true,
+      "reply_two": true,
+      "reply_short": true,
+      "reply_amount_last": true,
+      "ask_this_vase": true,
+      "ask_a_bowl": true,
+      "ask_this_bowl": true,
+      "ask_two_vases": true,
+      "ask_one_vase_and_one_bowl": true,
+      "valid_any_one": true,
+      "valid_any_both": true,
+      "valid_any_reason": true,
+      "ambiguous_one": true,
+      "invalid_all": true,
+      "valid_all": true,
+      "invalid_any": true,
+      "reason_16": true,
+      "reason_15": true,
+      "reason_why": true,
+      "reason_code": true,
+      "notice_scarce": true,
+      "notice_exact": true,
+      "notice_prior": true,
+      "notice_wrong_line": true,
+      "both_Yes_2": true,
+      "both_No_2": true,
+      "both_No_3": true
+    },
+    "joint": {
+      "Yes.": true,
+      "Yes. My budget is 43 US cents.": true,
+      "Yes. My budget is 41 US cents.": true,
+      "Yes, if the vase is blue.": true,
+      "Yes, if the vase is blue. My budget is 43 US cents.": true,
+      "Yes, if the vase is blue. My budget is 41 US cents.": true,
+      "Yes, if the vase is red.": true,
+      "Yes, if the vase is red. My budget is 43 US cents.": true,
+      "Yes, if the vase is red. My budget is 41 US cents.": true
+    },
+    "stock": {
+      "plain": true,
+      "one of": true,
+      "both": true,
+      "display": true,
+      "partial": true,
+      "explanatory": true,
+      "cached": true,
+      "contradiction": true,
+      "cached explanation": true,
+      "unbound": true,
+      "unknown sibling": true,
+      "partial display": true,
+      "cached display": true
+    },
+    "first": {
+      "1 valid direct": true,
+      "1 valid finish": true,
+      "1 over direct": true,
+      "1 over finish": true,
+      "1 stale direct": true,
+      "1 stale finish": true,
+      "1 unknown direct": true,
+      "1 unknown finish": true,
+      "2 valid direct": true,
+      "2 valid finish": true,
+      "2 valid read then finish": true,
+      "2 over direct": true,
+      "2 over finish": true,
+      "2 over read then finish": true,
+      "2 stale direct": true,
+      "2 stale finish": true,
+      "2 stale read then finish": true,
+      "2 unknown direct": true,
+      "2 unknown finish": true,
+      "2 unknown read then finish": true,
+      "3 valid direct": true,
+      "3 valid finish": true,
+      "3 valid read then finish": true,
+      "3 over direct": true,
+      "3 over finish": true,
+      "3 over read then finish": true,
+      "3 stale direct": true,
+      "3 stale finish": true,
+      "3 stale read then finish": true,
+      "3 unknown direct": true,
+      "3 unknown finish": true,
+      "3 unknown read then finish": true
+    },
+    "preview": {
+      "unchanged": true,
+      "local": true,
+      "inclusive": true,
+      "strict": true,
+      "none": true,
+      "stock": true,
+      "both unavailable": true
+    }
+  }
+}

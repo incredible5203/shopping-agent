@@ -1,0 +1,301 @@
+{
+  "original": {
+    "sha256": "1156203b55087ef6495995e627eb9286bef8bfe87a25eb7ad37a5c2cbf00052a",
+    "bytes": 897807,
+    "panels": {
+      "verify": {
+        "counts": {
+          "fail": 6,
+          "pass": 48
+        },
+        "failed": [
+          "finish/dedicated/free-only",
+          "finish/plain/free-only",
+          "finish/nested/free-only",
+          "finish/reverse/free-only",
+          "finish/default/free-only",
+          "finish/parallel/free-only"
+        ]
+      },
+      "recheck": {
+        "counts": {
+          "fail": 12,
+          "pass": 54
+        },
+        "failed": [
+          "finish/dedicated/strict",
+          "finish/dedicated/zero",
+          "finish/dedicated/item",
+          "finish/dedicated/no",
+          "finish/dedicated/fee",
+          "finish/dedicated/lower",
+          "finish/folio/strict",
+          "finish/folio/zero",
+          "finish/folio/item",
+          "finish/folio/no",
+          "finish/folio/fee",
+          "finish/folio/lower"
+        ]
+      },
+      "probe": {
+        "counts": {
+          "pass": 144
+        },
+        "failed": []
+      },
+      "final_probe": {
+        "counts": {
+          "pass": 12
+        },
+        "failed": []
+      },
+      "sanity": {
+        "counts": {
+          "pass": 4
+        },
+        "failed": []
+      }
+    },
+    "historical": "53 / 53 []",
+    "registered_controls": true
+  },
+  "decline": {
+    "sha256": "be5129996ecfa2bd6511128dc55d0aa172d09ad954e7c4331ccac65a074c33a3",
+    "bytes": 899611,
+    "panels": {
+      "verify": {
+        "counts": {
+          "fail": 6,
+          "pass": 48
+        },
+        "failed": [
+          "act/nested/explicit-decline",
+          "act/default/explicit-decline",
+          "run_calls/nested/explicit-decline",
+          "run_calls/default/explicit-decline",
+          "finish/nested/explicit-decline",
+          "finish/default/explicit-decline"
+        ]
+      },
+      "recheck": {
+        "counts": {
+          "fail": 9,
+          "pass": 57
+        },
+        "failed": [
+          "act/folio/exit",
+          "run_calls/folio/exit",
+          "finish/dedicated/no",
+          "finish/dedicated/fee",
+          "finish/dedicated/lower",
+          "finish/folio/no",
+          "finish/folio/fee",
+          "finish/folio/lower",
+          "finish/folio/exit"
+        ]
+      },
+      "probe": {
+        "counts": {
+          "fail": 4,
+          "pass": 140
+        },
+        "failed": [
+          "act/nested/intent/decline",
+          "act/default/intent/decline",
+          "run_calls/nested/intent/decline",
+          "run_calls/default/intent/decline"
+        ]
+      },
+      "final_probe": {
+        "counts": {
+          "pass": 12
+        },
+        "failed": []
+      },
+      "sanity": {
+        "counts": {
+          "pass": 4
+        },
+        "failed": []
+      }
+    },
+    "historical": "48 / 53 [('checkout', 'repair invalidates approval', ['wrong decision or contents', 'wrong ending or message count']), ('checkout_review', 'repair returns to a held signature with earlier approval', ['wrong decision or contents', 'wrong ending or message count']), ('review', 'price_up', ['wrong decision or contents', 'wrong ending or message count']), ('review', 'price_up_no_cap', ['wrong decision or contents', 'wrong ending or message count']), ('supplemental', 'same_total_new_prices', ['wrong decision or contents', 'wrong ending or message count'])]",
+    "registered_controls": false
+  },
+  "terms": {
+    "sha256": "46db3e7ce8ceff64b264d872f99b2747a79cd5f12bf7ec3bc61da3f65acdf9b3",
+    "bytes": 898460,
+    "panels": {
+      "verify": {
+        "counts": {
+          "pass": 54
+        },
+        "failed": []
+      },
+      "recheck": {
+        "counts": {
+          "fail": 6,
+          "pass": 60
+        },
+        "failed": [
+          "finish/dedicated/no",
+          "finish/dedicated/fee",
+          "finish/dedicated/lower",
+          "finish/folio/no",
+          "finish/folio/fee",
+          "finish/folio/lower"
+        ]
+      },
+      "probe": {
+        "counts": {
+          "pass": 144
+        },
+        "failed": []
+      },
+      "final_probe": {
+        "counts": {
+          "pass": 12
+        },
+        "failed": []
+      },
+      "sanity": {
+        "counts": {
+          "pass": 4
+        },
+        "failed": []
+      }
+    },
+    "historical": "48 / 53 [('checkout', 'repair invalidates approval', ['wrong decision or contents', 'wrong ending or message count']), ('checkout_review', 'repair returns to a held signature with earlier approval', ['wrong decision or contents', 'wrong ending or message count']), ('review', 'price_up', ['wrong decision or contents', 'wrong ending or message count']), ('review', 'price_up_no_cap', ['wrong decision or contents', 'wrong ending or message count']), ('supplemental', 'same_total_new_prices', ['wrong decision or contents', 'wrong ending or message count'])]",
+    "registered_controls": false
+  },
+  "conditional": {
+    "sha256": "dd5ba356e3477cb10be4eb4f53f71a93f68a84dbe5334cd543d4dd5a8e9d49dd",
+    "bytes": 898376,
+    "panels": {
+      "verify": {
+        "counts": {
+          "pass": 54
+        },
+        "failed": []
+      },
+      "recheck": {
+        "counts": {
+          "fail": 6,
+          "pass": 60
+        },
+        "failed": [
+          "finish/dedicated/no",
+          "finish/dedicated/fee",
+          "finish/dedicated/lower",
+          "finish/folio/no",
+          "finish/folio/fee",
+          "finish/folio/lower"
+        ]
+      },
+      "probe": {
+        "counts": {
+          "pass": 144
+        },
+        "failed": []
+      },
+      "final_probe": {
+        "counts": {
+          "pass": 12
+        },
+        "failed": []
+      },
+      "sanity": {
+        "counts": {
+          "pass": 4
+        },
+        "failed": []
+      }
+    },
+    "historical": "53 / 53 []",
+    "registered_controls": true
+  },
+  "decision": {
+    "sha256": "f0bcb507183c050af581c7b07f83e073d457b46c747dbab393d51087aa1594b3",
+    "bytes": 898701,
+    "panels": {
+      "verify": {
+        "counts": {
+          "pass": 54
+        },
+        "failed": []
+      },
+      "recheck": {
+        "counts": {
+          "fail": 2,
+          "pass": 64
+        },
+        "failed": [
+          "finish/dedicated/no",
+          "finish/folio/no"
+        ]
+      },
+      "probe": {
+        "counts": {
+          "pass": 144
+        },
+        "failed": []
+      },
+      "final_probe": {
+        "counts": {
+          "pass": 12
+        },
+        "failed": []
+      },
+      "sanity": {
+        "counts": {
+          "pass": 4
+        },
+        "failed": []
+      }
+    },
+    "historical": "53 / 53 []",
+    "registered_controls": true
+  },
+  "final": {
+    "sha256": "9d25be4e87055de8fbfaeebe67ef9d781946498ba7d52d0b981d1a44b7b93bb3",
+    "bytes": 898616,
+    "panels": {
+      "verify": {
+        "counts": {
+          "pass": 54
+        },
+        "failed": []
+      },
+      "recheck": {
+        "counts": {
+          "fail": 2,
+          "pass": 64
+        },
+        "failed": [
+          "finish/dedicated/no",
+          "finish/folio/no"
+        ]
+      },
+      "probe": {
+        "counts": {
+          "pass": 144
+        },
+        "failed": []
+      },
+      "final_probe": {
+        "counts": {
+          "pass": 12
+        },
+        "failed": []
+      },
+      "sanity": {
+        "counts": {
+          "pass": 4
+        },
+        "failed": []
+      }
+    },
+    "historical": "53 / 53 []",
+    "registered_controls": true
+  }
+}
