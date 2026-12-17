@@ -45,6 +45,9 @@ LINES = {
                "control_slot": "xing_v2",
                "ancestor": "winners/research/xing-lineage-2026-12-14/sources/06b18535-f9a0-7a43-8000-965290ec5bd9/agent.py",
                "ancestor_slot": "a_v4"},
+    "fork_4": {"describe": "fork_4 (fork of Hero v1)",
+               "control": "winners/research/hero-2026-12-17/sources/06b1d486-c5b2-70e7-8000-2336ebb6c310/agent.py",
+               "control_slot": "hero_v1", "ancestor": None, "ancestor_slot": None},
 }
 LINE = "fork_1"
 FORK = ROOT / "forks" / LINE
@@ -243,6 +246,8 @@ def main() -> None:
     parser.add_argument("--line", default="fork_1", choices=sorted(LINES), help="Fork line to build (its directory under forks/).")
     args = parser.parse_args()
     use_line(args.line)
+    if (FORK / "RETIRED").is_file():
+        parser.error(f"{LINE} is retired. Builds and freezes are disabled.")
 
     raw = SOURCE.read_bytes()
     text = raw.decode("utf-8", errors="strict")

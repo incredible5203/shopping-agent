@@ -48,9 +48,23 @@ WORLD17: dict = {}
 CONFUSE = {"on": False, "text": "Not following, sorry, can you use shorter words?"}
 
 
+def check_active_source(source):
+    root = Path(__file__).resolve().parents[2]
+    path = (root / source).resolve()
+    if path.is_relative_to(root / "forks"):
+        parts = path.relative_to(root / "forks").parts
+        if parts and (root / "forks" / parts[0] / "RETIRED").is_file():
+            raise SystemExit(f"{parts[0]} is retired. Evaluation is disabled.")
+
+
 def _world_options(argv):
     rest, i = [], 0
     while i < len(argv):
+        # Reject historical launcher paths before the paid runner reads any key.
+        if argv[i] == "--path" and i + 1 < len(argv):
+            check_active_source(argv[i + 1].partition("=")[2])
+        elif argv[i].startswith("--path="):
+            check_active_source(argv[i][7:].partition("=")[2])
         if argv[i] == "--basket" and i + 1 < len(argv):
             BASKET["n"] = int(argv[i + 1])
             i += 2
@@ -84,6 +98,8 @@ def _world_options(argv):
 
 
 def run(slot, path, task, args, budget, key):
+    if slot in pe.ARTIFACTS:
+        check_active_source(pe.ARTIFACTS[slot][0])
     module = pe.r16.load_engine(slot, path=path)
     if WORLD17:
         import r17_live_worlds as r17

@@ -1,5 +1,7 @@
 # fork_3: fork of XING v2
 
+**Retired on December 17, 2026 by user decision.** All builds, evaluations and submissions have stopped. The former v8 recovery designation is withdrawn. All versions, experiments and ledgers below are historical. Preserve their bytes for comparison. The new line is [fork_4, Hero](../fork_4/README.md).
+
 | | |
 |---|---|
 | Forked miner | `XING` version 2, agent version `06b1adc2-b034-7c57-8000-8e1f4caa8b0e` (agent `648f4069-f1e7-4ae9-8924-a8c045892028`, miner hotkey `5EsaB2mhnUeY8LYUrKVH8SDAJXZevZXdXDhRuCn9B8nE5fXC`) |
@@ -7,7 +9,7 @@
 | Release observation | <ul><li>Submitted 2026-12-10 17:06:51 UTC.</li><li>Raced 49, 71 and 42 passes of 180 in races 51-53, and won race 53.</li><li>`released_at` and `code_available_at` are 2026-12-14 01:18:06 UTC, the moment race 53 completed.</li><li>Downloaded 2026-12-14 03:29:21 UTC through the public artifact API, by Wesley's session.</li></ul> |
 | Unmodified original | [`winners/research/xing-lineage-2026-12-14/sources/06b1adc2-b034-7c57-8000-8e1f4caa8b0e/agent.py`](../../winners/research/xing-lineage-2026-12-14/sources/06b1adc2-b034-7c57-8000-8e1f4caa8b0e/agent.py), kept byte-for-byte and unexecuted, with its [metadata](../../winners/research/xing-lineage-2026-12-14/sources/06b1adc2-b034-7c57-8000-8e1f4caa8b0e/metadata.json). Its public ancestors A v1 to v4, Ken v9 and v10, and Lecoo v9 are kept beside it |
 | Working source | [v8 checkout repair](agent.py) built from the [paid v8 build](build-log-agent-v8.md) using [build.py](analysis/v8-repair/build.py). The [repair record](build-log-agent-v8-repair.md) documents the continuing hold. |
-| Submission candidate | [v8 checkout recovery](candidates/v8-recovery/agent.py) · [record and SHA-256](candidates/v8-recovery/record.json) · 899,686 bytes. Retained separately on December 16. Release remains on hold. |
+| Former submission candidate | [v8 checkout recovery](candidates/v8-recovery/agent.py) · [historical record](candidates/v8-recovery/record.json) · 899,686 bytes. Withdrawn on December 17. |
 | Frozen v14 experiment | [Snapshot](candidates/v14/agent.py) · [Record](candidates/v14/record.json) · [Build log](build-log-agent-v14.md) · [Plan](update-plan-agent-v14-2026-12-17.md). Local retention on December 17, 2026 from `ff8ba0b0e`, 899,149 bytes. Release on hold. The working repair and designated submission candidate remain unchanged. |
 | V14 verification | [Public review](analysis/v14-build/independent/README.md) rose from 113 to 224 of 227. [Independent interfaces](analysis/v14-build/out/interfaces.json) matched v13 at 298 and 413 of 720. [Audit](analysis/v14-build/audit/README.md) found no isolated graded exposure. [Available historical checks](analysis/v14-build/out/partial.json) matched 44 of 48. |
 | Latest experiment | [v10 checkout](build-log-agent-v10.md) · 899,700 bytes, isolated. Retained all 441 ordinary and 40 earlier checkout successes. D43 lost 25 correct search outcomes against v9. Hold. |
