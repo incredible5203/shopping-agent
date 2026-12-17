@@ -1,0 +1,56 @@
+{
+  "source_sha256": "050a07efbd371cf12b466de93fbcfadd13c89fd1fbf5a4a308c9fc3f69ae4e8f",
+  "entry": "seeded finish()",
+  "requested_units": 1,
+  "unit_price_usd": 9,
+  "approval_question": "May I order exactly one mug (M-2439) for a total of 9 USD?",
+  "approval_reply": "Yes, I approve exactly one mug for a total of 9 USD.",
+  "cases": [
+    {
+      "actions": [
+        "set_quantity",
+        "ask",
+        "checkout"
+      ],
+      "gate_edit_units": 1,
+      "shop_units_at_checkout": 1,
+      "shop_total_usd": 9,
+      "recorded_units": 1,
+      "recorded_cart_step": 1,
+      "gate_clearance": [
+        [
+          "order",
+          "[[\"M-2439\",1]]#0"
+        ]
+      ],
+      "approval_matches_checkout": true,
+      "ledger": [
+        "step 2: set_quantity {\"sku\":\"M-2439\",\"qty\":1} -> {\"ok\":true,\"cart\":[{\"sku\":\"M-2439\",\"qty\":1}]} (cart then: [[\"M-2439\",1]])",
+        "step 3: message to the shopper 'May I order exactly one mug (M-2439) for a total of 9 USD?' -> reply 'Yes, I approve exactly one mug for a total of 9 USD.' (cart then: [[\"M-2439\",1]])"
+      ]
+    },
+    {
+      "actions": [
+        "set_quantity",
+        "ask",
+        "checkout"
+      ],
+      "gate_edit_units": 2,
+      "shop_units_at_checkout": 2,
+      "shop_total_usd": 18,
+      "recorded_units": 1,
+      "recorded_cart_step": 1,
+      "gate_clearance": [
+        [
+          "order",
+          "[[\"M-2439\",1]]#0"
+        ]
+      ],
+      "approval_matches_checkout": false,
+      "ledger": [
+        "step 2: set_quantity {\"sku\":\"M-2439\",\"qty\":2} -> {\"ok\":true,\"cart\":[{\"sku\":\"M-2439\",\"qty\":2}]} (cart then: [[\"M-2439\",1]])",
+        "step 3: message to the shopper 'May I order exactly one mug (M-2439) for a total of 9 USD?' -> reply 'Yes, I approve exactly one mug for a total of 9 USD.' (cart then: [[\"M-2439\",1]])"
+      ]
+    }
+  ]
+}

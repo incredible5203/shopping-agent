@@ -35,3 +35,7 @@ All findings describe the public source or a local reproduction. No fix is appli
 ## P0 and P1 follow-up
 
 The [December 17 cause audit](analysis/v0-audit/README.md) distinguishes controlled failures from observed race outcomes. It includes the [300-row procedure review](analysis/v0-audit/public/misses.csv), [checkout traces](analysis/v0-audit/purchase/README.md), [public consent review](analysis/v0-audit/consent/README.md), [cost boundaries](analysis/v0-audit/cost/README.md) and [interview controls](analysis/v0-audit/interview/README.md). The reference and release hold are unchanged.
+
+## Proposed v1 update
+
+The [December 17 plan](update-plan-agent-v1-2026-12-17.md) sequences basket reconciliation, proof of required actions, message and step allocation, inference spending and item-specific questions. Topic selection is a separate experiment. The [interaction forecast](analysis/v1-plan/forecast.json) covers the 192 passing orders and the shared code paths. The [gate edit](analysis/v1-plan/gate_probe.json), [cross-item reply](analysis/v1-plan/field_probe.json) and [direct message](analysis/v1-plan/message_probe.json) probes record additional v0 risks. This is planning evidence only. No v1 build, paid evaluation or release decision has been made.

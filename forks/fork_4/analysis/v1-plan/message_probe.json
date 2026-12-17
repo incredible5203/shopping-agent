@@ -1,0 +1,36 @@
+{
+  "source_sha256": "050a07efbd371cf12b466de93fbcfadd13c89fd1fbf5a4a308c9fc3f69ae4e8f",
+  "entry": "HxTwin.run_calls",
+  "attempted_questions": [
+    "May I order this mug?",
+    "Would you like red?"
+  ],
+  "scripted_reply": "Yes, I approve this order.",
+  "cases": [
+    {
+      "schema": "string",
+      "direct_ask_offered": [
+        false,
+        false
+      ],
+      "actions": [],
+      "msg_limit": 1,
+      "msg_used": 0,
+      "ledger": []
+    },
+    {
+      "schema": "enum",
+      "direct_ask_offered": [
+        true,
+        true
+      ],
+      "actions": [
+        "ask",
+        "ask"
+      ],
+      "msg_limit": 1,
+      "msg_used": 0,
+      "ledger": []
+    }
+  ]
+}

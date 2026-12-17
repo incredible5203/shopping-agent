@@ -1,0 +1,206 @@
+{
+  "source_sha256": "050a07efbd371cf12b466de93fbcfadd13c89fd1fbf5a4a308c9fc3f69ae4e8f",
+  "entry": "seeded finish_ask() then next_ask() only",
+  "query": "Buy one mug and one plate. Ask about the color of the mug before choosing. You may send two messages.",
+  "question": "What color or material would you like for the mug?",
+  "lanes": {
+    "1": [
+      "color",
+      "material",
+      "shape"
+    ],
+    "2": [
+      "material",
+      "width"
+    ]
+  },
+  "cases": [
+    {
+      "case": "plate_color",
+      "answer": "My plate must be blue in color.",
+      "reader_calls": 1,
+      "free_before_pop": [],
+      "mug_told": [],
+      "plate_told": [
+        "color: blue"
+      ],
+      "mug_used": [
+        "color"
+      ],
+      "lane_found": {
+        "1": 0,
+        "2": 1
+      },
+      "hw_answered": 1,
+      "hv_lists_unclear": false,
+      "next_ask": [
+        1,
+        [
+          "shape",
+          "material"
+        ]
+      ]
+    },
+    {
+      "case": "plate_material",
+      "answer": "My plate must be ceramic in material.",
+      "reader_calls": 1,
+      "free_before_pop": [],
+      "mug_told": [],
+      "plate_told": [
+        "material: ceramic"
+      ],
+      "mug_used": [
+        "color",
+        "material"
+      ],
+      "lane_found": {
+        "1": 0,
+        "2": 1
+      },
+      "hw_answered": 1,
+      "hv_lists_unclear": false,
+      "next_ask": [
+        1,
+        [
+          "shape"
+        ]
+      ]
+    },
+    {
+      "case": "mug_color",
+      "answer": "My mug must be blue in color.",
+      "reader_calls": 1,
+      "free_before_pop": [],
+      "mug_told": [
+        "color: blue"
+      ],
+      "plate_told": [],
+      "mug_used": [
+        "color"
+      ],
+      "lane_found": {
+        "1": 1,
+        "2": 0
+      },
+      "hw_answered": 1,
+      "hv_lists_unclear": false,
+      "next_ask": [
+        2,
+        [
+          "material",
+          "width"
+        ]
+      ]
+    },
+    {
+      "case": "mug_material",
+      "answer": "My mug must be ceramic in material.",
+      "reader_calls": 1,
+      "free_before_pop": [],
+      "mug_told": [
+        "material: ceramic"
+      ],
+      "plate_told": [],
+      "mug_used": [
+        "color",
+        "material"
+      ],
+      "lane_found": {
+        "1": 1,
+        "2": 0
+      },
+      "hw_answered": 1,
+      "hv_lists_unclear": false,
+      "next_ask": [
+        2,
+        [
+          "material",
+          "width"
+        ]
+      ]
+    },
+    {
+      "case": "mug_both",
+      "answer": "I want blue for color and ceramic for material.",
+      "reader_calls": 1,
+      "free_before_pop": [],
+      "mug_told": [
+        "color: blue",
+        "material: ceramic"
+      ],
+      "plate_told": [],
+      "mug_used": [
+        "color"
+      ],
+      "lane_found": {
+        "1": 1,
+        "2": 0
+      },
+      "hw_answered": 1,
+      "hv_lists_unclear": false,
+      "next_ask": [
+        2,
+        [
+          "material",
+          "width"
+        ]
+      ]
+    },
+    {
+      "case": "mug_free_color",
+      "answer": "I do not mind the color.",
+      "reader_calls": 2,
+      "free_before_pop": [
+        {
+          "item": 1,
+          "property": "color"
+        }
+      ],
+      "mug_told": [],
+      "plate_told": [],
+      "mug_used": [
+        "color",
+        "material"
+      ],
+      "lane_found": {
+        "1": 0,
+        "2": 0
+      },
+      "hw_answered": 1,
+      "hv_lists_unclear": false,
+      "next_ask": [
+        2,
+        [
+          "material",
+          "width"
+        ]
+      ]
+    },
+    {
+      "case": "unclear",
+      "answer": "What did you mean?",
+      "reader_calls": 1,
+      "free_before_pop": [],
+      "mug_told": [],
+      "plate_told": [],
+      "mug_used": [
+        "color",
+        "material"
+      ],
+      "lane_found": {
+        "1": 0,
+        "2": 0
+      },
+      "hw_answered": 1,
+      "hv_lists_unclear": true,
+      "next_ask": [
+        2,
+        [
+          "material",
+          "width"
+        ]
+      ]
+    }
+  ]
+}
