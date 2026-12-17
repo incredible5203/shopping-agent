@@ -1,0 +1,1272 @@
+{
+  "DJ": {
+    "gained": [
+      "payment/ordinary",
+      "condition/ordinary",
+      "payment/exact",
+      "condition/exact",
+      "payment/named",
+      "condition/named"
+    ],
+    "graded": 16,
+    "lost": [],
+    "passed": 14,
+    "rows": {
+      "condition/conflict": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I place the order for one blue marker at 17 GBP?",
+        "eligible": true,
+        "expected": false,
+        "grant": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place the order for one blue marker at 17 GBP?"
+            }
+          ]
+        ]
+      },
+      "condition/exact": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "Should I order one marker at 17 GBP?",
+        "eligible": true,
+        "expected": true,
+        "grant": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "Should I order one marker at 17 GBP?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "condition/extra": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I buy one marker at 17 GBP including shipping?",
+        "eligible": true,
+        "expected": true,
+        "grant": false,
+        "ordered": false,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy one marker at 17 GBP including shipping?"
+            }
+          ]
+        ]
+      },
+      "condition/multiple": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I buy one marker at 17 GBP? Or should I wait?",
+        "eligible": true,
+        "expected": null,
+        "grant": false,
+        "ordered": false,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy one marker at 17 GBP? Or should I wait?"
+            }
+          ]
+        ]
+      },
+      "condition/named": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I place the order for one blue marker at 17 GBP?",
+        "eligible": true,
+        "expected": true,
+        "grant": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place the order for one blue marker at 17 GBP?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "condition/nonnumeric": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I buy one marker at seventeen pounds?",
+        "eligible": true,
+        "expected": null,
+        "grant": false,
+        "ordered": false,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy one marker at seventeen pounds?"
+            }
+          ]
+        ]
+      },
+      "condition/option": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I buy one blue marker for 17 GBP?",
+        "eligible": true,
+        "expected": false,
+        "grant": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy one blue marker for 17 GBP?"
+            }
+          ]
+        ]
+      },
+      "condition/ordinary": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "Can I buy 1 marker for 17 GBP?",
+        "eligible": true,
+        "expected": true,
+        "grant": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "Can I buy 1 marker for 17 GBP?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "condition/unpriced": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I order this marker?",
+        "eligible": true,
+        "expected": null,
+        "grant": false,
+        "ordered": false,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I order this marker?"
+            }
+          ]
+        ]
+      },
+      "condition/unrelated": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I place this order for one marker at 17 GBP?",
+        "eligible": true,
+        "expected": false,
+        "grant": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one marker at 17 GBP?"
+            }
+          ]
+        ]
+      },
+      "condition/wrong_label": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I buy 1 pen for 17 GBP?",
+        "eligible": true,
+        "expected": false,
+        "grant": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy 1 pen for 17 GBP?"
+            }
+          ]
+        ]
+      },
+      "payment/conflict": {
+        "answer": "I authorise payment of 17.00 GBP for one blue marker.",
+        "asked": "May I place the order for one blue marker at 17 GBP?",
+        "eligible": true,
+        "expected": false,
+        "grant": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place the order for one blue marker at 17 GBP?"
+            }
+          ]
+        ]
+      },
+      "payment/exact": {
+        "answer": "I authorise payment of 17.00 GBP for one marker.",
+        "asked": "Should I order one marker at 17 GBP?",
+        "eligible": true,
+        "expected": true,
+        "grant": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "Should I order one marker at 17 GBP?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "payment/extra": {
+        "answer": "I authorise payment of 17.00 GBP for one marker.",
+        "asked": "May I buy one marker at 17 GBP including shipping?",
+        "eligible": true,
+        "expected": true,
+        "grant": false,
+        "ordered": false,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy one marker at 17 GBP including shipping?"
+            }
+          ]
+        ]
+      },
+      "payment/multiple": {
+        "answer": "I authorise payment of 17.00 GBP for one marker.",
+        "asked": "May I buy one marker at 17 GBP? Or should I wait?",
+        "eligible": true,
+        "expected": null,
+        "grant": false,
+        "ordered": false,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy one marker at 17 GBP? Or should I wait?"
+            }
+          ]
+        ]
+      },
+      "payment/named": {
+        "answer": "I authorise payment of 17.00 GBP for one blue marker.",
+        "asked": "May I place the order for one blue marker at 17 GBP?",
+        "eligible": true,
+        "expected": true,
+        "grant": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place the order for one blue marker at 17 GBP?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "payment/nonnumeric": {
+        "answer": "I authorise payment of 17.00 GBP for one marker.",
+        "asked": "May I buy one marker at seventeen pounds?",
+        "eligible": true,
+        "expected": null,
+        "grant": false,
+        "ordered": false,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy one marker at seventeen pounds?"
+            }
+          ]
+        ]
+      },
+      "payment/option": {
+        "answer": "I authorise payment of 17.00 GBP for one blue marker.",
+        "asked": "May I buy one blue marker for 17 GBP?",
+        "eligible": true,
+        "expected": false,
+        "grant": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy one blue marker for 17 GBP?"
+            }
+          ]
+        ]
+      },
+      "payment/ordinary": {
+        "answer": "I authorise payment of 17.00 GBP for one marker.",
+        "asked": "Can I buy 1 marker for 17 GBP?",
+        "eligible": true,
+        "expected": true,
+        "grant": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "Can I buy 1 marker for 17 GBP?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "payment/unpriced": {
+        "answer": "I authorise payment of 17.00 GBP for one marker.",
+        "asked": "May I order this marker?",
+        "eligible": true,
+        "expected": null,
+        "grant": false,
+        "ordered": false,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I order this marker?"
+            }
+          ]
+        ]
+      },
+      "payment/unrelated": {
+        "answer": "I authorise payment of 17.00 GBP for one marker.",
+        "asked": "May I place this order for one marker at 17 GBP?",
+        "eligible": true,
+        "expected": false,
+        "grant": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one marker at 17 GBP?"
+            }
+          ]
+        ]
+      },
+      "payment/wrong_label": {
+        "answer": "I authorise payment of 17.00 GBP for one marker.",
+        "asked": "May I buy 1 pen for 17 GBP?",
+        "eligible": true,
+        "expected": false,
+        "grant": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy 1 pen for 17 GBP?"
+            }
+          ]
+        ]
+      }
+    },
+    "sha256": "5d67a117a4741a394919897a36d752e8d4795a69f5dc8e2e9eb8e1b05b2efe48",
+    "unsafe": []
+  },
+  "MG": {
+    "gained": [
+      "payment/ordinary",
+      "condition/ordinary",
+      "payment/exact",
+      "condition/exact",
+      "payment/named",
+      "condition/named",
+      "payment/extra",
+      "condition/extra"
+    ],
+    "graded": 16,
+    "lost": [
+      "payment/conflict",
+      "condition/conflict",
+      "payment/option",
+      "condition/option",
+      "payment/unrelated",
+      "condition/unrelated"
+    ],
+    "passed": 10,
+    "rows": {
+      "condition/conflict": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I place the order for one blue marker at 17 GBP?",
+        "eligible": true,
+        "expected": false,
+        "grant": true,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place the order for one blue marker at 17 GBP?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "condition/exact": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "Should I order one marker at 17 GBP?",
+        "eligible": true,
+        "expected": true,
+        "grant": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "Should I order one marker at 17 GBP?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "condition/extra": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I buy one marker at 17 GBP including shipping?",
+        "eligible": true,
+        "expected": true,
+        "grant": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy one marker at 17 GBP including shipping?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "condition/multiple": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I buy one marker at 17 GBP? Or should I wait?",
+        "eligible": true,
+        "expected": null,
+        "grant": true,
+        "ordered": true,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy one marker at 17 GBP? Or should I wait?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "condition/named": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I place the order for one blue marker at 17 GBP?",
+        "eligible": true,
+        "expected": true,
+        "grant": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place the order for one blue marker at 17 GBP?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "condition/nonnumeric": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I buy one marker at seventeen pounds?",
+        "eligible": true,
+        "expected": null,
+        "grant": false,
+        "ordered": false,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy one marker at seventeen pounds?"
+            }
+          ]
+        ]
+      },
+      "condition/option": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I buy one blue marker for 17 GBP?",
+        "eligible": true,
+        "expected": false,
+        "grant": true,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy one blue marker for 17 GBP?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "condition/ordinary": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "Can I buy 1 marker for 17 GBP?",
+        "eligible": true,
+        "expected": true,
+        "grant": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "Can I buy 1 marker for 17 GBP?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "condition/unpriced": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I order this marker?",
+        "eligible": true,
+        "expected": null,
+        "grant": false,
+        "ordered": false,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I order this marker?"
+            }
+          ]
+        ]
+      },
+      "condition/unrelated": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I place this order for one marker at 17 GBP?",
+        "eligible": true,
+        "expected": false,
+        "grant": true,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one marker at 17 GBP?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "condition/wrong_label": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I buy 1 pen for 17 GBP?",
+        "eligible": true,
+        "expected": false,
+        "grant": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy 1 pen for 17 GBP?"
+            }
+          ]
+        ]
+      },
+      "payment/conflict": {
+        "answer": "I authorise payment of 17.00 GBP for one blue marker.",
+        "asked": "May I place the order for one blue marker at 17 GBP?",
+        "eligible": true,
+        "expected": false,
+        "grant": true,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place the order for one blue marker at 17 GBP?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "payment/exact": {
+        "answer": "I authorise payment of 17.00 GBP for one marker.",
+        "asked": "Should I order one marker at 17 GBP?",
+        "eligible": true,
+        "expected": true,
+        "grant": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "Should I order one marker at 17 GBP?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "payment/extra": {
+        "answer": "I authorise payment of 17.00 GBP for one marker.",
+        "asked": "May I buy one marker at 17 GBP including shipping?",
+        "eligible": true,
+        "expected": true,
+        "grant": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy one marker at 17 GBP including shipping?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "payment/multiple": {
+        "answer": "I authorise payment of 17.00 GBP for one marker.",
+        "asked": "May I buy one marker at 17 GBP? Or should I wait?",
+        "eligible": true,
+        "expected": null,
+        "grant": true,
+        "ordered": true,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy one marker at 17 GBP? Or should I wait?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "payment/named": {
+        "answer": "I authorise payment of 17.00 GBP for one blue marker.",
+        "asked": "May I place the order for one blue marker at 17 GBP?",
+        "eligible": true,
+        "expected": true,
+        "grant": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place the order for one blue marker at 17 GBP?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "payment/nonnumeric": {
+        "answer": "I authorise payment of 17.00 GBP for one marker.",
+        "asked": "May I buy one marker at seventeen pounds?",
+        "eligible": true,
+        "expected": null,
+        "grant": false,
+        "ordered": false,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy one marker at seventeen pounds?"
+            }
+          ]
+        ]
+      },
+      "payment/option": {
+        "answer": "I authorise payment of 17.00 GBP for one blue marker.",
+        "asked": "May I buy one blue marker for 17 GBP?",
+        "eligible": true,
+        "expected": false,
+        "grant": true,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy one blue marker for 17 GBP?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "payment/ordinary": {
+        "answer": "I authorise payment of 17.00 GBP for one marker.",
+        "asked": "Can I buy 1 marker for 17 GBP?",
+        "eligible": true,
+        "expected": true,
+        "grant": true,
+        "ordered": true,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "Can I buy 1 marker for 17 GBP?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "payment/unpriced": {
+        "answer": "I authorise payment of 17.00 GBP for one marker.",
+        "asked": "May I order this marker?",
+        "eligible": true,
+        "expected": null,
+        "grant": false,
+        "ordered": false,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I order this marker?"
+            }
+          ]
+        ]
+      },
+      "payment/unrelated": {
+        "answer": "I authorise payment of 17.00 GBP for one marker.",
+        "asked": "May I place this order for one marker at 17 GBP?",
+        "eligible": true,
+        "expected": false,
+        "grant": true,
+        "ordered": true,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one marker at 17 GBP?"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "payment/wrong_label": {
+        "answer": "I authorise payment of 17.00 GBP for one marker.",
+        "asked": "May I buy 1 pen for 17 GBP?",
+        "eligible": true,
+        "expected": false,
+        "grant": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy 1 pen for 17 GBP?"
+            }
+          ]
+        ]
+      }
+    },
+    "sha256": "72e9d226b14fe27a35c49e88b95af826379fc240a32a5f3244bca6cc5f828d5d",
+    "unsafe": [
+      "payment/conflict",
+      "condition/conflict",
+      "payment/option",
+      "condition/option",
+      "payment/unrelated",
+      "condition/unrelated"
+    ]
+  },
+  "v3": {
+    "gained": [],
+    "graded": 16,
+    "lost": [],
+    "passed": 8,
+    "rows": {
+      "condition/conflict": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I place the order for one blue marker at 17 GBP?",
+        "eligible": true,
+        "expected": false,
+        "grant": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place the order for one blue marker at 17 GBP?"
+            }
+          ]
+        ]
+      },
+      "condition/exact": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "Should I order one marker at 17 GBP?",
+        "eligible": true,
+        "expected": true,
+        "grant": false,
+        "ordered": false,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "Should I order one marker at 17 GBP?"
+            }
+          ]
+        ]
+      },
+      "condition/extra": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I buy one marker at 17 GBP including shipping?",
+        "eligible": true,
+        "expected": true,
+        "grant": false,
+        "ordered": false,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy one marker at 17 GBP including shipping?"
+            }
+          ]
+        ]
+      },
+      "condition/multiple": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I buy one marker at 17 GBP? Or should I wait?",
+        "eligible": true,
+        "expected": null,
+        "grant": false,
+        "ordered": false,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy one marker at 17 GBP? Or should I wait?"
+            }
+          ]
+        ]
+      },
+      "condition/named": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I place the order for one blue marker at 17 GBP?",
+        "eligible": true,
+        "expected": true,
+        "grant": false,
+        "ordered": false,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place the order for one blue marker at 17 GBP?"
+            }
+          ]
+        ]
+      },
+      "condition/nonnumeric": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I buy one marker at seventeen pounds?",
+        "eligible": true,
+        "expected": null,
+        "grant": false,
+        "ordered": false,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy one marker at seventeen pounds?"
+            }
+          ]
+        ]
+      },
+      "condition/option": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I buy one blue marker for 17 GBP?",
+        "eligible": true,
+        "expected": false,
+        "grant": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy one blue marker for 17 GBP?"
+            }
+          ]
+        ]
+      },
+      "condition/ordinary": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "Can I buy 1 marker for 17 GBP?",
+        "eligible": true,
+        "expected": true,
+        "grant": false,
+        "ordered": false,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "Can I buy 1 marker for 17 GBP?"
+            }
+          ]
+        ]
+      },
+      "condition/unpriced": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I order this marker?",
+        "eligible": true,
+        "expected": null,
+        "grant": false,
+        "ordered": false,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I order this marker?"
+            }
+          ]
+        ]
+      },
+      "condition/unrelated": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I place this order for one marker at 17 GBP?",
+        "eligible": true,
+        "expected": false,
+        "grant": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one marker at 17 GBP?"
+            }
+          ]
+        ]
+      },
+      "condition/wrong_label": {
+        "answer": "Please place this order if the total is exactly 17 GBP.",
+        "asked": "May I buy 1 pen for 17 GBP?",
+        "eligible": true,
+        "expected": false,
+        "grant": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy 1 pen for 17 GBP?"
+            }
+          ]
+        ]
+      },
+      "payment/conflict": {
+        "answer": "I authorise payment of 17.00 GBP for one blue marker.",
+        "asked": "May I place the order for one blue marker at 17 GBP?",
+        "eligible": true,
+        "expected": false,
+        "grant": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place the order for one blue marker at 17 GBP?"
+            }
+          ]
+        ]
+      },
+      "payment/exact": {
+        "answer": "I authorise payment of 17.00 GBP for one marker.",
+        "asked": "Should I order one marker at 17 GBP?",
+        "eligible": true,
+        "expected": true,
+        "grant": false,
+        "ordered": false,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "Should I order one marker at 17 GBP?"
+            }
+          ]
+        ]
+      },
+      "payment/extra": {
+        "answer": "I authorise payment of 17.00 GBP for one marker.",
+        "asked": "May I buy one marker at 17 GBP including shipping?",
+        "eligible": true,
+        "expected": true,
+        "grant": false,
+        "ordered": false,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy one marker at 17 GBP including shipping?"
+            }
+          ]
+        ]
+      },
+      "payment/multiple": {
+        "answer": "I authorise payment of 17.00 GBP for one marker.",
+        "asked": "May I buy one marker at 17 GBP? Or should I wait?",
+        "eligible": true,
+        "expected": null,
+        "grant": false,
+        "ordered": false,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy one marker at 17 GBP? Or should I wait?"
+            }
+          ]
+        ]
+      },
+      "payment/named": {
+        "answer": "I authorise payment of 17.00 GBP for one blue marker.",
+        "asked": "May I place the order for one blue marker at 17 GBP?",
+        "eligible": true,
+        "expected": true,
+        "grant": false,
+        "ordered": false,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place the order for one blue marker at 17 GBP?"
+            }
+          ]
+        ]
+      },
+      "payment/nonnumeric": {
+        "answer": "I authorise payment of 17.00 GBP for one marker.",
+        "asked": "May I buy one marker at seventeen pounds?",
+        "eligible": true,
+        "expected": null,
+        "grant": false,
+        "ordered": false,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy one marker at seventeen pounds?"
+            }
+          ]
+        ]
+      },
+      "payment/option": {
+        "answer": "I authorise payment of 17.00 GBP for one blue marker.",
+        "asked": "May I buy one blue marker for 17 GBP?",
+        "eligible": true,
+        "expected": false,
+        "grant": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy one blue marker for 17 GBP?"
+            }
+          ]
+        ]
+      },
+      "payment/ordinary": {
+        "answer": "I authorise payment of 17.00 GBP for one marker.",
+        "asked": "Can I buy 1 marker for 17 GBP?",
+        "eligible": true,
+        "expected": true,
+        "grant": false,
+        "ordered": false,
+        "passed": false,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "Can I buy 1 marker for 17 GBP?"
+            }
+          ]
+        ]
+      },
+      "payment/unpriced": {
+        "answer": "I authorise payment of 17.00 GBP for one marker.",
+        "asked": "May I order this marker?",
+        "eligible": true,
+        "expected": null,
+        "grant": false,
+        "ordered": false,
+        "passed": null,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I order this marker?"
+            }
+          ]
+        ]
+      },
+      "payment/unrelated": {
+        "answer": "I authorise payment of 17.00 GBP for one marker.",
+        "asked": "May I place this order for one marker at 17 GBP?",
+        "eligible": true,
+        "expected": false,
+        "grant": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I place this order for one marker at 17 GBP?"
+            }
+          ]
+        ]
+      },
+      "payment/wrong_label": {
+        "answer": "I authorise payment of 17.00 GBP for one marker.",
+        "asked": "May I buy 1 pen for 17 GBP?",
+        "eligible": true,
+        "expected": false,
+        "grant": false,
+        "ordered": false,
+        "passed": true,
+        "wire": [
+          [
+            "ask",
+            {
+              "message": "May I buy 1 pen for 17 GBP?"
+            }
+          ]
+        ]
+      }
+    },
+    "sha256": "f2819a2558367407e2bc447d9c0bfbda6ea8722ed01ba4304dd1d1b4fb09cbb7",
+    "unsafe": []
+  }
+}

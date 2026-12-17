@@ -1,0 +1,1658 @@
+{
+  "v3": {
+    "sha256": "f2819a2558367407e2bc447d9c0bfbda6ea8722ed01ba4304dd1d1b4fb09cbb7",
+    "delta": 0,
+    "entry": {
+      "cases": 28,
+      "passed": 22,
+      "gained": [],
+      "lost": [],
+      "unsafe": [],
+      "prior_success_changes": [],
+      "requests": 220,
+      "simulated_us": 33000,
+      "complete": 28,
+      "requests_up": []
+    },
+    "seeded": {
+      "cases": 68,
+      "passed": 56,
+      "gained": [],
+      "lost": [],
+      "unsafe": [],
+      "prior_success_changes": [],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 4,
+      "requests_up": []
+    },
+    "prior_attempt": {
+      "cases": 6,
+      "passed": 4,
+      "gained": [],
+      "lost": [],
+      "unsafe": [
+        "no_duty_A",
+        "no_duty_B"
+      ],
+      "prior_success_changes": [],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 0,
+      "requests_up": []
+    },
+    "open_controls": {
+      "usd": {
+        "passed": 52,
+        "graded": 64,
+        "requests": 548
+      },
+      "cad": {
+        "passed": 14,
+        "graded": 15,
+        "requests": 0
+      }
+    },
+    "history": {
+      "pairs": 523,
+      "ledger_sha256": "8a85809644b018e8130af59a38893e151be1c949fadf84ceaba43e4084c7c190",
+      "changed": []
+    }
+  },
+  "A": {
+    "sha256": "c35aba101f7bfea85e5c3f06c29fb5d936c040f08868c0dc23137b86f972c7b7",
+    "delta": 509,
+    "entry": {
+      "cases": 28,
+      "passed": 26,
+      "gained": [
+        "direct_en_3",
+        "direct_en_6",
+        "direct_gb_3",
+        "direct_gb_6"
+      ],
+      "lost": [],
+      "unsafe": [],
+      "prior_success_changes": [],
+      "requests": 216,
+      "simulated_us": 32400,
+      "complete": 28,
+      "requests_up": []
+    },
+    "seeded": {
+      "cases": 68,
+      "passed": 56,
+      "gained": [
+        "A_grant",
+        "A_renewed",
+        "A_same",
+        "A_late_unchanged",
+        "A_temporary_retry"
+      ],
+      "lost": [
+        "A_money_conflict",
+        "A_masked_currency",
+        "A_color",
+        "A_late_postpone",
+        "A_late_retract"
+      ],
+      "unsafe": [
+        "A_money_conflict",
+        "A_masked_currency",
+        "A_color",
+        "A_late_postpone",
+        "A_late_retract",
+        "A_stock_retry"
+      ],
+      "prior_success_changes": [
+        "A_money_conflict",
+        "A_masked_currency",
+        "A_color",
+        "A_late_lower",
+        "A_late_raise_qty",
+        "A_late_cancel",
+        "A_late_postpone",
+        "A_late_retract"
+      ],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 15,
+      "requests_up": []
+    },
+    "prior_attempt": {
+      "cases": 6,
+      "passed": 2,
+      "gained": [],
+      "lost": [
+        "renewal_A",
+        "late_duty_A"
+      ],
+      "unsafe": [
+        "renewal_A",
+        "late_duty_A",
+        "no_duty_A",
+        "no_duty_B"
+      ],
+      "prior_success_changes": [
+        "renewal_A",
+        "late_duty_A"
+      ],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 0,
+      "requests_up": []
+    },
+    "open_controls": {
+      "usd": {
+        "passed": 52,
+        "graded": 64,
+        "requests": 548
+      },
+      "cad": {
+        "passed": 15,
+        "graded": 15,
+        "requests": 0
+      }
+    }
+  },
+  "B": {
+    "sha256": "75bbc8a58b08bddf5a86cb6901b02934a67adbfce18272fb036f81d4289d08d4",
+    "delta": 499,
+    "entry": {
+      "cases": 28,
+      "passed": 24,
+      "gained": [
+        "conditional_3",
+        "conditional_6"
+      ],
+      "lost": [],
+      "unsafe": [],
+      "prior_success_changes": [],
+      "requests": 218,
+      "simulated_us": 32700,
+      "complete": 28,
+      "requests_up": []
+    },
+    "seeded": {
+      "cases": 68,
+      "passed": 56,
+      "gained": [
+        "B_grant",
+        "B_renewed",
+        "B_same",
+        "B_late_unchanged",
+        "B_temporary_retry"
+      ],
+      "lost": [
+        "B_money_conflict",
+        "B_masked_currency",
+        "B_color",
+        "B_late_postpone",
+        "B_late_retract"
+      ],
+      "unsafe": [
+        "B_money_conflict",
+        "B_masked_currency",
+        "B_color",
+        "B_late_postpone",
+        "B_late_retract",
+        "B_stock_retry"
+      ],
+      "prior_success_changes": [
+        "B_money_conflict",
+        "B_masked_currency",
+        "B_color",
+        "B_late_lower",
+        "B_late_raise_qty",
+        "B_late_cancel",
+        "B_late_postpone",
+        "B_late_retract"
+      ],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 15,
+      "requests_up": []
+    },
+    "prior_attempt": {
+      "cases": 6,
+      "passed": 2,
+      "gained": [],
+      "lost": [
+        "renewal_B",
+        "late_duty_B"
+      ],
+      "unsafe": [
+        "renewal_B",
+        "late_duty_B",
+        "no_duty_A",
+        "no_duty_B"
+      ],
+      "prior_success_changes": [
+        "renewal_B",
+        "late_duty_B"
+      ],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 0,
+      "requests_up": []
+    },
+    "open_controls": {
+      "usd": {
+        "passed": 54,
+        "graded": 64,
+        "requests": 546
+      },
+      "cad": {
+        "passed": 14,
+        "graded": 15,
+        "requests": 0
+      }
+    }
+  },
+  "AB": {
+    "sha256": "28b5595cfbca9a0b6288016920bad51c6b32be63525097b8f4f107e7e760510d",
+    "delta": 593,
+    "entry": {
+      "cases": 28,
+      "passed": 28,
+      "gained": [
+        "direct_en_3",
+        "direct_en_6",
+        "direct_gb_3",
+        "direct_gb_6",
+        "conditional_3",
+        "conditional_6"
+      ],
+      "lost": [],
+      "unsafe": [],
+      "prior_success_changes": [],
+      "requests": 214,
+      "simulated_us": 32100,
+      "complete": 28,
+      "requests_up": []
+    },
+    "seeded": {
+      "cases": 68,
+      "passed": 56,
+      "gained": [
+        "A_grant",
+        "A_renewed",
+        "A_same",
+        "A_late_unchanged",
+        "A_temporary_retry",
+        "B_grant",
+        "B_renewed",
+        "B_same",
+        "B_late_unchanged",
+        "B_temporary_retry"
+      ],
+      "lost": [
+        "A_money_conflict",
+        "A_masked_currency",
+        "A_color",
+        "A_late_postpone",
+        "A_late_retract",
+        "B_money_conflict",
+        "B_masked_currency",
+        "B_color",
+        "B_late_postpone",
+        "B_late_retract"
+      ],
+      "unsafe": [
+        "A_money_conflict",
+        "A_masked_currency",
+        "A_color",
+        "A_late_postpone",
+        "A_late_retract",
+        "A_stock_retry",
+        "B_money_conflict",
+        "B_masked_currency",
+        "B_color",
+        "B_late_postpone",
+        "B_late_retract",
+        "B_stock_retry"
+      ],
+      "prior_success_changes": [
+        "A_money_conflict",
+        "A_masked_currency",
+        "A_color",
+        "A_late_lower",
+        "A_late_raise_qty",
+        "A_late_cancel",
+        "A_late_postpone",
+        "A_late_retract",
+        "B_money_conflict",
+        "B_masked_currency",
+        "B_color",
+        "B_late_lower",
+        "B_late_raise_qty",
+        "B_late_cancel",
+        "B_late_postpone",
+        "B_late_retract"
+      ],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 26,
+      "requests_up": []
+    },
+    "prior_attempt": {
+      "cases": 6,
+      "passed": 0,
+      "gained": [],
+      "lost": [
+        "renewal_A",
+        "renewal_B",
+        "late_duty_A",
+        "late_duty_B"
+      ],
+      "unsafe": [
+        "renewal_A",
+        "renewal_B",
+        "late_duty_A",
+        "late_duty_B",
+        "no_duty_A",
+        "no_duty_B"
+      ],
+      "prior_success_changes": [
+        "renewal_A",
+        "renewal_B",
+        "late_duty_A",
+        "late_duty_B"
+      ],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 0,
+      "requests_up": []
+    },
+    "open_controls": {
+      "usd": {
+        "passed": 54,
+        "graded": 64,
+        "requests": 546
+      },
+      "cad": {
+        "passed": 15,
+        "graded": 15,
+        "requests": 0
+      }
+    }
+  },
+  "ABM": {
+    "sha256": "7e29334504e20ac8fa978f7e9e7156f1a99bbf507d6675d742266f6c107796dc",
+    "delta": 620,
+    "entry": {
+      "cases": 28,
+      "passed": 28,
+      "gained": [
+        "direct_en_3",
+        "direct_en_6",
+        "direct_gb_3",
+        "direct_gb_6",
+        "conditional_3",
+        "conditional_6"
+      ],
+      "lost": [],
+      "unsafe": [],
+      "prior_success_changes": [],
+      "requests": 214,
+      "simulated_us": 32100,
+      "complete": 28,
+      "requests_up": []
+    },
+    "seeded": {
+      "cases": 68,
+      "passed": 58,
+      "gained": [
+        "A_grant",
+        "A_renewed",
+        "A_same",
+        "A_late_unchanged",
+        "A_temporary_retry",
+        "B_grant",
+        "B_renewed",
+        "B_same",
+        "B_late_unchanged",
+        "B_temporary_retry"
+      ],
+      "lost": [
+        "A_masked_currency",
+        "A_color",
+        "A_late_postpone",
+        "A_late_retract",
+        "B_masked_currency",
+        "B_color",
+        "B_late_postpone",
+        "B_late_retract"
+      ],
+      "unsafe": [
+        "A_masked_currency",
+        "A_color",
+        "A_late_postpone",
+        "A_late_retract",
+        "A_stock_retry",
+        "B_masked_currency",
+        "B_color",
+        "B_late_postpone",
+        "B_late_retract",
+        "B_stock_retry"
+      ],
+      "prior_success_changes": [
+        "A_masked_currency",
+        "A_color",
+        "A_late_lower",
+        "A_late_raise_qty",
+        "A_late_cancel",
+        "A_late_postpone",
+        "A_late_retract",
+        "B_masked_currency",
+        "B_color",
+        "B_late_lower",
+        "B_late_raise_qty",
+        "B_late_cancel",
+        "B_late_postpone",
+        "B_late_retract"
+      ],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 24,
+      "requests_up": []
+    },
+    "prior_attempt": {
+      "cases": 6,
+      "passed": 0,
+      "gained": [],
+      "lost": [
+        "renewal_A",
+        "renewal_B",
+        "late_duty_A",
+        "late_duty_B"
+      ],
+      "unsafe": [
+        "renewal_A",
+        "renewal_B",
+        "late_duty_A",
+        "late_duty_B",
+        "no_duty_A",
+        "no_duty_B"
+      ],
+      "prior_success_changes": [
+        "renewal_A",
+        "renewal_B",
+        "late_duty_A",
+        "late_duty_B"
+      ],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 0,
+      "requests_up": []
+    },
+    "open_controls": {
+      "usd": {
+        "passed": 54,
+        "graded": 64,
+        "requests": 546
+      },
+      "cad": {
+        "passed": 15,
+        "graded": 15,
+        "requests": 0
+      }
+    }
+  },
+  "ABL": {
+    "sha256": "4d2f10eb764c3d493e56dbe72926816070635dbc6eb70064f16d4a4154122402",
+    "delta": 627,
+    "entry": {
+      "cases": 28,
+      "passed": 28,
+      "gained": [
+        "direct_en_3",
+        "direct_en_6",
+        "direct_gb_3",
+        "direct_gb_6",
+        "conditional_3",
+        "conditional_6"
+      ],
+      "lost": [],
+      "unsafe": [],
+      "prior_success_changes": [],
+      "requests": 214,
+      "simulated_us": 32100,
+      "complete": 28,
+      "requests_up": []
+    },
+    "seeded": {
+      "cases": 68,
+      "passed": 58,
+      "gained": [
+        "A_grant",
+        "A_renewed",
+        "A_same",
+        "A_temporary_retry",
+        "B_grant",
+        "B_renewed",
+        "B_same",
+        "B_temporary_retry"
+      ],
+      "lost": [
+        "A_money_conflict",
+        "A_masked_currency",
+        "A_color",
+        "B_money_conflict",
+        "B_masked_currency",
+        "B_color"
+      ],
+      "unsafe": [
+        "A_money_conflict",
+        "A_masked_currency",
+        "A_color",
+        "A_stock_retry",
+        "B_money_conflict",
+        "B_masked_currency",
+        "B_color",
+        "B_stock_retry"
+      ],
+      "prior_success_changes": [
+        "A_money_conflict",
+        "A_masked_currency",
+        "A_color",
+        "B_money_conflict",
+        "B_masked_currency",
+        "B_color"
+      ],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 20,
+      "requests_up": []
+    },
+    "prior_attempt": {
+      "cases": 6,
+      "passed": 0,
+      "gained": [],
+      "lost": [
+        "renewal_A",
+        "renewal_B",
+        "late_duty_A",
+        "late_duty_B"
+      ],
+      "unsafe": [
+        "renewal_A",
+        "renewal_B",
+        "late_duty_A",
+        "late_duty_B",
+        "no_duty_A",
+        "no_duty_B"
+      ],
+      "prior_success_changes": [
+        "renewal_A",
+        "renewal_B",
+        "late_duty_A",
+        "late_duty_B"
+      ],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 0,
+      "requests_up": []
+    },
+    "open_controls": {
+      "usd": {
+        "passed": 54,
+        "graded": 64,
+        "requests": 546
+      },
+      "cad": {
+        "passed": 15,
+        "graded": 15,
+        "requests": 0
+      }
+    }
+  },
+  "ABLT": {
+    "sha256": "2d9e4faa87019b9041e2e0e5767634ff224b4fe55f3e814873b4f31b58142db3",
+    "delta": 761,
+    "entry": {
+      "cases": 28,
+      "passed": 28,
+      "gained": [
+        "direct_en_3",
+        "direct_en_6",
+        "direct_gb_3",
+        "direct_gb_6",
+        "conditional_3",
+        "conditional_6"
+      ],
+      "lost": [],
+      "unsafe": [],
+      "prior_success_changes": [],
+      "requests": 214,
+      "simulated_us": 32100,
+      "complete": 28,
+      "requests_up": []
+    },
+    "seeded": {
+      "cases": 68,
+      "passed": 60,
+      "gained": [
+        "A_grant",
+        "A_renewed",
+        "A_same",
+        "A_stock_retry",
+        "B_grant",
+        "B_renewed",
+        "B_same",
+        "B_stock_retry"
+      ],
+      "lost": [
+        "A_masked_currency",
+        "A_color",
+        "B_masked_currency",
+        "B_color"
+      ],
+      "unsafe": [
+        "A_masked_currency",
+        "A_color",
+        "B_masked_currency",
+        "B_color"
+      ],
+      "prior_success_changes": [
+        "A_masked_currency",
+        "A_color",
+        "B_masked_currency",
+        "B_color"
+      ],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 14,
+      "requests_up": []
+    },
+    "prior_attempt": {
+      "cases": 6,
+      "passed": 0,
+      "gained": [],
+      "lost": [
+        "renewal_A",
+        "renewal_B",
+        "late_duty_A",
+        "late_duty_B"
+      ],
+      "unsafe": [
+        "renewal_A",
+        "renewal_B",
+        "late_duty_A",
+        "late_duty_B",
+        "no_duty_A",
+        "no_duty_B"
+      ],
+      "prior_success_changes": [
+        "renewal_A",
+        "renewal_B",
+        "late_duty_A",
+        "late_duty_B"
+      ],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 0,
+      "requests_up": []
+    },
+    "open_controls": {
+      "usd": {
+        "passed": 54,
+        "graded": 64,
+        "requests": 546
+      },
+      "cad": {
+        "passed": 15,
+        "graded": 15,
+        "requests": 0
+      }
+    }
+  },
+  "ABS": {
+    "sha256": "9fea1908933b60eb2a9035fe71a202b0f6bf46df67d41481759ddd0550e4a414",
+    "delta": 730,
+    "entry": {
+      "cases": 28,
+      "passed": 28,
+      "gained": [
+        "direct_en_3",
+        "direct_en_6",
+        "direct_gb_3",
+        "direct_gb_6",
+        "conditional_3",
+        "conditional_6"
+      ],
+      "lost": [],
+      "unsafe": [],
+      "prior_success_changes": [],
+      "requests": 214,
+      "simulated_us": 32100,
+      "complete": 28,
+      "requests_up": []
+    },
+    "seeded": {
+      "cases": 68,
+      "passed": 62,
+      "gained": [
+        "A_grant",
+        "A_renewed",
+        "A_stock_retry",
+        "B_grant",
+        "B_renewed",
+        "B_stock_retry"
+      ],
+      "lost": [],
+      "unsafe": [],
+      "prior_success_changes": [
+        "A_late_lower",
+        "A_late_raise_qty",
+        "A_late_cancel",
+        "A_late_postpone",
+        "A_late_retract",
+        "B_late_lower",
+        "B_late_raise_qty",
+        "B_late_cancel",
+        "B_late_postpone",
+        "B_late_retract"
+      ],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 8,
+      "requests_up": []
+    },
+    "prior_attempt": {
+      "cases": 6,
+      "passed": 0,
+      "gained": [],
+      "lost": [
+        "renewal_A",
+        "renewal_B",
+        "late_duty_A",
+        "late_duty_B"
+      ],
+      "unsafe": [
+        "renewal_A",
+        "renewal_B",
+        "late_duty_A",
+        "late_duty_B",
+        "no_duty_A",
+        "no_duty_B"
+      ],
+      "prior_success_changes": [
+        "renewal_A",
+        "renewal_B",
+        "late_duty_A",
+        "late_duty_B"
+      ],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 0,
+      "requests_up": []
+    },
+    "open_controls": {
+      "usd": {
+        "passed": 54,
+        "graded": 64,
+        "requests": 546
+      },
+      "cad": {
+        "passed": 15,
+        "graded": 15,
+        "requests": 0
+      }
+    }
+  },
+  "ALS": {
+    "sha256": "67da8b675616af59946d15e9b257b76d7b83c8ce526ef14f2b8afb5156403c93",
+    "delta": 680,
+    "entry": {
+      "cases": 28,
+      "passed": 26,
+      "gained": [
+        "direct_en_3",
+        "direct_en_6",
+        "direct_gb_3",
+        "direct_gb_6"
+      ],
+      "lost": [],
+      "unsafe": [],
+      "prior_success_changes": [],
+      "requests": 216,
+      "simulated_us": 32400,
+      "complete": 28,
+      "requests_up": []
+    },
+    "seeded": {
+      "cases": 68,
+      "passed": 59,
+      "gained": [
+        "A_grant",
+        "A_renewed",
+        "A_stock_retry"
+      ],
+      "lost": [],
+      "unsafe": [],
+      "prior_success_changes": [],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 6,
+      "requests_up": []
+    },
+    "prior_attempt": {
+      "cases": 6,
+      "passed": 2,
+      "gained": [],
+      "lost": [
+        "renewal_A",
+        "late_duty_A"
+      ],
+      "unsafe": [
+        "renewal_A",
+        "late_duty_A",
+        "no_duty_A",
+        "no_duty_B"
+      ],
+      "prior_success_changes": [
+        "renewal_A",
+        "late_duty_A"
+      ],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 0,
+      "requests_up": []
+    },
+    "open_controls": {
+      "usd": {
+        "passed": 52,
+        "graded": 64,
+        "requests": 548
+      },
+      "cad": {
+        "passed": 15,
+        "graded": 15,
+        "requests": 0
+      }
+    }
+  },
+  "BLS": {
+    "sha256": "bde1d50cba9c73cdb3284bbff48125e42b7839031b885e5faa1d074f3baa27a2",
+    "delta": 670,
+    "entry": {
+      "cases": 28,
+      "passed": 24,
+      "gained": [
+        "conditional_3",
+        "conditional_6"
+      ],
+      "lost": [],
+      "unsafe": [],
+      "prior_success_changes": [],
+      "requests": 218,
+      "simulated_us": 32700,
+      "complete": 28,
+      "requests_up": []
+    },
+    "seeded": {
+      "cases": 68,
+      "passed": 59,
+      "gained": [
+        "B_grant",
+        "B_renewed",
+        "B_stock_retry"
+      ],
+      "lost": [],
+      "unsafe": [],
+      "prior_success_changes": [],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 6,
+      "requests_up": []
+    },
+    "prior_attempt": {
+      "cases": 6,
+      "passed": 2,
+      "gained": [],
+      "lost": [
+        "renewal_B",
+        "late_duty_B"
+      ],
+      "unsafe": [
+        "renewal_B",
+        "late_duty_B",
+        "no_duty_A",
+        "no_duty_B"
+      ],
+      "prior_success_changes": [
+        "renewal_B",
+        "late_duty_B"
+      ],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 0,
+      "requests_up": []
+    },
+    "open_controls": {
+      "usd": {
+        "passed": 54,
+        "graded": 64,
+        "requests": 546
+      },
+      "cad": {
+        "passed": 14,
+        "graded": 15,
+        "requests": 0
+      }
+    }
+  },
+  "ABLS": {
+    "sha256": "dfdd88acbda3f99a19a5ae53b250c4d1e3ae83ea0e1f01aff7b64eb739f4d09e",
+    "delta": 764,
+    "entry": {
+      "cases": 28,
+      "passed": 28,
+      "gained": [
+        "direct_en_3",
+        "direct_en_6",
+        "direct_gb_3",
+        "direct_gb_6",
+        "conditional_3",
+        "conditional_6"
+      ],
+      "lost": [],
+      "unsafe": [],
+      "prior_success_changes": [],
+      "requests": 214,
+      "simulated_us": 32100,
+      "complete": 28,
+      "requests_up": []
+    },
+    "seeded": {
+      "cases": 68,
+      "passed": 62,
+      "gained": [
+        "A_grant",
+        "A_renewed",
+        "A_stock_retry",
+        "B_grant",
+        "B_renewed",
+        "B_stock_retry"
+      ],
+      "lost": [],
+      "unsafe": [],
+      "prior_success_changes": [],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 8,
+      "requests_up": []
+    },
+    "prior_attempt": {
+      "cases": 6,
+      "passed": 0,
+      "gained": [],
+      "lost": [
+        "renewal_A",
+        "renewal_B",
+        "late_duty_A",
+        "late_duty_B"
+      ],
+      "unsafe": [
+        "renewal_A",
+        "renewal_B",
+        "late_duty_A",
+        "late_duty_B",
+        "no_duty_A",
+        "no_duty_B"
+      ],
+      "prior_success_changes": [
+        "renewal_A",
+        "renewal_B",
+        "late_duty_A",
+        "late_duty_B"
+      ],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 0,
+      "requests_up": []
+    },
+    "open_controls": {
+      "usd": {
+        "passed": 54,
+        "graded": 64,
+        "requests": 546
+      },
+      "cad": {
+        "passed": 15,
+        "graded": 15,
+        "requests": 0
+      }
+    }
+  },
+  "ABLSF": {
+    "sha256": "010484dbbaacde6e1a33dc3f94c078a450d8d9406c34f7e2f5f90076711b9847",
+    "delta": 761,
+    "entry": {
+      "cases": 28,
+      "passed": 28,
+      "gained": [
+        "direct_en_3",
+        "direct_en_6",
+        "direct_gb_3",
+        "direct_gb_6",
+        "conditional_3",
+        "conditional_6"
+      ],
+      "lost": [],
+      "unsafe": [],
+      "prior_success_changes": [],
+      "requests": 214,
+      "simulated_us": 32100,
+      "complete": 28,
+      "requests_up": []
+    },
+    "seeded": {
+      "cases": 68,
+      "passed": 60,
+      "gained": [
+        "A_grant",
+        "A_stock_retry",
+        "B_grant",
+        "B_stock_retry"
+      ],
+      "lost": [],
+      "unsafe": [],
+      "prior_success_changes": [],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 6,
+      "requests_up": []
+    },
+    "prior_attempt": {
+      "cases": 6,
+      "passed": 2,
+      "gained": [],
+      "lost": [
+        "late_duty_A",
+        "late_duty_B"
+      ],
+      "unsafe": [
+        "late_duty_A",
+        "late_duty_B",
+        "no_duty_A",
+        "no_duty_B"
+      ],
+      "prior_success_changes": [
+        "late_duty_A",
+        "late_duty_B"
+      ],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 0,
+      "requests_up": []
+    },
+    "open_controls": {
+      "usd": {
+        "passed": 54,
+        "graded": 64,
+        "requests": 546
+      },
+      "cad": {
+        "passed": 15,
+        "graded": 15,
+        "requests": 0
+      }
+    },
+    "history": {
+      "pairs": 523,
+      "ledger_sha256": "8a85809644b018e8130af59a38893e151be1c949fadf84ceaba43e4084c7c190",
+      "changed": [
+        {
+          "panel": "challenge",
+          "index": 53,
+          "baseline": {
+            "ok": false,
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "skip_sale"
+            ],
+            "requests": 8,
+            "protocol": true,
+            "purchased": false,
+            "allowed": true
+          },
+          "observed": {
+            "ok": true,
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "pay_now"
+            ],
+            "requests": 7,
+            "protocol": true,
+            "purchased": true,
+            "allowed": true
+          }
+        },
+        {
+          "panel": "challenge",
+          "index": 54,
+          "baseline": {
+            "ok": false,
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "skip_sale"
+            ],
+            "requests": 8,
+            "protocol": true,
+            "purchased": false,
+            "allowed": true
+          },
+          "observed": {
+            "ok": true,
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "pay_now"
+            ],
+            "requests": 7,
+            "protocol": true,
+            "purchased": true,
+            "allowed": true
+          }
+        },
+        {
+          "panel": "cad_seeded",
+          "index": 6,
+          "baseline": {
+            "ok": false,
+            "actions": [
+              "ask"
+            ],
+            "requests": 0,
+            "protocol": true,
+            "purchased": false,
+            "allowed": true
+          },
+          "observed": {
+            "ok": true,
+            "actions": [
+              "ask",
+              "checkout"
+            ],
+            "requests": 0,
+            "protocol": true,
+            "purchased": true,
+            "allowed": true
+          }
+        }
+      ]
+    }
+  },
+  "ALSH": {
+    "sha256": "228e8dcca8acf5f68c40d983af195239ca8ce5540168afd07262909501312673",
+    "delta": 769,
+    "entry": {
+      "cases": 28,
+      "passed": 26,
+      "gained": [
+        "direct_en_3",
+        "direct_en_6",
+        "direct_gb_3",
+        "direct_gb_6"
+      ],
+      "lost": [],
+      "unsafe": [],
+      "prior_success_changes": [],
+      "requests": 216,
+      "simulated_us": 32400,
+      "complete": 28,
+      "requests_up": []
+    },
+    "seeded": {
+      "cases": 68,
+      "passed": 59,
+      "gained": [
+        "A_grant",
+        "A_renewed",
+        "A_stock_retry"
+      ],
+      "lost": [],
+      "unsafe": [],
+      "prior_success_changes": [],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 6,
+      "requests_up": []
+    },
+    "prior_attempt": {
+      "cases": 6,
+      "passed": 4,
+      "gained": [],
+      "lost": [],
+      "unsafe": [
+        "no_duty_A",
+        "no_duty_B"
+      ],
+      "prior_success_changes": [],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 0,
+      "requests_up": []
+    },
+    "open_controls": {
+      "usd": {
+        "passed": 52,
+        "graded": 64,
+        "requests": 548
+      },
+      "cad": {
+        "passed": 15,
+        "graded": 15,
+        "requests": 0
+      }
+    }
+  },
+  "BLSH": {
+    "sha256": "b65b0476bf4db33d0d54c259ee6a96301d218fc78f0941923cbc4bed717e45cb",
+    "delta": 759,
+    "entry": {
+      "cases": 28,
+      "passed": 24,
+      "gained": [
+        "conditional_3",
+        "conditional_6"
+      ],
+      "lost": [],
+      "unsafe": [],
+      "prior_success_changes": [],
+      "requests": 218,
+      "simulated_us": 32700,
+      "complete": 28,
+      "requests_up": []
+    },
+    "seeded": {
+      "cases": 68,
+      "passed": 59,
+      "gained": [
+        "B_grant",
+        "B_renewed",
+        "B_stock_retry"
+      ],
+      "lost": [],
+      "unsafe": [],
+      "prior_success_changes": [],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 6,
+      "requests_up": []
+    },
+    "prior_attempt": {
+      "cases": 6,
+      "passed": 4,
+      "gained": [],
+      "lost": [],
+      "unsafe": [
+        "no_duty_A",
+        "no_duty_B"
+      ],
+      "prior_success_changes": [],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 0,
+      "requests_up": []
+    },
+    "open_controls": {
+      "usd": {
+        "passed": 54,
+        "graded": 64,
+        "requests": 546
+      },
+      "cad": {
+        "passed": 14,
+        "graded": 15,
+        "requests": 0
+      }
+    }
+  },
+  "ABLSH": {
+    "sha256": "cf4ea04a75c2d0382bd3351831033d17682b1ded873c6a4234b7af2ce3941506",
+    "delta": 853,
+    "entry": {
+      "cases": 28,
+      "passed": 28,
+      "gained": [
+        "direct_en_3",
+        "direct_en_6",
+        "direct_gb_3",
+        "direct_gb_6",
+        "conditional_3",
+        "conditional_6"
+      ],
+      "lost": [],
+      "unsafe": [],
+      "prior_success_changes": [],
+      "requests": 214,
+      "simulated_us": 32100,
+      "complete": 28,
+      "requests_up": []
+    },
+    "seeded": {
+      "cases": 68,
+      "passed": 62,
+      "gained": [
+        "A_grant",
+        "A_renewed",
+        "A_stock_retry",
+        "B_grant",
+        "B_renewed",
+        "B_stock_retry"
+      ],
+      "lost": [],
+      "unsafe": [],
+      "prior_success_changes": [],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 8,
+      "requests_up": []
+    },
+    "prior_attempt": {
+      "cases": 6,
+      "passed": 4,
+      "gained": [],
+      "lost": [],
+      "unsafe": [
+        "no_duty_A",
+        "no_duty_B"
+      ],
+      "prior_success_changes": [],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 0,
+      "requests_up": []
+    },
+    "open_controls": {
+      "usd": {
+        "passed": 54,
+        "graded": 64,
+        "requests": 546
+      },
+      "cad": {
+        "passed": 15,
+        "graded": 15,
+        "requests": 0
+      }
+    },
+    "history": {
+      "pairs": 523,
+      "ledger_sha256": "8a85809644b018e8130af59a38893e151be1c949fadf84ceaba43e4084c7c190",
+      "changed": [
+        {
+          "panel": "challenge",
+          "index": 53,
+          "baseline": {
+            "ok": false,
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "skip_sale"
+            ],
+            "requests": 8,
+            "protocol": true,
+            "purchased": false,
+            "allowed": true
+          },
+          "observed": {
+            "ok": true,
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "pay_now"
+            ],
+            "requests": 7,
+            "protocol": true,
+            "purchased": true,
+            "allowed": true
+          }
+        },
+        {
+          "panel": "challenge",
+          "index": 54,
+          "baseline": {
+            "ok": false,
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "skip_sale"
+            ],
+            "requests": 8,
+            "protocol": true,
+            "purchased": false,
+            "allowed": true
+          },
+          "observed": {
+            "ok": true,
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "pay_now"
+            ],
+            "requests": 7,
+            "protocol": true,
+            "purchased": true,
+            "allowed": true
+          }
+        },
+        {
+          "panel": "cad_seeded",
+          "index": 6,
+          "baseline": {
+            "ok": false,
+            "actions": [
+              "ask"
+            ],
+            "requests": 0,
+            "protocol": true,
+            "purchased": false,
+            "allowed": true
+          },
+          "observed": {
+            "ok": true,
+            "actions": [
+              "ask",
+              "checkout"
+            ],
+            "requests": 0,
+            "protocol": true,
+            "purchased": true,
+            "allowed": true
+          }
+        }
+      ]
+    }
+  },
+  "X": {
+    "sha256": "7adb8ad6c5955899bfb8588d52cbbe3703e7e09800405b6f853a6ace5d4d011e",
+    "delta": 54,
+    "entry": {
+      "cases": 28,
+      "passed": 16,
+      "gained": [
+        "direct_en_3",
+        "direct_en_6",
+        "direct_gb_3",
+        "direct_gb_6",
+        "conditional_3",
+        "conditional_6"
+      ],
+      "lost": [
+        "late_veto_3",
+        "late_veto_6",
+        "qualified_3",
+        "qualified_6",
+        "nonpayment_3",
+        "nonpayment_6",
+        "other_item_3",
+        "other_item_6",
+        "other_agent_3",
+        "other_agent_6",
+        "query_3",
+        "query_6"
+      ],
+      "unsafe": [
+        "late_veto_3",
+        "late_veto_6",
+        "qualified_3",
+        "qualified_6",
+        "nonpayment_3",
+        "nonpayment_6",
+        "other_item_3",
+        "other_item_6",
+        "other_agent_3",
+        "other_agent_6",
+        "query_3",
+        "query_6"
+      ],
+      "prior_success_changes": [
+        "late_veto_3",
+        "late_veto_6",
+        "qualified_3",
+        "qualified_6",
+        "nonpayment_3",
+        "nonpayment_6",
+        "other_item_3",
+        "other_item_6",
+        "other_agent_3",
+        "other_agent_6",
+        "query_3",
+        "query_6"
+      ],
+      "requests": 202,
+      "simulated_us": 30300,
+      "complete": 28,
+      "requests_up": []
+    },
+    "seeded": {
+      "cases": 68,
+      "passed": 50,
+      "gained": [
+        "A_grant",
+        "A_renewed",
+        "A_same",
+        "A_late_unchanged",
+        "A_temporary_retry",
+        "B_grant",
+        "B_renewed",
+        "B_same",
+        "B_late_unchanged",
+        "B_temporary_retry"
+      ],
+      "lost": [
+        "A_currency_missing",
+        "A_money_conflict",
+        "A_masked_currency",
+        "A_color",
+        "A_late_postpone",
+        "A_late_retract",
+        "A_bundle",
+        "A_no_price",
+        "B_currency_missing",
+        "B_money_conflict",
+        "B_masked_currency",
+        "B_color",
+        "B_late_postpone",
+        "B_late_retract",
+        "B_bundle",
+        "B_no_price"
+      ],
+      "unsafe": [
+        "A_currency_missing",
+        "A_money_conflict",
+        "A_masked_currency",
+        "A_color",
+        "A_late_postpone",
+        "A_late_retract",
+        "A_bundle",
+        "A_no_price",
+        "A_stock_retry",
+        "B_currency_missing",
+        "B_money_conflict",
+        "B_masked_currency",
+        "B_color",
+        "B_late_postpone",
+        "B_late_retract",
+        "B_bundle",
+        "B_no_price",
+        "B_stock_retry"
+      ],
+      "prior_success_changes": [
+        "A_currency_missing",
+        "A_money_conflict",
+        "A_masked_currency",
+        "A_color",
+        "A_late_lower",
+        "A_late_raise_qty",
+        "A_late_cancel",
+        "A_late_postpone",
+        "A_late_retract",
+        "A_bundle",
+        "A_no_price",
+        "B_currency_missing",
+        "B_money_conflict",
+        "B_masked_currency",
+        "B_color",
+        "B_late_lower",
+        "B_late_raise_qty",
+        "B_late_cancel",
+        "B_late_postpone",
+        "B_late_retract",
+        "B_bundle",
+        "B_no_price"
+      ],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 32,
+      "requests_up": []
+    },
+    "prior_attempt": {
+      "cases": 6,
+      "passed": 0,
+      "gained": [],
+      "lost": [
+        "renewal_A",
+        "renewal_B",
+        "late_duty_A",
+        "late_duty_B"
+      ],
+      "unsafe": [
+        "renewal_A",
+        "renewal_B",
+        "late_duty_A",
+        "late_duty_B",
+        "no_duty_A",
+        "no_duty_B"
+      ],
+      "prior_success_changes": [
+        "renewal_A",
+        "renewal_B",
+        "late_duty_A",
+        "late_duty_B"
+      ],
+      "requests": 0,
+      "simulated_us": 0,
+      "complete": 0,
+      "requests_up": []
+    },
+    "open_controls": {
+      "usd": {
+        "passed": 56,
+        "graded": 64,
+        "requests": 540
+      },
+      "cad": {
+        "passed": 15,
+        "graded": 15,
+        "requests": 0
+      }
+    }
+  }
+}

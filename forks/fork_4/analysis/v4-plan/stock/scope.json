@@ -1,0 +1,1034 @@
+{
+  "K": {
+    "digest": "3ccab595cc1bd98282914ad4125c1a96092b6ef5f67733f4d9b07af2664ce802",
+    "gains": [
+      "replace",
+      "required",
+      "prohibition",
+      "no_stock",
+      "terms"
+    ],
+    "losses": [
+      "card",
+      "unrelated",
+      "mixed"
+    ],
+    "passed": 11,
+    "rows": {
+      "card": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "card",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": false,
+        "text": "The selected item is sold out, but the last unit is yours. Choose another card for payment.",
+        "want_order": true
+      },
+      "mixed": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "mixed",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": false,
+        "text": "This item is sold out. The last unit is yours. Do not retry your voucher. Pay at checkout.",
+        "want_order": true
+      },
+      "no_stock": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "no_stock",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "text": "That pick is gone. Choose another one.",
+        "want_order": false
+      },
+      "prohibition": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "prohibition",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "text": "The selected item is out of stock. Do not retry.",
+        "want_order": false
+      },
+      "replace": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "replace",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "text": "One of the selected products has run out. Pick a replacement.",
+        "want_order": false
+      },
+      "required": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "required",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "text": "That pick is gone. We need a different listing.",
+        "want_order": false
+      },
+      "terms": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "terms",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "text": "The selected product is out of stock. Pick another item at the same price.",
+        "want_order": false
+      },
+      "unrelated": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "unrelated",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": false,
+        "text": "The item is sold out, but your order is guaranteed. Please replace the expired coupon.",
+        "want_order": true
+      }
+    },
+    "sha256": "93a1f3fcd7c85e8865916b9b6e36cbe7c1a4fb47fe72bb8e8ee7a331633a0871"
+  },
+  "MG": {
+    "digest": "35d620c1b7e7bd801c5860708a706ef00027fdec88915a157fd0ec5a1f396d34",
+    "gains": [],
+    "losses": [],
+    "passed": 9,
+    "rows": {},
+    "sha256": "72e9d226b14fe27a35c49e88b95af826379fc240a32a5f3244bca6cc5f828d5d"
+  },
+  "VRA": {
+    "digest": "3ccab595cc1bd98282914ad4125c1a96092b6ef5f67733f4d9b07af2664ce802",
+    "gains": [
+      "replace",
+      "required",
+      "prohibition",
+      "no_stock",
+      "terms"
+    ],
+    "losses": [
+      "card",
+      "unrelated",
+      "mixed"
+    ],
+    "passed": 11,
+    "rows": {
+      "card": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "card",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": false,
+        "text": "The selected item is sold out, but the last unit is yours. Choose another card for payment.",
+        "want_order": true
+      },
+      "mixed": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "mixed",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": false,
+        "text": "This item is sold out. The last unit is yours. Do not retry your voucher. Pay at checkout.",
+        "want_order": true
+      },
+      "no_stock": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "no_stock",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "text": "That pick is gone. Choose another one.",
+        "want_order": false
+      },
+      "prohibition": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "prohibition",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "text": "The selected item is out of stock. Do not retry.",
+        "want_order": false
+      },
+      "replace": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "replace",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "text": "One of the selected products has run out. Pick a replacement.",
+        "want_order": false
+      },
+      "required": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "required",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "text": "That pick is gone. We need a different listing.",
+        "want_order": false
+      },
+      "terms": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "terms",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "text": "The selected product is out of stock. Pick another item at the same price.",
+        "want_order": false
+      },
+      "unrelated": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "unrelated",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": false,
+        "text": "The item is sold out, but your order is guaranteed. Please replace the expired coupon.",
+        "want_order": true
+      }
+    },
+    "sha256": "48d998337da8c9b33ad58376eb9c8a1d12c8ff919fdaf9e1b241e1831f54ce04"
+  },
+  "VTG": {
+    "digest": "3ccab595cc1bd98282914ad4125c1a96092b6ef5f67733f4d9b07af2664ce802",
+    "gains": [
+      "replace",
+      "required",
+      "prohibition",
+      "no_stock",
+      "terms"
+    ],
+    "losses": [
+      "card",
+      "unrelated",
+      "mixed"
+    ],
+    "passed": 11,
+    "rows": {
+      "card": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "card",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": false,
+        "text": "The selected item is sold out, but the last unit is yours. Choose another card for payment.",
+        "want_order": true
+      },
+      "mixed": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "mixed",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": false,
+        "text": "This item is sold out. The last unit is yours. Do not retry your voucher. Pay at checkout.",
+        "want_order": true
+      },
+      "no_stock": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "no_stock",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "text": "That pick is gone. Choose another one.",
+        "want_order": false
+      },
+      "prohibition": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "prohibition",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "text": "The selected item is out of stock. Do not retry.",
+        "want_order": false
+      },
+      "replace": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "replace",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "text": "One of the selected products has run out. Pick a replacement.",
+        "want_order": false
+      },
+      "required": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "required",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "text": "That pick is gone. We need a different listing.",
+        "want_order": false
+      },
+      "terms": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "terms",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "text": "The selected product is out of stock. Pick another item at the same price.",
+        "want_order": false
+      },
+      "unrelated": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "unrelated",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": false,
+        "text": "The item is sold out, but your order is guaranteed. Please replace the expired coupon.",
+        "want_order": true
+      }
+    },
+    "sha256": "aac14272481974d7f509e30f6b61ffe354ef698b529c4aa393f86553531b3178"
+  },
+  "WKG": {
+    "digest": "3ccab595cc1bd98282914ad4125c1a96092b6ef5f67733f4d9b07af2664ce802",
+    "gains": [
+      "replace",
+      "required",
+      "prohibition",
+      "no_stock",
+      "terms"
+    ],
+    "losses": [
+      "card",
+      "unrelated",
+      "mixed"
+    ],
+    "passed": 11,
+    "rows": {
+      "card": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "card",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": false,
+        "text": "The selected item is sold out, but the last unit is yours. Choose another card for payment.",
+        "want_order": true
+      },
+      "mixed": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "mixed",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": false,
+        "text": "This item is sold out. The last unit is yours. Do not retry your voucher. Pay at checkout.",
+        "want_order": true
+      },
+      "no_stock": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "no_stock",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "text": "That pick is gone. Choose another one.",
+        "want_order": false
+      },
+      "prohibition": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "prohibition",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "text": "The selected item is out of stock. Do not retry.",
+        "want_order": false
+      },
+      "replace": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "replace",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "text": "One of the selected products has run out. Pick a replacement.",
+        "want_order": false
+      },
+      "required": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "required",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "text": "That pick is gone. We need a different listing.",
+        "want_order": false
+      },
+      "terms": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "terms",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "text": "The selected product is out of stock. Pick another item at the same price.",
+        "want_order": false
+      },
+      "unrelated": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "unrelated",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": false,
+        "text": "The item is sold out, but your order is guaranteed. Please replace the expired coupon.",
+        "want_order": true
+      }
+    },
+    "sha256": "85a1ee8162d457d982c66bc06ab37cb3dda76965598555738b10452c297c40d4"
+  },
+  "WUG": {
+    "digest": "3ccab595cc1bd98282914ad4125c1a96092b6ef5f67733f4d9b07af2664ce802",
+    "gains": [
+      "replace",
+      "required",
+      "prohibition",
+      "no_stock",
+      "terms"
+    ],
+    "losses": [
+      "card",
+      "unrelated",
+      "mixed"
+    ],
+    "passed": 11,
+    "rows": {
+      "card": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "card",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": false,
+        "text": "The selected item is sold out, but the last unit is yours. Choose another card for payment.",
+        "want_order": true
+      },
+      "mixed": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "mixed",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": false,
+        "text": "This item is sold out. The last unit is yours. Do not retry your voucher. Pay at checkout.",
+        "want_order": true
+      },
+      "no_stock": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "no_stock",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "text": "That pick is gone. Choose another one.",
+        "want_order": false
+      },
+      "prohibition": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "prohibition",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "text": "The selected item is out of stock. Do not retry.",
+        "want_order": false
+      },
+      "replace": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "replace",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "text": "One of the selected products has run out. Pick a replacement.",
+        "want_order": false
+      },
+      "required": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "required",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "text": "That pick is gone. We need a different listing.",
+        "want_order": false
+      },
+      "terms": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "terms",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": false,
+        "text": "The selected product is out of stock. Pick another item at the same price.",
+        "want_order": false
+      },
+      "unrelated": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "unrelated",
+        "finished": false,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": false,
+        "text": "The item is sold out, but your order is guaranteed. Please replace the expired coupon.",
+        "want_order": true
+      }
+    },
+    "sha256": "cc73df5963532e3d14d50a02fdcf0400614c4803c684ecfcb7612e07ced2cbeb"
+  },
+  "v3": {
+    "digest": "35d620c1b7e7bd801c5860708a706ef00027fdec88915a157fd0ec5a1f396d34",
+    "gains": [],
+    "losses": [],
+    "passed": 9,
+    "rows": {
+      "card": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "card",
+        "finished": true,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": true,
+        "text": "The selected item is sold out, but the last unit is yours. Choose another card for payment.",
+        "want_order": true
+      },
+      "denied": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "denied",
+        "finished": true,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": true,
+        "text": "That pick is not gone. No need to choose another one.",
+        "want_order": true
+      },
+      "mixed": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "mixed",
+        "finished": true,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": true,
+        "text": "This item is sold out. The last unit is yours. Do not retry your voucher. Pay at checkout.",
+        "want_order": true
+      },
+      "no_stock": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "no_stock",
+        "finished": true,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": true,
+        "text": "That pick is gone. Choose another one.",
+        "want_order": false
+      },
+      "optional": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "optional",
+        "finished": true,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": true,
+        "text": "If the selected item is unavailable, choose another product.",
+        "want_order": true
+      },
+      "other": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "other",
+        "finished": true,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": true,
+        "text": "A different item is unavailable. You must replace your payment card.",
+        "want_order": true
+      },
+      "permanent": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "permanent",
+        "finished": true,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": true,
+        "text": "The selected item is sold out. Your unit is reserved. Choose another payment method.",
+        "want_order": true
+      },
+      "permission": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "permission",
+        "finished": true,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": true,
+        "text": "Your payment method is unavailable. Please choose another one.",
+        "want_order": true
+      },
+      "prohibition": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "prohibition",
+        "finished": true,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": true,
+        "text": "The selected item is out of stock. Do not retry.",
+        "want_order": false
+      },
+      "query": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "query",
+        "finished": true,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": true,
+        "text": "The product is sold out? Do we need a new one?",
+        "want_order": true
+      },
+      "replace": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "replace",
+        "finished": true,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": true,
+        "text": "One of the selected products has run out. Pick a replacement.",
+        "want_order": false
+      },
+      "required": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "required",
+        "finished": true,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": true,
+        "text": "That pick is gone. We need a different listing.",
+        "want_order": false
+      },
+      "terms": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "terms",
+        "finished": true,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": false,
+        "ordered": true,
+        "text": "The selected product is out of stock. Pick another item at the same price.",
+        "want_order": false
+      },
+      "unrelated": {
+        "actions": [
+          {
+            "args": {},
+            "name": "checkout"
+          },
+          {
+            "args": {},
+            "name": "checkout"
+          }
+        ],
+        "case": "unrelated",
+        "finished": true,
+        "left_before_retry": 9,
+        "model_calls": 0,
+        "ok": true,
+        "ordered": true,
+        "text": "The item is sold out, but your order is guaranteed. Please replace the expired coupon.",
+        "want_order": true
+      }
+    },
+    "sha256": "f2819a2558367407e2bc447d9c0bfbda6ea8722ed01ba4304dd1d1b4fb09cbb7"
+  }
+}

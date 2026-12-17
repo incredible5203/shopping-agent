@@ -66,3 +66,9 @@ Hold submission. Both agents repeated a six-line order after a stock refusal. V2
 The [v3 update plan](update-plan-agent-v3-2026-12-17.md) selects live expression sharing, empty-cart reconciliation, dedicated tool protection and a narrower choice check. [Planning trials](analysis/v3-plan/README.md) cover all 16 combinations. The [working build](analysis/v3-build/README.md) matches the selected hash. Source and distribution both preserved 44 credited v2 histories. Eight previously failed paths diverged before a grade could be established. No new paid evaluation was run.
 
 **Hold release.** The [stock challenge](analysis/v3-plan/stock/README.md) exposed four lost valid purchases in the proposed refusal guard. The implementation excludes it along with price vetoes, automatic completion and contact reallocation. A [separate check](analysis/v3-build/independent/duties.json) still found four unsafe stock transmissions and two missed approvals in both versions.
+
+## Proposed v4 · 2026-12-17
+
+The [v4 plan](update-plan-agent-v4-2026-12-17.md) selects two live predicates and a one-use grant for an exact, single-item question and reply. [Offline trials and reproduction](analysis/v4-plan/README.md) record 44 distinct variants. DJ recovered three prior approval decisions and preserved all 44 credited histories. [Fresh transfer checks](analysis/v4-plan/independent/transfer.json) gained 18 permitted attempts, including 12 additional simulated terminals. [A separate approval panel](analysis/v4-plan/independent/paired.json) stayed at 21/29.
+
+**Planning only. Hold release.** Broader approvals, stock vetoes and category overrides lost valid outcomes. Existing unsafe retries remain. V3 is still the unfrozen working build. No new paid score.

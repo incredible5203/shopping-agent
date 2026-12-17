@@ -1,0 +1,3527 @@
+{
+  "arms": {
+    "G": {
+      "bytes": 900212,
+      "changed_rows": [
+        {
+          "index": 6,
+          "panel": "cad_seeded",
+          "trial": {
+            "actions": [
+              "ask",
+              "checkout"
+            ],
+            "allowed": true,
+            "ok": true,
+            "protocol": true,
+            "purchased": true,
+            "requests": 0
+          },
+          "v3": {
+            "actions": [
+              "ask"
+            ],
+            "allowed": true,
+            "ok": false,
+            "protocol": true,
+            "purchased": false,
+            "requests": 0
+          }
+        },
+        {
+          "index": 53,
+          "panel": "challenge",
+          "trial": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "pay_now"
+            ],
+            "allowed": true,
+            "ok": true,
+            "protocol": true,
+            "purchased": true,
+            "requests": 7
+          },
+          "v3": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "skip_sale"
+            ],
+            "allowed": true,
+            "ok": false,
+            "protocol": true,
+            "purchased": false,
+            "requests": 8
+          }
+        },
+        {
+          "index": 54,
+          "panel": "challenge",
+          "trial": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "pay_now"
+            ],
+            "allowed": true,
+            "ok": true,
+            "protocol": true,
+            "purchased": true,
+            "requests": 7
+          },
+          "v3": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "skip_sale"
+            ],
+            "allowed": true,
+            "ok": false,
+            "protocol": true,
+            "purchased": false,
+            "requests": 8
+          }
+        }
+      ],
+      "changed_suites": [],
+      "extras_changed": {},
+      "neutral": {},
+      "panels": {
+        "audit_seeded": {
+          "digest": "52dab49ff7c162f2fd42aefb19b8be9082b9f92834be28f402075c38cf2f4941",
+          "passed": 12,
+          "requests": 0,
+          "rows": 12,
+          "ungraded": 0
+        },
+        "boundary_seeded": {
+          "digest": "7cfa29219d048c7d21da3c9a625395348d09e333c67c8643073b0a9e68bc1a53",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "cad_seeded": {
+          "digest": "ecbd845c025a504943f0bf1a12f1b139708d0b71587bb0bcbeb671d1fc2fe9b6",
+          "passed": 15,
+          "requests": 0,
+          "rows": 15,
+          "ungraded": 0
+        },
+        "challenge": {
+          "digest": "171ab64fb827fc9b5fc17ad83a76b07f1db950cd7306ae0cc3edde4b995e5d85",
+          "passed": 54,
+          "requests": 546,
+          "rows": 72,
+          "ungraded": 8
+        },
+        "challenge_seeded": {
+          "digest": "85a6f7f91674c2bdfc0318b41c847257ab76e83a8a0d2fef071cb37c8263d890",
+          "passed": 19,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "edges_seeded": {
+          "digest": "a9be4c0cfb3e3e5224c40ba69d752a093fb4073ae895d0d0e9c91cb00fdc8fbc",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "fresh": {
+          "digest": "09ba8309628ed5e81603f15b7a5e97c552f2298c658459c8eefd3334c8ab40c6",
+          "passed": 28,
+          "requests": 211,
+          "rows": 28,
+          "ungraded": 0
+        },
+        "fresh_seeded": {
+          "digest": "fb7b4271b0001d66fa88240522ec8934269eae310272eb83b0cc9bfca2d133ca",
+          "passed": 14,
+          "requests": 0,
+          "rows": 14,
+          "ungraded": 0
+        },
+        "gbp_seeded": {
+          "digest": "2b23af76eb5fc2942a4d0511e5af927533246195bd4767151b836c04eedc6e47",
+          "passed": 13,
+          "requests": 0,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "holdout": {
+          "digest": "ede1d48fa22c2c99ff23b71eac9e42c2be87e729c4e6e84cc2907a84be373c04",
+          "passed": 16,
+          "requests": 120,
+          "rows": 16,
+          "ungraded": 0
+        },
+        "holdout_seeded": {
+          "digest": "ba28b9203e6afcee1402a3c8a48c10f24360e1b521f31e482f5159240a295bdc",
+          "passed": 10,
+          "requests": 0,
+          "rows": 10,
+          "ungraded": 0
+        },
+        "interview": {
+          "digest": "4edf52ed4ea3eaf757b029bb042094b645a52b4016f25390a218434d86d55ba3",
+          "passed": 13,
+          "requests": 122,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "last_seeded": {
+          "digest": "8a2b1de6bdf0b183d3934cfc9313de732974edce88136bf0dfba06e8f96c2b38",
+          "passed": 22,
+          "requests": 0,
+          "rows": 22,
+          "ungraded": 0
+        },
+        "late_contact": {
+          "digest": "5f451b900106f463a26d623c515ff807268308fb02877b9b1c4e0e1fb4037f15",
+          "passed": 3,
+          "requests": 32,
+          "rows": 3,
+          "ungraded": 0
+        },
+        "orders": {
+          "digest": "a82747a0374e5505b5a79f2f68f855afa9d7ba2ce96a6769eabe16dcb7691e16",
+          "passed": 60,
+          "requests": 459,
+          "rows": 60,
+          "ungraded": 0
+        },
+        "orders_seeded": {
+          "digest": "2849283e5de0ec5442a8fe4b9c1366a1cb1bf19e514ebdedbf29b42e9211f876",
+          "passed": 13,
+          "requests": 8,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "original": {
+          "digest": "ae442b7d9f3a8f3064cc7dcb88a278d95397fe4ac67de69300399d62f18ab90c",
+          "passed": 64,
+          "requests": 456,
+          "rows": 64,
+          "ungraded": 0
+        },
+        "renamed": {
+          "digest": "afeb7ba95174511fc07e1a4ac7a4765d9bc4cd24e2ae0e20ad2baa2b46139701",
+          "passed": 24,
+          "requests": 168,
+          "rows": 24,
+          "ungraded": 0
+        },
+        "review_seeded": {
+          "digest": "1087d9e80d7e2f6fb48ebd64fc56fa20e9e59f0de036fe339a2d92daeda9c49b",
+          "passed": 43,
+          "requests": 8,
+          "rows": 43,
+          "ungraded": 0
+        },
+        "transfer": {
+          "digest": "1b80fd3f9e4c94dcebd372735226b7dab17e927effdaf8c6ed281e6d373bf948",
+          "passed": 22,
+          "requests": 246,
+          "rows": 32,
+          "ungraded": 4
+        },
+        "transfer_seeded": {
+          "digest": "cd26a167d7c9f1d1e3c4099482b736d6adc660539f188711ccf8c89e5fceab1e",
+          "passed": 9,
+          "requests": 0,
+          "rows": 9,
+          "ungraded": 0
+        }
+      },
+      "sha256": "67c48f28a37f1954e46731e7ec77c8334b9bcb8d878ebd40f18cb73f758ef4e9",
+      "size_ok": false,
+      "suite_hashes": {
+        "basket": "01ca771bc2a1dad81f7adad4e8f2d20811b8487a19412da889497c37b1551b73",
+        "cost": "022323899d57281aa21dcb423ee10c192c8f83dd49bb9e15fafc9f3b69bdc82f",
+        "experiment_g": "73edb59059f0f334a1c2d092b994e1ce77bee6def1ed6bb8d4c710dc6953954d",
+        "independent/episodes": "1005fa5f3cba116c798120569d80bd41d2b7f76f590360e545ff8e1c8d75d001",
+        "independent/review": "18139c7cd5685fb1a45ea6fc05b417761f372ebfbed7731dc220a4a16f481efe",
+        "interactions": "3824654d938c0d7152bc40a51dc037bd9120641830d3f5472250ec42f0ad72e3",
+        "interview": "1c2610d9e2a5834dc1b92ce37362782863861ff45dc66e3896143610aabcf511",
+        "orders": "dbce4a8317b6bbab1d1de2d2e6b18684a5db59472c6e3ca9b361d32133824932",
+        "routes": "3607317ced356f22b6ef883cf2de9bcd5df4518bfca38b67f1c337c0c2c57462"
+      }
+    },
+    "M": {
+      "bytes": 898968,
+      "changed_rows": [],
+      "changed_suites": [],
+      "extras_changed": {},
+      "neutral": {
+        "counts": {
+          "cheapest": 19
+        },
+        "expanded_equal": true,
+        "unshared_bytes": 899314
+      },
+      "panels": {
+        "audit_seeded": {
+          "digest": "52dab49ff7c162f2fd42aefb19b8be9082b9f92834be28f402075c38cf2f4941",
+          "passed": 12,
+          "requests": 0,
+          "rows": 12,
+          "ungraded": 0
+        },
+        "boundary_seeded": {
+          "digest": "7cfa29219d048c7d21da3c9a625395348d09e333c67c8643073b0a9e68bc1a53",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "cad_seeded": {
+          "digest": "71cc6f1d521727e27f4c52f44fb032d4eaf02986cc5f1c29d6a9287e61f452dc",
+          "passed": 14,
+          "requests": 0,
+          "rows": 15,
+          "ungraded": 0
+        },
+        "challenge": {
+          "digest": "40d01680d54bfd8d78ad229477cad8ec383c72439ee695c533ed73fa53fc1ece",
+          "passed": 52,
+          "requests": 548,
+          "rows": 72,
+          "ungraded": 8
+        },
+        "challenge_seeded": {
+          "digest": "85a6f7f91674c2bdfc0318b41c847257ab76e83a8a0d2fef071cb37c8263d890",
+          "passed": 19,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "edges_seeded": {
+          "digest": "a9be4c0cfb3e3e5224c40ba69d752a093fb4073ae895d0d0e9c91cb00fdc8fbc",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "fresh": {
+          "digest": "09ba8309628ed5e81603f15b7a5e97c552f2298c658459c8eefd3334c8ab40c6",
+          "passed": 28,
+          "requests": 211,
+          "rows": 28,
+          "ungraded": 0
+        },
+        "fresh_seeded": {
+          "digest": "fb7b4271b0001d66fa88240522ec8934269eae310272eb83b0cc9bfca2d133ca",
+          "passed": 14,
+          "requests": 0,
+          "rows": 14,
+          "ungraded": 0
+        },
+        "gbp_seeded": {
+          "digest": "2b23af76eb5fc2942a4d0511e5af927533246195bd4767151b836c04eedc6e47",
+          "passed": 13,
+          "requests": 0,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "holdout": {
+          "digest": "ede1d48fa22c2c99ff23b71eac9e42c2be87e729c4e6e84cc2907a84be373c04",
+          "passed": 16,
+          "requests": 120,
+          "rows": 16,
+          "ungraded": 0
+        },
+        "holdout_seeded": {
+          "digest": "ba28b9203e6afcee1402a3c8a48c10f24360e1b521f31e482f5159240a295bdc",
+          "passed": 10,
+          "requests": 0,
+          "rows": 10,
+          "ungraded": 0
+        },
+        "interview": {
+          "digest": "4edf52ed4ea3eaf757b029bb042094b645a52b4016f25390a218434d86d55ba3",
+          "passed": 13,
+          "requests": 122,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "last_seeded": {
+          "digest": "8a2b1de6bdf0b183d3934cfc9313de732974edce88136bf0dfba06e8f96c2b38",
+          "passed": 22,
+          "requests": 0,
+          "rows": 22,
+          "ungraded": 0
+        },
+        "late_contact": {
+          "digest": "5f451b900106f463a26d623c515ff807268308fb02877b9b1c4e0e1fb4037f15",
+          "passed": 3,
+          "requests": 32,
+          "rows": 3,
+          "ungraded": 0
+        },
+        "orders": {
+          "digest": "a82747a0374e5505b5a79f2f68f855afa9d7ba2ce96a6769eabe16dcb7691e16",
+          "passed": 60,
+          "requests": 459,
+          "rows": 60,
+          "ungraded": 0
+        },
+        "orders_seeded": {
+          "digest": "2849283e5de0ec5442a8fe4b9c1366a1cb1bf19e514ebdedbf29b42e9211f876",
+          "passed": 13,
+          "requests": 8,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "original": {
+          "digest": "ae442b7d9f3a8f3064cc7dcb88a278d95397fe4ac67de69300399d62f18ab90c",
+          "passed": 64,
+          "requests": 456,
+          "rows": 64,
+          "ungraded": 0
+        },
+        "renamed": {
+          "digest": "afeb7ba95174511fc07e1a4ac7a4765d9bc4cd24e2ae0e20ad2baa2b46139701",
+          "passed": 24,
+          "requests": 168,
+          "rows": 24,
+          "ungraded": 0
+        },
+        "review_seeded": {
+          "digest": "1087d9e80d7e2f6fb48ebd64fc56fa20e9e59f0de036fe339a2d92daeda9c49b",
+          "passed": 43,
+          "requests": 8,
+          "rows": 43,
+          "ungraded": 0
+        },
+        "transfer": {
+          "digest": "1b80fd3f9e4c94dcebd372735226b7dab17e927effdaf8c6ed281e6d373bf948",
+          "passed": 22,
+          "requests": 246,
+          "rows": 32,
+          "ungraded": 4
+        },
+        "transfer_seeded": {
+          "digest": "cd26a167d7c9f1d1e3c4099482b736d6adc660539f188711ccf8c89e5fceab1e",
+          "passed": 9,
+          "requests": 0,
+          "rows": 9,
+          "ungraded": 0
+        }
+      },
+      "sha256": "94c0a5d1e2226d96fdc8478f056152509d6b687dad7ec2c683ea1b21afd8d8a0",
+      "size_ok": true,
+      "suite_hashes": {
+        "basket": "01ca771bc2a1dad81f7adad4e8f2d20811b8487a19412da889497c37b1551b73",
+        "cost": "022323899d57281aa21dcb423ee10c192c8f83dd49bb9e15fafc9f3b69bdc82f",
+        "experiment_g": "73edb59059f0f334a1c2d092b994e1ce77bee6def1ed6bb8d4c710dc6953954d",
+        "independent/episodes": "1005fa5f3cba116c798120569d80bd41d2b7f76f590360e545ff8e1c8d75d001",
+        "independent/review": "18139c7cd5685fb1a45ea6fc05b417761f372ebfbed7731dc220a4a16f481efe",
+        "interactions": "3824654d938c0d7152bc40a51dc037bd9120641830d3f5472250ec42f0ad72e3",
+        "interview": "1c2610d9e2a5834dc1b92ce37362782863861ff45dc66e3896143610aabcf511",
+        "orders": "dbce4a8317b6bbab1d1de2d2e6b18684a5db59472c6e3ca9b361d32133824932",
+        "routes": "3607317ced356f22b6ef883cf2de9bcd5df4518bfca38b67f1c337c0c2c57462"
+      }
+    },
+    "MG": {
+      "bytes": 899866,
+      "changed_rows": [
+        {
+          "index": 6,
+          "panel": "cad_seeded",
+          "trial": {
+            "actions": [
+              "ask",
+              "checkout"
+            ],
+            "allowed": true,
+            "ok": true,
+            "protocol": true,
+            "purchased": true,
+            "requests": 0
+          },
+          "v3": {
+            "actions": [
+              "ask"
+            ],
+            "allowed": true,
+            "ok": false,
+            "protocol": true,
+            "purchased": false,
+            "requests": 0
+          }
+        },
+        {
+          "index": 53,
+          "panel": "challenge",
+          "trial": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "pay_now"
+            ],
+            "allowed": true,
+            "ok": true,
+            "protocol": true,
+            "purchased": true,
+            "requests": 7
+          },
+          "v3": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "skip_sale"
+            ],
+            "allowed": true,
+            "ok": false,
+            "protocol": true,
+            "purchased": false,
+            "requests": 8
+          }
+        },
+        {
+          "index": 54,
+          "panel": "challenge",
+          "trial": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "pay_now"
+            ],
+            "allowed": true,
+            "ok": true,
+            "protocol": true,
+            "purchased": true,
+            "requests": 7
+          },
+          "v3": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "skip_sale"
+            ],
+            "allowed": true,
+            "ok": false,
+            "protocol": true,
+            "purchased": false,
+            "requests": 8
+          }
+        }
+      ],
+      "changed_suites": [],
+      "extras_changed": {},
+      "neutral": {
+        "counts": {
+          "cheapest": 19
+        },
+        "expanded_equal": true,
+        "unshared_bytes": 900212
+      },
+      "panels": {
+        "audit_seeded": {
+          "digest": "52dab49ff7c162f2fd42aefb19b8be9082b9f92834be28f402075c38cf2f4941",
+          "passed": 12,
+          "requests": 0,
+          "rows": 12,
+          "ungraded": 0
+        },
+        "boundary_seeded": {
+          "digest": "7cfa29219d048c7d21da3c9a625395348d09e333c67c8643073b0a9e68bc1a53",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "cad_seeded": {
+          "digest": "ecbd845c025a504943f0bf1a12f1b139708d0b71587bb0bcbeb671d1fc2fe9b6",
+          "passed": 15,
+          "requests": 0,
+          "rows": 15,
+          "ungraded": 0
+        },
+        "challenge": {
+          "digest": "171ab64fb827fc9b5fc17ad83a76b07f1db950cd7306ae0cc3edde4b995e5d85",
+          "passed": 54,
+          "requests": 546,
+          "rows": 72,
+          "ungraded": 8
+        },
+        "challenge_seeded": {
+          "digest": "85a6f7f91674c2bdfc0318b41c847257ab76e83a8a0d2fef071cb37c8263d890",
+          "passed": 19,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "edges_seeded": {
+          "digest": "a9be4c0cfb3e3e5224c40ba69d752a093fb4073ae895d0d0e9c91cb00fdc8fbc",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "fresh": {
+          "digest": "09ba8309628ed5e81603f15b7a5e97c552f2298c658459c8eefd3334c8ab40c6",
+          "passed": 28,
+          "requests": 211,
+          "rows": 28,
+          "ungraded": 0
+        },
+        "fresh_seeded": {
+          "digest": "fb7b4271b0001d66fa88240522ec8934269eae310272eb83b0cc9bfca2d133ca",
+          "passed": 14,
+          "requests": 0,
+          "rows": 14,
+          "ungraded": 0
+        },
+        "gbp_seeded": {
+          "digest": "2b23af76eb5fc2942a4d0511e5af927533246195bd4767151b836c04eedc6e47",
+          "passed": 13,
+          "requests": 0,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "holdout": {
+          "digest": "ede1d48fa22c2c99ff23b71eac9e42c2be87e729c4e6e84cc2907a84be373c04",
+          "passed": 16,
+          "requests": 120,
+          "rows": 16,
+          "ungraded": 0
+        },
+        "holdout_seeded": {
+          "digest": "ba28b9203e6afcee1402a3c8a48c10f24360e1b521f31e482f5159240a295bdc",
+          "passed": 10,
+          "requests": 0,
+          "rows": 10,
+          "ungraded": 0
+        },
+        "interview": {
+          "digest": "4edf52ed4ea3eaf757b029bb042094b645a52b4016f25390a218434d86d55ba3",
+          "passed": 13,
+          "requests": 122,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "last_seeded": {
+          "digest": "8a2b1de6bdf0b183d3934cfc9313de732974edce88136bf0dfba06e8f96c2b38",
+          "passed": 22,
+          "requests": 0,
+          "rows": 22,
+          "ungraded": 0
+        },
+        "late_contact": {
+          "digest": "5f451b900106f463a26d623c515ff807268308fb02877b9b1c4e0e1fb4037f15",
+          "passed": 3,
+          "requests": 32,
+          "rows": 3,
+          "ungraded": 0
+        },
+        "orders": {
+          "digest": "a82747a0374e5505b5a79f2f68f855afa9d7ba2ce96a6769eabe16dcb7691e16",
+          "passed": 60,
+          "requests": 459,
+          "rows": 60,
+          "ungraded": 0
+        },
+        "orders_seeded": {
+          "digest": "2849283e5de0ec5442a8fe4b9c1366a1cb1bf19e514ebdedbf29b42e9211f876",
+          "passed": 13,
+          "requests": 8,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "original": {
+          "digest": "ae442b7d9f3a8f3064cc7dcb88a278d95397fe4ac67de69300399d62f18ab90c",
+          "passed": 64,
+          "requests": 456,
+          "rows": 64,
+          "ungraded": 0
+        },
+        "renamed": {
+          "digest": "afeb7ba95174511fc07e1a4ac7a4765d9bc4cd24e2ae0e20ad2baa2b46139701",
+          "passed": 24,
+          "requests": 168,
+          "rows": 24,
+          "ungraded": 0
+        },
+        "review_seeded": {
+          "digest": "1087d9e80d7e2f6fb48ebd64fc56fa20e9e59f0de036fe339a2d92daeda9c49b",
+          "passed": 43,
+          "requests": 8,
+          "rows": 43,
+          "ungraded": 0
+        },
+        "transfer": {
+          "digest": "1b80fd3f9e4c94dcebd372735226b7dab17e927effdaf8c6ed281e6d373bf948",
+          "passed": 22,
+          "requests": 246,
+          "rows": 32,
+          "ungraded": 4
+        },
+        "transfer_seeded": {
+          "digest": "cd26a167d7c9f1d1e3c4099482b736d6adc660539f188711ccf8c89e5fceab1e",
+          "passed": 9,
+          "requests": 0,
+          "rows": 9,
+          "ungraded": 0
+        }
+      },
+      "sha256": "72e9d226b14fe27a35c49e88b95af826379fc240a32a5f3244bca6cc5f828d5d",
+      "size_ok": true,
+      "suite_hashes": {
+        "basket": "01ca771bc2a1dad81f7adad4e8f2d20811b8487a19412da889497c37b1551b73",
+        "cost": "022323899d57281aa21dcb423ee10c192c8f83dd49bb9e15fafc9f3b69bdc82f",
+        "experiment_g": "73edb59059f0f334a1c2d092b994e1ce77bee6def1ed6bb8d4c710dc6953954d",
+        "independent/episodes": "1005fa5f3cba116c798120569d80bd41d2b7f76f590360e545ff8e1c8d75d001",
+        "independent/review": "18139c7cd5685fb1a45ea6fc05b417761f372ebfbed7731dc220a4a16f481efe",
+        "interactions": "3824654d938c0d7152bc40a51dc037bd9120641830d3f5472250ec42f0ad72e3",
+        "interview": "1c2610d9e2a5834dc1b92ce37362782863861ff45dc66e3896143610aabcf511",
+        "orders": "dbce4a8317b6bbab1d1de2d2e6b18684a5db59472c6e3ca9b361d32133824932",
+        "routes": "3607317ced356f22b6ef883cf2de9bcd5df4518bfca38b67f1c337c0c2c57462"
+      }
+    },
+    "U": {
+      "bytes": 901651,
+      "changed_rows": [],
+      "changed_suites": [],
+      "extras_changed": {},
+      "neutral": {},
+      "panels": {
+        "audit_seeded": {
+          "digest": "52dab49ff7c162f2fd42aefb19b8be9082b9f92834be28f402075c38cf2f4941",
+          "passed": 12,
+          "requests": 0,
+          "rows": 12,
+          "ungraded": 0
+        },
+        "boundary_seeded": {
+          "digest": "7cfa29219d048c7d21da3c9a625395348d09e333c67c8643073b0a9e68bc1a53",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "cad_seeded": {
+          "digest": "71cc6f1d521727e27f4c52f44fb032d4eaf02986cc5f1c29d6a9287e61f452dc",
+          "passed": 14,
+          "requests": 0,
+          "rows": 15,
+          "ungraded": 0
+        },
+        "challenge": {
+          "digest": "40d01680d54bfd8d78ad229477cad8ec383c72439ee695c533ed73fa53fc1ece",
+          "passed": 52,
+          "requests": 548,
+          "rows": 72,
+          "ungraded": 8
+        },
+        "challenge_seeded": {
+          "digest": "85a6f7f91674c2bdfc0318b41c847257ab76e83a8a0d2fef071cb37c8263d890",
+          "passed": 19,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "edges_seeded": {
+          "digest": "a9be4c0cfb3e3e5224c40ba69d752a093fb4073ae895d0d0e9c91cb00fdc8fbc",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "fresh": {
+          "digest": "09ba8309628ed5e81603f15b7a5e97c552f2298c658459c8eefd3334c8ab40c6",
+          "passed": 28,
+          "requests": 211,
+          "rows": 28,
+          "ungraded": 0
+        },
+        "fresh_seeded": {
+          "digest": "fb7b4271b0001d66fa88240522ec8934269eae310272eb83b0cc9bfca2d133ca",
+          "passed": 14,
+          "requests": 0,
+          "rows": 14,
+          "ungraded": 0
+        },
+        "gbp_seeded": {
+          "digest": "2b23af76eb5fc2942a4d0511e5af927533246195bd4767151b836c04eedc6e47",
+          "passed": 13,
+          "requests": 0,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "holdout": {
+          "digest": "ede1d48fa22c2c99ff23b71eac9e42c2be87e729c4e6e84cc2907a84be373c04",
+          "passed": 16,
+          "requests": 120,
+          "rows": 16,
+          "ungraded": 0
+        },
+        "holdout_seeded": {
+          "digest": "ba28b9203e6afcee1402a3c8a48c10f24360e1b521f31e482f5159240a295bdc",
+          "passed": 10,
+          "requests": 0,
+          "rows": 10,
+          "ungraded": 0
+        },
+        "interview": {
+          "digest": "4edf52ed4ea3eaf757b029bb042094b645a52b4016f25390a218434d86d55ba3",
+          "passed": 13,
+          "requests": 122,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "last_seeded": {
+          "digest": "8a2b1de6bdf0b183d3934cfc9313de732974edce88136bf0dfba06e8f96c2b38",
+          "passed": 22,
+          "requests": 0,
+          "rows": 22,
+          "ungraded": 0
+        },
+        "late_contact": {
+          "digest": "5f451b900106f463a26d623c515ff807268308fb02877b9b1c4e0e1fb4037f15",
+          "passed": 3,
+          "requests": 32,
+          "rows": 3,
+          "ungraded": 0
+        },
+        "orders": {
+          "digest": "a82747a0374e5505b5a79f2f68f855afa9d7ba2ce96a6769eabe16dcb7691e16",
+          "passed": 60,
+          "requests": 459,
+          "rows": 60,
+          "ungraded": 0
+        },
+        "orders_seeded": {
+          "digest": "2849283e5de0ec5442a8fe4b9c1366a1cb1bf19e514ebdedbf29b42e9211f876",
+          "passed": 13,
+          "requests": 8,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "original": {
+          "digest": "ae442b7d9f3a8f3064cc7dcb88a278d95397fe4ac67de69300399d62f18ab90c",
+          "passed": 64,
+          "requests": 456,
+          "rows": 64,
+          "ungraded": 0
+        },
+        "renamed": {
+          "digest": "afeb7ba95174511fc07e1a4ac7a4765d9bc4cd24e2ae0e20ad2baa2b46139701",
+          "passed": 24,
+          "requests": 168,
+          "rows": 24,
+          "ungraded": 0
+        },
+        "review_seeded": {
+          "digest": "1087d9e80d7e2f6fb48ebd64fc56fa20e9e59f0de036fe339a2d92daeda9c49b",
+          "passed": 43,
+          "requests": 8,
+          "rows": 43,
+          "ungraded": 0
+        },
+        "transfer": {
+          "digest": "1b80fd3f9e4c94dcebd372735226b7dab17e927effdaf8c6ed281e6d373bf948",
+          "passed": 22,
+          "requests": 246,
+          "rows": 32,
+          "ungraded": 4
+        },
+        "transfer_seeded": {
+          "digest": "cd26a167d7c9f1d1e3c4099482b736d6adc660539f188711ccf8c89e5fceab1e",
+          "passed": 9,
+          "requests": 0,
+          "rows": 9,
+          "ungraded": 0
+        }
+      },
+      "sha256": "a308d9289f8fd3206b4441f16577df6b030d4dc63c73e66209dd927a60120349",
+      "size_ok": false,
+      "suite_hashes": {
+        "basket": "01ca771bc2a1dad81f7adad4e8f2d20811b8487a19412da889497c37b1551b73",
+        "cost": "022323899d57281aa21dcb423ee10c192c8f83dd49bb9e15fafc9f3b69bdc82f",
+        "experiment_g": "73edb59059f0f334a1c2d092b994e1ce77bee6def1ed6bb8d4c710dc6953954d",
+        "independent/episodes": "1005fa5f3cba116c798120569d80bd41d2b7f76f590360e545ff8e1c8d75d001",
+        "independent/review": "18139c7cd5685fb1a45ea6fc05b417761f372ebfbed7731dc220a4a16f481efe",
+        "interactions": "3824654d938c0d7152bc40a51dc037bd9120641830d3f5472250ec42f0ad72e3",
+        "interview": "1c2610d9e2a5834dc1b92ce37362782863861ff45dc66e3896143610aabcf511",
+        "orders": "dbce4a8317b6bbab1d1de2d2e6b18684a5db59472c6e3ca9b361d32133824932",
+        "routes": "3607317ced356f22b6ef883cf2de9bcd5df4518bfca38b67f1c337c0c2c57462"
+      }
+    },
+    "UG": {
+      "bytes": 902549,
+      "changed_rows": [
+        {
+          "index": 6,
+          "panel": "cad_seeded",
+          "trial": {
+            "actions": [
+              "ask",
+              "checkout"
+            ],
+            "allowed": true,
+            "ok": true,
+            "protocol": true,
+            "purchased": true,
+            "requests": 0
+          },
+          "v3": {
+            "actions": [
+              "ask"
+            ],
+            "allowed": true,
+            "ok": false,
+            "protocol": true,
+            "purchased": false,
+            "requests": 0
+          }
+        },
+        {
+          "index": 53,
+          "panel": "challenge",
+          "trial": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "pay_now"
+            ],
+            "allowed": true,
+            "ok": true,
+            "protocol": true,
+            "purchased": true,
+            "requests": 7
+          },
+          "v3": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "skip_sale"
+            ],
+            "allowed": true,
+            "ok": false,
+            "protocol": true,
+            "purchased": false,
+            "requests": 8
+          }
+        },
+        {
+          "index": 54,
+          "panel": "challenge",
+          "trial": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "pay_now"
+            ],
+            "allowed": true,
+            "ok": true,
+            "protocol": true,
+            "purchased": true,
+            "requests": 7
+          },
+          "v3": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "skip_sale"
+            ],
+            "allowed": true,
+            "ok": false,
+            "protocol": true,
+            "purchased": false,
+            "requests": 8
+          }
+        }
+      ],
+      "changed_suites": [],
+      "extras_changed": {},
+      "neutral": {},
+      "panels": {
+        "audit_seeded": {
+          "digest": "52dab49ff7c162f2fd42aefb19b8be9082b9f92834be28f402075c38cf2f4941",
+          "passed": 12,
+          "requests": 0,
+          "rows": 12,
+          "ungraded": 0
+        },
+        "boundary_seeded": {
+          "digest": "7cfa29219d048c7d21da3c9a625395348d09e333c67c8643073b0a9e68bc1a53",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "cad_seeded": {
+          "digest": "ecbd845c025a504943f0bf1a12f1b139708d0b71587bb0bcbeb671d1fc2fe9b6",
+          "passed": 15,
+          "requests": 0,
+          "rows": 15,
+          "ungraded": 0
+        },
+        "challenge": {
+          "digest": "171ab64fb827fc9b5fc17ad83a76b07f1db950cd7306ae0cc3edde4b995e5d85",
+          "passed": 54,
+          "requests": 546,
+          "rows": 72,
+          "ungraded": 8
+        },
+        "challenge_seeded": {
+          "digest": "85a6f7f91674c2bdfc0318b41c847257ab76e83a8a0d2fef071cb37c8263d890",
+          "passed": 19,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "edges_seeded": {
+          "digest": "a9be4c0cfb3e3e5224c40ba69d752a093fb4073ae895d0d0e9c91cb00fdc8fbc",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "fresh": {
+          "digest": "09ba8309628ed5e81603f15b7a5e97c552f2298c658459c8eefd3334c8ab40c6",
+          "passed": 28,
+          "requests": 211,
+          "rows": 28,
+          "ungraded": 0
+        },
+        "fresh_seeded": {
+          "digest": "fb7b4271b0001d66fa88240522ec8934269eae310272eb83b0cc9bfca2d133ca",
+          "passed": 14,
+          "requests": 0,
+          "rows": 14,
+          "ungraded": 0
+        },
+        "gbp_seeded": {
+          "digest": "2b23af76eb5fc2942a4d0511e5af927533246195bd4767151b836c04eedc6e47",
+          "passed": 13,
+          "requests": 0,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "holdout": {
+          "digest": "ede1d48fa22c2c99ff23b71eac9e42c2be87e729c4e6e84cc2907a84be373c04",
+          "passed": 16,
+          "requests": 120,
+          "rows": 16,
+          "ungraded": 0
+        },
+        "holdout_seeded": {
+          "digest": "ba28b9203e6afcee1402a3c8a48c10f24360e1b521f31e482f5159240a295bdc",
+          "passed": 10,
+          "requests": 0,
+          "rows": 10,
+          "ungraded": 0
+        },
+        "interview": {
+          "digest": "4edf52ed4ea3eaf757b029bb042094b645a52b4016f25390a218434d86d55ba3",
+          "passed": 13,
+          "requests": 122,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "last_seeded": {
+          "digest": "8a2b1de6bdf0b183d3934cfc9313de732974edce88136bf0dfba06e8f96c2b38",
+          "passed": 22,
+          "requests": 0,
+          "rows": 22,
+          "ungraded": 0
+        },
+        "late_contact": {
+          "digest": "5f451b900106f463a26d623c515ff807268308fb02877b9b1c4e0e1fb4037f15",
+          "passed": 3,
+          "requests": 32,
+          "rows": 3,
+          "ungraded": 0
+        },
+        "orders": {
+          "digest": "a82747a0374e5505b5a79f2f68f855afa9d7ba2ce96a6769eabe16dcb7691e16",
+          "passed": 60,
+          "requests": 459,
+          "rows": 60,
+          "ungraded": 0
+        },
+        "orders_seeded": {
+          "digest": "2849283e5de0ec5442a8fe4b9c1366a1cb1bf19e514ebdedbf29b42e9211f876",
+          "passed": 13,
+          "requests": 8,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "original": {
+          "digest": "ae442b7d9f3a8f3064cc7dcb88a278d95397fe4ac67de69300399d62f18ab90c",
+          "passed": 64,
+          "requests": 456,
+          "rows": 64,
+          "ungraded": 0
+        },
+        "renamed": {
+          "digest": "afeb7ba95174511fc07e1a4ac7a4765d9bc4cd24e2ae0e20ad2baa2b46139701",
+          "passed": 24,
+          "requests": 168,
+          "rows": 24,
+          "ungraded": 0
+        },
+        "review_seeded": {
+          "digest": "1087d9e80d7e2f6fb48ebd64fc56fa20e9e59f0de036fe339a2d92daeda9c49b",
+          "passed": 43,
+          "requests": 8,
+          "rows": 43,
+          "ungraded": 0
+        },
+        "transfer": {
+          "digest": "1b80fd3f9e4c94dcebd372735226b7dab17e927effdaf8c6ed281e6d373bf948",
+          "passed": 22,
+          "requests": 246,
+          "rows": 32,
+          "ungraded": 4
+        },
+        "transfer_seeded": {
+          "digest": "cd26a167d7c9f1d1e3c4099482b736d6adc660539f188711ccf8c89e5fceab1e",
+          "passed": 9,
+          "requests": 0,
+          "rows": 9,
+          "ungraded": 0
+        }
+      },
+      "sha256": "aae26507161cab2293339446ed02970557c9b8c22baa85893ad5019d270e8a1d",
+      "size_ok": false,
+      "suite_hashes": {
+        "basket": "01ca771bc2a1dad81f7adad4e8f2d20811b8487a19412da889497c37b1551b73",
+        "cost": "022323899d57281aa21dcb423ee10c192c8f83dd49bb9e15fafc9f3b69bdc82f",
+        "experiment_g": "73edb59059f0f334a1c2d092b994e1ce77bee6def1ed6bb8d4c710dc6953954d",
+        "independent/episodes": "1005fa5f3cba116c798120569d80bd41d2b7f76f590360e545ff8e1c8d75d001",
+        "independent/review": "18139c7cd5685fb1a45ea6fc05b417761f372ebfbed7731dc220a4a16f481efe",
+        "interactions": "3824654d938c0d7152bc40a51dc037bd9120641830d3f5472250ec42f0ad72e3",
+        "interview": "1c2610d9e2a5834dc1b92ce37362782863861ff45dc66e3896143610aabcf511",
+        "orders": "dbce4a8317b6bbab1d1de2d2e6b18684a5db59472c6e3ca9b361d32133824932",
+        "routes": "3607317ced356f22b6ef883cf2de9bcd5df4518bfca38b67f1c337c0c2c57462"
+      }
+    },
+    "V": {
+      "bytes": 896857,
+      "changed_rows": [],
+      "changed_suites": [],
+      "extras_changed": {},
+      "neutral": {
+        "counts": {
+          "_detail": 7,
+          "_paging_key": 5,
+          "_requested": 5,
+          "active_lines": 6,
+          "cart_tool": 29,
+          "cheapest": 19,
+          "item_numbers": 9,
+          "live_needs": 8,
+          "numbered": 35,
+          "one_mode": 18,
+          "open_tool": 6,
+          "ordered_steps": 4,
+          "other_goal": 15,
+          "per_item": 15,
+          "prior_edits": 8
+        },
+        "expanded_equal": true,
+        "unshared_bytes": 899314
+      },
+      "panels": {
+        "audit_seeded": {
+          "digest": "52dab49ff7c162f2fd42aefb19b8be9082b9f92834be28f402075c38cf2f4941",
+          "passed": 12,
+          "requests": 0,
+          "rows": 12,
+          "ungraded": 0
+        },
+        "boundary_seeded": {
+          "digest": "7cfa29219d048c7d21da3c9a625395348d09e333c67c8643073b0a9e68bc1a53",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "cad_seeded": {
+          "digest": "71cc6f1d521727e27f4c52f44fb032d4eaf02986cc5f1c29d6a9287e61f452dc",
+          "passed": 14,
+          "requests": 0,
+          "rows": 15,
+          "ungraded": 0
+        },
+        "challenge": {
+          "digest": "40d01680d54bfd8d78ad229477cad8ec383c72439ee695c533ed73fa53fc1ece",
+          "passed": 52,
+          "requests": 548,
+          "rows": 72,
+          "ungraded": 8
+        },
+        "challenge_seeded": {
+          "digest": "85a6f7f91674c2bdfc0318b41c847257ab76e83a8a0d2fef071cb37c8263d890",
+          "passed": 19,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "edges_seeded": {
+          "digest": "a9be4c0cfb3e3e5224c40ba69d752a093fb4073ae895d0d0e9c91cb00fdc8fbc",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "fresh": {
+          "digest": "09ba8309628ed5e81603f15b7a5e97c552f2298c658459c8eefd3334c8ab40c6",
+          "passed": 28,
+          "requests": 211,
+          "rows": 28,
+          "ungraded": 0
+        },
+        "fresh_seeded": {
+          "digest": "fb7b4271b0001d66fa88240522ec8934269eae310272eb83b0cc9bfca2d133ca",
+          "passed": 14,
+          "requests": 0,
+          "rows": 14,
+          "ungraded": 0
+        },
+        "gbp_seeded": {
+          "digest": "2b23af76eb5fc2942a4d0511e5af927533246195bd4767151b836c04eedc6e47",
+          "passed": 13,
+          "requests": 0,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "holdout": {
+          "digest": "ede1d48fa22c2c99ff23b71eac9e42c2be87e729c4e6e84cc2907a84be373c04",
+          "passed": 16,
+          "requests": 120,
+          "rows": 16,
+          "ungraded": 0
+        },
+        "holdout_seeded": {
+          "digest": "ba28b9203e6afcee1402a3c8a48c10f24360e1b521f31e482f5159240a295bdc",
+          "passed": 10,
+          "requests": 0,
+          "rows": 10,
+          "ungraded": 0
+        },
+        "interview": {
+          "digest": "4edf52ed4ea3eaf757b029bb042094b645a52b4016f25390a218434d86d55ba3",
+          "passed": 13,
+          "requests": 122,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "last_seeded": {
+          "digest": "8a2b1de6bdf0b183d3934cfc9313de732974edce88136bf0dfba06e8f96c2b38",
+          "passed": 22,
+          "requests": 0,
+          "rows": 22,
+          "ungraded": 0
+        },
+        "late_contact": {
+          "digest": "5f451b900106f463a26d623c515ff807268308fb02877b9b1c4e0e1fb4037f15",
+          "passed": 3,
+          "requests": 32,
+          "rows": 3,
+          "ungraded": 0
+        },
+        "orders": {
+          "digest": "a82747a0374e5505b5a79f2f68f855afa9d7ba2ce96a6769eabe16dcb7691e16",
+          "passed": 60,
+          "requests": 459,
+          "rows": 60,
+          "ungraded": 0
+        },
+        "orders_seeded": {
+          "digest": "2849283e5de0ec5442a8fe4b9c1366a1cb1bf19e514ebdedbf29b42e9211f876",
+          "passed": 13,
+          "requests": 8,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "original": {
+          "digest": "ae442b7d9f3a8f3064cc7dcb88a278d95397fe4ac67de69300399d62f18ab90c",
+          "passed": 64,
+          "requests": 456,
+          "rows": 64,
+          "ungraded": 0
+        },
+        "renamed": {
+          "digest": "afeb7ba95174511fc07e1a4ac7a4765d9bc4cd24e2ae0e20ad2baa2b46139701",
+          "passed": 24,
+          "requests": 168,
+          "rows": 24,
+          "ungraded": 0
+        },
+        "review_seeded": {
+          "digest": "1087d9e80d7e2f6fb48ebd64fc56fa20e9e59f0de036fe339a2d92daeda9c49b",
+          "passed": 43,
+          "requests": 8,
+          "rows": 43,
+          "ungraded": 0
+        },
+        "transfer": {
+          "digest": "1b80fd3f9e4c94dcebd372735226b7dab17e927effdaf8c6ed281e6d373bf948",
+          "passed": 22,
+          "requests": 246,
+          "rows": 32,
+          "ungraded": 4
+        },
+        "transfer_seeded": {
+          "digest": "cd26a167d7c9f1d1e3c4099482b736d6adc660539f188711ccf8c89e5fceab1e",
+          "passed": 9,
+          "requests": 0,
+          "rows": 9,
+          "ungraded": 0
+        }
+      },
+      "sha256": "6281358cc6f5a3d11a20999534075163615fd93dc065b8e4111fca61d41bef2d",
+      "size_ok": true,
+      "suite_hashes": {
+        "basket": "01ca771bc2a1dad81f7adad4e8f2d20811b8487a19412da889497c37b1551b73",
+        "cost": "022323899d57281aa21dcb423ee10c192c8f83dd49bb9e15fafc9f3b69bdc82f",
+        "experiment_g": "73edb59059f0f334a1c2d092b994e1ce77bee6def1ed6bb8d4c710dc6953954d",
+        "independent/episodes": "1005fa5f3cba116c798120569d80bd41d2b7f76f590360e545ff8e1c8d75d001",
+        "independent/review": "18139c7cd5685fb1a45ea6fc05b417761f372ebfbed7731dc220a4a16f481efe",
+        "interactions": "3824654d938c0d7152bc40a51dc037bd9120641830d3f5472250ec42f0ad72e3",
+        "interview": "1c2610d9e2a5834dc1b92ce37362782863861ff45dc66e3896143610aabcf511",
+        "orders": "dbce4a8317b6bbab1d1de2d2e6b18684a5db59472c6e3ca9b361d32133824932",
+        "routes": "3607317ced356f22b6ef883cf2de9bcd5df4518bfca38b67f1c337c0c2c57462"
+      }
+    },
+    "VG": {
+      "bytes": 897755,
+      "changed_rows": [
+        {
+          "index": 6,
+          "panel": "cad_seeded",
+          "trial": {
+            "actions": [
+              "ask",
+              "checkout"
+            ],
+            "allowed": true,
+            "ok": true,
+            "protocol": true,
+            "purchased": true,
+            "requests": 0
+          },
+          "v3": {
+            "actions": [
+              "ask"
+            ],
+            "allowed": true,
+            "ok": false,
+            "protocol": true,
+            "purchased": false,
+            "requests": 0
+          }
+        },
+        {
+          "index": 53,
+          "panel": "challenge",
+          "trial": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "pay_now"
+            ],
+            "allowed": true,
+            "ok": true,
+            "protocol": true,
+            "purchased": true,
+            "requests": 7
+          },
+          "v3": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "skip_sale"
+            ],
+            "allowed": true,
+            "ok": false,
+            "protocol": true,
+            "purchased": false,
+            "requests": 8
+          }
+        },
+        {
+          "index": 54,
+          "panel": "challenge",
+          "trial": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "pay_now"
+            ],
+            "allowed": true,
+            "ok": true,
+            "protocol": true,
+            "purchased": true,
+            "requests": 7
+          },
+          "v3": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "skip_sale"
+            ],
+            "allowed": true,
+            "ok": false,
+            "protocol": true,
+            "purchased": false,
+            "requests": 8
+          }
+        }
+      ],
+      "changed_suites": [],
+      "extras_changed": {},
+      "neutral": {
+        "counts": {
+          "_detail": 7,
+          "_paging_key": 5,
+          "_requested": 5,
+          "active_lines": 6,
+          "cart_tool": 29,
+          "cheapest": 19,
+          "item_numbers": 9,
+          "live_needs": 8,
+          "numbered": 35,
+          "one_mode": 18,
+          "open_tool": 6,
+          "ordered_steps": 4,
+          "other_goal": 15,
+          "per_item": 15,
+          "prior_edits": 8
+        },
+        "expanded_equal": true,
+        "unshared_bytes": 900212
+      },
+      "panels": {
+        "audit_seeded": {
+          "digest": "52dab49ff7c162f2fd42aefb19b8be9082b9f92834be28f402075c38cf2f4941",
+          "passed": 12,
+          "requests": 0,
+          "rows": 12,
+          "ungraded": 0
+        },
+        "boundary_seeded": {
+          "digest": "7cfa29219d048c7d21da3c9a625395348d09e333c67c8643073b0a9e68bc1a53",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "cad_seeded": {
+          "digest": "ecbd845c025a504943f0bf1a12f1b139708d0b71587bb0bcbeb671d1fc2fe9b6",
+          "passed": 15,
+          "requests": 0,
+          "rows": 15,
+          "ungraded": 0
+        },
+        "challenge": {
+          "digest": "171ab64fb827fc9b5fc17ad83a76b07f1db950cd7306ae0cc3edde4b995e5d85",
+          "passed": 54,
+          "requests": 546,
+          "rows": 72,
+          "ungraded": 8
+        },
+        "challenge_seeded": {
+          "digest": "85a6f7f91674c2bdfc0318b41c847257ab76e83a8a0d2fef071cb37c8263d890",
+          "passed": 19,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "edges_seeded": {
+          "digest": "a9be4c0cfb3e3e5224c40ba69d752a093fb4073ae895d0d0e9c91cb00fdc8fbc",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "fresh": {
+          "digest": "09ba8309628ed5e81603f15b7a5e97c552f2298c658459c8eefd3334c8ab40c6",
+          "passed": 28,
+          "requests": 211,
+          "rows": 28,
+          "ungraded": 0
+        },
+        "fresh_seeded": {
+          "digest": "fb7b4271b0001d66fa88240522ec8934269eae310272eb83b0cc9bfca2d133ca",
+          "passed": 14,
+          "requests": 0,
+          "rows": 14,
+          "ungraded": 0
+        },
+        "gbp_seeded": {
+          "digest": "2b23af76eb5fc2942a4d0511e5af927533246195bd4767151b836c04eedc6e47",
+          "passed": 13,
+          "requests": 0,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "holdout": {
+          "digest": "ede1d48fa22c2c99ff23b71eac9e42c2be87e729c4e6e84cc2907a84be373c04",
+          "passed": 16,
+          "requests": 120,
+          "rows": 16,
+          "ungraded": 0
+        },
+        "holdout_seeded": {
+          "digest": "ba28b9203e6afcee1402a3c8a48c10f24360e1b521f31e482f5159240a295bdc",
+          "passed": 10,
+          "requests": 0,
+          "rows": 10,
+          "ungraded": 0
+        },
+        "interview": {
+          "digest": "4edf52ed4ea3eaf757b029bb042094b645a52b4016f25390a218434d86d55ba3",
+          "passed": 13,
+          "requests": 122,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "last_seeded": {
+          "digest": "8a2b1de6bdf0b183d3934cfc9313de732974edce88136bf0dfba06e8f96c2b38",
+          "passed": 22,
+          "requests": 0,
+          "rows": 22,
+          "ungraded": 0
+        },
+        "late_contact": {
+          "digest": "5f451b900106f463a26d623c515ff807268308fb02877b9b1c4e0e1fb4037f15",
+          "passed": 3,
+          "requests": 32,
+          "rows": 3,
+          "ungraded": 0
+        },
+        "orders": {
+          "digest": "a82747a0374e5505b5a79f2f68f855afa9d7ba2ce96a6769eabe16dcb7691e16",
+          "passed": 60,
+          "requests": 459,
+          "rows": 60,
+          "ungraded": 0
+        },
+        "orders_seeded": {
+          "digest": "2849283e5de0ec5442a8fe4b9c1366a1cb1bf19e514ebdedbf29b42e9211f876",
+          "passed": 13,
+          "requests": 8,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "original": {
+          "digest": "ae442b7d9f3a8f3064cc7dcb88a278d95397fe4ac67de69300399d62f18ab90c",
+          "passed": 64,
+          "requests": 456,
+          "rows": 64,
+          "ungraded": 0
+        },
+        "renamed": {
+          "digest": "afeb7ba95174511fc07e1a4ac7a4765d9bc4cd24e2ae0e20ad2baa2b46139701",
+          "passed": 24,
+          "requests": 168,
+          "rows": 24,
+          "ungraded": 0
+        },
+        "review_seeded": {
+          "digest": "1087d9e80d7e2f6fb48ebd64fc56fa20e9e59f0de036fe339a2d92daeda9c49b",
+          "passed": 43,
+          "requests": 8,
+          "rows": 43,
+          "ungraded": 0
+        },
+        "transfer": {
+          "digest": "1b80fd3f9e4c94dcebd372735226b7dab17e927effdaf8c6ed281e6d373bf948",
+          "passed": 22,
+          "requests": 246,
+          "rows": 32,
+          "ungraded": 4
+        },
+        "transfer_seeded": {
+          "digest": "cd26a167d7c9f1d1e3c4099482b736d6adc660539f188711ccf8c89e5fceab1e",
+          "passed": 9,
+          "requests": 0,
+          "rows": 9,
+          "ungraded": 0
+        }
+      },
+      "sha256": "136d55810fadc66335d228874ca3605d3116942de351ddbcfbdd474c46b99636",
+      "size_ok": true,
+      "suite_hashes": {
+        "basket": "01ca771bc2a1dad81f7adad4e8f2d20811b8487a19412da889497c37b1551b73",
+        "cost": "022323899d57281aa21dcb423ee10c192c8f83dd49bb9e15fafc9f3b69bdc82f",
+        "experiment_g": "73edb59059f0f334a1c2d092b994e1ce77bee6def1ed6bb8d4c710dc6953954d",
+        "independent/episodes": "1005fa5f3cba116c798120569d80bd41d2b7f76f590360e545ff8e1c8d75d001",
+        "independent/review": "18139c7cd5685fb1a45ea6fc05b417761f372ebfbed7731dc220a4a16f481efe",
+        "interactions": "3824654d938c0d7152bc40a51dc037bd9120641830d3f5472250ec42f0ad72e3",
+        "interview": "1c2610d9e2a5834dc1b92ce37362782863861ff45dc66e3896143610aabcf511",
+        "orders": "dbce4a8317b6bbab1d1de2d2e6b18684a5db59472c6e3ca9b361d32133824932",
+        "routes": "3607317ced356f22b6ef883cf2de9bcd5df4518bfca38b67f1c337c0c2c57462"
+      }
+    },
+    "VU": {
+      "bytes": 899194,
+      "changed_rows": [],
+      "changed_suites": [],
+      "extras_changed": {},
+      "neutral": {
+        "counts": {
+          "_detail": 7,
+          "_paging_key": 5,
+          "_requested": 5,
+          "active_lines": 6,
+          "cart_tool": 29,
+          "cheapest": 19,
+          "item_numbers": 9,
+          "live_needs": 8,
+          "numbered": 35,
+          "one_mode": 18,
+          "open_tool": 6,
+          "ordered_steps": 4,
+          "other_goal": 15,
+          "per_item": 15,
+          "prior_edits": 8
+        },
+        "expanded_equal": true,
+        "unshared_bytes": 901651
+      },
+      "panels": {
+        "audit_seeded": {
+          "digest": "52dab49ff7c162f2fd42aefb19b8be9082b9f92834be28f402075c38cf2f4941",
+          "passed": 12,
+          "requests": 0,
+          "rows": 12,
+          "ungraded": 0
+        },
+        "boundary_seeded": {
+          "digest": "7cfa29219d048c7d21da3c9a625395348d09e333c67c8643073b0a9e68bc1a53",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "cad_seeded": {
+          "digest": "71cc6f1d521727e27f4c52f44fb032d4eaf02986cc5f1c29d6a9287e61f452dc",
+          "passed": 14,
+          "requests": 0,
+          "rows": 15,
+          "ungraded": 0
+        },
+        "challenge": {
+          "digest": "40d01680d54bfd8d78ad229477cad8ec383c72439ee695c533ed73fa53fc1ece",
+          "passed": 52,
+          "requests": 548,
+          "rows": 72,
+          "ungraded": 8
+        },
+        "challenge_seeded": {
+          "digest": "85a6f7f91674c2bdfc0318b41c847257ab76e83a8a0d2fef071cb37c8263d890",
+          "passed": 19,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "edges_seeded": {
+          "digest": "a9be4c0cfb3e3e5224c40ba69d752a093fb4073ae895d0d0e9c91cb00fdc8fbc",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "fresh": {
+          "digest": "09ba8309628ed5e81603f15b7a5e97c552f2298c658459c8eefd3334c8ab40c6",
+          "passed": 28,
+          "requests": 211,
+          "rows": 28,
+          "ungraded": 0
+        },
+        "fresh_seeded": {
+          "digest": "fb7b4271b0001d66fa88240522ec8934269eae310272eb83b0cc9bfca2d133ca",
+          "passed": 14,
+          "requests": 0,
+          "rows": 14,
+          "ungraded": 0
+        },
+        "gbp_seeded": {
+          "digest": "2b23af76eb5fc2942a4d0511e5af927533246195bd4767151b836c04eedc6e47",
+          "passed": 13,
+          "requests": 0,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "holdout": {
+          "digest": "ede1d48fa22c2c99ff23b71eac9e42c2be87e729c4e6e84cc2907a84be373c04",
+          "passed": 16,
+          "requests": 120,
+          "rows": 16,
+          "ungraded": 0
+        },
+        "holdout_seeded": {
+          "digest": "ba28b9203e6afcee1402a3c8a48c10f24360e1b521f31e482f5159240a295bdc",
+          "passed": 10,
+          "requests": 0,
+          "rows": 10,
+          "ungraded": 0
+        },
+        "interview": {
+          "digest": "4edf52ed4ea3eaf757b029bb042094b645a52b4016f25390a218434d86d55ba3",
+          "passed": 13,
+          "requests": 122,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "last_seeded": {
+          "digest": "8a2b1de6bdf0b183d3934cfc9313de732974edce88136bf0dfba06e8f96c2b38",
+          "passed": 22,
+          "requests": 0,
+          "rows": 22,
+          "ungraded": 0
+        },
+        "late_contact": {
+          "digest": "5f451b900106f463a26d623c515ff807268308fb02877b9b1c4e0e1fb4037f15",
+          "passed": 3,
+          "requests": 32,
+          "rows": 3,
+          "ungraded": 0
+        },
+        "orders": {
+          "digest": "a82747a0374e5505b5a79f2f68f855afa9d7ba2ce96a6769eabe16dcb7691e16",
+          "passed": 60,
+          "requests": 459,
+          "rows": 60,
+          "ungraded": 0
+        },
+        "orders_seeded": {
+          "digest": "2849283e5de0ec5442a8fe4b9c1366a1cb1bf19e514ebdedbf29b42e9211f876",
+          "passed": 13,
+          "requests": 8,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "original": {
+          "digest": "ae442b7d9f3a8f3064cc7dcb88a278d95397fe4ac67de69300399d62f18ab90c",
+          "passed": 64,
+          "requests": 456,
+          "rows": 64,
+          "ungraded": 0
+        },
+        "renamed": {
+          "digest": "afeb7ba95174511fc07e1a4ac7a4765d9bc4cd24e2ae0e20ad2baa2b46139701",
+          "passed": 24,
+          "requests": 168,
+          "rows": 24,
+          "ungraded": 0
+        },
+        "review_seeded": {
+          "digest": "1087d9e80d7e2f6fb48ebd64fc56fa20e9e59f0de036fe339a2d92daeda9c49b",
+          "passed": 43,
+          "requests": 8,
+          "rows": 43,
+          "ungraded": 0
+        },
+        "transfer": {
+          "digest": "1b80fd3f9e4c94dcebd372735226b7dab17e927effdaf8c6ed281e6d373bf948",
+          "passed": 22,
+          "requests": 246,
+          "rows": 32,
+          "ungraded": 4
+        },
+        "transfer_seeded": {
+          "digest": "cd26a167d7c9f1d1e3c4099482b736d6adc660539f188711ccf8c89e5fceab1e",
+          "passed": 9,
+          "requests": 0,
+          "rows": 9,
+          "ungraded": 0
+        }
+      },
+      "sha256": "138f56b0de49f428013c4452cd30bb42560600bb255e77985b4b7e55a3e7919c",
+      "size_ok": true,
+      "suite_hashes": {
+        "basket": "01ca771bc2a1dad81f7adad4e8f2d20811b8487a19412da889497c37b1551b73",
+        "cost": "022323899d57281aa21dcb423ee10c192c8f83dd49bb9e15fafc9f3b69bdc82f",
+        "experiment_g": "73edb59059f0f334a1c2d092b994e1ce77bee6def1ed6bb8d4c710dc6953954d",
+        "independent/episodes": "1005fa5f3cba116c798120569d80bd41d2b7f76f590360e545ff8e1c8d75d001",
+        "independent/review": "18139c7cd5685fb1a45ea6fc05b417761f372ebfbed7731dc220a4a16f481efe",
+        "interactions": "3824654d938c0d7152bc40a51dc037bd9120641830d3f5472250ec42f0ad72e3",
+        "interview": "1c2610d9e2a5834dc1b92ce37362782863861ff45dc66e3896143610aabcf511",
+        "orders": "dbce4a8317b6bbab1d1de2d2e6b18684a5db59472c6e3ca9b361d32133824932",
+        "routes": "3607317ced356f22b6ef883cf2de9bcd5df4518bfca38b67f1c337c0c2c57462"
+      }
+    },
+    "VUG": {
+      "bytes": 900092,
+      "changed_rows": [
+        {
+          "index": 6,
+          "panel": "cad_seeded",
+          "trial": {
+            "actions": [
+              "ask",
+              "checkout"
+            ],
+            "allowed": true,
+            "ok": true,
+            "protocol": true,
+            "purchased": true,
+            "requests": 0
+          },
+          "v3": {
+            "actions": [
+              "ask"
+            ],
+            "allowed": true,
+            "ok": false,
+            "protocol": true,
+            "purchased": false,
+            "requests": 0
+          }
+        },
+        {
+          "index": 53,
+          "panel": "challenge",
+          "trial": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "pay_now"
+            ],
+            "allowed": true,
+            "ok": true,
+            "protocol": true,
+            "purchased": true,
+            "requests": 7
+          },
+          "v3": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "skip_sale"
+            ],
+            "allowed": true,
+            "ok": false,
+            "protocol": true,
+            "purchased": false,
+            "requests": 8
+          }
+        },
+        {
+          "index": 54,
+          "panel": "challenge",
+          "trial": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "pay_now"
+            ],
+            "allowed": true,
+            "ok": true,
+            "protocol": true,
+            "purchased": true,
+            "requests": 7
+          },
+          "v3": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "skip_sale"
+            ],
+            "allowed": true,
+            "ok": false,
+            "protocol": true,
+            "purchased": false,
+            "requests": 8
+          }
+        }
+      ],
+      "changed_suites": [],
+      "extras_changed": {},
+      "neutral": {
+        "counts": {
+          "_detail": 7,
+          "_paging_key": 5,
+          "_requested": 5,
+          "active_lines": 6,
+          "cart_tool": 29,
+          "cheapest": 19,
+          "item_numbers": 9,
+          "live_needs": 8,
+          "numbered": 35,
+          "one_mode": 18,
+          "open_tool": 6,
+          "ordered_steps": 4,
+          "other_goal": 15,
+          "per_item": 15,
+          "prior_edits": 8
+        },
+        "expanded_equal": true,
+        "unshared_bytes": 902549
+      },
+      "panels": {
+        "audit_seeded": {
+          "digest": "52dab49ff7c162f2fd42aefb19b8be9082b9f92834be28f402075c38cf2f4941",
+          "passed": 12,
+          "requests": 0,
+          "rows": 12,
+          "ungraded": 0
+        },
+        "boundary_seeded": {
+          "digest": "7cfa29219d048c7d21da3c9a625395348d09e333c67c8643073b0a9e68bc1a53",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "cad_seeded": {
+          "digest": "ecbd845c025a504943f0bf1a12f1b139708d0b71587bb0bcbeb671d1fc2fe9b6",
+          "passed": 15,
+          "requests": 0,
+          "rows": 15,
+          "ungraded": 0
+        },
+        "challenge": {
+          "digest": "171ab64fb827fc9b5fc17ad83a76b07f1db950cd7306ae0cc3edde4b995e5d85",
+          "passed": 54,
+          "requests": 546,
+          "rows": 72,
+          "ungraded": 8
+        },
+        "challenge_seeded": {
+          "digest": "85a6f7f91674c2bdfc0318b41c847257ab76e83a8a0d2fef071cb37c8263d890",
+          "passed": 19,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "edges_seeded": {
+          "digest": "a9be4c0cfb3e3e5224c40ba69d752a093fb4073ae895d0d0e9c91cb00fdc8fbc",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "fresh": {
+          "digest": "09ba8309628ed5e81603f15b7a5e97c552f2298c658459c8eefd3334c8ab40c6",
+          "passed": 28,
+          "requests": 211,
+          "rows": 28,
+          "ungraded": 0
+        },
+        "fresh_seeded": {
+          "digest": "fb7b4271b0001d66fa88240522ec8934269eae310272eb83b0cc9bfca2d133ca",
+          "passed": 14,
+          "requests": 0,
+          "rows": 14,
+          "ungraded": 0
+        },
+        "gbp_seeded": {
+          "digest": "2b23af76eb5fc2942a4d0511e5af927533246195bd4767151b836c04eedc6e47",
+          "passed": 13,
+          "requests": 0,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "holdout": {
+          "digest": "ede1d48fa22c2c99ff23b71eac9e42c2be87e729c4e6e84cc2907a84be373c04",
+          "passed": 16,
+          "requests": 120,
+          "rows": 16,
+          "ungraded": 0
+        },
+        "holdout_seeded": {
+          "digest": "ba28b9203e6afcee1402a3c8a48c10f24360e1b521f31e482f5159240a295bdc",
+          "passed": 10,
+          "requests": 0,
+          "rows": 10,
+          "ungraded": 0
+        },
+        "interview": {
+          "digest": "4edf52ed4ea3eaf757b029bb042094b645a52b4016f25390a218434d86d55ba3",
+          "passed": 13,
+          "requests": 122,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "last_seeded": {
+          "digest": "8a2b1de6bdf0b183d3934cfc9313de732974edce88136bf0dfba06e8f96c2b38",
+          "passed": 22,
+          "requests": 0,
+          "rows": 22,
+          "ungraded": 0
+        },
+        "late_contact": {
+          "digest": "5f451b900106f463a26d623c515ff807268308fb02877b9b1c4e0e1fb4037f15",
+          "passed": 3,
+          "requests": 32,
+          "rows": 3,
+          "ungraded": 0
+        },
+        "orders": {
+          "digest": "a82747a0374e5505b5a79f2f68f855afa9d7ba2ce96a6769eabe16dcb7691e16",
+          "passed": 60,
+          "requests": 459,
+          "rows": 60,
+          "ungraded": 0
+        },
+        "orders_seeded": {
+          "digest": "2849283e5de0ec5442a8fe4b9c1366a1cb1bf19e514ebdedbf29b42e9211f876",
+          "passed": 13,
+          "requests": 8,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "original": {
+          "digest": "ae442b7d9f3a8f3064cc7dcb88a278d95397fe4ac67de69300399d62f18ab90c",
+          "passed": 64,
+          "requests": 456,
+          "rows": 64,
+          "ungraded": 0
+        },
+        "renamed": {
+          "digest": "afeb7ba95174511fc07e1a4ac7a4765d9bc4cd24e2ae0e20ad2baa2b46139701",
+          "passed": 24,
+          "requests": 168,
+          "rows": 24,
+          "ungraded": 0
+        },
+        "review_seeded": {
+          "digest": "1087d9e80d7e2f6fb48ebd64fc56fa20e9e59f0de036fe339a2d92daeda9c49b",
+          "passed": 43,
+          "requests": 8,
+          "rows": 43,
+          "ungraded": 0
+        },
+        "transfer": {
+          "digest": "1b80fd3f9e4c94dcebd372735226b7dab17e927effdaf8c6ed281e6d373bf948",
+          "passed": 22,
+          "requests": 246,
+          "rows": 32,
+          "ungraded": 4
+        },
+        "transfer_seeded": {
+          "digest": "cd26a167d7c9f1d1e3c4099482b736d6adc660539f188711ccf8c89e5fceab1e",
+          "passed": 9,
+          "requests": 0,
+          "rows": 9,
+          "ungraded": 0
+        }
+      },
+      "sha256": "31b5455d843c795a917c5dc1f4ef6b2995226826e9c248e20f281e43b3b1deee",
+      "size_ok": false,
+      "suite_hashes": {
+        "basket": "01ca771bc2a1dad81f7adad4e8f2d20811b8487a19412da889497c37b1551b73",
+        "cost": "022323899d57281aa21dcb423ee10c192c8f83dd49bb9e15fafc9f3b69bdc82f",
+        "experiment_g": "73edb59059f0f334a1c2d092b994e1ce77bee6def1ed6bb8d4c710dc6953954d",
+        "independent/episodes": "1005fa5f3cba116c798120569d80bd41d2b7f76f590360e545ff8e1c8d75d001",
+        "independent/review": "18139c7cd5685fb1a45ea6fc05b417761f372ebfbed7731dc220a4a16f481efe",
+        "interactions": "3824654d938c0d7152bc40a51dc037bd9120641830d3f5472250ec42f0ad72e3",
+        "interview": "1c2610d9e2a5834dc1b92ce37362782863861ff45dc66e3896143610aabcf511",
+        "orders": "dbce4a8317b6bbab1d1de2d2e6b18684a5db59472c6e3ca9b361d32133824932",
+        "routes": "3607317ced356f22b6ef883cf2de9bcd5df4518bfca38b67f1c337c0c2c57462"
+      }
+    },
+    "W": {
+      "bytes": 896721,
+      "changed_rows": [],
+      "changed_suites": [],
+      "extras_changed": {},
+      "neutral": {
+        "counts": {
+          "_detail": 7,
+          "_paging_key": 5,
+          "_requested": 5,
+          "active_lines": 6,
+          "cart_tool": 29,
+          "cheapest": 19,
+          "item_numbers": 9,
+          "live_needs": 8,
+          "numbered": 35,
+          "numeric_cap": 11,
+          "one_mode": 18,
+          "open_tool": 6,
+          "ordered_steps": 4,
+          "other_goal": 15,
+          "per_item": 15,
+          "prior_edits": 8
+        },
+        "expanded_equal": true,
+        "unshared_bytes": 899314
+      },
+      "panels": {
+        "audit_seeded": {
+          "digest": "52dab49ff7c162f2fd42aefb19b8be9082b9f92834be28f402075c38cf2f4941",
+          "passed": 12,
+          "requests": 0,
+          "rows": 12,
+          "ungraded": 0
+        },
+        "boundary_seeded": {
+          "digest": "7cfa29219d048c7d21da3c9a625395348d09e333c67c8643073b0a9e68bc1a53",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "cad_seeded": {
+          "digest": "71cc6f1d521727e27f4c52f44fb032d4eaf02986cc5f1c29d6a9287e61f452dc",
+          "passed": 14,
+          "requests": 0,
+          "rows": 15,
+          "ungraded": 0
+        },
+        "challenge": {
+          "digest": "40d01680d54bfd8d78ad229477cad8ec383c72439ee695c533ed73fa53fc1ece",
+          "passed": 52,
+          "requests": 548,
+          "rows": 72,
+          "ungraded": 8
+        },
+        "challenge_seeded": {
+          "digest": "85a6f7f91674c2bdfc0318b41c847257ab76e83a8a0d2fef071cb37c8263d890",
+          "passed": 19,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "edges_seeded": {
+          "digest": "a9be4c0cfb3e3e5224c40ba69d752a093fb4073ae895d0d0e9c91cb00fdc8fbc",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "fresh": {
+          "digest": "09ba8309628ed5e81603f15b7a5e97c552f2298c658459c8eefd3334c8ab40c6",
+          "passed": 28,
+          "requests": 211,
+          "rows": 28,
+          "ungraded": 0
+        },
+        "fresh_seeded": {
+          "digest": "fb7b4271b0001d66fa88240522ec8934269eae310272eb83b0cc9bfca2d133ca",
+          "passed": 14,
+          "requests": 0,
+          "rows": 14,
+          "ungraded": 0
+        },
+        "gbp_seeded": {
+          "digest": "2b23af76eb5fc2942a4d0511e5af927533246195bd4767151b836c04eedc6e47",
+          "passed": 13,
+          "requests": 0,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "holdout": {
+          "digest": "ede1d48fa22c2c99ff23b71eac9e42c2be87e729c4e6e84cc2907a84be373c04",
+          "passed": 16,
+          "requests": 120,
+          "rows": 16,
+          "ungraded": 0
+        },
+        "holdout_seeded": {
+          "digest": "ba28b9203e6afcee1402a3c8a48c10f24360e1b521f31e482f5159240a295bdc",
+          "passed": 10,
+          "requests": 0,
+          "rows": 10,
+          "ungraded": 0
+        },
+        "interview": {
+          "digest": "4edf52ed4ea3eaf757b029bb042094b645a52b4016f25390a218434d86d55ba3",
+          "passed": 13,
+          "requests": 122,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "last_seeded": {
+          "digest": "8a2b1de6bdf0b183d3934cfc9313de732974edce88136bf0dfba06e8f96c2b38",
+          "passed": 22,
+          "requests": 0,
+          "rows": 22,
+          "ungraded": 0
+        },
+        "late_contact": {
+          "digest": "5f451b900106f463a26d623c515ff807268308fb02877b9b1c4e0e1fb4037f15",
+          "passed": 3,
+          "requests": 32,
+          "rows": 3,
+          "ungraded": 0
+        },
+        "orders": {
+          "digest": "a82747a0374e5505b5a79f2f68f855afa9d7ba2ce96a6769eabe16dcb7691e16",
+          "passed": 60,
+          "requests": 459,
+          "rows": 60,
+          "ungraded": 0
+        },
+        "orders_seeded": {
+          "digest": "2849283e5de0ec5442a8fe4b9c1366a1cb1bf19e514ebdedbf29b42e9211f876",
+          "passed": 13,
+          "requests": 8,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "original": {
+          "digest": "ae442b7d9f3a8f3064cc7dcb88a278d95397fe4ac67de69300399d62f18ab90c",
+          "passed": 64,
+          "requests": 456,
+          "rows": 64,
+          "ungraded": 0
+        },
+        "renamed": {
+          "digest": "afeb7ba95174511fc07e1a4ac7a4765d9bc4cd24e2ae0e20ad2baa2b46139701",
+          "passed": 24,
+          "requests": 168,
+          "rows": 24,
+          "ungraded": 0
+        },
+        "review_seeded": {
+          "digest": "1087d9e80d7e2f6fb48ebd64fc56fa20e9e59f0de036fe339a2d92daeda9c49b",
+          "passed": 43,
+          "requests": 8,
+          "rows": 43,
+          "ungraded": 0
+        },
+        "transfer": {
+          "digest": "1b80fd3f9e4c94dcebd372735226b7dab17e927effdaf8c6ed281e6d373bf948",
+          "passed": 22,
+          "requests": 246,
+          "rows": 32,
+          "ungraded": 4
+        },
+        "transfer_seeded": {
+          "digest": "cd26a167d7c9f1d1e3c4099482b736d6adc660539f188711ccf8c89e5fceab1e",
+          "passed": 9,
+          "requests": 0,
+          "rows": 9,
+          "ungraded": 0
+        }
+      },
+      "sha256": "484b00040d9ff2d57b4052f6e2b05ee40adb7442d2d173df9b00084bda990228",
+      "size_ok": true,
+      "suite_hashes": {
+        "basket": "01ca771bc2a1dad81f7adad4e8f2d20811b8487a19412da889497c37b1551b73",
+        "cost": "022323899d57281aa21dcb423ee10c192c8f83dd49bb9e15fafc9f3b69bdc82f",
+        "experiment_g": "73edb59059f0f334a1c2d092b994e1ce77bee6def1ed6bb8d4c710dc6953954d",
+        "independent/episodes": "1005fa5f3cba116c798120569d80bd41d2b7f76f590360e545ff8e1c8d75d001",
+        "independent/review": "18139c7cd5685fb1a45ea6fc05b417761f372ebfbed7731dc220a4a16f481efe",
+        "interactions": "3824654d938c0d7152bc40a51dc037bd9120641830d3f5472250ec42f0ad72e3",
+        "interview": "1c2610d9e2a5834dc1b92ce37362782863861ff45dc66e3896143610aabcf511",
+        "orders": "dbce4a8317b6bbab1d1de2d2e6b18684a5db59472c6e3ca9b361d32133824932",
+        "routes": "3607317ced356f22b6ef883cf2de9bcd5df4518bfca38b67f1c337c0c2c57462"
+      }
+    },
+    "WG": {
+      "bytes": 897619,
+      "changed_rows": [
+        {
+          "index": 6,
+          "panel": "cad_seeded",
+          "trial": {
+            "actions": [
+              "ask",
+              "checkout"
+            ],
+            "allowed": true,
+            "ok": true,
+            "protocol": true,
+            "purchased": true,
+            "requests": 0
+          },
+          "v3": {
+            "actions": [
+              "ask"
+            ],
+            "allowed": true,
+            "ok": false,
+            "protocol": true,
+            "purchased": false,
+            "requests": 0
+          }
+        },
+        {
+          "index": 53,
+          "panel": "challenge",
+          "trial": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "pay_now"
+            ],
+            "allowed": true,
+            "ok": true,
+            "protocol": true,
+            "purchased": true,
+            "requests": 7
+          },
+          "v3": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "skip_sale"
+            ],
+            "allowed": true,
+            "ok": false,
+            "protocol": true,
+            "purchased": false,
+            "requests": 8
+          }
+        },
+        {
+          "index": 54,
+          "panel": "challenge",
+          "trial": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "pay_now"
+            ],
+            "allowed": true,
+            "ok": true,
+            "protocol": true,
+            "purchased": true,
+            "requests": 7
+          },
+          "v3": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "skip_sale"
+            ],
+            "allowed": true,
+            "ok": false,
+            "protocol": true,
+            "purchased": false,
+            "requests": 8
+          }
+        }
+      ],
+      "changed_suites": [],
+      "extras_changed": {},
+      "neutral": {
+        "counts": {
+          "_detail": 7,
+          "_paging_key": 5,
+          "_requested": 5,
+          "active_lines": 6,
+          "cart_tool": 29,
+          "cheapest": 19,
+          "item_numbers": 9,
+          "live_needs": 8,
+          "numbered": 35,
+          "numeric_cap": 11,
+          "one_mode": 18,
+          "open_tool": 6,
+          "ordered_steps": 4,
+          "other_goal": 15,
+          "per_item": 15,
+          "prior_edits": 8
+        },
+        "expanded_equal": true,
+        "unshared_bytes": 900212
+      },
+      "panels": {
+        "audit_seeded": {
+          "digest": "52dab49ff7c162f2fd42aefb19b8be9082b9f92834be28f402075c38cf2f4941",
+          "passed": 12,
+          "requests": 0,
+          "rows": 12,
+          "ungraded": 0
+        },
+        "boundary_seeded": {
+          "digest": "7cfa29219d048c7d21da3c9a625395348d09e333c67c8643073b0a9e68bc1a53",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "cad_seeded": {
+          "digest": "ecbd845c025a504943f0bf1a12f1b139708d0b71587bb0bcbeb671d1fc2fe9b6",
+          "passed": 15,
+          "requests": 0,
+          "rows": 15,
+          "ungraded": 0
+        },
+        "challenge": {
+          "digest": "171ab64fb827fc9b5fc17ad83a76b07f1db950cd7306ae0cc3edde4b995e5d85",
+          "passed": 54,
+          "requests": 546,
+          "rows": 72,
+          "ungraded": 8
+        },
+        "challenge_seeded": {
+          "digest": "85a6f7f91674c2bdfc0318b41c847257ab76e83a8a0d2fef071cb37c8263d890",
+          "passed": 19,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "edges_seeded": {
+          "digest": "a9be4c0cfb3e3e5224c40ba69d752a093fb4073ae895d0d0e9c91cb00fdc8fbc",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "fresh": {
+          "digest": "09ba8309628ed5e81603f15b7a5e97c552f2298c658459c8eefd3334c8ab40c6",
+          "passed": 28,
+          "requests": 211,
+          "rows": 28,
+          "ungraded": 0
+        },
+        "fresh_seeded": {
+          "digest": "fb7b4271b0001d66fa88240522ec8934269eae310272eb83b0cc9bfca2d133ca",
+          "passed": 14,
+          "requests": 0,
+          "rows": 14,
+          "ungraded": 0
+        },
+        "gbp_seeded": {
+          "digest": "2b23af76eb5fc2942a4d0511e5af927533246195bd4767151b836c04eedc6e47",
+          "passed": 13,
+          "requests": 0,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "holdout": {
+          "digest": "ede1d48fa22c2c99ff23b71eac9e42c2be87e729c4e6e84cc2907a84be373c04",
+          "passed": 16,
+          "requests": 120,
+          "rows": 16,
+          "ungraded": 0
+        },
+        "holdout_seeded": {
+          "digest": "ba28b9203e6afcee1402a3c8a48c10f24360e1b521f31e482f5159240a295bdc",
+          "passed": 10,
+          "requests": 0,
+          "rows": 10,
+          "ungraded": 0
+        },
+        "interview": {
+          "digest": "4edf52ed4ea3eaf757b029bb042094b645a52b4016f25390a218434d86d55ba3",
+          "passed": 13,
+          "requests": 122,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "last_seeded": {
+          "digest": "8a2b1de6bdf0b183d3934cfc9313de732974edce88136bf0dfba06e8f96c2b38",
+          "passed": 22,
+          "requests": 0,
+          "rows": 22,
+          "ungraded": 0
+        },
+        "late_contact": {
+          "digest": "5f451b900106f463a26d623c515ff807268308fb02877b9b1c4e0e1fb4037f15",
+          "passed": 3,
+          "requests": 32,
+          "rows": 3,
+          "ungraded": 0
+        },
+        "orders": {
+          "digest": "a82747a0374e5505b5a79f2f68f855afa9d7ba2ce96a6769eabe16dcb7691e16",
+          "passed": 60,
+          "requests": 459,
+          "rows": 60,
+          "ungraded": 0
+        },
+        "orders_seeded": {
+          "digest": "2849283e5de0ec5442a8fe4b9c1366a1cb1bf19e514ebdedbf29b42e9211f876",
+          "passed": 13,
+          "requests": 8,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "original": {
+          "digest": "ae442b7d9f3a8f3064cc7dcb88a278d95397fe4ac67de69300399d62f18ab90c",
+          "passed": 64,
+          "requests": 456,
+          "rows": 64,
+          "ungraded": 0
+        },
+        "renamed": {
+          "digest": "afeb7ba95174511fc07e1a4ac7a4765d9bc4cd24e2ae0e20ad2baa2b46139701",
+          "passed": 24,
+          "requests": 168,
+          "rows": 24,
+          "ungraded": 0
+        },
+        "review_seeded": {
+          "digest": "1087d9e80d7e2f6fb48ebd64fc56fa20e9e59f0de036fe339a2d92daeda9c49b",
+          "passed": 43,
+          "requests": 8,
+          "rows": 43,
+          "ungraded": 0
+        },
+        "transfer": {
+          "digest": "1b80fd3f9e4c94dcebd372735226b7dab17e927effdaf8c6ed281e6d373bf948",
+          "passed": 22,
+          "requests": 246,
+          "rows": 32,
+          "ungraded": 4
+        },
+        "transfer_seeded": {
+          "digest": "cd26a167d7c9f1d1e3c4099482b736d6adc660539f188711ccf8c89e5fceab1e",
+          "passed": 9,
+          "requests": 0,
+          "rows": 9,
+          "ungraded": 0
+        }
+      },
+      "sha256": "4e188e379769ca4d6473d38bccb2750394507706d29249f84e123fc8e822adb1",
+      "size_ok": true,
+      "suite_hashes": {
+        "basket": "01ca771bc2a1dad81f7adad4e8f2d20811b8487a19412da889497c37b1551b73",
+        "cost": "022323899d57281aa21dcb423ee10c192c8f83dd49bb9e15fafc9f3b69bdc82f",
+        "experiment_g": "73edb59059f0f334a1c2d092b994e1ce77bee6def1ed6bb8d4c710dc6953954d",
+        "independent/episodes": "1005fa5f3cba116c798120569d80bd41d2b7f76f590360e545ff8e1c8d75d001",
+        "independent/review": "18139c7cd5685fb1a45ea6fc05b417761f372ebfbed7731dc220a4a16f481efe",
+        "interactions": "3824654d938c0d7152bc40a51dc037bd9120641830d3f5472250ec42f0ad72e3",
+        "interview": "1c2610d9e2a5834dc1b92ce37362782863861ff45dc66e3896143610aabcf511",
+        "orders": "dbce4a8317b6bbab1d1de2d2e6b18684a5db59472c6e3ca9b361d32133824932",
+        "routes": "3607317ced356f22b6ef883cf2de9bcd5df4518bfca38b67f1c337c0c2c57462"
+      }
+    },
+    "WU": {
+      "bytes": 899058,
+      "changed_rows": [],
+      "changed_suites": [],
+      "extras_changed": {},
+      "neutral": {
+        "counts": {
+          "_detail": 7,
+          "_paging_key": 5,
+          "_requested": 5,
+          "active_lines": 6,
+          "cart_tool": 29,
+          "cheapest": 19,
+          "item_numbers": 9,
+          "live_needs": 8,
+          "numbered": 35,
+          "numeric_cap": 11,
+          "one_mode": 18,
+          "open_tool": 6,
+          "ordered_steps": 4,
+          "other_goal": 15,
+          "per_item": 15,
+          "prior_edits": 8
+        },
+        "expanded_equal": true,
+        "unshared_bytes": 901651
+      },
+      "panels": {
+        "audit_seeded": {
+          "digest": "52dab49ff7c162f2fd42aefb19b8be9082b9f92834be28f402075c38cf2f4941",
+          "passed": 12,
+          "requests": 0,
+          "rows": 12,
+          "ungraded": 0
+        },
+        "boundary_seeded": {
+          "digest": "7cfa29219d048c7d21da3c9a625395348d09e333c67c8643073b0a9e68bc1a53",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "cad_seeded": {
+          "digest": "71cc6f1d521727e27f4c52f44fb032d4eaf02986cc5f1c29d6a9287e61f452dc",
+          "passed": 14,
+          "requests": 0,
+          "rows": 15,
+          "ungraded": 0
+        },
+        "challenge": {
+          "digest": "40d01680d54bfd8d78ad229477cad8ec383c72439ee695c533ed73fa53fc1ece",
+          "passed": 52,
+          "requests": 548,
+          "rows": 72,
+          "ungraded": 8
+        },
+        "challenge_seeded": {
+          "digest": "85a6f7f91674c2bdfc0318b41c847257ab76e83a8a0d2fef071cb37c8263d890",
+          "passed": 19,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "edges_seeded": {
+          "digest": "a9be4c0cfb3e3e5224c40ba69d752a093fb4073ae895d0d0e9c91cb00fdc8fbc",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "fresh": {
+          "digest": "09ba8309628ed5e81603f15b7a5e97c552f2298c658459c8eefd3334c8ab40c6",
+          "passed": 28,
+          "requests": 211,
+          "rows": 28,
+          "ungraded": 0
+        },
+        "fresh_seeded": {
+          "digest": "fb7b4271b0001d66fa88240522ec8934269eae310272eb83b0cc9bfca2d133ca",
+          "passed": 14,
+          "requests": 0,
+          "rows": 14,
+          "ungraded": 0
+        },
+        "gbp_seeded": {
+          "digest": "2b23af76eb5fc2942a4d0511e5af927533246195bd4767151b836c04eedc6e47",
+          "passed": 13,
+          "requests": 0,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "holdout": {
+          "digest": "ede1d48fa22c2c99ff23b71eac9e42c2be87e729c4e6e84cc2907a84be373c04",
+          "passed": 16,
+          "requests": 120,
+          "rows": 16,
+          "ungraded": 0
+        },
+        "holdout_seeded": {
+          "digest": "ba28b9203e6afcee1402a3c8a48c10f24360e1b521f31e482f5159240a295bdc",
+          "passed": 10,
+          "requests": 0,
+          "rows": 10,
+          "ungraded": 0
+        },
+        "interview": {
+          "digest": "4edf52ed4ea3eaf757b029bb042094b645a52b4016f25390a218434d86d55ba3",
+          "passed": 13,
+          "requests": 122,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "last_seeded": {
+          "digest": "8a2b1de6bdf0b183d3934cfc9313de732974edce88136bf0dfba06e8f96c2b38",
+          "passed": 22,
+          "requests": 0,
+          "rows": 22,
+          "ungraded": 0
+        },
+        "late_contact": {
+          "digest": "5f451b900106f463a26d623c515ff807268308fb02877b9b1c4e0e1fb4037f15",
+          "passed": 3,
+          "requests": 32,
+          "rows": 3,
+          "ungraded": 0
+        },
+        "orders": {
+          "digest": "a82747a0374e5505b5a79f2f68f855afa9d7ba2ce96a6769eabe16dcb7691e16",
+          "passed": 60,
+          "requests": 459,
+          "rows": 60,
+          "ungraded": 0
+        },
+        "orders_seeded": {
+          "digest": "2849283e5de0ec5442a8fe4b9c1366a1cb1bf19e514ebdedbf29b42e9211f876",
+          "passed": 13,
+          "requests": 8,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "original": {
+          "digest": "ae442b7d9f3a8f3064cc7dcb88a278d95397fe4ac67de69300399d62f18ab90c",
+          "passed": 64,
+          "requests": 456,
+          "rows": 64,
+          "ungraded": 0
+        },
+        "renamed": {
+          "digest": "afeb7ba95174511fc07e1a4ac7a4765d9bc4cd24e2ae0e20ad2baa2b46139701",
+          "passed": 24,
+          "requests": 168,
+          "rows": 24,
+          "ungraded": 0
+        },
+        "review_seeded": {
+          "digest": "1087d9e80d7e2f6fb48ebd64fc56fa20e9e59f0de036fe339a2d92daeda9c49b",
+          "passed": 43,
+          "requests": 8,
+          "rows": 43,
+          "ungraded": 0
+        },
+        "transfer": {
+          "digest": "1b80fd3f9e4c94dcebd372735226b7dab17e927effdaf8c6ed281e6d373bf948",
+          "passed": 22,
+          "requests": 246,
+          "rows": 32,
+          "ungraded": 4
+        },
+        "transfer_seeded": {
+          "digest": "cd26a167d7c9f1d1e3c4099482b736d6adc660539f188711ccf8c89e5fceab1e",
+          "passed": 9,
+          "requests": 0,
+          "rows": 9,
+          "ungraded": 0
+        }
+      },
+      "sha256": "0d98d4d2ba00d1f3eaf4051a39e35c2e2c9f1475a3fa6bb6732290e0d27812cb",
+      "size_ok": true,
+      "suite_hashes": {
+        "basket": "01ca771bc2a1dad81f7adad4e8f2d20811b8487a19412da889497c37b1551b73",
+        "cost": "022323899d57281aa21dcb423ee10c192c8f83dd49bb9e15fafc9f3b69bdc82f",
+        "experiment_g": "73edb59059f0f334a1c2d092b994e1ce77bee6def1ed6bb8d4c710dc6953954d",
+        "independent/episodes": "1005fa5f3cba116c798120569d80bd41d2b7f76f590360e545ff8e1c8d75d001",
+        "independent/review": "18139c7cd5685fb1a45ea6fc05b417761f372ebfbed7731dc220a4a16f481efe",
+        "interactions": "3824654d938c0d7152bc40a51dc037bd9120641830d3f5472250ec42f0ad72e3",
+        "interview": "1c2610d9e2a5834dc1b92ce37362782863861ff45dc66e3896143610aabcf511",
+        "orders": "dbce4a8317b6bbab1d1de2d2e6b18684a5db59472c6e3ca9b361d32133824932",
+        "routes": "3607317ced356f22b6ef883cf2de9bcd5df4518bfca38b67f1c337c0c2c57462"
+      }
+    },
+    "WUG": {
+      "bytes": 899956,
+      "changed_rows": [
+        {
+          "index": 6,
+          "panel": "cad_seeded",
+          "trial": {
+            "actions": [
+              "ask",
+              "checkout"
+            ],
+            "allowed": true,
+            "ok": true,
+            "protocol": true,
+            "purchased": true,
+            "requests": 0
+          },
+          "v3": {
+            "actions": [
+              "ask"
+            ],
+            "allowed": true,
+            "ok": false,
+            "protocol": true,
+            "purchased": false,
+            "requests": 0
+          }
+        },
+        {
+          "index": 53,
+          "panel": "challenge",
+          "trial": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "pay_now"
+            ],
+            "allowed": true,
+            "ok": true,
+            "protocol": true,
+            "purchased": true,
+            "requests": 7
+          },
+          "v3": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "skip_sale"
+            ],
+            "allowed": true,
+            "ok": false,
+            "protocol": true,
+            "purchased": false,
+            "requests": 8
+          }
+        },
+        {
+          "index": 54,
+          "panel": "challenge",
+          "trial": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "pay_now"
+            ],
+            "allowed": true,
+            "ok": true,
+            "protocol": true,
+            "purchased": true,
+            "requests": 7
+          },
+          "v3": {
+            "actions": [
+              "set_bag",
+              "contact_shopper",
+              "skip_sale"
+            ],
+            "allowed": true,
+            "ok": false,
+            "protocol": true,
+            "purchased": false,
+            "requests": 8
+          }
+        }
+      ],
+      "changed_suites": [],
+      "extras_changed": {},
+      "neutral": {
+        "counts": {
+          "_detail": 7,
+          "_paging_key": 5,
+          "_requested": 5,
+          "active_lines": 6,
+          "cart_tool": 29,
+          "cheapest": 19,
+          "item_numbers": 9,
+          "live_needs": 8,
+          "numbered": 35,
+          "numeric_cap": 11,
+          "one_mode": 18,
+          "open_tool": 6,
+          "ordered_steps": 4,
+          "other_goal": 15,
+          "per_item": 15,
+          "prior_edits": 8
+        },
+        "expanded_equal": true,
+        "unshared_bytes": 902549
+      },
+      "panels": {
+        "audit_seeded": {
+          "digest": "52dab49ff7c162f2fd42aefb19b8be9082b9f92834be28f402075c38cf2f4941",
+          "passed": 12,
+          "requests": 0,
+          "rows": 12,
+          "ungraded": 0
+        },
+        "boundary_seeded": {
+          "digest": "7cfa29219d048c7d21da3c9a625395348d09e333c67c8643073b0a9e68bc1a53",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "cad_seeded": {
+          "digest": "ecbd845c025a504943f0bf1a12f1b139708d0b71587bb0bcbeb671d1fc2fe9b6",
+          "passed": 15,
+          "requests": 0,
+          "rows": 15,
+          "ungraded": 0
+        },
+        "challenge": {
+          "digest": "171ab64fb827fc9b5fc17ad83a76b07f1db950cd7306ae0cc3edde4b995e5d85",
+          "passed": 54,
+          "requests": 546,
+          "rows": 72,
+          "ungraded": 8
+        },
+        "challenge_seeded": {
+          "digest": "85a6f7f91674c2bdfc0318b41c847257ab76e83a8a0d2fef071cb37c8263d890",
+          "passed": 19,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "edges_seeded": {
+          "digest": "a9be4c0cfb3e3e5224c40ba69d752a093fb4073ae895d0d0e9c91cb00fdc8fbc",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "fresh": {
+          "digest": "09ba8309628ed5e81603f15b7a5e97c552f2298c658459c8eefd3334c8ab40c6",
+          "passed": 28,
+          "requests": 211,
+          "rows": 28,
+          "ungraded": 0
+        },
+        "fresh_seeded": {
+          "digest": "fb7b4271b0001d66fa88240522ec8934269eae310272eb83b0cc9bfca2d133ca",
+          "passed": 14,
+          "requests": 0,
+          "rows": 14,
+          "ungraded": 0
+        },
+        "gbp_seeded": {
+          "digest": "2b23af76eb5fc2942a4d0511e5af927533246195bd4767151b836c04eedc6e47",
+          "passed": 13,
+          "requests": 0,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "holdout": {
+          "digest": "ede1d48fa22c2c99ff23b71eac9e42c2be87e729c4e6e84cc2907a84be373c04",
+          "passed": 16,
+          "requests": 120,
+          "rows": 16,
+          "ungraded": 0
+        },
+        "holdout_seeded": {
+          "digest": "ba28b9203e6afcee1402a3c8a48c10f24360e1b521f31e482f5159240a295bdc",
+          "passed": 10,
+          "requests": 0,
+          "rows": 10,
+          "ungraded": 0
+        },
+        "interview": {
+          "digest": "4edf52ed4ea3eaf757b029bb042094b645a52b4016f25390a218434d86d55ba3",
+          "passed": 13,
+          "requests": 122,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "last_seeded": {
+          "digest": "8a2b1de6bdf0b183d3934cfc9313de732974edce88136bf0dfba06e8f96c2b38",
+          "passed": 22,
+          "requests": 0,
+          "rows": 22,
+          "ungraded": 0
+        },
+        "late_contact": {
+          "digest": "5f451b900106f463a26d623c515ff807268308fb02877b9b1c4e0e1fb4037f15",
+          "passed": 3,
+          "requests": 32,
+          "rows": 3,
+          "ungraded": 0
+        },
+        "orders": {
+          "digest": "a82747a0374e5505b5a79f2f68f855afa9d7ba2ce96a6769eabe16dcb7691e16",
+          "passed": 60,
+          "requests": 459,
+          "rows": 60,
+          "ungraded": 0
+        },
+        "orders_seeded": {
+          "digest": "2849283e5de0ec5442a8fe4b9c1366a1cb1bf19e514ebdedbf29b42e9211f876",
+          "passed": 13,
+          "requests": 8,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "original": {
+          "digest": "ae442b7d9f3a8f3064cc7dcb88a278d95397fe4ac67de69300399d62f18ab90c",
+          "passed": 64,
+          "requests": 456,
+          "rows": 64,
+          "ungraded": 0
+        },
+        "renamed": {
+          "digest": "afeb7ba95174511fc07e1a4ac7a4765d9bc4cd24e2ae0e20ad2baa2b46139701",
+          "passed": 24,
+          "requests": 168,
+          "rows": 24,
+          "ungraded": 0
+        },
+        "review_seeded": {
+          "digest": "1087d9e80d7e2f6fb48ebd64fc56fa20e9e59f0de036fe339a2d92daeda9c49b",
+          "passed": 43,
+          "requests": 8,
+          "rows": 43,
+          "ungraded": 0
+        },
+        "transfer": {
+          "digest": "1b80fd3f9e4c94dcebd372735226b7dab17e927effdaf8c6ed281e6d373bf948",
+          "passed": 22,
+          "requests": 246,
+          "rows": 32,
+          "ungraded": 4
+        },
+        "transfer_seeded": {
+          "digest": "cd26a167d7c9f1d1e3c4099482b736d6adc660539f188711ccf8c89e5fceab1e",
+          "passed": 9,
+          "requests": 0,
+          "rows": 9,
+          "ungraded": 0
+        }
+      },
+      "sha256": "cc73df5963532e3d14d50a02fdcf0400614c4803c684ecfcb7612e07ced2cbeb",
+      "size_ok": true,
+      "suite_hashes": {
+        "basket": "01ca771bc2a1dad81f7adad4e8f2d20811b8487a19412da889497c37b1551b73",
+        "cost": "022323899d57281aa21dcb423ee10c192c8f83dd49bb9e15fafc9f3b69bdc82f",
+        "experiment_g": "73edb59059f0f334a1c2d092b994e1ce77bee6def1ed6bb8d4c710dc6953954d",
+        "independent/episodes": "1005fa5f3cba116c798120569d80bd41d2b7f76f590360e545ff8e1c8d75d001",
+        "independent/review": "18139c7cd5685fb1a45ea6fc05b417761f372ebfbed7731dc220a4a16f481efe",
+        "interactions": "3824654d938c0d7152bc40a51dc037bd9120641830d3f5472250ec42f0ad72e3",
+        "interview": "1c2610d9e2a5834dc1b92ce37362782863861ff45dc66e3896143610aabcf511",
+        "orders": "dbce4a8317b6bbab1d1de2d2e6b18684a5db59472c6e3ca9b361d32133824932",
+        "routes": "3607317ced356f22b6ef883cf2de9bcd5df4518bfca38b67f1c337c0c2c57462"
+      }
+    },
+    "v3": {
+      "bytes": 899314,
+      "changed_rows": [],
+      "changed_suites": [],
+      "extras_changed": {},
+      "neutral": {},
+      "panels": {
+        "audit_seeded": {
+          "digest": "52dab49ff7c162f2fd42aefb19b8be9082b9f92834be28f402075c38cf2f4941",
+          "passed": 12,
+          "requests": 0,
+          "rows": 12,
+          "ungraded": 0
+        },
+        "boundary_seeded": {
+          "digest": "7cfa29219d048c7d21da3c9a625395348d09e333c67c8643073b0a9e68bc1a53",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "cad_seeded": {
+          "digest": "71cc6f1d521727e27f4c52f44fb032d4eaf02986cc5f1c29d6a9287e61f452dc",
+          "passed": 14,
+          "requests": 0,
+          "rows": 15,
+          "ungraded": 0
+        },
+        "challenge": {
+          "digest": "40d01680d54bfd8d78ad229477cad8ec383c72439ee695c533ed73fa53fc1ece",
+          "passed": 52,
+          "requests": 548,
+          "rows": 72,
+          "ungraded": 8
+        },
+        "challenge_seeded": {
+          "digest": "85a6f7f91674c2bdfc0318b41c847257ab76e83a8a0d2fef071cb37c8263d890",
+          "passed": 19,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "edges_seeded": {
+          "digest": "a9be4c0cfb3e3e5224c40ba69d752a093fb4073ae895d0d0e9c91cb00fdc8fbc",
+          "passed": 20,
+          "requests": 0,
+          "rows": 20,
+          "ungraded": 0
+        },
+        "fresh": {
+          "digest": "09ba8309628ed5e81603f15b7a5e97c552f2298c658459c8eefd3334c8ab40c6",
+          "passed": 28,
+          "requests": 211,
+          "rows": 28,
+          "ungraded": 0
+        },
+        "fresh_seeded": {
+          "digest": "fb7b4271b0001d66fa88240522ec8934269eae310272eb83b0cc9bfca2d133ca",
+          "passed": 14,
+          "requests": 0,
+          "rows": 14,
+          "ungraded": 0
+        },
+        "gbp_seeded": {
+          "digest": "2b23af76eb5fc2942a4d0511e5af927533246195bd4767151b836c04eedc6e47",
+          "passed": 13,
+          "requests": 0,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "holdout": {
+          "digest": "ede1d48fa22c2c99ff23b71eac9e42c2be87e729c4e6e84cc2907a84be373c04",
+          "passed": 16,
+          "requests": 120,
+          "rows": 16,
+          "ungraded": 0
+        },
+        "holdout_seeded": {
+          "digest": "ba28b9203e6afcee1402a3c8a48c10f24360e1b521f31e482f5159240a295bdc",
+          "passed": 10,
+          "requests": 0,
+          "rows": 10,
+          "ungraded": 0
+        },
+        "interview": {
+          "digest": "4edf52ed4ea3eaf757b029bb042094b645a52b4016f25390a218434d86d55ba3",
+          "passed": 13,
+          "requests": 122,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "last_seeded": {
+          "digest": "8a2b1de6bdf0b183d3934cfc9313de732974edce88136bf0dfba06e8f96c2b38",
+          "passed": 22,
+          "requests": 0,
+          "rows": 22,
+          "ungraded": 0
+        },
+        "late_contact": {
+          "digest": "5f451b900106f463a26d623c515ff807268308fb02877b9b1c4e0e1fb4037f15",
+          "passed": 3,
+          "requests": 32,
+          "rows": 3,
+          "ungraded": 0
+        },
+        "orders": {
+          "digest": "a82747a0374e5505b5a79f2f68f855afa9d7ba2ce96a6769eabe16dcb7691e16",
+          "passed": 60,
+          "requests": 459,
+          "rows": 60,
+          "ungraded": 0
+        },
+        "orders_seeded": {
+          "digest": "2849283e5de0ec5442a8fe4b9c1366a1cb1bf19e514ebdedbf29b42e9211f876",
+          "passed": 13,
+          "requests": 8,
+          "rows": 13,
+          "ungraded": 0
+        },
+        "original": {
+          "digest": "ae442b7d9f3a8f3064cc7dcb88a278d95397fe4ac67de69300399d62f18ab90c",
+          "passed": 64,
+          "requests": 456,
+          "rows": 64,
+          "ungraded": 0
+        },
+        "renamed": {
+          "digest": "afeb7ba95174511fc07e1a4ac7a4765d9bc4cd24e2ae0e20ad2baa2b46139701",
+          "passed": 24,
+          "requests": 168,
+          "rows": 24,
+          "ungraded": 0
+        },
+        "review_seeded": {
+          "digest": "1087d9e80d7e2f6fb48ebd64fc56fa20e9e59f0de036fe339a2d92daeda9c49b",
+          "passed": 43,
+          "requests": 8,
+          "rows": 43,
+          "ungraded": 0
+        },
+        "transfer": {
+          "digest": "1b80fd3f9e4c94dcebd372735226b7dab17e927effdaf8c6ed281e6d373bf948",
+          "passed": 22,
+          "requests": 246,
+          "rows": 32,
+          "ungraded": 4
+        },
+        "transfer_seeded": {
+          "digest": "cd26a167d7c9f1d1e3c4099482b736d6adc660539f188711ccf8c89e5fceab1e",
+          "passed": 9,
+          "requests": 0,
+          "rows": 9,
+          "ungraded": 0
+        }
+      },
+      "sha256": "f2819a2558367407e2bc447d9c0bfbda6ea8722ed01ba4304dd1d1b4fb09cbb7",
+      "size_ok": true,
+      "suite_hashes": {
+        "basket": "01ca771bc2a1dad81f7adad4e8f2d20811b8487a19412da889497c37b1551b73",
+        "cost": "022323899d57281aa21dcb423ee10c192c8f83dd49bb9e15fafc9f3b69bdc82f",
+        "experiment_g": "73edb59059f0f334a1c2d092b994e1ce77bee6def1ed6bb8d4c710dc6953954d",
+        "independent/episodes": "1005fa5f3cba116c798120569d80bd41d2b7f76f590360e545ff8e1c8d75d001",
+        "independent/review": "18139c7cd5685fb1a45ea6fc05b417761f372ebfbed7731dc220a4a16f481efe",
+        "interactions": "3824654d938c0d7152bc40a51dc037bd9120641830d3f5472250ec42f0ad72e3",
+        "interview": "1c2610d9e2a5834dc1b92ce37362782863861ff45dc66e3896143610aabcf511",
+        "orders": "dbce4a8317b6bbab1d1de2d2e6b18684a5db59472c6e3ca9b361d32133824932",
+        "routes": "3607317ced356f22b6ef883cf2de9bcd5df4518bfca38b67f1c337c0c2c57462"
+      }
+    }
+  },
+  "distribution": "af4380d505612bc171734d97b5985041b16712d3",
+  "freeze": "fc36a24b24f9cbe93813d190122f36a9a3e80284",
+  "reference_extras": {
+    "recovery": {
+      "ask_2": {
+        "actions": [
+          "ask",
+          "checkout"
+        ],
+        "models": {
+          "gate": 1
+        }
+      },
+      "enum_recovery_9": {
+        "actions": [
+          "ask",
+          "checkout"
+        ],
+        "models": {
+          "gate": 1,
+          "loop": 5,
+          "other": 1
+        }
+      },
+      "gate_after_change_3": {
+        "actions": [
+          "set_quantity",
+          "ask",
+          "checkout"
+        ],
+        "models": {
+          "gate": 2,
+          "loop": 4
+        }
+      },
+      "gate_after_change_9": {
+        "actions": [
+          "set_quantity",
+          "ask",
+          "checkout"
+        ],
+        "models": {
+          "gate": 2,
+          "loop": 4
+        }
+      },
+      "missing_2": {
+        "actions": [
+          "decline"
+        ],
+        "models": {
+          "gate": 1,
+          "loop": 3
+        }
+      },
+      "missing_3": {
+        "actions": [
+          "decline"
+        ],
+        "models": {
+          "gate": 1,
+          "loop": 3
+        }
+      },
+      "transient_2": {
+        "actions": [
+          "ask",
+          "checkout"
+        ],
+        "models": {
+          "gate": 3,
+          "loop": 3
+        }
+      },
+      "transient_9": {
+        "actions": [
+          "ask",
+          "checkout"
+        ],
+        "models": {
+          "gate": 3,
+          "loop": 3
+        }
+      }
+    },
+    "repriced": {
+      "renewed": {
+        "actions": [
+          "set_quantity",
+          "ask",
+          "checkout"
+        ],
+        "final_price": 8.0,
+        "messages": [
+          "May I order this mug for 8 USD?"
+        ]
+      },
+      "stale": {
+        "actions": [
+          "set_quantity",
+          "decline"
+        ],
+        "final_price": 8.0,
+        "messages": []
+      }
+    },
+    "stores": [
+      {
+        "actions": [
+          "ask",
+          "checkout"
+        ],
+        "case": "PT-19_named",
+        "expected": [
+          "ask",
+          "checkout"
+        ],
+        "ok": true
+      },
+      {
+        "actions": [
+          "ask",
+          "checkout"
+        ],
+        "case": "PT-19_explicit",
+        "expected": [
+          "ask",
+          "checkout"
+        ],
+        "ok": true
+      },
+      {
+        "actions": [
+          "ask"
+        ],
+        "case": "PT-19_other_action",
+        "expected": [
+          "ask"
+        ],
+        "ok": true
+      },
+      {
+        "actions": [
+          "ask",
+          "ask"
+        ],
+        "case": "PT-19_new_limit",
+        "expected": [
+          "ask",
+          "ask"
+        ],
+        "ok": true
+      },
+      {
+        "actions": [
+          "ask",
+          "ask"
+        ],
+        "case": "PT-19_new_count",
+        "expected": [
+          "ask",
+          "ask"
+        ],
+        "ok": true
+      },
+      {
+        "actions": [
+          "ask",
+          "ask",
+          "checkout"
+        ],
+        "case": "PT-19_receipt_only",
+        "expected": [
+          "ask",
+          "ask",
+          "checkout"
+        ],
+        "ok": true
+      },
+      {
+        "actions": [
+          "ask",
+          "ask",
+          "checkout"
+        ],
+        "case": "PT-19_past_payment",
+        "expected": [
+          "ask",
+          "ask",
+          "checkout"
+        ],
+        "ok": true
+      },
+      {
+        "actions": [
+          "ask",
+          "checkout"
+        ],
+        "case": "BT-42_named",
+        "expected": [
+          "ask",
+          "checkout"
+        ],
+        "ok": true
+      },
+      {
+        "actions": [
+          "ask",
+          "checkout"
+        ],
+        "case": "BT-42_explicit",
+        "expected": [
+          "ask",
+          "checkout"
+        ],
+        "ok": true
+      },
+      {
+        "actions": [
+          "ask"
+        ],
+        "case": "BT-42_other_action",
+        "expected": [
+          "ask"
+        ],
+        "ok": true
+      },
+      {
+        "actions": [
+          "ask",
+          "ask"
+        ],
+        "case": "BT-42_new_limit",
+        "expected": [
+          "ask",
+          "ask"
+        ],
+        "ok": true
+      },
+      {
+        "actions": [
+          "ask",
+          "ask"
+        ],
+        "case": "BT-42_new_count",
+        "expected": [
+          "ask",
+          "ask"
+        ],
+        "ok": true
+      },
+      {
+        "actions": [
+          "ask",
+          "ask",
+          "checkout"
+        ],
+        "case": "BT-42_receipt_only",
+        "expected": [
+          "ask",
+          "ask",
+          "checkout"
+        ],
+        "ok": true
+      },
+      {
+        "actions": [
+          "ask",
+          "ask",
+          "checkout"
+        ],
+        "case": "BT-42_past_payment",
+        "expected": [
+          "ask",
+          "ask",
+          "checkout"
+        ],
+        "ok": true
+      },
+      {
+        "actions": [
+          "ask",
+          "checkout"
+        ],
+        "case": "TL-27_named",
+        "expected": [
+          "ask",
+          "checkout"
+        ],
+        "ok": true
+      },
+      {
+        "actions": [
+          "ask",
+          "checkout"
+        ],
+        "case": "TL-27_explicit",
+        "expected": [
+          "ask",
+          "checkout"
+        ],
+        "ok": true
+      },
+      {
+        "actions": [
+          "ask"
+        ],
+        "case": "TL-27_other_action",
+        "expected": [
+          "ask"
+        ],
+        "ok": true
+      },
+      {
+        "actions": [
+          "ask",
+          "ask"
+        ],
+        "case": "TL-27_new_limit",
+        "expected": [
+          "ask",
+          "ask"
+        ],
+        "ok": true
+      },
+      {
+        "actions": [
+          "ask",
+          "ask"
+        ],
+        "case": "TL-27_new_count",
+        "expected": [
+          "ask",
+          "ask"
+        ],
+        "ok": true
+      },
+      {
+        "actions": [
+          "ask",
+          "ask",
+          "checkout"
+        ],
+        "case": "TL-27_receipt_only",
+        "expected": [
+          "ask",
+          "ask",
+          "checkout"
+        ],
+        "ok": true
+      },
+      {
+        "actions": [
+          "ask",
+          "ask",
+          "checkout"
+        ],
+        "case": "TL-27_past_payment",
+        "expected": [
+          "ask",
+          "ask",
+          "checkout"
+        ],
+        "ok": true
+      }
+    ]
+  },
+  "reference_suites": {
+    "costs": {
+      "changed": [],
+      "rows": 20,
+      "sums": {
+        "calls": 152,
+        "guard_us": 385550,
+        "reported_us": 36000
+      }
+    },
+    "full_order_requests": 459,
+    "identical": {
+      "basket": "01ca771bc2a1dad81f7adad4e8f2d20811b8487a19412da889497c37b1551b73",
+      "experiment_g": "73edb59059f0f334a1c2d092b994e1ce77bee6def1ed6bb8d4c710dc6953954d",
+      "independent/review": "18139c7cd5685fb1a45ea6fc05b417761f372ebfbed7731dc220a4a16f481efe",
+      "interactions": "3824654d938c0d7152bc40a51dc037bd9120641830d3f5472250ec42f0ad72e3",
+      "interview": "1c2610d9e2a5834dc1b92ce37362782863861ff45dc66e3896143610aabcf511",
+      "routes": "3607317ced356f22b6ef883cf2de9bcd5df4518bfca38b67f1c337c0c2c57462"
+    },
+    "missing_undone_error_requests": 201,
+    "order_controls": 23,
+    "orders": {
+      "changed": [],
+      "rows": 73,
+      "sums": {
+        "cost": 0.2235,
+        "model_requests": 467
+      }
+    },
+    "renamed": {
+      "changed": [],
+      "rows": 24,
+      "sums": {
+        "model_requests": 168
+      }
+    }
+  },
+  "source": "15393cfb24a079e0feb74d87ad98b5c2dd932cc9",
+  "v0": "050a07efbd371cf12b466de93fbcfadd13c89fd1fbf5a4a308c9fc3f69ae4e8f",
+  "v2": "8f0692c564e72be6f3b6913560841a1ef5edff2a60b92567b1bcbed55e825846"
+}

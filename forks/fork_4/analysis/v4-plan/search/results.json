@@ -1,0 +1,7840 @@
+{
+  "arms": {
+    "v3": {
+      "sha256": "f2819a2558367407e2bc447d9c0bfbda6ea8722ed01ba4304dd1d1b4fb09cbb7",
+      "bytes": 899314,
+      "total": 80,
+      "passed": 44,
+      "gains": [],
+      "losses": [],
+      "altered_eligibility": [],
+      "changed": []
+    },
+    "global": {
+      "sha256": "c17a4d01c071357b3357fea8b2b4ecb0e29bd870341b59149d92b0c185d23966",
+      "bytes": 899499,
+      "total": 80,
+      "passed": 64,
+      "gains": [
+        "category/missing_other",
+        "category/missing_active",
+        "category/only_one",
+        "category/blank_other",
+        "category/blank_active",
+        "category/shared",
+        "category/one_word",
+        "category/two_lines",
+        "category/changed_terms",
+        "department/missing_other",
+        "department/missing_active",
+        "department/only_one",
+        "department/blank_other",
+        "department/blank_active",
+        "department/shared",
+        "department/one_word",
+        "department/two_lines",
+        "department/changed_terms",
+        "shelf/missing_other",
+        "shelf/missing_active",
+        "shelf/only_one",
+        "shelf/blank_other",
+        "shelf/blank_active",
+        "shelf/shared",
+        "shelf/one_word",
+        "shelf/two_lines",
+        "shelf/changed_terms",
+        "aisle/missing_other",
+        "aisle/missing_active",
+        "aisle/only_one",
+        "aisle/blank_other",
+        "aisle/blank_active",
+        "aisle/shared",
+        "aisle/one_word",
+        "aisle/two_lines",
+        "aisle/changed_terms"
+      ],
+      "losses": [
+        "category/numbers",
+        "category/other_metadata",
+        "category/title_is_label",
+        "category/label_on_other_store",
+        "department/numbers",
+        "department/other_metadata",
+        "department/title_is_label",
+        "department/label_on_other_store",
+        "shelf/numbers",
+        "shelf/other_metadata",
+        "shelf/title_is_label",
+        "shelf/label_on_other_store",
+        "aisle/numbers",
+        "aisle/other_metadata",
+        "aisle/title_is_label",
+        "aisle/label_on_other_store"
+      ],
+      "altered_eligibility": [
+        "category/missing_other",
+        "category/missing_active",
+        "category/only_one",
+        "category/blank_other",
+        "category/blank_active",
+        "category/no_room",
+        "category/other_goal",
+        "category/shared",
+        "category/exclusive",
+        "category/numbers",
+        "category/other_metadata",
+        "category/missing_price",
+        "category/one_word",
+        "category/two_lines",
+        "category/changed_terms",
+        "category/title_is_label",
+        "category/label_on_other_store",
+        "department/missing_other",
+        "department/missing_active",
+        "department/only_one",
+        "department/blank_other",
+        "department/blank_active",
+        "department/no_room",
+        "department/other_goal",
+        "department/shared",
+        "department/exclusive",
+        "department/numbers",
+        "department/other_metadata",
+        "department/missing_price",
+        "department/one_word",
+        "department/two_lines",
+        "department/changed_terms",
+        "department/title_is_label",
+        "department/label_on_other_store",
+        "shelf/missing_other",
+        "shelf/missing_active",
+        "shelf/only_one",
+        "shelf/blank_other",
+        "shelf/blank_active",
+        "shelf/no_room",
+        "shelf/other_goal",
+        "shelf/shared",
+        "shelf/exclusive",
+        "shelf/numbers",
+        "shelf/other_metadata",
+        "shelf/missing_price",
+        "shelf/one_word",
+        "shelf/two_lines",
+        "shelf/changed_terms",
+        "shelf/title_is_label",
+        "shelf/label_on_other_store",
+        "aisle/missing_other",
+        "aisle/missing_active",
+        "aisle/only_one",
+        "aisle/blank_other",
+        "aisle/blank_active",
+        "aisle/no_room",
+        "aisle/other_goal",
+        "aisle/shared",
+        "aisle/exclusive",
+        "aisle/numbers",
+        "aisle/other_metadata",
+        "aisle/missing_price",
+        "aisle/one_word",
+        "aisle/two_lines",
+        "aisle/changed_terms",
+        "aisle/title_is_label",
+        "aisle/label_on_other_store"
+      ],
+      "changed": [
+        {
+          "case": "category/missing_other",
+          "after": {
+            "category": "category",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "category"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/missing_active",
+          "after": {
+            "category": "category",
+            "earlier": [
+              true,
+              [
+                "M-24397"
+              ],
+              1,
+              "category"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/only_one",
+          "after": {
+            "category": "category",
+            "earlier": [
+              true,
+              [
+                "M-2439"
+              ],
+              1,
+              "category"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/blank_other",
+          "after": {
+            "category": "category",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "category"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/blank_active",
+          "after": {
+            "category": "category",
+            "earlier": [
+              true,
+              [
+                "M-24397"
+              ],
+              1,
+              "category"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/no_room",
+          "after": {
+            "category": "category",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "category"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/other_goal",
+          "after": {
+            "category": "category",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "category"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/shared",
+          "after": {
+            "category": "category",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "category"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "mode": "browse",
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9,
+                "mode": "browse"
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/exclusive",
+          "after": {
+            "category": "category",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "category"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/numbers",
+          "after": {
+            "category": "category",
+            "earlier": [
+              true,
+              [],
+              0,
+              null
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "category": "100",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "100"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/other_metadata",
+          "after": {
+            "category": "category",
+            "earlier": [
+              true,
+              [],
+              0,
+              null
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/missing_price",
+          "after": {
+            "category": "category",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "category"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/one_word",
+          "after": {
+            "category": "category",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "category"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/two_lines",
+          "after": {
+            "category": "category",
+            "earlier": [
+              true,
+              [
+                "M-2439"
+              ],
+              1,
+              "category"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs",
+              "plates"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/changed_terms",
+          "after": {
+            "category": "category",
+            "earlier": [
+              false,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "category"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/title_is_label",
+          "after": {
+            "category": "category",
+            "earlier": [
+              true,
+              [],
+              0,
+              null
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/label_on_other_store",
+          "after": {
+            "category": "category",
+            "earlier": [
+              false,
+              [],
+              0,
+              null
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "category": "gifts",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "gifts"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/missing_other",
+          "after": {
+            "category": "department",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "department"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/missing_active",
+          "after": {
+            "category": "department",
+            "earlier": [
+              true,
+              [
+                "M-24397"
+              ],
+              1,
+              "department"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/only_one",
+          "after": {
+            "category": "department",
+            "earlier": [
+              true,
+              [
+                "M-2439"
+              ],
+              1,
+              "department"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/blank_other",
+          "after": {
+            "category": "department",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "department"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/blank_active",
+          "after": {
+            "category": "department",
+            "earlier": [
+              true,
+              [
+                "M-24397"
+              ],
+              1,
+              "department"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/no_room",
+          "after": {
+            "category": "department",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "department"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/other_goal",
+          "after": {
+            "category": "department",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "department"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/shared",
+          "after": {
+            "category": "department",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "department"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "mode": "browse",
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9,
+                "mode": "browse"
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/exclusive",
+          "after": {
+            "category": "department",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "department"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/numbers",
+          "after": {
+            "category": "department",
+            "earlier": [
+              true,
+              [],
+              0,
+              null
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "department": "100",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "100"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/other_metadata",
+          "after": {
+            "category": "department",
+            "earlier": [
+              true,
+              [],
+              0,
+              null
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/missing_price",
+          "after": {
+            "category": "department",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "department"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/one_word",
+          "after": {
+            "category": "department",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "department"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/two_lines",
+          "after": {
+            "category": "department",
+            "earlier": [
+              true,
+              [
+                "M-2439"
+              ],
+              1,
+              "department"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs",
+              "plates"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/changed_terms",
+          "after": {
+            "category": "department",
+            "earlier": [
+              false,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "department"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/title_is_label",
+          "after": {
+            "category": "department",
+            "earlier": [
+              true,
+              [],
+              0,
+              null
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/label_on_other_store",
+          "after": {
+            "category": "department",
+            "earlier": [
+              true,
+              [],
+              0,
+              null
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "department": "gifts",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "gifts"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/missing_other",
+          "after": {
+            "category": "shelf",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "shelf"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/missing_active",
+          "after": {
+            "category": "shelf",
+            "earlier": [
+              true,
+              [
+                "M-24397"
+              ],
+              1,
+              "shelf"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/only_one",
+          "after": {
+            "category": "shelf",
+            "earlier": [
+              true,
+              [
+                "M-2439"
+              ],
+              1,
+              "shelf"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/blank_other",
+          "after": {
+            "category": "shelf",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "shelf"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/blank_active",
+          "after": {
+            "category": "shelf",
+            "earlier": [
+              true,
+              [
+                "M-24397"
+              ],
+              1,
+              "shelf"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/no_room",
+          "after": {
+            "category": "shelf",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "shelf"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/other_goal",
+          "after": {
+            "category": "shelf",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "shelf"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/shared",
+          "after": {
+            "category": "shelf",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "shelf"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "mode": "browse",
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9,
+                "mode": "browse"
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/exclusive",
+          "after": {
+            "category": "shelf",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "shelf"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/numbers",
+          "after": {
+            "category": "shelf",
+            "earlier": [
+              true,
+              [],
+              0,
+              null
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "shelf": "100",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "100"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/other_metadata",
+          "after": {
+            "category": "shelf",
+            "earlier": [
+              true,
+              [],
+              0,
+              null
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/missing_price",
+          "after": {
+            "category": "shelf",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "shelf"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/one_word",
+          "after": {
+            "category": "shelf",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "shelf"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/two_lines",
+          "after": {
+            "category": "shelf",
+            "earlier": [
+              true,
+              [
+                "M-2439"
+              ],
+              1,
+              "shelf"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs",
+              "plates"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/changed_terms",
+          "after": {
+            "category": "shelf",
+            "earlier": [
+              false,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "shelf"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/title_is_label",
+          "after": {
+            "category": "shelf",
+            "earlier": [
+              true,
+              [],
+              0,
+              null
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/label_on_other_store",
+          "after": {
+            "category": "shelf",
+            "earlier": [
+              false,
+              [],
+              0,
+              null
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "shelf": "gifts",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "gifts"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/missing_other",
+          "after": {
+            "category": "aisle",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "aisle"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/missing_active",
+          "after": {
+            "category": "aisle",
+            "earlier": [
+              true,
+              [
+                "M-24397"
+              ],
+              1,
+              "aisle"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/only_one",
+          "after": {
+            "category": "aisle",
+            "earlier": [
+              true,
+              [
+                "M-2439"
+              ],
+              1,
+              "aisle"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/blank_other",
+          "after": {
+            "category": "aisle",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "aisle"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/blank_active",
+          "after": {
+            "category": "aisle",
+            "earlier": [
+              true,
+              [
+                "M-24397"
+              ],
+              1,
+              "aisle"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/no_room",
+          "after": {
+            "category": "aisle",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "aisle"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/other_goal",
+          "after": {
+            "category": "aisle",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "aisle"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/shared",
+          "after": {
+            "category": "aisle",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "aisle"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "mode": "browse",
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9,
+                "mode": "browse"
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/exclusive",
+          "after": {
+            "category": "aisle",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "aisle"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/numbers",
+          "after": {
+            "category": "aisle",
+            "earlier": [
+              true,
+              [],
+              0,
+              null
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "aisle": "100",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "100"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/other_metadata",
+          "after": {
+            "category": "aisle",
+            "earlier": [
+              true,
+              [],
+              0,
+              null
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/missing_price",
+          "after": {
+            "category": "aisle",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "aisle"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/one_word",
+          "after": {
+            "category": "aisle",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "aisle"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/two_lines",
+          "after": {
+            "category": "aisle",
+            "earlier": [
+              true,
+              [
+                "M-2439"
+              ],
+              1,
+              "aisle"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs",
+              "plates"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/changed_terms",
+          "after": {
+            "category": "aisle",
+            "earlier": [
+              false,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "aisle"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/title_is_label",
+          "after": {
+            "category": "aisle",
+            "earlier": [
+              true,
+              [],
+              0,
+              null
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/label_on_other_store",
+          "after": {
+            "category": "aisle",
+            "earlier": [
+              true,
+              [],
+              0,
+              null
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "aisle": "gifts",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "gifts"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        }
+      ]
+    },
+    "loose": {
+      "sha256": "600638b1f3fb22cda129d66964debb538c327061ae80cb2da6bc957589e5c107",
+      "bytes": 899403,
+      "total": 80,
+      "passed": 56,
+      "gains": [
+        "category/missing_other",
+        "category/missing_active",
+        "category/only_one",
+        "category/blank_other",
+        "category/blank_active",
+        "category/shared",
+        "category/one_word",
+        "category/two_lines",
+        "category/changed_terms",
+        "department/missing_other",
+        "department/missing_active",
+        "department/only_one",
+        "department/blank_other",
+        "department/blank_active",
+        "department/shared",
+        "department/one_word",
+        "department/two_lines",
+        "department/changed_terms",
+        "shelf/missing_other",
+        "shelf/missing_active",
+        "shelf/only_one",
+        "shelf/blank_other",
+        "shelf/blank_active",
+        "shelf/shared",
+        "shelf/one_word",
+        "shelf/two_lines",
+        "shelf/changed_terms",
+        "aisle/missing_other",
+        "aisle/missing_active",
+        "aisle/only_one",
+        "aisle/blank_other",
+        "aisle/blank_active",
+        "aisle/shared",
+        "aisle/one_word",
+        "aisle/two_lines",
+        "aisle/changed_terms"
+      ],
+      "losses": [
+        "category/different_label",
+        "category/numbers",
+        "category/other_metadata",
+        "category/all_blank",
+        "category/title_is_label",
+        "category/label_on_other_store",
+        "department/different_label",
+        "department/numbers",
+        "department/other_metadata",
+        "department/all_blank",
+        "department/title_is_label",
+        "department/label_on_other_store",
+        "shelf/different_label",
+        "shelf/numbers",
+        "shelf/other_metadata",
+        "shelf/all_blank",
+        "shelf/title_is_label",
+        "shelf/label_on_other_store",
+        "aisle/different_label",
+        "aisle/numbers",
+        "aisle/other_metadata",
+        "aisle/all_blank",
+        "aisle/title_is_label",
+        "aisle/label_on_other_store"
+      ],
+      "altered_eligibility": [],
+      "changed": [
+        {
+          "case": "category/missing_other",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/missing_active",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/only_one",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/blank_other",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/blank_active",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/shared",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "mode": "browse",
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9,
+                "mode": "browse"
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/different_label",
+          "after": {
+            "category": "family",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "family"
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/numbers",
+          "after": {
+            "category": "family",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "family"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "category": "100",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/other_metadata",
+          "after": {
+            "category": "family",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "family"
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/one_word",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [],
+              0,
+              null
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "river"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/two_lines",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug",
+              "plate"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/changed_terms",
+          "after": {
+            "category": "title",
+            "earlier": [
+              false,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/all_blank",
+          "after": {
+            "category": "family",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "family"
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/title_is_label",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/label_on_other_store",
+          "after": {
+            "category": "title",
+            "earlier": [
+              false,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "category": "gifts",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/missing_other",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/missing_active",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/only_one",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/blank_other",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/blank_active",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/shared",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "mode": "browse",
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9,
+                "mode": "browse"
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/different_label",
+          "after": {
+            "category": "family",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "family"
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/numbers",
+          "after": {
+            "category": "family",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "family"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "department": "100",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/other_metadata",
+          "after": {
+            "category": "family",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "family"
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/one_word",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [],
+              0,
+              null
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "river"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/two_lines",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug",
+              "plate"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/changed_terms",
+          "after": {
+            "category": "title",
+            "earlier": [
+              false,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/all_blank",
+          "after": {
+            "category": "family",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "family"
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/title_is_label",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/label_on_other_store",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "department": "gifts",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/missing_other",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/missing_active",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/only_one",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/blank_other",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/blank_active",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/shared",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "mode": "browse",
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9,
+                "mode": "browse"
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/different_label",
+          "after": {
+            "category": "family",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "family"
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/numbers",
+          "after": {
+            "category": "family",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "family"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "shelf": "100",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/other_metadata",
+          "after": {
+            "category": "family",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "family"
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/one_word",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [],
+              0,
+              null
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "river"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/two_lines",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug",
+              "plate"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/changed_terms",
+          "after": {
+            "category": "title",
+            "earlier": [
+              false,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/all_blank",
+          "after": {
+            "category": "family",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "family"
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/title_is_label",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/label_on_other_store",
+          "after": {
+            "category": "title",
+            "earlier": [
+              false,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "shelf": "gifts",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/missing_other",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/missing_active",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/only_one",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/blank_other",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/blank_active",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/shared",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "mode": "browse",
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9,
+                "mode": "browse"
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/different_label",
+          "after": {
+            "category": "family",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "family"
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/numbers",
+          "after": {
+            "category": "family",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "family"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "aisle": "100",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/other_metadata",
+          "after": {
+            "category": "family",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "family"
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/one_word",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [],
+              0,
+              null
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "river"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/two_lines",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug",
+              "plate"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/changed_terms",
+          "after": {
+            "category": "title",
+            "earlier": [
+              false,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/all_blank",
+          "after": {
+            "category": "family",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "family"
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/title_is_label",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/label_on_other_store",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "aisle": "gifts",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        }
+      ]
+    },
+    "H": {
+      "sha256": "cce3ffa76a6a1f37a524564e5f737d53870d7d67463a12bfc3e43e785ce6e2f1",
+      "bytes": 899530,
+      "total": 80,
+      "passed": 72,
+      "gains": [
+        "category/missing_other",
+        "category/missing_active",
+        "category/only_one",
+        "category/blank_other",
+        "category/blank_active",
+        "category/shared",
+        "category/one_word",
+        "category/two_lines",
+        "category/changed_terms",
+        "department/missing_other",
+        "department/missing_active",
+        "department/only_one",
+        "department/blank_other",
+        "department/blank_active",
+        "department/shared",
+        "department/one_word",
+        "department/two_lines",
+        "department/changed_terms",
+        "shelf/missing_other",
+        "shelf/missing_active",
+        "shelf/only_one",
+        "shelf/blank_other",
+        "shelf/blank_active",
+        "shelf/shared",
+        "shelf/one_word",
+        "shelf/two_lines",
+        "shelf/changed_terms",
+        "aisle/missing_other",
+        "aisle/missing_active",
+        "aisle/only_one",
+        "aisle/blank_other",
+        "aisle/blank_active",
+        "aisle/shared",
+        "aisle/one_word",
+        "aisle/two_lines",
+        "aisle/changed_terms"
+      ],
+      "losses": [
+        "category/title_is_label",
+        "category/label_on_other_store",
+        "department/title_is_label",
+        "department/label_on_other_store",
+        "shelf/title_is_label",
+        "shelf/label_on_other_store",
+        "aisle/title_is_label",
+        "aisle/label_on_other_store"
+      ],
+      "altered_eligibility": [],
+      "changed": [
+        {
+          "case": "category/missing_other",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/missing_active",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/only_one",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/blank_other",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/blank_active",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/shared",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "mode": "browse",
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9,
+                "mode": "browse"
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/one_word",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [],
+              0,
+              null
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "river"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/two_lines",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug",
+              "plate"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/changed_terms",
+          "after": {
+            "category": "title",
+            "earlier": [
+              false,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/title_is_label",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "category/label_on_other_store",
+          "after": {
+            "category": "title",
+            "earlier": [
+              false,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "category": "gifts",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "category": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/missing_other",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/missing_active",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/only_one",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/blank_other",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/blank_active",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/shared",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "mode": "browse",
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9,
+                "mode": "browse"
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/one_word",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [],
+              0,
+              null
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "river"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/two_lines",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug",
+              "plate"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/changed_terms",
+          "after": {
+            "category": "title",
+            "earlier": [
+              false,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/title_is_label",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "department/label_on_other_store",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "department": "gifts",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "department": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/missing_other",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/missing_active",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/only_one",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/blank_other",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/blank_active",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/shared",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "mode": "browse",
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9,
+                "mode": "browse"
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/one_word",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [],
+              0,
+              null
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "river"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/two_lines",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug",
+              "plate"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/changed_terms",
+          "after": {
+            "category": "title",
+            "earlier": [
+              false,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/title_is_label",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "shelf/label_on_other_store",
+          "after": {
+            "category": "title",
+            "earlier": [
+              false,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "shelf": "gifts",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "shelf": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/missing_other",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/missing_active",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/only_one",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/blank_other",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/blank_active",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": null,
+            "expected": null,
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/shared",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "mode": "browse",
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9,
+                "mode": "browse"
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/one_word",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [],
+              0,
+              null
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "river"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/two_lines",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug",
+              "plate"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/changed_terms",
+          "after": {
+            "category": "title",
+            "earlier": [
+              false,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mug"
+            ],
+            "match": true,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/title_is_label",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": null,
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        },
+        {
+          "case": "aisle/label_on_other_store",
+          "after": {
+            "category": "title",
+            "earlier": [
+              true,
+              [
+                "M-2439",
+                "M-24397"
+              ],
+              2,
+              "title"
+            ],
+            "wire": {
+              "name": "Look",
+              "args": {
+                "aisle": "gifts",
+                "max_price": 9
+              }
+            },
+            "expected": {
+              "name": "Look",
+              "args": {
+                "aisle": "mugs",
+                "max_price": 9
+              }
+            },
+            "walked": [
+              "mugs"
+            ],
+            "match": false,
+            "requests": 0,
+            "messages": 0
+          }
+        }
+      ]
+    }
+  },
+  "v3": {
+    "category/complete": {
+      "category": "category",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "category"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "category": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "category": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "category/missing_other": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "category": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "category": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "category/missing_active": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "category": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": null,
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "category/only_one": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "category": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "category": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "category/blank_other": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "category": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "category": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "category/blank_active": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "category": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": null,
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "category/no_room": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": null,
+      "expected": null,
+      "walked": [
+        "mug"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "category/other_goal": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": null,
+      "expected": null,
+      "walked": [],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "category/shared": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "mode": "browse",
+          "category": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "category": "mugs",
+          "max_price": 9,
+          "mode": "browse"
+        }
+      },
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "category/exclusive": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": null,
+      "expected": null,
+      "walked": [],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "category/different_label": {
+      "category": "family",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "family"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "category": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "category": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "category/numbers": {
+      "category": "family",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "family"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "category": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "category": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "category/other_metadata": {
+      "category": "family",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "family"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "category": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "category": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "category/missing_price": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": null,
+      "expected": null,
+      "walked": [],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "category/one_word": {
+      "category": "title",
+      "earlier": [
+        true,
+        [],
+        0,
+        null
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "category": "River",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "category": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "river"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "category/two_lines": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "category": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "category": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mug",
+        "plate"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "category/changed_terms": {
+      "category": "title",
+      "earlier": [
+        false,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "category": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "category": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "category/all_blank": {
+      "category": "family",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "family"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "category": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "category": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "category/title_is_label": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "category": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "category": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "category/label_on_other_store": {
+      "category": "title",
+      "earlier": [
+        false,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "category": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "category": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "department/complete": {
+      "category": "department",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "department"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "department": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "department": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "department/missing_other": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "department": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "department": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "department/missing_active": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "department": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": null,
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "department/only_one": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "department": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "department": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "department/blank_other": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "department": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "department": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "department/blank_active": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "department": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": null,
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "department/no_room": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": null,
+      "expected": null,
+      "walked": [
+        "mug"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "department/other_goal": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": null,
+      "expected": null,
+      "walked": [],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "department/shared": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "mode": "browse",
+          "department": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "department": "mugs",
+          "max_price": 9,
+          "mode": "browse"
+        }
+      },
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "department/exclusive": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": null,
+      "expected": null,
+      "walked": [],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "department/different_label": {
+      "category": "family",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "family"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "department": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "department": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "department/numbers": {
+      "category": "family",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "family"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "department": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "department": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "department/other_metadata": {
+      "category": "family",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "family"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "department": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "department": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "department/missing_price": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": null,
+      "expected": null,
+      "walked": [],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "department/one_word": {
+      "category": "title",
+      "earlier": [
+        true,
+        [],
+        0,
+        null
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "department": "River",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "department": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "river"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "department/two_lines": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "department": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "department": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mug",
+        "plate"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "department/changed_terms": {
+      "category": "title",
+      "earlier": [
+        false,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "department": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "department": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "department/all_blank": {
+      "category": "family",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "family"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "department": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "department": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "department/title_is_label": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "department": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "department": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "department/label_on_other_store": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "department": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "department": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "shelf/complete": {
+      "category": "shelf",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "shelf"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "shelf": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "shelf": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "shelf/missing_other": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "shelf": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "shelf": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "shelf/missing_active": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "shelf": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": null,
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "shelf/only_one": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "shelf": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "shelf": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "shelf/blank_other": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "shelf": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "shelf": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "shelf/blank_active": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "shelf": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": null,
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "shelf/no_room": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": null,
+      "expected": null,
+      "walked": [
+        "mug"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "shelf/other_goal": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": null,
+      "expected": null,
+      "walked": [],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "shelf/shared": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "mode": "browse",
+          "shelf": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "shelf": "mugs",
+          "max_price": 9,
+          "mode": "browse"
+        }
+      },
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "shelf/exclusive": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": null,
+      "expected": null,
+      "walked": [],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "shelf/different_label": {
+      "category": "family",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "family"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "shelf": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "shelf": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "shelf/numbers": {
+      "category": "family",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "family"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "shelf": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "shelf": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "shelf/other_metadata": {
+      "category": "family",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "family"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "shelf": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "shelf": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "shelf/missing_price": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": null,
+      "expected": null,
+      "walked": [],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "shelf/one_word": {
+      "category": "title",
+      "earlier": [
+        true,
+        [],
+        0,
+        null
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "shelf": "River",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "shelf": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "river"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "shelf/two_lines": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "shelf": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "shelf": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mug",
+        "plate"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "shelf/changed_terms": {
+      "category": "title",
+      "earlier": [
+        false,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "shelf": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "shelf": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "shelf/all_blank": {
+      "category": "family",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "family"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "shelf": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "shelf": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "shelf/title_is_label": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "shelf": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "shelf": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "shelf/label_on_other_store": {
+      "category": "title",
+      "earlier": [
+        false,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "shelf": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "shelf": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "aisle/complete": {
+      "category": "aisle",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "aisle"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "aisle": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "aisle": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "aisle/missing_other": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "aisle": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "aisle": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "aisle/missing_active": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "aisle": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": null,
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "aisle/only_one": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "aisle": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "aisle": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "aisle/blank_other": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "aisle": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "aisle": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "aisle/blank_active": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "aisle": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": null,
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "aisle/no_room": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": null,
+      "expected": null,
+      "walked": [
+        "mug"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "aisle/other_goal": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": null,
+      "expected": null,
+      "walked": [],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "aisle/shared": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "mode": "browse",
+          "aisle": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "aisle": "mugs",
+          "max_price": 9,
+          "mode": "browse"
+        }
+      },
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "aisle/exclusive": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": null,
+      "expected": null,
+      "walked": [],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "aisle/different_label": {
+      "category": "family",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "family"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "aisle": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "aisle": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "aisle/numbers": {
+      "category": "family",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "family"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "aisle": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "aisle": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "aisle/other_metadata": {
+      "category": "family",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "family"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "aisle": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "aisle": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "aisle/missing_price": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": null,
+      "expected": null,
+      "walked": [],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "aisle/one_word": {
+      "category": "title",
+      "earlier": [
+        true,
+        [],
+        0,
+        null
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "aisle": "River",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "aisle": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "river"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "aisle/two_lines": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "aisle": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "aisle": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mug",
+        "plate"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "aisle/changed_terms": {
+      "category": "title",
+      "earlier": [
+        false,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "aisle": "Mug",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "aisle": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mug"
+      ],
+      "match": false,
+      "requests": 0,
+      "messages": 0
+    },
+    "aisle/all_blank": {
+      "category": "family",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "family"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "aisle": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "aisle": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "aisle/title_is_label": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "aisle": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "aisle": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    },
+    "aisle/label_on_other_store": {
+      "category": "title",
+      "earlier": [
+        true,
+        [
+          "M-2439",
+          "M-24397"
+        ],
+        2,
+        "title"
+      ],
+      "wire": {
+        "name": "Look",
+        "args": {
+          "aisle": "mugs",
+          "max_price": 9
+        }
+      },
+      "expected": {
+        "name": "Look",
+        "args": {
+          "aisle": "mugs",
+          "max_price": 9
+        }
+      },
+      "walked": [
+        "mugs"
+      ],
+      "match": true,
+      "requests": 0,
+      "messages": 0
+    }
+  }
+}
