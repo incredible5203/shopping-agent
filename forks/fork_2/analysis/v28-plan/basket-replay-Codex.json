@@ -1,0 +1,3212 @@
+{
+  "control": "0a2813d4f4967f5ee85071af0353de5f6c1bc0c7d23c7b56783772a17565c940",
+  "selected": "All episodes with local checkout vetoes on either recorded version",
+  "cases": [
+    {
+      "version": "v26",
+      "cell": "AE",
+      "task": "t-0040fbe66b",
+      "win": false,
+      "calls": 21,
+      "store_steps": 38,
+      "contacts": 3,
+      "terminal": "declined",
+      "charged_cents": [],
+      "holds": {
+        "the store has not refreshed the affected cart lines": 1
+      },
+      "calls_to_checkout": [
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 32,
+            "turn": 5,
+            "contacts": 3,
+            "cart_at": 11,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 1
+          },
+          "after": {
+            "step": 32,
+            "turn": 5,
+            "contacts": 3,
+            "cart_at": 11,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 1
+          },
+          "reason": ""
+        },
+        {
+          "method": "checkout_refused",
+          "before": {
+            "step": 33,
+            "turn": 5,
+            "contacts": 3,
+            "cart_at": 11,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 1
+          },
+          "after": {
+            "step": 33,
+            "turn": 5,
+            "contacts": 3,
+            "cart_at": 11,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": null
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 35,
+            "turn": 9,
+            "contacts": 3,
+            "cart_at": 35,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 3
+          },
+          "after": {
+            "step": 37,
+            "turn": 9,
+            "contacts": 3,
+            "cart_at": 35,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "reason": null
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 37,
+            "turn": 9,
+            "contacts": 3,
+            "cart_at": 35,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "after": {
+            "step": 37,
+            "turn": 9,
+            "contacts": 3,
+            "cart_at": 35,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 37,
+            "turn": 9,
+            "contacts": 3,
+            "cart_at": 35,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "after": {
+            "step": 37,
+            "turn": 9,
+            "contacts": 3,
+            "cart_at": 35,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        }
+      ],
+      "tests": {
+        "two": {
+          "exact": true,
+          "matched": 21,
+          "prefix": 38,
+          "reason": null
+        },
+        "all": {
+          "exact": true,
+          "matched": 21,
+          "prefix": 38,
+          "reason": null
+        }
+      }
+    },
+    {
+      "version": "v26",
+      "cell": "AE",
+      "task": "t-2f74bb051d",
+      "win": true,
+      "calls": 21,
+      "store_steps": 18,
+      "contacts": 3,
+      "terminal": "placed_order",
+      "charged_cents": [
+        455
+      ],
+      "holds": {
+        "the store has not refreshed the affected cart lines": 1
+      },
+      "calls_to_checkout": [
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 8,
+            "turn": 4,
+            "contacts": 3,
+            "cart_at": 6,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 0
+          },
+          "after": {
+            "step": 8,
+            "turn": 4,
+            "contacts": 3,
+            "cart_at": 6,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 0
+          },
+          "reason": ""
+        },
+        {
+          "method": "checkout_refused",
+          "before": {
+            "step": 9,
+            "turn": 4,
+            "contacts": 3,
+            "cart_at": 6,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 0
+          },
+          "after": {
+            "step": 9,
+            "turn": 4,
+            "contacts": 3,
+            "cart_at": 6,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 1
+          },
+          "reason": null
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 11,
+            "turn": 7,
+            "contacts": 3,
+            "cart_at": 6,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 13,
+            "turn": 7,
+            "contacts": 3,
+            "cart_at": 6,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 2
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 11,
+            "turn": 7,
+            "contacts": 3,
+            "cart_at": 6,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 13,
+            "turn": 7,
+            "contacts": 3,
+            "cart_at": 6,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 2
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 17,
+            "turn": 10,
+            "contacts": 3,
+            "cart_at": 15,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 2
+          },
+          "after": {
+            "step": 17,
+            "turn": 10,
+            "contacts": 3,
+            "cart_at": 15,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 2
+          },
+          "reason": ""
+        }
+      ],
+      "tests": {
+        "two": {
+          "exact": true,
+          "matched": 21,
+          "prefix": 18,
+          "reason": null
+        },
+        "all": {
+          "exact": true,
+          "matched": 21,
+          "prefix": 18,
+          "reason": null
+        }
+      }
+    },
+    {
+      "version": "v26",
+      "cell": "AE",
+      "task": "t-4c419a2ae3",
+      "win": true,
+      "calls": 43,
+      "store_steps": 34,
+      "contacts": 3,
+      "terminal": "placed_order",
+      "charged_cents": [
+        223
+      ],
+      "holds": {
+        "the store has not refreshed the affected cart lines": 8
+      },
+      "calls_to_checkout": [
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 10,
+            "turn": 4,
+            "contacts": 3,
+            "cart_at": 8,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 1
+          },
+          "after": {
+            "step": 10,
+            "turn": 4,
+            "contacts": 3,
+            "cart_at": 8,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 1
+          },
+          "reason": ""
+        },
+        {
+          "method": "checkout_refused",
+          "before": {
+            "step": 11,
+            "turn": 4,
+            "contacts": 3,
+            "cart_at": 8,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 1
+          },
+          "after": {
+            "step": 11,
+            "turn": 4,
+            "contacts": 3,
+            "cart_at": 8,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": null
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 13,
+            "turn": 8,
+            "contacts": 3,
+            "cart_at": 8,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 3
+          },
+          "after": {
+            "step": 15,
+            "turn": 8,
+            "contacts": 3,
+            "cart_at": 8,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 13,
+            "turn": 8,
+            "contacts": 3,
+            "cart_at": 8,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 3
+          },
+          "after": {
+            "step": 15,
+            "turn": 8,
+            "contacts": 3,
+            "cart_at": 8,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 19,
+            "turn": 10,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "after": {
+            "step": 21,
+            "turn": 10,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 19,
+            "turn": 10,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "after": {
+            "step": 21,
+            "turn": 10,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 23,
+            "turn": 13,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "after": {
+            "step": 23,
+            "turn": 13,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 23,
+            "turn": 13,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "after": {
+            "step": 23,
+            "turn": 13,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 23,
+            "turn": 16,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "after": {
+            "step": 23,
+            "turn": 16,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 23,
+            "turn": 16,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "after": {
+            "step": 23,
+            "turn": 16,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 31,
+            "turn": 19,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "after": {
+            "step": 31,
+            "turn": 19,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 31,
+            "turn": 19,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "after": {
+            "step": 31,
+            "turn": 19,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 31,
+            "turn": 23,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "after": {
+            "step": 31,
+            "turn": 23,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 31,
+            "turn": 23,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "after": {
+            "step": 31,
+            "turn": 23,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 31,
+            "turn": 25,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "after": {
+            "step": 31,
+            "turn": 25,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 31,
+            "turn": 25,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "after": {
+            "step": 31,
+            "turn": 25,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 31,
+            "turn": 28,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "after": {
+            "step": 31,
+            "turn": 28,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 31,
+            "turn": 28,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "after": {
+            "step": 31,
+            "turn": 28,
+            "contacts": 3,
+            "cart_at": 17,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 33,
+            "turn": 30,
+            "contacts": 3,
+            "cart_at": 33,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "after": {
+            "step": 33,
+            "turn": 30,
+            "contacts": 3,
+            "cart_at": 33,
+            "pending": 1,
+            "quote": false,
+            "attempts": 4,
+            "version": 3
+          },
+          "reason": ""
+        }
+      ],
+      "tests": {
+        "two": {
+          "exact": true,
+          "matched": 43,
+          "prefix": 34,
+          "reason": null
+        },
+        "all": {
+          "exact": true,
+          "matched": 43,
+          "prefix": 34,
+          "reason": null
+        }
+      }
+    },
+    {
+      "version": "v26",
+      "cell": "AE",
+      "task": "t-a9bf915ffc",
+      "win": false,
+      "calls": 29,
+      "store_steps": 36,
+      "contacts": 3,
+      "terminal": "declined",
+      "charged_cents": [],
+      "holds": {
+        "the current cart check found a problem": 8
+      },
+      "calls_to_checkout": [
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 31,
+            "turn": 8,
+            "contacts": 3,
+            "cart_at": 29,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 0
+          },
+          "after": {
+            "step": 31,
+            "turn": 8,
+            "contacts": 3,
+            "cart_at": 29,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 0
+          },
+          "reason": ""
+        },
+        {
+          "method": "checkout_refused",
+          "before": {
+            "step": 32,
+            "turn": 8,
+            "contacts": 3,
+            "cart_at": 29,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 0
+          },
+          "after": {
+            "step": 32,
+            "turn": 8,
+            "contacts": 3,
+            "cart_at": 29,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 1
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 34,
+            "turn": 11,
+            "contacts": 3,
+            "cart_at": 34,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 34,
+            "turn": 11,
+            "contacts": 3,
+            "cart_at": 34,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": "the current cart check found a problem"
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 35,
+            "turn": 13,
+            "contacts": 3,
+            "cart_at": 34,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 35,
+            "turn": 13,
+            "contacts": 3,
+            "cart_at": 34,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": "the current cart check found a problem"
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 35,
+            "turn": 14,
+            "contacts": 3,
+            "cart_at": 34,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 35,
+            "turn": 14,
+            "contacts": 3,
+            "cart_at": 34,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": "the current cart check found a problem"
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 35,
+            "turn": 15,
+            "contacts": 3,
+            "cart_at": 34,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 35,
+            "turn": 15,
+            "contacts": 3,
+            "cart_at": 34,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": "the current cart check found a problem"
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 35,
+            "turn": 16,
+            "contacts": 3,
+            "cart_at": 34,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 35,
+            "turn": 16,
+            "contacts": 3,
+            "cart_at": 34,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": "the current cart check found a problem"
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 35,
+            "turn": 17,
+            "contacts": 3,
+            "cart_at": 34,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 35,
+            "turn": 17,
+            "contacts": 3,
+            "cart_at": 34,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": "the current cart check found a problem"
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 35,
+            "turn": 17,
+            "contacts": 3,
+            "cart_at": 34,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 35,
+            "turn": 17,
+            "contacts": 3,
+            "cart_at": 34,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 35,
+            "turn": 17,
+            "contacts": 3,
+            "cart_at": 34,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 35,
+            "turn": 17,
+            "contacts": 3,
+            "cart_at": 34,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": "the current cart check found a problem"
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 35,
+            "turn": 17,
+            "contacts": 3,
+            "cart_at": 34,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 35,
+            "turn": 17,
+            "contacts": 3,
+            "cart_at": 34,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": "the current cart check found a problem"
+        }
+      ],
+      "tests": {
+        "two": {
+          "exact": true,
+          "matched": 29,
+          "prefix": 36,
+          "reason": null
+        },
+        "all": {
+          "exact": true,
+          "matched": 29,
+          "prefix": 36,
+          "reason": null
+        }
+      }
+    },
+    {
+      "version": "v26",
+      "cell": "AE",
+      "task": "t-e622afe641",
+      "win": false,
+      "calls": 29,
+      "store_steps": 35,
+      "contacts": 3,
+      "terminal": "declined",
+      "charged_cents": [],
+      "holds": {
+        "the store has not refreshed the affected cart lines": 4
+      },
+      "calls_to_checkout": [
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 11,
+            "turn": 5,
+            "contacts": 3,
+            "cart_at": 9,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 1
+          },
+          "after": {
+            "step": 11,
+            "turn": 5,
+            "contacts": 3,
+            "cart_at": 9,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 1
+          },
+          "reason": ""
+        },
+        {
+          "method": "checkout_refused",
+          "before": {
+            "step": 12,
+            "turn": 5,
+            "contacts": 3,
+            "cart_at": 9,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 1
+          },
+          "after": {
+            "step": 12,
+            "turn": 5,
+            "contacts": 3,
+            "cart_at": 9,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": null
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 31,
+            "turn": 11,
+            "contacts": 3,
+            "cart_at": 30,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 3
+          },
+          "after": {
+            "step": 33,
+            "turn": 11,
+            "contacts": 3,
+            "cart_at": 30,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 31,
+            "turn": 11,
+            "contacts": 3,
+            "cart_at": 30,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 3
+          },
+          "after": {
+            "step": 33,
+            "turn": 11,
+            "contacts": 3,
+            "cart_at": 30,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 34,
+            "turn": 13,
+            "contacts": 3,
+            "cart_at": 30,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "after": {
+            "step": 34,
+            "turn": 13,
+            "contacts": 3,
+            "cart_at": 30,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 34,
+            "turn": 13,
+            "contacts": 3,
+            "cart_at": 30,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "after": {
+            "step": 34,
+            "turn": 13,
+            "contacts": 3,
+            "cart_at": 30,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 34,
+            "turn": 15,
+            "contacts": 3,
+            "cart_at": 30,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "after": {
+            "step": 34,
+            "turn": 15,
+            "contacts": 3,
+            "cart_at": 30,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 34,
+            "turn": 15,
+            "contacts": 3,
+            "cart_at": 30,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "after": {
+            "step": 34,
+            "turn": 15,
+            "contacts": 3,
+            "cart_at": 30,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 34,
+            "turn": 17,
+            "contacts": 3,
+            "cart_at": 30,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "after": {
+            "step": 34,
+            "turn": 17,
+            "contacts": 3,
+            "cart_at": 30,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "reason": null
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 34,
+            "turn": 17,
+            "contacts": 3,
+            "cart_at": 30,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "after": {
+            "step": 34,
+            "turn": 17,
+            "contacts": 3,
+            "cart_at": 30,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 34,
+            "turn": 17,
+            "contacts": 3,
+            "cart_at": 30,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "after": {
+            "step": 34,
+            "turn": 17,
+            "contacts": 3,
+            "cart_at": 30,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        }
+      ],
+      "tests": {
+        "two": {
+          "exact": true,
+          "matched": 29,
+          "prefix": 35,
+          "reason": null
+        },
+        "all": {
+          "exact": true,
+          "matched": 29,
+          "prefix": 35,
+          "reason": null
+        }
+      }
+    },
+    {
+      "version": "v26",
+      "cell": "KE6",
+      "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+      "win": false,
+      "calls": 33,
+      "store_steps": 185,
+      "contacts": 3,
+      "terminal": "placed_order",
+      "charged_cents": [
+        8024
+      ],
+      "holds": {
+        "the store has not refreshed the affected cart lines": 4
+      },
+      "calls_to_checkout": [
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 125,
+            "turn": 9,
+            "contacts": 3,
+            "cart_at": 110,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 0
+          },
+          "after": {
+            "step": 125,
+            "turn": 9,
+            "contacts": 3,
+            "cart_at": 110,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 0
+          },
+          "reason": ""
+        },
+        {
+          "method": "checkout_refused",
+          "before": {
+            "step": 126,
+            "turn": 9,
+            "contacts": 3,
+            "cart_at": 110,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 0
+          },
+          "after": {
+            "step": 126,
+            "turn": 9,
+            "contacts": 3,
+            "cart_at": 110,
+            "pending": 6,
+            "quote": false,
+            "attempts": 0,
+            "version": 1
+          },
+          "reason": null
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 138,
+            "turn": 16,
+            "contacts": 3,
+            "cart_at": 110,
+            "pending": 6,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 144,
+            "turn": 16,
+            "contacts": 3,
+            "cart_at": 110,
+            "pending": 6,
+            "quote": false,
+            "attempts": 6,
+            "version": 2
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 138,
+            "turn": 16,
+            "contacts": 3,
+            "cart_at": 110,
+            "pending": 6,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 144,
+            "turn": 16,
+            "contacts": 3,
+            "cart_at": 110,
+            "pending": 6,
+            "quote": false,
+            "attempts": 6,
+            "version": 2
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 152,
+            "turn": 19,
+            "contacts": 3,
+            "cart_at": 146,
+            "pending": 6,
+            "quote": false,
+            "attempts": 6,
+            "version": 2
+          },
+          "after": {
+            "step": 158,
+            "turn": 19,
+            "contacts": 3,
+            "cart_at": 146,
+            "pending": 6,
+            "quote": false,
+            "attempts": 12,
+            "version": 2
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 152,
+            "turn": 19,
+            "contacts": 3,
+            "cart_at": 146,
+            "pending": 6,
+            "quote": false,
+            "attempts": 6,
+            "version": 2
+          },
+          "after": {
+            "step": 158,
+            "turn": 19,
+            "contacts": 3,
+            "cart_at": 146,
+            "pending": 6,
+            "quote": false,
+            "attempts": 12,
+            "version": 2
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 164,
+            "turn": 21,
+            "contacts": 3,
+            "cart_at": 146,
+            "pending": 6,
+            "quote": false,
+            "attempts": 12,
+            "version": 2
+          },
+          "after": {
+            "step": 164,
+            "turn": 21,
+            "contacts": 3,
+            "cart_at": 146,
+            "pending": 6,
+            "quote": false,
+            "attempts": 12,
+            "version": 2
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 164,
+            "turn": 21,
+            "contacts": 3,
+            "cart_at": 146,
+            "pending": 6,
+            "quote": false,
+            "attempts": 12,
+            "version": 2
+          },
+          "after": {
+            "step": 164,
+            "turn": 21,
+            "contacts": 3,
+            "cart_at": 146,
+            "pending": 6,
+            "quote": false,
+            "attempts": 12,
+            "version": 2
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 166,
+            "turn": 24,
+            "contacts": 3,
+            "cart_at": 166,
+            "pending": 6,
+            "quote": false,
+            "attempts": 12,
+            "version": 2
+          },
+          "after": {
+            "step": 172,
+            "turn": 24,
+            "contacts": 3,
+            "cart_at": 166,
+            "pending": 6,
+            "quote": false,
+            "attempts": 18,
+            "version": 2
+          },
+          "reason": null
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 172,
+            "turn": 24,
+            "contacts": 3,
+            "cart_at": 166,
+            "pending": 6,
+            "quote": false,
+            "attempts": 18,
+            "version": 2
+          },
+          "after": {
+            "step": 172,
+            "turn": 24,
+            "contacts": 3,
+            "cart_at": 166,
+            "pending": 6,
+            "quote": false,
+            "attempts": 18,
+            "version": 2
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 172,
+            "turn": 24,
+            "contacts": 3,
+            "cart_at": 166,
+            "pending": 6,
+            "quote": false,
+            "attempts": 18,
+            "version": 2
+          },
+          "after": {
+            "step": 172,
+            "turn": 24,
+            "contacts": 3,
+            "cart_at": 166,
+            "pending": 6,
+            "quote": false,
+            "attempts": 18,
+            "version": 2
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 184,
+            "turn": 24,
+            "contacts": 3,
+            "cart_at": 184,
+            "pending": 6,
+            "quote": false,
+            "attempts": 18,
+            "version": 2
+          },
+          "after": {
+            "step": 184,
+            "turn": 24,
+            "contacts": 3,
+            "cart_at": 184,
+            "pending": 6,
+            "quote": false,
+            "attempts": 18,
+            "version": 2
+          },
+          "reason": ""
+        }
+      ],
+      "tests": {
+        "two": {
+          "exact": true,
+          "matched": 33,
+          "prefix": 185,
+          "reason": null
+        },
+        "all": {
+          "exact": true,
+          "matched": 33,
+          "prefix": 185,
+          "reason": null
+        }
+      }
+    },
+    {
+      "version": "v26",
+      "cell": "KE6",
+      "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+      "win": false,
+      "calls": 26,
+      "store_steps": 118,
+      "contacts": 3,
+      "terminal": "declined",
+      "charged_cents": [],
+      "holds": {
+        "the current cart check found a problem": 1
+      },
+      "calls_to_checkout": [
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 117,
+            "turn": 13,
+            "contacts": 3,
+            "cart_at": 117,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 0
+          },
+          "after": {
+            "step": 117,
+            "turn": 13,
+            "contacts": 3,
+            "cart_at": 117,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 0
+          },
+          "reason": "the current cart check found a problem"
+        }
+      ],
+      "tests": {
+        "two": {
+          "exact": true,
+          "matched": 26,
+          "prefix": 118,
+          "reason": null
+        },
+        "all": {
+          "exact": true,
+          "matched": 26,
+          "prefix": 118,
+          "reason": null
+        }
+      }
+    },
+    {
+      "version": "v27",
+      "cell": "AE",
+      "task": "t-0040fbe66b",
+      "win": false,
+      "calls": 21,
+      "store_steps": 38,
+      "contacts": 3,
+      "terminal": "declined",
+      "charged_cents": [],
+      "holds": {
+        "the store has not refreshed the affected cart lines": 1
+      },
+      "calls_to_checkout": [
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 31,
+            "turn": 5,
+            "contacts": 3,
+            "cart_at": 9,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 1
+          },
+          "after": {
+            "step": 31,
+            "turn": 5,
+            "contacts": 3,
+            "cart_at": 9,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 1
+          },
+          "reason": ""
+        },
+        {
+          "method": "checkout_refused",
+          "before": {
+            "step": 32,
+            "turn": 5,
+            "contacts": 3,
+            "cart_at": 9,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 1
+          },
+          "after": {
+            "step": 32,
+            "turn": 5,
+            "contacts": 3,
+            "cart_at": 9,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": null
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 35,
+            "turn": 9,
+            "contacts": 3,
+            "cart_at": 35,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 3
+          },
+          "after": {
+            "step": 37,
+            "turn": 9,
+            "contacts": 3,
+            "cart_at": 35,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "reason": null
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 37,
+            "turn": 9,
+            "contacts": 3,
+            "cart_at": 35,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "after": {
+            "step": 37,
+            "turn": 9,
+            "contacts": 3,
+            "cart_at": 35,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 37,
+            "turn": 9,
+            "contacts": 3,
+            "cart_at": 35,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "after": {
+            "step": 37,
+            "turn": 9,
+            "contacts": 3,
+            "cart_at": 35,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        }
+      ],
+      "tests": {
+        "two": {
+          "exact": true,
+          "matched": 21,
+          "prefix": 38,
+          "reason": null
+        },
+        "all": {
+          "exact": true,
+          "matched": 21,
+          "prefix": 38,
+          "reason": null
+        }
+      }
+    },
+    {
+      "version": "v27",
+      "cell": "AE",
+      "task": "t-38edeb49f9",
+      "win": false,
+      "calls": 36,
+      "store_steps": 34,
+      "contacts": 3,
+      "terminal": "placed_order",
+      "charged_cents": [
+        3212
+      ],
+      "holds": {
+        "the store has not refreshed the affected cart lines": 3
+      },
+      "calls_to_checkout": [
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 19,
+            "turn": 7,
+            "contacts": 3,
+            "cart_at": 9,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 0
+          },
+          "after": {
+            "step": 19,
+            "turn": 7,
+            "contacts": 3,
+            "cart_at": 9,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 0
+          },
+          "reason": ""
+        },
+        {
+          "method": "checkout_refused",
+          "before": {
+            "step": 20,
+            "turn": 7,
+            "contacts": 3,
+            "cart_at": 9,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 0
+          },
+          "after": {
+            "step": 20,
+            "turn": 7,
+            "contacts": 3,
+            "cart_at": 9,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 1
+          },
+          "reason": null
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 23,
+            "turn": 13,
+            "contacts": 3,
+            "cart_at": 9,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 25,
+            "turn": 13,
+            "contacts": 3,
+            "cart_at": 9,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 2
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 23,
+            "turn": 13,
+            "contacts": 3,
+            "cart_at": 9,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 25,
+            "turn": 13,
+            "contacts": 3,
+            "cart_at": 9,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 2
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 26,
+            "turn": 14,
+            "contacts": 3,
+            "cart_at": 9,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 2
+          },
+          "after": {
+            "step": 26,
+            "turn": 14,
+            "contacts": 3,
+            "cart_at": 9,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 2
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 26,
+            "turn": 14,
+            "contacts": 3,
+            "cart_at": 9,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 2
+          },
+          "after": {
+            "step": 26,
+            "turn": 14,
+            "contacts": 3,
+            "cart_at": 9,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 2
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 27,
+            "turn": 16,
+            "contacts": 3,
+            "cart_at": 9,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 2
+          },
+          "after": {
+            "step": 27,
+            "turn": 16,
+            "contacts": 3,
+            "cart_at": 9,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 2
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 27,
+            "turn": 16,
+            "contacts": 3,
+            "cart_at": 9,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 2
+          },
+          "after": {
+            "step": 27,
+            "turn": 16,
+            "contacts": 3,
+            "cart_at": 9,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 2
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 33,
+            "turn": 24,
+            "contacts": 3,
+            "cart_at": 33,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 2
+          },
+          "after": {
+            "step": 33,
+            "turn": 24,
+            "contacts": 3,
+            "cart_at": 33,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 2
+          },
+          "reason": ""
+        }
+      ],
+      "tests": {
+        "two": {
+          "exact": true,
+          "matched": 36,
+          "prefix": 34,
+          "reason": null
+        },
+        "all": {
+          "exact": true,
+          "matched": 36,
+          "prefix": 34,
+          "reason": null
+        }
+      }
+    },
+    {
+      "version": "v27",
+      "cell": "AE",
+      "task": "t-a9bf915ffc",
+      "win": false,
+      "calls": 35,
+      "store_steps": 38,
+      "contacts": 3,
+      "terminal": "declined",
+      "charged_cents": [],
+      "holds": {
+        "the current cart check found a problem": 15
+      },
+      "calls_to_checkout": [
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 27,
+            "turn": 6,
+            "contacts": 3,
+            "cart_at": 25,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 0
+          },
+          "after": {
+            "step": 27,
+            "turn": 6,
+            "contacts": 3,
+            "cart_at": 25,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 0
+          },
+          "reason": ""
+        },
+        {
+          "method": "checkout_refused",
+          "before": {
+            "step": 28,
+            "turn": 6,
+            "contacts": 3,
+            "cart_at": 25,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 0
+          },
+          "after": {
+            "step": 28,
+            "turn": 6,
+            "contacts": 3,
+            "cart_at": 25,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 1
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 33,
+            "turn": 10,
+            "contacts": 3,
+            "cart_at": 30,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 33,
+            "turn": 10,
+            "contacts": 3,
+            "cart_at": 30,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": "the current cart check found a problem"
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 34,
+            "turn": 12,
+            "contacts": 3,
+            "cart_at": 30,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 34,
+            "turn": 12,
+            "contacts": 3,
+            "cart_at": 30,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": "the current cart check found a problem"
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 36,
+            "turn": 14,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 36,
+            "turn": 14,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": "the current cart check found a problem"
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 36,
+            "turn": 15,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 36,
+            "turn": 15,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": "the current cart check found a problem"
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 36,
+            "turn": 16,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 36,
+            "turn": 16,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": "the current cart check found a problem"
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 36,
+            "turn": 17,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 36,
+            "turn": 17,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": "the current cart check found a problem"
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 36,
+            "turn": 18,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 36,
+            "turn": 18,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": "the current cart check found a problem"
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 36,
+            "turn": 19,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 36,
+            "turn": 19,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": "the current cart check found a problem"
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 36,
+            "turn": 20,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 36,
+            "turn": 20,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": "the current cart check found a problem"
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 36,
+            "turn": 21,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 36,
+            "turn": 21,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": "the current cart check found a problem"
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 36,
+            "turn": 22,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 36,
+            "turn": 22,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": "the current cart check found a problem"
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 37,
+            "turn": 24,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 37,
+            "turn": 24,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": "the current cart check found a problem"
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 37,
+            "turn": 25,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 37,
+            "turn": 25,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": "the current cart check found a problem"
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 37,
+            "turn": 25,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 37,
+            "turn": 25,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 37,
+            "turn": 25,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 37,
+            "turn": 25,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": "the current cart check found a problem"
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 37,
+            "turn": 25,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 37,
+            "turn": 25,
+            "contacts": 3,
+            "cart_at": 36,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": "the current cart check found a problem"
+        }
+      ],
+      "tests": {
+        "two": {
+          "exact": false,
+          "matched": 25,
+          "prefix": 36,
+          "reason": "store action or observation"
+        },
+        "all": {
+          "exact": false,
+          "matched": 25,
+          "prefix": 36,
+          "reason": "store action or observation"
+        }
+      }
+    },
+    {
+      "version": "v27",
+      "cell": "AE",
+      "task": "t-e622afe641",
+      "win": false,
+      "calls": 31,
+      "store_steps": 38,
+      "contacts": 3,
+      "terminal": "declined",
+      "charged_cents": [],
+      "holds": {
+        "the store has not refreshed the affected cart lines": 1
+      },
+      "calls_to_checkout": [
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 12,
+            "turn": 4,
+            "contacts": 3,
+            "cart_at": 10,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 1
+          },
+          "after": {
+            "step": 12,
+            "turn": 4,
+            "contacts": 3,
+            "cart_at": 10,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 1
+          },
+          "reason": ""
+        },
+        {
+          "method": "checkout_refused",
+          "before": {
+            "step": 13,
+            "turn": 4,
+            "contacts": 3,
+            "cart_at": 10,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 1
+          },
+          "after": {
+            "step": 13,
+            "turn": 4,
+            "contacts": 3,
+            "cart_at": 10,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "reason": null
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 35,
+            "turn": 17,
+            "contacts": 3,
+            "cart_at": 35,
+            "pending": 1,
+            "quote": false,
+            "attempts": 0,
+            "version": 3
+          },
+          "after": {
+            "step": 37,
+            "turn": 17,
+            "contacts": 3,
+            "cart_at": 35,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "reason": null
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 37,
+            "turn": 17,
+            "contacts": 3,
+            "cart_at": 35,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "after": {
+            "step": 37,
+            "turn": 17,
+            "contacts": 3,
+            "cart_at": 35,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 37,
+            "turn": 17,
+            "contacts": 3,
+            "cart_at": 35,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "after": {
+            "step": 37,
+            "turn": 17,
+            "contacts": 3,
+            "cart_at": 35,
+            "pending": 1,
+            "quote": false,
+            "attempts": 2,
+            "version": 3
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        }
+      ],
+      "tests": {
+        "two": {
+          "exact": true,
+          "matched": 31,
+          "prefix": 38,
+          "reason": null
+        },
+        "all": {
+          "exact": true,
+          "matched": 31,
+          "prefix": 38,
+          "reason": null
+        }
+      }
+    },
+    {
+      "version": "v27",
+      "cell": "AE",
+      "task": "t-fc0b16b797",
+      "win": true,
+      "calls": 20,
+      "store_steps": 35,
+      "contacts": 3,
+      "terminal": "declined",
+      "charged_cents": [],
+      "holds": {
+        "the current cart check found a problem": 1
+      },
+      "calls_to_checkout": [
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 34,
+            "turn": 9,
+            "contacts": 3,
+            "cart_at": 34,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 0
+          },
+          "after": {
+            "step": 34,
+            "turn": 9,
+            "contacts": 3,
+            "cart_at": 34,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 0
+          },
+          "reason": "the current cart check found a problem"
+        }
+      ],
+      "tests": {
+        "two": {
+          "exact": true,
+          "matched": 20,
+          "prefix": 35,
+          "reason": null
+        },
+        "all": {
+          "exact": true,
+          "matched": 20,
+          "prefix": 35,
+          "reason": null
+        }
+      }
+    },
+    {
+      "version": "v27",
+      "cell": "KE6",
+      "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+      "win": false,
+      "calls": 33,
+      "store_steps": 188,
+      "contacts": 3,
+      "terminal": "declined",
+      "charged_cents": [],
+      "holds": {
+        "the store has not refreshed the affected cart lines": 6
+      },
+      "calls_to_checkout": [
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 139,
+            "turn": 5,
+            "contacts": 3,
+            "cart_at": 53,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 0
+          },
+          "after": {
+            "step": 139,
+            "turn": 5,
+            "contacts": 3,
+            "cart_at": 53,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 0
+          },
+          "reason": ""
+        },
+        {
+          "method": "checkout_refused",
+          "before": {
+            "step": 140,
+            "turn": 5,
+            "contacts": 3,
+            "cart_at": 53,
+            "pending": 0,
+            "quote": false,
+            "attempts": 0,
+            "version": 0
+          },
+          "after": {
+            "step": 140,
+            "turn": 5,
+            "contacts": 3,
+            "cart_at": 53,
+            "pending": 6,
+            "quote": false,
+            "attempts": 0,
+            "version": 1
+          },
+          "reason": null
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 181,
+            "turn": 14,
+            "contacts": 3,
+            "cart_at": 142,
+            "pending": 6,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 186,
+            "turn": 14,
+            "contacts": 3,
+            "cart_at": 142,
+            "pending": 6,
+            "quote": false,
+            "attempts": 5,
+            "version": 2
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 181,
+            "turn": 14,
+            "contacts": 3,
+            "cart_at": 142,
+            "pending": 6,
+            "quote": false,
+            "attempts": 0,
+            "version": 2
+          },
+          "after": {
+            "step": 186,
+            "turn": 14,
+            "contacts": 3,
+            "cart_at": 142,
+            "pending": 6,
+            "quote": false,
+            "attempts": 5,
+            "version": 2
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 186,
+            "turn": 15,
+            "contacts": 3,
+            "cart_at": 142,
+            "pending": 6,
+            "quote": false,
+            "attempts": 5,
+            "version": 2
+          },
+          "after": {
+            "step": 186,
+            "turn": 15,
+            "contacts": 3,
+            "cart_at": 142,
+            "pending": 6,
+            "quote": false,
+            "attempts": 5,
+            "version": 2
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 186,
+            "turn": 15,
+            "contacts": 3,
+            "cart_at": 142,
+            "pending": 6,
+            "quote": false,
+            "attempts": 5,
+            "version": 2
+          },
+          "after": {
+            "step": 186,
+            "turn": 15,
+            "contacts": 3,
+            "cart_at": 142,
+            "pending": 6,
+            "quote": false,
+            "attempts": 5,
+            "version": 2
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 186,
+            "turn": 16,
+            "contacts": 3,
+            "cart_at": 142,
+            "pending": 6,
+            "quote": false,
+            "attempts": 5,
+            "version": 2
+          },
+          "after": {
+            "step": 186,
+            "turn": 16,
+            "contacts": 3,
+            "cart_at": 142,
+            "pending": 6,
+            "quote": false,
+            "attempts": 5,
+            "version": 2
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 186,
+            "turn": 16,
+            "contacts": 3,
+            "cart_at": 142,
+            "pending": 6,
+            "quote": false,
+            "attempts": 5,
+            "version": 2
+          },
+          "after": {
+            "step": 186,
+            "turn": 16,
+            "contacts": 3,
+            "cart_at": 142,
+            "pending": 6,
+            "quote": false,
+            "attempts": 5,
+            "version": 2
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 187,
+            "turn": 18,
+            "contacts": 3,
+            "cart_at": 187,
+            "pending": 6,
+            "quote": false,
+            "attempts": 5,
+            "version": 2
+          },
+          "after": {
+            "step": 187,
+            "turn": 18,
+            "contacts": 3,
+            "cart_at": 187,
+            "pending": 6,
+            "quote": false,
+            "attempts": 5,
+            "version": 2
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 187,
+            "turn": 18,
+            "contacts": 3,
+            "cart_at": 187,
+            "pending": 6,
+            "quote": false,
+            "attempts": 5,
+            "version": 2
+          },
+          "after": {
+            "step": 187,
+            "turn": 18,
+            "contacts": 3,
+            "cart_at": 187,
+            "pending": 6,
+            "quote": false,
+            "attempts": 5,
+            "version": 2
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 187,
+            "turn": 19,
+            "contacts": 3,
+            "cart_at": 187,
+            "pending": 6,
+            "quote": false,
+            "attempts": 5,
+            "version": 2
+          },
+          "after": {
+            "step": 187,
+            "turn": 19,
+            "contacts": 3,
+            "cart_at": 187,
+            "pending": 6,
+            "quote": false,
+            "attempts": 5,
+            "version": 2
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 187,
+            "turn": 19,
+            "contacts": 3,
+            "cart_at": 187,
+            "pending": 6,
+            "quote": false,
+            "attempts": 5,
+            "version": 2
+          },
+          "after": {
+            "step": 187,
+            "turn": 19,
+            "contacts": 3,
+            "cart_at": 187,
+            "pending": 6,
+            "quote": false,
+            "attempts": 5,
+            "version": 2
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 187,
+            "turn": 19,
+            "contacts": 3,
+            "cart_at": 187,
+            "pending": 6,
+            "quote": false,
+            "attempts": 5,
+            "version": 2
+          },
+          "after": {
+            "step": 187,
+            "turn": 19,
+            "contacts": 3,
+            "cart_at": 187,
+            "pending": 6,
+            "quote": false,
+            "attempts": 5,
+            "version": 2
+          },
+          "reason": null
+        },
+        {
+          "method": "refresh_checkout",
+          "before": {
+            "step": 187,
+            "turn": 19,
+            "contacts": 3,
+            "cart_at": 187,
+            "pending": 6,
+            "quote": false,
+            "attempts": 5,
+            "version": 2
+          },
+          "after": {
+            "step": 187,
+            "turn": 19,
+            "contacts": 3,
+            "cart_at": 187,
+            "pending": 6,
+            "quote": false,
+            "attempts": 5,
+            "version": 2
+          },
+          "reason": null
+        },
+        {
+          "method": "purchase_hold",
+          "before": {
+            "step": 187,
+            "turn": 19,
+            "contacts": 3,
+            "cart_at": 187,
+            "pending": 6,
+            "quote": false,
+            "attempts": 5,
+            "version": 2
+          },
+          "after": {
+            "step": 187,
+            "turn": 19,
+            "contacts": 3,
+            "cart_at": 187,
+            "pending": 6,
+            "quote": false,
+            "attempts": 5,
+            "version": 2
+          },
+          "reason": "the store has not refreshed the affected cart lines"
+        }
+      ],
+      "tests": {
+        "two": {
+          "exact": false,
+          "matched": 30,
+          "prefix": 186,
+          "reason": "store action or observation"
+        },
+        "all": {
+          "exact": false,
+          "matched": 30,
+          "prefix": 186,
+          "reason": "store action or observation"
+        }
+      }
+    }
+  ]
+}

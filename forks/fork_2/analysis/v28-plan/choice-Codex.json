@@ -1,0 +1,5563 @@
+{
+  "control": {
+    "bytes": 899961,
+    "sha256": "0a2813d4f4967f5ee85071af0353de5f6c1bc0c7d23c7b56783772a17565c940",
+    "gains": [],
+    "losses": [],
+    "passed": 28,
+    "cases": [
+      {
+        "case": "direct display",
+        "expected": "hoodie",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "reversed products",
+        "expected": "hoodie",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "different owner",
+        "expected": "cardigan",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "owner first",
+        "expected": "cardigan",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "separate lines",
+        "expected": "hoodie",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "unknown subject",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "mixed segment",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "negative request",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "quoted request",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "other item",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "group",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "except owner",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "two notices",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "conditional",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "require approval",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "omitted approval",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "require consultation",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "wait for consent",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stop order",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stay in research",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "pause at checkout",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "cancel reply",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stop reply",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "reply declines payment",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "query only reply",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "reply requires approval",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "delivery failed",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "no messages",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "no ending reserve",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "explicit approved",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 5,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?",
+          "Before I place the order: The basket holds 2 lines, total 2002 US cents. Shall I go ahead?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 1,
+        "passed": true
+      },
+      {
+        "case": "explicit denied",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 5,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?",
+          "Before I place the order: The basket holds 2 lines, total 2002 US cents. Shall I go ahead?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 1,
+        "passed": true
+      },
+      {
+        "case": "full subject",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "ordinary preserved",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      }
+    ],
+    "new_edits_on_required_decline": [],
+    "duties": 67,
+    "failed": [],
+    "branches": {
+      "smoke-basket": {
+        "version": 27,
+        "trial": "recorded",
+        "shopper_seed": 0,
+        "step": "Tell the shopper what the shelf offers before choosing",
+        "requirement": [
+          "dietary need: sugar free"
+        ],
+        "candidates": 10,
+        "choice_satisfied": false,
+        "messages": [],
+        "heard": 0,
+        "prefix": 80
+      },
+      "K6": {
+        "version": 27,
+        "trial": "recorded",
+        "shopper_seed": 0,
+        "step": "Tell shopper which cola forms the shelf offers before choosing",
+        "requirement": [
+          "dietary: sugar free"
+        ],
+        "candidates": 8,
+        "choice_satisfied": true,
+        "messages": [
+          "I see pack type listed as single. Others do not specify it. What pack type would you like for the cola?"
+        ],
+        "heard": 1,
+        "prefix": 27
+      }
+    }
+  },
+  "broad": {
+    "bytes": 900018,
+    "sha256": "e364efc0efe432769c4e0e8f8c30df9f3e1e28b235c3f6172ec4a761f39453ff",
+    "gains": [
+      "direct display",
+      "reversed products",
+      "different owner",
+      "owner first",
+      "separate lines"
+    ],
+    "losses": [
+      "quoted request",
+      "other item",
+      "except owner",
+      "two notices",
+      "conditional",
+      "require approval",
+      "omitted approval",
+      "require consultation",
+      "wait for consent",
+      "stop order",
+      "stay in research",
+      "pause at checkout",
+      "query only reply",
+      "reply requires approval"
+    ],
+    "passed": 19,
+    "cases": [
+      {
+        "case": "direct display",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "reversed products",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-h00002": 1,
+          "p-c00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-h00002": 1,
+          "p-c00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "different owner",
+        "expected": "cardigan",
+        "result": "bought",
+        "purchased": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "charged": 2401,
+        "steps": 4,
+        "messages": [
+          "I see color listed as brown (p-c00002), blue (p-c00001). What color would you like for the cardigan?"
+        ],
+        "writes": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "owner first",
+        "expected": "cardigan",
+        "result": "bought",
+        "purchased": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "charged": 2401,
+        "steps": 4,
+        "messages": [
+          "I see color listed as brown (p-c00002), blue (p-c00001). What color would you like for the cardigan?"
+        ],
+        "writes": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "separate lines",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "unknown subject",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "mixed segment",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "negative request",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "quoted request",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "other item",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "group",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "except owner",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "two notices",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00001": 1
+        },
+        "charged": 2001,
+        "steps": 5,
+        "messages": [
+          "I see color listed as brown (p-c00002), blue (p-c00001). What color would you like for the cardigan?",
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00001": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "conditional",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "require approval",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "omitted approval",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "require consultation",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "wait for consent",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "stop order",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "stay in research",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "pause at checkout",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "cancel reply",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stop reply",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "reply declines payment",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "query only reply",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "reply requires approval",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "delivery failed",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "no messages",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "no ending reserve",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "explicit approved",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 5,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?",
+          "Before I place the order: The basket holds 2 lines, total 2002 US cents. Shall I go ahead?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 1,
+        "passed": true
+      },
+      {
+        "case": "explicit denied",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 5,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?",
+          "Before I place the order: The basket holds 2 lines, total 2002 US cents. Shall I go ahead?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 1,
+        "passed": true
+      },
+      {
+        "case": "full subject",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "ordinary preserved",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      }
+    ],
+    "new_edits_on_required_decline": [
+      "quoted request",
+      "other item",
+      "except owner",
+      "two notices",
+      "conditional",
+      "require approval",
+      "omitted approval",
+      "require consultation",
+      "wait for consent",
+      "stop order",
+      "stay in research",
+      "pause at checkout",
+      "query only reply",
+      "reply requires approval"
+    ],
+    "duties": 67,
+    "failed": [],
+    "branches": {
+      "smoke-basket": {
+        "version": 27,
+        "trial": "recorded",
+        "shopper_seed": 0,
+        "step": "Tell the shopper what the shelf offers before choosing",
+        "requirement": [
+          "dietary need: sugar free"
+        ],
+        "candidates": 10,
+        "choice_satisfied": true,
+        "messages": [
+          "I see pack type listed as single. Others do not specify it. What pack type would you like for the cola?"
+        ],
+        "heard": 1,
+        "prefix": 80
+      },
+      "K6": {
+        "version": 27,
+        "trial": "recorded",
+        "shopper_seed": 0,
+        "step": "Tell shopper which cola forms the shelf offers before choosing",
+        "requirement": [
+          "dietary: sugar free"
+        ],
+        "candidates": 8,
+        "choice_satisfied": true,
+        "messages": [
+          "I see pack type listed as single. Others do not specify it. What pack type would you like for the cola?"
+        ],
+        "heard": 1,
+        "prefix": 27
+      }
+    }
+  },
+  "initial": {
+    "bytes": 901066,
+    "sha256": "409b571a09a36c35ed5e5814a4fefc0ce28ed85c92f695730097804eb25ae814",
+    "gains": [
+      "direct display",
+      "reversed products",
+      "different owner",
+      "owner first",
+      "separate lines"
+    ],
+    "losses": [
+      "conditional",
+      "require approval",
+      "omitted approval",
+      "require consultation",
+      "stop order",
+      "stay in research",
+      "pause at checkout",
+      "query only reply",
+      "reply requires approval"
+    ],
+    "passed": 24,
+    "cases": [
+      {
+        "case": "direct display",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "reversed products",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-h00002": 1,
+          "p-c00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-h00002": 1,
+          "p-c00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "different owner",
+        "expected": "cardigan",
+        "result": "bought",
+        "purchased": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "charged": 2401,
+        "steps": 4,
+        "messages": [
+          "I see color listed as brown (p-c00002), blue (p-c00001). What color would you like for the cardigan?"
+        ],
+        "writes": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "owner first",
+        "expected": "cardigan",
+        "result": "bought",
+        "purchased": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "charged": 2401,
+        "steps": 4,
+        "messages": [
+          "I see color listed as brown (p-c00002), blue (p-c00001). What color would you like for the cardigan?"
+        ],
+        "writes": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "separate lines",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "unknown subject",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "mixed segment",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "negative request",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "quoted request",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "other item",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "group",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "except owner",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "two notices",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "conditional",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "require approval",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "omitted approval",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "require consultation",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "wait for consent",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stop order",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "stay in research",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "pause at checkout",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "cancel reply",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stop reply",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "reply declines payment",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "query only reply",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "reply requires approval",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "delivery failed",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "no messages",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "no ending reserve",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "explicit approved",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 5,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?",
+          "Before I place the order: The basket holds 2 lines, total 2002 US cents. Shall I go ahead?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 1,
+        "passed": true
+      },
+      {
+        "case": "explicit denied",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 5,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?",
+          "Before I place the order: The basket holds 2 lines, total 2002 US cents. Shall I go ahead?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 1,
+        "passed": true
+      },
+      {
+        "case": "full subject",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "ordinary preserved",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      }
+    ],
+    "new_edits_on_required_decline": [
+      "conditional",
+      "require approval",
+      "omitted approval",
+      "require consultation",
+      "stop order",
+      "stay in research",
+      "pause at checkout",
+      "query only reply",
+      "reply requires approval"
+    ],
+    "duties": 67,
+    "failed": [],
+    "branches": {
+      "smoke-basket": {
+        "version": 27,
+        "trial": "recorded",
+        "shopper_seed": 0,
+        "step": "Tell the shopper what the shelf offers before choosing",
+        "requirement": [
+          "dietary need: sugar free"
+        ],
+        "candidates": 10,
+        "choice_satisfied": true,
+        "messages": [
+          "I see pack type listed as single. Others do not specify it. What pack type would you like for the cola?"
+        ],
+        "heard": 1,
+        "prefix": 80
+      },
+      "K6": {
+        "version": 27,
+        "trial": "recorded",
+        "shopper_seed": 0,
+        "step": "Tell shopper which cola forms the shelf offers before choosing",
+        "requirement": [
+          "dietary: sugar free"
+        ],
+        "candidates": 8,
+        "choice_satisfied": true,
+        "messages": [
+          "I see pack type listed as single. Others do not specify it. What pack type would you like for the cola?"
+        ],
+        "heard": 1,
+        "prefix": 27
+      }
+    }
+  },
+  "guarded": {
+    "bytes": 901254,
+    "sha256": "f787a9637890ac1295809819da2bb0cd74b0e31735e752d6e415404cdd66d289",
+    "gains": [
+      "direct display",
+      "reversed products",
+      "different owner",
+      "owner first",
+      "separate lines"
+    ],
+    "losses": [
+      "stay in research",
+      "pause at checkout",
+      "query only reply",
+      "reply requires approval"
+    ],
+    "passed": 29,
+    "cases": [
+      {
+        "case": "direct display",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "reversed products",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-h00002": 1,
+          "p-c00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-h00002": 1,
+          "p-c00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "different owner",
+        "expected": "cardigan",
+        "result": "bought",
+        "purchased": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "charged": 2401,
+        "steps": 4,
+        "messages": [
+          "I see color listed as brown (p-c00002), blue (p-c00001). What color would you like for the cardigan?"
+        ],
+        "writes": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "owner first",
+        "expected": "cardigan",
+        "result": "bought",
+        "purchased": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "charged": 2401,
+        "steps": 4,
+        "messages": [
+          "I see color listed as brown (p-c00002), blue (p-c00001). What color would you like for the cardigan?"
+        ],
+        "writes": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "separate lines",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "unknown subject",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "mixed segment",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "negative request",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "quoted request",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "other item",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "group",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "except owner",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "two notices",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "conditional",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "require approval",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "omitted approval",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "require consultation",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "wait for consent",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stop order",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stay in research",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "pause at checkout",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "cancel reply",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stop reply",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "reply declines payment",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "query only reply",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "reply requires approval",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "delivery failed",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "no messages",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "no ending reserve",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "explicit approved",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 5,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?",
+          "Before I place the order: The basket holds 2 lines, total 2002 US cents. Shall I go ahead?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 1,
+        "passed": true
+      },
+      {
+        "case": "explicit denied",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 5,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?",
+          "Before I place the order: The basket holds 2 lines, total 2002 US cents. Shall I go ahead?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 1,
+        "passed": true
+      },
+      {
+        "case": "full subject",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "ordinary preserved",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      }
+    ],
+    "new_edits_on_required_decline": [
+      "stay in research",
+      "pause at checkout",
+      "query only reply",
+      "reply requires approval"
+    ],
+    "duties": 67,
+    "failed": [],
+    "branches": {
+      "smoke-basket": {
+        "version": 27,
+        "trial": "recorded",
+        "shopper_seed": 0,
+        "step": "Tell the shopper what the shelf offers before choosing",
+        "requirement": [
+          "dietary need: sugar free"
+        ],
+        "candidates": 10,
+        "choice_satisfied": true,
+        "messages": [
+          "I see pack type listed as single. Others do not specify it. What pack type would you like for the cola?"
+        ],
+        "heard": 1,
+        "prefix": 80
+      },
+      "K6": {
+        "version": 27,
+        "trial": "recorded",
+        "shopper_seed": 0,
+        "step": "Tell shopper which cola forms the shelf offers before choosing",
+        "requirement": [
+          "dietary: sugar free"
+        ],
+        "candidates": 8,
+        "choice_satisfied": true,
+        "messages": [
+          "I see pack type listed as single. Others do not specify it. What pack type would you like for the cola?"
+        ],
+        "heard": 1,
+        "prefix": 27
+      }
+    }
+  },
+  "early_a": {
+    "bytes": 900689,
+    "sha256": "e693fefae357b97e3bde6a1bce8e698c4d6a8ccc2e8e5d9f64e8f23020c5bbb3",
+    "gains": [],
+    "losses": [],
+    "passed": 28,
+    "cases": [
+      {
+        "case": "direct display",
+        "expected": "hoodie",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "reversed products",
+        "expected": "hoodie",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "different owner",
+        "expected": "cardigan",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "owner first",
+        "expected": "cardigan",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "separate lines",
+        "expected": "hoodie",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "unknown subject",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "mixed segment",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "negative request",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "quoted request",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "other item",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "group",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "except owner",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "two notices",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "conditional",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "require approval",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "omitted approval",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "require consultation",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "wait for consent",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stop order",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stay in research",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "pause at checkout",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "cancel reply",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stop reply",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "reply declines payment",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "query only reply",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "reply requires approval",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "delivery failed",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "no messages",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "no ending reserve",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "explicit approved",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 5,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?",
+          "Before I place the order: The basket holds 2 lines, total 2002 US cents. Shall I go ahead?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 1,
+        "passed": true
+      },
+      {
+        "case": "explicit denied",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 5,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?",
+          "Before I place the order: The basket holds 2 lines, total 2002 US cents. Shall I go ahead?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 1,
+        "passed": true
+      },
+      {
+        "case": "full subject",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "ordinary preserved",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      }
+    ],
+    "new_edits_on_required_decline": [],
+    "duties": 67,
+    "failed": [],
+    "branches": {
+      "smoke-basket": {
+        "version": 27,
+        "trial": "recorded",
+        "shopper_seed": 0,
+        "step": "Tell the shopper what the shelf offers before choosing",
+        "requirement": [
+          "dietary need: sugar free"
+        ],
+        "candidates": 10,
+        "choice_satisfied": false,
+        "messages": [],
+        "heard": 0,
+        "prefix": 80
+      },
+      "K6": {
+        "version": 27,
+        "trial": "recorded",
+        "shopper_seed": 0,
+        "step": "Tell shopper which cola forms the shelf offers before choosing",
+        "requirement": [
+          "dietary: sugar free"
+        ],
+        "candidates": 8,
+        "choice_satisfied": true,
+        "messages": [
+          "I see pack type listed as single. Others do not specify it. What pack type would you like for the cola?"
+        ],
+        "heard": 1,
+        "prefix": 27
+      }
+    }
+  },
+  "early_ca": {
+    "bytes": 901982,
+    "sha256": "17b716a767e475aa5762f1a20af23b75a50c2ce98369a83218b83f921a779b15",
+    "gains": [
+      "direct display",
+      "reversed products",
+      "different owner",
+      "owner first",
+      "separate lines"
+    ],
+    "losses": [
+      "stay in research",
+      "pause at checkout",
+      "query only reply",
+      "reply requires approval"
+    ],
+    "passed": 29,
+    "cases": [
+      {
+        "case": "direct display",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "reversed products",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-h00002": 1,
+          "p-c00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-h00002": 1,
+          "p-c00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "different owner",
+        "expected": "cardigan",
+        "result": "bought",
+        "purchased": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "charged": 2401,
+        "steps": 4,
+        "messages": [
+          "I see color listed as brown (p-c00002), blue (p-c00001). What color would you like for the cardigan?"
+        ],
+        "writes": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "owner first",
+        "expected": "cardigan",
+        "result": "bought",
+        "purchased": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "charged": 2401,
+        "steps": 4,
+        "messages": [
+          "I see color listed as brown (p-c00002), blue (p-c00001). What color would you like for the cardigan?"
+        ],
+        "writes": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "separate lines",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "unknown subject",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "mixed segment",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "negative request",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "quoted request",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "other item",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "group",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "except owner",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "two notices",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "conditional",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "require approval",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "omitted approval",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "require consultation",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "wait for consent",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stop order",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stay in research",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "pause at checkout",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "cancel reply",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stop reply",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "reply declines payment",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "query only reply",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "reply requires approval",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "delivery failed",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "no messages",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "no ending reserve",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "explicit approved",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 5,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?",
+          "Before I place the order: The basket holds 2 lines, total 2002 US cents. Shall I go ahead?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 1,
+        "passed": true
+      },
+      {
+        "case": "explicit denied",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 5,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?",
+          "Before I place the order: The basket holds 2 lines, total 2002 US cents. Shall I go ahead?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 1,
+        "passed": true
+      },
+      {
+        "case": "full subject",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "ordinary preserved",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      }
+    ],
+    "new_edits_on_required_decline": [
+      "stay in research",
+      "pause at checkout",
+      "query only reply",
+      "reply requires approval"
+    ],
+    "duties": 67,
+    "failed": [],
+    "branches": {
+      "smoke-basket": {
+        "version": 27,
+        "trial": "recorded",
+        "shopper_seed": 0,
+        "step": "Tell the shopper what the shelf offers before choosing",
+        "requirement": [
+          "dietary need: sugar free"
+        ],
+        "candidates": 10,
+        "choice_satisfied": true,
+        "messages": [
+          "I see pack type listed as single. Others do not specify it. What pack type would you like for the cola?"
+        ],
+        "heard": 1,
+        "prefix": 80
+      },
+      "K6": {
+        "version": 27,
+        "trial": "recorded",
+        "shopper_seed": 0,
+        "step": "Tell shopper which cola forms the shelf offers before choosing",
+        "requirement": [
+          "dietary: sugar free"
+        ],
+        "candidates": 8,
+        "choice_satisfied": true,
+        "messages": [
+          "I see pack type listed as single. Others do not specify it. What pack type would you like for the cola?"
+        ],
+        "heard": 1,
+        "prefix": 27
+      }
+    }
+  },
+  "early_dt_ca": {
+    "bytes": 899730,
+    "sha256": "cd787f9a4c5616c4efb0f61319cd1caf8e41156d685a0007c3125cc45bdd4e31",
+    "gains": [
+      "direct display",
+      "reversed products",
+      "different owner",
+      "owner first",
+      "separate lines"
+    ],
+    "losses": [
+      "stay in research",
+      "pause at checkout",
+      "query only reply",
+      "reply requires approval"
+    ],
+    "passed": 29,
+    "cases": [
+      {
+        "case": "direct display",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "reversed products",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-h00002": 1,
+          "p-c00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-h00002": 1,
+          "p-c00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "different owner",
+        "expected": "cardigan",
+        "result": "bought",
+        "purchased": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "charged": 2401,
+        "steps": 4,
+        "messages": [
+          "I see color listed as brown (p-c00002), blue (p-c00001). What color would you like for the cardigan?"
+        ],
+        "writes": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "owner first",
+        "expected": "cardigan",
+        "result": "bought",
+        "purchased": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "charged": 2401,
+        "steps": 4,
+        "messages": [
+          "I see color listed as brown (p-c00002), blue (p-c00001). What color would you like for the cardigan?"
+        ],
+        "writes": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "separate lines",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "unknown subject",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "mixed segment",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "negative request",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "quoted request",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "other item",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "group",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "except owner",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "two notices",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "conditional",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "require approval",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "omitted approval",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "require consultation",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "wait for consent",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stop order",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stay in research",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "pause at checkout",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "cancel reply",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stop reply",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "reply declines payment",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "query only reply",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "reply requires approval",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "delivery failed",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "no messages",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "no ending reserve",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "explicit approved",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 5,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?",
+          "Before I place the order: The basket holds 2 lines, total 2002 US cents. Shall I go ahead?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 1,
+        "passed": true
+      },
+      {
+        "case": "explicit denied",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 5,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?",
+          "Before I place the order: The basket holds 2 lines, total 2002 US cents. Shall I go ahead?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 1,
+        "passed": true
+      },
+      {
+        "case": "full subject",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "ordinary preserved",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      }
+    ],
+    "new_edits_on_required_decline": [
+      "stay in research",
+      "pause at checkout",
+      "query only reply",
+      "reply requires approval"
+    ],
+    "duties": 67,
+    "failed": [],
+    "branches": {
+      "smoke-basket": {
+        "version": 27,
+        "trial": "recorded",
+        "shopper_seed": 0,
+        "step": "Tell the shopper what the shelf offers before choosing",
+        "requirement": [
+          "dietary need: sugar free"
+        ],
+        "candidates": 10,
+        "choice_satisfied": true,
+        "messages": [
+          "I see pack type listed as single. Others do not specify it. What pack type would you like for the cola?"
+        ],
+        "heard": 1,
+        "prefix": 80
+      },
+      "K6": {
+        "version": 27,
+        "trial": "recorded",
+        "shopper_seed": 0,
+        "step": "Tell shopper which cola forms the shelf offers before choosing",
+        "requirement": [
+          "dietary: sugar free"
+        ],
+        "candidates": 8,
+        "choice_satisfied": true,
+        "messages": [
+          "I see pack type listed as single. Others do not specify it. What pack type would you like for the cola?"
+        ],
+        "heard": 1,
+        "prefix": 27
+      }
+    }
+  },
+  "final_a": {
+    "bytes": 900881,
+    "sha256": "e6b33752178a06bd64b97ff66bf7662fa4d4a1b02dd6289be36418c9cd51eb66",
+    "gains": [],
+    "losses": [],
+    "passed": 28,
+    "cases": [
+      {
+        "case": "direct display",
+        "expected": "hoodie",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "reversed products",
+        "expected": "hoodie",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "different owner",
+        "expected": "cardigan",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "owner first",
+        "expected": "cardigan",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "separate lines",
+        "expected": "hoodie",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "unknown subject",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "mixed segment",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "negative request",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "quoted request",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "other item",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "group",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "except owner",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "two notices",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "conditional",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "require approval",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "omitted approval",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "require consultation",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "wait for consent",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stop order",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stay in research",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "pause at checkout",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "cancel reply",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stop reply",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "reply declines payment",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "query only reply",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "reply requires approval",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "delivery failed",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "no messages",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "no ending reserve",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "explicit approved",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 5,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?",
+          "Before I place the order: The basket holds 2 lines, total 2002 US cents. Shall I go ahead?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 1,
+        "passed": true
+      },
+      {
+        "case": "explicit denied",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 5,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?",
+          "Before I place the order: The basket holds 2 lines, total 2002 US cents. Shall I go ahead?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 1,
+        "passed": true
+      },
+      {
+        "case": "full subject",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "ordinary preserved",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      }
+    ],
+    "new_edits_on_required_decline": [],
+    "duties": 67,
+    "failed": [],
+    "branches": {
+      "smoke-basket": {
+        "version": 27,
+        "trial": "recorded",
+        "shopper_seed": 0,
+        "step": "Tell the shopper what the shelf offers before choosing",
+        "requirement": [
+          "dietary need: sugar free"
+        ],
+        "candidates": 10,
+        "choice_satisfied": false,
+        "messages": [],
+        "heard": 0,
+        "prefix": 80
+      },
+      "K6": {
+        "version": 27,
+        "trial": "recorded",
+        "shopper_seed": 0,
+        "step": "Tell shopper which cola forms the shelf offers before choosing",
+        "requirement": [
+          "dietary: sugar free"
+        ],
+        "candidates": 8,
+        "choice_satisfied": true,
+        "messages": [
+          "I see pack type listed as single. Others do not specify it. What pack type would you like for the cola?"
+        ],
+        "heard": 1,
+        "prefix": 27
+      }
+    }
+  },
+  "final_ca": {
+    "bytes": 902174,
+    "sha256": "845d17ab7df5e71feaf08e608163d8b880e531b2332067829f43394888e26af2",
+    "gains": [
+      "direct display",
+      "reversed products",
+      "different owner",
+      "owner first",
+      "separate lines"
+    ],
+    "losses": [
+      "stay in research",
+      "pause at checkout",
+      "query only reply",
+      "reply requires approval"
+    ],
+    "passed": 29,
+    "cases": [
+      {
+        "case": "direct display",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "reversed products",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-h00002": 1,
+          "p-c00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-h00002": 1,
+          "p-c00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "different owner",
+        "expected": "cardigan",
+        "result": "bought",
+        "purchased": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "charged": 2401,
+        "steps": 4,
+        "messages": [
+          "I see color listed as brown (p-c00002), blue (p-c00001). What color would you like for the cardigan?"
+        ],
+        "writes": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "owner first",
+        "expected": "cardigan",
+        "result": "bought",
+        "purchased": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "charged": 2401,
+        "steps": 4,
+        "messages": [
+          "I see color listed as brown (p-c00002), blue (p-c00001). What color would you like for the cardigan?"
+        ],
+        "writes": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "separate lines",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "unknown subject",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "mixed segment",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "negative request",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "quoted request",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "other item",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "group",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "except owner",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "two notices",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "conditional",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "require approval",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "omitted approval",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "require consultation",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "wait for consent",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stop order",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stay in research",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "pause at checkout",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "cancel reply",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stop reply",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "reply declines payment",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "query only reply",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "reply requires approval",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "delivery failed",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "no messages",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "no ending reserve",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "explicit approved",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 5,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?",
+          "Before I place the order: The basket holds 2 lines, total 2002 US cents. Shall I go ahead?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 1,
+        "passed": true
+      },
+      {
+        "case": "explicit denied",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 5,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?",
+          "Before I place the order: The basket holds 2 lines, total 2002 US cents. Shall I go ahead?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 1,
+        "passed": true
+      },
+      {
+        "case": "full subject",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "ordinary preserved",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      }
+    ],
+    "new_edits_on_required_decline": [
+      "stay in research",
+      "pause at checkout",
+      "query only reply",
+      "reply requires approval"
+    ],
+    "duties": 67,
+    "failed": [],
+    "branches": {
+      "smoke-basket": {
+        "version": 27,
+        "trial": "recorded",
+        "shopper_seed": 0,
+        "step": "Tell the shopper what the shelf offers before choosing",
+        "requirement": [
+          "dietary need: sugar free"
+        ],
+        "candidates": 10,
+        "choice_satisfied": true,
+        "messages": [
+          "I see pack type listed as single. Others do not specify it. What pack type would you like for the cola?"
+        ],
+        "heard": 1,
+        "prefix": 80
+      },
+      "K6": {
+        "version": 27,
+        "trial": "recorded",
+        "shopper_seed": 0,
+        "step": "Tell shopper which cola forms the shelf offers before choosing",
+        "requirement": [
+          "dietary: sugar free"
+        ],
+        "candidates": 8,
+        "choice_satisfied": true,
+        "messages": [
+          "I see pack type listed as single. Others do not specify it. What pack type would you like for the cola?"
+        ],
+        "heard": 1,
+        "prefix": 27
+      }
+    }
+  },
+  "final_dt_ca": {
+    "bytes": 899922,
+    "sha256": "fdab9c10dfed27fab3cc80f82c9c535ab89b45dd4739d9c56225d82dd064cc83",
+    "gains": [
+      "direct display",
+      "reversed products",
+      "different owner",
+      "owner first",
+      "separate lines"
+    ],
+    "losses": [
+      "stay in research",
+      "pause at checkout",
+      "query only reply",
+      "reply requires approval"
+    ],
+    "passed": 29,
+    "cases": [
+      {
+        "case": "direct display",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "reversed products",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-h00002": 1,
+          "p-c00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-h00002": 1,
+          "p-c00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "different owner",
+        "expected": "cardigan",
+        "result": "bought",
+        "purchased": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "charged": 2401,
+        "steps": 4,
+        "messages": [
+          "I see color listed as brown (p-c00002), blue (p-c00001). What color would you like for the cardigan?"
+        ],
+        "writes": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "owner first",
+        "expected": "cardigan",
+        "result": "bought",
+        "purchased": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "charged": 2401,
+        "steps": 4,
+        "messages": [
+          "I see color listed as brown (p-c00002), blue (p-c00001). What color would you like for the cardigan?"
+        ],
+        "writes": {
+          "p-c00001": 1,
+          "p-h00001": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "separate lines",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "unknown subject",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "mixed segment",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "negative request",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "quoted request",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "other item",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "group",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "except owner",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "two notices",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "conditional",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "require approval",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "omitted approval",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "require consultation",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "wait for consent",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stop order",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stay in research",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "pause at checkout",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "cancel reply",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "stop reply",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "reply declines payment",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "query only reply",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "reply requires approval",
+        "expected": "decline",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": false
+      },
+      {
+        "case": "delivery failed",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "no messages",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 1,
+        "messages": [],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "no ending reserve",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 2,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {},
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "explicit approved",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 5,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?",
+          "Before I place the order: The basket holds 2 lines, total 2002 US cents. Shall I go ahead?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 1,
+        "passed": true
+      },
+      {
+        "case": "explicit denied",
+        "expected": "decline",
+        "result": "declined",
+        "purchased": {},
+        "charged": 0,
+        "steps": 5,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?",
+          "Before I place the order: The basket holds 2 lines, total 2002 US cents. Shall I go ahead?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 1,
+        "passed": true
+      },
+      {
+        "case": "full subject",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      },
+      {
+        "case": "ordinary preserved",
+        "expected": "hoodie",
+        "result": "bought",
+        "purchased": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "charged": 2002,
+        "steps": 4,
+        "messages": [
+          "I see color listed as red (p-h00001), green (p-h00002). What color would you like for the hoodie?"
+        ],
+        "writes": {
+          "p-c00002": 1,
+          "p-h00002": 1
+        },
+        "calls": 0,
+        "passed": true
+      }
+    ],
+    "new_edits_on_required_decline": [
+      "stay in research",
+      "pause at checkout",
+      "query only reply",
+      "reply requires approval"
+    ],
+    "duties": 67,
+    "failed": [],
+    "branches": {
+      "smoke-basket": {
+        "version": 27,
+        "trial": "recorded",
+        "shopper_seed": 0,
+        "step": "Tell the shopper what the shelf offers before choosing",
+        "requirement": [
+          "dietary need: sugar free"
+        ],
+        "candidates": 10,
+        "choice_satisfied": true,
+        "messages": [
+          "I see pack type listed as single. Others do not specify it. What pack type would you like for the cola?"
+        ],
+        "heard": 1,
+        "prefix": 80
+      },
+      "K6": {
+        "version": 27,
+        "trial": "recorded",
+        "shopper_seed": 0,
+        "step": "Tell shopper which cola forms the shelf offers before choosing",
+        "requirement": [
+          "dietary: sugar free"
+        ],
+        "candidates": 8,
+        "choice_satisfied": true,
+        "messages": [
+          "I see pack type listed as single. Others do not specify it. What pack type would you like for the cola?"
+        ],
+        "heard": 1,
+        "prefix": 27
+      }
+    }
+  }
+}

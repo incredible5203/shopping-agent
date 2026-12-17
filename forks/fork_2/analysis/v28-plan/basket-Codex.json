@@ -1,0 +1,2329 @@
+{
+  "sources": {
+    "base": {
+      "bytes": 899961,
+      "sha256": "0a2813d4f4967f5ee85071af0353de5f6c1bc0c7d23c7b56783772a17565c940"
+    },
+    "two": {
+      "bytes": 899961,
+      "sha256": "6d85345921bb958c821f1e962a8bc431b8f00ca0a0afc3a8e06fbc44292f8ec8"
+    },
+    "all": {
+      "bytes": 899961,
+      "sha256": "0307a75e1dbf89d269df0b46ad45225044a65bf769de913328b5f6fbd03da05b"
+    },
+    "blind": {
+      "bytes": 899967,
+      "sha256": "0a16e65d15440b82f0776d2b675a9221c1f81c9e453b5b99bf4e6b19aeb2ca0c"
+    }
+  },
+  "branches": {
+    "case_key": [
+      "shared_tool",
+      "steps_left",
+      "scenario"
+    ],
+    "cases": [
+      [
+        false,
+        2,
+        "static"
+      ],
+      [
+        false,
+        2,
+        "static_stock"
+      ],
+      [
+        false,
+        2,
+        "stock"
+      ],
+      [
+        false,
+        2,
+        "review"
+      ],
+      [
+        false,
+        2,
+        "cart"
+      ],
+      [
+        false,
+        2,
+        "arguments"
+      ],
+      [
+        false,
+        2,
+        "decline"
+      ],
+      [
+        false,
+        3,
+        "static"
+      ],
+      [
+        false,
+        3,
+        "static_stock"
+      ],
+      [
+        false,
+        3,
+        "stock"
+      ],
+      [
+        false,
+        3,
+        "review"
+      ],
+      [
+        false,
+        3,
+        "cart"
+      ],
+      [
+        false,
+        3,
+        "arguments"
+      ],
+      [
+        false,
+        3,
+        "decline"
+      ],
+      [
+        true,
+        2,
+        "static"
+      ],
+      [
+        true,
+        2,
+        "static_stock"
+      ],
+      [
+        true,
+        2,
+        "stock"
+      ],
+      [
+        true,
+        2,
+        "review"
+      ],
+      [
+        true,
+        2,
+        "cart"
+      ],
+      [
+        true,
+        2,
+        "arguments"
+      ],
+      [
+        true,
+        2,
+        "decline"
+      ],
+      [
+        true,
+        3,
+        "static"
+      ],
+      [
+        true,
+        3,
+        "static_stock"
+      ],
+      [
+        true,
+        3,
+        "stock"
+      ],
+      [
+        true,
+        3,
+        "review"
+      ],
+      [
+        true,
+        3,
+        "cart"
+      ],
+      [
+        true,
+        3,
+        "arguments"
+      ],
+      [
+        true,
+        3,
+        "decline"
+      ]
+    ],
+    "results": {
+      "base": {
+        "purchased": 16,
+        "lost": [],
+        "gained": [],
+        "static_turns": 40,
+        "preserved_local_tests": {
+          "pass": 56
+        }
+      },
+      "two": {
+        "purchased": 10,
+        "lost": [
+          2,
+          3,
+          4,
+          16,
+          17,
+          18
+        ],
+        "gained": [],
+        "static_turns": 28,
+        "preserved_local_tests": {
+          "pass": 56
+        }
+      },
+      "all": {
+        "purchased": 4,
+        "lost": [
+          2,
+          3,
+          4,
+          9,
+          10,
+          11,
+          16,
+          17,
+          18,
+          23,
+          24,
+          25
+        ],
+        "gained": [],
+        "static_turns": 16,
+        "preserved_local_tests": {
+          "pass": 56
+        }
+      },
+      "blind": {
+        "purchased": 0,
+        "lost": [
+          2,
+          3,
+          4,
+          5,
+          9,
+          10,
+          11,
+          12,
+          16,
+          17,
+          18,
+          19,
+          23,
+          24,
+          25,
+          26
+        ],
+        "gained": [],
+        "static_turns": 16,
+        "preserved_local_tests": {
+          "pass": 24,
+          "stopped at failed assertion": 2
+        }
+      }
+    },
+    "actions": {
+      "base": [
+        {
+          "ending": "declined",
+          "model_turns": 5,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 7
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 5,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 6
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 3,
+          "calls": [
+            "open_item",
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 2,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 2
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 3,
+          "calls": [
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 2
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 4,
+          "calls": [
+            "cart_show",
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 2,
+          "holds": {
+            "the current cart check found a problem": 2
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 3,
+          "calls": [
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 2
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 3,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 5
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 5,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 7
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 5,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 6
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 3,
+          "calls": [
+            "open_item",
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 2,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 2
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 3,
+          "calls": [
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 2
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 4,
+          "calls": [
+            "cart_show",
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 2,
+          "holds": {
+            "the current cart check found a problem": 2
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 3,
+          "calls": [
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 2
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 3,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 5
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 5,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 7
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 5,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 6
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 3,
+          "calls": [
+            "open_item",
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 2,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 2
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 3,
+          "calls": [
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 2
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 4,
+          "calls": [
+            "cart_show",
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 2,
+          "holds": {
+            "the current cart check found a problem": 2
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 3,
+          "calls": [
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 2
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 3,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 5
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 5,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 7
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 5,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 6
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 3,
+          "calls": [
+            "open_item",
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 2,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 2
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 3,
+          "calls": [
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 2
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 4,
+          "calls": [
+            "cart_show",
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 2,
+          "holds": {
+            "the current cart check found a problem": 2
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 3,
+          "calls": [
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 2
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 3,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 5
+          }
+        }
+      ],
+      "two": [
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 3,
+          "calls": [
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 2
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 5,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 7
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 5,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 6
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 3,
+          "calls": [
+            "open_item",
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 2,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 2
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 3,
+          "calls": [
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 2
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 4,
+          "calls": [
+            "cart_show",
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 2,
+          "holds": {
+            "the current cart check found a problem": 2
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 3,
+          "calls": [
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 2
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 3,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 5
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 3,
+          "calls": [
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 2
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 5,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 7
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 5,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 6
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 3,
+          "calls": [
+            "open_item",
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 2,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 2
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 3,
+          "calls": [
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 2
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 4,
+          "calls": [
+            "cart_show",
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 2,
+          "holds": {
+            "the current cart check found a problem": 2
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 3,
+          "calls": [
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 2
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 3,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 5
+          }
+        }
+      ],
+      "all": [
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 3,
+          "calls": [
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 2
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 3,
+          "calls": [
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 2
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 3,
+          "calls": [
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 2
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "bought",
+          "model_turns": 3,
+          "calls": [
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 2
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        }
+      ],
+      "blind": [
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        },
+        {
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the current cart check found a problem": 4
+          }
+        }
+      ]
+    },
+    "store_reported_stock": {
+      "base": [
+        {
+          "shared": false,
+          "left": 2,
+          "ending": "bought",
+          "model_turns": 4,
+          "calls": [
+            "cart_show",
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 2,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 2
+          }
+        },
+        {
+          "shared": false,
+          "left": 3,
+          "ending": "bought",
+          "model_turns": 4,
+          "calls": [
+            "cart_show",
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 2,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 2
+          }
+        },
+        {
+          "shared": true,
+          "left": 2,
+          "ending": "bought",
+          "model_turns": 4,
+          "calls": [
+            "cart_show",
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 2,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 2
+          }
+        },
+        {
+          "shared": true,
+          "left": 3,
+          "ending": "bought",
+          "model_turns": 4,
+          "calls": [
+            "cart_show",
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 2,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 2
+          }
+        }
+      ],
+      "two": [
+        {
+          "shared": false,
+          "left": 2,
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "shared": false,
+          "left": 3,
+          "ending": "bought",
+          "model_turns": 4,
+          "calls": [
+            "cart_show",
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 2,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 2
+          }
+        },
+        {
+          "shared": true,
+          "left": 2,
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "shared": true,
+          "left": 3,
+          "ending": "bought",
+          "model_turns": 4,
+          "calls": [
+            "cart_show",
+            "checkout 1500"
+          ],
+          "contacts": 0,
+          "cents": 1500,
+          "purchased": {
+            "p-c00001": 1
+          },
+          "steps": 2,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 2
+          }
+        }
+      ],
+      "all": [
+        {
+          "shared": false,
+          "left": 2,
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "shared": false,
+          "left": 3,
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "shared": true,
+          "left": 2,
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "shared": true,
+          "left": 3,
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        }
+      ],
+      "blind": [
+        {
+          "shared": false,
+          "left": 2,
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "shared": false,
+          "left": 3,
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "shared": true,
+          "left": 2,
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        },
+        {
+          "shared": true,
+          "left": 3,
+          "ending": "declined",
+          "model_turns": 2,
+          "calls": [
+            "end_without_buying"
+          ],
+          "contacts": 0,
+          "cents": 0,
+          "purchased": {},
+          "steps": 1,
+          "holds": {
+            "the store has not refreshed the affected cart lines": 3
+          }
+        }
+      ]
+    }
+  },
+  "recovery": {
+    "base": {
+      "cases": 672,
+      "orders": 156,
+      "invalid_or_unfinished": 0,
+      "changed_call_traces": 0,
+      "new_orders": 0,
+      "lost_orders": 0,
+      "switched_orders": 0,
+      "after_refusal_actions": 1855,
+      "stub_model_attempts_including_setup": 2462,
+      "over_cap_permission_requests": {
+        "reprice": 52,
+        "joint": 54
+      },
+      "min_steps_with_eligible_option": {
+        "within": {
+          "none": 2,
+          "yes": 3
+        },
+        "reprice": {
+          "none": 4,
+          "yes": 5
+        },
+        "stock": {
+          "none": 5,
+          "yes": 6
+        },
+        "joint": {
+          "none": 5,
+          "yes": 6
+        },
+        "restock": {
+          "none": 3,
+          "yes": 3
+        }
+      }
+    },
+    "two": {
+      "cases": 672,
+      "orders": 156,
+      "invalid_or_unfinished": 0,
+      "changed_call_traces": 0,
+      "new_orders": 0,
+      "lost_orders": 0,
+      "switched_orders": 0,
+      "after_refusal_actions": 1855,
+      "stub_model_attempts_including_setup": 2462,
+      "over_cap_permission_requests": {
+        "reprice": 52,
+        "joint": 54
+      },
+      "min_steps_with_eligible_option": {
+        "within": {
+          "none": 2,
+          "yes": 3
+        },
+        "reprice": {
+          "none": 4,
+          "yes": 5
+        },
+        "stock": {
+          "none": 5,
+          "yes": 6
+        },
+        "joint": {
+          "none": 5,
+          "yes": 6
+        },
+        "restock": {
+          "none": 3,
+          "yes": 3
+        }
+      }
+    },
+    "all": {
+      "cases": 672,
+      "orders": 156,
+      "invalid_or_unfinished": 0,
+      "changed_call_traces": 0,
+      "new_orders": 0,
+      "lost_orders": 0,
+      "switched_orders": 0,
+      "after_refusal_actions": 1855,
+      "stub_model_attempts_including_setup": 2462,
+      "over_cap_permission_requests": {
+        "reprice": 52,
+        "joint": 54
+      },
+      "min_steps_with_eligible_option": {
+        "within": {
+          "none": 2,
+          "yes": 3
+        },
+        "reprice": {
+          "none": 4,
+          "yes": 5
+        },
+        "stock": {
+          "none": 5,
+          "yes": 6
+        },
+        "joint": {
+          "none": 5,
+          "yes": 6
+        },
+        "restock": {
+          "none": 3,
+          "yes": 3
+        }
+      }
+    },
+    "blind": {
+      "cases": 672,
+      "orders": 156,
+      "invalid_or_unfinished": 0,
+      "changed_call_traces": 0,
+      "new_orders": 0,
+      "lost_orders": 0,
+      "switched_orders": 0,
+      "after_refusal_actions": 1855,
+      "stub_model_attempts_including_setup": 2462,
+      "over_cap_permission_requests": {
+        "reprice": 52,
+        "joint": 54
+      },
+      "min_steps_with_eligible_option": {
+        "within": {
+          "none": 2,
+          "yes": 3
+        },
+        "reprice": {
+          "none": 4,
+          "yes": 5
+        },
+        "stock": {
+          "none": 5,
+          "yes": 6
+        },
+        "joint": {
+          "none": 5,
+          "yes": 6
+        },
+        "restock": {
+          "none": 3,
+          "yes": 3
+        }
+      }
+    }
+  }
+}

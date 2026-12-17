@@ -1,0 +1,47 @@
+{
+  "control": "0a2813d4f4967f5ee85071af0353de5f6c1bc0c7d23c7b56783772a17565c940",
+  "trial": "a319305ba769f466a4c5388201af34041bcced788025890a91e6f14ef6cec03c",
+  "python": "3.12.15",
+  "method": "101 alternating warmed process CPU samples per arm. Three calls traced separately. Repeated ingestion of the same 128 products, enum discovery and checkout. Identical state and no dispatch. Helper counts use another pass. Host timings do not predict live deadlines.",
+  "measurements": {
+    "schema": {
+      "helper_calls": 54,
+      "frozen": {
+        "median_us": 9.03,
+        "p95_us": 9.51,
+        "peak_traced_bytes": 1736
+      },
+      "trial": {
+        "median_us": 10.57,
+        "p95_us": 10.96,
+        "peak_traced_bytes": 1736
+      }
+    },
+    "checkout": {
+      "helper_calls": 165,
+      "frozen": {
+        "median_us": 310.94,
+        "p95_us": 543.89,
+        "peak_traced_bytes": 3872
+      },
+      "trial": {
+        "median_us": 319.07,
+        "p95_us": 519.88,
+        "peak_traced_bytes": 3992
+      }
+    },
+    "read": {
+      "helper_calls": 1281,
+      "frozen": {
+        "median_us": 754.77,
+        "p95_us": 1361.02,
+        "peak_traced_bytes": 37184
+      },
+      "trial": {
+        "median_us": 801.31,
+        "p95_us": 1430.43,
+        "peak_traced_bytes": 37184
+      }
+    }
+  }
+}

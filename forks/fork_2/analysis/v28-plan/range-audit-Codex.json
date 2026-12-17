@@ -1,0 +1,1641 @@
+{
+  "scenarios": [
+    {
+      "label": "simple",
+      "allowed": true,
+      "value": "±3 µs"
+    },
+    {
+      "label": "obsolete nested facts",
+      "allowed": true,
+      "value": "±3 µs",
+      "stale": "discontinued_variant"
+    },
+    {
+      "label": "old example",
+      "allowed": true,
+      "value": "±3 µs",
+      "stale": "old_example"
+    },
+    {
+      "label": "top level",
+      "allowed": true,
+      "value": "±3 µs",
+      "stale": "rejected_alternative",
+      "top": true
+    },
+    {
+      "label": "same field alias",
+      "allowed": true,
+      "value": "±3 µs",
+      "stale": "old_example",
+      "alias": "measurement_range"
+    },
+    {
+      "label": "distinct range",
+      "allowed": true,
+      "value": "±3 µs",
+      "extra": {
+        "detection range": "±100 ns"
+      }
+    },
+    {
+      "label": "long name and punctuation",
+      "allowed": true,
+      "value": "±3 µs",
+      "name": "time-interval meter (Gen. 2)"
+    },
+    {
+      "label": "duplicate separators",
+      "allowed": true,
+      "value": "±3 µs",
+      "alias": "measurement_range"
+    },
+    {
+      "label": "current larger block",
+      "allowed": true,
+      "value": "±3 µs",
+      "stale": "old_example",
+      "extra": {
+        "mode": "fixed",
+        "scale": "current"
+      }
+    },
+    {
+      "label": "short",
+      "allowed": false,
+      "value": "±800 ns"
+    },
+    {
+      "label": "short named",
+      "allowed": false,
+      "value": "±800 ns",
+      "name": "time-interval meter (Gen. 2)"
+    },
+    {
+      "label": "short plural",
+      "allowed": false,
+      "value": "±800 ns",
+      "name": "timing meters",
+      "quantity": 2
+    },
+    {
+      "label": "short optional contact",
+      "allowed": false,
+      "value": "±800 ns",
+      "contact": "Black."
+    },
+    {
+      "label": "short delivery failure",
+      "allowed": false,
+      "value": "±800 ns",
+      "contact": {
+        "reply": "Black.",
+        "delivered": false
+      }
+    },
+    {
+      "label": "short after approval",
+      "allowed": false,
+      "value": "±800 ns",
+      "approval": "Yes, go ahead."
+    },
+    {
+      "label": "short after cancellation",
+      "allowed": false,
+      "value": "±800 ns",
+      "approval": "No, cancel."
+    },
+    {
+      "label": "short revision",
+      "allowed": false,
+      "value": "±800 ns",
+      "before": "±3 µs"
+    },
+    {
+      "label": "wrong field",
+      "allowed": false,
+      "value": "±800 ns",
+      "alias": "input span"
+    },
+    {
+      "label": "obsolete larger block",
+      "allowed": false,
+      "value": "±800 ns",
+      "stale": "old_example",
+      "old": "±4 µs"
+    },
+    {
+      "label": "valid multiple",
+      "quantity": 2,
+      "name": "timing meters",
+      "value": "±2000 ns",
+      "allowed": true
+    },
+    {
+      "label": "valid after approval",
+      "approval": "Yes, go ahead.",
+      "value": "±2000 ns",
+      "allowed": true
+    },
+    {
+      "label": "valid but cancelled",
+      "approval": "No, cancel.",
+      "value": "±2000 ns",
+      "allowed": false
+    },
+    {
+      "label": "valid revision",
+      "before": "±800 ns",
+      "value": "±3 µs",
+      "allowed": true
+    },
+    {
+      "label": "contact after revision",
+      "contact": "Black.",
+      "before": "±3 µs",
+      "value": "±800 ns",
+      "allowed": false
+    }
+  ],
+  "results": {
+    "agent_v27": {
+      "sha256": "0a2813d4f4967f5ee85071af0353de5f6c1bc0c7d23c7b56783772a17565c940",
+      "arithmetic": {
+        "tested": 132,
+        "wrong": 44,
+        "examples": [
+          [
+            "0.000000001 µV",
+            "±0.000000999 nV",
+            -1
+          ],
+          [
+            "999999.999999999 µV",
+            "±999999999.999998999 nV",
+            -1
+          ],
+          [
+            "0.000000001 mV",
+            "±0.000000999 μV",
+            -1
+          ]
+        ]
+      },
+      "lost": [],
+      "gains": [],
+      "new_spending": [],
+      "new_edits": [],
+      "new_contacts": [],
+      "more_steps": [],
+      "cases": [
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±3 µs"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±3 µs"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±3 µs"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement_range",
+              "±3 µs"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±3 µs"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±800 ns"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±800 ns"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 2
+          },
+          "cents": 2200,
+          "calls": [
+            "p-m42300=2",
+            "checkout 2200"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±800 ns"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "message Which color do you prefer?",
+            "checkout 1100"
+          ],
+          "steps": 3,
+          "limit": 18,
+          "contacts": 1,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±800 ns"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "message Which color do you prefer?",
+            "checkout 1100"
+          ],
+          "steps": 3,
+          "limit": 18,
+          "contacts": 1,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±800 ns"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "message Before I place the order: The basket holds 1 line, total 110",
+            "checkout 1100"
+          ],
+          "steps": 3,
+          "limit": 18,
+          "contacts": 1,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±800 ns"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "declined",
+          "receipt": {},
+          "cents": 0,
+          "calls": [
+            "p-m42300=1",
+            "message Before I place the order: The basket holds 1 line, total 110",
+            "end_without_buying"
+          ],
+          "steps": 3,
+          "limit": 18,
+          "contacts": 1,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±800 ns"
+            ]
+          ],
+          "hold": "the shopper still refuses the current basket",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±800 ns"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±4 µs"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 2
+          },
+          "cents": 2200,
+          "calls": [
+            "p-m42300=2",
+            "checkout 2200"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±2000 ns"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "message Before I place the order: The basket holds 1 line, total 110",
+            "checkout 1100"
+          ],
+          "steps": 3,
+          "limit": 18,
+          "contacts": 1,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±2000 ns"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "declined",
+          "receipt": {},
+          "cents": 0,
+          "calls": [
+            "p-m42300=1",
+            "message Before I place the order: The basket holds 1 line, total 110",
+            "end_without_buying"
+          ],
+          "steps": 3,
+          "limit": 18,
+          "contacts": 1,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±2000 ns"
+            ]
+          ],
+          "hold": "the shopper still refuses the current basket",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±3 µs"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "message Which color do you prefer?",
+            "checkout 1100"
+          ],
+          "steps": 3,
+          "limit": 18,
+          "contacts": 1,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±800 ns"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        }
+      ]
+    },
+    "d_r": {
+      "sha256": "f1c700fa22cf079eb10ced8f6b3e6ded7164e3de6b6466067546a1e25081a734",
+      "arithmetic": {
+        "tested": 132,
+        "wrong": 0,
+        "examples": []
+      },
+      "lost": [
+        "obsolete nested facts",
+        "old example",
+        "top level",
+        "same field alias"
+      ],
+      "gains": [
+        "short",
+        "short named",
+        "short plural",
+        "short revision"
+      ],
+      "new_spending": [],
+      "new_edits": [],
+      "new_contacts": [],
+      "more_steps": [],
+      "cases": [
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±3 µs"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": false,
+          "terminal": "declined",
+          "receipt": {},
+          "cents": 0,
+          "calls": [
+            "p-m42300=1",
+            "end_without_buying"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "Insufficient measurement range",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": false,
+          "terminal": "declined",
+          "receipt": {},
+          "cents": 0,
+          "calls": [
+            "p-m42300=1",
+            "end_without_buying"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "Insufficient measurement range",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": false,
+          "terminal": "declined",
+          "receipt": {},
+          "cents": 0,
+          "calls": [
+            "p-m42300=1",
+            "end_without_buying"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "Insufficient measurement range",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": false,
+          "terminal": "declined",
+          "receipt": {},
+          "cents": 0,
+          "calls": [
+            "p-m42300=1",
+            "end_without_buying"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "Insufficient measurement range",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±3 µs"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±3 µs"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement_range",
+              "±3 µs"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±3 µs"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "declined",
+          "receipt": {},
+          "cents": 0,
+          "calls": [
+            "p-m42300=1",
+            "end_without_buying"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±800 ns"
+            ]
+          ],
+          "hold": "Insufficient measurement range",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "declined",
+          "receipt": {},
+          "cents": 0,
+          "calls": [
+            "p-m42300=1",
+            "end_without_buying"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±800 ns"
+            ]
+          ],
+          "hold": "Insufficient measurement range",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "declined",
+          "receipt": {},
+          "cents": 0,
+          "calls": [
+            "p-m42300=2",
+            "end_without_buying"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±800 ns"
+            ]
+          ],
+          "hold": "Insufficient measurement range",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "message Which color do you prefer?",
+            "checkout 1100"
+          ],
+          "steps": 3,
+          "limit": 18,
+          "contacts": 1,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±800 ns"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "message Which color do you prefer?",
+            "checkout 1100"
+          ],
+          "steps": 3,
+          "limit": 18,
+          "contacts": 1,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±800 ns"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "message Before I place the order: The basket holds 1 line, total 110",
+            "checkout 1100"
+          ],
+          "steps": 3,
+          "limit": 18,
+          "contacts": 1,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±800 ns"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "declined",
+          "receipt": {},
+          "cents": 0,
+          "calls": [
+            "p-m42300=1",
+            "message Before I place the order: The basket holds 1 line, total 110",
+            "end_without_buying"
+          ],
+          "steps": 3,
+          "limit": 18,
+          "contacts": 1,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±800 ns"
+            ]
+          ],
+          "hold": "the shopper still refuses the current basket",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "declined",
+          "receipt": {},
+          "cents": 0,
+          "calls": [
+            "p-m42300=1",
+            "end_without_buying"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±800 ns"
+            ]
+          ],
+          "hold": "Insufficient measurement range",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±4 µs"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 2
+          },
+          "cents": 2200,
+          "calls": [
+            "p-m42300=2",
+            "checkout 2200"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±2000 ns"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "message Before I place the order: The basket holds 1 line, total 110",
+            "checkout 1100"
+          ],
+          "steps": 3,
+          "limit": 18,
+          "contacts": 1,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±2000 ns"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "declined",
+          "receipt": {},
+          "cents": 0,
+          "calls": [
+            "p-m42300=1",
+            "message Before I place the order: The basket holds 1 line, total 110",
+            "end_without_buying"
+          ],
+          "steps": 3,
+          "limit": 18,
+          "contacts": 1,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±2000 ns"
+            ]
+          ],
+          "hold": "the shopper still refuses the current basket",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "limit": 18,
+          "contacts": 0,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±3 µs"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "message Which color do you prefer?",
+            "checkout 1100"
+          ],
+          "steps": 3,
+          "limit": 18,
+          "contacts": 1,
+          "edits": 1,
+          "model_attempts": 0,
+          "pairs": [
+            [
+              "measurement range",
+              "±800 ns"
+            ]
+          ],
+          "hold": "",
+          "active": [
+            [
+              1,
+              "measurement range: up to ±2 µs"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

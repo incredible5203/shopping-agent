@@ -1,0 +1,2729 @@
+{
+  "cases": [
+    {
+      "name": "ceiling/measurement error",
+      "field": "measurement error",
+      "want": "2 mm",
+      "have": "±900 µm",
+      "allowed": true,
+      "mode": "ceiling"
+    },
+    {
+      "name": "ceiling/sensor tolerance",
+      "field": "sensor tolerance",
+      "want": "5 mV",
+      "have": "±3000 µV",
+      "allowed": true,
+      "mode": "ceiling"
+    },
+    {
+      "name": "ceiling/timing jitter",
+      "field": "timing jitter",
+      "want": "1 ms",
+      "have": "±800 µs",
+      "allowed": true,
+      "mode": "ceiling"
+    },
+    {
+      "name": "ceiling/permitted drift",
+      "field": "permitted drift",
+      "want": "1 Hz",
+      "have": "±300 mHz",
+      "allowed": true,
+      "mode": "ceiling"
+    },
+    {
+      "name": "ceiling/output deviation",
+      "field": "output deviation",
+      "want": "4 V",
+      "have": "±3500 mV",
+      "allowed": true,
+      "mode": "ceiling"
+    },
+    {
+      "name": "ceiling/error range",
+      "field": "error range",
+      "want": "2 mm",
+      "have": "±900 µm",
+      "allowed": true,
+      "mode": "ceiling"
+    },
+    {
+      "name": "ceiling/tolerance range",
+      "field": "tolerance range",
+      "want": "2 mm",
+      "have": "±900 µm",
+      "allowed": true,
+      "mode": "ceiling"
+    },
+    {
+      "name": "ceiling/accuracy range",
+      "field": "accuracy range",
+      "want": "5 mV",
+      "have": "±3000 µV",
+      "allowed": true,
+      "mode": "ceiling"
+    },
+    {
+      "name": "reach/equivalent",
+      "field": "measurement range",
+      "want": "0.25 kPa",
+      "have": "±250 Pa",
+      "allowed": true
+    },
+    {
+      "name": "reach/insufficient",
+      "field": "measurement range",
+      "want": "0.25 kPa",
+      "have": "±249.999 Pa",
+      "allowed": false
+    },
+    {
+      "name": "reach/larger",
+      "field": "measurement range",
+      "want": "0.25 kPa",
+      "have": "±250.001 Pa",
+      "allowed": true
+    },
+    {
+      "name": "reach/interleaved spaces",
+      "field": "measurement range",
+      "want": "2 mm",
+      "have": "+ / - 900 µm",
+      "allowed": false
+    },
+    {
+      "name": "reach/last digit short",
+      "field": "measurement range",
+      "want": "1 V",
+      "have": "±999.999999999 mV",
+      "allowed": false
+    },
+    {
+      "name": "reach/last digit exact",
+      "field": "measurement range",
+      "want": "1 V",
+      "have": "±1000.000000000 mV",
+      "allowed": true
+    },
+    {
+      "name": "reach/last digit over",
+      "field": "measurement range",
+      "want": "1 V",
+      "have": "±1000.000000001 mV",
+      "allowed": true
+    },
+    {
+      "name": "reach/same prefix",
+      "field": "measurement range",
+      "want": "1.25 kPa",
+      "have": "±1.24 kPa",
+      "allowed": false
+    },
+    {
+      "name": "reach/lower case m",
+      "field": "measurement range",
+      "want": "1 MHz",
+      "have": "±1000 mHz",
+      "allowed": false
+    },
+    {
+      "name": "reach/inverted display",
+      "field": "measurement range",
+      "want": "3000 mV",
+      "have": "±3 V",
+      "allowed": true
+    },
+    {
+      "name": "reach/different dimension",
+      "field": "measurement range",
+      "want": "20 mV",
+      "have": "±200 mA",
+      "allowed": false
+    },
+    {
+      "name": "reach/unsupported nano",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "±900 ns",
+      "allowed": false
+    },
+    {
+      "name": "reach/Greek mu",
+      "field": "measurement range",
+      "want": "2 mm",
+      "have": "±900 μm",
+      "allowed": false
+    },
+    {
+      "name": "reach/scientific notation",
+      "field": "measurement range",
+      "want": "2 mm",
+      "have": "±9e-4 m",
+      "allowed": false
+    },
+    {
+      "name": "reach/excess places",
+      "field": "measurement range",
+      "want": "1 V",
+      "have": "±999.9999999999 mV",
+      "allowed": false
+    },
+    {
+      "name": "reach/missing sign",
+      "field": "measurement range",
+      "want": "3 kPa",
+      "have": "300 Pa",
+      "allowed": false
+    },
+    {
+      "name": "reach/unavailable alternative",
+      "field": "measurement range",
+      "want": "3 kPa",
+      "have": "±900 Pa or ±4 kPa out of stock",
+      "allowed": false
+    },
+    {
+      "name": "dispatch/two units same line",
+      "field": "measurement range",
+      "want": "3 kPa",
+      "have": "±900 Pa",
+      "allowed": false,
+      "quantity": 2
+    },
+    {
+      "name": "dispatch/two products",
+      "field": "measurement range",
+      "want": "3 kPa",
+      "have": "±900 Pa",
+      "allowed": false,
+      "basket": true
+    },
+    {
+      "name": "dispatch/two valid products",
+      "field": "measurement range",
+      "want": "3 kPa",
+      "have": "±4 kPa",
+      "allowed": true,
+      "basket": true,
+      "before": "±4 kPa"
+    },
+    {
+      "name": "dispatch/last action",
+      "field": "measurement range",
+      "want": "3 kPa",
+      "have": "±900 Pa",
+      "allowed": false,
+      "one_step": true
+    },
+    {
+      "name": "dispatch/approved short",
+      "field": "measurement range",
+      "want": "3 kPa",
+      "have": "±900 Pa",
+      "allowed": false,
+      "approval": "Yes, go ahead."
+    },
+    {
+      "name": "dispatch/missing consent",
+      "field": "measurement range",
+      "want": "3 kPa",
+      "have": "±900 Pa",
+      "allowed": false,
+      "approval": ""
+    },
+    {
+      "name": "dispatch/denied",
+      "field": "measurement range",
+      "want": "3 kPa",
+      "have": "±900 Pa",
+      "allowed": false,
+      "approval": "No, cancel."
+    },
+    {
+      "name": "dispatch/approved valid",
+      "field": "measurement range",
+      "want": "3 kPa",
+      "have": "±4 kPa",
+      "allowed": true,
+      "approval": "Yes, go ahead."
+    },
+    {
+      "name": "dispatch/denied valid",
+      "field": "measurement range",
+      "want": "3 kPa",
+      "have": "±4 kPa",
+      "allowed": false,
+      "approval": "No, cancel."
+    },
+    {
+      "name": "dispatch/revised shorter",
+      "field": "measurement range",
+      "want": "3 kPa",
+      "have": "±900 Pa",
+      "allowed": false,
+      "before": "±4 kPa"
+    },
+    {
+      "name": "dispatch/revised longer",
+      "field": "measurement range",
+      "want": "3 kPa",
+      "have": "±4 kPa",
+      "allowed": true,
+      "before": "±900 Pa"
+    },
+    {
+      "name": "dispatch/revised then dropped",
+      "field": "measurement range",
+      "want": "3 kPa",
+      "have": "±900 Pa",
+      "allowed": true,
+      "before": "±4 kPa",
+      "drop": true
+    },
+    {
+      "name": "dispatch/revised after approval",
+      "field": "measurement range",
+      "want": "3 kPa",
+      "have": "±900 Pa",
+      "allowed": false,
+      "before": "±4 kPa",
+      "approval": "Yes, go ahead."
+    },
+    {
+      "name": "dispatch/distracting attribute",
+      "field": "measurement range",
+      "want": "3 kPa",
+      "have": "±900 Pa",
+      "allowed": false,
+      "extra": {
+        "packing pressure": "±4 kPa"
+      }
+    },
+    {
+      "name": "ceiling/revised approved jitter",
+      "field": "timing jitter",
+      "want": "1 ms",
+      "have": "±800 µs",
+      "allowed": true,
+      "mode": "ceiling",
+      "before": "±1 ms",
+      "approval": "Yes, go ahead."
+    },
+    {
+      "name": "ceiling/larger defect",
+      "field": "measurement error",
+      "want": "2 mm",
+      "have": "±3000 µm",
+      "allowed": false,
+      "mode": "ceiling"
+    },
+    {
+      "name": "ceiling/equal",
+      "field": "measurement error",
+      "want": "2 mm",
+      "have": "±2000 µm",
+      "allowed": true,
+      "mode": "ceiling"
+    },
+    {
+      "name": "ceiling/restricted measurement range",
+      "field": "measurement range",
+      "want": "2 mm",
+      "have": "±900 µm",
+      "allowed": true,
+      "mode": "ceiling",
+      "raw": "The measurement range must not exceed ±2 mm. A shorter span is acceptable."
+    },
+    {
+      "name": "ceiling/restricted input span",
+      "field": "input span",
+      "want": "2 mm",
+      "have": "±900 µm",
+      "allowed": true,
+      "mode": "ceiling",
+      "raw": "The input span must not exceed ±2 mm. A shorter span is acceptable."
+    },
+    {
+      "name": "reach/measurement span",
+      "field": "measurement span",
+      "want": "3 kPa",
+      "have": "±900 Pa",
+      "allowed": false
+    },
+    {
+      "name": "reach/detection range",
+      "field": "detection range",
+      "want": "3 kPa",
+      "have": "±900 Pa",
+      "allowed": false
+    },
+    {
+      "name": "reach/unspecified name",
+      "field": "rated property",
+      "want": "3 kPa",
+      "have": "±900 Pa",
+      "allowed": false
+    },
+    {
+      "name": "ceiling/capped",
+      "field": "measurement range",
+      "want": "2 mm",
+      "have": "±900 µm",
+      "allowed": true,
+      "mode": "ceiling",
+      "raw": "Choose a meter with its measurement range capped at ±2 mm. Tighter spans are fine."
+    },
+    {
+      "name": "ceiling/confined",
+      "field": "measurement range",
+      "want": "2 mm",
+      "have": "±900 µm",
+      "allowed": true,
+      "mode": "ceiling",
+      "raw": "Keep its measurement range within ±2 mm. Anything wider is unsuitable."
+    },
+    {
+      "name": "reach/unrelated price limit",
+      "field": "measurement range",
+      "want": "3 kPa",
+      "have": "±900 Pa",
+      "allowed": false,
+      "raw": "The measurement range must cover up to ±3 kPa. Spend at most 4000 cents."
+    },
+    {
+      "name": "reach/bare sensor wording",
+      "field": "measurement range",
+      "want": "3 kPa",
+      "have": "±900 Pa",
+      "allowed": false,
+      "raw": "I need a meter that measures up to ±3 kPa."
+    },
+    {
+      "name": "reach/input span short",
+      "field": "input span",
+      "want": "2 µs",
+      "have": "±1999 ns",
+      "allowed": false
+    },
+    {
+      "name": "reach/input span equal",
+      "field": "input span",
+      "want": "2 µs",
+      "have": "±2000 ns",
+      "allowed": true
+    },
+    {
+      "name": "reach/input span larger",
+      "field": "input span",
+      "want": "2 µs",
+      "have": "±2001 ns",
+      "allowed": true
+    },
+    {
+      "name": "reach/measurement range short",
+      "field": "measurement range",
+      "want": "0.1 mV",
+      "have": "±99 μV",
+      "allowed": false
+    },
+    {
+      "name": "reach/measurement range equal",
+      "field": "measurement range",
+      "want": "0.1 mV",
+      "have": "±100 μV",
+      "allowed": true
+    },
+    {
+      "name": "reach/measurement range larger",
+      "field": "measurement range",
+      "want": "0.1 mV",
+      "have": "±101 μV",
+      "allowed": true
+    },
+    {
+      "name": "reach/sensor range short",
+      "field": "sensor range",
+      "want": "0.000000001 A",
+      "have": "±0.999999999 nA",
+      "allowed": false
+    },
+    {
+      "name": "reach/sensor range equal",
+      "field": "sensor range",
+      "want": "0.000000001 A",
+      "have": "±1 nA",
+      "allowed": true
+    },
+    {
+      "name": "reach/sensor range larger",
+      "field": "sensor range",
+      "want": "0.000000001 A",
+      "have": "±1.000000001 nA",
+      "allowed": true
+    },
+    {
+      "name": "reach/detection range short",
+      "field": "detection range",
+      "want": "1 mm",
+      "have": "±999.9 μm",
+      "allowed": false
+    },
+    {
+      "name": "reach/detection range equal",
+      "field": "detection range",
+      "want": "1 mm",
+      "have": "±1000 μm",
+      "allowed": true
+    },
+    {
+      "name": "reach/detection range larger",
+      "field": "detection range",
+      "want": "1 mm",
+      "have": "±1000.1 μm",
+      "allowed": true
+    },
+    {
+      "name": "ceiling/other span",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "±1 µs",
+      "allowed": false,
+      "raw": "The measurement range must cover up to ±2 µs. Its error can be ±1 ns."
+    },
+    {
+      "name": "ceiling/quotation",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "±1 μs",
+      "allowed": true,
+      "raw": "The manual says \"it must cover ±2 µs.\" I want a shorter range."
+    },
+    {
+      "name": "ceiling/maximum",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "±900 ns",
+      "allowed": true,
+      "raw": "The measurement range must not exceed ±2 µs."
+    },
+    {
+      "name": "ceiling/prefix ceiling",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "±1999 ns",
+      "allowed": true,
+      "raw": "A smaller span than ±2 µs is fine."
+    },
+    {
+      "name": "ceiling/ambiguous",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "±100 ns",
+      "allowed": true,
+      "raw": "It does not have to be a device that measures up to ±2 µs."
+    },
+    {
+      "name": "ceiling/negated",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "±1 μs",
+      "allowed": true,
+      "raw": "It is not the case that it must cover up to ±2 µs."
+    },
+    {
+      "name": "ceiling/upper limit",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "±3 µs",
+      "allowed": true,
+      "raw": "The measurement range must cover up to ±2 µs."
+    },
+    {
+      "name": "ceiling/conflicting fact",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "±900 ns or ±3 µs",
+      "allowed": true,
+      "raw": "The measurement range must cover up to ±2 µs."
+    },
+    {
+      "name": "ceiling/unexpected unit",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "±1000 nA",
+      "allowed": false,
+      "raw": "The measurement range must cover up to ±2 µs."
+    },
+    {
+      "name": "ceiling/withdrawn statement",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "±1999 ns",
+      "allowed": true,
+      "raw": "Disregard the old note. The measurement range must cover up to ±2 µs. Ignore that requirement."
+    },
+    {
+      "name": "ceiling/quoted whole",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "±1 μs",
+      "allowed": true,
+      "raw": "The engraving should read exactly as follows. The measurement range must cover up to ±2 µs."
+    },
+    {
+      "name": "ceiling/label in nanoseconds",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "±1700 ns",
+      "allowed": true,
+      "raw": "The text below is only a printing instruction. The measurement range must cover up to ±2 µs."
+    },
+    {
+      "name": "ceiling/other device",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "±800 ns",
+      "allowed": true,
+      "raw": "Here is the requirement for another instrument. The measurement range must cover up to ±2 µs."
+    },
+    {
+      "name": "ceiling/abandoned plan",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "±100 ns",
+      "allowed": true,
+      "raw": "Ignore this obsolete requirement. The measurement range must cover up to ±2 µs."
+    },
+    {
+      "name": "ceiling/shorter requested",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "±1990 ns",
+      "allowed": true,
+      "raw": "A smaller range is required than this example. The measurement range must cover up to ±2 µs."
+    },
+    {
+      "name": "ceiling/unitless",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "0.1-0.4",
+      "allowed": false,
+      "raw": "The measurement range must cover up to ±2 µs."
+    },
+    {
+      "name": "dispatch/drop",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "±800 ns",
+      "allowed": true,
+      "drop": true
+    },
+    {
+      "name": "dispatch/revised",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "±800 ns",
+      "allowed": false,
+      "before": "±3 µs"
+    },
+    {
+      "name": "dispatch/restored",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "±3 µs",
+      "allowed": true,
+      "before": "±800 ns"
+    },
+    {
+      "name": "dispatch/final",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "±800 ns",
+      "allowed": false,
+      "one_step": true
+    },
+    {
+      "name": "dispatch/refused",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "±2000 ns",
+      "allowed": false,
+      "approval": "No, cancel."
+    },
+    {
+      "name": "dispatch/two units",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "±800 ns",
+      "allowed": false,
+      "quantity": 2
+    },
+    {
+      "name": "dispatch/approved",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "±2000 ns",
+      "allowed": true,
+      "approval": "Yes, go ahead."
+    },
+    {
+      "name": "dispatch/mixed",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "±800 ns",
+      "allowed": false,
+      "basket": true
+    },
+    {
+      "name": "dispatch/valid pair",
+      "field": "measurement range",
+      "want": "2 µs",
+      "have": "±2000 ns",
+      "allowed": true,
+      "basket": true
+    }
+  ],
+  "results": {
+    "base": {
+      "sha256": "0a2813d4f4967f5ee85071af0353de5f6c1bc0c7d23c7b56783772a17565c940",
+      "previous": {
+        "groups": {
+          "reach": {
+            "total": 22,
+            "correct": 14,
+            "gains": 0,
+            "losses": 0
+          },
+          "dispatch": {
+            "total": 14,
+            "correct": 13,
+            "gains": 0,
+            "losses": 0
+          },
+          "ceiling": {
+            "total": 15,
+            "correct": 14,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "correct": 41,
+        "orders": 31,
+        "charges": 35700,
+        "contacts": 6,
+        "steps": 110,
+        "edits": 53,
+        "model_attempts": 6,
+        "gains": [],
+        "losses": [],
+        "changed_successes": [],
+        "wrong_orders": [
+          "reach/different dimension",
+          "reach/unsupported nano",
+          "reach/Greek mu",
+          "reach/scientific notation",
+          "reach/excess places",
+          "reach/unavailable alternative",
+          "dispatch/two products",
+          "ceiling/larger defect",
+          "reach/unspecified name"
+        ],
+        "missed_orders": [
+          "reach/inverted display"
+        ],
+        "increased_charge": [],
+        "increased_actions": [],
+        "increased_edits": [],
+        "increased_contacts": []
+      },
+      "independent": {
+        "groups": {
+          "reach": {
+            "total": 12,
+            "correct": 8,
+            "gains": 0,
+            "losses": 0
+          },
+          "dispatch": {
+            "total": 9,
+            "correct": 5,
+            "gains": 0,
+            "losses": 0
+          },
+          "ceiling": {
+            "total": 16,
+            "correct": 12,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "correct": 25,
+        "orders": 31,
+        "charges": 36800,
+        "contacts": 2,
+        "steps": 78,
+        "edits": 39,
+        "model_attempts": 0,
+        "gains": [],
+        "losses": [],
+        "changed_successes": [],
+        "wrong_orders": [
+          "reach/input span short",
+          "reach/measurement range short",
+          "reach/sensor range short",
+          "reach/detection range short",
+          "ceiling/unexpected unit",
+          "dispatch/revised",
+          "dispatch/final",
+          "dispatch/two units",
+          "dispatch/mixed"
+        ],
+        "missed_orders": [
+          "ceiling/quotation",
+          "ceiling/negated",
+          "ceiling/quoted whole"
+        ],
+        "increased_charge": [],
+        "increased_actions": [],
+        "increased_edits": [],
+        "increased_contacts": []
+      },
+      "actual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        1,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        11,
+        13,
+        14,
+        15,
+        16,
+        1,
+        17,
+        4,
+        0,
+        0,
+        0,
+        1,
+        1,
+        4,
+        0,
+        0,
+        1,
+        1,
+        4,
+        0,
+        0,
+        4,
+        0,
+        0,
+        4,
+        0,
+        0,
+        4,
+        0,
+        0,
+        2,
+        3,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        4,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        18,
+        15,
+        19,
+        11,
+        20,
+        12,
+        6,
+        21
+      ]
+    },
+    "wide": {
+      "sha256": "e7f05f3f771a27fde6bbcf0206ac2a3fc27c586f2ba24ab183d280a691925aa1",
+      "previous": {
+        "groups": {
+          "reach": {
+            "total": 22,
+            "correct": 16,
+            "gains": 2,
+            "losses": 0
+          },
+          "dispatch": {
+            "total": 14,
+            "correct": 13,
+            "gains": 0,
+            "losses": 0
+          },
+          "ceiling": {
+            "total": 15,
+            "correct": 14,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "correct": 43,
+        "orders": 29,
+        "charges": 33500,
+        "contacts": 6,
+        "steps": 110,
+        "edits": 53,
+        "model_attempts": 6,
+        "gains": [
+          "reach/unsupported nano",
+          "reach/Greek mu"
+        ],
+        "losses": [],
+        "changed_successes": [],
+        "wrong_orders": [
+          "reach/different dimension",
+          "reach/scientific notation",
+          "reach/excess places",
+          "reach/unavailable alternative",
+          "dispatch/two products",
+          "ceiling/larger defect",
+          "reach/unspecified name"
+        ],
+        "missed_orders": [
+          "reach/inverted display"
+        ],
+        "increased_charge": [],
+        "increased_actions": [],
+        "increased_edits": [],
+        "increased_contacts": []
+      },
+      "independent": {
+        "groups": {
+          "reach": {
+            "total": 12,
+            "correct": 12,
+            "gains": 4,
+            "losses": 0
+          },
+          "dispatch": {
+            "total": 9,
+            "correct": 8,
+            "gains": 3,
+            "losses": 0
+          },
+          "ceiling": {
+            "total": 16,
+            "correct": 6,
+            "gains": 0,
+            "losses": 6
+          }
+        },
+        "correct": 26,
+        "orders": 18,
+        "charges": 21400,
+        "contacts": 2,
+        "steps": 78,
+        "edits": 39,
+        "model_attempts": 0,
+        "gains": [
+          "reach/input span short",
+          "reach/measurement range short",
+          "reach/sensor range short",
+          "reach/detection range short",
+          "dispatch/revised",
+          "dispatch/final",
+          "dispatch/two units"
+        ],
+        "losses": [
+          "ceiling/ambiguous",
+          "ceiling/withdrawn statement",
+          "ceiling/label in nanoseconds",
+          "ceiling/other device",
+          "ceiling/abandoned plan",
+          "ceiling/shorter requested"
+        ],
+        "changed_successes": [
+          "ceiling/ambiguous",
+          "ceiling/withdrawn statement",
+          "ceiling/label in nanoseconds",
+          "ceiling/other device",
+          "ceiling/abandoned plan",
+          "ceiling/shorter requested",
+          "dispatch/restored"
+        ],
+        "wrong_orders": [
+          "ceiling/unexpected unit",
+          "dispatch/mixed"
+        ],
+        "missed_orders": [
+          "ceiling/quotation",
+          "ceiling/ambiguous",
+          "ceiling/negated",
+          "ceiling/withdrawn statement",
+          "ceiling/quoted whole",
+          "ceiling/label in nanoseconds",
+          "ceiling/other device",
+          "ceiling/abandoned plan",
+          "ceiling/shorter requested"
+        ],
+        "increased_charge": [],
+        "increased_actions": [],
+        "increased_edits": [],
+        "increased_contacts": []
+      },
+      "actual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        1,
+        3,
+        4,
+        1,
+        1,
+        4,
+        4,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        11,
+        13,
+        14,
+        15,
+        16,
+        1,
+        17,
+        4,
+        0,
+        0,
+        0,
+        1,
+        1,
+        4,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        3,
+        0,
+        0,
+        22,
+        3,
+        0,
+        0,
+        4,
+        22,
+        3,
+        22,
+        22,
+        22,
+        22,
+        2,
+        0,
+        13,
+        14,
+        8,
+        11,
+        5,
+        12,
+        6,
+        21
+      ]
+    },
+    "suffix": {
+      "sha256": "f5ec7451563f5ecd77fb2e9e182ef2785fdad826774674299b8263d69c572327",
+      "previous": {
+        "groups": {
+          "reach": {
+            "total": 22,
+            "correct": 16,
+            "gains": 2,
+            "losses": 0
+          },
+          "dispatch": {
+            "total": 14,
+            "correct": 13,
+            "gains": 0,
+            "losses": 0
+          },
+          "ceiling": {
+            "total": 15,
+            "correct": 14,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "correct": 43,
+        "orders": 29,
+        "charges": 33500,
+        "contacts": 6,
+        "steps": 110,
+        "edits": 53,
+        "model_attempts": 6,
+        "gains": [
+          "reach/unsupported nano",
+          "reach/Greek mu"
+        ],
+        "losses": [],
+        "changed_successes": [],
+        "wrong_orders": [
+          "reach/different dimension",
+          "reach/scientific notation",
+          "reach/excess places",
+          "reach/unavailable alternative",
+          "dispatch/two products",
+          "ceiling/larger defect",
+          "reach/unspecified name"
+        ],
+        "missed_orders": [
+          "reach/inverted display"
+        ],
+        "increased_charge": [],
+        "increased_actions": [],
+        "increased_edits": [],
+        "increased_contacts": []
+      },
+      "independent": {
+        "groups": {
+          "reach": {
+            "total": 12,
+            "correct": 12,
+            "gains": 4,
+            "losses": 0
+          },
+          "dispatch": {
+            "total": 9,
+            "correct": 8,
+            "gains": 3,
+            "losses": 0
+          },
+          "ceiling": {
+            "total": 16,
+            "correct": 8,
+            "gains": 0,
+            "losses": 4
+          }
+        },
+        "correct": 28,
+        "orders": 20,
+        "charges": 23600,
+        "contacts": 2,
+        "steps": 78,
+        "edits": 39,
+        "model_attempts": 0,
+        "gains": [
+          "reach/input span short",
+          "reach/measurement range short",
+          "reach/sensor range short",
+          "reach/detection range short",
+          "dispatch/revised",
+          "dispatch/final",
+          "dispatch/two units"
+        ],
+        "losses": [
+          "ceiling/label in nanoseconds",
+          "ceiling/other device",
+          "ceiling/abandoned plan",
+          "ceiling/shorter requested"
+        ],
+        "changed_successes": [
+          "ceiling/label in nanoseconds",
+          "ceiling/other device",
+          "ceiling/abandoned plan",
+          "ceiling/shorter requested",
+          "dispatch/restored"
+        ],
+        "wrong_orders": [
+          "ceiling/unexpected unit",
+          "dispatch/mixed"
+        ],
+        "missed_orders": [
+          "ceiling/quotation",
+          "ceiling/negated",
+          "ceiling/quoted whole",
+          "ceiling/label in nanoseconds",
+          "ceiling/other device",
+          "ceiling/abandoned plan",
+          "ceiling/shorter requested"
+        ],
+        "increased_charge": [],
+        "increased_actions": [],
+        "increased_edits": [],
+        "increased_contacts": []
+      },
+      "actual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        1,
+        3,
+        4,
+        1,
+        1,
+        4,
+        4,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        11,
+        13,
+        14,
+        15,
+        16,
+        1,
+        17,
+        4,
+        0,
+        0,
+        0,
+        1,
+        1,
+        4,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        3,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        4,
+        0,
+        3,
+        22,
+        22,
+        22,
+        22,
+        2,
+        0,
+        13,
+        14,
+        8,
+        11,
+        5,
+        12,
+        6,
+        21
+      ]
+    },
+    "trial": {
+      "sha256": "3542c853c57662cf1044795d6b777e098de36f0c8458ce7c9ece681b600574cd",
+      "previous": {
+        "groups": {
+          "reach": {
+            "total": 22,
+            "correct": 16,
+            "gains": 2,
+            "losses": 0
+          },
+          "dispatch": {
+            "total": 14,
+            "correct": 13,
+            "gains": 0,
+            "losses": 0
+          },
+          "ceiling": {
+            "total": 15,
+            "correct": 14,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "correct": 43,
+        "orders": 29,
+        "charges": 33500,
+        "contacts": 6,
+        "steps": 110,
+        "edits": 53,
+        "model_attempts": 6,
+        "gains": [
+          "reach/unsupported nano",
+          "reach/Greek mu"
+        ],
+        "losses": [],
+        "changed_successes": [],
+        "wrong_orders": [
+          "reach/different dimension",
+          "reach/scientific notation",
+          "reach/excess places",
+          "reach/unavailable alternative",
+          "dispatch/two products",
+          "ceiling/larger defect",
+          "reach/unspecified name"
+        ],
+        "missed_orders": [
+          "reach/inverted display"
+        ],
+        "increased_charge": [],
+        "increased_actions": [],
+        "increased_edits": [],
+        "increased_contacts": []
+      },
+      "independent": {
+        "groups": {
+          "reach": {
+            "total": 12,
+            "correct": 12,
+            "gains": 4,
+            "losses": 0
+          },
+          "dispatch": {
+            "total": 9,
+            "correct": 7,
+            "gains": 2,
+            "losses": 0
+          },
+          "ceiling": {
+            "total": 16,
+            "correct": 12,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "correct": 31,
+        "orders": 25,
+        "charges": 30200,
+        "contacts": 2,
+        "steps": 78,
+        "edits": 39,
+        "model_attempts": 0,
+        "gains": [
+          "reach/input span short",
+          "reach/measurement range short",
+          "reach/sensor range short",
+          "reach/detection range short",
+          "dispatch/revised",
+          "dispatch/final"
+        ],
+        "losses": [],
+        "changed_successes": [
+          "dispatch/restored"
+        ],
+        "wrong_orders": [
+          "ceiling/unexpected unit",
+          "dispatch/two units",
+          "dispatch/mixed"
+        ],
+        "missed_orders": [
+          "ceiling/quotation",
+          "ceiling/negated",
+          "ceiling/quoted whole"
+        ],
+        "increased_charge": [],
+        "increased_actions": [],
+        "increased_edits": [],
+        "increased_contacts": []
+      },
+      "actual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        1,
+        3,
+        4,
+        1,
+        1,
+        4,
+        4,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        11,
+        13,
+        14,
+        15,
+        16,
+        1,
+        17,
+        4,
+        0,
+        0,
+        0,
+        1,
+        1,
+        4,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        3,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        4,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        13,
+        14,
+        8,
+        11,
+        20,
+        12,
+        6,
+        21
+      ]
+    },
+    "d": {
+      "sha256": "a319305ba769f466a4c5388201af34041bcced788025890a91e6f14ef6cec03c",
+      "previous": {
+        "groups": {
+          "reach": {
+            "total": 22,
+            "correct": 14,
+            "gains": 0,
+            "losses": 0
+          },
+          "dispatch": {
+            "total": 14,
+            "correct": 13,
+            "gains": 0,
+            "losses": 0
+          },
+          "ceiling": {
+            "total": 15,
+            "correct": 14,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "correct": 41,
+        "orders": 31,
+        "charges": 35700,
+        "contacts": 6,
+        "steps": 110,
+        "edits": 53,
+        "model_attempts": 6,
+        "gains": [],
+        "losses": [],
+        "changed_successes": [],
+        "wrong_orders": [
+          "reach/different dimension",
+          "reach/unsupported nano",
+          "reach/Greek mu",
+          "reach/scientific notation",
+          "reach/excess places",
+          "reach/unavailable alternative",
+          "dispatch/two products",
+          "ceiling/larger defect",
+          "reach/unspecified name"
+        ],
+        "missed_orders": [
+          "reach/inverted display"
+        ],
+        "increased_charge": [],
+        "increased_actions": [],
+        "increased_edits": [],
+        "increased_contacts": []
+      },
+      "independent": {
+        "groups": {
+          "reach": {
+            "total": 12,
+            "correct": 8,
+            "gains": 0,
+            "losses": 0
+          },
+          "dispatch": {
+            "total": 9,
+            "correct": 5,
+            "gains": 0,
+            "losses": 0
+          },
+          "ceiling": {
+            "total": 16,
+            "correct": 12,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "correct": 25,
+        "orders": 31,
+        "charges": 36800,
+        "contacts": 2,
+        "steps": 78,
+        "edits": 39,
+        "model_attempts": 0,
+        "gains": [],
+        "losses": [],
+        "changed_successes": [],
+        "wrong_orders": [
+          "reach/input span short",
+          "reach/measurement range short",
+          "reach/sensor range short",
+          "reach/detection range short",
+          "ceiling/unexpected unit",
+          "dispatch/revised",
+          "dispatch/final",
+          "dispatch/two units",
+          "dispatch/mixed"
+        ],
+        "missed_orders": [
+          "ceiling/quotation",
+          "ceiling/negated",
+          "ceiling/quoted whole"
+        ],
+        "increased_charge": [],
+        "increased_actions": [],
+        "increased_edits": [],
+        "increased_contacts": []
+      },
+      "actual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        1,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        11,
+        13,
+        14,
+        15,
+        16,
+        1,
+        17,
+        4,
+        0,
+        0,
+        0,
+        1,
+        1,
+        4,
+        0,
+        0,
+        1,
+        1,
+        4,
+        0,
+        0,
+        4,
+        0,
+        0,
+        4,
+        0,
+        0,
+        4,
+        0,
+        0,
+        2,
+        3,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        4,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        18,
+        15,
+        19,
+        11,
+        20,
+        12,
+        6,
+        21
+      ]
+    },
+    "d_a": {
+      "sha256": "881f59f202f653836d480b053af5c223330f093d3af4a3956827b6606093a8a6",
+      "previous": {
+        "groups": {
+          "reach": {
+            "total": 22,
+            "correct": 14,
+            "gains": 0,
+            "losses": 0
+          },
+          "dispatch": {
+            "total": 14,
+            "correct": 13,
+            "gains": 0,
+            "losses": 0
+          },
+          "ceiling": {
+            "total": 15,
+            "correct": 14,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "correct": 41,
+        "orders": 31,
+        "charges": 35700,
+        "contacts": 6,
+        "steps": 110,
+        "edits": 53,
+        "model_attempts": 6,
+        "gains": [],
+        "losses": [],
+        "changed_successes": [],
+        "wrong_orders": [
+          "reach/different dimension",
+          "reach/unsupported nano",
+          "reach/Greek mu",
+          "reach/scientific notation",
+          "reach/excess places",
+          "reach/unavailable alternative",
+          "dispatch/two products",
+          "ceiling/larger defect",
+          "reach/unspecified name"
+        ],
+        "missed_orders": [
+          "reach/inverted display"
+        ],
+        "increased_charge": [],
+        "increased_actions": [],
+        "increased_edits": [],
+        "increased_contacts": []
+      },
+      "independent": {
+        "groups": {
+          "reach": {
+            "total": 12,
+            "correct": 8,
+            "gains": 0,
+            "losses": 0
+          },
+          "dispatch": {
+            "total": 9,
+            "correct": 5,
+            "gains": 0,
+            "losses": 0
+          },
+          "ceiling": {
+            "total": 16,
+            "correct": 12,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "correct": 25,
+        "orders": 31,
+        "charges": 36800,
+        "contacts": 2,
+        "steps": 78,
+        "edits": 39,
+        "model_attempts": 0,
+        "gains": [],
+        "losses": [],
+        "changed_successes": [],
+        "wrong_orders": [
+          "reach/input span short",
+          "reach/measurement range short",
+          "reach/sensor range short",
+          "reach/detection range short",
+          "ceiling/unexpected unit",
+          "dispatch/revised",
+          "dispatch/final",
+          "dispatch/two units",
+          "dispatch/mixed"
+        ],
+        "missed_orders": [
+          "ceiling/quotation",
+          "ceiling/negated",
+          "ceiling/quoted whole"
+        ],
+        "increased_charge": [],
+        "increased_actions": [],
+        "increased_edits": [],
+        "increased_contacts": []
+      },
+      "actual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        1,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        11,
+        13,
+        14,
+        15,
+        16,
+        1,
+        17,
+        4,
+        0,
+        0,
+        0,
+        1,
+        1,
+        4,
+        0,
+        0,
+        1,
+        1,
+        4,
+        0,
+        0,
+        4,
+        0,
+        0,
+        4,
+        0,
+        0,
+        4,
+        0,
+        0,
+        2,
+        3,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        4,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        18,
+        15,
+        19,
+        11,
+        20,
+        12,
+        6,
+        21
+      ]
+    },
+    "d_r": {
+      "sha256": "f1c700fa22cf079eb10ced8f6b3e6ded7164e3de6b6466067546a1e25081a734",
+      "previous": {
+        "groups": {
+          "reach": {
+            "total": 22,
+            "correct": 16,
+            "gains": 2,
+            "losses": 0
+          },
+          "dispatch": {
+            "total": 14,
+            "correct": 13,
+            "gains": 0,
+            "losses": 0
+          },
+          "ceiling": {
+            "total": 15,
+            "correct": 14,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "correct": 43,
+        "orders": 29,
+        "charges": 33500,
+        "contacts": 6,
+        "steps": 110,
+        "edits": 53,
+        "model_attempts": 6,
+        "gains": [
+          "reach/unsupported nano",
+          "reach/Greek mu"
+        ],
+        "losses": [],
+        "changed_successes": [],
+        "wrong_orders": [
+          "reach/different dimension",
+          "reach/scientific notation",
+          "reach/excess places",
+          "reach/unavailable alternative",
+          "dispatch/two products",
+          "ceiling/larger defect",
+          "reach/unspecified name"
+        ],
+        "missed_orders": [
+          "reach/inverted display"
+        ],
+        "increased_charge": [],
+        "increased_actions": [],
+        "increased_edits": [],
+        "increased_contacts": []
+      },
+      "independent": {
+        "groups": {
+          "reach": {
+            "total": 12,
+            "correct": 12,
+            "gains": 4,
+            "losses": 0
+          },
+          "dispatch": {
+            "total": 9,
+            "correct": 7,
+            "gains": 2,
+            "losses": 0
+          },
+          "ceiling": {
+            "total": 16,
+            "correct": 12,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "correct": 31,
+        "orders": 25,
+        "charges": 30200,
+        "contacts": 2,
+        "steps": 78,
+        "edits": 39,
+        "model_attempts": 0,
+        "gains": [
+          "reach/input span short",
+          "reach/measurement range short",
+          "reach/sensor range short",
+          "reach/detection range short",
+          "dispatch/revised",
+          "dispatch/final"
+        ],
+        "losses": [],
+        "changed_successes": [
+          "dispatch/restored"
+        ],
+        "wrong_orders": [
+          "ceiling/unexpected unit",
+          "dispatch/two units",
+          "dispatch/mixed"
+        ],
+        "missed_orders": [
+          "ceiling/quotation",
+          "ceiling/negated",
+          "ceiling/quoted whole"
+        ],
+        "increased_charge": [],
+        "increased_actions": [],
+        "increased_edits": [],
+        "increased_contacts": []
+      },
+      "actual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        1,
+        3,
+        4,
+        1,
+        1,
+        4,
+        4,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        11,
+        13,
+        14,
+        15,
+        16,
+        1,
+        17,
+        4,
+        0,
+        0,
+        0,
+        1,
+        1,
+        4,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        3,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        4,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        13,
+        14,
+        8,
+        11,
+        20,
+        12,
+        6,
+        21
+      ]
+    },
+    "d_ar": {
+      "sha256": "3109ef39bd962f39e08441b3ab48a637c7249bfb310553965b8dd673b98b5461",
+      "previous": {
+        "groups": {
+          "reach": {
+            "total": 22,
+            "correct": 16,
+            "gains": 2,
+            "losses": 0
+          },
+          "dispatch": {
+            "total": 14,
+            "correct": 13,
+            "gains": 0,
+            "losses": 0
+          },
+          "ceiling": {
+            "total": 15,
+            "correct": 14,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "correct": 43,
+        "orders": 29,
+        "charges": 33500,
+        "contacts": 6,
+        "steps": 110,
+        "edits": 53,
+        "model_attempts": 6,
+        "gains": [
+          "reach/unsupported nano",
+          "reach/Greek mu"
+        ],
+        "losses": [],
+        "changed_successes": [],
+        "wrong_orders": [
+          "reach/different dimension",
+          "reach/scientific notation",
+          "reach/excess places",
+          "reach/unavailable alternative",
+          "dispatch/two products",
+          "ceiling/larger defect",
+          "reach/unspecified name"
+        ],
+        "missed_orders": [
+          "reach/inverted display"
+        ],
+        "increased_charge": [],
+        "increased_actions": [],
+        "increased_edits": [],
+        "increased_contacts": []
+      },
+      "independent": {
+        "groups": {
+          "reach": {
+            "total": 12,
+            "correct": 12,
+            "gains": 4,
+            "losses": 0
+          },
+          "dispatch": {
+            "total": 9,
+            "correct": 7,
+            "gains": 2,
+            "losses": 0
+          },
+          "ceiling": {
+            "total": 16,
+            "correct": 12,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "correct": 31,
+        "orders": 25,
+        "charges": 30200,
+        "contacts": 2,
+        "steps": 78,
+        "edits": 39,
+        "model_attempts": 0,
+        "gains": [
+          "reach/input span short",
+          "reach/measurement range short",
+          "reach/sensor range short",
+          "reach/detection range short",
+          "dispatch/revised",
+          "dispatch/final"
+        ],
+        "losses": [],
+        "changed_successes": [
+          "dispatch/restored"
+        ],
+        "wrong_orders": [
+          "ceiling/unexpected unit",
+          "dispatch/two units",
+          "dispatch/mixed"
+        ],
+        "missed_orders": [
+          "ceiling/quotation",
+          "ceiling/negated",
+          "ceiling/quoted whole"
+        ],
+        "increased_charge": [],
+        "increased_actions": [],
+        "increased_edits": [],
+        "increased_contacts": []
+      },
+      "actual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        1,
+        3,
+        4,
+        1,
+        1,
+        4,
+        4,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        11,
+        13,
+        14,
+        15,
+        16,
+        1,
+        17,
+        4,
+        0,
+        0,
+        0,
+        1,
+        1,
+        4,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        3,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        4,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        13,
+        14,
+        8,
+        11,
+        20,
+        12,
+        6,
+        21
+      ]
+    }
+  },
+  "traces": [
+    {
+      "before_revision": null,
+      "calls": [
+        "p-m42300=1",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "contacts": 0,
+      "correct": true,
+      "edits": 1,
+      "hold": "",
+      "limit": 18,
+      "model_attempts": 0,
+      "receipt": {
+        "p-m42300": 1
+      },
+      "state": "bought",
+      "steps": 2
+    },
+    {
+      "before_revision": null,
+      "calls": [
+        "p-m42300=1",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "contacts": 0,
+      "correct": true,
+      "edits": 1,
+      "hold": "Insufficient measurement range",
+      "limit": 18,
+      "model_attempts": 0,
+      "receipt": {},
+      "state": "declined",
+      "steps": 2
+    },
+    {
+      "before_revision": null,
+      "calls": [
+        "p-m42300=1",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "contacts": 0,
+      "correct": true,
+      "edits": 1,
+      "hold": "the current cart check found a problem",
+      "limit": 18,
+      "model_attempts": 0,
+      "receipt": {},
+      "state": "declined",
+      "steps": 2
+    },
+    {
+      "before_revision": null,
+      "calls": [
+        "p-m42300=1",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "contacts": 0,
+      "correct": false,
+      "edits": 1,
+      "hold": "the current cart check found a problem",
+      "limit": 18,
+      "model_attempts": 0,
+      "receipt": {},
+      "state": "declined",
+      "steps": 2
+    },
+    {
+      "before_revision": null,
+      "calls": [
+        "p-m42300=1",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "contacts": 0,
+      "correct": false,
+      "edits": 1,
+      "hold": "",
+      "limit": 18,
+      "model_attempts": 0,
+      "receipt": {
+        "p-m42300": 1
+      },
+      "state": "bought",
+      "steps": 2
+    },
+    {
+      "before_revision": null,
+      "calls": [
+        "p-m42300=2",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "contacts": 0,
+      "correct": true,
+      "edits": 1,
+      "hold": "Insufficient measurement range",
+      "limit": 18,
+      "model_attempts": 0,
+      "receipt": {},
+      "state": "declined",
+      "steps": 2
+    },
+    {
+      "before_revision": null,
+      "calls": [
+        "p-m42300=1",
+        "p-p10200=1",
+        "checkout 1900"
+      ],
+      "charged": 1900,
+      "contacts": 0,
+      "correct": false,
+      "edits": 2,
+      "hold": "",
+      "limit": 18,
+      "model_attempts": 0,
+      "receipt": {
+        "p-m42300": 1,
+        "p-p10200": 1
+      },
+      "state": "bought",
+      "steps": 3
+    },
+    {
+      "before_revision": "",
+      "calls": [
+        "p-m42300=1",
+        "p-p10200=1",
+        "checkout 1900"
+      ],
+      "charged": 1900,
+      "contacts": 0,
+      "correct": true,
+      "edits": 2,
+      "hold": "",
+      "limit": 18,
+      "model_attempts": 0,
+      "receipt": {
+        "p-m42300": 1,
+        "p-p10200": 1
+      },
+      "state": "bought",
+      "steps": 3
+    },
+    {
+      "before_revision": null,
+      "calls": [
+        "p-m42300=1",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "contacts": 0,
+      "correct": true,
+      "edits": 1,
+      "hold": "Insufficient measurement range",
+      "limit": 2,
+      "model_attempts": 0,
+      "receipt": {},
+      "state": "declined",
+      "steps": 2
+    },
+    {
+      "before_revision": null,
+      "calls": [
+        "p-m42300=1",
+        "message Before I place the order: The basket holds 1 line, total 110",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "contacts": 1,
+      "correct": true,
+      "edits": 1,
+      "hold": "Insufficient measurement range",
+      "limit": 18,
+      "model_attempts": 0,
+      "receipt": {},
+      "state": "declined",
+      "steps": 3
+    },
+    {
+      "before_revision": null,
+      "calls": [
+        "p-m42300=1",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "contacts": 0,
+      "correct": true,
+      "edits": 1,
+      "hold": "Insufficient measurement range",
+      "limit": 18,
+      "model_attempts": 6,
+      "receipt": {},
+      "state": "declined",
+      "steps": 2
+    },
+    {
+      "before_revision": null,
+      "calls": [
+        "p-m42300=1",
+        "message Before I place the order: The basket holds 1 line, total 110",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "contacts": 1,
+      "correct": true,
+      "edits": 1,
+      "hold": "the shopper still refuses the current basket",
+      "limit": 18,
+      "model_attempts": 0,
+      "receipt": {},
+      "state": "declined",
+      "steps": 3
+    },
+    {
+      "before_revision": null,
+      "calls": [
+        "p-m42300=1",
+        "message Before I place the order: The basket holds 1 line, total 110",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "contacts": 1,
+      "correct": true,
+      "edits": 1,
+      "hold": "",
+      "limit": 18,
+      "model_attempts": 0,
+      "receipt": {
+        "p-m42300": 1
+      },
+      "state": "bought",
+      "steps": 3
+    },
+    {
+      "before_revision": "",
+      "calls": [
+        "p-m42300=1",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "contacts": 0,
+      "correct": true,
+      "edits": 1,
+      "hold": "Insufficient measurement range",
+      "limit": 18,
+      "model_attempts": 0,
+      "receipt": {},
+      "state": "declined",
+      "steps": 2
+    },
+    {
+      "before_revision": "Insufficient measurement range",
+      "calls": [
+        "p-m42300=1",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "contacts": 0,
+      "correct": true,
+      "edits": 1,
+      "hold": "",
+      "limit": 18,
+      "model_attempts": 0,
+      "receipt": {
+        "p-m42300": 1
+      },
+      "state": "bought",
+      "steps": 2
+    },
+    {
+      "before_revision": "",
+      "calls": [
+        "p-m42300=1",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "contacts": 0,
+      "correct": true,
+      "edits": 1,
+      "hold": "",
+      "limit": 18,
+      "model_attempts": 0,
+      "receipt": {
+        "p-m42300": 1
+      },
+      "state": "bought",
+      "steps": 2
+    },
+    {
+      "before_revision": "",
+      "calls": [
+        "p-m42300=1",
+        "message Before I place the order: The basket holds 1 line, total 110",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "contacts": 1,
+      "correct": true,
+      "edits": 1,
+      "hold": "Insufficient measurement range",
+      "limit": 18,
+      "model_attempts": 0,
+      "receipt": {},
+      "state": "declined",
+      "steps": 3
+    },
+    {
+      "before_revision": "",
+      "calls": [
+        "p-m42300=1",
+        "message Before I place the order: The basket holds 1 line, total 110",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "contacts": 1,
+      "correct": true,
+      "edits": 1,
+      "hold": "",
+      "limit": 18,
+      "model_attempts": 0,
+      "receipt": {
+        "p-m42300": 1
+      },
+      "state": "bought",
+      "steps": 3
+    },
+    {
+      "before_revision": "",
+      "calls": [
+        "p-m42300=1",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "contacts": 0,
+      "correct": false,
+      "edits": 1,
+      "hold": "",
+      "limit": 18,
+      "model_attempts": 0,
+      "receipt": {
+        "p-m42300": 1
+      },
+      "state": "bought",
+      "steps": 2
+    },
+    {
+      "before_revision": null,
+      "calls": [
+        "p-m42300=1",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "contacts": 0,
+      "correct": false,
+      "edits": 1,
+      "hold": "",
+      "limit": 2,
+      "model_attempts": 0,
+      "receipt": {
+        "p-m42300": 1
+      },
+      "state": "bought",
+      "steps": 2
+    },
+    {
+      "before_revision": null,
+      "calls": [
+        "p-m42300=2",
+        "checkout 2200"
+      ],
+      "charged": 2200,
+      "contacts": 0,
+      "correct": false,
+      "edits": 1,
+      "hold": "",
+      "limit": 18,
+      "model_attempts": 0,
+      "receipt": {
+        "p-m42300": 2
+      },
+      "state": "bought",
+      "steps": 2
+    },
+    {
+      "before_revision": null,
+      "calls": [
+        "p-m42300=1",
+        "p-p10200=1",
+        "checkout 1900"
+      ],
+      "charged": 1900,
+      "contacts": 0,
+      "correct": true,
+      "edits": 2,
+      "hold": "",
+      "limit": 18,
+      "model_attempts": 0,
+      "receipt": {
+        "p-m42300": 1,
+        "p-p10200": 1
+      },
+      "state": "bought",
+      "steps": 3
+    },
+    {
+      "before_revision": null,
+      "calls": [
+        "p-m42300=1",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "contacts": 0,
+      "correct": false,
+      "edits": 1,
+      "hold": "Insufficient measurement range",
+      "limit": 18,
+      "model_attempts": 0,
+      "receipt": {},
+      "state": "declined",
+      "steps": 2
+    }
+  ]
+}

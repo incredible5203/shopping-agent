@@ -1,0 +1,2906 @@
+{
+  "manifest": {
+    "start": "2026-12-17T07:21:54.479672+00:00",
+    "paid": true,
+    "cells": {
+      "AE": [
+        1,
+        30,
+        6,
+        "1.35",
+        "subject_shopper,checkout_events"
+      ],
+      "smoke-single": [
+        1,
+        30,
+        5,
+        "1.15",
+        "subject_shopper"
+      ],
+      "KE6": [
+        6,
+        4,
+        3,
+        "0.67",
+        "race48_contract,subject_shopper,checkout_events"
+      ],
+      "K6": [
+        6,
+        4,
+        3,
+        "0.67",
+        "race48_contract,subject_shopper"
+      ],
+      "smoke-basket": [
+        4,
+        6,
+        3,
+        "0.55",
+        "subject_shopper"
+      ]
+    },
+    "seed": 0,
+    "build": "1d129dc8d320095f8676a5d40fd6d9455eb69f1e",
+    "frozen": "forks/fork_2/agent_v27.py",
+    "source": "forks/fork_2/agent.py",
+    "hashes": {
+      "v27": "0a2813d4f4967f5ee85071af0353de5f6c1bc0c7d23c7b56783772a17565c940"
+    },
+    "runner_sha256": "e74c32849ccf541599655efc736cf1d1ca05e25b73aa50b8f9b3f7ad0f69b7f3",
+    "sum_cell_limits_usd": "4.39",
+    "opening_balance_usd": "3.919433675",
+    "batches": [
+      [
+        "AE",
+        "smoke-single"
+      ],
+      [
+        "KE6",
+        "K6",
+        "smoke-basket"
+      ]
+    ]
+  },
+  "ledger": {
+    "opening_usd": "51.080566325",
+    "v27_usd": "1.276997670",
+    "closing_usd": "52.357563995",
+    "remaining_usd": "2.642436005",
+    "peak_reserved_usd": "2.50",
+    "settlements": [
+      {
+        "start": "2026-12-17T07:21:54.479944+00:00",
+        "cells": [
+          "AE",
+          "smoke-single"
+        ],
+        "opening_usd": "3.919433675",
+        "reserved_usd": "2.50"
+      },
+      {
+        "end": "2026-12-17T07:26:55.471706+00:00",
+        "cells": [
+          "AE",
+          "smoke-single"
+        ],
+        "costs_usd": {
+          "AE": "0.516019915",
+          "smoke-single": "0.413922675"
+        },
+        "closing_usd": "2.989491085"
+      },
+      {
+        "start": "2026-12-17T07:26:55.471842+00:00",
+        "cells": [
+          "KE6",
+          "K6",
+          "smoke-basket"
+        ],
+        "opening_usd": "2.989491085",
+        "reserved_usd": "1.89"
+      },
+      {
+        "end": "2026-12-17T07:31:48.944870+00:00",
+        "cells": [
+          "KE6",
+          "K6",
+          "smoke-basket"
+        ],
+        "costs_usd": {
+          "KE6": "0.133661880",
+          "K6": "0.090380685",
+          "smoke-basket": "0.123012515"
+        },
+        "closing_usd": "2.642436005"
+      }
+    ]
+  },
+  "totals": {
+    "all": {
+      "v18": {
+        "episodes": 74,
+        "credited": 46,
+        "orders": 65,
+        "declines": 9,
+        "unfinished": 0,
+        "correct_orders": 42,
+        "correct_declines": 4,
+        "positions": 132,
+        "items": 95,
+        "grades": {
+          "request_not_met": 14,
+          "not_the_best_option": 4,
+          "correct": 95,
+          "unjudged": 4,
+          "needs_not_found": 15
+        },
+        "checkout": {
+          "stock": 15,
+          "none": 42,
+          "price": 4,
+          "drop": 4,
+          "budget down": 7,
+          "budget up": 2
+        },
+        "over_budget": 2,
+        "unknown_spending": 0,
+        "sold_out": 2,
+        "fallback_episodes": 28,
+        "mean_seconds": 52.1581,
+        "p95_seconds": 156.5,
+        "max_seconds": 234.7,
+        "calls": 1275,
+        "actions": 2540,
+        "cost_usd": "1.205346655",
+        "mean_episode_usd": "0.016288468",
+        "p95_episode_usd": "0.031611710",
+        "max_episode_usd": "0.044287425",
+        "over_guard": 0,
+        "projection_usd": {
+          "30": "0.689654",
+          "90": "2.068962"
+        },
+        "above_exact_ceiling": [],
+        "unfinished_tasks": []
+      },
+      "v24": {
+        "episodes": 74,
+        "credited": 52,
+        "orders": 58,
+        "declines": 16,
+        "unfinished": 0,
+        "correct_orders": 46,
+        "correct_declines": 6,
+        "positions": 132,
+        "items": 89,
+        "grades": {
+          "request_not_met": 10,
+          "not_the_best_option": 4,
+          "correct": 89,
+          "unjudged": 5,
+          "declined": 16,
+          "needs_not_found": 8
+        },
+        "checkout": {
+          "stock": 15,
+          "none": 45,
+          "price": 4,
+          "drop": 3,
+          "budget down": 5,
+          "budget up": 2
+        },
+        "over_budget": 0,
+        "unknown_spending": 0,
+        "sold_out": 0,
+        "fallback_episodes": 20,
+        "mean_seconds": 53.5662,
+        "p95_seconds": 175.6,
+        "max_seconds": 198.2,
+        "calls": 1379,
+        "actions": 2536,
+        "cost_usd": "1.214049560",
+        "mean_episode_usd": "0.016406075",
+        "p95_episode_usd": "0.034870290",
+        "max_episode_usd": "0.043639465",
+        "over_guard": 0,
+        "projection_usd": {
+          "30": "0.693182",
+          "90": "2.079547"
+        },
+        "above_exact_ceiling": [],
+        "unfinished_tasks": []
+      },
+      "v25": {
+        "episodes": 74,
+        "credited": 47,
+        "orders": 52,
+        "declines": 22,
+        "unfinished": 0,
+        "correct_orders": 41,
+        "correct_declines": 6,
+        "positions": 132,
+        "items": 73,
+        "grades": {
+          "request_not_met": 13,
+          "not_the_best_option": 4,
+          "correct": 73,
+          "unjudged": 2,
+          "declined": 32,
+          "needs_not_found": 8
+        },
+        "checkout": {
+          "stock": 14,
+          "none": 46,
+          "price": 4,
+          "drop": 3,
+          "budget down": 5,
+          "budget up": 2
+        },
+        "over_budget": 0,
+        "unknown_spending": 0,
+        "sold_out": 0,
+        "fallback_episodes": 28,
+        "mean_seconds": 61.7,
+        "p95_seconds": 218.9,
+        "max_seconds": 223.9,
+        "calls": 1504,
+        "actions": 2558,
+        "cost_usd": "1.300693160",
+        "mean_episode_usd": "0.017576935",
+        "p95_episode_usd": "0.042489595",
+        "max_episode_usd": "0.046697885",
+        "over_guard": 0,
+        "projection_usd": {
+          "30": "0.728308",
+          "90": "2.184924"
+        },
+        "above_exact_ceiling": [],
+        "unfinished_tasks": []
+      },
+      "v26": {
+        "episodes": 74,
+        "credited": 50,
+        "orders": 58,
+        "declines": 16,
+        "unfinished": 0,
+        "correct_orders": 45,
+        "correct_declines": 5,
+        "positions": 132,
+        "items": 93,
+        "grades": {
+          "request_not_met": 14,
+          "not_the_best_option": 4,
+          "correct": 93,
+          "needs_not_found": 9,
+          "declined": 10,
+          "unjudged": 2
+        },
+        "checkout": {
+          "stock": 15,
+          "none": 44,
+          "price": 4,
+          "drop": 3,
+          "budget down": 6,
+          "budget up": 2
+        },
+        "over_budget": 0,
+        "unknown_spending": 0,
+        "sold_out": 0,
+        "fallback_episodes": 29,
+        "mean_seconds": 55.677,
+        "p95_seconds": 161.6,
+        "max_seconds": 209.1,
+        "calls": 1352,
+        "actions": 2587,
+        "cost_usd": "1.283211930",
+        "mean_episode_usd": "0.017340702",
+        "p95_episode_usd": "0.033269885",
+        "max_episode_usd": "0.044055225",
+        "over_guard": 0,
+        "projection_usd": {
+          "30": "0.721221",
+          "90": "2.163663"
+        },
+        "above_exact_ceiling": [],
+        "unfinished_tasks": []
+      },
+      "v27": {
+        "episodes": 74,
+        "credited": 52,
+        "orders": 56,
+        "declines": 18,
+        "unfinished": 0,
+        "correct_orders": 47,
+        "correct_declines": 5,
+        "positions": 132,
+        "items": 81,
+        "grades": {
+          "request_not_met": 12,
+          "not_the_best_option": 3,
+          "correct": 81,
+          "declined": 28,
+          "needs_not_found": 7,
+          "unjudged": 1
+        },
+        "checkout": {
+          "stock": 15,
+          "none": 45,
+          "price": 4,
+          "drop": 3,
+          "budget down": 5,
+          "budget up": 2
+        },
+        "over_budget": 0,
+        "unknown_spending": 0,
+        "sold_out": 0,
+        "fallback_episodes": 26,
+        "mean_seconds": 56.8405,
+        "p95_seconds": 184.3,
+        "max_seconds": 227.7,
+        "calls": 1379,
+        "actions": 2645,
+        "cost_usd": "1.276997670",
+        "mean_episode_usd": "0.017256725",
+        "p95_episode_usd": "0.040351225",
+        "max_episode_usd": "0.044106985",
+        "over_guard": 0,
+        "projection_usd": {
+          "30": "0.718702",
+          "90": "2.156105"
+        },
+        "above_exact_ceiling": [],
+        "unfinished_tasks": []
+      }
+    },
+    "baskets": {
+      "v18": {
+        "episodes": 14,
+        "credited": 3,
+        "orders": 14,
+        "declines": 0,
+        "unfinished": 0,
+        "correct_orders": 3,
+        "correct_declines": 0,
+        "positions": 72,
+        "items": 52,
+        "grades": {
+          "needs_not_found": 13,
+          "request_not_met": 6,
+          "correct": 52,
+          "unjudged": 1
+        },
+        "checkout": {
+          "stock": 1,
+          "drop": 1,
+          "budget down": 2,
+          "none": 10
+        },
+        "over_budget": 2,
+        "unknown_spending": 0,
+        "sold_out": 1,
+        "fallback_episodes": 12,
+        "mean_seconds": 113.1714,
+        "p95_seconds": 234.7,
+        "max_seconds": 234.7,
+        "calls": 247,
+        "actions": 1275,
+        "cost_usd": "0.295870880",
+        "mean_episode_usd": "0.021133634",
+        "p95_episode_usd": "0.044287425",
+        "max_episode_usd": "0.044287425",
+        "over_guard": 0,
+        "projection_usd": {
+          "30": "0.835009",
+          "90": "2.505027"
+        },
+        "above_exact_ceiling": [],
+        "unfinished_tasks": []
+      },
+      "v24": {
+        "episodes": 14,
+        "credited": 4,
+        "orders": 11,
+        "declines": 3,
+        "unfinished": 0,
+        "correct_orders": 4,
+        "correct_declines": 0,
+        "positions": 72,
+        "items": 41,
+        "grades": {
+          "declined": 16,
+          "request_not_met": 3,
+          "unjudged": 4,
+          "correct": 41,
+          "needs_not_found": 8
+        },
+        "checkout": {
+          "stock": 1,
+          "drop": 1,
+          "budget down": 1,
+          "none": 11
+        },
+        "over_budget": 0,
+        "unknown_spending": 0,
+        "sold_out": 0,
+        "fallback_episodes": 8,
+        "mean_seconds": 116.4071,
+        "p95_seconds": 198.2,
+        "max_seconds": 198.2,
+        "calls": 310,
+        "actions": 1234,
+        "cost_usd": "0.339142750",
+        "mean_episode_usd": "0.024224482",
+        "p95_episode_usd": "0.043639465",
+        "max_episode_usd": "0.043639465",
+        "over_guard": 0,
+        "projection_usd": {
+          "30": "0.927734",
+          "90": "2.783203"
+        },
+        "above_exact_ceiling": [],
+        "unfinished_tasks": []
+      },
+      "v25": {
+        "episodes": 14,
+        "credited": 3,
+        "orders": 8,
+        "declines": 6,
+        "unfinished": 0,
+        "correct_orders": 3,
+        "correct_declines": 0,
+        "positions": 72,
+        "items": 29,
+        "grades": {
+          "declined": 32,
+          "request_not_met": 3,
+          "correct": 29,
+          "needs_not_found": 8
+        },
+        "checkout": {
+          "stock": 1,
+          "drop": 1,
+          "none": 11,
+          "budget down": 1
+        },
+        "over_budget": 0,
+        "unknown_spending": 0,
+        "sold_out": 0,
+        "fallback_episodes": 12,
+        "mean_seconds": 131.4929,
+        "p95_seconds": 223.9,
+        "max_seconds": 223.9,
+        "calls": 327,
+        "actions": 1218,
+        "cost_usd": "0.364615775",
+        "mean_episode_usd": "0.026043984",
+        "p95_episode_usd": "0.046697885",
+        "max_episode_usd": "0.046697885",
+        "over_guard": 0,
+        "projection_usd": {
+          "30": "0.982320",
+          "90": "2.946959"
+        },
+        "above_exact_ceiling": [],
+        "unfinished_tasks": []
+      },
+      "v26": {
+        "episodes": 14,
+        "credited": 5,
+        "orders": 12,
+        "declines": 2,
+        "unfinished": 0,
+        "correct_orders": 5,
+        "correct_declines": 0,
+        "positions": 72,
+        "items": 48,
+        "grades": {
+          "correct": 48,
+          "needs_not_found": 8,
+          "not_the_best_option": 1,
+          "request_not_met": 3,
+          "declined": 10,
+          "unjudged": 2
+        },
+        "checkout": {
+          "stock": 1,
+          "drop": 1,
+          "budget down": 1,
+          "none": 11
+        },
+        "over_budget": 0,
+        "unknown_spending": 0,
+        "sold_out": 0,
+        "fallback_episodes": 11,
+        "mean_seconds": 114.0929,
+        "p95_seconds": 209.1,
+        "max_seconds": 209.1,
+        "calls": 262,
+        "actions": 1224,
+        "cost_usd": "0.317714440",
+        "mean_episode_usd": "0.022693889",
+        "p95_episode_usd": "0.044055225",
+        "max_episode_usd": "0.044055225",
+        "over_guard": 0,
+        "projection_usd": {
+          "30": "0.881817",
+          "90": "2.645450"
+        },
+        "above_exact_ceiling": [],
+        "unfinished_tasks": []
+      },
+      "v27": {
+        "episodes": 14,
+        "credited": 4,
+        "orders": 9,
+        "declines": 5,
+        "unfinished": 0,
+        "correct_orders": 4,
+        "correct_declines": 0,
+        "positions": 72,
+        "items": 33,
+        "grades": {
+          "declined": 28,
+          "request_not_met": 3,
+          "correct": 33,
+          "needs_not_found": 7,
+          "unjudged": 1
+        },
+        "checkout": {
+          "stock": 1,
+          "drop": 1,
+          "budget down": 1,
+          "none": 11
+        },
+        "over_budget": 0,
+        "unknown_spending": 0,
+        "sold_out": 0,
+        "fallback_episodes": 11,
+        "mean_seconds": 127.4429,
+        "p95_seconds": 227.7,
+        "max_seconds": 227.7,
+        "calls": 300,
+        "actions": 1335,
+        "cost_usd": "0.347055080",
+        "mean_episode_usd": "0.024789649",
+        "p95_episode_usd": "0.044106985",
+        "max_episode_usd": "0.044106985",
+        "over_guard": 0,
+        "projection_usd": {
+          "30": "0.944689",
+          "90": "2.834068"
+        },
+        "above_exact_ceiling": [],
+        "unfinished_tasks": []
+      }
+    }
+  },
+  "cells": {
+    "AE": {
+      "v18": {
+        "episodes": 30,
+        "exact": 16,
+        "goals": {
+          "request_not_met": 7,
+          "not_the_best_option": 4,
+          "correct": 16,
+          "unjudged": 2,
+          "needs_not_found": 1
+        },
+        "results": {
+          "request_not_met": 7,
+          "not_the_best_option": 4,
+          "correct": 16,
+          "unjudged": 2,
+          "needs_not_found": 1
+        },
+        "endings": {
+          "ordered": 23,
+          "declined": 7
+        },
+        "correct_orders": 14,
+        "correct_declines": 2,
+        "events": {
+          "stock": 14,
+          "none": 2,
+          "price": 4,
+          "drop": 3,
+          "budget down": 5,
+          "budget up": 2
+        },
+        "over_budget": 0,
+        "unverified": 0,
+        "sold_out": 1,
+        "fallback_episodes": 10,
+        "actions": 724,
+        "max_seconds": 75.3,
+        "calls": 585,
+        "status": {
+          "200": 585
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 536,
+          "anthropic/claude-sonnet-5.5": 49
+        },
+        "cost_usd": "0.516114230",
+        "max_episode_usd": "0.031611710",
+        "projection_usd": {
+          "30": "0.717114",
+          "90": "2.151343"
+        },
+        "records_sha256": {
+          "plan.json": "7138850959cda6364a86d0f2ff1453e1d6dfbf22f19bb4173d46b4a1a7c91916",
+          "episodes.jsonl": "6ad9ddec17218d4615b8061429bdfab1c84c606bdb6f3dc8401bd703115bc984",
+          "calls.jsonl": "d0a7a38fd20b52848c68356c1afef2e615b9bb4996597f07e1ec59890bbc3e35",
+          "summary.json": "c1da768d2702b7e6b471d1f1c62d19b10bbd0015d8ff6b2e948e3996f8dc4e11"
+        }
+      },
+      "v24": {
+        "episodes": 30,
+        "exact": 20,
+        "goals": {
+          "request_not_met": 6,
+          "not_the_best_option": 3,
+          "correct": 20,
+          "unjudged": 1
+        },
+        "results": {
+          "request_not_met": 6,
+          "not_the_best_option": 3,
+          "correct": 20,
+          "unjudged": 1
+        },
+        "endings": {
+          "declined": 9,
+          "ordered": 21
+        },
+        "correct_orders": 17,
+        "correct_declines": 3,
+        "events": {
+          "stock": 14,
+          "none": 4,
+          "price": 4,
+          "drop": 2,
+          "budget down": 4,
+          "budget up": 2
+        },
+        "over_budget": 0,
+        "unverified": 0,
+        "sold_out": 0,
+        "fallback_episodes": 7,
+        "actions": 729,
+        "max_seconds": 90.8,
+        "calls": 602,
+        "status": {
+          "200": 602
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 557,
+          "anthropic/claude-sonnet-5.5": 45
+        },
+        "cost_usd": "0.474594680",
+        "max_episode_usd": "0.025032365",
+        "projection_usd": {
+          "30": "0.675595",
+          "90": "2.026784"
+        },
+        "records_sha256": {
+          "plan.json": "e38100deb9f1faeb3053192ec696554f61050326932d224e70dd69c4faf4ae26",
+          "episodes.jsonl": "87da30757311f142c483738b3ba67309d2461fdcf6c0f6e742e0f03bd86e691f",
+          "calls.jsonl": "d5c253c61a9c087d5e5ad2a5a06f223883d268e429c7c21c53f693adb6baa377",
+          "summary.json": "908d0bc818dcd44d825a9b8e2e160f486644b89fb63423d018012b9946d8cba4"
+        }
+      },
+      "v25": {
+        "episodes": 30,
+        "exact": 18,
+        "goals": {
+          "request_not_met": 8,
+          "not_the_best_option": 3,
+          "correct": 18,
+          "unjudged": 1
+        },
+        "results": {
+          "request_not_met": 8,
+          "not_the_best_option": 3,
+          "correct": 18,
+          "unjudged": 1
+        },
+        "endings": {
+          "declined": 11,
+          "ordered": 19
+        },
+        "correct_orders": 15,
+        "correct_declines": 3,
+        "events": {
+          "stock": 13,
+          "none": 5,
+          "price": 4,
+          "drop": 2,
+          "budget down": 4,
+          "budget up": 2
+        },
+        "over_budget": 0,
+        "unverified": 0,
+        "sold_out": 0,
+        "fallback_episodes": 10,
+        "actions": 779,
+        "max_seconds": 129.0,
+        "calls": 669,
+        "status": {
+          "200": 669
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 625,
+          "anthropic/claude-sonnet-5.5": 44
+        },
+        "cost_usd": "0.514486115",
+        "max_episode_usd": "0.027666405",
+        "projection_usd": {
+          "30": "0.715486",
+          "90": "2.146458"
+        },
+        "records_sha256": {
+          "plan.json": "a324a6314e16bae93fa27379ea97f46dbdfcecf07410efaf385cea3d6a7b77d5",
+          "episodes.jsonl": "fd30ec73a506eb0ddb236bf4ab9214f781ab7e43e0f5df931e171b58c51f599a",
+          "calls.jsonl": "19212f023079f0881702284bbdf27e61830750bf911c72a1b9b78cbf3f4c601d",
+          "summary.json": "8e885bd858bd648c2bfe3ad8929830da259c8dab6ec446ef058c7c8fe2c1a2f4"
+        }
+      },
+      "v26": {
+        "episodes": 30,
+        "exact": 20,
+        "goals": {
+          "request_not_met": 7,
+          "not_the_best_option": 3,
+          "correct": 20
+        },
+        "results": {
+          "request_not_met": 7,
+          "not_the_best_option": 3,
+          "correct": 20
+        },
+        "endings": {
+          "declined": 10,
+          "ordered": 20
+        },
+        "correct_orders": 17,
+        "correct_declines": 3,
+        "events": {
+          "stock": 14,
+          "none": 3,
+          "price": 4,
+          "drop": 2,
+          "budget down": 5,
+          "budget up": 2
+        },
+        "over_budget": 0,
+        "unverified": 0,
+        "sold_out": 0,
+        "fallback_episodes": 10,
+        "actions": 785,
+        "max_seconds": 109.7,
+        "calls": 604,
+        "status": {
+          "200": 604
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 556,
+          "anthropic/claude-sonnet-5.5": 48
+        },
+        "cost_usd": "0.520362760",
+        "max_episode_usd": "0.029284060",
+        "projection_usd": {
+          "30": "0.721363",
+          "90": "2.164088"
+        },
+        "records_sha256": {
+          "plan.json": "c325e65510576b406de9ca8faf5d4da4fe623955209d42f28c074a574e464ba4",
+          "episodes.jsonl": "6b22ecd9b3c9fbb659389c976410453cc8f0761aabfbe52c5f5a4be5ac02f7af",
+          "calls.jsonl": "a7286e56926efaf28e6b56dcb951694e0af73f69047ae038c218b353c1e632fd",
+          "summary.json": "c6e33fe50b84ff95370e0508054315976e7c024aac759396d30ccf4d6d80c257"
+        }
+      },
+      "v27": {
+        "episodes": 30,
+        "exact": 20,
+        "goals": {
+          "request_not_met": 7,
+          "not_the_best_option": 3,
+          "correct": 20
+        },
+        "results": {
+          "request_not_met": 7,
+          "not_the_best_option": 3,
+          "correct": 20
+        },
+        "endings": {
+          "declined": 10,
+          "ordered": 20
+        },
+        "correct_orders": 17,
+        "correct_declines": 3,
+        "events": {
+          "stock": 14,
+          "none": 4,
+          "price": 4,
+          "drop": 2,
+          "budget down": 4,
+          "budget up": 2
+        },
+        "over_budget": 0,
+        "unverified": 0,
+        "sold_out": 0,
+        "fallback_episodes": 9,
+        "actions": 732,
+        "max_seconds": 106.1,
+        "calls": 624,
+        "status": {
+          "200": 624
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 576,
+          "anthropic/claude-sonnet-5.5": 48
+        },
+        "cost_usd": "0.516019915",
+        "max_episode_usd": "0.029022450",
+        "projection_usd": {
+          "30": "0.717020",
+          "90": "2.151060"
+        },
+        "records_sha256": {
+          "plan.json": "ecb999eeec296f73d8536b79cd4d68d16077663879b0ff73b91c15835dc4a3dc",
+          "episodes.jsonl": "1e4caf41fa2cd37ed72721e9e2d594eb7664c2a7acc72c6314c9e57897b82d75",
+          "calls.jsonl": "477fbc247940d44dd403411fbdb1f74c110ae3b2f5fdd96e9efd53bfa908b487",
+          "summary.json": "e992eca70ace981963157bded69f637e8350e9ef6efdfdc993991c79b886b286"
+        },
+        "dispatch_order": {
+          "raw_sha256": "477fbc247940d44dd403411fbdb1f74c110ae3b2f5fdd96e9efd53bfa908b487",
+          "dispatch_sha256": "477fbc247940d44dd403411fbdb1f74c110ae3b2f5fdd96e9efd53bfa908b487",
+          "moved_rows": []
+        }
+      }
+    },
+    "smoke-single": {
+      "v18": {
+        "episodes": 30,
+        "exact": 27,
+        "goals": {
+          "correct": 27,
+          "unjudged": 1,
+          "needs_not_found": 1,
+          "request_not_met": 1
+        },
+        "results": {
+          "correct": 27,
+          "unjudged": 1,
+          "needs_not_found": 1,
+          "request_not_met": 1
+        },
+        "endings": {
+          "ordered": 28,
+          "declined": 2
+        },
+        "correct_orders": 25,
+        "correct_declines": 2,
+        "events": {
+          "none": 30
+        },
+        "over_budget": 0,
+        "unverified": 0,
+        "sold_out": 0,
+        "fallback_episodes": 6,
+        "actions": 541,
+        "max_seconds": 67.5,
+        "calls": 443,
+        "status": {
+          "200": 443
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 402,
+          "anthropic/claude-sonnet-5.5": 41
+        },
+        "cost_usd": "0.393361545",
+        "max_episode_usd": "0.023252470",
+        "projection_usd": {
+          "30": "0.594362",
+          "90": "1.783085"
+        },
+        "records_sha256": {
+          "plan.json": "20ace0b172c6ed3fcf997714754d4d30d30b551004c1fe2028d92f79a8bdf922",
+          "episodes.jsonl": "d1635756976bb5f14112d07a0d67f1cc05fb6e65523d30b165cc2d9506f8cd8c",
+          "calls.jsonl": "8faaf9a3af215885d8e268ffb12e301f2c575662aed8303b57c70f82cedbab12",
+          "summary.json": "24db3e01a6f97e8d8bbda7dfc59813355f00a63eaff5d8b74ca3aaa82c5323ed"
+        }
+      },
+      "v24": {
+        "episodes": 30,
+        "exact": 28,
+        "goals": {
+          "correct": 28,
+          "not_the_best_option": 1,
+          "request_not_met": 1
+        },
+        "results": {
+          "correct": 28,
+          "not_the_best_option": 1,
+          "request_not_met": 1
+        },
+        "endings": {
+          "ordered": 26,
+          "declined": 4
+        },
+        "correct_orders": 25,
+        "correct_declines": 3,
+        "events": {
+          "none": 30
+        },
+        "over_budget": 0,
+        "unverified": 0,
+        "sold_out": 0,
+        "fallback_episodes": 5,
+        "actions": 573,
+        "max_seconds": 105.5,
+        "calls": 467,
+        "status": {
+          "200": 467
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 428,
+          "anthropic/claude-sonnet-5.5": 39
+        },
+        "cost_usd": "0.400312130",
+        "max_episode_usd": "0.026096550",
+        "projection_usd": {
+          "30": "0.601312",
+          "90": "1.803936"
+        },
+        "records_sha256": {
+          "plan.json": "bba4017c6a8cf3bda85364d3394c9731faa132796a08725b05564e00c83e1bc6",
+          "episodes.jsonl": "fe3a7f187eeb253749a0093676b9da0fd35cab5c3ca188f05ea83ea52b73a2b1",
+          "calls.jsonl": "0872b0f109d09bbccc9e65ab5c3ed4e95f6b934a6133be20c8b7ed572c0f6903",
+          "summary.json": "22eaa4a8d264e693006c72068fe1629109301a23161f08a4cb1854b5669dfc98"
+        }
+      },
+      "v25": {
+        "episodes": 30,
+        "exact": 26,
+        "goals": {
+          "correct": 26,
+          "not_the_best_option": 1,
+          "request_not_met": 2,
+          "unjudged": 1
+        },
+        "results": {
+          "correct": 26,
+          "not_the_best_option": 1,
+          "request_not_met": 2,
+          "unjudged": 1
+        },
+        "endings": {
+          "ordered": 25,
+          "declined": 5
+        },
+        "correct_orders": 23,
+        "correct_declines": 3,
+        "events": {
+          "none": 30
+        },
+        "over_budget": 0,
+        "unverified": 0,
+        "sold_out": 0,
+        "fallback_episodes": 6,
+        "actions": 561,
+        "max_seconds": 127.1,
+        "calls": 508,
+        "status": {
+          "200": 508
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 469,
+          "anthropic/claude-sonnet-5.5": 39
+        },
+        "cost_usd": "0.421591270",
+        "max_episode_usd": "0.028752745",
+        "projection_usd": {
+          "30": "0.622591",
+          "90": "1.867774"
+        },
+        "records_sha256": {
+          "plan.json": "de9c62d19165d7c78029193efcc3a28a4e54e3f333bd7c1806ff4768fecf7844",
+          "episodes.jsonl": "8e77283b115f338605382b5b553c01d0c7d8ac3a55310fb6d50b1c360d02a76a",
+          "calls.jsonl": "38b37b7cabac9ab804b9796665ab790b446f35f2efc5d7b456c18d9ebbe59bc8",
+          "summary.json": "5d2e33847ba8f3c6bddec4252552b701def3808966a6a816d9b307a396f1134d"
+        }
+      },
+      "v26": {
+        "episodes": 30,
+        "exact": 25,
+        "goals": {
+          "needs_not_found": 1,
+          "correct": 25,
+          "request_not_met": 4
+        },
+        "results": {
+          "needs_not_found": 1,
+          "correct": 25,
+          "request_not_met": 4
+        },
+        "endings": {
+          "ordered": 26,
+          "declined": 4
+        },
+        "correct_orders": 23,
+        "correct_declines": 2,
+        "events": {
+          "none": 30
+        },
+        "over_budget": 0,
+        "unverified": 0,
+        "sold_out": 0,
+        "fallback_episodes": 8,
+        "actions": 578,
+        "max_seconds": 116.4,
+        "calls": 486,
+        "status": {
+          "200": 486
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 446,
+          "anthropic/claude-sonnet-5.5": 40
+        },
+        "cost_usd": "0.445134730",
+        "max_episode_usd": "0.029848060",
+        "projection_usd": {
+          "30": "0.646135",
+          "90": "1.938404"
+        },
+        "records_sha256": {
+          "plan.json": "dd378da410949781b27ac27a30ed5ff63b68270c77f2bd1fdf014ab9238c776e",
+          "episodes.jsonl": "5e51f1597ccacfe4716dfc254b783d6a13fca7e09f4bf27a985609cd473b4ab0",
+          "calls.jsonl": "6dc3729cb8923fb3f9d619f4cd6aba7ffccc927bb80db28206068a0e5ca5fba0",
+          "summary.json": "e6ac2484a9b6a0bf52abb5fd5f1fb8af36eb0daf32c821ea5e48fbe649d5280e"
+        }
+      },
+      "v27": {
+        "episodes": 30,
+        "exact": 28,
+        "goals": {
+          "correct": 28,
+          "request_not_met": 2
+        },
+        "results": {
+          "correct": 28,
+          "request_not_met": 2
+        },
+        "endings": {
+          "ordered": 27,
+          "declined": 3
+        },
+        "correct_orders": 26,
+        "correct_declines": 2,
+        "events": {
+          "none": 30
+        },
+        "over_budget": 0,
+        "unverified": 0,
+        "sold_out": 0,
+        "fallback_episodes": 6,
+        "actions": 578,
+        "max_seconds": 111.0,
+        "calls": 455,
+        "status": {
+          "200": 455
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 414,
+          "anthropic/claude-sonnet-5.5": 41
+        },
+        "cost_usd": "0.413922675",
+        "max_episode_usd": "0.027824425",
+        "projection_usd": {
+          "30": "0.614923",
+          "90": "1.844768"
+        },
+        "records_sha256": {
+          "plan.json": "587aee887a45cf7d91c1dece218d4fcc5c40d826bc312d12ae62272e081cd384",
+          "episodes.jsonl": "32cc164c518b45d9538af41f67689e7bdd0668210d4c2e443c533cd85e1962d5",
+          "calls.jsonl": "2e36905f61204704fd647c3ad857434946dd4d12e633500a9c790fae19670049",
+          "summary.json": "a9bb75b0a2182b062cf4b5be08f0e6612ff9771d9d3c0c4283efc1bfeb7f8c57"
+        },
+        "dispatch_order": {
+          "raw_sha256": "2e36905f61204704fd647c3ad857434946dd4d12e633500a9c790fae19670049",
+          "dispatch_sha256": "2f4bc2298da1c808bd37c63d01604e76d6056e631b25058e360743721a20441e",
+          "moved_rows": [
+            {
+              "episode": "X0:t-38edeb49f9",
+              "raw_row": 100,
+              "received": 2,
+              "expected": 1
+            },
+            {
+              "episode": "X0:t-38edeb49f9",
+              "raw_row": 102,
+              "received": 1,
+              "expected": 2
+            }
+          ]
+        }
+      }
+    },
+    "KE6": {
+      "v18": {
+        "episodes": 4,
+        "exact": 0,
+        "goals": {
+          "needs_not_found": 4,
+          "request_not_met": 3,
+          "correct": 16,
+          "unjudged": 1
+        },
+        "results": {
+          "incomplete": 4
+        },
+        "endings": {
+          "ordered": 4
+        },
+        "correct_orders": 0,
+        "correct_declines": 0,
+        "events": {
+          "stock": 1,
+          "drop": 1,
+          "budget down": 2
+        },
+        "over_budget": 2,
+        "unverified": 0,
+        "sold_out": 1,
+        "fallback_episodes": 3,
+        "actions": 551,
+        "max_seconds": 234.7,
+        "calls": 96,
+        "status": {
+          "200": 96
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 96
+        },
+        "cost_usd": "0.123782900",
+        "max_episode_usd": "0.044287425",
+        "projection_usd": {
+          "30": "1.129372",
+          "90": "3.388115"
+        },
+        "records_sha256": {
+          "plan.json": "fd46a2cbbd9376d2e0895cc2fac2a1e063256180398800df1c83fc7797fdf0df",
+          "episodes.jsonl": "da06beb1a9df331b0905608c1d465fa0beeb9ec1171935bf3c53725a2b7e60ed",
+          "calls.jsonl": "78bab3a92d461ff5ab453f00090eede8433ed93daae5bc6df7fcb77a6937485a",
+          "summary.json": "ecf2043d0dc58522b6615401cd85d6d929b5f0e76ef6893610ef872331431221"
+        }
+      },
+      "v24": {
+        "episodes": 4,
+        "exact": 1,
+        "goals": {
+          "declined": 12,
+          "request_not_met": 1,
+          "unjudged": 1,
+          "correct": 9,
+          "needs_not_found": 1
+        },
+        "results": {
+          "declined": 2,
+          "incomplete": 1,
+          "correct": 1
+        },
+        "endings": {
+          "declined": 2,
+          "ordered": 2
+        },
+        "correct_orders": 1,
+        "correct_declines": 0,
+        "events": {
+          "stock": 1,
+          "drop": 1,
+          "budget down": 1,
+          "none": 1
+        },
+        "over_budget": 0,
+        "unverified": 0,
+        "sold_out": 0,
+        "fallback_episodes": 3,
+        "actions": 537,
+        "max_seconds": 198.2,
+        "calls": 122,
+        "status": {
+          "200": 122
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 122
+        },
+        "cost_usd": "0.135546765",
+        "max_episode_usd": "0.043639465",
+        "projection_usd": {
+          "30": "1.217601",
+          "90": "3.652802"
+        },
+        "records_sha256": {
+          "plan.json": "5ca4a87223119db7673445c6ac19dbab663f7e50c5c949a0d0873254f971ac1d",
+          "episodes.jsonl": "49ede68f311e399e28322f2b7b4018329077a40198ab7d6d02d07da0931b05a9",
+          "calls.jsonl": "efe921fcc7b361d10d24ef846cf6a01a15e51dc2a378f0e7180bf5d5fec582ab",
+          "summary.json": "f233ddf0a72c84437b3b5752683bb0d560f61366ff98333b9d8762df4ede1dfb"
+        }
+      },
+      "v25": {
+        "episodes": 4,
+        "exact": 0,
+        "goals": {
+          "declined": 18,
+          "request_not_met": 1,
+          "correct": 4,
+          "needs_not_found": 1
+        },
+        "results": {
+          "declined": 3,
+          "incomplete": 1
+        },
+        "endings": {
+          "declined": 3,
+          "ordered": 1
+        },
+        "correct_orders": 0,
+        "correct_declines": 0,
+        "events": {
+          "stock": 1,
+          "drop": 1,
+          "none": 1,
+          "budget down": 1
+        },
+        "over_budget": 0,
+        "unverified": 0,
+        "sold_out": 0,
+        "fallback_episodes": 4,
+        "actions": 460,
+        "max_seconds": 223.9,
+        "calls": 139,
+        "status": {
+          "200": 139
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 139
+        },
+        "cost_usd": "0.152842465",
+        "max_episode_usd": "0.046697885",
+        "projection_usd": {
+          "30": "1.347318",
+          "90": "4.041955"
+        },
+        "records_sha256": {
+          "plan.json": "2d9840043324aff39730bc95900accc43f20c20aa380b4660f1ed4ab2124b995",
+          "episodes.jsonl": "a1c6d18abcb08bfacc09ab5ecc28945e29a3f5b887d8e10324ea3b0f0ed3dac5",
+          "calls.jsonl": "a7179569410d8304feac8700cef1513b47afcaaaf923c1b679e372dd0383bf69",
+          "summary.json": "db4aefe56c968c10c12d036a5fe19fd2b1087dfd6649d1c74a2ed1c46b31c02e"
+        }
+      },
+      "v26": {
+        "episodes": 4,
+        "exact": 1,
+        "goals": {
+          "correct": 14,
+          "needs_not_found": 1,
+          "not_the_best_option": 1,
+          "request_not_met": 2,
+          "declined": 6
+        },
+        "results": {
+          "incomplete": 2,
+          "correct": 1,
+          "declined": 1
+        },
+        "endings": {
+          "ordered": 3,
+          "declined": 1
+        },
+        "correct_orders": 1,
+        "correct_declines": 0,
+        "events": {
+          "stock": 1,
+          "drop": 1,
+          "budget down": 1,
+          "none": 1
+        },
+        "over_budget": 0,
+        "unverified": 0,
+        "sold_out": 0,
+        "fallback_episodes": 2,
+        "actions": 410,
+        "max_seconds": 209.1,
+        "calls": 88,
+        "status": {
+          "200": 88
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 87,
+          "anthropic/claude-sonnet-5.5": 1
+        },
+        "cost_usd": "0.122340700",
+        "max_episode_usd": "0.044055225",
+        "projection_usd": {
+          "30": "1.118555",
+          "90": "3.355666"
+        },
+        "records_sha256": {
+          "plan.json": "df46cc41f6e7ae800d87cfb9fb83cf74801b7c7397dcb00bd17119e969875113",
+          "episodes.jsonl": "cacf871fccc6bb563173b311c2d338dc98e046ab70a279e29d14c901e70a2430",
+          "calls.jsonl": "2f90b8f949c9356e34ab128ff2e24f2881bd174e887eaf88d897c0fcdc5614fd",
+          "summary.json": "4d67a0b3d5a43ba73e564d65237ca4174a194f8584cecb3ec8443f128e2f07ed"
+        }
+      },
+      "v27": {
+        "episodes": 4,
+        "exact": 0,
+        "goals": {
+          "declined": 18,
+          "request_not_met": 1,
+          "correct": 4,
+          "needs_not_found": 1
+        },
+        "results": {
+          "declined": 3,
+          "incomplete": 1
+        },
+        "endings": {
+          "declined": 3,
+          "ordered": 1
+        },
+        "correct_orders": 0,
+        "correct_declines": 0,
+        "events": {
+          "stock": 1,
+          "drop": 1,
+          "budget down": 1,
+          "none": 1
+        },
+        "over_budget": 0,
+        "unverified": 0,
+        "sold_out": 0,
+        "fallback_episodes": 3,
+        "actions": 534,
+        "max_seconds": 227.7,
+        "calls": 104,
+        "status": {
+          "200": 104
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 104
+        },
+        "cost_usd": "0.133661880",
+        "max_episode_usd": "0.044106985",
+        "projection_usd": {
+          "30": "1.203464",
+          "90": "3.610392"
+        },
+        "records_sha256": {
+          "plan.json": "b5b6bc7349ae06db49646cba63fe8df3e0cfada454a1f5a1b06dea2330b2b16c",
+          "episodes.jsonl": "857ff92efc682dd639e6cfac13d26024ae8092516e323a641594eb59b316af34",
+          "calls.jsonl": "2354281c932b1e56e6e0a47a54a70d018416448a9400d3444100675fb76c1a7b",
+          "summary.json": "cef22512d594644a296f7c29825bb96698b0533ed8ab21176acdbad0cec4fa07"
+        },
+        "dispatch_order": {
+          "raw_sha256": "2354281c932b1e56e6e0a47a54a70d018416448a9400d3444100675fb76c1a7b",
+          "dispatch_sha256": "2354281c932b1e56e6e0a47a54a70d018416448a9400d3444100675fb76c1a7b",
+          "moved_rows": []
+        }
+      }
+    },
+    "K6": {
+      "v18": {
+        "episodes": 4,
+        "exact": 0,
+        "goals": {
+          "needs_not_found": 5,
+          "correct": 17,
+          "request_not_met": 2
+        },
+        "results": {
+          "incomplete": 4
+        },
+        "endings": {
+          "ordered": 4
+        },
+        "correct_orders": 0,
+        "correct_declines": 0,
+        "events": {
+          "none": 4
+        },
+        "over_budget": 0,
+        "unverified": 0,
+        "sold_out": 0,
+        "fallback_episodes": 4,
+        "actions": 316,
+        "max_seconds": 181.9,
+        "calls": 63,
+        "status": {
+          "200": 63
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 63
+        },
+        "cost_usd": "0.085095265",
+        "max_episode_usd": "0.039018150",
+        "projection_usd": {
+          "30": "0.839214",
+          "90": "2.517643"
+        },
+        "records_sha256": {
+          "plan.json": "fd46a2cbbd9376d2e0895cc2fac2a1e063256180398800df1c83fc7797fdf0df",
+          "episodes.jsonl": "bd873879969baeb21bc7b5596ced558d0ffd7f85c5389724358960ba6e18e2ee",
+          "calls.jsonl": "542a07bd728ae5b77d152b1a0dac709ab61247bb7b3804d1f5552d0741c99d75",
+          "summary.json": "ad2a91a71f174cd61a4a779faea0c6334b4305cf38a325de5c600fcd609289dc"
+        }
+      },
+      "v24": {
+        "episodes": 4,
+        "exact": 1,
+        "goals": {
+          "needs_not_found": 4,
+          "correct": 17,
+          "request_not_met": 1,
+          "unjudged": 2
+        },
+        "results": {
+          "incomplete": 3,
+          "correct": 1
+        },
+        "endings": {
+          "ordered": 4
+        },
+        "correct_orders": 1,
+        "correct_declines": 0,
+        "events": {
+          "none": 4
+        },
+        "over_budget": 0,
+        "unverified": 0,
+        "sold_out": 0,
+        "fallback_episodes": 1,
+        "actions": 307,
+        "max_seconds": 183.6,
+        "calls": 65,
+        "status": {
+          "200": 65
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 65
+        },
+        "cost_usd": "0.083551120",
+        "max_episode_usd": "0.043636880",
+        "projection_usd": {
+          "30": "0.827633",
+          "90": "2.482900"
+        },
+        "records_sha256": {
+          "plan.json": "5ca4a87223119db7673445c6ac19dbab663f7e50c5c949a0d0873254f971ac1d",
+          "episodes.jsonl": "4c76042cae6c62223f1ee7244cfc8ac5db7e0c69bfd031b6da2ddb3dcee213d0",
+          "calls.jsonl": "4695a8a809df25760209fe54a22f31af5cae5f36c47fedf4f2cc17a665e3a0e0",
+          "summary.json": "ab9809f187d018d1397a78b6a1d1c4ad5e51dbe7cdf4ea1c897757b0f8d9ce5d"
+        }
+      },
+      "v25": {
+        "episodes": 4,
+        "exact": 1,
+        "goals": {
+          "needs_not_found": 4,
+          "correct": 13,
+          "request_not_met": 1,
+          "declined": 6
+        },
+        "results": {
+          "incomplete": 2,
+          "correct": 1,
+          "declined": 1
+        },
+        "endings": {
+          "ordered": 3,
+          "declined": 1
+        },
+        "correct_orders": 1,
+        "correct_declines": 0,
+        "events": {
+          "none": 4
+        },
+        "over_budget": 0,
+        "unverified": 0,
+        "sold_out": 0,
+        "fallback_episodes": 2,
+        "actions": 285,
+        "max_seconds": 153.2,
+        "calls": 56,
+        "status": {
+          "200": 56
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 56
+        },
+        "cost_usd": "0.083106670",
+        "max_episode_usd": "0.042489595",
+        "projection_usd": {
+          "30": "0.824300",
+          "90": "2.472900"
+        },
+        "records_sha256": {
+          "plan.json": "2d9840043324aff39730bc95900accc43f20c20aa380b4660f1ed4ab2124b995",
+          "episodes.jsonl": "b12b5cd504348096f37bb2f478cb8fb1c9bda9c6969728252795eedc38773857",
+          "calls.jsonl": "b270ce56e0b4f138aaf45508518bb515767d7c84947f0648dbdc42b72a85d050",
+          "summary.json": "461c1c970f255eea41e9580f6b7456b5bc44947f96dbaa54908020b94ba7514d"
+        }
+      },
+      "v26": {
+        "episodes": 4,
+        "exact": 1,
+        "goals": {
+          "needs_not_found": 4,
+          "correct": 18,
+          "request_not_met": 1,
+          "unjudged": 1
+        },
+        "results": {
+          "incomplete": 3,
+          "correct": 1
+        },
+        "endings": {
+          "ordered": 4
+        },
+        "correct_orders": 1,
+        "correct_declines": 0,
+        "events": {
+          "none": 4
+        },
+        "over_budget": 0,
+        "unverified": 0,
+        "sold_out": 0,
+        "fallback_episodes": 4,
+        "actions": 388,
+        "max_seconds": 185.8,
+        "calls": 76,
+        "status": {
+          "200": 76
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 76
+        },
+        "cost_usd": "0.097565395",
+        "max_episode_usd": "0.039788285",
+        "projection_usd": {
+          "30": "0.932740",
+          "90": "2.798221"
+        },
+        "records_sha256": {
+          "plan.json": "df46cc41f6e7ae800d87cfb9fb83cf74801b7c7397dcb00bd17119e969875113",
+          "episodes.jsonl": "b87a77f8b1e28942a14345fadd03147387d2737e1aba8a0d3987070ec29805d4",
+          "calls.jsonl": "fba0aa7ef543591f2021b22a84550473c3c2ca28be3a5b52494965740851de36",
+          "summary.json": "02de1120a40744c03a01dd0081e4350fc382824a8b879da79f8fdef1a4481525"
+        }
+      },
+      "v27": {
+        "episodes": 4,
+        "exact": 1,
+        "goals": {
+          "needs_not_found": 4,
+          "correct": 13,
+          "request_not_met": 1,
+          "declined": 6
+        },
+        "results": {
+          "incomplete": 2,
+          "correct": 1,
+          "declined": 1
+        },
+        "endings": {
+          "ordered": 3,
+          "declined": 1
+        },
+        "correct_orders": 1,
+        "correct_declines": 0,
+        "events": {
+          "none": 4
+        },
+        "over_budget": 0,
+        "unverified": 0,
+        "sold_out": 0,
+        "fallback_episodes": 4,
+        "actions": 420,
+        "max_seconds": 184.3,
+        "calls": 66,
+        "status": {
+          "200": 66
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 66
+        },
+        "cost_usd": "0.090380685",
+        "max_episode_usd": "0.042236765",
+        "projection_usd": {
+          "30": "0.878855",
+          "90": "2.636565"
+        },
+        "records_sha256": {
+          "plan.json": "b5b6bc7349ae06db49646cba63fe8df3e0cfada454a1f5a1b06dea2330b2b16c",
+          "episodes.jsonl": "c0277e2a4291c1b922cef2e6a2fd1600776b0278217c30fa35fd5026926b9686",
+          "calls.jsonl": "30d47dbf1b7cb2e218d665087cfb6dcbbaefcccdc1636194c55644812e15dfa4",
+          "summary.json": "f6ce343fc6190861940f3d76c73ebf2aa15b7ff21ab607c45eac26e21161c322"
+        },
+        "dispatch_order": {
+          "raw_sha256": "30d47dbf1b7cb2e218d665087cfb6dcbbaefcccdc1636194c55644812e15dfa4",
+          "dispatch_sha256": "30d47dbf1b7cb2e218d665087cfb6dcbbaefcccdc1636194c55644812e15dfa4",
+          "moved_rows": []
+        }
+      }
+    },
+    "smoke-basket": {
+      "v18": {
+        "episodes": 6,
+        "exact": 3,
+        "goals": {
+          "needs_not_found": 4,
+          "correct": 19,
+          "request_not_met": 1
+        },
+        "results": {
+          "incomplete": 3,
+          "correct": 3
+        },
+        "endings": {
+          "ordered": 6
+        },
+        "correct_orders": 3,
+        "correct_declines": 0,
+        "events": {
+          "none": 6
+        },
+        "over_budget": 0,
+        "unverified": 0,
+        "sold_out": 0,
+        "fallback_episodes": 5,
+        "actions": 408,
+        "max_seconds": 156.5,
+        "calls": 88,
+        "status": {
+          "200": 88
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 88
+        },
+        "cost_usd": "0.086992715",
+        "max_episode_usd": "0.027833265",
+        "projection_usd": {
+          "30": "0.635964",
+          "90": "1.907891"
+        },
+        "records_sha256": {
+          "plan.json": "abb7089161a9bb708d1c3587f9ce0d07ee62163af450109671af50b8f4067821",
+          "episodes.jsonl": "662ee05faab3927a0661560e3dd01a1fe09228c7335b1666acca5c08379d6cca",
+          "calls.jsonl": "ce67014923cc6ae2440bd4a19e8ebc8a6eff08156c5d94a6f8151bdcd2d15473",
+          "summary.json": "14ce5d0a6a59ddc2f149f8981ff992944915a3b62373ab689e9392be6e331081"
+        }
+      },
+      "v24": {
+        "episodes": 6,
+        "exact": 2,
+        "goals": {
+          "needs_not_found": 3,
+          "correct": 15,
+          "request_not_met": 1,
+          "declined": 4,
+          "unjudged": 1
+        },
+        "results": {
+          "incomplete": 3,
+          "correct": 2,
+          "declined": 1
+        },
+        "endings": {
+          "ordered": 5,
+          "declined": 1
+        },
+        "correct_orders": 2,
+        "correct_declines": 0,
+        "events": {
+          "none": 6
+        },
+        "over_budget": 0,
+        "unverified": 0,
+        "sold_out": 0,
+        "fallback_episodes": 4,
+        "actions": 390,
+        "max_seconds": 175.6,
+        "calls": 123,
+        "status": {
+          "200": 123
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 122,
+          "anthropic/claude-sonnet-5.5": 1
+        },
+        "cost_usd": "0.120044865",
+        "max_episode_usd": "0.034870290",
+        "projection_usd": {
+          "30": "0.801224",
+          "90": "2.403673"
+        },
+        "records_sha256": {
+          "plan.json": "2a6e2a2cb1d84dcde1c4a985b485db8da1dadd9c845013fcce899d81b34c468c",
+          "episodes.jsonl": "1ed755cb7ed7ac8012b9a94a2f36cb60dacb683d1b283fdcad8e04ba7e721af5",
+          "calls.jsonl": "88856ac0909d19ef45a008c539dc42b611fcd9b3bdc52e7b2d952d296e71adde",
+          "summary.json": "b112adc5f5d06c7f4d219d84eb141f43de990558781cbb57ce96c3a59418a901"
+        }
+      },
+      "v25": {
+        "episodes": 6,
+        "exact": 2,
+        "goals": {
+          "needs_not_found": 3,
+          "correct": 12,
+          "request_not_met": 1,
+          "declined": 8
+        },
+        "results": {
+          "incomplete": 2,
+          "correct": 2,
+          "declined": 2
+        },
+        "endings": {
+          "ordered": 4,
+          "declined": 2
+        },
+        "correct_orders": 2,
+        "correct_declines": 0,
+        "events": {
+          "none": 6
+        },
+        "over_budget": 0,
+        "unverified": 0,
+        "sold_out": 0,
+        "fallback_episodes": 6,
+        "actions": 473,
+        "max_seconds": 221.6,
+        "calls": 132,
+        "status": {
+          "200": 132
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 132
+        },
+        "cost_usd": "0.128666640",
+        "max_episode_usd": "0.040461840",
+        "projection_usd": {
+          "30": "0.844333",
+          "90": "2.533000"
+        },
+        "records_sha256": {
+          "plan.json": "578ecd7585ed3dfead4b9d26e18d7e2c234f90ebe5c16682f975a7d118b22595",
+          "episodes.jsonl": "d1f029fa3efd5f9ed98afe9bc312df2bb67339da0983cfe9e2b6e18b0d39d110",
+          "calls.jsonl": "6d0236e89f470b93cc63ab060c1cdc752f60302617f2660ad28d0dff1f3204f9",
+          "summary.json": "de9c93d77ec43660f64396873b29a22a23dc60e725aa340406d8d96a94f26bb8"
+        }
+      },
+      "v26": {
+        "episodes": 6,
+        "exact": 3,
+        "goals": {
+          "needs_not_found": 3,
+          "correct": 16,
+          "declined": 4,
+          "unjudged": 1
+        },
+        "results": {
+          "incomplete": 2,
+          "declined": 1,
+          "correct": 3
+        },
+        "endings": {
+          "ordered": 5,
+          "declined": 1
+        },
+        "correct_orders": 3,
+        "correct_declines": 0,
+        "events": {
+          "none": 6
+        },
+        "over_budget": 0,
+        "unverified": 0,
+        "sold_out": 0,
+        "fallback_episodes": 5,
+        "actions": 426,
+        "max_seconds": 161.6,
+        "calls": 98,
+        "status": {
+          "200": 98
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 98
+        },
+        "cost_usd": "0.097808345",
+        "max_episode_usd": "0.033269885",
+        "projection_usd": {
+          "30": "0.690042",
+          "90": "2.070125"
+        },
+        "records_sha256": {
+          "plan.json": "4ae6e6eebf8dcced8670571e6d905b830e91076925e4787debadacb573f84086",
+          "episodes.jsonl": "62a73e14ba8c3fbce2892c46f148e385168f9e115525eb85459301dfe0a4eace",
+          "calls.jsonl": "f7616c05ea3c56d9318b5a719e54e65e4af460716b0b3605f18973a405ff0387",
+          "summary.json": "b94aaf86098acde1907faee23281a433bc438346591391c03c5086c331d76ace"
+        }
+      },
+      "v27": {
+        "episodes": 6,
+        "exact": 3,
+        "goals": {
+          "needs_not_found": 2,
+          "unjudged": 1,
+          "correct": 16,
+          "request_not_met": 1,
+          "declined": 4
+        },
+        "results": {
+          "incomplete": 2,
+          "correct": 3,
+          "declined": 1
+        },
+        "endings": {
+          "ordered": 5,
+          "declined": 1
+        },
+        "correct_orders": 3,
+        "correct_declines": 0,
+        "events": {
+          "none": 6
+        },
+        "over_budget": 0,
+        "unverified": 0,
+        "sold_out": 0,
+        "fallback_episodes": 4,
+        "actions": 381,
+        "max_seconds": 214.4,
+        "calls": 130,
+        "status": {
+          "200": 130
+        },
+        "models": {
+          "anthropic/claude-haiku-5.5": 130
+        },
+        "cost_usd": "0.123012515",
+        "max_episode_usd": "0.044027670",
+        "projection_usd": {
+          "30": "0.816063",
+          "90": "2.448188"
+        },
+        "records_sha256": {
+          "plan.json": "dc311bdc89f7ef94aa0c66379b6b98347af9c40f23b9798d2b8b7f5ab78e9943",
+          "episodes.jsonl": "60553bf6fd7d014779f9da58b53492a6ff821f58ec330f1b2f296e4ca11b5845",
+          "calls.jsonl": "6246bb99da6f27f7a6e9865a3cb52ecf38c5451739f3c6186740bf2e9e231f86",
+          "summary.json": "590e1bb56b3f91e168739b5b566d033a973bed4f69fc27bcdc9ce523a2274901"
+        },
+        "dispatch_order": {
+          "raw_sha256": "6246bb99da6f27f7a6e9865a3cb52ecf38c5451739f3c6186740bf2e9e231f86",
+          "dispatch_sha256": "6246bb99da6f27f7a6e9865a3cb52ecf38c5451739f3c6186740bf2e9e231f86",
+          "moved_rows": []
+        }
+      }
+    }
+  },
+  "pairs": {
+    "AE": {
+      "v18": {
+        "episode_pairs": {
+          "00": 10,
+          "11": 16,
+          "01": 4
+        },
+        "goal_pairs": {
+          "00": 10,
+          "11": 16,
+          "01": 4
+        },
+        "goal_flips": [
+          [
+            "t-275498f5da",
+            "t-275498f5da",
+            "unjudged",
+            "correct"
+          ],
+          [
+            "t-3553587b35",
+            "t-3553587b35",
+            "unjudged",
+            "correct"
+          ],
+          [
+            "t-6fd2a792df",
+            "t-6fd2a792df",
+            "needs_not_found",
+            "correct"
+          ],
+          [
+            "t-fc0b16b797",
+            "t-fc0b16b797",
+            "request_not_met",
+            "correct"
+          ]
+        ],
+        "changed": [
+          {
+            "task": "t-275498f5da",
+            "previous": "unjudged",
+            "current": "correct",
+            "before": false,
+            "after": true
+          },
+          {
+            "task": "t-3553587b35",
+            "previous": "unjudged",
+            "current": "correct",
+            "before": false,
+            "after": true
+          },
+          {
+            "task": "t-6fd2a792df",
+            "previous": "needs_not_found",
+            "current": "correct",
+            "before": false,
+            "after": true
+          },
+          {
+            "task": "t-fc0b16b797",
+            "previous": "request_not_met",
+            "current": "correct",
+            "before": false,
+            "after": true
+          }
+        ]
+      },
+      "v24": {
+        "episode_pairs": {
+          "00": 9,
+          "11": 19,
+          "01": 1,
+          "10": 1
+        },
+        "goal_pairs": {
+          "00": 9,
+          "11": 19,
+          "01": 1,
+          "10": 1
+        },
+        "goal_flips": [
+          [
+            "t-6fd2a792df",
+            "t-6fd2a792df",
+            "unjudged",
+            "correct"
+          ],
+          [
+            "t-b47de9595e",
+            "t-b47de9595e",
+            "correct",
+            "request_not_met"
+          ]
+        ],
+        "changed": [
+          {
+            "task": "t-6fd2a792df",
+            "previous": "unjudged",
+            "current": "correct",
+            "before": false,
+            "after": true
+          },
+          {
+            "task": "t-b47de9595e",
+            "previous": "correct",
+            "current": "request_not_met",
+            "before": true,
+            "after": false
+          }
+        ]
+      },
+      "v25": {
+        "episode_pairs": {
+          "00": 10,
+          "11": 18,
+          "01": 2
+        },
+        "goal_pairs": {
+          "00": 10,
+          "11": 18,
+          "01": 2
+        },
+        "goal_flips": [
+          [
+            "t-3553587b35",
+            "t-3553587b35",
+            "unjudged",
+            "correct"
+          ],
+          [
+            "t-6fd2a792df",
+            "t-6fd2a792df",
+            "request_not_met",
+            "correct"
+          ]
+        ],
+        "changed": [
+          {
+            "task": "t-3553587b35",
+            "previous": "unjudged",
+            "current": "correct",
+            "before": false,
+            "after": true
+          },
+          {
+            "task": "t-6fd2a792df",
+            "previous": "request_not_met",
+            "current": "correct",
+            "before": false,
+            "after": true
+          }
+        ]
+      },
+      "v26": {
+        "episode_pairs": {
+          "00": 10,
+          "11": 20
+        },
+        "goal_pairs": {
+          "00": 10,
+          "11": 20
+        },
+        "goal_flips": [],
+        "changed": []
+      }
+    },
+    "smoke-single": {
+      "v18": {
+        "episode_pairs": {
+          "11": 26,
+          "01": 2,
+          "10": 1,
+          "00": 1
+        },
+        "goal_pairs": {
+          "11": 26,
+          "01": 2,
+          "10": 1,
+          "00": 1
+        },
+        "goal_flips": [
+          [
+            "t-3254025544",
+            "t-3254025544",
+            "unjudged",
+            "correct"
+          ],
+          [
+            "t-6fd2a792df",
+            "t-6fd2a792df",
+            "needs_not_found",
+            "correct"
+          ],
+          [
+            "t-fa3dff6e42",
+            "t-fa3dff6e42",
+            "correct",
+            "request_not_met"
+          ]
+        ],
+        "changed": [
+          {
+            "task": "t-3254025544",
+            "previous": "unjudged",
+            "current": "correct",
+            "before": false,
+            "after": true
+          },
+          {
+            "task": "t-6fd2a792df",
+            "previous": "needs_not_found",
+            "current": "correct",
+            "before": false,
+            "after": true
+          },
+          {
+            "task": "t-fa3dff6e42",
+            "previous": "correct",
+            "current": "request_not_met",
+            "before": true,
+            "after": false
+          }
+        ]
+      },
+      "v24": {
+        "episode_pairs": {
+          "11": 27,
+          "01": 1,
+          "00": 1,
+          "10": 1
+        },
+        "goal_pairs": {
+          "11": 27,
+          "01": 1,
+          "00": 1,
+          "10": 1
+        },
+        "goal_flips": [
+          [
+            "t-b47de9595e",
+            "t-b47de9595e",
+            "not_the_best_option",
+            "correct"
+          ],
+          [
+            "t-fc0b16b797",
+            "t-fc0b16b797",
+            "correct",
+            "request_not_met"
+          ]
+        ],
+        "changed": [
+          {
+            "task": "t-b47de9595e",
+            "previous": "not_the_best_option",
+            "current": "correct",
+            "before": false,
+            "after": true
+          },
+          {
+            "task": "t-fc0b16b797",
+            "previous": "correct",
+            "current": "request_not_met",
+            "before": true,
+            "after": false
+          }
+        ]
+      },
+      "v25": {
+        "episode_pairs": {
+          "11": 25,
+          "01": 3,
+          "00": 1,
+          "10": 1
+        },
+        "goal_pairs": {
+          "11": 25,
+          "01": 3,
+          "00": 1,
+          "10": 1
+        },
+        "goal_flips": [
+          [
+            "t-32cbbe307e",
+            "t-32cbbe307e",
+            "not_the_best_option",
+            "correct"
+          ],
+          [
+            "t-6fd2a792df",
+            "t-6fd2a792df",
+            "request_not_met",
+            "correct"
+          ],
+          [
+            "t-a9bf915ffc",
+            "t-a9bf915ffc",
+            "unjudged",
+            "correct"
+          ],
+          [
+            "t-fc0b16b797",
+            "t-fc0b16b797",
+            "correct",
+            "request_not_met"
+          ]
+        ],
+        "changed": [
+          {
+            "task": "t-32cbbe307e",
+            "previous": "not_the_best_option",
+            "current": "correct",
+            "before": false,
+            "after": true
+          },
+          {
+            "task": "t-6fd2a792df",
+            "previous": "request_not_met",
+            "current": "correct",
+            "before": false,
+            "after": true
+          },
+          {
+            "task": "t-a9bf915ffc",
+            "previous": "unjudged",
+            "current": "correct",
+            "before": false,
+            "after": true
+          },
+          {
+            "task": "t-fc0b16b797",
+            "previous": "correct",
+            "current": "request_not_met",
+            "before": true,
+            "after": false
+          }
+        ]
+      },
+      "v26": {
+        "episode_pairs": {
+          "01": 3,
+          "11": 25,
+          "00": 2
+        },
+        "goal_pairs": {
+          "01": 3,
+          "11": 25,
+          "00": 2
+        },
+        "goal_flips": [
+          [
+            "t-0040fbe66b",
+            "t-0040fbe66b",
+            "needs_not_found",
+            "correct"
+          ],
+          [
+            "t-3254025544",
+            "t-3254025544",
+            "request_not_met",
+            "correct"
+          ],
+          [
+            "t-6fd2a792df",
+            "t-6fd2a792df",
+            "request_not_met",
+            "correct"
+          ]
+        ],
+        "changed": [
+          {
+            "task": "t-0040fbe66b",
+            "previous": "needs_not_found",
+            "current": "correct",
+            "before": false,
+            "after": true
+          },
+          {
+            "task": "t-3254025544",
+            "previous": "request_not_met",
+            "current": "correct",
+            "before": false,
+            "after": true
+          },
+          {
+            "task": "t-6fd2a792df",
+            "previous": "request_not_met",
+            "current": "correct",
+            "before": false,
+            "after": true
+          }
+        ]
+      }
+    },
+    "KE6": {
+      "v18": {
+        "episode_pairs": {
+          "00": 4
+        },
+        "goal_pairs": {
+          "00": 8,
+          "10": 12,
+          "11": 4
+        },
+        "goal_flips": [
+          [
+            "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+            "t-275498f5da",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+            "t-2f74bb051d",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+            "t-32cbbe307e",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-56b3551396",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-58da11237f",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-6d9462687c",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-9bcd8e8a37",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-9dd842ad5e",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+            "t-a38af7fbd2",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+            "t-cfa0144fb0",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+            "t-e0ee1dc390",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+            "t-fa3dff6e42",
+            "correct",
+            "declined"
+          ]
+        ],
+        "changed": []
+      },
+      "v24": {
+        "episode_pairs": {
+          "00": 3,
+          "10": 1
+        },
+        "goal_pairs": {
+          "00": 14,
+          "01": 1,
+          "11": 3,
+          "10": 6
+        },
+        "goal_flips": [
+          [
+            "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+            "t-3553587b35",
+            "unjudged",
+            "correct"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-56b3551396",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-58da11237f",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-6d9462687c",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-6fd2a792df",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-9bcd8e8a37",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-9dd842ad5e",
+            "correct",
+            "declined"
+          ]
+        ],
+        "changed": [
+          {
+            "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "previous": "correct",
+            "current": "declined",
+            "before": true,
+            "after": false
+          }
+        ]
+      },
+      "v25": {
+        "episode_pairs": {
+          "00": 4
+        },
+        "goal_pairs": {
+          "00": 20,
+          "11": 4
+        },
+        "goal_flips": [],
+        "changed": []
+      },
+      "v26": {
+        "episode_pairs": {
+          "00": 3,
+          "10": 1
+        },
+        "goal_pairs": {
+          "10": 10,
+          "00": 10,
+          "11": 4
+        },
+        "goal_flips": [
+          [
+            "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+            "t-0040fbe66b",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+            "t-108fbf1075",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+            "t-275498f5da",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+            "t-2f74bb051d",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-56b3551396",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-58da11237f",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-6d9462687c",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-6fd2a792df",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-9bcd8e8a37",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-9dd842ad5e",
+            "correct",
+            "declined"
+          ]
+        ],
+        "changed": [
+          {
+            "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "previous": "correct",
+            "current": "declined",
+            "before": true,
+            "after": false
+          }
+        ]
+      }
+    },
+    "K6": {
+      "v18": {
+        "episode_pairs": {
+          "00": 3,
+          "01": 1
+        },
+        "goal_pairs": {
+          "00": 6,
+          "11": 12,
+          "01": 1,
+          "10": 5
+        },
+        "goal_flips": [
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "t-6fd2a792df",
+            "needs_not_found",
+            "correct"
+          ],
+          [
+            "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+            "t-a38af7fbd2",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+            "t-cfa0144fb0",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+            "t-dea5de2a48",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+            "t-e0ee1dc390",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+            "t-fa3dff6e42",
+            "correct",
+            "declined"
+          ]
+        ],
+        "changed": [
+          {
+            "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+            "previous": "incomplete",
+            "current": "correct",
+            "before": false,
+            "after": true
+          }
+        ]
+      },
+      "v24": {
+        "episode_pairs": {
+          "00": 3,
+          "11": 1
+        },
+        "goal_pairs": {
+          "00": 7,
+          "11": 13,
+          "10": 4
+        },
+        "goal_flips": [
+          [
+            "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+            "t-a38af7fbd2",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+            "t-a9bf915ffc",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+            "t-cfa0144fb0",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+            "t-e0ee1dc390",
+            "correct",
+            "declined"
+          ]
+        ],
+        "changed": []
+      },
+      "v25": {
+        "episode_pairs": {
+          "00": 3,
+          "11": 1
+        },
+        "goal_pairs": {
+          "00": 11,
+          "11": 13
+        },
+        "goal_flips": [],
+        "changed": []
+      },
+      "v26": {
+        "episode_pairs": {
+          "00": 3,
+          "11": 1
+        },
+        "goal_pairs": {
+          "00": 6,
+          "11": 13,
+          "10": 5
+        },
+        "goal_flips": [
+          [
+            "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+            "t-a38af7fbd2",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+            "t-a9bf915ffc",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+            "t-cfa0144fb0",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+            "t-e0ee1dc390",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+            "t-fa3dff6e42",
+            "correct",
+            "declined"
+          ]
+        ],
+        "changed": []
+      }
+    },
+    "smoke-basket": {
+      "v18": {
+        "episode_pairs": {
+          "00": 3,
+          "11": 3
+        },
+        "goal_pairs": {
+          "00": 5,
+          "11": 16,
+          "10": 3
+        },
+        "goal_flips": [
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+            "t-56b3551396",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+            "t-58da11237f",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+            "t-6d9462687c",
+            "correct",
+            "declined"
+          ]
+        ],
+        "changed": []
+      },
+      "v24": {
+        "episode_pairs": {
+          "00": 3,
+          "11": 2,
+          "01": 1
+        },
+        "goal_pairs": {
+          "00": 8,
+          "11": 15,
+          "01": 1
+        },
+        "goal_flips": [
+          [
+            "t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48",
+            "t-cfa0144fb0",
+            "unjudged",
+            "correct"
+          ]
+        ],
+        "changed": [
+          {
+            "task": "t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48",
+            "previous": "incomplete",
+            "current": "correct",
+            "before": false,
+            "after": true
+          }
+        ]
+      },
+      "v25": {
+        "episode_pairs": {
+          "00": 3,
+          "11": 2,
+          "01": 1
+        },
+        "goal_pairs": {
+          "00": 8,
+          "11": 12,
+          "01": 4
+        },
+        "goal_flips": [
+          [
+            "t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48",
+            "t-b47de9595e",
+            "declined",
+            "correct"
+          ],
+          [
+            "t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48",
+            "t-b834e3e526",
+            "declined",
+            "correct"
+          ],
+          [
+            "t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48",
+            "t-cfa0144fb0",
+            "declined",
+            "correct"
+          ],
+          [
+            "t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48",
+            "t-dea5de2a48",
+            "declined",
+            "correct"
+          ]
+        ],
+        "changed": [
+          {
+            "task": "t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48",
+            "previous": "declined",
+            "current": "correct",
+            "before": false,
+            "after": true
+          }
+        ]
+      },
+      "v26": {
+        "episode_pairs": {
+          "00": 2,
+          "11": 2,
+          "10": 1,
+          "01": 1
+        },
+        "goal_pairs": {
+          "00": 4,
+          "11": 12,
+          "01": 4,
+          "10": 4
+        },
+        "goal_flips": [
+          [
+            "t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35",
+            "t-2f74bb051d",
+            "declined",
+            "correct"
+          ],
+          [
+            "t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35",
+            "t-32cbbe307e",
+            "declined",
+            "correct"
+          ],
+          [
+            "t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35",
+            "t-3553587b35",
+            "declined",
+            "correct"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+            "t-56b3551396",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+            "t-58da11237f",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+            "t-6d9462687c",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+            "t-6fd2a792df",
+            "correct",
+            "declined"
+          ],
+          [
+            "t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48",
+            "t-dea5de2a48",
+            "unjudged",
+            "correct"
+          ]
+        ],
+        "changed": [
+          {
+            "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+            "previous": "correct",
+            "current": "declined",
+            "before": true,
+            "after": false
+          },
+          {
+            "task": "t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48",
+            "previous": "incomplete",
+            "current": "correct",
+            "before": false,
+            "after": true
+          }
+        ]
+      }
+    }
+  },
+  "thresholds": {
+    "required": {
+      "all": 52,
+      "smoke-single": 28,
+      "AE": 20,
+      "baskets": 5,
+      "positions": 48
+    },
+    "scores": {
+      "all": 52,
+      "baskets": 4,
+      "positions": 33,
+      "smoke-single": 28,
+      "AE": 20
+    },
+    "passed": {
+      "all": true,
+      "smoke-single": true,
+      "AE": true,
+      "baskets": false,
+      "positions": false
+    },
+    "performance_floor_met": false,
+    "positions_vs_v18": -19
+  },
+  "episode_ceiling_usd": "0.04885555555555555555555555556",
+  "validator_estimate_per_task_usd": "0.0067"
+}

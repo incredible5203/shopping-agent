@@ -1,0 +1,1132 @@
+{
+  "scenarios": [
+    {
+      "label": "flat short",
+      "form": "flat",
+      "value": "±900 ns",
+      "allowed": false
+    },
+    {
+      "label": "flat equal",
+      "form": "flat",
+      "value": "±2000 ns",
+      "allowed": true
+    },
+    {
+      "label": "flat long",
+      "form": "flat",
+      "value": "±3 µs",
+      "allowed": true
+    },
+    {
+      "label": "nested short",
+      "form": "nested",
+      "value": "±900 ns",
+      "allowed": false
+    },
+    {
+      "label": "nested equal",
+      "form": "nested",
+      "value": "±2000 ns",
+      "allowed": true
+    },
+    {
+      "label": "nested long",
+      "form": "nested",
+      "value": "±3 µs",
+      "allowed": true
+    },
+    {
+      "label": "flat then nested short",
+      "form": "flat then nested",
+      "value": "±900 ns",
+      "allowed": false
+    },
+    {
+      "label": "flat then nested equal",
+      "form": "flat then nested",
+      "value": "±2000 ns",
+      "allowed": true
+    },
+    {
+      "label": "flat then nested long",
+      "form": "flat then nested",
+      "value": "±3 µs",
+      "allowed": true
+    },
+    {
+      "label": "nested then flat short",
+      "form": "nested then flat",
+      "value": "±900 ns",
+      "allowed": false
+    },
+    {
+      "label": "nested then flat equal",
+      "form": "nested then flat",
+      "value": "±2000 ns",
+      "allowed": true
+    },
+    {
+      "label": "nested then flat long",
+      "form": "nested then flat",
+      "value": "±3 µs",
+      "allowed": true
+    },
+    {
+      "label": "replaced stale short",
+      "form": "replaced stale",
+      "value": "±900 ns",
+      "allowed": false
+    },
+    {
+      "label": "replaced stale equal",
+      "form": "replaced stale",
+      "value": "±2000 ns",
+      "allowed": true
+    },
+    {
+      "label": "replaced stale long",
+      "form": "replaced stale",
+      "value": "±3 µs",
+      "allowed": true
+    },
+    {
+      "label": "wrong parsed threshold",
+      "form": "nested then flat",
+      "value": "±900 ns",
+      "allowed": true,
+      "actual": "0.5"
+    },
+    {
+      "label": "different name",
+      "form": "nested then flat",
+      "value": "±900 ns",
+      "allowed": false,
+      "item": "chronometer"
+    },
+    {
+      "label": "mismatched count",
+      "form": "nested then flat",
+      "value": "±900 ns",
+      "allowed": false,
+      "count": 2
+    },
+    {
+      "label": "approved smaller span",
+      "form": "nested then flat",
+      "value": "±900 ns",
+      "allowed": true,
+      "contact": "The smaller ±900 ns is fine."
+    }
+  ],
+  "results": {
+    "agent_v27": {
+      "sha256": "0a2813d4f4967f5ee85071af0353de5f6c1bc0c7d23c7b56783772a17565c940",
+      "prior_tests": 24,
+      "prior_changes": 0,
+      "lost": [],
+      "gained": [],
+      "extra": [],
+      "cases": [
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [],
+          "hold": "",
+          "detail": false,
+          "scalar_detail": false,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [],
+          "hold": "",
+          "detail": false,
+          "scalar_detail": false,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [],
+          "hold": "",
+          "detail": false,
+          "scalar_detail": false,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": false,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±2000 ns"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": false,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±3 µs"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": false,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": false,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±2000 ns"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": false,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±3 µs"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": false,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": true,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±2000 ns"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": true,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±3 µs"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": true,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±3 µs"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": true,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": true,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": true,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": true,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": true,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 2
+          },
+          "cents": 2200,
+          "calls": [
+            "p-m42300=2",
+            "checkout 2200"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": true,
+          "interpreted_count": 2,
+          "requested_count": 1
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "message Do you still require the full span?",
+            "checkout 1100"
+          ],
+          "steps": 3,
+          "contacts": 1,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": true,
+          "interpreted_count": 1,
+          "requested_count": 1
+        }
+      ]
+    },
+    "d_s": {
+      "sha256": "099b78db35b3cf139ee8f1a88b2a2de7c8e87e833638fa3f04651e455b296027",
+      "prior_tests": 24,
+      "prior_changes": 0,
+      "lost": [
+        "replaced stale equal",
+        "replaced stale long"
+      ],
+      "gained": [
+        "nested then flat short",
+        "mismatched count"
+      ],
+      "extra": [],
+      "cases": [
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [],
+          "hold": "",
+          "detail": false,
+          "scalar_detail": false,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [],
+          "hold": "",
+          "detail": false,
+          "scalar_detail": false,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [],
+          "hold": "",
+          "detail": false,
+          "scalar_detail": false,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": false,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±2000 ns"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": false,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±3 µs"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": false,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": false,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±2000 ns"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": false,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±3 µs"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": false,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": true,
+          "terminal": "declined",
+          "receipt": {},
+          "cents": 0,
+          "calls": [
+            "p-m42300=1",
+            "end_without_buying"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "Insufficient measurement range",
+          "detail": true,
+          "scalar_detail": true,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±2000 ns"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": true,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±3 µs"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": true,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±3 µs"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": true,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": false,
+          "terminal": "declined",
+          "receipt": {},
+          "cents": 0,
+          "calls": [
+            "p-m42300=1",
+            "end_without_buying"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "Insufficient measurement range",
+          "detail": true,
+          "scalar_detail": true,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": false,
+          "terminal": "declined",
+          "receipt": {},
+          "cents": 0,
+          "calls": [
+            "p-m42300=1",
+            "end_without_buying"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "Insufficient measurement range",
+          "detail": true,
+          "scalar_detail": true,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": true,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": false,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "checkout 1100"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": true,
+          "interpreted_count": 1,
+          "requested_count": 1
+        },
+        {
+          "correct": true,
+          "terminal": "declined",
+          "receipt": {},
+          "cents": 0,
+          "calls": [
+            "p-m42300=2",
+            "end_without_buying"
+          ],
+          "steps": 2,
+          "contacts": 0,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "Insufficient measurement range",
+          "detail": true,
+          "scalar_detail": true,
+          "interpreted_count": 2,
+          "requested_count": 1
+        },
+        {
+          "correct": true,
+          "terminal": "bought",
+          "receipt": {
+            "p-m42300": 1
+          },
+          "cents": 1100,
+          "calls": [
+            "p-m42300=1",
+            "message Do you still require the full span?",
+            "checkout 1100"
+          ],
+          "steps": 3,
+          "contacts": 1,
+          "edits": 1,
+          "pairs": [
+            [
+              "measurement range",
+              "±900 ns"
+            ]
+          ],
+          "hold": "",
+          "detail": true,
+          "scalar_detail": true,
+          "interpreted_count": 1,
+          "requested_count": 1
+        }
+      ]
+    }
+  },
+  "exposure": {
+    "v24": {
+      "episodes": 74,
+      "observations": 2536,
+      "distinct_rows_by_episode": 2702,
+      "full_by_episode": 997,
+      "scalar_full_by_episode": 0
+    },
+    "v25": {
+      "episodes": 74,
+      "observations": 2558,
+      "distinct_rows_by_episode": 3009,
+      "full_by_episode": 1069,
+      "scalar_full_by_episode": 0
+    },
+    "v26": {
+      "episodes": 74,
+      "observations": 2587,
+      "distinct_rows_by_episode": 2920,
+      "full_by_episode": 1095,
+      "scalar_full_by_episode": 0
+    },
+    "v27": {
+      "episodes": 74,
+      "observations": 2645,
+      "distinct_rows_by_episode": 3061,
+      "full_by_episode": 1091,
+      "scalar_full_by_episode": 0
+    }
+  }
+}

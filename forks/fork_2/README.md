@@ -10,14 +10,25 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
-**December 17, 2026.** The [v27 development build](build-log-agent-v27-Codex.md)
-is now in [agent.py](agent.py) and [dist/agent.py](dist/agent.py) at 899,961 bytes.
-It isolates temporary comparisons and checks a single listing for an
-insufficient measurement range when the shopper explicitly asks for coverage.
-The [build checks](analysis/v27-build/README.md) preserved all 149 recorded
-successes and improved 14 of 51 independent local outcomes without losing
-a success. Customer authority remains unresolved. v26 is still the latest
-frozen version.
+**December 17, 2026.** The [v28 plan](update-plan-agent-v28-Codex-2026-12-17.md)
+groups all 22 v27 misses and prioritizes customer authority and complete
+baskets. The [offline experiments](analysis/v28-plan/README.md) found lost
+orders or unsupported charges in the proposed changes to selection, retries,
+payment and measurement checks. A reversible 1,447-byte saving preserved
+201 recorded wins but increased local CPU cost. Keep it in reserve and leave
+v27 unchanged. No v28 behavior change qualified for integration.
+
+**December 17, 2026.** [v27](agent_v27.py) is frozen at 899,961 bytes from
+build `1d129dc8d`. The [paid evaluation](paid-eval-agent-v27-Codex-2026-12-17.md)
+recorded 52/74 full successes. Ordinary single purchases reached 28/30 and
+event-enabled singles held at 20/30. Complete baskets fell to 4/14 and item
+credit to 33/72. Both missed the [planned floors](update-plan-agent-v27-followup-Codex-2026-12-17.md).
+The [replay](analysis/v27-paid/README.md) reproduced every v27 history with v26
+on identical inputs. The [build](build-log-agent-v27-Codex.md) isolates
+temporary comparisons and checks explicitly requested measurement coverage.
+The [offline checks](analysis/v27-build/README.md) preserved 149 recorded wins
+and improved 14 of 51 independent cases. Customer authority remains unresolved.
+The version remains unsubmitted.
 
 **December 17, 2026.** The [v27 follow-up](update-plan-agent-v27-followup-Codex-2026-12-17.md)
 proposed a single-item measurement check at checkout.
@@ -1111,6 +1122,7 @@ submissions are added to this table and to their own ledgers, which name the ver
 | [v24](agent_v24.py) ([record](agent_v24.json)) | 2026-12-17 | U25. [Scoped listing counts and independent checks](freeze-agent-v24-Codex-2026-12-17.md) | `5634a91ef` | 899,965 | `21f30e2bfe00ee56b644112d3dd88d03ec3267c2adc7ec1bf97122f6436fcd51` | [Passed locally](dist/gate-v24.json) | [Paid comparison](paid-eval-agent-v24-v18-Codex-2026-12-17.md) | None | Frozen candidate |
 | [v25](agent_v25.py) ([record](agent_v25.json)) | 2026-12-17 | U26. [Customer choices and local holds](build-log-agent-v25-Codex.md) | `e471ca0d2` | 899,846 | `3bcd9f4e0fd144fd3905eb4f9d7ab0b03c2ea121a1b11d8d34faf9422ff02df3` | [Passed locally](dist/gate-v25.json) | [Paid comparison](paid-eval-agent-v25-Codex-2026-12-17.md) | None | Frozen, not submitted |
 | [v26](agent_v26.py) ([record](agent_v26.json)) | 2026-12-17 | U27. [Isolated basket comparison and explicit decline](build-log-agent-v26-Codex.md) | `dad7be463` (source `db1c05075`) | 899,988 | `11dd9b19c0b06ebb5de83baff9fe1bcd2d4bcbc4818a196cdbebe90dd969e221` | [Passed locally](dist/gate-v26.json) | [Paid comparison](paid-eval-agent-v26-Codex-2026-12-17.md) | None | Frozen, not submitted |
+| [v27](agent_v27.py) ([record](agent_v27.json)) | 2026-12-17 | U28. [Isolated comparison state and explicit measurement coverage](build-log-agent-v27-Codex.md) | `1d129dc8d` | 899,961 | `0a2813d4f4967f5ee85071af0353de5f6c1bc0c7d23c7b56783772a17565c940` | [Passed locally](dist/gate-v27.json) | [Paid comparison](paid-eval-agent-v27-Codex-2026-12-17.md) | None | Frozen, not submitted |
 
 **Original v2 plan.** [`agent_v2.py` plan](update-plan-agent-v2-2026-12-11.md), confirmed December 11, 2026. Its evidence is the
 [race process analysis](analysis/phase0-race-process-2026-12-11.md): in race 49, process misses are set by the task for
