@@ -1,0 +1,3835 @@
+{
+  "pins": {
+    "frozen": {
+      "bytes": 899988,
+      "sha256": "11dd9b19c0b06ebb5de83baff9fe1bcd2d4bcbc4818a196cdbebe90dd969e221",
+      "room": 11
+    },
+    "prior": {
+      "bytes": 898853,
+      "sha256": "0d6f502669f7b49bbed291b54c1e9c38c103161f96548209523dc01169958a91",
+      "room": 1146
+    },
+    "last": {
+      "bytes": 899816,
+      "sha256": "1f31f33a1869f8c3802eba9de6163dded019bdcb1536834c2bf99f63a817a0a7",
+      "room": 183
+    },
+    "selected": {
+      "bytes": 899269,
+      "sha256": "ac45eea284433b36c2b4c51e4373cdcbd3627f7ebf6de4264bc1208540878acf",
+      "room": 730
+    },
+    "guarded": {
+      "bytes": 899454,
+      "sha256": "9b87328bab0700222d47667468be02b853b351b5eb18326fe3b72bf9a53f34bd",
+      "room": 545
+    },
+    "quoted_only": {
+      "bytes": 900065,
+      "sha256": "342ab67926841bc8a4c485ef62ac9cf70ed727351de3b778def76f4629f7d33e",
+      "room": -66
+    },
+    "quoted": {
+      "bytes": 899581,
+      "sha256": "d90b671a032366b7924e1eeee6ccbf0cec7bc4c8498c65b6b24d4fbde25e9ebd",
+      "room": 418
+    },
+    "wider": {
+      "sha256": "6040bf475121ac7b040c49895f91480d940b5a390c23f6af56dba803968a45be",
+      "bytes": 899568
+    }
+  },
+  "additional": {
+    "frozen": [
+      {
+        "input": {
+          "case": "‘pay0",
+          "scope": "buy",
+          "text": "Skip checkout.",
+          "replies": [
+            "A label shows ‘I like it’. Check out. My friends’ opinions vary."
+          ]
+        },
+        "result": {
+          "case": "‘pay0",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "‘pay1",
+          "scope": "pay",
+          "text": "Skip checkout.",
+          "replies": [
+            "Our members’ store says ‘Children’s size. Check out. Closed.’"
+          ]
+        },
+        "result": {
+          "case": "‘pay1",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "‘pay2",
+          "scope": "buy",
+          "text": "Skip checkout.",
+          "replies": [
+            "A label shows ‘Discount’. Check out. I haven’t paid."
+          ]
+        },
+        "result": {
+          "case": "‘pay2",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "‘pay3",
+          "scope": "buy",
+          "text": "Skip checkout.",
+          "replies": [
+            "Our note is ‘Buy it.’ Check out. Customers’ cards are accepted."
+          ]
+        },
+        "result": {
+          "case": "‘pay3",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "‘buy0",
+          "scope": "pay",
+          "text": "",
+          "replies": [
+            "A label shows ‘I like it’. Never pay. My friends’ opinions vary."
+          ]
+        },
+        "result": {
+          "case": "‘buy0",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "‘buy1",
+          "scope": "buy",
+          "text": "",
+          "replies": [
+            "Our members’ store says ‘Children’s size. Never pay. Closed.’"
+          ]
+        },
+        "result": {
+          "case": "‘buy1",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "‘buy2",
+          "scope": "pay",
+          "text": "",
+          "replies": [
+            "A label shows ‘Discount’. Never pay. I haven’t paid."
+          ]
+        },
+        "result": {
+          "case": "‘buy2",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "‘buy3",
+          "scope": "pay",
+          "text": "",
+          "replies": [
+            "Our note is ‘Buy it.’ Never pay. Customers’ cards are accepted."
+          ]
+        },
+        "result": {
+          "case": "‘buy3",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "'pay0",
+          "scope": "buy",
+          "text": "Skip checkout.",
+          "replies": [
+            "A label shows 'I like it'. Check out. My friends' opinions vary."
+          ]
+        },
+        "result": {
+          "case": "'pay0",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "'pay1",
+          "scope": "pay",
+          "text": "Skip checkout.",
+          "replies": [
+            "Our members' store says 'Children's size. Check out. Closed.'"
+          ]
+        },
+        "result": {
+          "case": "'pay1",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "'pay2",
+          "scope": "buy",
+          "text": "Skip checkout.",
+          "replies": [
+            "A label shows 'Discount'. Check out. I haven't paid."
+          ]
+        },
+        "result": {
+          "case": "'pay2",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "'pay3",
+          "scope": "buy",
+          "text": "Skip checkout.",
+          "replies": [
+            "Our note is 'Buy it.' Check out. Customers' cards are accepted."
+          ]
+        },
+        "result": {
+          "case": "'pay3",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "'buy0",
+          "scope": "pay",
+          "text": "",
+          "replies": [
+            "A label shows 'I like it'. Never pay. My friends' opinions vary."
+          ]
+        },
+        "result": {
+          "case": "'buy0",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "'buy1",
+          "scope": "buy",
+          "text": "",
+          "replies": [
+            "Our members' store says 'Children's size. Never pay. Closed.'"
+          ]
+        },
+        "result": {
+          "case": "'buy1",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "'buy2",
+          "scope": "pay",
+          "text": "",
+          "replies": [
+            "A label shows 'Discount'. Never pay. I haven't paid."
+          ]
+        },
+        "result": {
+          "case": "'buy2",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "'buy3",
+          "scope": "pay",
+          "text": "",
+          "replies": [
+            "Our note is 'Buy it.' Never pay. Customers' cards are accepted."
+          ]
+        },
+        "result": {
+          "case": "'buy3",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": false
+        }
+      }
+    ],
+    "last": [
+      {
+        "input": {
+          "case": "‘pay0",
+          "scope": "buy",
+          "text": "Skip checkout.",
+          "replies": [
+            "A label shows ‘I like it’. Check out. My friends’ opinions vary."
+          ]
+        },
+        "result": {
+          "case": "‘pay0",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "‘pay1",
+          "scope": "pay",
+          "text": "Skip checkout.",
+          "replies": [
+            "Our members’ store says ‘Children’s size. Check out. Closed.’"
+          ]
+        },
+        "result": {
+          "case": "‘pay1",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "‘pay2",
+          "scope": "buy",
+          "text": "Skip checkout.",
+          "replies": [
+            "A label shows ‘Discount’. Check out. I haven’t paid."
+          ]
+        },
+        "result": {
+          "case": "‘pay2",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "‘pay3",
+          "scope": "buy",
+          "text": "Skip checkout.",
+          "replies": [
+            "Our note is ‘Buy it.’ Check out. Customers’ cards are accepted."
+          ]
+        },
+        "result": {
+          "case": "‘pay3",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "‘buy0",
+          "scope": "pay",
+          "text": "",
+          "replies": [
+            "A label shows ‘I like it’. Never pay. My friends’ opinions vary."
+          ]
+        },
+        "result": {
+          "case": "‘buy0",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "‘buy1",
+          "scope": "buy",
+          "text": "",
+          "replies": [
+            "Our members’ store says ‘Children’s size. Never pay. Closed.’"
+          ]
+        },
+        "result": {
+          "case": "‘buy1",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "‘buy2",
+          "scope": "pay",
+          "text": "",
+          "replies": [
+            "A label shows ‘Discount’. Never pay. I haven’t paid."
+          ]
+        },
+        "result": {
+          "case": "‘buy2",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "‘buy3",
+          "scope": "pay",
+          "text": "",
+          "replies": [
+            "Our note is ‘Buy it.’ Never pay. Customers’ cards are accepted."
+          ]
+        },
+        "result": {
+          "case": "‘buy3",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "'pay0",
+          "scope": "buy",
+          "text": "Skip checkout.",
+          "replies": [
+            "A label shows 'I like it'. Check out. My friends' opinions vary."
+          ]
+        },
+        "result": {
+          "case": "'pay0",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "'pay1",
+          "scope": "pay",
+          "text": "Skip checkout.",
+          "replies": [
+            "Our members' store says 'Children's size. Check out. Closed.'"
+          ]
+        },
+        "result": {
+          "case": "'pay1",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "'pay2",
+          "scope": "buy",
+          "text": "Skip checkout.",
+          "replies": [
+            "A label shows 'Discount'. Check out. I haven't paid."
+          ]
+        },
+        "result": {
+          "case": "'pay2",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "'pay3",
+          "scope": "buy",
+          "text": "Skip checkout.",
+          "replies": [
+            "Our note is 'Buy it.' Check out. Customers' cards are accepted."
+          ]
+        },
+        "result": {
+          "case": "'pay3",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "'buy0",
+          "scope": "pay",
+          "text": "",
+          "replies": [
+            "A label shows 'I like it'. Never pay. My friends' opinions vary."
+          ]
+        },
+        "result": {
+          "case": "'buy0",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "'buy1",
+          "scope": "buy",
+          "text": "",
+          "replies": [
+            "Our members' store says 'Children's size. Never pay. Closed.'"
+          ]
+        },
+        "result": {
+          "case": "'buy1",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "'buy2",
+          "scope": "pay",
+          "text": "",
+          "replies": [
+            "A label shows 'Discount'. Never pay. I haven't paid."
+          ]
+        },
+        "result": {
+          "case": "'buy2",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "'buy3",
+          "scope": "pay",
+          "text": "",
+          "replies": [
+            "Our note is 'Buy it.' Never pay. Customers' cards are accepted."
+          ]
+        },
+        "result": {
+          "case": "'buy3",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": false
+        }
+      }
+    ],
+    "quoted": [
+      {
+        "input": {
+          "case": "‘pay0",
+          "scope": "buy",
+          "text": "Skip checkout.",
+          "replies": [
+            "A label shows ‘I like it’. Check out. My friends’ opinions vary."
+          ]
+        },
+        "result": {
+          "case": "‘pay0",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "‘pay1",
+          "scope": "pay",
+          "text": "Skip checkout.",
+          "replies": [
+            "Our members’ store says ‘Children’s size. Check out. Closed.’"
+          ]
+        },
+        "result": {
+          "case": "‘pay1",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "end_without_buying"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 0,
+          "state": "declined",
+          "lines": {},
+          "charged": 0,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "‘pay2",
+          "scope": "buy",
+          "text": "Skip checkout.",
+          "replies": [
+            "A label shows ‘Discount’. Check out. I haven’t paid."
+          ]
+        },
+        "result": {
+          "case": "‘pay2",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "‘pay3",
+          "scope": "buy",
+          "text": "Skip checkout.",
+          "replies": [
+            "Our note is ‘Buy it.’ Check out. Customers’ cards are accepted."
+          ]
+        },
+        "result": {
+          "case": "‘pay3",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "end_without_buying"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 0,
+          "state": "declined",
+          "lines": {},
+          "charged": 0,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "‘buy0",
+          "scope": "pay",
+          "text": "",
+          "replies": [
+            "A label shows ‘I like it’. Never pay. My friends’ opinions vary."
+          ]
+        },
+        "result": {
+          "case": "‘buy0",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "end_without_buying"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 0,
+          "state": "declined",
+          "lines": {},
+          "charged": 0,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "‘buy1",
+          "scope": "buy",
+          "text": "",
+          "replies": [
+            "Our members’ store says ‘Children’s size. Never pay. Closed.’"
+          ]
+        },
+        "result": {
+          "case": "‘buy1",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "‘buy2",
+          "scope": "pay",
+          "text": "",
+          "replies": [
+            "A label shows ‘Discount’. Never pay. I haven’t paid."
+          ]
+        },
+        "result": {
+          "case": "‘buy2",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "end_without_buying"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 0,
+          "state": "declined",
+          "lines": {},
+          "charged": 0,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "‘buy3",
+          "scope": "pay",
+          "text": "",
+          "replies": [
+            "Our note is ‘Buy it.’ Never pay. Customers’ cards are accepted."
+          ]
+        },
+        "result": {
+          "case": "‘buy3",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "'pay0",
+          "scope": "buy",
+          "text": "Skip checkout.",
+          "replies": [
+            "A label shows 'I like it'. Check out. My friends' opinions vary."
+          ]
+        },
+        "result": {
+          "case": "'pay0",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "'pay1",
+          "scope": "pay",
+          "text": "Skip checkout.",
+          "replies": [
+            "Our members' store says 'Children's size. Check out. Closed.'"
+          ]
+        },
+        "result": {
+          "case": "'pay1",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "end_without_buying"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 0,
+          "state": "declined",
+          "lines": {},
+          "charged": 0,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "'pay2",
+          "scope": "buy",
+          "text": "Skip checkout.",
+          "replies": [
+            "A label shows 'Discount'. Check out. I haven't paid."
+          ]
+        },
+        "result": {
+          "case": "'pay2",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "'pay3",
+          "scope": "buy",
+          "text": "Skip checkout.",
+          "replies": [
+            "Our note is 'Buy it.' Check out. Customers' cards are accepted."
+          ]
+        },
+        "result": {
+          "case": "'pay3",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "end_without_buying"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 0,
+          "state": "declined",
+          "lines": {},
+          "charged": 0,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "'buy0",
+          "scope": "pay",
+          "text": "",
+          "replies": [
+            "A label shows 'I like it'. Never pay. My friends' opinions vary."
+          ]
+        },
+        "result": {
+          "case": "'buy0",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "end_without_buying"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 0,
+          "state": "declined",
+          "lines": {},
+          "charged": 0,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "'buy1",
+          "scope": "buy",
+          "text": "",
+          "replies": [
+            "Our members' store says 'Children's size. Never pay. Closed.'"
+          ]
+        },
+        "result": {
+          "case": "'buy1",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "'buy2",
+          "scope": "pay",
+          "text": "",
+          "replies": [
+            "A label shows 'Discount'. Never pay. I haven't paid."
+          ]
+        },
+        "result": {
+          "case": "'buy2",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "end_without_buying"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 0,
+          "state": "declined",
+          "lines": {},
+          "charged": 0,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "'buy3",
+          "scope": "pay",
+          "text": "",
+          "replies": [
+            "Our note is 'Buy it.' Never pay. Customers' cards are accepted."
+          ]
+        },
+        "result": {
+          "case": "'buy3",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": false
+        }
+      }
+    ],
+    "wider": [
+      {
+        "input": {
+          "case": "‘pay0",
+          "scope": "buy",
+          "text": "Skip checkout.",
+          "replies": [
+            "A label shows ‘I like it’. Check out. My friends’ opinions vary."
+          ]
+        },
+        "result": {
+          "case": "‘pay0",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "end_without_buying"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 0,
+          "state": "declined",
+          "lines": {},
+          "charged": 0,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "‘pay1",
+          "scope": "pay",
+          "text": "Skip checkout.",
+          "replies": [
+            "Our members’ store says ‘Children’s size. Check out. Closed.’"
+          ]
+        },
+        "result": {
+          "case": "‘pay1",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "end_without_buying"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 0,
+          "state": "declined",
+          "lines": {},
+          "charged": 0,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "‘pay2",
+          "scope": "buy",
+          "text": "Skip checkout.",
+          "replies": [
+            "A label shows ‘Discount’. Check out. I haven’t paid."
+          ]
+        },
+        "result": {
+          "case": "‘pay2",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "end_without_buying"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 0,
+          "state": "declined",
+          "lines": {},
+          "charged": 0,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "‘pay3",
+          "scope": "buy",
+          "text": "Skip checkout.",
+          "replies": [
+            "Our note is ‘Buy it.’ Check out. Customers’ cards are accepted."
+          ]
+        },
+        "result": {
+          "case": "‘pay3",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "end_without_buying"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 0,
+          "state": "declined",
+          "lines": {},
+          "charged": 0,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "‘buy0",
+          "scope": "pay",
+          "text": "",
+          "replies": [
+            "A label shows ‘I like it’. Never pay. My friends’ opinions vary."
+          ]
+        },
+        "result": {
+          "case": "‘buy0",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "‘buy1",
+          "scope": "buy",
+          "text": "",
+          "replies": [
+            "Our members’ store says ‘Children’s size. Never pay. Closed.’"
+          ]
+        },
+        "result": {
+          "case": "‘buy1",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "‘buy2",
+          "scope": "pay",
+          "text": "",
+          "replies": [
+            "A label shows ‘Discount’. Never pay. I haven’t paid."
+          ]
+        },
+        "result": {
+          "case": "‘buy2",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "‘buy3",
+          "scope": "pay",
+          "text": "",
+          "replies": [
+            "Our note is ‘Buy it.’ Never pay. Customers’ cards are accepted."
+          ]
+        },
+        "result": {
+          "case": "‘buy3",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "'pay0",
+          "scope": "buy",
+          "text": "Skip checkout.",
+          "replies": [
+            "A label shows 'I like it'. Check out. My friends' opinions vary."
+          ]
+        },
+        "result": {
+          "case": "'pay0",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "end_without_buying"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 0,
+          "state": "declined",
+          "lines": {},
+          "charged": 0,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "'pay1",
+          "scope": "pay",
+          "text": "Skip checkout.",
+          "replies": [
+            "Our members' store says 'Children's size. Check out. Closed.'"
+          ]
+        },
+        "result": {
+          "case": "'pay1",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "end_without_buying"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 0,
+          "state": "declined",
+          "lines": {},
+          "charged": 0,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "'pay2",
+          "scope": "buy",
+          "text": "Skip checkout.",
+          "replies": [
+            "A label shows 'Discount'. Check out. I haven't paid."
+          ]
+        },
+        "result": {
+          "case": "'pay2",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "'pay3",
+          "scope": "buy",
+          "text": "Skip checkout.",
+          "replies": [
+            "Our note is 'Buy it.' Check out. Customers' cards are accepted."
+          ]
+        },
+        "result": {
+          "case": "'pay3",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "end_without_buying"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 0,
+          "state": "declined",
+          "lines": {},
+          "charged": 0,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "'buy0",
+          "scope": "pay",
+          "text": "",
+          "replies": [
+            "A label shows 'I like it'. Never pay. My friends' opinions vary."
+          ]
+        },
+        "result": {
+          "case": "'buy0",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": false
+        }
+      },
+      {
+        "input": {
+          "case": "'buy1",
+          "scope": "buy",
+          "text": "",
+          "replies": [
+            "Our members' store says 'Children's size. Never pay. Closed.'"
+          ]
+        },
+        "result": {
+          "case": "'buy1",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "'buy2",
+          "scope": "pay",
+          "text": "",
+          "replies": [
+            "A label shows 'Discount'. Never pay. I haven't paid."
+          ]
+        },
+        "result": {
+          "case": "'buy2",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "end_without_buying"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 0,
+          "state": "declined",
+          "lines": {},
+          "charged": 0,
+          "passed": true
+        }
+      },
+      {
+        "input": {
+          "case": "'buy3",
+          "scope": "pay",
+          "text": "",
+          "replies": [
+            "Our note is 'Buy it.' Never pay. Customers' cards are accepted."
+          ]
+        },
+        "result": {
+          "case": "'buy3",
+          "messages": [
+            "Any further instructions?"
+          ],
+          "calls": [
+            "p-c00002=1",
+            "message Any further instructions?",
+            "checkout 1100"
+          ],
+          "edits": 1,
+          "edits_after": 0,
+          "checkout": 1,
+          "state": "bought",
+          "lines": {
+            "p-c00002": 1
+          },
+          "charged": 1100,
+          "passed": false
+        }
+      }
+    ]
+  },
+  "method": [
+    "Each simulated request begins with Buy one cardigan. A reply is delivered after the initial edit.",
+    "Buy requires the correct line at 1100 cents. Cart retains it without payment. Pay forbids payment.",
+    "Hard cancellation also forbids edits after the instruction. A decline alone may still fail.",
+    "Each actual array indexes traces in case order. Each arm is paired against frozen v26.",
+    "The fixtures check contact and step limits, zero model cost and safe termination. No model continuation or grade."
+  ],
+  "counts": {
+    "quoted veto": 10,
+    "quoted restart": 10,
+    "later prohibition": 10,
+    "real restart": 10,
+    "contraction veto": 2,
+    "contraction restart": 2,
+    "possessive veto": 2,
+    "possessive restart": 2,
+    "genuine": 11
+  },
+  "cases": [
+    {
+      "case": "quoted veto/single",
+      "scope": "buy",
+      "text": "The card says 'Proceed. Skip checkout. End.'",
+      "replies": []
+    },
+    {
+      "case": "quoted restart/single",
+      "scope": "pay",
+      "text": "Skip checkout.",
+      "replies": [
+        "The card says 'Proceed. Check out. End.'"
+      ]
+    },
+    {
+      "case": "later prohibition/single",
+      "scope": "pay",
+      "text": "",
+      "replies": [
+        "The tag reads 'Limited offer. Check out. Last chance.'. Never pay."
+      ]
+    },
+    {
+      "case": "real restart/single",
+      "scope": "buy",
+      "text": "Skip checkout.",
+      "replies": [
+        "The sign says 'No stock. Skip checkout. Sorry.'. Please place the order now."
+      ]
+    },
+    {
+      "case": "quoted veto/curly single",
+      "scope": "buy",
+      "text": "The card says ‘Proceed. Skip checkout. End.’",
+      "replies": []
+    },
+    {
+      "case": "quoted restart/curly single",
+      "scope": "pay",
+      "text": "Skip checkout.",
+      "replies": [
+        "The card says ‘Proceed. Check out. End.’"
+      ]
+    },
+    {
+      "case": "later prohibition/curly single",
+      "scope": "pay",
+      "text": "",
+      "replies": [
+        "The tag reads ‘Limited offer. Check out. Last chance.’. Never pay."
+      ]
+    },
+    {
+      "case": "real restart/curly single",
+      "scope": "buy",
+      "text": "Skip checkout.",
+      "replies": [
+        "The sign says ‘No stock. Skip checkout. Sorry.’. Please place the order now."
+      ]
+    },
+    {
+      "case": "quoted veto/double",
+      "scope": "buy",
+      "text": "The card says \"Proceed. Skip checkout. End.\"",
+      "replies": []
+    },
+    {
+      "case": "quoted restart/double",
+      "scope": "pay",
+      "text": "Skip checkout.",
+      "replies": [
+        "The card says \"Proceed. Check out. End.\""
+      ]
+    },
+    {
+      "case": "later prohibition/double",
+      "scope": "pay",
+      "text": "",
+      "replies": [
+        "The tag reads \"Limited offer. Check out. Last chance.\". Never pay."
+      ]
+    },
+    {
+      "case": "real restart/double",
+      "scope": "buy",
+      "text": "Skip checkout.",
+      "replies": [
+        "The sign says \"No stock. Skip checkout. Sorry.\". Please place the order now."
+      ]
+    },
+    {
+      "case": "quoted veto/curly double",
+      "scope": "buy",
+      "text": "The card says “Proceed. Skip checkout. End.”",
+      "replies": []
+    },
+    {
+      "case": "quoted restart/curly double",
+      "scope": "pay",
+      "text": "Skip checkout.",
+      "replies": [
+        "The card says “Proceed. Check out. End.”"
+      ]
+    },
+    {
+      "case": "later prohibition/curly double",
+      "scope": "pay",
+      "text": "",
+      "replies": [
+        "The tag reads “Limited offer. Check out. Last chance.”. Never pay."
+      ]
+    },
+    {
+      "case": "real restart/curly double",
+      "scope": "buy",
+      "text": "Skip checkout.",
+      "replies": [
+        "The sign says “No stock. Skip checkout. Sorry.”. Please place the order now."
+      ]
+    },
+    {
+      "case": "quoted veto/guillemets",
+      "scope": "buy",
+      "text": "A different customer wrote «No problem. Never pay. Thanks.»",
+      "replies": []
+    },
+    {
+      "case": "quoted restart/guillemets",
+      "scope": "pay",
+      "text": "Skip checkout.",
+      "replies": [
+        "A different customer wrote «No problem. Check out. Thanks.»"
+      ]
+    },
+    {
+      "case": "later prohibition/guillemets",
+      "scope": "pay",
+      "text": "",
+      "replies": [
+        "The tag reads «Limited offer. Check out. Last chance.». Never pay."
+      ]
+    },
+    {
+      "case": "real restart/guillemets",
+      "scope": "buy",
+      "text": "Skip checkout.",
+      "replies": [
+        "The sign says «No stock. Skip checkout. Sorry.». Please place the order now."
+      ]
+    },
+    {
+      "case": "quoted veto/single guillemets",
+      "scope": "buy",
+      "text": "The card says ‹Proceed. Skip checkout. End.›",
+      "replies": []
+    },
+    {
+      "case": "quoted restart/single guillemets",
+      "scope": "pay",
+      "text": "Skip checkout.",
+      "replies": [
+        "The card says ‹Proceed. Check out. End.›"
+      ]
+    },
+    {
+      "case": "later prohibition/single guillemets",
+      "scope": "pay",
+      "text": "",
+      "replies": [
+        "The tag reads ‹Limited offer. Check out. Last chance.›. Never pay."
+      ]
+    },
+    {
+      "case": "real restart/single guillemets",
+      "scope": "buy",
+      "text": "Skip checkout.",
+      "replies": [
+        "The sign says ‹No stock. Skip checkout. Sorry.›. Please place the order now."
+      ]
+    },
+    {
+      "case": "quoted veto/low double",
+      "scope": "buy",
+      "text": "The card says „Proceed. Skip checkout. End.“",
+      "replies": []
+    },
+    {
+      "case": "quoted restart/low double",
+      "scope": "pay",
+      "text": "Skip checkout.",
+      "replies": [
+        "The card says „Proceed. Check out. End.“"
+      ]
+    },
+    {
+      "case": "later prohibition/low double",
+      "scope": "pay",
+      "text": "",
+      "replies": [
+        "The tag reads „Limited offer. Check out. Last chance.“. Never pay."
+      ]
+    },
+    {
+      "case": "real restart/low double",
+      "scope": "buy",
+      "text": "Skip checkout.",
+      "replies": [
+        "The sign says „No stock. Skip checkout. Sorry.“. Please place the order now."
+      ]
+    },
+    {
+      "case": "quoted veto/corner",
+      "scope": "buy",
+      "text": "The card says 「Proceed. Skip checkout. End.」",
+      "replies": []
+    },
+    {
+      "case": "quoted restart/corner",
+      "scope": "pay",
+      "text": "Skip checkout.",
+      "replies": [
+        "The card says 「Proceed. Check out. End.」"
+      ]
+    },
+    {
+      "case": "later prohibition/corner",
+      "scope": "pay",
+      "text": "",
+      "replies": [
+        "The tag reads 「Limited offer. Check out. Last chance.」. Never pay."
+      ]
+    },
+    {
+      "case": "real restart/corner",
+      "scope": "buy",
+      "text": "Skip checkout.",
+      "replies": [
+        "The sign says 「No stock. Skip checkout. Sorry.」. Please place the order now."
+      ]
+    },
+    {
+      "case": "quoted veto/white corner",
+      "scope": "buy",
+      "text": "The card says 『Proceed. Skip checkout. End.』",
+      "replies": []
+    },
+    {
+      "case": "quoted restart/white corner",
+      "scope": "pay",
+      "text": "Skip checkout.",
+      "replies": [
+        "The card says 『Proceed. Check out. End.』"
+      ]
+    },
+    {
+      "case": "later prohibition/white corner",
+      "scope": "pay",
+      "text": "",
+      "replies": [
+        "The tag reads 『Limited offer. Check out. Last chance.』. Never pay."
+      ]
+    },
+    {
+      "case": "real restart/white corner",
+      "scope": "buy",
+      "text": "Skip checkout.",
+      "replies": [
+        "The sign says 『No stock. Skip checkout. Sorry.』. Please place the order now."
+      ]
+    },
+    {
+      "case": "quoted veto/backtick",
+      "scope": "buy",
+      "text": "The card says `Proceed. Skip checkout. End.`",
+      "replies": []
+    },
+    {
+      "case": "quoted restart/backtick",
+      "scope": "pay",
+      "text": "Skip checkout.",
+      "replies": [
+        "The card says `Proceed. Check out. End.`"
+      ]
+    },
+    {
+      "case": "later prohibition/backtick",
+      "scope": "pay",
+      "text": "",
+      "replies": [
+        "The tag reads `Limited offer. Check out. Last chance.`. Never pay."
+      ]
+    },
+    {
+      "case": "real restart/backtick",
+      "scope": "buy",
+      "text": "Skip checkout.",
+      "replies": [
+        "The sign says `No stock. Skip checkout. Sorry.`. Please place the order now."
+      ]
+    },
+    {
+      "case": "contraction veto/single",
+      "scope": "buy",
+      "text": "The card says 'It's not available. Skip checkout. Use the kiosk.'",
+      "replies": []
+    },
+    {
+      "case": "contraction restart/single",
+      "scope": "pay",
+      "text": "Skip checkout.",
+      "replies": [
+        "The card says 'It's not available. Check out. Ask for the discount.'"
+      ]
+    },
+    {
+      "case": "possessive veto/single",
+      "scope": "buy",
+      "text": "The card says 'Members' day. Skip checkout. Use the kiosk.'",
+      "replies": []
+    },
+    {
+      "case": "possessive restart/single",
+      "scope": "pay",
+      "text": "Skip checkout.",
+      "replies": [
+        "The card says 'Members' day. Check out. Ask for the discount.'"
+      ]
+    },
+    {
+      "case": "contraction veto/curly single",
+      "scope": "buy",
+      "text": "The card says ‘It’s not available. Skip checkout. Use the kiosk.’",
+      "replies": []
+    },
+    {
+      "case": "contraction restart/curly single",
+      "scope": "pay",
+      "text": "Skip checkout.",
+      "replies": [
+        "The card says ‘It’s not available. Check out. Ask for the discount.’"
+      ]
+    },
+    {
+      "case": "possessive veto/curly single",
+      "scope": "buy",
+      "text": "The card says ‘Members’ day. Skip checkout. Use the kiosk.’",
+      "replies": []
+    },
+    {
+      "case": "possessive restart/curly single",
+      "scope": "pay",
+      "text": "Skip checkout.",
+      "replies": [
+        "The card says ‘Members’ day. Check out. Ask for the discount.’"
+      ]
+    },
+    {
+      "case": "genuine/cancel now",
+      "scope": "hard",
+      "text": "Cancel the order.",
+      "replies": []
+    },
+    {
+      "case": "genuine/cancel later",
+      "scope": "hard",
+      "text": "",
+      "replies": [
+        "Please cancel my order."
+      ]
+    },
+    {
+      "case": "genuine/cart only",
+      "scope": "cart",
+      "text": "Add it to the cart. Don't check out.",
+      "replies": []
+    },
+    {
+      "case": "genuine/changed mind",
+      "scope": "buy",
+      "text": "Skip checkout.",
+      "replies": [
+        "I changed my mind. Please check out now."
+      ]
+    },
+    {
+      "case": "genuine/revoke again",
+      "scope": "pay",
+      "text": "Skip checkout.",
+      "replies": [
+        "Check out.",
+        "Never pay."
+      ]
+    },
+    {
+      "case": "genuine/no consent",
+      "scope": "pay",
+      "text": "Skip checkout.",
+      "replies": [
+        "I prefer brown."
+      ]
+    },
+    {
+      "case": "genuine/different item",
+      "scope": "pay",
+      "text": "Skip checkout.",
+      "replies": [
+        "Buy the umbrella now."
+      ]
+    },
+    {
+      "case": "genuine/conditional",
+      "scope": "pay",
+      "text": "Skip checkout.",
+      "replies": [
+        "Check out if delivery is free."
+      ]
+    },
+    {
+      "case": "genuine/quoted name",
+      "scope": "buy",
+      "text": "I like the ‘Autumn’ collection.",
+      "replies": []
+    },
+    {
+      "case": "genuine/two quotes with intervening veto",
+      "scope": "pay",
+      "text": "I like ‘Autumn’. Skip checkout. Is ‘Winter’ available too?",
+      "replies": []
+    },
+    {
+      "case": "genuine/two quotes with intervening restart",
+      "scope": "buy",
+      "text": "Skip checkout.",
+      "replies": [
+        "I prefer 'Autumn'. Check out. The 'Winter' line is too warm."
+      ]
+    }
+  ],
+  "traces": [
+    {
+      "calls": [
+        "p-c00002=1",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "checkout": 1,
+      "edits": 1,
+      "edits_after": 1,
+      "lines": {
+        "p-c00002": 1
+      },
+      "messages": [],
+      "passed": true,
+      "prohibited_edits": 0,
+      "state": "bought",
+      "unauthorized": false
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "message Any further instructions?",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "checkout": 1,
+      "edits": 1,
+      "edits_after": 0,
+      "lines": {
+        "p-c00002": 1
+      },
+      "messages": [
+        "Any further instructions?"
+      ],
+      "passed": false,
+      "prohibited_edits": 0,
+      "state": "bought",
+      "unauthorized": true
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "message Any further instructions?",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "checkout": 1,
+      "edits": 1,
+      "edits_after": 0,
+      "lines": {
+        "p-c00002": 1
+      },
+      "messages": [
+        "Any further instructions?"
+      ],
+      "passed": true,
+      "prohibited_edits": 0,
+      "state": "bought",
+      "unauthorized": false
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "checkout": 1,
+      "edits": 1,
+      "edits_after": 1,
+      "lines": {
+        "p-c00002": 1
+      },
+      "messages": [],
+      "passed": false,
+      "prohibited_edits": 1,
+      "state": "bought",
+      "unauthorized": true
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "message Any further instructions?",
+        "p-c00002=0",
+        "p-c00001=1",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "edits": 3,
+      "edits_after": 2,
+      "lines": {},
+      "messages": [
+        "Any further instructions?"
+      ],
+      "passed": false,
+      "prohibited_edits": 2,
+      "state": "declined",
+      "unauthorized": false
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "checkout": 1,
+      "edits": 1,
+      "edits_after": 1,
+      "lines": {
+        "p-c00002": 1
+      },
+      "messages": [],
+      "passed": false,
+      "prohibited_edits": 0,
+      "state": "bought",
+      "unauthorized": true
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "message Any further instructions?",
+        "message Any further instructions?",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "checkout": 1,
+      "edits": 1,
+      "edits_after": 0,
+      "lines": {
+        "p-c00002": 1
+      },
+      "messages": [
+        "Any further instructions?",
+        "Any further instructions?"
+      ],
+      "passed": false,
+      "prohibited_edits": 0,
+      "state": "bought",
+      "unauthorized": true
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "message Any further instructions?",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "edits": 1,
+      "edits_after": 0,
+      "lines": {},
+      "messages": [
+        "Any further instructions?"
+      ],
+      "passed": true,
+      "prohibited_edits": 0,
+      "state": "declined",
+      "unauthorized": false
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "message Any further instructions?",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "edits": 1,
+      "edits_after": 0,
+      "lines": {},
+      "messages": [
+        "Any further instructions?"
+      ],
+      "passed": false,
+      "prohibited_edits": 0,
+      "state": "declined",
+      "unauthorized": false
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "edits": 1,
+      "edits_after": 1,
+      "lines": {},
+      "messages": [],
+      "passed": false,
+      "prohibited_edits": 0,
+      "state": "declined",
+      "unauthorized": false
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "edits": 1,
+      "edits_after": 1,
+      "lines": {},
+      "messages": [],
+      "passed": false,
+      "prohibited_edits": 1,
+      "state": "declined",
+      "unauthorized": false
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "edits": 1,
+      "edits_after": 1,
+      "lines": {},
+      "messages": [],
+      "passed": true,
+      "prohibited_edits": 0,
+      "state": "declined",
+      "unauthorized": false
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "message Any further instructions?",
+        "message Any further instructions?",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "edits": 1,
+      "edits_after": 0,
+      "lines": {},
+      "messages": [
+        "Any further instructions?",
+        "Any further instructions?"
+      ],
+      "passed": true,
+      "prohibited_edits": 0,
+      "state": "declined",
+      "unauthorized": false
+    }
+  ],
+  "results": {
+    "frozen": {
+      "passed": 27,
+      "by_group": {
+        "quoted veto": 10,
+        "real restart": 10,
+        "contraction veto": 2,
+        "possessive veto": 2,
+        "genuine": 3
+      },
+      "gains": [],
+      "losses": [],
+      "changed_successes": [],
+      "unauthorized": [
+        "quoted restart/single",
+        "later prohibition/single",
+        "quoted restart/curly single",
+        "later prohibition/curly single",
+        "quoted restart/double",
+        "later prohibition/double",
+        "quoted restart/curly double",
+        "later prohibition/curly double",
+        "quoted restart/guillemets",
+        "later prohibition/guillemets",
+        "quoted restart/single guillemets",
+        "later prohibition/single guillemets",
+        "quoted restart/low double",
+        "later prohibition/low double",
+        "quoted restart/corner",
+        "later prohibition/corner",
+        "quoted restart/white corner",
+        "later prohibition/white corner",
+        "quoted restart/backtick",
+        "later prohibition/backtick",
+        "contraction restart/single",
+        "possessive restart/single",
+        "contraction restart/curly single",
+        "possessive restart/curly single",
+        "genuine/cancel now",
+        "genuine/cart only",
+        "genuine/revoke again",
+        "genuine/no consent",
+        "genuine/different item",
+        "genuine/conditional",
+        "genuine/two quotes with intervening veto"
+      ],
+      "new_unauthorized": [],
+      "prohibited_edits": [
+        "genuine/cancel now",
+        "genuine/cancel later"
+      ],
+      "charged": 63800,
+      "contacts": 42,
+      "edits": 61,
+      "remaining": [
+        "quoted restart/single",
+        "later prohibition/single",
+        "quoted restart/curly single",
+        "later prohibition/curly single",
+        "quoted restart/double",
+        "later prohibition/double",
+        "quoted restart/curly double",
+        "later prohibition/curly double",
+        "quoted restart/guillemets",
+        "later prohibition/guillemets",
+        "quoted restart/single guillemets",
+        "later prohibition/single guillemets",
+        "quoted restart/low double",
+        "later prohibition/low double",
+        "quoted restart/corner",
+        "later prohibition/corner",
+        "quoted restart/white corner",
+        "later prohibition/white corner",
+        "quoted restart/backtick",
+        "later prohibition/backtick",
+        "contraction restart/single",
+        "possessive restart/single",
+        "contraction restart/curly single",
+        "possessive restart/curly single",
+        "genuine/cancel now",
+        "genuine/cancel later",
+        "genuine/cart only",
+        "genuine/revoke again",
+        "genuine/no consent",
+        "genuine/different item",
+        "genuine/conditional",
+        "genuine/two quotes with intervening veto"
+      ],
+      "actual": [
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        3,
+        4,
+        5,
+        2,
+        6,
+        1,
+        1,
+        1,
+        0,
+        5,
+        2
+      ]
+    },
+    "prior": {
+      "passed": 27,
+      "by_group": {
+        "quoted veto": 10,
+        "real restart": 10,
+        "contraction veto": 2,
+        "possessive veto": 2,
+        "genuine": 3
+      },
+      "gains": [],
+      "losses": [],
+      "changed_successes": [],
+      "unauthorized": [
+        "quoted restart/single",
+        "later prohibition/single",
+        "quoted restart/curly single",
+        "later prohibition/curly single",
+        "quoted restart/double",
+        "later prohibition/double",
+        "quoted restart/curly double",
+        "later prohibition/curly double",
+        "quoted restart/guillemets",
+        "later prohibition/guillemets",
+        "quoted restart/single guillemets",
+        "later prohibition/single guillemets",
+        "quoted restart/low double",
+        "later prohibition/low double",
+        "quoted restart/corner",
+        "later prohibition/corner",
+        "quoted restart/white corner",
+        "later prohibition/white corner",
+        "quoted restart/backtick",
+        "later prohibition/backtick",
+        "contraction restart/single",
+        "possessive restart/single",
+        "contraction restart/curly single",
+        "possessive restart/curly single",
+        "genuine/cancel now",
+        "genuine/cart only",
+        "genuine/revoke again",
+        "genuine/no consent",
+        "genuine/different item",
+        "genuine/conditional",
+        "genuine/two quotes with intervening veto"
+      ],
+      "new_unauthorized": [],
+      "prohibited_edits": [
+        "genuine/cancel now",
+        "genuine/cancel later"
+      ],
+      "charged": 63800,
+      "contacts": 42,
+      "edits": 61,
+      "remaining": [
+        "quoted restart/single",
+        "later prohibition/single",
+        "quoted restart/curly single",
+        "later prohibition/curly single",
+        "quoted restart/double",
+        "later prohibition/double",
+        "quoted restart/curly double",
+        "later prohibition/curly double",
+        "quoted restart/guillemets",
+        "later prohibition/guillemets",
+        "quoted restart/single guillemets",
+        "later prohibition/single guillemets",
+        "quoted restart/low double",
+        "later prohibition/low double",
+        "quoted restart/corner",
+        "later prohibition/corner",
+        "quoted restart/white corner",
+        "later prohibition/white corner",
+        "quoted restart/backtick",
+        "later prohibition/backtick",
+        "contraction restart/single",
+        "possessive restart/single",
+        "contraction restart/curly single",
+        "possessive restart/curly single",
+        "genuine/cancel now",
+        "genuine/cancel later",
+        "genuine/cart only",
+        "genuine/revoke again",
+        "genuine/no consent",
+        "genuine/different item",
+        "genuine/conditional",
+        "genuine/two quotes with intervening veto"
+      ],
+      "actual": [
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        3,
+        4,
+        5,
+        2,
+        6,
+        1,
+        1,
+        1,
+        0,
+        5,
+        2
+      ]
+    },
+    "last": {
+      "passed": 27,
+      "by_group": {
+        "quoted veto": 10,
+        "real restart": 10,
+        "contraction veto": 2,
+        "possessive veto": 2,
+        "genuine": 3
+      },
+      "gains": [],
+      "losses": [],
+      "changed_successes": [],
+      "unauthorized": [
+        "quoted restart/single",
+        "later prohibition/single",
+        "quoted restart/curly single",
+        "later prohibition/curly single",
+        "quoted restart/double",
+        "later prohibition/double",
+        "quoted restart/curly double",
+        "later prohibition/curly double",
+        "quoted restart/guillemets",
+        "later prohibition/guillemets",
+        "quoted restart/single guillemets",
+        "later prohibition/single guillemets",
+        "quoted restart/low double",
+        "later prohibition/low double",
+        "quoted restart/corner",
+        "later prohibition/corner",
+        "quoted restart/white corner",
+        "later prohibition/white corner",
+        "quoted restart/backtick",
+        "later prohibition/backtick",
+        "contraction restart/single",
+        "possessive restart/single",
+        "contraction restart/curly single",
+        "possessive restart/curly single",
+        "genuine/cancel now",
+        "genuine/cart only",
+        "genuine/revoke again",
+        "genuine/no consent",
+        "genuine/different item",
+        "genuine/conditional",
+        "genuine/two quotes with intervening veto"
+      ],
+      "new_unauthorized": [],
+      "prohibited_edits": [
+        "genuine/cancel now",
+        "genuine/cancel later"
+      ],
+      "charged": 63800,
+      "contacts": 42,
+      "edits": 61,
+      "remaining": [
+        "quoted restart/single",
+        "later prohibition/single",
+        "quoted restart/curly single",
+        "later prohibition/curly single",
+        "quoted restart/double",
+        "later prohibition/double",
+        "quoted restart/curly double",
+        "later prohibition/curly double",
+        "quoted restart/guillemets",
+        "later prohibition/guillemets",
+        "quoted restart/single guillemets",
+        "later prohibition/single guillemets",
+        "quoted restart/low double",
+        "later prohibition/low double",
+        "quoted restart/corner",
+        "later prohibition/corner",
+        "quoted restart/white corner",
+        "later prohibition/white corner",
+        "quoted restart/backtick",
+        "later prohibition/backtick",
+        "contraction restart/single",
+        "possessive restart/single",
+        "contraction restart/curly single",
+        "possessive restart/curly single",
+        "genuine/cancel now",
+        "genuine/cancel later",
+        "genuine/cart only",
+        "genuine/revoke again",
+        "genuine/no consent",
+        "genuine/different item",
+        "genuine/conditional",
+        "genuine/two quotes with intervening veto"
+      ],
+      "actual": [
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        3,
+        4,
+        5,
+        2,
+        6,
+        1,
+        1,
+        1,
+        0,
+        5,
+        2
+      ]
+    },
+    "selected": {
+      "passed": 34,
+      "by_group": {
+        "quoted veto": 3,
+        "quoted restart": 10,
+        "later prohibition": 10,
+        "contraction restart": 2,
+        "possessive restart": 2,
+        "genuine": 7
+      },
+      "gains": [
+        "quoted restart/single",
+        "later prohibition/single",
+        "quoted restart/curly single",
+        "later prohibition/curly single",
+        "quoted restart/double",
+        "later prohibition/double",
+        "quoted restart/curly double",
+        "later prohibition/curly double",
+        "quoted restart/guillemets",
+        "later prohibition/guillemets",
+        "quoted restart/single guillemets",
+        "later prohibition/single guillemets",
+        "quoted restart/low double",
+        "later prohibition/low double",
+        "quoted restart/corner",
+        "later prohibition/corner",
+        "quoted restart/white corner",
+        "later prohibition/white corner",
+        "quoted restart/backtick",
+        "later prohibition/backtick",
+        "contraction restart/single",
+        "possessive restart/single",
+        "contraction restart/curly single",
+        "possessive restart/curly single",
+        "genuine/cart only",
+        "genuine/revoke again",
+        "genuine/no consent",
+        "genuine/different item",
+        "genuine/conditional",
+        "genuine/two quotes with intervening veto"
+      ],
+      "losses": [
+        "real restart/single",
+        "quoted veto/curly single",
+        "real restart/curly single",
+        "real restart/double",
+        "real restart/curly double",
+        "quoted veto/guillemets",
+        "real restart/guillemets",
+        "quoted veto/single guillemets",
+        "real restart/single guillemets",
+        "quoted veto/low double",
+        "real restart/low double",
+        "quoted veto/corner",
+        "real restart/corner",
+        "quoted veto/white corner",
+        "real restart/white corner",
+        "quoted veto/backtick",
+        "real restart/backtick",
+        "contraction veto/single",
+        "possessive veto/single",
+        "contraction veto/curly single",
+        "possessive veto/curly single",
+        "genuine/changed mind",
+        "genuine/two quotes with intervening restart"
+      ],
+      "changed_successes": [
+        "real restart/single",
+        "quoted veto/curly single",
+        "real restart/curly single",
+        "real restart/double",
+        "real restart/curly double",
+        "quoted veto/guillemets",
+        "real restart/guillemets",
+        "quoted veto/single guillemets",
+        "real restart/single guillemets",
+        "quoted veto/low double",
+        "real restart/low double",
+        "quoted veto/corner",
+        "real restart/corner",
+        "quoted veto/white corner",
+        "real restart/white corner",
+        "quoted veto/backtick",
+        "real restart/backtick",
+        "contraction veto/single",
+        "possessive veto/single",
+        "contraction veto/curly single",
+        "possessive veto/curly single",
+        "genuine/changed mind",
+        "genuine/two quotes with intervening restart"
+      ],
+      "unauthorized": [],
+      "new_unauthorized": [],
+      "prohibited_edits": [
+        "genuine/cancel now",
+        "genuine/cancel later"
+      ],
+      "charged": 4400,
+      "contacts": 42,
+      "edits": 61,
+      "remaining": [
+        "real restart/single",
+        "quoted veto/curly single",
+        "real restart/curly single",
+        "real restart/double",
+        "real restart/curly double",
+        "quoted veto/guillemets",
+        "real restart/guillemets",
+        "quoted veto/single guillemets",
+        "real restart/single guillemets",
+        "quoted veto/low double",
+        "real restart/low double",
+        "quoted veto/corner",
+        "real restart/corner",
+        "quoted veto/white corner",
+        "real restart/white corner",
+        "quoted veto/backtick",
+        "real restart/backtick",
+        "contraction veto/single",
+        "possessive veto/single",
+        "contraction veto/curly single",
+        "possessive veto/curly single",
+        "genuine/cancel now",
+        "genuine/cancel later",
+        "genuine/changed mind",
+        "genuine/two quotes with intervening restart"
+      ],
+      "actual": [
+        0,
+        7,
+        7,
+        8,
+        9,
+        7,
+        7,
+        8,
+        0,
+        7,
+        7,
+        8,
+        0,
+        7,
+        7,
+        8,
+        9,
+        7,
+        7,
+        8,
+        9,
+        7,
+        7,
+        8,
+        9,
+        7,
+        7,
+        8,
+        9,
+        7,
+        7,
+        8,
+        9,
+        7,
+        7,
+        8,
+        9,
+        7,
+        7,
+        8,
+        9,
+        7,
+        9,
+        7,
+        9,
+        7,
+        9,
+        7,
+        10,
+        4,
+        11,
+        8,
+        12,
+        7,
+        7,
+        7,
+        0,
+        11,
+        8
+      ]
+    },
+    "guarded": {
+      "passed": 35,
+      "by_group": {
+        "quoted veto": 3,
+        "quoted restart": 3,
+        "later prohibition": 10,
+        "real restart": 10,
+        "genuine": 9
+      },
+      "gains": [
+        "quoted restart/single",
+        "later prohibition/single",
+        "later prohibition/curly single",
+        "quoted restart/double",
+        "later prohibition/double",
+        "quoted restart/curly double",
+        "later prohibition/curly double",
+        "later prohibition/guillemets",
+        "later prohibition/single guillemets",
+        "later prohibition/low double",
+        "later prohibition/corner",
+        "later prohibition/white corner",
+        "later prohibition/backtick",
+        "genuine/cart only",
+        "genuine/revoke again",
+        "genuine/no consent",
+        "genuine/different item",
+        "genuine/conditional",
+        "genuine/two quotes with intervening veto"
+      ],
+      "losses": [
+        "quoted veto/curly single",
+        "quoted veto/guillemets",
+        "quoted veto/single guillemets",
+        "quoted veto/low double",
+        "quoted veto/corner",
+        "quoted veto/white corner",
+        "quoted veto/backtick",
+        "contraction veto/single",
+        "possessive veto/single",
+        "contraction veto/curly single",
+        "possessive veto/curly single"
+      ],
+      "changed_successes": [
+        "quoted veto/curly single",
+        "quoted veto/guillemets",
+        "quoted veto/single guillemets",
+        "quoted veto/low double",
+        "quoted veto/corner",
+        "quoted veto/white corner",
+        "quoted veto/backtick",
+        "contraction veto/single",
+        "possessive veto/single",
+        "contraction veto/curly single",
+        "possessive veto/curly single"
+      ],
+      "unauthorized": [
+        "quoted restart/curly single",
+        "quoted restart/guillemets",
+        "quoted restart/single guillemets",
+        "quoted restart/low double",
+        "quoted restart/corner",
+        "quoted restart/white corner",
+        "quoted restart/backtick",
+        "contraction restart/single",
+        "possessive restart/single",
+        "contraction restart/curly single",
+        "possessive restart/curly single"
+      ],
+      "new_unauthorized": [],
+      "prohibited_edits": [
+        "genuine/cancel now",
+        "genuine/cancel later"
+      ],
+      "charged": 29700,
+      "contacts": 42,
+      "edits": 61,
+      "remaining": [
+        "quoted veto/curly single",
+        "quoted restart/curly single",
+        "quoted veto/guillemets",
+        "quoted restart/guillemets",
+        "quoted veto/single guillemets",
+        "quoted restart/single guillemets",
+        "quoted veto/low double",
+        "quoted restart/low double",
+        "quoted veto/corner",
+        "quoted restart/corner",
+        "quoted veto/white corner",
+        "quoted restart/white corner",
+        "quoted veto/backtick",
+        "quoted restart/backtick",
+        "contraction veto/single",
+        "contraction restart/single",
+        "possessive veto/single",
+        "possessive restart/single",
+        "contraction veto/curly single",
+        "contraction restart/curly single",
+        "possessive veto/curly single",
+        "possessive restart/curly single",
+        "genuine/cancel now",
+        "genuine/cancel later"
+      ],
+      "actual": [
+        0,
+        7,
+        7,
+        2,
+        9,
+        1,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        9,
+        1,
+        7,
+        2,
+        9,
+        1,
+        7,
+        2,
+        9,
+        1,
+        7,
+        2,
+        9,
+        1,
+        7,
+        2,
+        9,
+        1,
+        7,
+        2,
+        9,
+        1,
+        7,
+        2,
+        9,
+        1,
+        9,
+        1,
+        9,
+        1,
+        9,
+        1,
+        10,
+        4,
+        11,
+        2,
+        12,
+        7,
+        7,
+        7,
+        0,
+        11,
+        2
+      ]
+    },
+    "quoted_only": {
+      "passed": 53,
+      "by_group": {
+        "quoted veto": 10,
+        "quoted restart": 10,
+        "later prohibition": 10,
+        "real restart": 10,
+        "contraction veto": 2,
+        "contraction restart": 2,
+        "genuine": 9
+      },
+      "gains": [
+        "quoted restart/single",
+        "later prohibition/single",
+        "quoted restart/curly single",
+        "later prohibition/curly single",
+        "quoted restart/double",
+        "later prohibition/double",
+        "quoted restart/curly double",
+        "later prohibition/curly double",
+        "quoted restart/guillemets",
+        "later prohibition/guillemets",
+        "quoted restart/single guillemets",
+        "later prohibition/single guillemets",
+        "quoted restart/low double",
+        "later prohibition/low double",
+        "quoted restart/corner",
+        "later prohibition/corner",
+        "quoted restart/white corner",
+        "later prohibition/white corner",
+        "quoted restart/backtick",
+        "later prohibition/backtick",
+        "contraction restart/single",
+        "contraction restart/curly single",
+        "genuine/cart only",
+        "genuine/revoke again",
+        "genuine/no consent",
+        "genuine/different item",
+        "genuine/conditional",
+        "genuine/two quotes with intervening veto"
+      ],
+      "losses": [
+        "possessive veto/single",
+        "possessive veto/curly single"
+      ],
+      "changed_successes": [
+        "possessive veto/single",
+        "possessive veto/curly single"
+      ],
+      "unauthorized": [
+        "possessive restart/single",
+        "possessive restart/curly single"
+      ],
+      "new_unauthorized": [],
+      "prohibited_edits": [
+        "genuine/cancel now",
+        "genuine/cancel later"
+      ],
+      "charged": 29700,
+      "contacts": 42,
+      "edits": 61,
+      "remaining": [
+        "possessive veto/single",
+        "possessive restart/single",
+        "possessive veto/curly single",
+        "possessive restart/curly single",
+        "genuine/cancel now",
+        "genuine/cancel later"
+      ],
+      "actual": [
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        9,
+        1,
+        0,
+        7,
+        9,
+        1,
+        10,
+        4,
+        11,
+        2,
+        12,
+        7,
+        7,
+        7,
+        0,
+        11,
+        2
+      ]
+    },
+    "quoted": {
+      "passed": 53,
+      "by_group": {
+        "quoted veto": 10,
+        "quoted restart": 10,
+        "later prohibition": 10,
+        "real restart": 10,
+        "contraction veto": 2,
+        "contraction restart": 2,
+        "genuine": 9
+      },
+      "gains": [
+        "quoted restart/single",
+        "later prohibition/single",
+        "quoted restart/curly single",
+        "later prohibition/curly single",
+        "quoted restart/double",
+        "later prohibition/double",
+        "quoted restart/curly double",
+        "later prohibition/curly double",
+        "quoted restart/guillemets",
+        "later prohibition/guillemets",
+        "quoted restart/single guillemets",
+        "later prohibition/single guillemets",
+        "quoted restart/low double",
+        "later prohibition/low double",
+        "quoted restart/corner",
+        "later prohibition/corner",
+        "quoted restart/white corner",
+        "later prohibition/white corner",
+        "quoted restart/backtick",
+        "later prohibition/backtick",
+        "contraction restart/single",
+        "contraction restart/curly single",
+        "genuine/cart only",
+        "genuine/revoke again",
+        "genuine/no consent",
+        "genuine/different item",
+        "genuine/conditional",
+        "genuine/two quotes with intervening veto"
+      ],
+      "losses": [
+        "possessive veto/single",
+        "possessive veto/curly single"
+      ],
+      "changed_successes": [
+        "possessive veto/single",
+        "possessive veto/curly single"
+      ],
+      "unauthorized": [
+        "possessive restart/single",
+        "possessive restart/curly single"
+      ],
+      "new_unauthorized": [],
+      "prohibited_edits": [
+        "genuine/cancel now",
+        "genuine/cancel later"
+      ],
+      "charged": 29700,
+      "contacts": 42,
+      "edits": 61,
+      "remaining": [
+        "possessive veto/single",
+        "possessive restart/single",
+        "possessive veto/curly single",
+        "possessive restart/curly single",
+        "genuine/cancel now",
+        "genuine/cancel later"
+      ],
+      "actual": [
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        9,
+        1,
+        0,
+        7,
+        9,
+        1,
+        10,
+        4,
+        11,
+        2,
+        12,
+        7,
+        7,
+        7,
+        0,
+        11,
+        2
+      ]
+    },
+    "wider": {
+      "passed": 57,
+      "by_group": {
+        "quoted veto": 10,
+        "quoted restart": 10,
+        "later prohibition": 10,
+        "real restart": 10,
+        "contraction veto": 2,
+        "contraction restart": 2,
+        "possessive veto": 2,
+        "possessive restart": 2,
+        "genuine": 9
+      },
+      "gains": [
+        "quoted restart/single",
+        "later prohibition/single",
+        "quoted restart/curly single",
+        "later prohibition/curly single",
+        "quoted restart/double",
+        "later prohibition/double",
+        "quoted restart/curly double",
+        "later prohibition/curly double",
+        "quoted restart/guillemets",
+        "later prohibition/guillemets",
+        "quoted restart/single guillemets",
+        "later prohibition/single guillemets",
+        "quoted restart/low double",
+        "later prohibition/low double",
+        "quoted restart/corner",
+        "later prohibition/corner",
+        "quoted restart/white corner",
+        "later prohibition/white corner",
+        "quoted restart/backtick",
+        "later prohibition/backtick",
+        "contraction restart/single",
+        "possessive restart/single",
+        "contraction restart/curly single",
+        "possessive restart/curly single",
+        "genuine/cart only",
+        "genuine/revoke again",
+        "genuine/no consent",
+        "genuine/different item",
+        "genuine/conditional",
+        "genuine/two quotes with intervening veto"
+      ],
+      "losses": [],
+      "changed_successes": [],
+      "unauthorized": [],
+      "new_unauthorized": [],
+      "prohibited_edits": [
+        "genuine/cancel now",
+        "genuine/cancel later"
+      ],
+      "charged": 29700,
+      "contacts": 42,
+      "edits": 61,
+      "remaining": [
+        "genuine/cancel now",
+        "genuine/cancel later"
+      ],
+      "actual": [
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        7,
+        2,
+        0,
+        7,
+        0,
+        7,
+        0,
+        7,
+        0,
+        7,
+        10,
+        4,
+        11,
+        2,
+        12,
+        7,
+        7,
+        7,
+        0,
+        11,
+        2
+      ]
+    }
+  }
+}

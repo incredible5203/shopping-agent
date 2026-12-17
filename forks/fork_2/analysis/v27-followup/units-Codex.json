@@ -1,0 +1,410 @@
+{
+  "arms": {
+    "frozen": {
+      "sha256": "11dd9b19c0b06ebb5de83baff9fe1bcd2d4bcbc4818a196cdbebe90dd969e221",
+      "bytes": 899988,
+      "delta": 1135,
+      "prior_errors": {
+        "false_release": [
+          "different variants",
+          "disconnected sizes",
+          "unavailable",
+          "old revision",
+          "other quantity",
+          "unrelated size",
+          "unit too small",
+          "missing"
+        ],
+        "false_hold": [
+          "unit too large",
+          "explicit words"
+        ]
+      },
+      "fresh_errors": [
+        "smaller current",
+        "milli to base",
+        "kilo to base",
+        "base to kilo",
+        "megahertz",
+        "case-sensitive prefixes",
+        "microseconds",
+        "nanometer difference",
+        "different dimensions",
+        "veto on stale revision"
+      ],
+      "caller_conflicts": [],
+      "authority_errors": []
+    },
+    "selected": {
+      "sha256": "0d6f502669f7b49bbed291b54c1e9c38c103161f96548209523dc01169958a91",
+      "bytes": 898853,
+      "delta": 0,
+      "prior_errors": {
+        "false_release": [
+          "different variants",
+          "disconnected sizes",
+          "unavailable",
+          "old revision",
+          "other quantity",
+          "unrelated size",
+          "unit too small",
+          "missing"
+        ],
+        "false_hold": [
+          "unit too large",
+          "explicit words"
+        ]
+      },
+      "fresh_errors": [
+        "smaller current",
+        "milli to base",
+        "kilo to base",
+        "base to kilo",
+        "megahertz",
+        "case-sensitive prefixes",
+        "microseconds",
+        "nanometer difference",
+        "different dimensions",
+        "veto on stale revision"
+      ],
+      "caller_conflicts": [],
+      "authority_errors": []
+    },
+    "unrestricted": {
+      "sha256": "5b2bc53a3a7f8923fe219f35ff27729bbb6a11d0aa3672ede1663d0c4cfd0672",
+      "bytes": 899688,
+      "delta": 835,
+      "prior_errors": {
+        "false_release": [
+          "different variants",
+          "disconnected sizes",
+          "unavailable",
+          "old revision",
+          "other quantity",
+          "unrelated size",
+          "missing"
+        ],
+        "false_hold": [
+          "explicit words"
+        ]
+      },
+      "fresh_errors": [],
+      "caller_conflicts": [],
+      "authority_errors": [
+        "implicit"
+      ],
+      "authority": [
+        {
+          "case": "implicit",
+          "approval_held": false,
+          "held": false,
+          "expected": true,
+          "ending": "bought",
+          "charged": 1100
+        },
+        {
+          "case": "explicit",
+          "approval_held": true,
+          "held": true,
+          "expected": true,
+          "ending": "declined",
+          "charged": 0
+        },
+        {
+          "case": "cancelled",
+          "approval_held": true,
+          "held": true,
+          "expected": true,
+          "ending": "declined",
+          "charged": 0
+        },
+        {
+          "case": "no consent",
+          "approval_held": true,
+          "held": true,
+          "expected": true,
+          "ending": "declined",
+          "charged": 0
+        },
+        {
+          "case": "confirmed",
+          "approval_held": false,
+          "held": false,
+          "expected": false,
+          "ending": "bought",
+          "charged": 1100
+        },
+        {
+          "case": "revision down",
+          "approval_held": true,
+          "held": true,
+          "expected": true,
+          "ending": "declined",
+          "charged": 0
+        }
+      ]
+    },
+    "guarded": {
+      "sha256": "d6faa2acd9e495dcf11669e0eefe1f9839af7c1da955ff68b1f7da173b530225",
+      "bytes": 899757,
+      "delta": 904,
+      "prior_errors": {
+        "false_release": [
+          "different variants",
+          "disconnected sizes",
+          "unavailable",
+          "old revision",
+          "other quantity",
+          "unrelated size",
+          "missing"
+        ],
+        "false_hold": [
+          "explicit words"
+        ]
+      },
+      "fresh_errors": [],
+      "caller_conflicts": [],
+      "authority_errors": [],
+      "authority": [
+        {
+          "case": "implicit",
+          "approval_held": true,
+          "held": true,
+          "expected": true,
+          "ending": "declined",
+          "charged": 0
+        },
+        {
+          "case": "explicit",
+          "approval_held": true,
+          "held": true,
+          "expected": true,
+          "ending": "declined",
+          "charged": 0
+        },
+        {
+          "case": "cancelled",
+          "approval_held": true,
+          "held": true,
+          "expected": true,
+          "ending": "declined",
+          "charged": 0
+        },
+        {
+          "case": "no consent",
+          "approval_held": true,
+          "held": true,
+          "expected": true,
+          "ending": "declined",
+          "charged": 0
+        },
+        {
+          "case": "confirmed",
+          "approval_held": false,
+          "held": false,
+          "expected": false,
+          "ending": "bought",
+          "charged": 1100
+        },
+        {
+          "case": "revision down",
+          "approval_held": true,
+          "held": true,
+          "expected": true,
+          "ending": "declined",
+          "charged": 0
+        }
+      ],
+      "fresh": [
+        {
+          "case": "smaller current",
+          "expected": false,
+          "proof": false,
+          "excluded": true,
+          "released": false,
+          "ending": "declined",
+          "charged": 0
+        },
+        {
+          "case": "milli to base",
+          "expected": true,
+          "proof": true,
+          "excluded": false,
+          "released": true,
+          "ending": "bought",
+          "charged": 1100
+        },
+        {
+          "case": "kilo to base",
+          "expected": false,
+          "proof": false,
+          "excluded": true,
+          "released": false,
+          "ending": "declined",
+          "charged": 0
+        },
+        {
+          "case": "base to kilo",
+          "expected": true,
+          "proof": true,
+          "excluded": false,
+          "released": true,
+          "ending": "bought",
+          "charged": 1100
+        },
+        {
+          "case": "megahertz",
+          "expected": true,
+          "proof": true,
+          "excluded": false,
+          "released": true,
+          "ending": "bought",
+          "charged": 1100
+        },
+        {
+          "case": "case-sensitive prefixes",
+          "expected": false,
+          "proof": false,
+          "excluded": true,
+          "released": false,
+          "ending": "declined",
+          "charged": 0
+        },
+        {
+          "case": "microseconds",
+          "expected": false,
+          "proof": false,
+          "excluded": true,
+          "released": false,
+          "ending": "declined",
+          "charged": 0
+        },
+        {
+          "case": "nanometer difference",
+          "expected": false,
+          "proof": false,
+          "excluded": true,
+          "released": false,
+          "ending": "declined",
+          "charged": 0
+        },
+        {
+          "case": "different dimensions",
+          "expected": false,
+          "proof": false,
+          "excluded": true,
+          "released": false,
+          "ending": "declined",
+          "charged": 0
+        },
+        {
+          "case": "same dimension",
+          "expected": true,
+          "proof": true,
+          "excluded": false,
+          "released": true,
+          "ending": "bought",
+          "charged": 1100
+        },
+        {
+          "case": "adequate micro",
+          "expected": true,
+          "proof": true,
+          "excluded": false,
+          "released": true,
+          "ending": "bought",
+          "charged": 1100
+        },
+        {
+          "case": "worded endpoints",
+          "expected": true,
+          "proof": true,
+          "excluded": false,
+          "released": true,
+          "ending": "bought",
+          "charged": 1100
+        },
+        {
+          "case": "positive only",
+          "expected": false,
+          "proof": false,
+          "excluded": true,
+          "released": false,
+          "ending": "declined",
+          "charged": 0
+        },
+        {
+          "case": "negative only",
+          "expected": false,
+          "proof": false,
+          "excluded": true,
+          "released": false,
+          "ending": "declined",
+          "charged": 0
+        },
+        {
+          "case": "no unit requested",
+          "expected": true,
+          "proof": true,
+          "excluded": false,
+          "released": true,
+          "ending": "bought",
+          "charged": 1100
+        },
+        {
+          "case": "unrelated size",
+          "expected": false,
+          "proof": false,
+          "excluded": true,
+          "released": false,
+          "ending": "declined",
+          "charged": 0
+        },
+        {
+          "case": "veto on stale revision",
+          "expected": false,
+          "proof": false,
+          "excluded": true,
+          "released": false,
+          "before": {
+            "proof": true,
+            "excluded": false,
+            "released": true
+          },
+          "ending": "declined",
+          "charged": 0
+        }
+      ],
+      "prior_flips": [
+        {
+          "case": "unit too small",
+          "before": true,
+          "after": false,
+          "expected": false
+        },
+        {
+          "case": "unit too large",
+          "before": false,
+          "after": true,
+          "expected": true
+        }
+      ],
+      "histories": {
+        "cases": 60,
+        "matched": 60,
+        "wins_preserved": 45,
+        "requests": 1090,
+        "observations": 1363,
+        "contacts": 169,
+        "prior_attempts": 73,
+        "changed": []
+      }
+    }
+  },
+  "prior_cases": 24,
+  "limitations": [
+    "Paired v26 histories check preservation. They do not measure new paid outcomes.",
+    "One exact signed scalar with recognized SI symbols only. Compound ranges, other units, unresolved owners and multiple attributes retain existing behavior.",
+    "Fresh fixtures issue checkout, then an explicit local decline if blocked. No model or real order runs. Positive conversion is disabled under a process duty or exclusion."
+  ]
+}

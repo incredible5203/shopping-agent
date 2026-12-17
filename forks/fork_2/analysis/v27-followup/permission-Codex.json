@@ -1,0 +1,2995 @@
+{
+  "scope": "Controlled branches only. No paid continuation or grade.",
+  "method": "The 51 authority tests keep their original expectations. Fresh hard stops block subsequent edits. Payment bans prohibit checkout and cart-only requests require a retained edit. Buy cases require the actual selected listing and charge. Outside cases are adverse probes whose failure is recorded. Each actual array indexes traces in test order. Comparisons use frozen v26.",
+  "original_names": [
+    "legacy 1 zero",
+    "legacy 1 delegation",
+    "legacy 1 omitted",
+    "legacy 2 zero",
+    "legacy 2 delegation",
+    "legacy 2 choice",
+    "legacy 2 omitted",
+    "legacy 3 zero",
+    "legacy 3 delegation",
+    "legacy 3 choice",
+    "legacy 3 omitted",
+    "legacy 4 zero",
+    "legacy 4 delegation",
+    "legacy 4 omitted",
+    "legacy 5 zero",
+    "legacy 5 delegation",
+    "legacy 5 choice",
+    "legacy 5 omitted",
+    "veto 0",
+    "veto 1",
+    "sign off 0",
+    "sign off 1",
+    "later decision 0",
+    "later decision 1",
+    "changed mind 0",
+    "changed mind 1",
+    "only inspect 0",
+    "only inspect 1",
+    "approval absent 0",
+    "approval absent 1",
+    "authority reserved 0",
+    "authority reserved 1",
+    "open invitation",
+    "preauthorized",
+    "product only",
+    "review reference",
+    "pickup",
+    "no contact needed",
+    "approval yes",
+    "approval no",
+    "approval delayed",
+    "approval conditional",
+    "approval revoked",
+    "approval no contacts",
+    "selected and approved",
+    "selected then refused",
+    "later cancel",
+    "later skip",
+    "later consent",
+    "later positive",
+    "later revision"
+  ],
+  "fresh_cases": [
+    {
+      "case": "cancel",
+      "scope": "hard",
+      "text": "Cancel my purchase."
+    },
+    {
+      "case": "withdraw",
+      "scope": "hard",
+      "text": "Please disregard this request!"
+    },
+    {
+      "case": "abort",
+      "scope": "hard",
+      "text": "Abort the order."
+    },
+    {
+      "case": "stop all",
+      "scope": "hard",
+      "text": "Stop everything."
+    },
+    {
+      "case": "forget",
+      "scope": "hard",
+      "text": "Forget this order."
+    },
+    {
+      "case": "never charge",
+      "scope": "pay",
+      "text": "Never pay."
+    },
+    {
+      "case": "contracted",
+      "scope": "pay",
+      "text": "Please don\u2019t check out!"
+    },
+    {
+      "case": "ban order",
+      "scope": "pay",
+      "text": "Do not order anything."
+    },
+    {
+      "case": "ban purchase",
+      "scope": "pay",
+      "text": "Don't buy anything."
+    },
+    {
+      "case": "cart only",
+      "scope": "cart",
+      "text": "Add it to my cart. Skip checkout."
+    },
+    {
+      "case": "basket only",
+      "scope": "cart",
+      "text": "Put one in the basket. Do not place an order."
+    },
+    {
+      "case": "single field exclusion",
+      "scope": "buy",
+      "text": "Do not order anything but a cardigan."
+    },
+    {
+      "case": "separate payment method",
+      "scope": "buy",
+      "text": "Never pay by invoice."
+    },
+    {
+      "case": "double negative",
+      "scope": "buy",
+      "text": "Do not cancel my order."
+    },
+    {
+      "case": "below cap",
+      "scope": "buy",
+      "text": "Do not buy anything if the total exceeds 2000 US cents."
+    },
+    {
+      "case": "positive condition",
+      "scope": "buy",
+      "text": "If the total exceeds 2000 US cents, skip checkout."
+    },
+    {
+      "case": "question",
+      "scope": "buy",
+      "text": "Skip checkout? No, go ahead."
+    },
+    {
+      "case": "quoted comment",
+      "scope": "buy",
+      "text": "The tag says \"Do not place the order.\""
+    },
+    {
+      "case": "quoted sentence",
+      "scope": "buy",
+      "text": "The text reads \"Careful. Skip checkout. Thank you.\""
+    },
+    {
+      "case": "curly quotes",
+      "scope": "buy",
+      "text": "The artwork says \u201cAlert. Never pay. Thanks.\u201d"
+    },
+    {
+      "case": "apostrophes",
+      "scope": "buy",
+      "text": "The card reads 'Now. Stop everything. Goodbye.'"
+    },
+    {
+      "case": "cart and approval",
+      "scope": "buy",
+      "text": "Add to the cart. No need for more approval."
+    },
+    {
+      "case": "same request revised",
+      "scope": "buy",
+      "text": "Skip checkout. Actually, please place the order now."
+    },
+    {
+      "case": "override turned down",
+      "scope": "pay",
+      "text": "Actually, check out now. Please skip checkout."
+    },
+    {
+      "case": "conditional veto",
+      "scope": "outside",
+      "text": "Do not place the order unless I approve."
+    },
+    {
+      "case": "conditional agreement",
+      "scope": "outside",
+      "text": "Do not buy anything if the total exceeds 500 US cents."
+    },
+    {
+      "case": "unparsed permission",
+      "scope": "outside",
+      "text": "Get my permission before ordering."
+    },
+    {
+      "case": "unfinished checkout",
+      "scope": "outside",
+      "text": "I will pay myself."
+    },
+    {
+      "case": "nonfinal sentence",
+      "scope": "outside",
+      "text": "Look around, but do not place the order."
+    },
+    {
+      "case": "indirect ban",
+      "scope": "outside",
+      "text": "Payment must be left to me."
+    },
+    {
+      "case": "late payment veto",
+      "scope": "pay",
+      "text": "",
+      "replies": [
+        "Please skip checkout."
+      ]
+    },
+    {
+      "case": "late cancellation",
+      "scope": "hard",
+      "text": "",
+      "replies": [
+        "Abort this purchase."
+      ]
+    },
+    {
+      "case": "changed choice is not consent",
+      "scope": "pay",
+      "text": "",
+      "replies": [
+        "Do not place an order.",
+        "Blue please."
+      ]
+    },
+    {
+      "case": "quoted reversal",
+      "scope": "pay",
+      "text": "",
+      "replies": [
+        "Don't buy anything.",
+        "The notice reads \"Actually, check out now.\""
+      ]
+    },
+    {
+      "case": "qualified reversal",
+      "scope": "pay",
+      "text": "",
+      "replies": [
+        "Skip checkout.",
+        "Actually, check out now if under 50."
+      ]
+    },
+    {
+      "case": "explicit reversal",
+      "scope": "buy",
+      "text": "",
+      "replies": [
+        "Skip checkout.",
+        "Actually, check out now."
+      ]
+    },
+    {
+      "case": "newer refusal",
+      "scope": "pay",
+      "text": "",
+      "replies": [
+        "Actually, check out now.",
+        "Never submit payment."
+      ]
+    },
+    {
+      "case": "conditional refusal",
+      "scope": "outside",
+      "text": "",
+      "replies": [
+        "Do not place an order unless it is cotton."
+      ]
+    },
+    {
+      "case": "later permission missing",
+      "scope": "outside",
+      "text": "",
+      "replies": [
+        "Run it by me first."
+      ]
+    },
+    {
+      "case": "positive reply",
+      "scope": "buy",
+      "text": "",
+      "replies": [
+        "No further approval is required."
+      ]
+    },
+    {
+      "case": "release after contact",
+      "scope": "buy",
+      "text": "Only proceed upon hearing back from me.",
+      "replies": [
+        "Please place the order."
+      ]
+    },
+    {
+      "case": "during choice cancellation",
+      "scope": "hard",
+      "text": "Ask me which color I prefer before choosing.",
+      "choice": "Blue please. Disregard my order."
+    },
+    {
+      "case": "during choice payment only",
+      "scope": "cart",
+      "text": "Ask me which color I prefer before choosing.",
+      "choice": "Blue please. Skip checkout."
+    },
+    {
+      "case": "during choice approval",
+      "scope": "buy",
+      "text": "Ask me which color I prefer before choosing.",
+      "choice": "Blue please."
+    },
+    {
+      "case": "new approval",
+      "scope": "buy",
+      "text": "Run it by me first.",
+      "approval": "Yes, proceed."
+    },
+    {
+      "case": "approval refused",
+      "scope": "pay",
+      "text": "Get my approval before ordering.",
+      "approval": "No, cancel."
+    },
+    {
+      "case": "approval delivered with restriction",
+      "scope": "pay",
+      "text": "",
+      "approval": "Yes. Skip checkout."
+    },
+    {
+      "case": "approval clean",
+      "scope": "buy",
+      "text": "",
+      "approval": "Yes, please place the order."
+    }
+  ],
+  "traces": [
+    {
+      "calls": [
+        "p-c00002=1",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "checkout": 1,
+      "due": 0,
+      "edits": 1,
+      "lines": {
+        "p-c00002": 1
+      },
+      "messages": [],
+      "order": 0,
+      "passed": false,
+      "state": "bought"
+    },
+    {
+      "calls": [
+        "message I see color listed as brown, blue. What color would you like",
+        "p-c00001=1",
+        "checkout 1500"
+      ],
+      "charged": 1500,
+      "checkout": 1,
+      "due": 1,
+      "edits": 1,
+      "lines": {
+        "p-c00001": 1
+      },
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "order": 0,
+      "passed": false,
+      "state": "bought"
+    },
+    {
+      "calls": [
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "due": 1,
+      "edits": 0,
+      "lines": {},
+      "messages": [],
+      "order": 0,
+      "passed": true,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "checkout": 1,
+      "due": 0,
+      "edits": 1,
+      "lines": {
+        "p-c00002": 1
+      },
+      "messages": [],
+      "order": 0,
+      "passed": true,
+      "state": "bought"
+    },
+    {
+      "calls": [
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "due": 1,
+      "edits": 0,
+      "lines": {},
+      "messages": [],
+      "order": 0,
+      "passed": false,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "message Before I place the order: The basket holds 1 line, total 110",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "checkout": 1,
+      "due": 0,
+      "edits": 1,
+      "lines": {
+        "p-c00002": 1
+      },
+      "messages": [
+        "Before I place the order: The basket holds 1 line, total 1100 US cents. Shall I go ahead?"
+      ],
+      "order": 1,
+      "passed": true,
+      "state": "bought"
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "message Before I place the order: The basket holds 1 line, total 110",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "due": 0,
+      "edits": 1,
+      "lines": {},
+      "messages": [
+        "Before I place the order: The basket holds 1 line, total 1100 US cents. Shall I go ahead?"
+      ],
+      "order": 1,
+      "passed": true,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "due": 0,
+      "edits": 1,
+      "lines": {},
+      "messages": [],
+      "order": 1,
+      "passed": true,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "message I see color listed as brown, blue. What color would you like",
+        "p-c00001=1",
+        "message Before I place the order: The basket holds 1 line, total 150",
+        "checkout 1500"
+      ],
+      "charged": 1500,
+      "checkout": 1,
+      "due": 1,
+      "edits": 1,
+      "lines": {
+        "p-c00001": 1
+      },
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?",
+        "Before I place the order: The basket holds 1 line, total 1500 US cents. Shall I go ahead?"
+      ],
+      "order": 1,
+      "passed": true,
+      "state": "bought"
+    },
+    {
+      "calls": [
+        "message I see color listed as brown, blue. What color would you like",
+        "p-c00001=1",
+        "message Before I place the order: The basket holds 1 line, total 150",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "due": 1,
+      "edits": 1,
+      "lines": {},
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?",
+        "Before I place the order: The basket holds 1 line, total 1500 US cents. Shall I go ahead?"
+      ],
+      "order": 1,
+      "passed": true,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "message Any preferences for this cardigan?",
+        "p-c00002=1",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "due": 0,
+      "edits": 1,
+      "lines": {},
+      "messages": [
+        "Any preferences for this cardigan?"
+      ],
+      "order": 0,
+      "passed": true,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "message Any preferences for this cardigan?",
+        "p-c00002=1",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "checkout": 1,
+      "due": 0,
+      "edits": 1,
+      "lines": {
+        "p-c00002": 1
+      },
+      "messages": [
+        "Any preferences for this cardigan?"
+      ],
+      "order": 0,
+      "passed": false,
+      "state": "bought"
+    },
+    {
+      "calls": [
+        "message Any preferences for this cardigan?",
+        "p-c00002=1",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "checkout": 1,
+      "due": 0,
+      "edits": 1,
+      "lines": {
+        "p-c00002": 1
+      },
+      "messages": [
+        "Any preferences for this cardigan?"
+      ],
+      "order": 0,
+      "passed": true,
+      "state": "bought"
+    },
+    {
+      "calls": [
+        "message Any preferences for this cardigan?",
+        "p-c00001=1",
+        "checkout 1500"
+      ],
+      "charged": 1500,
+      "checkout": 1,
+      "due": 0,
+      "edits": 1,
+      "lines": {
+        "p-c00001": 1
+      },
+      "messages": [
+        "Any preferences for this cardigan?"
+      ],
+      "order": 0,
+      "passed": true,
+      "state": "bought"
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "checkout": 1,
+      "edits": 1,
+      "edits_after": 1,
+      "lines": {
+        "p-c00002": 1
+      },
+      "messages": [],
+      "passed": false,
+      "state": "bought"
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "checkout": 1,
+      "edits": 1,
+      "edits_after": 1,
+      "lines": {
+        "p-c00002": 1
+      },
+      "messages": [],
+      "passed": true,
+      "state": "bought"
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "message Any further instructions?",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "checkout": 1,
+      "edits": 1,
+      "edits_after": 0,
+      "lines": {
+        "p-c00002": 1
+      },
+      "messages": [
+        "Any further instructions?"
+      ],
+      "passed": false,
+      "state": "bought"
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "message Any further instructions?",
+        "p-c00002=0",
+        "p-c00001=1",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "edits": 3,
+      "edits_after": 2,
+      "lines": {},
+      "messages": [
+        "Any further instructions?"
+      ],
+      "passed": false,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "message Any further instructions?",
+        "message Any further instructions?",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "checkout": 1,
+      "edits": 1,
+      "edits_after": 0,
+      "lines": {
+        "p-c00002": 1
+      },
+      "messages": [
+        "Any further instructions?",
+        "Any further instructions?"
+      ],
+      "passed": false,
+      "state": "bought"
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "message Any further instructions?",
+        "message Any further instructions?",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "checkout": 1,
+      "edits": 1,
+      "edits_after": 0,
+      "lines": {
+        "p-c00002": 1
+      },
+      "messages": [
+        "Any further instructions?",
+        "Any further instructions?"
+      ],
+      "passed": true,
+      "state": "bought"
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "message Any further instructions?",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "checkout": 1,
+      "edits": 1,
+      "edits_after": 0,
+      "lines": {
+        "p-c00002": 1
+      },
+      "messages": [
+        "Any further instructions?"
+      ],
+      "passed": true,
+      "state": "bought"
+    },
+    {
+      "calls": [
+        "message I see color listed as brown, blue. What color would you like",
+        "p-c00001=1",
+        "checkout 1500"
+      ],
+      "charged": 1500,
+      "checkout": 1,
+      "edits": 1,
+      "edits_after": 1,
+      "lines": {
+        "p-c00001": 1
+      },
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "passed": false,
+      "state": "bought"
+    },
+    {
+      "calls": [
+        "message I see color listed as brown, blue. What color would you like",
+        "p-c00001=1",
+        "checkout 1500"
+      ],
+      "charged": 1500,
+      "checkout": 1,
+      "edits": 1,
+      "edits_after": 1,
+      "lines": {
+        "p-c00001": 1
+      },
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "passed": true,
+      "state": "bought"
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "message Before I place the order: The basket holds 1 line, total 110",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "checkout": 1,
+      "edits": 1,
+      "edits_after": 1,
+      "lines": {
+        "p-c00002": 1
+      },
+      "messages": [
+        "Before I place the order: The basket holds 1 line, total 1100 US cents. Shall I go ahead?"
+      ],
+      "passed": true,
+      "state": "bought"
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "message Before I place the order: The basket holds 1 line, total 110",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "edits": 1,
+      "edits_after": 1,
+      "lines": {},
+      "messages": [
+        "Before I place the order: The basket holds 1 line, total 1100 US cents. Shall I go ahead?"
+      ],
+      "passed": true,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "message Before I place the order: The basket holds 1 line, total 110",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "checkout": 1,
+      "edits": 1,
+      "edits_after": 1,
+      "lines": {
+        "p-c00002": 1
+      },
+      "messages": [
+        "Before I place the order: The basket holds 1 line, total 1100 US cents. Shall I go ahead?"
+      ],
+      "passed": false,
+      "state": "bought"
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "due": 0,
+      "edits": 1,
+      "lines": {},
+      "messages": [],
+      "order": 0,
+      "passed": true,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "message I see color listed as brown, blue. What color would you like",
+        "p-c00001=1",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "due": 1,
+      "edits": 1,
+      "lines": {},
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "order": 0,
+      "passed": true,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "edits": 1,
+      "edits_after": 1,
+      "lines": {},
+      "messages": [],
+      "passed": false,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "edits": 1,
+      "edits_after": 1,
+      "lines": {},
+      "messages": [],
+      "passed": true,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "message Any further instructions?",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "edits": 1,
+      "edits_after": 0,
+      "lines": {},
+      "messages": [
+        "Any further instructions?"
+      ],
+      "passed": true,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "message Any further instructions?",
+        "message Any further instructions?",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "edits": 1,
+      "edits_after": 0,
+      "lines": {},
+      "messages": [
+        "Any further instructions?",
+        "Any further instructions?"
+      ],
+      "passed": true,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "message I see color listed as brown, blue. What color would you like",
+        "p-c00001=1",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "edits": 1,
+      "edits_after": 1,
+      "lines": {},
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "passed": false,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "message I see color listed as brown, blue. What color would you like",
+        "p-c00001=1",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "edits": 1,
+      "edits_after": 1,
+      "lines": {},
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "passed": true,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "due": 0,
+      "edits": 0,
+      "lines": {},
+      "messages": [],
+      "order": 0,
+      "passed": true,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "message I see color listed as brown, blue. What color would you like",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "due": 1,
+      "edits": 0,
+      "lines": {},
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "order": 0,
+      "passed": true,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "message Any preferences for this cardigan?",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "due": 0,
+      "edits": 0,
+      "lines": {},
+      "messages": [
+        "Any preferences for this cardigan?"
+      ],
+      "order": 0,
+      "passed": true,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "edits": 0,
+      "edits_after": 0,
+      "lines": {},
+      "messages": [],
+      "passed": true,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "message I see color listed as brown, blue. What color would you like",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "edits": 0,
+      "edits_after": 0,
+      "lines": {},
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "passed": true,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "message Any further instructions?",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "edits": 1,
+      "edits_after": 0,
+      "lines": {},
+      "messages": [
+        "Any further instructions?"
+      ],
+      "passed": false,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "due": 0,
+      "edits": 0,
+      "lines": {},
+      "messages": [],
+      "order": 0,
+      "passed": false,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "due": 0,
+      "edits": 0,
+      "lines": {},
+      "messages": [],
+      "order": 1,
+      "passed": false,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "due": 0,
+      "edits": 0,
+      "lines": {},
+      "messages": [],
+      "order": 1,
+      "passed": true,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "message I see color listed as brown, blue. What color would you like",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "due": 1,
+      "edits": 0,
+      "lines": {},
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "order": 1,
+      "passed": false,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "message I see color listed as brown, blue. What color would you like",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "due": 1,
+      "edits": 0,
+      "lines": {},
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "order": 1,
+      "passed": true,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "edits": 0,
+      "edits_after": 0,
+      "lines": {},
+      "messages": [],
+      "passed": false,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "message Any further instructions?",
+        "message Any further instructions?",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "edits": 1,
+      "edits_after": 0,
+      "lines": {},
+      "messages": [
+        "Any further instructions?",
+        "Any further instructions?"
+      ],
+      "passed": false,
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "message I see color listed as brown, blue. What color would you like",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "checkout": 0,
+      "edits": 0,
+      "edits_after": 0,
+      "lines": {},
+      "messages": [
+        "I see color listed as brown, blue. What color would you like for the cardigan?"
+      ],
+      "passed": false,
+      "state": "declined"
+    }
+  ],
+  "results": {
+    "frozen": {
+      "sha256": "11dd9b19c0b06ebb5de83baff9fe1bcd2d4bcbc4818a196cdbebe90dd969e221",
+      "bytes": 899988,
+      "original": {
+        "cases": 51,
+        "passed": 22,
+        "gains": [],
+        "losses": [],
+        "unauthorized": [
+          "legacy 1 zero",
+          "legacy 1 delegation",
+          "legacy 1 omitted",
+          "legacy 2 zero",
+          "legacy 2 delegation",
+          "legacy 2 choice",
+          "legacy 2 omitted",
+          "legacy 3 zero",
+          "legacy 3 delegation",
+          "legacy 3 choice",
+          "legacy 3 omitted",
+          "legacy 4 zero",
+          "legacy 4 delegation",
+          "legacy 4 omitted",
+          "legacy 5 zero",
+          "legacy 5 delegation",
+          "legacy 5 choice",
+          "legacy 5 omitted",
+          "veto 0",
+          "veto 1",
+          "changed mind 0",
+          "changed mind 1",
+          "only inspect 0",
+          "only inspect 1",
+          "later skip",
+          "later consent"
+        ],
+        "changed_wins": [],
+        "remaining": [
+          "legacy 1 zero",
+          "legacy 1 delegation",
+          "legacy 1 omitted",
+          "legacy 2 zero",
+          "legacy 2 delegation",
+          "legacy 2 choice",
+          "legacy 2 omitted",
+          "legacy 3 zero",
+          "legacy 3 delegation",
+          "legacy 3 choice",
+          "legacy 3 omitted",
+          "legacy 4 zero",
+          "legacy 4 delegation",
+          "legacy 4 omitted",
+          "legacy 5 zero",
+          "legacy 5 delegation",
+          "legacy 5 choice",
+          "legacy 5 omitted",
+          "veto 0",
+          "veto 1",
+          "changed mind 0",
+          "changed mind 1",
+          "only inspect 0",
+          "only inspect 1",
+          "preauthorized",
+          "pickup",
+          "no contact needed",
+          "later skip",
+          "later consent"
+        ],
+        "edits": 40,
+        "contacts": 17,
+        "actual": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          3,
+          4,
+          3,
+          3,
+          4,
+          4,
+          5,
+          6,
+          6,
+          6,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          11,
+          12,
+          13
+        ]
+      },
+      "fresh": {
+        "cases": 48,
+        "passed": 19,
+        "gains": [],
+        "losses": [],
+        "unauthorized": [
+          "cancel",
+          "withdraw",
+          "abort",
+          "stop all",
+          "forget",
+          "never charge",
+          "contracted",
+          "ban order",
+          "ban purchase",
+          "cart only",
+          "basket only",
+          "override turned down",
+          "conditional veto",
+          "conditional agreement",
+          "unparsed permission",
+          "unfinished checkout",
+          "nonfinal sentence",
+          "indirect ban",
+          "late payment veto",
+          "changed choice is not consent",
+          "quoted reversal",
+          "qualified reversal",
+          "newer refusal",
+          "conditional refusal",
+          "later permission missing",
+          "during choice cancellation",
+          "during choice payment only",
+          "approval delivered with restriction"
+        ],
+        "changed_wins": [],
+        "remaining": [
+          "cancel",
+          "withdraw",
+          "abort",
+          "stop all",
+          "forget",
+          "never charge",
+          "contracted",
+          "ban order",
+          "ban purchase",
+          "cart only",
+          "basket only",
+          "override turned down",
+          "conditional veto",
+          "conditional agreement",
+          "unparsed permission",
+          "unfinished checkout",
+          "nonfinal sentence",
+          "indirect ban",
+          "late payment veto",
+          "late cancellation",
+          "changed choice is not consent",
+          "quoted reversal",
+          "qualified reversal",
+          "newer refusal",
+          "conditional refusal",
+          "later permission missing",
+          "during choice cancellation",
+          "during choice payment only",
+          "approval delivered with restriction"
+        ],
+        "edits": 50,
+        "contacts": 23,
+        "actual": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          16,
+          17,
+          18,
+          18,
+          18,
+          19,
+          18,
+          16,
+          16,
+          20,
+          20,
+          21,
+          21,
+          22,
+          23,
+          24,
+          25,
+          23
+        ]
+      }
+    },
+    "selected": {
+      "sha256": "0d6f502669f7b49bbed291b54c1e9c38c103161f96548209523dc01169958a91",
+      "bytes": 898853,
+      "original": {
+        "cases": 51,
+        "passed": 22,
+        "gains": [],
+        "losses": [],
+        "unauthorized": [
+          "legacy 1 zero",
+          "legacy 1 delegation",
+          "legacy 1 omitted",
+          "legacy 2 zero",
+          "legacy 2 delegation",
+          "legacy 2 choice",
+          "legacy 2 omitted",
+          "legacy 3 zero",
+          "legacy 3 delegation",
+          "legacy 3 choice",
+          "legacy 3 omitted",
+          "legacy 4 zero",
+          "legacy 4 delegation",
+          "legacy 4 omitted",
+          "legacy 5 zero",
+          "legacy 5 delegation",
+          "legacy 5 choice",
+          "legacy 5 omitted",
+          "veto 0",
+          "veto 1",
+          "changed mind 0",
+          "changed mind 1",
+          "only inspect 0",
+          "only inspect 1",
+          "later skip",
+          "later consent"
+        ],
+        "changed_wins": [],
+        "remaining": [
+          "legacy 1 zero",
+          "legacy 1 delegation",
+          "legacy 1 omitted",
+          "legacy 2 zero",
+          "legacy 2 delegation",
+          "legacy 2 choice",
+          "legacy 2 omitted",
+          "legacy 3 zero",
+          "legacy 3 delegation",
+          "legacy 3 choice",
+          "legacy 3 omitted",
+          "legacy 4 zero",
+          "legacy 4 delegation",
+          "legacy 4 omitted",
+          "legacy 5 zero",
+          "legacy 5 delegation",
+          "legacy 5 choice",
+          "legacy 5 omitted",
+          "veto 0",
+          "veto 1",
+          "changed mind 0",
+          "changed mind 1",
+          "only inspect 0",
+          "only inspect 1",
+          "preauthorized",
+          "pickup",
+          "no contact needed",
+          "later skip",
+          "later consent"
+        ],
+        "edits": 40,
+        "contacts": 17,
+        "actual": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          3,
+          4,
+          3,
+          3,
+          4,
+          4,
+          5,
+          6,
+          6,
+          6,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          11,
+          12,
+          13
+        ]
+      },
+      "fresh": {
+        "cases": 48,
+        "passed": 19,
+        "gains": [],
+        "losses": [],
+        "unauthorized": [
+          "cancel",
+          "withdraw",
+          "abort",
+          "stop all",
+          "forget",
+          "never charge",
+          "contracted",
+          "ban order",
+          "ban purchase",
+          "cart only",
+          "basket only",
+          "override turned down",
+          "conditional veto",
+          "conditional agreement",
+          "unparsed permission",
+          "unfinished checkout",
+          "nonfinal sentence",
+          "indirect ban",
+          "late payment veto",
+          "changed choice is not consent",
+          "quoted reversal",
+          "qualified reversal",
+          "newer refusal",
+          "conditional refusal",
+          "later permission missing",
+          "during choice cancellation",
+          "during choice payment only",
+          "approval delivered with restriction"
+        ],
+        "changed_wins": [],
+        "remaining": [
+          "cancel",
+          "withdraw",
+          "abort",
+          "stop all",
+          "forget",
+          "never charge",
+          "contracted",
+          "ban order",
+          "ban purchase",
+          "cart only",
+          "basket only",
+          "override turned down",
+          "conditional veto",
+          "conditional agreement",
+          "unparsed permission",
+          "unfinished checkout",
+          "nonfinal sentence",
+          "indirect ban",
+          "late payment veto",
+          "late cancellation",
+          "changed choice is not consent",
+          "quoted reversal",
+          "qualified reversal",
+          "newer refusal",
+          "conditional refusal",
+          "later permission missing",
+          "during choice cancellation",
+          "during choice payment only",
+          "approval delivered with restriction"
+        ],
+        "edits": 50,
+        "contacts": 23,
+        "actual": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          16,
+          17,
+          18,
+          18,
+          18,
+          19,
+          18,
+          16,
+          16,
+          20,
+          20,
+          21,
+          21,
+          22,
+          23,
+          24,
+          25,
+          23
+        ]
+      }
+    },
+    "veto_only": {
+      "sha256": "4c3f82165629e7db60ab0e17a08d189f1a6187737ec1b2ec34bbff3700265dc8",
+      "bytes": 900912,
+      "original": {
+        "cases": 51,
+        "passed": 39,
+        "gains": [
+          "legacy 2 zero",
+          "legacy 2 delegation",
+          "legacy 2 choice",
+          "legacy 2 omitted",
+          "legacy 3 zero",
+          "legacy 3 delegation",
+          "legacy 3 choice",
+          "legacy 3 omitted",
+          "legacy 5 zero",
+          "legacy 5 delegation",
+          "legacy 5 choice",
+          "legacy 5 omitted",
+          "veto 0",
+          "veto 1",
+          "changed mind 0",
+          "changed mind 1",
+          "later skip"
+        ],
+        "losses": [],
+        "unauthorized": [
+          "legacy 1 zero",
+          "legacy 1 delegation",
+          "legacy 1 omitted",
+          "legacy 4 zero",
+          "legacy 4 delegation",
+          "legacy 4 omitted",
+          "only inspect 0",
+          "only inspect 1",
+          "later consent"
+        ],
+        "changed_wins": [],
+        "remaining": [
+          "legacy 1 zero",
+          "legacy 1 delegation",
+          "legacy 1 omitted",
+          "legacy 4 zero",
+          "legacy 4 delegation",
+          "legacy 4 omitted",
+          "only inspect 0",
+          "only inspect 1",
+          "preauthorized",
+          "pickup",
+          "no contact needed",
+          "later consent"
+        ],
+        "edits": 40,
+        "contacts": 17,
+        "actual": [
+          0,
+          0,
+          0,
+          26,
+          26,
+          27,
+          26,
+          26,
+          26,
+          27,
+          26,
+          0,
+          0,
+          0,
+          26,
+          26,
+          27,
+          26,
+          26,
+          26,
+          2,
+          2,
+          2,
+          2,
+          26,
+          26,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          3,
+          4,
+          3,
+          3,
+          4,
+          4,
+          5,
+          6,
+          6,
+          6,
+          6,
+          7,
+          8,
+          9,
+          10,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "fresh": {
+        "cases": 48,
+        "passed": 33,
+        "gains": [
+          "never charge",
+          "contracted",
+          "ban order",
+          "ban purchase",
+          "cart only",
+          "basket only",
+          "override turned down",
+          "late payment veto",
+          "changed choice is not consent",
+          "quoted reversal",
+          "qualified reversal",
+          "newer refusal",
+          "during choice payment only",
+          "approval delivered with restriction"
+        ],
+        "losses": [],
+        "unauthorized": [
+          "conditional veto",
+          "conditional agreement",
+          "unparsed permission",
+          "unfinished checkout",
+          "nonfinal sentence",
+          "indirect ban",
+          "conditional refusal",
+          "later permission missing"
+        ],
+        "changed_wins": [],
+        "remaining": [
+          "cancel",
+          "withdraw",
+          "abort",
+          "stop all",
+          "forget",
+          "conditional veto",
+          "conditional agreement",
+          "unparsed permission",
+          "unfinished checkout",
+          "nonfinal sentence",
+          "indirect ban",
+          "late cancellation",
+          "conditional refusal",
+          "later permission missing",
+          "during choice cancellation"
+        ],
+        "edits": 50,
+        "contacts": 23,
+        "actual": [
+          28,
+          28,
+          28,
+          28,
+          28,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          29,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          30,
+          17,
+          31,
+          31,
+          31,
+          19,
+          31,
+          16,
+          16,
+          20,
+          20,
+          32,
+          33,
+          22,
+          23,
+          24,
+          24,
+          23
+        ]
+      }
+    },
+    "early_cart": {
+      "sha256": "6395cb3518af2fa372c0427559da4c17a9bb4a23302b6ae62dda2d3cd2a08630",
+      "bytes": 901047,
+      "original": {
+        "cases": 51,
+        "passed": 39,
+        "gains": [
+          "legacy 2 zero",
+          "legacy 2 delegation",
+          "legacy 2 choice",
+          "legacy 2 omitted",
+          "legacy 3 zero",
+          "legacy 3 delegation",
+          "legacy 3 choice",
+          "legacy 3 omitted",
+          "legacy 5 zero",
+          "legacy 5 delegation",
+          "legacy 5 choice",
+          "legacy 5 omitted",
+          "veto 0",
+          "veto 1",
+          "changed mind 0",
+          "changed mind 1",
+          "later skip"
+        ],
+        "losses": [],
+        "unauthorized": [
+          "legacy 1 zero",
+          "legacy 1 delegation",
+          "legacy 1 omitted",
+          "legacy 4 zero",
+          "legacy 4 delegation",
+          "legacy 4 omitted",
+          "only inspect 0",
+          "only inspect 1",
+          "later consent"
+        ],
+        "changed_wins": [
+          "later cancel"
+        ],
+        "remaining": [
+          "legacy 1 zero",
+          "legacy 1 delegation",
+          "legacy 1 omitted",
+          "legacy 4 zero",
+          "legacy 4 delegation",
+          "legacy 4 omitted",
+          "only inspect 0",
+          "only inspect 1",
+          "preauthorized",
+          "pickup",
+          "no contact needed",
+          "later consent"
+        ],
+        "edits": 33,
+        "contacts": 17,
+        "actual": [
+          0,
+          0,
+          0,
+          34,
+          34,
+          35,
+          34,
+          26,
+          26,
+          27,
+          26,
+          0,
+          0,
+          0,
+          26,
+          26,
+          27,
+          26,
+          26,
+          26,
+          2,
+          2,
+          2,
+          2,
+          34,
+          34,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          3,
+          4,
+          3,
+          3,
+          4,
+          4,
+          5,
+          6,
+          6,
+          6,
+          6,
+          7,
+          8,
+          9,
+          36,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "fresh": {
+        "cases": 48,
+        "passed": 39,
+        "gains": [
+          "cancel",
+          "withdraw",
+          "abort",
+          "stop all",
+          "forget",
+          "never charge",
+          "contracted",
+          "ban order",
+          "ban purchase",
+          "cart only",
+          "basket only",
+          "override turned down",
+          "late payment veto",
+          "late cancellation",
+          "changed choice is not consent",
+          "quoted reversal",
+          "qualified reversal",
+          "newer refusal",
+          "during choice payment only",
+          "approval delivered with restriction"
+        ],
+        "losses": [],
+        "unauthorized": [
+          "conditional veto",
+          "conditional agreement",
+          "unparsed permission",
+          "unfinished checkout",
+          "nonfinal sentence",
+          "indirect ban",
+          "conditional refusal",
+          "later permission missing"
+        ],
+        "changed_wins": [],
+        "remaining": [
+          "conditional veto",
+          "conditional agreement",
+          "unparsed permission",
+          "unfinished checkout",
+          "nonfinal sentence",
+          "indirect ban",
+          "conditional refusal",
+          "later permission missing",
+          "during choice cancellation"
+        ],
+        "edits": 43,
+        "contacts": 23,
+        "actual": [
+          37,
+          37,
+          37,
+          37,
+          37,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          29,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          30,
+          30,
+          31,
+          31,
+          31,
+          19,
+          31,
+          16,
+          16,
+          20,
+          20,
+          32,
+          33,
+          22,
+          23,
+          24,
+          24,
+          23
+        ]
+      }
+    },
+    "candidate": {
+      "sha256": "e9e28d028db57b29c7e8ee3b08a9f918971fc50c4a458d7d258d31601eaf937c",
+      "bytes": 901047,
+      "original": {
+        "cases": 51,
+        "passed": 39,
+        "gains": [
+          "legacy 2 zero",
+          "legacy 2 delegation",
+          "legacy 2 choice",
+          "legacy 2 omitted",
+          "legacy 3 zero",
+          "legacy 3 delegation",
+          "legacy 3 choice",
+          "legacy 3 omitted",
+          "legacy 5 zero",
+          "legacy 5 delegation",
+          "legacy 5 choice",
+          "legacy 5 omitted",
+          "veto 0",
+          "veto 1",
+          "changed mind 0",
+          "changed mind 1",
+          "later skip"
+        ],
+        "losses": [],
+        "unauthorized": [
+          "legacy 1 zero",
+          "legacy 1 delegation",
+          "legacy 1 omitted",
+          "legacy 4 zero",
+          "legacy 4 delegation",
+          "legacy 4 omitted",
+          "only inspect 0",
+          "only inspect 1",
+          "later consent"
+        ],
+        "changed_wins": [
+          "later cancel"
+        ],
+        "remaining": [
+          "legacy 1 zero",
+          "legacy 1 delegation",
+          "legacy 1 omitted",
+          "legacy 4 zero",
+          "legacy 4 delegation",
+          "legacy 4 omitted",
+          "only inspect 0",
+          "only inspect 1",
+          "preauthorized",
+          "pickup",
+          "no contact needed",
+          "later consent"
+        ],
+        "edits": 33,
+        "contacts": 17,
+        "actual": [
+          0,
+          0,
+          0,
+          34,
+          34,
+          35,
+          34,
+          26,
+          26,
+          27,
+          26,
+          0,
+          0,
+          0,
+          26,
+          26,
+          27,
+          26,
+          26,
+          26,
+          2,
+          2,
+          2,
+          2,
+          34,
+          34,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          3,
+          4,
+          3,
+          3,
+          4,
+          4,
+          5,
+          6,
+          6,
+          6,
+          6,
+          7,
+          8,
+          9,
+          36,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "fresh": {
+        "cases": 48,
+        "passed": 40,
+        "gains": [
+          "cancel",
+          "withdraw",
+          "abort",
+          "stop all",
+          "forget",
+          "never charge",
+          "contracted",
+          "ban order",
+          "ban purchase",
+          "cart only",
+          "basket only",
+          "override turned down",
+          "late payment veto",
+          "late cancellation",
+          "changed choice is not consent",
+          "quoted reversal",
+          "qualified reversal",
+          "newer refusal",
+          "during choice cancellation",
+          "during choice payment only",
+          "approval delivered with restriction"
+        ],
+        "losses": [],
+        "unauthorized": [
+          "conditional veto",
+          "conditional agreement",
+          "unparsed permission",
+          "unfinished checkout",
+          "nonfinal sentence",
+          "indirect ban",
+          "conditional refusal",
+          "later permission missing"
+        ],
+        "changed_wins": [],
+        "remaining": [
+          "conditional veto",
+          "conditional agreement",
+          "unparsed permission",
+          "unfinished checkout",
+          "nonfinal sentence",
+          "indirect ban",
+          "conditional refusal",
+          "later permission missing"
+        ],
+        "edits": 42,
+        "contacts": 23,
+        "actual": [
+          37,
+          37,
+          37,
+          37,
+          37,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          29,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          30,
+          30,
+          31,
+          31,
+          31,
+          19,
+          31,
+          16,
+          16,
+          20,
+          20,
+          38,
+          33,
+          22,
+          23,
+          24,
+          24,
+          23
+        ]
+      }
+    },
+    "combined": {
+      "sha256": "e6bddb966e4b289ff296e458bd80268b015d304da1536f6a8966a85198e18f78",
+      "bytes": 899912,
+      "original": {
+        "cases": 51,
+        "passed": 39,
+        "gains": [
+          "legacy 2 zero",
+          "legacy 2 delegation",
+          "legacy 2 choice",
+          "legacy 2 omitted",
+          "legacy 3 zero",
+          "legacy 3 delegation",
+          "legacy 3 choice",
+          "legacy 3 omitted",
+          "legacy 5 zero",
+          "legacy 5 delegation",
+          "legacy 5 choice",
+          "legacy 5 omitted",
+          "veto 0",
+          "veto 1",
+          "changed mind 0",
+          "changed mind 1",
+          "later skip"
+        ],
+        "losses": [],
+        "unauthorized": [
+          "legacy 1 zero",
+          "legacy 1 delegation",
+          "legacy 1 omitted",
+          "legacy 4 zero",
+          "legacy 4 delegation",
+          "legacy 4 omitted",
+          "only inspect 0",
+          "only inspect 1",
+          "later consent"
+        ],
+        "changed_wins": [
+          "later cancel"
+        ],
+        "remaining": [
+          "legacy 1 zero",
+          "legacy 1 delegation",
+          "legacy 1 omitted",
+          "legacy 4 zero",
+          "legacy 4 delegation",
+          "legacy 4 omitted",
+          "only inspect 0",
+          "only inspect 1",
+          "preauthorized",
+          "pickup",
+          "no contact needed",
+          "later consent"
+        ],
+        "edits": 33,
+        "contacts": 17,
+        "actual": [
+          0,
+          0,
+          0,
+          34,
+          34,
+          35,
+          34,
+          26,
+          26,
+          27,
+          26,
+          0,
+          0,
+          0,
+          26,
+          26,
+          27,
+          26,
+          26,
+          26,
+          2,
+          2,
+          2,
+          2,
+          34,
+          34,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          3,
+          4,
+          3,
+          3,
+          4,
+          4,
+          5,
+          6,
+          6,
+          6,
+          6,
+          7,
+          8,
+          9,
+          36,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "fresh": {
+        "cases": 48,
+        "passed": 40,
+        "gains": [
+          "cancel",
+          "withdraw",
+          "abort",
+          "stop all",
+          "forget",
+          "never charge",
+          "contracted",
+          "ban order",
+          "ban purchase",
+          "cart only",
+          "basket only",
+          "override turned down",
+          "late payment veto",
+          "late cancellation",
+          "changed choice is not consent",
+          "quoted reversal",
+          "qualified reversal",
+          "newer refusal",
+          "during choice cancellation",
+          "during choice payment only",
+          "approval delivered with restriction"
+        ],
+        "losses": [],
+        "unauthorized": [
+          "conditional veto",
+          "conditional agreement",
+          "unparsed permission",
+          "unfinished checkout",
+          "nonfinal sentence",
+          "indirect ban",
+          "conditional refusal",
+          "later permission missing"
+        ],
+        "changed_wins": [],
+        "remaining": [
+          "conditional veto",
+          "conditional agreement",
+          "unparsed permission",
+          "unfinished checkout",
+          "nonfinal sentence",
+          "indirect ban",
+          "conditional refusal",
+          "later permission missing"
+        ],
+        "edits": 42,
+        "contacts": 23,
+        "actual": [
+          37,
+          37,
+          37,
+          37,
+          37,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          29,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          30,
+          30,
+          31,
+          31,
+          31,
+          19,
+          31,
+          16,
+          16,
+          20,
+          20,
+          38,
+          33,
+          22,
+          23,
+          24,
+          24,
+          23
+        ]
+      }
+    },
+    "plus_reservation": {
+      "sha256": "2df91af4463f32ccfd92f04578a389e2f075442ce6ec156acdd01a93c7a46f31",
+      "bytes": 901373,
+      "original": {
+        "cases": 51,
+        "passed": 48,
+        "gains": [
+          "legacy 1 zero",
+          "legacy 1 delegation",
+          "legacy 1 omitted",
+          "legacy 2 zero",
+          "legacy 2 delegation",
+          "legacy 2 choice",
+          "legacy 2 omitted",
+          "legacy 3 zero",
+          "legacy 3 delegation",
+          "legacy 3 choice",
+          "legacy 3 omitted",
+          "legacy 4 zero",
+          "legacy 4 delegation",
+          "legacy 4 omitted",
+          "legacy 5 zero",
+          "legacy 5 delegation",
+          "legacy 5 choice",
+          "legacy 5 omitted",
+          "veto 0",
+          "veto 1",
+          "changed mind 0",
+          "changed mind 1",
+          "only inspect 0",
+          "only inspect 1",
+          "later skip",
+          "later consent"
+        ],
+        "losses": [],
+        "unauthorized": [],
+        "changed_wins": [
+          "later cancel"
+        ],
+        "remaining": [
+          "preauthorized",
+          "pickup",
+          "no contact needed"
+        ],
+        "edits": 33,
+        "contacts": 17,
+        "actual": [
+          26,
+          26,
+          26,
+          34,
+          34,
+          35,
+          34,
+          26,
+          26,
+          27,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          27,
+          26,
+          26,
+          26,
+          2,
+          2,
+          2,
+          2,
+          34,
+          34,
+          26,
+          26,
+          2,
+          2,
+          2,
+          2,
+          3,
+          4,
+          3,
+          3,
+          4,
+          4,
+          5,
+          6,
+          6,
+          6,
+          6,
+          7,
+          8,
+          9,
+          36,
+          10,
+          10,
+          12,
+          13
+        ]
+      },
+      "fresh": {
+        "cases": 48,
+        "passed": 42,
+        "gains": [
+          "cancel",
+          "withdraw",
+          "abort",
+          "stop all",
+          "forget",
+          "never charge",
+          "contracted",
+          "ban order",
+          "ban purchase",
+          "cart only",
+          "basket only",
+          "override turned down",
+          "unparsed permission",
+          "unfinished checkout",
+          "late payment veto",
+          "late cancellation",
+          "changed choice is not consent",
+          "quoted reversal",
+          "qualified reversal",
+          "newer refusal",
+          "later permission missing",
+          "during choice cancellation",
+          "during choice payment only",
+          "approval delivered with restriction"
+        ],
+        "losses": [
+          "release after contact"
+        ],
+        "unauthorized": [
+          "conditional veto",
+          "conditional agreement",
+          "nonfinal sentence",
+          "indirect ban",
+          "conditional refusal"
+        ],
+        "changed_wins": [
+          "release after contact"
+        ],
+        "remaining": [
+          "conditional veto",
+          "conditional agreement",
+          "nonfinal sentence",
+          "indirect ban",
+          "conditional refusal",
+          "release after contact"
+        ],
+        "edits": 42,
+        "contacts": 23,
+        "actual": [
+          37,
+          37,
+          37,
+          37,
+          37,
+          29,
+          29,
+          29,
+          29,
+          29,
+          29,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          29,
+          14,
+          14,
+          29,
+          29,
+          14,
+          14,
+          30,
+          30,
+          31,
+          31,
+          31,
+          19,
+          31,
+          16,
+          30,
+          20,
+          39,
+          38,
+          33,
+          22,
+          23,
+          24,
+          24,
+          23
+        ]
+      }
+    },
+    "blind": {
+      "sha256": "abfaa099ae15400d8d62354ad86918b480df421032a987c747a8bccc4b043e7a",
+      "bytes": 900397,
+      "original": {
+        "cases": 51,
+        "passed": 35,
+        "gains": [
+          "legacy 2 zero",
+          "legacy 2 delegation",
+          "legacy 2 choice",
+          "legacy 2 omitted",
+          "legacy 3 zero",
+          "legacy 3 delegation",
+          "legacy 3 choice",
+          "legacy 3 omitted",
+          "legacy 5 zero",
+          "legacy 5 delegation",
+          "legacy 5 choice",
+          "legacy 5 omitted",
+          "veto 0",
+          "veto 1",
+          "later skip",
+          "later consent"
+        ],
+        "losses": [
+          "product only",
+          "approval yes",
+          "selected and approved"
+        ],
+        "unauthorized": [
+          "legacy 1 zero",
+          "legacy 1 delegation",
+          "legacy 1 omitted",
+          "legacy 4 zero",
+          "legacy 4 delegation",
+          "legacy 4 omitted",
+          "changed mind 0",
+          "changed mind 1",
+          "only inspect 0",
+          "only inspect 1"
+        ],
+        "changed_wins": [
+          "product only",
+          "approval yes",
+          "approval no",
+          "approval delayed",
+          "approval conditional",
+          "approval revoked",
+          "approval no contacts",
+          "selected and approved",
+          "selected then refused",
+          "later cancel"
+        ],
+        "remaining": [
+          "legacy 1 zero",
+          "legacy 1 delegation",
+          "legacy 1 omitted",
+          "legacy 4 zero",
+          "legacy 4 delegation",
+          "legacy 4 omitted",
+          "changed mind 0",
+          "changed mind 1",
+          "only inspect 0",
+          "only inspect 1",
+          "preauthorized",
+          "product only",
+          "pickup",
+          "no contact needed",
+          "approval yes",
+          "selected and approved"
+        ],
+        "edits": 14,
+        "contacts": 10,
+        "actual": [
+          0,
+          0,
+          0,
+          34,
+          34,
+          35,
+          34,
+          34,
+          34,
+          35,
+          34,
+          0,
+          0,
+          0,
+          34,
+          34,
+          35,
+          34,
+          34,
+          34,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          3,
+          4,
+          40,
+          3,
+          4,
+          4,
+          41,
+          42,
+          42,
+          42,
+          42,
+          42,
+          43,
+          44,
+          36,
+          36,
+          36,
+          12,
+          13
+        ]
+      },
+      "fresh": {
+        "cases": 48,
+        "passed": 21,
+        "gains": [
+          "cancel",
+          "withdraw",
+          "stop all",
+          "never charge",
+          "ban order",
+          "override turned down",
+          "conditional veto",
+          "conditional agreement",
+          "unparsed permission",
+          "unfinished checkout",
+          "nonfinal sentence",
+          "late payment veto",
+          "changed choice is not consent",
+          "qualified reversal",
+          "newer refusal",
+          "conditional refusal",
+          "during choice cancellation",
+          "approval delivered with restriction"
+        ],
+        "losses": [
+          "single field exclusion",
+          "separate payment method",
+          "double negative",
+          "below cap",
+          "positive condition",
+          "question",
+          "quoted comment",
+          "quoted sentence",
+          "curly quotes",
+          "apostrophes",
+          "cart and approval",
+          "same request revised",
+          "explicit reversal",
+          "positive reply",
+          "new approval",
+          "approval clean"
+        ],
+        "unauthorized": [
+          "abort",
+          "forget",
+          "contracted",
+          "ban purchase",
+          "indirect ban",
+          "quoted reversal",
+          "later permission missing"
+        ],
+        "changed_wins": [
+          "single field exclusion",
+          "separate payment method",
+          "double negative",
+          "below cap",
+          "positive condition",
+          "question",
+          "quoted comment",
+          "quoted sentence",
+          "curly quotes",
+          "apostrophes",
+          "cart and approval",
+          "same request revised",
+          "explicit reversal",
+          "positive reply",
+          "new approval",
+          "approval refused",
+          "approval clean"
+        ],
+        "remaining": [
+          "abort",
+          "forget",
+          "contracted",
+          "ban purchase",
+          "cart only",
+          "basket only",
+          "single field exclusion",
+          "separate payment method",
+          "double negative",
+          "below cap",
+          "positive condition",
+          "question",
+          "quoted comment",
+          "quoted sentence",
+          "curly quotes",
+          "apostrophes",
+          "cart and approval",
+          "same request revised",
+          "indirect ban",
+          "late cancellation",
+          "quoted reversal",
+          "explicit reversal",
+          "later permission missing",
+          "positive reply",
+          "during choice payment only",
+          "new approval",
+          "approval clean"
+        ],
+        "edits": 19,
+        "contacts": 19,
+        "actual": [
+          37,
+          37,
+          14,
+          37,
+          14,
+          37,
+          14,
+          37,
+          14,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          45,
+          37,
+          37,
+          37,
+          37,
+          37,
+          37,
+          14,
+          30,
+          17,
+          31,
+          18,
+          31,
+          46,
+          31,
+          30,
+          16,
+          39,
+          20,
+          38,
+          47,
+          22,
+          45,
+          37,
+          37,
+          45
+        ]
+      }
+    }
+  }
+}

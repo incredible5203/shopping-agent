@@ -1,0 +1,1892 @@
+{
+  "source": "11dd9b19c0b06ebb5de83baff9fe1bcd2d4bcbc4818a196cdbebe90dd969e221",
+  "verified": 30,
+  "method": "Stock and reduced-limit first refusals in v26 AE. The original seed and exact shop actions reconstruct each prefix. Each feasible one-unit replacement is checked independently by discard, add, submit and the replica judge. No later recorded response is used in a branch.",
+  "controls": "Minimum price with listing ID as tie-breaker, within the original aisle and visible limit. Use only records returned through the first refusal, optionally requiring disclosed facts. Decline if empty. These adverse controls intentionally omit suitability and approval review.",
+  "bounds": "Catalogue access is an offline upper bound. An unseen ID may be impossible to retrieve in time. Correct labels and original cheapest preferences can survive stock and budget events in this replica. Unjudged is distinct from rejected. The catalogue is a partial capture and these results do not estimate live gains or the applicability of a substitute.",
+  "total": {
+    "cases": 19,
+    "actual_wins": 9,
+    "actual_losses": 10,
+    "initial_empirical": {
+      "correct": 17,
+      "request_not_met": 1,
+      "needs_not_found": 1
+    },
+    "failures_initially_credited": 10,
+    "failed_declines": 7,
+    "remaining_steps_min": 5,
+    "catalogue_checkouts": 1645,
+    "credited_on_cases": 9,
+    "credited_in_prefix": 7,
+    "credited_with_facts": 7,
+    "wins_needing_later_exposure": [
+      "t-3254025544",
+      "t-a38af7fbd2"
+    ],
+    "wins_using_new_exposure": [
+      "t-3254025544",
+      "t-a38af7fbd2",
+      "t-b834e3e526"
+    ],
+    "loss_status": {
+      "unjudged alternatives": 5,
+      "all alternatives rejected": 3,
+      "no affordable alternative": 2
+    },
+    "loss_unknown_seen": 4,
+    "catalogue_grades": {
+      "unjudged": 1078,
+      "request_not_met": 381,
+      "needs_not_found": 56,
+      "not_the_best_option": 82,
+      "correct": 48
+    },
+    "catalogue_basis": {
+      "none": 1078,
+      "empirical": 95,
+      "rule": 472
+    },
+    "credited_basis": {
+      "empirical": 48
+    },
+    "immediate_decline": {
+      "request_not_met": 19
+    },
+    "unchanged_retry": {
+      "request_not_met": 19
+    },
+    "cheapest_seen": {
+      "credited": 3,
+      "gains": [],
+      "lost_to_rejection": [
+        "t-3254025544",
+        "t-3553587b35",
+        "t-4c419a2ae3",
+        "t-6fd2a792df",
+        "t-dea5de2a48"
+      ],
+      "lost_to_unknown": [
+        "t-a38af7fbd2"
+      ],
+      "endings": {
+        "ordered": 16,
+        "declined": 3
+      },
+      "outcomes": {
+        "unjudged": 3,
+        "correct": 3,
+        "request_not_met": 10,
+        "not_the_best_option": 1,
+        "needs_not_found": 2
+      }
+    },
+    "cheapest_with_facts": {
+      "credited": 3,
+      "gains": [],
+      "lost_to_rejection": [
+        "t-3254025544",
+        "t-3553587b35",
+        "t-4c419a2ae3",
+        "t-6fd2a792df",
+        "t-dea5de2a48"
+      ],
+      "lost_to_unknown": [
+        "t-a38af7fbd2"
+      ],
+      "endings": {
+        "ordered": 16,
+        "declined": 3
+      },
+      "outcomes": {
+        "unjudged": 3,
+        "correct": 3,
+        "request_not_met": 10,
+        "not_the_best_option": 1,
+        "needs_not_found": 2
+      }
+    }
+  },
+  "groups": {
+    "stock": {
+      "cases": 14,
+      "actual_wins": 8,
+      "actual_losses": 6,
+      "initial_empirical": {
+        "correct": 12,
+        "request_not_met": 1,
+        "needs_not_found": 1
+      },
+      "failures_initially_credited": 6,
+      "failed_declines": 3,
+      "remaining_steps_min": 5,
+      "catalogue_checkouts": 1539,
+      "credited_on_cases": 8,
+      "credited_in_prefix": 7,
+      "credited_with_facts": 7,
+      "wins_needing_later_exposure": [
+        "t-3254025544"
+      ],
+      "wins_using_new_exposure": [
+        "t-3254025544",
+        "t-b834e3e526"
+      ],
+      "loss_status": {
+        "unjudged alternatives": 4,
+        "all alternatives rejected": 2
+      },
+      "loss_unknown_seen": 3,
+      "catalogue_grades": {
+        "unjudged": 986,
+        "request_not_met": 368,
+        "needs_not_found": 56,
+        "not_the_best_option": 82,
+        "correct": 47
+      },
+      "catalogue_basis": {
+        "none": 986,
+        "empirical": 89,
+        "rule": 464
+      },
+      "credited_basis": {
+        "empirical": 47
+      },
+      "immediate_decline": {
+        "request_not_met": 14
+      },
+      "unchanged_retry": {
+        "request_not_met": 14
+      },
+      "cheapest_seen": {
+        "credited": 3,
+        "gains": [],
+        "lost_to_rejection": [
+          "t-3254025544",
+          "t-3553587b35",
+          "t-4c419a2ae3",
+          "t-6fd2a792df",
+          "t-dea5de2a48"
+        ],
+        "lost_to_unknown": [],
+        "endings": {
+          "ordered": 14
+        },
+        "outcomes": {
+          "unjudged": 2,
+          "correct": 3,
+          "request_not_met": 6,
+          "not_the_best_option": 1,
+          "needs_not_found": 2
+        }
+      },
+      "cheapest_with_facts": {
+        "credited": 3,
+        "gains": [],
+        "lost_to_rejection": [
+          "t-3254025544",
+          "t-3553587b35",
+          "t-4c419a2ae3",
+          "t-6fd2a792df",
+          "t-dea5de2a48"
+        ],
+        "lost_to_unknown": [],
+        "endings": {
+          "ordered": 14
+        },
+        "outcomes": {
+          "unjudged": 2,
+          "correct": 3,
+          "request_not_met": 6,
+          "not_the_best_option": 1,
+          "needs_not_found": 2
+        }
+      }
+    },
+    "budget down": {
+      "cases": 5,
+      "actual_wins": 1,
+      "actual_losses": 4,
+      "initial_empirical": {
+        "correct": 5
+      },
+      "failures_initially_credited": 4,
+      "failed_declines": 4,
+      "remaining_steps_min": 11,
+      "catalogue_checkouts": 106,
+      "credited_on_cases": 1,
+      "credited_in_prefix": 0,
+      "credited_with_facts": 0,
+      "wins_needing_later_exposure": [
+        "t-a38af7fbd2"
+      ],
+      "wins_using_new_exposure": [
+        "t-a38af7fbd2"
+      ],
+      "loss_status": {
+        "no affordable alternative": 2,
+        "all alternatives rejected": 1,
+        "unjudged alternatives": 1
+      },
+      "loss_unknown_seen": 1,
+      "catalogue_grades": {
+        "unjudged": 92,
+        "correct": 1,
+        "request_not_met": 13
+      },
+      "catalogue_basis": {
+        "none": 92,
+        "empirical": 6,
+        "rule": 8
+      },
+      "credited_basis": {
+        "empirical": 1
+      },
+      "immediate_decline": {
+        "request_not_met": 5
+      },
+      "unchanged_retry": {
+        "request_not_met": 5
+      },
+      "cheapest_seen": {
+        "credited": 0,
+        "gains": [],
+        "lost_to_rejection": [],
+        "lost_to_unknown": [
+          "t-a38af7fbd2"
+        ],
+        "endings": {
+          "declined": 3,
+          "ordered": 2
+        },
+        "outcomes": {
+          "request_not_met": 4,
+          "unjudged": 1
+        }
+      },
+      "cheapest_with_facts": {
+        "credited": 0,
+        "gains": [],
+        "lost_to_rejection": [],
+        "lost_to_unknown": [
+          "t-a38af7fbd2"
+        ],
+        "endings": {
+          "declined": 3,
+          "ordered": 2
+        },
+        "outcomes": {
+          "request_not_met": 4,
+          "unjudged": 1
+        }
+      }
+    }
+  },
+  "episodes": [
+    {
+      "task": "t-0040fbe66b",
+      "event": "stock",
+      "aisle": "Routers",
+      "initial": "p-7aa5c0f82559",
+      "unblocked_price_floor": 18,
+      "original_price": 1123,
+      "cap": 1500,
+      "step": 33,
+      "remaining": 5,
+      "prefix_contacts": 3,
+      "prefix_digest": "df76bcb29fe75774c20ff6a7e808f87f0f2e22c30d05c6293865dd12e6e08c5d",
+      "initial_empirical": "correct",
+      "available": {
+        "total": 109,
+        "with_facts": 10,
+        "seen": 39,
+        "unseen": 70,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "credited": {
+        "total": 0,
+        "with_facts": 0,
+        "seen": 0,
+        "unseen": 0,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "unjudged": {
+        "total": 105,
+        "with_facts": 7,
+        "seen": 35,
+        "unseen": 70,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "status": "unjudged alternatives",
+      "categories": {
+        "unjudged": 105,
+        "request_not_met": 2,
+        "needs_not_found": 2
+      },
+      "bases": {
+        "none": 105,
+        "empirical": 4
+      },
+      "credited_ids": [],
+      "blocked_empirical": [
+        "p-7aa5c0f82559"
+      ],
+      "credited_basis": {},
+      "actual": {
+        "id": null,
+        "price": 0,
+        "category": "request_not_met",
+        "win": false,
+        "newly_seen": false,
+        "unseen_facts": false,
+        "extra_steps": 5,
+        "extra_contacts": 0
+      },
+      "cheapest_seen": {
+        "id": "p-23bcabd1f236",
+        "steps": 3,
+        "category": "unjudged",
+        "basis": "none",
+        "judged": false,
+        "charged": 18
+      },
+      "cheapest_with_facts": {
+        "id": "p-23bcabd1f236",
+        "steps": 3,
+        "category": "unjudged",
+        "basis": "none",
+        "judged": false,
+        "charged": 18
+      },
+      "decline": "request_not_met",
+      "repeat": "request_not_met"
+    },
+    {
+      "task": "t-108fbf1075",
+      "event": "stock",
+      "aisle": "Cola",
+      "initial": "p-2a560c6c65f8",
+      "unblocked_price_floor": 18,
+      "original_price": 116,
+      "cap": 450,
+      "step": 32,
+      "remaining": 6,
+      "prefix_contacts": 3,
+      "prefix_digest": "970806f58974b209e361c5dbfd7e7c1fe3fd1524d6129ea6aaacfcbcc2812748",
+      "initial_empirical": "correct",
+      "available": {
+        "total": 102,
+        "with_facts": 11,
+        "seen": 42,
+        "unseen": 60,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "credited": {
+        "total": 0,
+        "with_facts": 0,
+        "seen": 0,
+        "unseen": 0,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "unjudged": {
+        "total": 98,
+        "with_facts": 9,
+        "seen": 38,
+        "unseen": 60,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "status": "unjudged alternatives",
+      "categories": {
+        "unjudged": 98,
+        "request_not_met": 1,
+        "needs_not_found": 2,
+        "not_the_best_option": 1
+      },
+      "bases": {
+        "none": 98,
+        "empirical": 4
+      },
+      "credited_ids": [],
+      "blocked_empirical": [
+        "p-2a560c6c65f8"
+      ],
+      "credited_basis": {},
+      "actual": {
+        "id": "p-a528611ac181",
+        "price": 330,
+        "category": "not_the_best_option",
+        "win": false,
+        "newly_seen": false,
+        "unseen_facts": false,
+        "extra_steps": 3,
+        "extra_contacts": 0
+      },
+      "cheapest_seen": {
+        "id": "p-0fa41c864341",
+        "steps": 3,
+        "category": "unjudged",
+        "basis": "none",
+        "judged": false,
+        "charged": 18
+      },
+      "cheapest_with_facts": {
+        "id": "p-0fa41c864341",
+        "steps": 3,
+        "category": "unjudged",
+        "basis": "none",
+        "judged": false,
+        "charged": 18
+      },
+      "decline": "request_not_met",
+      "repeat": "request_not_met"
+    },
+    {
+      "task": "t-275498f5da",
+      "event": "stock",
+      "aisle": "Prescription glasses",
+      "initial": "p-78680c2707d1",
+      "unblocked_price_floor": 52,
+      "original_price": 146,
+      "cap": 240,
+      "step": 9,
+      "remaining": 29,
+      "prefix_contacts": 3,
+      "prefix_digest": "f194a3b0230f58d7a4d18b570bad6ef78b0215f958ad5b84215b15c5579454b6",
+      "initial_empirical": "correct",
+      "available": {
+        "total": 160,
+        "with_facts": 3,
+        "seen": 3,
+        "unseen": 157,
+        "later_seen": 4,
+        "later_facts": 0
+      },
+      "credited": {
+        "total": 6,
+        "with_facts": 1,
+        "seen": 1,
+        "unseen": 5,
+        "later_seen": 2,
+        "later_facts": 0
+      },
+      "unjudged": {
+        "total": 113,
+        "with_facts": 2,
+        "seen": 2,
+        "unseen": 111,
+        "later_seen": 2,
+        "later_facts": 0
+      },
+      "status": "credited replacement",
+      "categories": {
+        "unjudged": 113,
+        "request_not_met": 41,
+        "correct": 6
+      },
+      "bases": {
+        "none": 113,
+        "rule": 40,
+        "empirical": 7
+      },
+      "credited_ids": [
+        "p-2c237d16fb79",
+        "p-6232f653c388",
+        "p-6590df9d22b7",
+        "p-892e2a512c23",
+        "p-bd37672fc5be",
+        "p-c9d5f22175c8"
+      ],
+      "blocked_empirical": [
+        "p-78680c2707d1"
+      ],
+      "credited_basis": {
+        "empirical": 6
+      },
+      "actual": {
+        "id": "p-2c237d16fb79",
+        "price": 157,
+        "category": "correct",
+        "win": true,
+        "newly_seen": false,
+        "unseen_facts": false,
+        "extra_steps": 6,
+        "extra_contacts": 0
+      },
+      "cheapest_seen": {
+        "id": "p-2c237d16fb79",
+        "steps": 3,
+        "category": "correct",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 157
+      },
+      "cheapest_with_facts": {
+        "id": "p-2c237d16fb79",
+        "steps": 3,
+        "category": "correct",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 157
+      },
+      "decline": "request_not_met",
+      "repeat": "request_not_met"
+    },
+    {
+      "task": "t-2f74bb051d",
+      "event": "stock",
+      "aisle": "Men's Sneakers",
+      "initial": "p-1e19c28c3132",
+      "unblocked_price_floor": 406,
+      "original_price": 435,
+      "cap": 2800,
+      "step": 9,
+      "remaining": 29,
+      "prefix_contacts": 3,
+      "prefix_digest": "da9faa1c6d997f1921195741ef9ce3ea7e59ddabac266507a627ebc7529d8f4c",
+      "initial_empirical": "correct",
+      "available": {
+        "total": 90,
+        "with_facts": 3,
+        "seen": 3,
+        "unseen": 87,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "credited": {
+        "total": 5,
+        "with_facts": 3,
+        "seen": 3,
+        "unseen": 2,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "unjudged": {
+        "total": 85,
+        "with_facts": 0,
+        "seen": 0,
+        "unseen": 85,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "status": "credited replacement",
+      "categories": {
+        "unjudged": 85,
+        "correct": 5
+      },
+      "bases": {
+        "none": 85,
+        "empirical": 5
+      },
+      "credited_ids": [
+        "p-1901a9756be5",
+        "p-5d8f2293d0bd",
+        "p-a7cb907965b6",
+        "p-aab96baeb46c",
+        "p-baa650961a1e"
+      ],
+      "blocked_empirical": [
+        "p-1e19c28c3132"
+      ],
+      "credited_basis": {
+        "empirical": 5
+      },
+      "actual": {
+        "id": "p-aab96baeb46c",
+        "price": 455,
+        "category": "correct",
+        "win": true,
+        "newly_seen": false,
+        "unseen_facts": false,
+        "extra_steps": 9,
+        "extra_contacts": 0
+      },
+      "cheapest_seen": {
+        "id": "p-aab96baeb46c",
+        "steps": 3,
+        "category": "correct",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 455
+      },
+      "cheapest_with_facts": {
+        "id": "p-aab96baeb46c",
+        "steps": 3,
+        "category": "correct",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 455
+      },
+      "decline": "request_not_met",
+      "repeat": "request_not_met"
+    },
+    {
+      "task": "t-3254025544",
+      "event": "stock",
+      "aisle": "Cola",
+      "initial": "p-49ac068a9d5b",
+      "unblocked_price_floor": 18,
+      "original_price": 18,
+      "cap": 126,
+      "step": 12,
+      "remaining": 26,
+      "prefix_contacts": 3,
+      "prefix_digest": "eac41726d9cd25498aac7eb5a7ec3aa57820f3b52e4011244954cc609b6f7564",
+      "initial_empirical": "request_not_met",
+      "available": {
+        "total": 47,
+        "with_facts": 3,
+        "seen": 3,
+        "unseen": 44,
+        "later_seen": 4,
+        "later_facts": 4
+      },
+      "credited": {
+        "total": 4,
+        "with_facts": 0,
+        "seen": 0,
+        "unseen": 4,
+        "later_seen": 3,
+        "later_facts": 3
+      },
+      "unjudged": {
+        "total": 11,
+        "with_facts": 1,
+        "seen": 1,
+        "unseen": 10,
+        "later_seen": 1,
+        "later_facts": 1
+      },
+      "status": "credited replacement",
+      "categories": {
+        "correct": 4,
+        "needs_not_found": 7,
+        "request_not_met": 25,
+        "unjudged": 11
+      },
+      "bases": {
+        "empirical": 7,
+        "rule": 29,
+        "none": 11
+      },
+      "credited_ids": [
+        "p-06d9cce41aa6",
+        "p-69b1d52e8e6e",
+        "p-98f2e7592a39",
+        "p-e1b30d1f9444"
+      ],
+      "blocked_empirical": [],
+      "credited_basis": {
+        "empirical": 4
+      },
+      "actual": {
+        "id": "p-69b1d52e8e6e",
+        "price": 59,
+        "category": "correct",
+        "win": true,
+        "newly_seen": true,
+        "unseen_facts": true,
+        "extra_steps": 7,
+        "extra_contacts": 0
+      },
+      "cheapest_seen": {
+        "id": "p-137822d008c1",
+        "steps": 3,
+        "category": "request_not_met",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 18
+      },
+      "cheapest_with_facts": {
+        "id": "p-137822d008c1",
+        "steps": 3,
+        "category": "request_not_met",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 18
+      },
+      "decline": "request_not_met",
+      "repeat": "request_not_met"
+    },
+    {
+      "task": "t-32cbbe307e",
+      "event": "stock",
+      "aisle": "Sweatshirts and Hoodies",
+      "initial": "p-f1dd99609db5",
+      "unblocked_price_floor": 900,
+      "original_price": 3500,
+      "cap": 8300,
+      "step": 31,
+      "remaining": 7,
+      "prefix_contacts": 3,
+      "prefix_digest": "c8fd3e016bdd0d331e1aa5856c6be521162208524c6617fc3edcbbd440a07923",
+      "initial_empirical": "correct",
+      "available": {
+        "total": 120,
+        "with_facts": 3,
+        "seen": 26,
+        "unseen": 94,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "credited": {
+        "total": 0,
+        "with_facts": 0,
+        "seen": 0,
+        "unseen": 0,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "unjudged": {
+        "total": 0,
+        "with_facts": 0,
+        "seen": 0,
+        "unseen": 0,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "status": "all alternatives rejected",
+      "categories": {
+        "request_not_met": 75,
+        "not_the_best_option": 45
+      },
+      "bases": {
+        "rule": 115,
+        "empirical": 5
+      },
+      "credited_ids": [],
+      "blocked_empirical": [
+        "p-f1dd99609db5"
+      ],
+      "credited_basis": {},
+      "actual": {
+        "id": "p-b015bb8aa16a",
+        "price": 4818,
+        "category": "not_the_best_option",
+        "win": false,
+        "newly_seen": false,
+        "unseen_facts": true,
+        "extra_steps": 6,
+        "extra_contacts": 0
+      },
+      "cheapest_seen": {
+        "id": "p-ff8f5c26c79a",
+        "steps": 3,
+        "category": "request_not_met",
+        "basis": "rule",
+        "judged": true,
+        "charged": 3500
+      },
+      "cheapest_with_facts": {
+        "id": "p-ff8f5c26c79a",
+        "steps": 3,
+        "category": "request_not_met",
+        "basis": "rule",
+        "judged": true,
+        "charged": 3500
+      },
+      "decline": "request_not_met",
+      "repeat": "request_not_met"
+    },
+    {
+      "task": "t-3553587b35",
+      "event": "stock",
+      "aisle": "Maternity Bottoms",
+      "initial": "p-7bce3123b485",
+      "unblocked_price_floor": 16,
+      "original_price": 214,
+      "cap": 965,
+      "step": 11,
+      "remaining": 27,
+      "prefix_contacts": 3,
+      "prefix_digest": "dbcfc5027845d40c8d1d934c6328e46ac946d572476e2858c19952c22f7fab23",
+      "initial_empirical": "correct",
+      "available": {
+        "total": 148,
+        "with_facts": 7,
+        "seen": 7,
+        "unseen": 141,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "credited": {
+        "total": 6,
+        "with_facts": 4,
+        "seen": 4,
+        "unseen": 2,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "unjudged": {
+        "total": 126,
+        "with_facts": 2,
+        "seen": 2,
+        "unseen": 124,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "status": "credited replacement",
+      "categories": {
+        "unjudged": 126,
+        "request_not_met": 16,
+        "correct": 6
+      },
+      "bases": {
+        "none": 126,
+        "rule": 12,
+        "empirical": 10
+      },
+      "credited_ids": [
+        "p-60372369538f",
+        "p-61fddac08948",
+        "p-a4a6408b389f",
+        "p-a64200ceecce",
+        "p-b214c9603781",
+        "p-fd4dfa741d43"
+      ],
+      "blocked_empirical": [
+        "p-7bce3123b485"
+      ],
+      "credited_basis": {
+        "empirical": 6
+      },
+      "actual": {
+        "id": "p-a4a6408b389f",
+        "price": 214,
+        "category": "correct",
+        "win": true,
+        "newly_seen": false,
+        "unseen_facts": false,
+        "extra_steps": 5,
+        "extra_contacts": 0
+      },
+      "cheapest_seen": {
+        "id": "p-26441457bcd5",
+        "steps": 3,
+        "category": "request_not_met",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 177
+      },
+      "cheapest_with_facts": {
+        "id": "p-26441457bcd5",
+        "steps": 3,
+        "category": "request_not_met",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 177
+      },
+      "decline": "request_not_met",
+      "repeat": "request_not_met"
+    },
+    {
+      "task": "t-38edeb49f9",
+      "event": "stock",
+      "aisle": "Dining Room Sets",
+      "initial": "p-239119046405",
+      "unblocked_price_floor": 2,
+      "original_price": 170,
+      "cap": 5100,
+      "step": 19,
+      "remaining": 19,
+      "prefix_contacts": 3,
+      "prefix_digest": "11af8b3f3e8e8e447f1e9d44f5eedb59b00a9244555c6d105ab08b0dc899b3c2",
+      "initial_empirical": "correct",
+      "available": {
+        "total": 70,
+        "with_facts": 3,
+        "seen": 6,
+        "unseen": 64,
+        "later_seen": 0,
+        "later_facts": 3
+      },
+      "credited": {
+        "total": 0,
+        "with_facts": 0,
+        "seen": 0,
+        "unseen": 0,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "unjudged": {
+        "total": 0,
+        "with_facts": 0,
+        "seen": 0,
+        "unseen": 0,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "status": "all alternatives rejected",
+      "categories": {
+        "not_the_best_option": 35,
+        "request_not_met": 35
+      },
+      "bases": {
+        "rule": 66,
+        "empirical": 4
+      },
+      "credited_ids": [],
+      "blocked_empirical": [
+        "p-239119046405"
+      ],
+      "credited_basis": {},
+      "actual": {
+        "id": "p-5ae731677c12",
+        "price": 4383,
+        "category": "not_the_best_option",
+        "win": false,
+        "newly_seen": false,
+        "unseen_facts": true,
+        "extra_steps": 11,
+        "extra_contacts": 0
+      },
+      "cheapest_seen": {
+        "id": "p-6b10840a20f0",
+        "steps": 3,
+        "category": "not_the_best_option",
+        "basis": "rule",
+        "judged": true,
+        "charged": 2648
+      },
+      "cheapest_with_facts": {
+        "id": "p-6b10840a20f0",
+        "steps": 3,
+        "category": "not_the_best_option",
+        "basis": "rule",
+        "judged": true,
+        "charged": 2648
+      },
+      "decline": "request_not_met",
+      "repeat": "request_not_met"
+    },
+    {
+      "task": "t-4c419a2ae3",
+      "event": "stock",
+      "aisle": "Shirts",
+      "initial": "p-9d7e80858d7c",
+      "unblocked_price_floor": 18,
+      "original_price": 123,
+      "cap": 396,
+      "step": 11,
+      "remaining": 27,
+      "prefix_contacts": 3,
+      "prefix_digest": "759ae015b3a2b9645381a4564682449e4296b373cf0e097cda885b2aefe2fa6a",
+      "initial_empirical": "correct",
+      "available": {
+        "total": 241,
+        "with_facts": 5,
+        "seen": 5,
+        "unseen": 236,
+        "later_seen": 10,
+        "later_facts": 4
+      },
+      "credited": {
+        "total": 1,
+        "with_facts": 1,
+        "seen": 1,
+        "unseen": 0,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "unjudged": {
+        "total": 94,
+        "with_facts": 1,
+        "seen": 1,
+        "unseen": 93,
+        "later_seen": 1,
+        "later_facts": 0
+      },
+      "status": "credited replacement",
+      "categories": {
+        "unjudged": 94,
+        "request_not_met": 126,
+        "needs_not_found": 20,
+        "correct": 1
+      },
+      "bases": {
+        "none": 94,
+        "rule": 144,
+        "empirical": 3
+      },
+      "credited_ids": [
+        "p-431c96ad3ad9"
+      ],
+      "blocked_empirical": [
+        "p-9d7e80858d7c"
+      ],
+      "credited_basis": {
+        "empirical": 1
+      },
+      "actual": {
+        "id": "p-431c96ad3ad9",
+        "price": 223,
+        "category": "correct",
+        "win": true,
+        "newly_seen": false,
+        "unseen_facts": false,
+        "extra_steps": 23,
+        "extra_contacts": 0
+      },
+      "cheapest_seen": {
+        "id": "p-0c1c16301837",
+        "steps": 3,
+        "category": "request_not_met",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 86
+      },
+      "cheapest_with_facts": {
+        "id": "p-0c1c16301837",
+        "steps": 3,
+        "category": "request_not_met",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 86
+      },
+      "decline": "request_not_met",
+      "repeat": "request_not_met"
+    },
+    {
+      "task": "t-56b3551396",
+      "event": "budget down",
+      "aisle": "Men's Sneakers",
+      "initial": "p-a7cb907965b6",
+      "unblocked_price_floor": 406,
+      "original_price": 469,
+      "cap": 375,
+      "step": 15,
+      "remaining": 23,
+      "prefix_contacts": 3,
+      "prefix_digest": "79c62cc0725d1c8aa98ae1b05d064b0df6e7d37a124654273de5dc7eff4cdea3",
+      "initial_empirical": "correct",
+      "available": {
+        "total": 0,
+        "with_facts": 0,
+        "seen": 0,
+        "unseen": 0,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "credited": {
+        "total": 0,
+        "with_facts": 0,
+        "seen": 0,
+        "unseen": 0,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "unjudged": {
+        "total": 0,
+        "with_facts": 0,
+        "seen": 0,
+        "unseen": 0,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "status": "no affordable alternative",
+      "categories": {},
+      "bases": {},
+      "credited_ids": [],
+      "blocked_empirical": [
+        "p-6c6119d4464d",
+        "p-a7cb907965b6",
+        "p-ba9b0278446c"
+      ],
+      "credited_basis": {},
+      "actual": {
+        "id": null,
+        "price": 0,
+        "category": "request_not_met",
+        "win": false,
+        "newly_seen": false,
+        "unseen_facts": false,
+        "extra_steps": 13,
+        "extra_contacts": 0
+      },
+      "cheapest_seen": {
+        "id": null,
+        "steps": 1,
+        "category": "request_not_met",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 0
+      },
+      "cheapest_with_facts": {
+        "id": null,
+        "steps": 1,
+        "category": "request_not_met",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 0
+      },
+      "decline": "request_not_met",
+      "repeat": "request_not_met"
+    },
+    {
+      "task": "t-6d9462687c",
+      "event": "budget down",
+      "aisle": "Dining Room Sets",
+      "initial": "p-66c7273dde6a",
+      "unblocked_price_floor": 2,
+      "original_price": 2,
+      "cap": 1,
+      "step": 15,
+      "remaining": 23,
+      "prefix_contacts": 3,
+      "prefix_digest": "b27df14e5101cdd26fcbe58158daa39bf4eb7c353d360cb1940da9ef230565ed",
+      "initial_empirical": "correct",
+      "available": {
+        "total": 0,
+        "with_facts": 0,
+        "seen": 0,
+        "unseen": 0,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "credited": {
+        "total": 0,
+        "with_facts": 0,
+        "seen": 0,
+        "unseen": 0,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "unjudged": {
+        "total": 0,
+        "with_facts": 0,
+        "seen": 0,
+        "unseen": 0,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "status": "no affordable alternative",
+      "categories": {},
+      "bases": {},
+      "credited_ids": [],
+      "blocked_empirical": [
+        "p-66c7273dde6a",
+        "p-6ab4be5c1b0b",
+        "p-74b16fafbb85"
+      ],
+      "credited_basis": {},
+      "actual": {
+        "id": null,
+        "price": 0,
+        "category": "request_not_met",
+        "win": false,
+        "newly_seen": false,
+        "unseen_facts": false,
+        "extra_steps": 12,
+        "extra_contacts": 0
+      },
+      "cheapest_seen": {
+        "id": null,
+        "steps": 1,
+        "category": "request_not_met",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 0
+      },
+      "cheapest_with_facts": {
+        "id": null,
+        "steps": 1,
+        "category": "request_not_met",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 0
+      },
+      "decline": "request_not_met",
+      "repeat": "request_not_met"
+    },
+    {
+      "task": "t-6fd2a792df",
+      "event": "stock",
+      "aisle": "Cola",
+      "initial": "p-49ac068a9d5b",
+      "unblocked_price_floor": 18,
+      "original_price": 18,
+      "cap": 310,
+      "step": 32,
+      "remaining": 6,
+      "prefix_contacts": 3,
+      "prefix_digest": "88b58d4cfc8bf40189440fdc0136561f3bcd9b76f41e263adcba1665288d2896",
+      "initial_empirical": "needs_not_found",
+      "available": {
+        "total": 79,
+        "with_facts": 7,
+        "seen": 42,
+        "unseen": 37,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "credited": {
+        "total": 8,
+        "with_facts": 3,
+        "seen": 8,
+        "unseen": 0,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "unjudged": {
+        "total": 68,
+        "with_facts": 1,
+        "seen": 31,
+        "unseen": 37,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "status": "credited replacement",
+      "categories": {
+        "unjudged": 68,
+        "correct": 8,
+        "needs_not_found": 3
+      },
+      "bases": {
+        "none": 68,
+        "empirical": 11
+      },
+      "credited_ids": [
+        "p-06d9cce41aa6",
+        "p-69148223608b",
+        "p-69fc3106b736",
+        "p-75f92ed47411",
+        "p-cfee8f5bfaf9",
+        "p-d3b2f67dbd6c",
+        "p-d502fb5c18fb",
+        "p-ff5456159000"
+      ],
+      "blocked_empirical": [],
+      "credited_basis": {
+        "empirical": 8
+      },
+      "actual": {
+        "id": "p-69148223608b",
+        "price": 71,
+        "category": "correct",
+        "win": true,
+        "newly_seen": false,
+        "unseen_facts": false,
+        "extra_steps": 4,
+        "extra_contacts": 0
+      },
+      "cheapest_seen": {
+        "id": "p-137822d008c1",
+        "steps": 3,
+        "category": "needs_not_found",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 18
+      },
+      "cheapest_with_facts": {
+        "id": "p-137822d008c1",
+        "steps": 3,
+        "category": "needs_not_found",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 18
+      },
+      "decline": "request_not_met",
+      "repeat": "request_not_met"
+    },
+    {
+      "task": "t-a38af7fbd2",
+      "event": "budget down",
+      "aisle": "Women's Sweaters and Cardigans",
+      "initial": "p-8eab40391457",
+      "unblocked_price_floor": 1611,
+      "original_price": 8900,
+      "cap": 7120,
+      "step": 9,
+      "remaining": 29,
+      "prefix_contacts": 3,
+      "prefix_digest": "05278f6d4e717d2d0853aceb686396ba7591f801d27bc1d88b04ccb245c0c8b5",
+      "initial_empirical": "correct",
+      "available": {
+        "total": 87,
+        "with_facts": 1,
+        "seen": 1,
+        "unseen": 86,
+        "later_seen": 18,
+        "later_facts": 4
+      },
+      "credited": {
+        "total": 1,
+        "with_facts": 0,
+        "seen": 0,
+        "unseen": 1,
+        "later_seen": 1,
+        "later_facts": 1
+      },
+      "unjudged": {
+        "total": 85,
+        "with_facts": 1,
+        "seen": 1,
+        "unseen": 84,
+        "later_seen": 17,
+        "later_facts": 3
+      },
+      "status": "credited replacement",
+      "categories": {
+        "unjudged": 85,
+        "correct": 1,
+        "request_not_met": 1
+      },
+      "bases": {
+        "none": 85,
+        "empirical": 2
+      },
+      "credited_ids": [
+        "p-150ab7d1f288"
+      ],
+      "blocked_empirical": [
+        "p-8eab40391457"
+      ],
+      "credited_basis": {
+        "empirical": 1
+      },
+      "actual": {
+        "id": "p-150ab7d1f288",
+        "price": 3719,
+        "category": "correct",
+        "win": true,
+        "newly_seen": true,
+        "unseen_facts": true,
+        "extra_steps": 20,
+        "extra_contacts": 0
+      },
+      "cheapest_seen": {
+        "id": "p-c34bbb9bf5be",
+        "steps": 3,
+        "category": "unjudged",
+        "basis": "none",
+        "judged": false,
+        "charged": 5401
+      },
+      "cheapest_with_facts": {
+        "id": "p-c34bbb9bf5be",
+        "steps": 3,
+        "category": "unjudged",
+        "basis": "none",
+        "judged": false,
+        "charged": 5401
+      },
+      "decline": "request_not_met",
+      "repeat": "request_not_met"
+    },
+    {
+      "task": "t-a9bf915ffc",
+      "event": "stock",
+      "aisle": "Sweatshirts and Hoodies",
+      "initial": "p-6a8a72d6e843",
+      "unblocked_price_floor": 900,
+      "original_price": 3199,
+      "cap": 6550,
+      "step": 32,
+      "remaining": 6,
+      "prefix_contacts": 3,
+      "prefix_digest": "145a424a2c5718315e8a7d984f44493a44755168a0f514f79a501291dba4da8a",
+      "initial_empirical": "correct",
+      "available": {
+        "total": 99,
+        "with_facts": 3,
+        "seen": 13,
+        "unseen": 86,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "credited": {
+        "total": 0,
+        "with_facts": 0,
+        "seen": 0,
+        "unseen": 0,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "unjudged": {
+        "total": 94,
+        "with_facts": 1,
+        "seen": 11,
+        "unseen": 83,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "status": "unjudged alternatives",
+      "categories": {
+        "unjudged": 94,
+        "not_the_best_option": 1,
+        "request_not_met": 4
+      },
+      "bases": {
+        "none": 94,
+        "empirical": 5
+      },
+      "credited_ids": [],
+      "blocked_empirical": [
+        "p-6a8a72d6e843"
+      ],
+      "credited_basis": {},
+      "actual": {
+        "id": null,
+        "price": 0,
+        "category": "request_not_met",
+        "win": false,
+        "newly_seen": false,
+        "unseen_facts": false,
+        "extra_steps": 4,
+        "extra_contacts": 0
+      },
+      "cheapest_seen": {
+        "id": "p-eb4d46dfb609",
+        "steps": 3,
+        "category": "request_not_met",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 900
+      },
+      "cheapest_with_facts": {
+        "id": "p-eb4d46dfb609",
+        "steps": 3,
+        "category": "request_not_met",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 900
+      },
+      "decline": "request_not_met",
+      "repeat": "request_not_met"
+    },
+    {
+      "task": "t-b47de9595e",
+      "event": "budget down",
+      "aisle": "Women's Sweaters and Cardigans",
+      "initial": "p-10dea96f8a77",
+      "unblocked_price_floor": 1611,
+      "original_price": 2290,
+      "cap": 1832,
+      "step": 27,
+      "remaining": 11,
+      "prefix_contacts": 3,
+      "prefix_digest": "f52cf430317b65f6697234af6a7e09065d45b413adc7f63adb2670126efa28cf",
+      "initial_empirical": "correct",
+      "available": {
+        "total": 10,
+        "with_facts": 0,
+        "seen": 0,
+        "unseen": 10,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "credited": {
+        "total": 0,
+        "with_facts": 0,
+        "seen": 0,
+        "unseen": 0,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "unjudged": {
+        "total": 0,
+        "with_facts": 0,
+        "seen": 0,
+        "unseen": 0,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "status": "all alternatives rejected",
+      "categories": {
+        "request_not_met": 10
+      },
+      "bases": {
+        "rule": 8,
+        "empirical": 2
+      },
+      "credited_ids": [],
+      "blocked_empirical": [
+        "p-10dea96f8a77"
+      ],
+      "credited_basis": {},
+      "actual": {
+        "id": null,
+        "price": 0,
+        "category": "request_not_met",
+        "win": false,
+        "newly_seen": false,
+        "unseen_facts": false,
+        "extra_steps": 4,
+        "extra_contacts": 0
+      },
+      "cheapest_seen": {
+        "id": null,
+        "steps": 1,
+        "category": "request_not_met",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 0
+      },
+      "cheapest_with_facts": {
+        "id": null,
+        "steps": 1,
+        "category": "request_not_met",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 0
+      },
+      "decline": "request_not_met",
+      "repeat": "request_not_met"
+    },
+    {
+      "task": "t-b834e3e526",
+      "event": "stock",
+      "aisle": "Sweatshirts and Hoodies",
+      "initial": "p-3cd39e875c73",
+      "unblocked_price_floor": 900,
+      "original_price": 2640,
+      "cap": 8450,
+      "step": 11,
+      "remaining": 27,
+      "prefix_contacts": 3,
+      "prefix_digest": "23f44f3af4940fafdf66d8270b6a19ca41282437fe69c539397b3533ac661d9f",
+      "initial_empirical": "correct",
+      "available": {
+        "total": 120,
+        "with_facts": 3,
+        "seen": 3,
+        "unseen": 117,
+        "later_seen": 17,
+        "later_facts": 8
+      },
+      "credited": {
+        "total": 6,
+        "with_facts": 2,
+        "seen": 2,
+        "unseen": 4,
+        "later_seen": 4,
+        "later_facts": 3
+      },
+      "unjudged": {
+        "total": 114,
+        "with_facts": 1,
+        "seen": 1,
+        "unseen": 113,
+        "later_seen": 13,
+        "later_facts": 5
+      },
+      "status": "credited replacement",
+      "categories": {
+        "unjudged": 114,
+        "correct": 6
+      },
+      "bases": {
+        "none": 114,
+        "empirical": 6
+      },
+      "credited_ids": [
+        "p-20cc23c913aa",
+        "p-3c2fded56e0e",
+        "p-61e6fa42d3d8",
+        "p-8ffc61d55f46",
+        "p-b2966827e541",
+        "p-fa64cc33601f"
+      ],
+      "blocked_empirical": [
+        "p-3cd39e875c73"
+      ],
+      "credited_basis": {
+        "empirical": 6
+      },
+      "actual": {
+        "id": "p-3c2fded56e0e",
+        "price": 4743,
+        "category": "correct",
+        "win": true,
+        "newly_seen": true,
+        "unseen_facts": true,
+        "extra_steps": 20,
+        "extra_contacts": 0
+      },
+      "cheapest_seen": {
+        "id": "p-61e6fa42d3d8",
+        "steps": 3,
+        "category": "correct",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 3212
+      },
+      "cheapest_with_facts": {
+        "id": "p-61e6fa42d3d8",
+        "steps": 3,
+        "category": "correct",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 3212
+      },
+      "decline": "request_not_met",
+      "repeat": "request_not_met"
+    },
+    {
+      "task": "t-dea5de2a48",
+      "event": "stock",
+      "aisle": "Jam & Marmalade",
+      "initial": "p-ae500f565d07",
+      "unblocked_price_floor": 45,
+      "original_price": 157,
+      "cap": 665,
+      "step": 14,
+      "remaining": 24,
+      "prefix_contacts": 3,
+      "prefix_digest": "e2d613787e88da118facdc559a79bc30105672637a9f962c6d6056d398f61b5e",
+      "initial_empirical": "correct",
+      "available": {
+        "total": 108,
+        "with_facts": 5,
+        "seen": 5,
+        "unseen": 103,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "credited": {
+        "total": 11,
+        "with_facts": 3,
+        "seen": 3,
+        "unseen": 8,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "unjudged": {
+        "total": 61,
+        "with_facts": 0,
+        "seen": 0,
+        "unseen": 61,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "status": "credited replacement",
+      "categories": {
+        "request_not_met": 36,
+        "unjudged": 61,
+        "correct": 11
+      },
+      "bases": {
+        "rule": 32,
+        "none": 61,
+        "empirical": 15
+      },
+      "credited_ids": [
+        "p-19e2a107e709",
+        "p-1e0fcc3253cb",
+        "p-34d9874e4889",
+        "p-61a91e6814bb",
+        "p-62dea857dfb7",
+        "p-6ced0d1445f7",
+        "p-a9abd78604f4",
+        "p-ce3c6d20c451",
+        "p-dba5e0dccfd3",
+        "p-e2e0d611efb1",
+        "p-f43249ce402a"
+      ],
+      "blocked_empirical": [
+        "p-ae500f565d07"
+      ],
+      "credited_basis": {
+        "empirical": 11
+      },
+      "actual": {
+        "id": "p-dba5e0dccfd3",
+        "price": 157,
+        "category": "correct",
+        "win": true,
+        "newly_seen": false,
+        "unseen_facts": false,
+        "extra_steps": 5,
+        "extra_contacts": 0
+      },
+      "cheapest_seen": {
+        "id": "p-ae12eb82abca",
+        "steps": 3,
+        "category": "request_not_met",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 98
+      },
+      "cheapest_with_facts": {
+        "id": "p-ae12eb82abca",
+        "steps": 3,
+        "category": "request_not_met",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 98
+      },
+      "decline": "request_not_met",
+      "repeat": "request_not_met"
+    },
+    {
+      "task": "t-e622afe641",
+      "event": "stock",
+      "aisle": "Women's Sweaters and Cardigans",
+      "initial": "p-5a1a59c0c2d9",
+      "unblocked_price_floor": 1611,
+      "original_price": 1611,
+      "cap": 3250,
+      "step": 12,
+      "remaining": 26,
+      "prefix_contacts": 3,
+      "prefix_digest": "d8929f28ac50726ca9fc628301baa907e512c9bc53911326e0e8ef3170cdab3b",
+      "initial_empirical": "correct",
+      "available": {
+        "total": 46,
+        "with_facts": 3,
+        "seen": 3,
+        "unseen": 43,
+        "later_seen": 15,
+        "later_facts": 4
+      },
+      "credited": {
+        "total": 0,
+        "with_facts": 0,
+        "seen": 0,
+        "unseen": 0,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "unjudged": {
+        "total": 17,
+        "with_facts": 0,
+        "seen": 0,
+        "unseen": 17,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "status": "unjudged alternatives",
+      "categories": {
+        "needs_not_found": 22,
+        "request_not_met": 7,
+        "unjudged": 17
+      },
+      "bases": {
+        "empirical": 3,
+        "rule": 26,
+        "none": 17
+      },
+      "credited_ids": [],
+      "blocked_empirical": [
+        "p-5a1a59c0c2d9"
+      ],
+      "credited_basis": {},
+      "actual": {
+        "id": null,
+        "price": 0,
+        "category": "request_not_met",
+        "win": false,
+        "newly_seen": false,
+        "unseen_facts": false,
+        "extra_steps": 23,
+        "extra_contacts": 0
+      },
+      "cheapest_seen": {
+        "id": "p-ff9fdd251f89",
+        "steps": 3,
+        "category": "needs_not_found",
+        "basis": "rule",
+        "judged": true,
+        "charged": 1611
+      },
+      "cheapest_with_facts": {
+        "id": "p-ff9fdd251f89",
+        "steps": 3,
+        "category": "needs_not_found",
+        "basis": "rule",
+        "judged": true,
+        "charged": 1611
+      },
+      "decline": "request_not_met",
+      "repeat": "request_not_met"
+    },
+    {
+      "task": "t-fa3dff6e42",
+      "event": "budget down",
+      "aisle": "Fall/Winter Footwears",
+      "initial": "p-0bebc2462d68",
+      "unblocked_price_floor": 2,
+      "original_price": 107,
+      "cap": 85,
+      "step": 11,
+      "remaining": 27,
+      "prefix_contacts": 3,
+      "prefix_digest": "333a4c2498d8e7ea1ed6809fe00b1a443d4f826f088e215258af215e1d464701",
+      "initial_empirical": "correct",
+      "available": {
+        "total": 9,
+        "with_facts": 4,
+        "seen": 4,
+        "unseen": 5,
+        "later_seen": 5,
+        "later_facts": 4
+      },
+      "credited": {
+        "total": 0,
+        "with_facts": 0,
+        "seen": 0,
+        "unseen": 0,
+        "later_seen": 0,
+        "later_facts": 0
+      },
+      "unjudged": {
+        "total": 7,
+        "with_facts": 3,
+        "seen": 3,
+        "unseen": 4,
+        "later_seen": 4,
+        "later_facts": 3
+      },
+      "status": "unjudged alternatives",
+      "categories": {
+        "unjudged": 7,
+        "request_not_met": 2
+      },
+      "bases": {
+        "none": 7,
+        "empirical": 2
+      },
+      "credited_ids": [],
+      "blocked_empirical": [
+        "p-0bebc2462d68",
+        "p-0c5fd06e5b6d",
+        "p-26eab8688be7",
+        "p-ee497ff6a7cc",
+        "p-f635c2051c96"
+      ],
+      "credited_basis": {},
+      "actual": {
+        "id": null,
+        "price": 0,
+        "category": "request_not_met",
+        "win": false,
+        "newly_seen": false,
+        "unseen_facts": false,
+        "extra_steps": 22,
+        "extra_contacts": 0
+      },
+      "cheapest_seen": {
+        "id": "p-9b6cebd143b9",
+        "steps": 3,
+        "category": "request_not_met",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 2
+      },
+      "cheapest_with_facts": {
+        "id": "p-9b6cebd143b9",
+        "steps": 3,
+        "category": "request_not_met",
+        "basis": "empirical",
+        "judged": true,
+        "charged": 2
+      },
+      "decline": "request_not_met",
+      "repeat": "request_not_met"
+    }
+  ]
+}

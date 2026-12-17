@@ -10,6 +10,14 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 17, 2026.** The [v27 follow-up](update-plan-agent-v27-followup-Codex-2026-12-17.md)
+adds a single-item measurement check at checkout to the earlier plan.
+The [899,816-byte trial](analysis/v27-followup/README.md) preserved all
+149 recorded successes and corrected 16 of 80 scripted outcomes without
+losing a success. The proposed payment veto lost valid purchases on quoted
+instructions and stays out. Customer authority still blocks release. The
+working version remains v26.
+
 **December 17, 2026.** The [v27 plan](update-plan-agent-v27-Codex-2026-12-17.md)
 selects shared numeric checks and private copies of the comparison cache and
 trace. The disposable source measures 898,853 bytes. [Offline trials](analysis/v27-plan/README.md)
