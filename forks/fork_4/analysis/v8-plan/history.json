@@ -1,0 +1,1170 @@
+{
+  "base": {
+    "bytes": 825901,
+    "confirmed_before_stop": {
+      "episodes_with_multiple_attempts": 24,
+      "nonterminal_purchase": 26,
+      "purchases_sent": 82
+    },
+    "decisions": {
+      "original": {
+        "changed": [],
+        "correct": 14,
+        "gains": [],
+        "losses": [],
+        "n": 24,
+        "partial_veto": [
+          "category/discard",
+          "category/unrelated_enum",
+          "department/discard",
+          "department/unrelated_enum"
+        ]
+      },
+      "supplement": {
+        "changed": [],
+        "correct": 16,
+        "gains": [],
+        "losses": [],
+        "n": 26,
+        "partial_veto": [
+          "category/identical",
+          "category/stock_zero",
+          "category/unknown_terms",
+          "category/different_kind",
+          "category/packaging",
+          "department/identical",
+          "department/stock_zero",
+          "department/unknown_terms",
+          "department/different_kind",
+          "department/packaging"
+        ]
+      }
+    },
+    "examples": {
+      "first": {
+        "proposals": [
+          {
+            "active_cart": true,
+            "before_step": 30,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": false,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": null,
+            "new_price": 3500.0,
+            "old_confirmed": false,
+            "old_price": 4818.0,
+            "old_states_needs": true,
+            "prices_rise": false,
+            "same_category": true,
+            "same_stated": true
+          },
+          {
+            "active_cart": true,
+            "before_step": 33,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": false,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": false,
+            "new_price": 4818.0,
+            "old_confirmed": false,
+            "old_price": 3500.0,
+            "old_states_needs": true,
+            "prices_rise": true,
+            "same_category": true,
+            "same_stated": true
+          }
+        ],
+        "record": {
+          "actions": 36,
+          "kinds": {},
+          "models": 19,
+          "stop": null,
+          "terminal": "order",
+          "usd": 0.01643481
+        }
+      },
+      "second": {
+        "proposals": [
+          {
+            "active_cart": true,
+            "before_step": 10,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": false,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": null,
+            "new_price": 2290.0,
+            "old_confirmed": null,
+            "old_price": 4290.0,
+            "old_states_needs": true,
+            "prices_rise": false,
+            "same_category": true,
+            "same_stated": false
+          },
+          {
+            "active_cart": true,
+            "before_step": 12,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": false,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": null,
+            "new_price": 4290.0,
+            "old_confirmed": null,
+            "old_price": 2290.0,
+            "old_states_needs": true,
+            "prices_rise": true,
+            "same_category": true,
+            "same_stated": false
+          }
+        ],
+        "record": {
+          "actions": 28,
+          "kinds": {},
+          "models": 16,
+          "stop": null,
+          "terminal": "order",
+          "usd": 0.012409275
+        }
+      }
+    },
+    "sha256": "ddec1999f4526aedb404640170cb3389bb159bc697ea50095d8bae046512002b",
+    "summary": {
+      "changed": 0,
+      "changed_credited": 0,
+      "changed_failing_prefixes": 0,
+      "credited_episodes_with_dearer_proposals": 6,
+      "credited_episodes_with_proposals": 8,
+      "credited_exact": 44,
+      "episodes_with_proposals": 16,
+      "exact": 65,
+      "replayed": 74,
+      "single_line_replacement_proposals": 19
+    },
+    "usable": 74098
+  },
+  "enum": {
+    "bytes": 826068,
+    "confirmed_before_stop": {
+      "episodes_with_multiple_attempts": 24,
+      "nonterminal_purchase": 26,
+      "purchases_sent": 82
+    },
+    "decisions": {
+      "original": {
+        "changed": [
+          "category/discard",
+          "department/discard"
+        ],
+        "correct": 16,
+        "gains": [
+          "category/discard",
+          "department/discard"
+        ],
+        "losses": [],
+        "n": 24,
+        "partial_veto": [
+          "category/unrelated_enum",
+          "department/unrelated_enum"
+        ]
+      },
+      "supplement": {
+        "changed": [
+          "category/identical",
+          "category/qualifier",
+          "category/opposite",
+          "category/stock_zero",
+          "category/review_failed",
+          "category/cheaper_new",
+          "category/unknown_terms",
+          "category/different_kind",
+          "category/different_kind_qualifier",
+          "category/finish_conflict",
+          "category/no_details",
+          "category/packaging",
+          "category/other_goal",
+          "department/identical",
+          "department/qualifier",
+          "department/opposite",
+          "department/stock_zero",
+          "department/review_failed",
+          "department/cheaper_new",
+          "department/unknown_terms",
+          "department/different_kind",
+          "department/different_kind_qualifier",
+          "department/finish_conflict",
+          "department/no_details",
+          "department/packaging",
+          "department/other_goal"
+        ],
+        "correct": 16,
+        "gains": [
+          "category/identical",
+          "department/identical"
+        ],
+        "losses": [
+          "category/packaging",
+          "department/packaging"
+        ],
+        "n": 26,
+        "partial_veto": []
+      }
+    },
+    "examples": {
+      "first": {
+        "proposals": [
+          {
+            "active_cart": true,
+            "before_step": 30,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": true,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": null,
+            "new_price": 3500.0,
+            "old_confirmed": false,
+            "old_price": 4818.0,
+            "old_states_needs": true,
+            "prices_rise": false,
+            "same_category": true,
+            "same_stated": true
+          },
+          {
+            "active_cart": true,
+            "before_step": 33,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": true,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": false,
+            "new_price": 4818.0,
+            "old_confirmed": false,
+            "old_price": 3500.0,
+            "old_states_needs": true,
+            "prices_rise": true,
+            "same_category": true,
+            "same_stated": true
+          }
+        ],
+        "record": {
+          "actions": 36,
+          "kinds": {},
+          "models": 19,
+          "stop": null,
+          "terminal": "order",
+          "usd": 0.01643481
+        }
+      },
+      "second": {
+        "proposals": [
+          {
+            "active_cart": true,
+            "before_step": 10,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": true,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": null,
+            "new_price": 2290.0,
+            "old_confirmed": null,
+            "old_price": 4290.0,
+            "old_states_needs": true,
+            "prices_rise": false,
+            "same_category": true,
+            "same_stated": false
+          },
+          {
+            "active_cart": true,
+            "before_step": 12,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": true,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": null,
+            "new_price": 4290.0,
+            "old_confirmed": null,
+            "old_price": 2290.0,
+            "old_states_needs": true,
+            "prices_rise": true,
+            "same_category": true,
+            "same_stated": false
+          }
+        ],
+        "record": {
+          "actions": 28,
+          "kinds": {},
+          "models": 16,
+          "stop": null,
+          "terminal": "order",
+          "usd": 0.012409275
+        }
+      }
+    },
+    "sha256": "991c4204d55ce22900e23c52646f60c230b15e1c78e74a99bcb690f355879b0f",
+    "summary": {
+      "changed": 0,
+      "changed_credited": 0,
+      "changed_failing_prefixes": 0,
+      "credited_episodes_with_dearer_proposals": 6,
+      "credited_episodes_with_proposals": 8,
+      "credited_exact": 44,
+      "episodes_with_proposals": 16,
+      "exact": 65,
+      "replayed": 74,
+      "single_line_replacement_proposals": 19
+    },
+    "usable": 73931
+  },
+  "evidence": {
+    "bytes": 826930,
+    "confirmed_before_stop": {
+      "episodes_with_multiple_attempts": 24,
+      "nonterminal_purchase": 26,
+      "purchases_sent": 82
+    },
+    "decisions": {
+      "original": {
+        "changed": [],
+        "correct": 14,
+        "gains": [],
+        "losses": [],
+        "n": 24,
+        "partial_veto": [
+          "category/discard",
+          "category/unrelated_enum",
+          "department/discard",
+          "department/unrelated_enum"
+        ]
+      },
+      "supplement": {
+        "changed": [
+          "category/identical",
+          "category/qualifier",
+          "category/opposite",
+          "category/stock_zero",
+          "category/review_failed",
+          "category/cheaper_new",
+          "category/unknown_terms",
+          "category/different_kind",
+          "category/different_kind_qualifier",
+          "category/finish_conflict",
+          "category/no_details",
+          "category/other_goal",
+          "department/identical",
+          "department/qualifier",
+          "department/opposite",
+          "department/stock_zero",
+          "department/review_failed",
+          "department/cheaper_new",
+          "department/unknown_terms",
+          "department/different_kind",
+          "department/different_kind_qualifier",
+          "department/finish_conflict",
+          "department/no_details",
+          "department/other_goal"
+        ],
+        "correct": 18,
+        "gains": [
+          "category/identical",
+          "category/qualifier",
+          "department/identical",
+          "department/qualifier"
+        ],
+        "losses": [
+          "category/different_kind_qualifier",
+          "department/different_kind_qualifier"
+        ],
+        "n": 26,
+        "partial_veto": [
+          "category/packaging",
+          "department/packaging"
+        ]
+      }
+    },
+    "examples": {
+      "first": {
+        "proposals": [
+          {
+            "active_cart": true,
+            "before_step": 30,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": false,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": null,
+            "new_price": 3500.0,
+            "old_confirmed": false,
+            "old_price": 4818.0,
+            "old_states_needs": true,
+            "prices_rise": false,
+            "same_category": true,
+            "same_stated": true
+          },
+          {
+            "active_cart": true,
+            "before_step": 33,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": false,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": false,
+            "new_price": 4818.0,
+            "old_confirmed": false,
+            "old_price": 3500.0,
+            "old_states_needs": true,
+            "prices_rise": true,
+            "same_category": true,
+            "same_stated": true
+          }
+        ],
+        "record": {
+          "actions": 36,
+          "kinds": {},
+          "models": 19,
+          "stop": null,
+          "terminal": "order",
+          "usd": 0.01643481
+        }
+      },
+      "second": {
+        "proposals": [
+          {
+            "active_cart": true,
+            "before_step": 10,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": false,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": null,
+            "new_price": 2290.0,
+            "old_confirmed": null,
+            "old_price": 4290.0,
+            "old_states_needs": true,
+            "prices_rise": false,
+            "same_category": true,
+            "same_stated": false
+          },
+          {
+            "active_cart": true,
+            "before_step": 12,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": false,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": null,
+            "new_price": 4290.0,
+            "old_confirmed": null,
+            "old_price": 2290.0,
+            "old_states_needs": true,
+            "prices_rise": true,
+            "same_category": true,
+            "same_stated": false
+          }
+        ],
+        "record": {
+          "actions": 28,
+          "kinds": {},
+          "models": 16,
+          "stop": null,
+          "terminal": "order",
+          "usd": 0.012409275
+        }
+      }
+    },
+    "sha256": "707a74be7deed318caefe04b37bc1bbff306c16fa95c678d51ac9ac4aedb9dbf",
+    "summary": {
+      "changed": 0,
+      "changed_credited": 0,
+      "changed_failing_prefixes": 0,
+      "credited_episodes_with_dearer_proposals": 6,
+      "credited_episodes_with_proposals": 8,
+      "credited_exact": 44,
+      "episodes_with_proposals": 16,
+      "exact": 65,
+      "replayed": 74,
+      "single_line_replacement_proposals": 19
+    },
+    "usable": 73069
+  },
+  "operation": {
+    "bytes": 826329,
+    "confirmed_before_stop": {
+      "episodes_with_multiple_attempts": 24,
+      "nonterminal_purchase": 26,
+      "purchases_sent": 82
+    },
+    "decisions": {
+      "original": {
+        "changed": [],
+        "correct": 14,
+        "gains": [],
+        "losses": [],
+        "n": 24,
+        "partial_veto": [
+          "category/discard",
+          "category/unrelated_enum",
+          "department/discard",
+          "department/unrelated_enum"
+        ]
+      },
+      "supplement": {
+        "changed": [
+          "category/identical",
+          "category/qualifier",
+          "category/opposite",
+          "category/stock_zero",
+          "category/review_failed",
+          "category/cheaper_new",
+          "category/unknown_terms",
+          "category/different_kind",
+          "category/different_kind_qualifier",
+          "category/finish_conflict",
+          "category/no_details",
+          "category/other_goal",
+          "department/identical",
+          "department/qualifier",
+          "department/opposite",
+          "department/stock_zero",
+          "department/review_failed",
+          "department/cheaper_new",
+          "department/unknown_terms",
+          "department/different_kind",
+          "department/different_kind_qualifier",
+          "department/finish_conflict",
+          "department/no_details",
+          "department/other_goal"
+        ],
+        "correct": 18,
+        "gains": [
+          "category/identical",
+          "department/identical"
+        ],
+        "losses": [],
+        "n": 26,
+        "partial_veto": [
+          "category/packaging",
+          "department/packaging"
+        ]
+      }
+    },
+    "examples": {
+      "first": {
+        "proposals": [
+          {
+            "active_cart": true,
+            "before_step": 30,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": false,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": null,
+            "new_price": 3500.0,
+            "old_confirmed": false,
+            "old_price": 4818.0,
+            "old_states_needs": true,
+            "prices_rise": false,
+            "same_category": true,
+            "same_stated": true
+          },
+          {
+            "active_cart": true,
+            "before_step": 33,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": false,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": false,
+            "new_price": 4818.0,
+            "old_confirmed": false,
+            "old_price": 3500.0,
+            "old_states_needs": true,
+            "prices_rise": true,
+            "same_category": true,
+            "same_stated": true
+          }
+        ],
+        "record": {
+          "actions": 36,
+          "kinds": {},
+          "models": 19,
+          "stop": null,
+          "terminal": "order",
+          "usd": 0.01643481
+        }
+      },
+      "second": {
+        "proposals": [
+          {
+            "active_cart": true,
+            "before_step": 10,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": false,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": null,
+            "new_price": 2290.0,
+            "old_confirmed": null,
+            "old_price": 4290.0,
+            "old_states_needs": true,
+            "prices_rise": false,
+            "same_category": true,
+            "same_stated": false
+          },
+          {
+            "active_cart": true,
+            "before_step": 12,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": false,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": null,
+            "new_price": 4290.0,
+            "old_confirmed": null,
+            "old_price": 2290.0,
+            "old_states_needs": true,
+            "prices_rise": true,
+            "same_category": true,
+            "same_stated": false
+          }
+        ],
+        "record": {
+          "actions": 28,
+          "kinds": {},
+          "models": 16,
+          "stop": null,
+          "terminal": "order",
+          "usd": 0.012409275
+        }
+      }
+    },
+    "sha256": "8677cb34b71c77b0afc96b703538d49c4b05318c03348fb41b2bce7fd512e8e0",
+    "summary": {
+      "changed": 0,
+      "changed_credited": 0,
+      "changed_failing_prefixes": 0,
+      "credited_episodes_with_dearer_proposals": 6,
+      "credited_episodes_with_proposals": 8,
+      "credited_exact": 44,
+      "episodes_with_proposals": 16,
+      "exact": 65,
+      "replayed": 74,
+      "single_line_replacement_proposals": 19
+    },
+    "usable": 73670
+  },
+  "price": {
+    "bytes": 826833,
+    "confirmed_before_stop": {
+      "episodes_with_multiple_attempts": 24,
+      "nonterminal_purchase": 26,
+      "purchases_sent": 82
+    },
+    "decisions": {
+      "original": {
+        "changed": [
+          "category/wrong_colour",
+          "category/review_failed",
+          "category/missing_fact",
+          "department/wrong_colour",
+          "department/review_failed",
+          "department/missing_fact"
+        ],
+        "correct": 8,
+        "gains": [],
+        "losses": [
+          "category/wrong_colour",
+          "category/review_failed",
+          "category/missing_fact",
+          "department/wrong_colour",
+          "department/review_failed",
+          "department/missing_fact"
+        ],
+        "n": 24,
+        "partial_veto": [
+          "category/discard",
+          "category/unrelated_enum",
+          "department/discard",
+          "department/unrelated_enum"
+        ]
+      },
+      "supplement": {
+        "changed": [
+          "category/identical",
+          "category/qualifier",
+          "category/opposite",
+          "category/stock_zero",
+          "category/review_failed",
+          "category/cheaper_new",
+          "category/unknown_terms",
+          "category/different_kind",
+          "category/different_kind_qualifier",
+          "category/finish_conflict",
+          "category/no_details",
+          "category/other_goal",
+          "department/identical",
+          "department/qualifier",
+          "department/opposite",
+          "department/stock_zero",
+          "department/review_failed",
+          "department/cheaper_new",
+          "department/unknown_terms",
+          "department/different_kind",
+          "department/different_kind_qualifier",
+          "department/finish_conflict",
+          "department/no_details",
+          "department/other_goal"
+        ],
+        "correct": 10,
+        "gains": [
+          "category/identical",
+          "category/qualifier",
+          "department/identical",
+          "department/qualifier"
+        ],
+        "losses": [
+          "category/opposite",
+          "category/review_failed",
+          "category/different_kind_qualifier",
+          "category/finish_conflict",
+          "category/no_details",
+          "department/opposite",
+          "department/review_failed",
+          "department/different_kind_qualifier",
+          "department/finish_conflict",
+          "department/no_details"
+        ],
+        "n": 26,
+        "partial_veto": [
+          "category/packaging",
+          "department/packaging"
+        ]
+      }
+    },
+    "examples": {
+      "first": {
+        "proposals": [
+          {
+            "active_cart": true,
+            "before_step": 30,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": false,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": null,
+            "new_price": 3500.0,
+            "old_confirmed": false,
+            "old_price": 4818.0,
+            "old_states_needs": true,
+            "prices_rise": false,
+            "same_category": true,
+            "same_stated": true
+          },
+          {
+            "active_cart": true,
+            "before_step": 33,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": false,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": false,
+            "new_price": 4818.0,
+            "old_confirmed": false,
+            "old_price": 3500.0,
+            "old_states_needs": true,
+            "prices_rise": true,
+            "same_category": true,
+            "same_stated": true
+          }
+        ],
+        "record": {
+          "actions": 36,
+          "kinds": {},
+          "models": 19,
+          "stop": null,
+          "terminal": "order",
+          "usd": 0.01643481
+        }
+      },
+      "second": {
+        "proposals": [
+          {
+            "active_cart": true,
+            "before_step": 10,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": false,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": null,
+            "new_price": 2290.0,
+            "old_confirmed": null,
+            "old_price": 4290.0,
+            "old_states_needs": true,
+            "prices_rise": false,
+            "same_category": true,
+            "same_stated": false
+          },
+          {
+            "active_cart": true,
+            "before_step": 12,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": false,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": null,
+            "new_price": 4290.0,
+            "old_confirmed": null,
+            "old_price": 2290.0,
+            "old_states_needs": true,
+            "prices_rise": true,
+            "same_category": true,
+            "same_stated": false
+          }
+        ],
+        "record": {
+          "actions": 28,
+          "kinds": {},
+          "models": 16,
+          "stop": null,
+          "terminal": "order",
+          "usd": 0.012409275
+        }
+      }
+    },
+    "sha256": "8183bd26566161311e9d441513a9cc81cc5b7827a90851cb1efc467b31690cd1",
+    "summary": {
+      "changed": 0,
+      "changed_credited": 0,
+      "changed_failing_prefixes": 0,
+      "credited_episodes_with_dearer_proposals": 6,
+      "credited_episodes_with_proposals": 8,
+      "credited_exact": 44,
+      "episodes_with_proposals": 16,
+      "exact": 65,
+      "replayed": 74,
+      "single_line_replacement_proposals": 19
+    },
+    "usable": 73166
+  },
+  "trial": {
+    "bytes": 828657,
+    "confirmed_before_stop": {
+      "episodes_with_multiple_attempts": 24,
+      "nonterminal_purchase": 26,
+      "purchases_sent": 82
+    },
+    "decisions": {
+      "original": {
+        "changed": [],
+        "correct": 14,
+        "gains": [],
+        "losses": [],
+        "n": 24,
+        "partial_veto": [
+          "category/discard",
+          "category/unrelated_enum",
+          "department/discard",
+          "department/unrelated_enum"
+        ]
+      },
+      "supplement": {
+        "changed": [],
+        "correct": 16,
+        "gains": [],
+        "losses": [],
+        "n": 26,
+        "partial_veto": [
+          "category/identical",
+          "category/stock_zero",
+          "category/unknown_terms",
+          "category/different_kind",
+          "category/packaging",
+          "department/identical",
+          "department/stock_zero",
+          "department/unknown_terms",
+          "department/different_kind",
+          "department/packaging"
+        ]
+      }
+    },
+    "examples": {
+      "first": {
+        "proposals": [
+          {
+            "active_cart": true,
+            "before_step": 30,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": false,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": null,
+            "new_price": 3500.0,
+            "old_confirmed": false,
+            "old_price": 4818.0,
+            "old_states_needs": true,
+            "prices_rise": false,
+            "same_category": true,
+            "same_stated": true
+          },
+          {
+            "active_cart": true,
+            "before_step": 33,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": false,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": false,
+            "new_price": 4818.0,
+            "old_confirmed": false,
+            "old_price": 3500.0,
+            "old_states_needs": true,
+            "prices_rise": true,
+            "same_category": true,
+            "same_stated": true
+          }
+        ],
+        "record": {
+          "actions": 36,
+          "kinds": {},
+          "models": 19,
+          "stop": null,
+          "terminal": "order",
+          "usd": 0.01643481
+        }
+      },
+      "second": {
+        "proposals": [
+          {
+            "active_cart": true,
+            "before_step": 10,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": false,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": null,
+            "new_price": 2290.0,
+            "old_confirmed": null,
+            "old_price": 4290.0,
+            "old_states_needs": true,
+            "prices_rise": false,
+            "same_category": true,
+            "same_stated": false
+          },
+          {
+            "active_cart": true,
+            "before_step": 12,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": false,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": null,
+            "new_price": 4290.0,
+            "old_confirmed": null,
+            "old_price": 2290.0,
+            "old_states_needs": true,
+            "prices_rise": true,
+            "same_category": true,
+            "same_stated": false
+          }
+        ],
+        "record": {
+          "actions": 28,
+          "kinds": {},
+          "models": 16,
+          "stop": null,
+          "terminal": "order",
+          "usd": 0.012409275
+        }
+      }
+    },
+    "sha256": "8ae0961b2a748142b5e4e01f35da8ea02c08a3129d6a930beecd5d27b574826f",
+    "summary": {
+      "changed": 0,
+      "changed_credited": 0,
+      "changed_failing_prefixes": 0,
+      "credited_episodes_with_dearer_proposals": 6,
+      "credited_episodes_with_proposals": 8,
+      "credited_exact": 44,
+      "episodes_with_proposals": 16,
+      "exact": 65,
+      "replayed": 74,
+      "single_line_replacement_proposals": 19
+    },
+    "usable": 71342
+  },
+  "v7": {
+    "bytes": 899791,
+    "confirmed_before_stop": {
+      "episodes_with_multiple_attempts": 24,
+      "nonterminal_purchase": 26,
+      "purchases_sent": 82
+    },
+    "decisions": {
+      "original": {
+        "changed": [],
+        "correct": 14,
+        "gains": [],
+        "losses": [],
+        "n": 24,
+        "partial_veto": [
+          "category/discard",
+          "category/unrelated_enum",
+          "department/discard",
+          "department/unrelated_enum"
+        ]
+      },
+      "supplement": {
+        "changed": [],
+        "correct": 16,
+        "gains": [],
+        "losses": [],
+        "n": 26,
+        "partial_veto": [
+          "category/identical",
+          "category/stock_zero",
+          "category/unknown_terms",
+          "category/different_kind",
+          "category/packaging",
+          "department/identical",
+          "department/stock_zero",
+          "department/unknown_terms",
+          "department/different_kind",
+          "department/packaging"
+        ]
+      }
+    },
+    "examples": {
+      "first": {
+        "proposals": [
+          {
+            "active_cart": true,
+            "before_step": 30,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": false,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": null,
+            "new_price": 3500.0,
+            "old_confirmed": false,
+            "old_price": 4818.0,
+            "old_states_needs": true,
+            "prices_rise": false,
+            "same_category": true,
+            "same_stated": true
+          },
+          {
+            "active_cart": true,
+            "before_step": 33,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": false,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": false,
+            "new_price": 4818.0,
+            "old_confirmed": false,
+            "old_price": 3500.0,
+            "old_states_needs": true,
+            "prices_rise": true,
+            "same_category": true,
+            "same_stated": true
+          }
+        ],
+        "record": {
+          "actions": 36,
+          "kinds": {},
+          "models": 19,
+          "stop": null,
+          "terminal": "order",
+          "usd": 0.01643481
+        }
+      },
+      "second": {
+        "proposals": [
+          {
+            "active_cart": true,
+            "before_step": 10,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": false,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": null,
+            "new_price": 2290.0,
+            "old_confirmed": null,
+            "old_price": 4290.0,
+            "old_states_needs": true,
+            "prices_rise": false,
+            "same_category": true,
+            "same_stated": false
+          },
+          {
+            "active_cart": true,
+            "before_step": 12,
+            "both_inspected": true,
+            "cheapest": true,
+            "classified_remove": false,
+            "declared_discard": true,
+            "held": 0,
+            "new_confirmed": null,
+            "new_price": 4290.0,
+            "old_confirmed": null,
+            "old_price": 2290.0,
+            "old_states_needs": true,
+            "prices_rise": true,
+            "same_category": true,
+            "same_stated": false
+          }
+        ],
+        "record": {
+          "actions": 28,
+          "kinds": {},
+          "models": 16,
+          "stop": null,
+          "terminal": "order",
+          "usd": 0.012409275
+        }
+      }
+    },
+    "sha256": "b1c9cf1ea92d57ca68a53e187577cc4cc66e8dc0e27e3aa3bdf685d1660017f9",
+    "summary": {
+      "changed": 0,
+      "changed_credited": 0,
+      "changed_failing_prefixes": 0,
+      "credited_episodes_with_dearer_proposals": 6,
+      "credited_episodes_with_proposals": 8,
+      "credited_exact": 44,
+      "episodes_with_proposals": 16,
+      "exact": 65,
+      "replayed": 74,
+      "single_line_replacement_proposals": 19
+    },
+    "usable": 208
+  }
+}
