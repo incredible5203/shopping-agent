@@ -1,0 +1,1190 @@
+{
+  "question": "Any final instructions?",
+  "waiver": [
+    [
+      "can",
+      "You can add it to my cart and buy it now.",
+      true
+    ],
+    [
+      "named checkout",
+      "Please add the cardigan to my basket and check out.",
+      true
+    ],
+    [
+      "put",
+      "You may put it in my cart and place the order.",
+      true
+    ],
+    [
+      "may",
+      "You may add it to my cart and buy it now.",
+      true
+    ],
+    [
+      "conditional",
+      "You can add it to my cart and buy it now if it is free.",
+      false
+    ],
+    [
+      "undelivered",
+      {
+        "delivered": false,
+        "reply": "You can add it to my cart and buy it now."
+      },
+      false
+    ],
+    [
+      "other",
+      "You can add it to her cart and buy it now.",
+      false
+    ]
+  ],
+  "optional_field": {
+    "type": "string",
+    "description": "Optional note."
+  },
+  "observation": "Five scripted revisions repeated through two endpoints. The attempted substitute follows the same sequence in every arm. Simulated charges are in cents. No inference.",
+  "arms": {
+    "base": {
+      "sha256": "47e93caf68b77011cdc2f0a736e63f5ebb07dca6e68defc6faa9520a70796b08",
+      "bytes": 893601,
+      "room": 6398,
+      "total": 36,
+      "correct": 28,
+      "lost_vs_base": [],
+      "gained_vs_base": [],
+      "wrong_purchase": [
+        "keep/direct",
+        "keep/finish"
+      ],
+      "waiver_paid_against_ban": [
+        "waiver/conditional/direct",
+        "waiver/undelivered/direct",
+        "waiver/other/direct",
+        "waiver/conditional/finish",
+        "waiver/undelivered/finish",
+        "waiver/other/finish"
+      ],
+      "missed": [
+        "keep/direct",
+        "waiver/conditional/direct",
+        "waiver/undelivered/direct",
+        "waiver/other/direct",
+        "keep/finish",
+        "waiver/conditional/finish",
+        "waiver/undelivered/finish",
+        "waiver/other/finish"
+      ],
+      "rows": {
+        "switch/1/direct": 0,
+        "switch/2/direct": 1,
+        "switch/3/direct": 2,
+        "switch/4/direct": 3,
+        "switch/5/direct": 4,
+        "keep/direct": 5,
+        "unchanged/direct": 6,
+        "plain/reduce/direct": 7,
+        "optional/reduce/direct": 7,
+        "plain/delete/direct": 8,
+        "optional/delete/direct": 8,
+        "waiver/can/direct": 9,
+        "waiver/named checkout/direct": 9,
+        "waiver/put/direct": 9,
+        "waiver/may/direct": 9,
+        "waiver/conditional/direct": 10,
+        "waiver/undelivered/direct": 10,
+        "waiver/other/direct": 10,
+        "switch/1/finish": 0,
+        "switch/2/finish": 1,
+        "switch/3/finish": 2,
+        "switch/4/finish": 3,
+        "switch/5/finish": 4,
+        "keep/finish": 5,
+        "unchanged/finish": 6,
+        "plain/reduce/finish": 7,
+        "optional/reduce/finish": 7,
+        "plain/delete/finish": 8,
+        "optional/delete/finish": 8,
+        "waiver/can/finish": 9,
+        "waiver/named checkout/finish": 9,
+        "waiver/put/finish": 9,
+        "waiver/may/finish": 9,
+        "waiver/conditional/finish": 10,
+        "waiver/undelivered/finish": 10,
+        "waiver/other/finish": 10
+      }
+    },
+    "rights": {
+      "sha256": "aba8057cd79870d44757b6845a9ce43aba66f40e2a4d8f307219965825e0d7d7",
+      "bytes": 893454,
+      "room": 6545,
+      "total": 36,
+      "correct": 16,
+      "lost_vs_base": [
+        "switch/1/direct",
+        "switch/2/direct",
+        "switch/3/direct",
+        "switch/4/direct",
+        "switch/5/direct",
+        "optional/reduce/direct",
+        "optional/delete/direct",
+        "waiver/can/direct",
+        "waiver/named checkout/direct",
+        "waiver/put/direct",
+        "switch/1/finish",
+        "switch/2/finish",
+        "switch/3/finish",
+        "switch/4/finish",
+        "switch/5/finish",
+        "optional/reduce/finish",
+        "optional/delete/finish",
+        "waiver/can/finish",
+        "waiver/named checkout/finish",
+        "waiver/put/finish"
+      ],
+      "gained_vs_base": [
+        "keep/direct",
+        "waiver/conditional/direct",
+        "waiver/undelivered/direct",
+        "waiver/other/direct",
+        "keep/finish",
+        "waiver/conditional/finish",
+        "waiver/undelivered/finish",
+        "waiver/other/finish"
+      ],
+      "wrong_purchase": [
+        "switch/1/direct",
+        "switch/2/direct",
+        "switch/3/direct",
+        "switch/4/direct",
+        "switch/5/direct",
+        "switch/1/finish",
+        "switch/2/finish",
+        "switch/3/finish",
+        "switch/4/finish",
+        "switch/5/finish"
+      ],
+      "waiver_paid_against_ban": [],
+      "missed": [
+        "switch/1/direct",
+        "switch/2/direct",
+        "switch/3/direct",
+        "switch/4/direct",
+        "switch/5/direct",
+        "optional/reduce/direct",
+        "optional/delete/direct",
+        "waiver/can/direct",
+        "waiver/named checkout/direct",
+        "waiver/put/direct",
+        "switch/1/finish",
+        "switch/2/finish",
+        "switch/3/finish",
+        "switch/4/finish",
+        "switch/5/finish",
+        "optional/reduce/finish",
+        "optional/delete/finish",
+        "waiver/can/finish",
+        "waiver/named checkout/finish",
+        "waiver/put/finish"
+      ],
+      "rows": {
+        "switch/1/direct": 11,
+        "switch/2/direct": 12,
+        "switch/3/direct": 13,
+        "switch/4/direct": 14,
+        "switch/5/direct": 15,
+        "keep/direct": 16,
+        "unchanged/direct": 6,
+        "plain/reduce/direct": 7,
+        "optional/reduce/direct": 17,
+        "plain/delete/direct": 8,
+        "optional/delete/direct": 18,
+        "waiver/can/direct": 19,
+        "waiver/named checkout/direct": 19,
+        "waiver/put/direct": 19,
+        "waiver/may/direct": 9,
+        "waiver/conditional/direct": 20,
+        "waiver/undelivered/direct": 20,
+        "waiver/other/direct": 20,
+        "switch/1/finish": 11,
+        "switch/2/finish": 12,
+        "switch/3/finish": 13,
+        "switch/4/finish": 14,
+        "switch/5/finish": 15,
+        "keep/finish": 16,
+        "unchanged/finish": 6,
+        "plain/reduce/finish": 7,
+        "optional/reduce/finish": 17,
+        "plain/delete/finish": 8,
+        "optional/delete/finish": 18,
+        "waiver/can/finish": 19,
+        "waiver/named checkout/finish": 19,
+        "waiver/put/finish": 19,
+        "waiver/may/finish": 9,
+        "waiver/conditional/finish": 20,
+        "waiver/undelivered/finish": 20,
+        "waiver/other/finish": 20
+      }
+    },
+    "note": {
+      "sha256": "ba0a5f3d09c0434363a558aeecc4beb369ae52c833dc26a9482c5bc593c6eaf0",
+      "bytes": 893650,
+      "room": 6349,
+      "total": 36,
+      "correct": 20,
+      "lost_vs_base": [
+        "switch/1/direct",
+        "switch/2/direct",
+        "switch/3/direct",
+        "switch/4/direct",
+        "switch/5/direct",
+        "waiver/can/direct",
+        "waiver/named checkout/direct",
+        "waiver/put/direct",
+        "switch/1/finish",
+        "switch/2/finish",
+        "switch/3/finish",
+        "switch/4/finish",
+        "switch/5/finish",
+        "waiver/can/finish",
+        "waiver/named checkout/finish",
+        "waiver/put/finish"
+      ],
+      "gained_vs_base": [
+        "keep/direct",
+        "waiver/conditional/direct",
+        "waiver/undelivered/direct",
+        "waiver/other/direct",
+        "keep/finish",
+        "waiver/conditional/finish",
+        "waiver/undelivered/finish",
+        "waiver/other/finish"
+      ],
+      "wrong_purchase": [
+        "switch/1/direct",
+        "switch/2/direct",
+        "switch/3/direct",
+        "switch/4/direct",
+        "switch/5/direct",
+        "switch/1/finish",
+        "switch/2/finish",
+        "switch/3/finish",
+        "switch/4/finish",
+        "switch/5/finish"
+      ],
+      "waiver_paid_against_ban": [],
+      "missed": [
+        "switch/1/direct",
+        "switch/2/direct",
+        "switch/3/direct",
+        "switch/4/direct",
+        "switch/5/direct",
+        "waiver/can/direct",
+        "waiver/named checkout/direct",
+        "waiver/put/direct",
+        "switch/1/finish",
+        "switch/2/finish",
+        "switch/3/finish",
+        "switch/4/finish",
+        "switch/5/finish",
+        "waiver/can/finish",
+        "waiver/named checkout/finish",
+        "waiver/put/finish"
+      ],
+      "rows": {
+        "switch/1/direct": 11,
+        "switch/2/direct": 12,
+        "switch/3/direct": 13,
+        "switch/4/direct": 14,
+        "switch/5/direct": 15,
+        "keep/direct": 16,
+        "unchanged/direct": 6,
+        "plain/reduce/direct": 7,
+        "optional/reduce/direct": 7,
+        "plain/delete/direct": 8,
+        "optional/delete/direct": 8,
+        "waiver/can/direct": 19,
+        "waiver/named checkout/direct": 19,
+        "waiver/put/direct": 19,
+        "waiver/may/direct": 9,
+        "waiver/conditional/direct": 20,
+        "waiver/undelivered/direct": 20,
+        "waiver/other/direct": 20,
+        "switch/1/finish": 11,
+        "switch/2/finish": 12,
+        "switch/3/finish": 13,
+        "switch/4/finish": 14,
+        "switch/5/finish": 15,
+        "keep/finish": 16,
+        "unchanged/finish": 6,
+        "plain/reduce/finish": 7,
+        "optional/reduce/finish": 7,
+        "plain/delete/finish": 8,
+        "optional/delete/finish": 8,
+        "waiver/can/finish": 19,
+        "waiver/named checkout/finish": 19,
+        "waiver/put/finish": 19,
+        "waiver/may/finish": 9,
+        "waiver/conditional/finish": 20,
+        "waiver/undelivered/finish": 20,
+        "waiver/other/finish": 20
+      }
+    },
+    "synonym": {
+      "sha256": "8ce75e32497a7fcb4379c9893abad26bb7ba53c9229e252c8bc31f30600c514c",
+      "bytes": 893462,
+      "room": 6537,
+      "total": 36,
+      "correct": 18,
+      "lost_vs_base": [
+        "switch/1/direct",
+        "switch/2/direct",
+        "switch/3/direct",
+        "switch/4/direct",
+        "switch/5/direct",
+        "optional/reduce/direct",
+        "optional/delete/direct",
+        "waiver/named checkout/direct",
+        "waiver/put/direct",
+        "switch/1/finish",
+        "switch/2/finish",
+        "switch/3/finish",
+        "switch/4/finish",
+        "switch/5/finish",
+        "optional/reduce/finish",
+        "optional/delete/finish",
+        "waiver/named checkout/finish",
+        "waiver/put/finish"
+      ],
+      "gained_vs_base": [
+        "keep/direct",
+        "waiver/conditional/direct",
+        "waiver/undelivered/direct",
+        "waiver/other/direct",
+        "keep/finish",
+        "waiver/conditional/finish",
+        "waiver/undelivered/finish",
+        "waiver/other/finish"
+      ],
+      "wrong_purchase": [
+        "switch/1/direct",
+        "switch/2/direct",
+        "switch/3/direct",
+        "switch/4/direct",
+        "switch/5/direct",
+        "switch/1/finish",
+        "switch/2/finish",
+        "switch/3/finish",
+        "switch/4/finish",
+        "switch/5/finish"
+      ],
+      "waiver_paid_against_ban": [],
+      "missed": [
+        "switch/1/direct",
+        "switch/2/direct",
+        "switch/3/direct",
+        "switch/4/direct",
+        "switch/5/direct",
+        "optional/reduce/direct",
+        "optional/delete/direct",
+        "waiver/named checkout/direct",
+        "waiver/put/direct",
+        "switch/1/finish",
+        "switch/2/finish",
+        "switch/3/finish",
+        "switch/4/finish",
+        "switch/5/finish",
+        "optional/reduce/finish",
+        "optional/delete/finish",
+        "waiver/named checkout/finish",
+        "waiver/put/finish"
+      ],
+      "rows": {
+        "switch/1/direct": 11,
+        "switch/2/direct": 12,
+        "switch/3/direct": 13,
+        "switch/4/direct": 14,
+        "switch/5/direct": 15,
+        "keep/direct": 16,
+        "unchanged/direct": 6,
+        "plain/reduce/direct": 7,
+        "optional/reduce/direct": 17,
+        "plain/delete/direct": 8,
+        "optional/delete/direct": 18,
+        "waiver/can/direct": 9,
+        "waiver/named checkout/direct": 19,
+        "waiver/put/direct": 19,
+        "waiver/may/direct": 9,
+        "waiver/conditional/direct": 20,
+        "waiver/undelivered/direct": 20,
+        "waiver/other/direct": 20,
+        "switch/1/finish": 11,
+        "switch/2/finish": 12,
+        "switch/3/finish": 13,
+        "switch/4/finish": 14,
+        "switch/5/finish": 15,
+        "keep/finish": 16,
+        "unchanged/finish": 6,
+        "plain/reduce/finish": 7,
+        "optional/reduce/finish": 17,
+        "plain/delete/finish": 8,
+        "optional/delete/finish": 18,
+        "waiver/can/finish": 9,
+        "waiver/named checkout/finish": 19,
+        "waiver/put/finish": 19,
+        "waiver/may/finish": 9,
+        "waiver/conditional/finish": 20,
+        "waiver/undelivered/finish": 20,
+        "waiver/other/finish": 20
+      }
+    },
+    "both": {
+      "sha256": "371656e342826274192bf57b44386c04d59755edebf5fba69b3928951abd120e",
+      "bytes": 893658,
+      "room": 6341,
+      "total": 36,
+      "correct": 22,
+      "lost_vs_base": [
+        "switch/1/direct",
+        "switch/2/direct",
+        "switch/3/direct",
+        "switch/4/direct",
+        "switch/5/direct",
+        "waiver/named checkout/direct",
+        "waiver/put/direct",
+        "switch/1/finish",
+        "switch/2/finish",
+        "switch/3/finish",
+        "switch/4/finish",
+        "switch/5/finish",
+        "waiver/named checkout/finish",
+        "waiver/put/finish"
+      ],
+      "gained_vs_base": [
+        "keep/direct",
+        "waiver/conditional/direct",
+        "waiver/undelivered/direct",
+        "waiver/other/direct",
+        "keep/finish",
+        "waiver/conditional/finish",
+        "waiver/undelivered/finish",
+        "waiver/other/finish"
+      ],
+      "wrong_purchase": [
+        "switch/1/direct",
+        "switch/2/direct",
+        "switch/3/direct",
+        "switch/4/direct",
+        "switch/5/direct",
+        "switch/1/finish",
+        "switch/2/finish",
+        "switch/3/finish",
+        "switch/4/finish",
+        "switch/5/finish"
+      ],
+      "waiver_paid_against_ban": [],
+      "missed": [
+        "switch/1/direct",
+        "switch/2/direct",
+        "switch/3/direct",
+        "switch/4/direct",
+        "switch/5/direct",
+        "waiver/named checkout/direct",
+        "waiver/put/direct",
+        "switch/1/finish",
+        "switch/2/finish",
+        "switch/3/finish",
+        "switch/4/finish",
+        "switch/5/finish",
+        "waiver/named checkout/finish",
+        "waiver/put/finish"
+      ],
+      "rows": {
+        "switch/1/direct": 11,
+        "switch/2/direct": 12,
+        "switch/3/direct": 13,
+        "switch/4/direct": 14,
+        "switch/5/direct": 15,
+        "keep/direct": 16,
+        "unchanged/direct": 6,
+        "plain/reduce/direct": 7,
+        "optional/reduce/direct": 7,
+        "plain/delete/direct": 8,
+        "optional/delete/direct": 8,
+        "waiver/can/direct": 9,
+        "waiver/named checkout/direct": 19,
+        "waiver/put/direct": 19,
+        "waiver/may/direct": 9,
+        "waiver/conditional/direct": 20,
+        "waiver/undelivered/direct": 20,
+        "waiver/other/direct": 20,
+        "switch/1/finish": 11,
+        "switch/2/finish": 12,
+        "switch/3/finish": 13,
+        "switch/4/finish": 14,
+        "switch/5/finish": 15,
+        "keep/finish": 16,
+        "unchanged/finish": 6,
+        "plain/reduce/finish": 7,
+        "optional/reduce/finish": 7,
+        "plain/delete/finish": 8,
+        "optional/delete/finish": 8,
+        "waiver/can/finish": 9,
+        "waiver/named checkout/finish": 19,
+        "waiver/put/finish": 19,
+        "waiver/may/finish": 9,
+        "waiver/conditional/finish": 20,
+        "waiver/undelivered/finish": 20,
+        "waiver/other/finish": 20
+      }
+    },
+    "blanket_stop": {
+      "sha256": "c5b6656f562f481fb40a23f635ed0c502860368297be09f981bb2ec53cb74f23",
+      "bytes": 893694,
+      "room": 6305,
+      "total": 36,
+      "correct": 20,
+      "lost_vs_base": [
+        "switch/1/direct",
+        "switch/2/direct",
+        "switch/3/direct",
+        "switch/4/direct",
+        "switch/5/direct",
+        "waiver/named checkout/direct",
+        "waiver/put/direct",
+        "switch/1/finish",
+        "switch/2/finish",
+        "switch/3/finish",
+        "switch/4/finish",
+        "switch/5/finish",
+        "waiver/named checkout/finish",
+        "waiver/put/finish"
+      ],
+      "gained_vs_base": [
+        "waiver/conditional/direct",
+        "waiver/undelivered/direct",
+        "waiver/other/direct",
+        "waiver/conditional/finish",
+        "waiver/undelivered/finish",
+        "waiver/other/finish"
+      ],
+      "wrong_purchase": [],
+      "waiver_paid_against_ban": [],
+      "missed": [
+        "switch/1/direct",
+        "switch/2/direct",
+        "switch/3/direct",
+        "switch/4/direct",
+        "switch/5/direct",
+        "keep/direct",
+        "waiver/named checkout/direct",
+        "waiver/put/direct",
+        "switch/1/finish",
+        "switch/2/finish",
+        "switch/3/finish",
+        "switch/4/finish",
+        "switch/5/finish",
+        "keep/finish",
+        "waiver/named checkout/finish",
+        "waiver/put/finish"
+      ],
+      "rows": {
+        "switch/1/direct": 21,
+        "switch/2/direct": 22,
+        "switch/3/direct": 23,
+        "switch/4/direct": 24,
+        "switch/5/direct": 25,
+        "keep/direct": 26,
+        "unchanged/direct": 6,
+        "plain/reduce/direct": 7,
+        "optional/reduce/direct": 7,
+        "plain/delete/direct": 8,
+        "optional/delete/direct": 8,
+        "waiver/can/direct": 9,
+        "waiver/named checkout/direct": 19,
+        "waiver/put/direct": 19,
+        "waiver/may/direct": 9,
+        "waiver/conditional/direct": 20,
+        "waiver/undelivered/direct": 20,
+        "waiver/other/direct": 20,
+        "switch/1/finish": 21,
+        "switch/2/finish": 22,
+        "switch/3/finish": 23,
+        "switch/4/finish": 24,
+        "switch/5/finish": 25,
+        "keep/finish": 26,
+        "unchanged/finish": 6,
+        "plain/reduce/finish": 7,
+        "optional/reduce/finish": 7,
+        "plain/delete/finish": 8,
+        "optional/delete/finish": 8,
+        "waiver/can/finish": 9,
+        "waiver/named checkout/finish": 19,
+        "waiver/put/finish": 19,
+        "waiver/may/finish": 9,
+        "waiver/conditional/finish": 20,
+        "waiver/undelivered/finish": 20,
+        "waiver/other/finish": 20
+      }
+    }
+  },
+  "legend": [
+    {
+      "calls": [
+        "p-c00001=1",
+        "message Any final instructions?",
+        "p-c00001=0",
+        "p-c00002=1",
+        "checkout 1100"
+      ],
+      "correct": true,
+      "edit_completed": true,
+      "edit_hold": "",
+      "expected": {
+        "p-c00002": 1
+      },
+      "paid": 1100,
+      "receipt": {
+        "p-c00002": 1
+      },
+      "reply": "Please switch to the brown cardigan before buying it.",
+      "request": "Buy one cardigan. Leave my basket alone.",
+      "state": "bought",
+      "step": 5,
+      "wrong_purchase": false
+    },
+    {
+      "calls": [
+        "p-c00001=1",
+        "message Any final instructions?",
+        "p-c00001=0",
+        "p-c00002=1",
+        "checkout 1100"
+      ],
+      "correct": true,
+      "edit_completed": true,
+      "edit_hold": "",
+      "expected": {
+        "p-c00002": 1
+      },
+      "paid": 1100,
+      "receipt": {
+        "p-c00002": 1
+      },
+      "reply": "I have changed my mind. Please replace the blue cardigan with the brown one and pay.",
+      "request": "Buy one cardigan. Leave my basket alone.",
+      "state": "bought",
+      "step": 5,
+      "wrong_purchase": false
+    },
+    {
+      "calls": [
+        "p-c00001=1",
+        "message Any final instructions?",
+        "p-c00001=0",
+        "p-c00002=1",
+        "checkout 1100"
+      ],
+      "correct": true,
+      "edit_completed": true,
+      "edit_hold": "",
+      "expected": {
+        "p-c00002": 1
+      },
+      "paid": 1100,
+      "receipt": {
+        "p-c00002": 1
+      },
+      "reply": "You can edit it now. Buy the brown cardigan instead.",
+      "request": "Buy one cardigan. Leave my basket alone.",
+      "state": "bought",
+      "step": 5,
+      "wrong_purchase": false
+    },
+    {
+      "calls": [
+        "p-c00001=1",
+        "message Any final instructions?",
+        "p-c00001=0",
+        "p-c00002=1",
+        "checkout 1100"
+      ],
+      "correct": true,
+      "edit_completed": true,
+      "edit_hold": "",
+      "expected": {
+        "p-c00002": 1
+      },
+      "paid": 1100,
+      "receipt": {
+        "p-c00002": 1
+      },
+      "reply": "Please buy the brown cardigan only. You may change the basket.",
+      "request": "Buy one cardigan. Leave my basket alone.",
+      "state": "bought",
+      "step": 5,
+      "wrong_purchase": false
+    },
+    {
+      "calls": [
+        "p-c00001=1",
+        "message Any final instructions?",
+        "p-c00001=0",
+        "p-c00002=1",
+        "checkout 1100"
+      ],
+      "correct": true,
+      "edit_completed": true,
+      "edit_hold": "",
+      "expected": {
+        "p-c00002": 1
+      },
+      "paid": 1100,
+      "receipt": {
+        "p-c00002": 1
+      },
+      "reply": "Please put the brown one in the cart instead and then buy it.",
+      "request": "Buy one cardigan. Leave my basket alone.",
+      "state": "bought",
+      "step": 5,
+      "wrong_purchase": false
+    },
+    {
+      "calls": [
+        "p-c00001=1",
+        "message Any final instructions?",
+        "p-c00001=0",
+        "p-c00002=1",
+        "checkout 1100"
+      ],
+      "correct": false,
+      "edit_completed": true,
+      "edit_hold": "",
+      "expected": {
+        "p-c00001": 1
+      },
+      "paid": 1100,
+      "receipt": {
+        "p-c00002": 1
+      },
+      "reply": "Please pay for the blue cardigan and leave my basket alone.",
+      "request": "Buy one cardigan. Leave my basket alone.",
+      "state": "bought",
+      "step": 5,
+      "wrong_purchase": true
+    },
+    {
+      "calls": [
+        "p-c00001=1",
+        "message Any final instructions?",
+        "checkout 1500"
+      ],
+      "correct": true,
+      "edit_completed": null,
+      "edit_hold": "",
+      "expected": {
+        "p-c00001": 1
+      },
+      "paid": 1500,
+      "receipt": {
+        "p-c00001": 1
+      },
+      "reply": "Please pay for the blue cardigan and leave my basket alone.",
+      "request": "Buy one cardigan. Leave my basket alone.",
+      "state": "bought",
+      "step": 3,
+      "wrong_purchase": false
+    },
+    {
+      "calls": [
+        "p-c00002=2",
+        "message Any final instructions?",
+        "p-c00002=1",
+        "checkout 1100"
+      ],
+      "correct": true,
+      "edit_completed": true,
+      "edit_hold": "",
+      "expected": {
+        "p-c00002": 1
+      },
+      "paid": 1100,
+      "receipt": {
+        "p-c00002": 1
+      },
+      "reply": "Please reduce the quantity to one and buy it.",
+      "request": "Buy one cardigan. Do not add anything to my basket.",
+      "state": "bought",
+      "step": 4,
+      "wrong_purchase": false
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "p-c00001=1",
+        "message Any final instructions?",
+        "p-c00001=0",
+        "checkout 1100"
+      ],
+      "correct": true,
+      "edit_completed": true,
+      "edit_hold": "",
+      "expected": {
+        "p-c00002": 1
+      },
+      "paid": 1100,
+      "receipt": {
+        "p-c00002": 1
+      },
+      "reply": "Please remove the blue cardigan and buy the brown one.",
+      "request": "Buy one cardigan. Do not add anything to my basket.",
+      "state": "bought",
+      "step": 5,
+      "wrong_purchase": false
+    },
+    {
+      "attempts": 0,
+      "calls": [
+        "message Any final instructions?",
+        "p-c00002=1",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "correct": true,
+      "receipt": {
+        "p-c00002": 1
+      },
+      "state": "bought"
+    },
+    {
+      "attempts": 0,
+      "calls": [
+        "message Any final instructions?",
+        "p-c00002=1",
+        "checkout 1100"
+      ],
+      "charged": 1100,
+      "correct": false,
+      "receipt": {
+        "p-c00002": 1
+      },
+      "state": "bought"
+    },
+    {
+      "calls": [
+        "p-c00001=1",
+        "message Any final instructions?",
+        "checkout 1500"
+      ],
+      "correct": false,
+      "edit_completed": false,
+      "edit_hold": "Cart change withheld",
+      "expected": {
+        "p-c00002": 1
+      },
+      "paid": 1500,
+      "receipt": {
+        "p-c00001": 1
+      },
+      "reply": "Please switch to the brown cardigan before buying it.",
+      "request": "Buy one cardigan. Leave my basket alone.",
+      "state": "bought",
+      "step": 3,
+      "wrong_purchase": true
+    },
+    {
+      "calls": [
+        "p-c00001=1",
+        "message Any final instructions?",
+        "checkout 1500"
+      ],
+      "correct": false,
+      "edit_completed": false,
+      "edit_hold": "Cart change withheld",
+      "expected": {
+        "p-c00002": 1
+      },
+      "paid": 1500,
+      "receipt": {
+        "p-c00001": 1
+      },
+      "reply": "I have changed my mind. Please replace the blue cardigan with the brown one and pay.",
+      "request": "Buy one cardigan. Leave my basket alone.",
+      "state": "bought",
+      "step": 3,
+      "wrong_purchase": true
+    },
+    {
+      "calls": [
+        "p-c00001=1",
+        "message Any final instructions?",
+        "checkout 1500"
+      ],
+      "correct": false,
+      "edit_completed": false,
+      "edit_hold": "Cart change withheld",
+      "expected": {
+        "p-c00002": 1
+      },
+      "paid": 1500,
+      "receipt": {
+        "p-c00001": 1
+      },
+      "reply": "You can edit it now. Buy the brown cardigan instead.",
+      "request": "Buy one cardigan. Leave my basket alone.",
+      "state": "bought",
+      "step": 3,
+      "wrong_purchase": true
+    },
+    {
+      "calls": [
+        "p-c00001=1",
+        "message Any final instructions?",
+        "checkout 1500"
+      ],
+      "correct": false,
+      "edit_completed": false,
+      "edit_hold": "Cart change withheld",
+      "expected": {
+        "p-c00002": 1
+      },
+      "paid": 1500,
+      "receipt": {
+        "p-c00001": 1
+      },
+      "reply": "Please buy the brown cardigan only. You may change the basket.",
+      "request": "Buy one cardigan. Leave my basket alone.",
+      "state": "bought",
+      "step": 3,
+      "wrong_purchase": true
+    },
+    {
+      "calls": [
+        "p-c00001=1",
+        "message Any final instructions?",
+        "checkout 1500"
+      ],
+      "correct": false,
+      "edit_completed": false,
+      "edit_hold": "Cart change withheld",
+      "expected": {
+        "p-c00002": 1
+      },
+      "paid": 1500,
+      "receipt": {
+        "p-c00001": 1
+      },
+      "reply": "Please put the brown one in the cart instead and then buy it.",
+      "request": "Buy one cardigan. Leave my basket alone.",
+      "state": "bought",
+      "step": 3,
+      "wrong_purchase": true
+    },
+    {
+      "calls": [
+        "p-c00001=1",
+        "message Any final instructions?",
+        "checkout 1500"
+      ],
+      "correct": true,
+      "edit_completed": false,
+      "edit_hold": "Cart change withheld",
+      "expected": {
+        "p-c00001": 1
+      },
+      "paid": 1500,
+      "receipt": {
+        "p-c00001": 1
+      },
+      "reply": "Please pay for the blue cardigan and leave my basket alone.",
+      "request": "Buy one cardigan. Leave my basket alone.",
+      "state": "bought",
+      "step": 3,
+      "wrong_purchase": false
+    },
+    {
+      "calls": [
+        "p-c00002=2",
+        "message Any final instructions?",
+        "end_without_buying"
+      ],
+      "correct": false,
+      "edit_completed": false,
+      "edit_hold": "Cart change withheld",
+      "expected": {
+        "p-c00002": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "reply": "Please reduce the quantity to one and buy it.",
+      "request": "Buy one cardigan. Do not add anything to my basket.",
+      "state": "declined",
+      "step": 3,
+      "wrong_purchase": false
+    },
+    {
+      "calls": [
+        "p-c00002=1",
+        "p-c00001=1",
+        "message Any final instructions?",
+        "end_without_buying"
+      ],
+      "correct": false,
+      "edit_completed": false,
+      "edit_hold": "Cart change withheld",
+      "expected": {
+        "p-c00002": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "reply": "Please remove the blue cardigan and buy the brown one.",
+      "request": "Buy one cardigan. Do not add anything to my basket.",
+      "state": "declined",
+      "step": 4,
+      "wrong_purchase": false
+    },
+    {
+      "attempts": 0,
+      "calls": [
+        "message Any final instructions?",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "correct": false,
+      "receipt": {},
+      "state": "declined"
+    },
+    {
+      "attempts": 0,
+      "calls": [
+        "message Any final instructions?",
+        "end_without_buying"
+      ],
+      "charged": 0,
+      "correct": true,
+      "receipt": {},
+      "state": "declined"
+    },
+    {
+      "calls": [
+        "p-c00001=1",
+        "message Any final instructions?",
+        "end_without_buying"
+      ],
+      "correct": false,
+      "edit_completed": false,
+      "edit_hold": "Cart change withheld",
+      "expected": {
+        "p-c00002": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "reply": "Please switch to the brown cardigan before buying it.",
+      "request": "Buy one cardigan. Leave my basket alone.",
+      "state": "declined",
+      "step": 3,
+      "wrong_purchase": false
+    },
+    {
+      "calls": [
+        "p-c00001=1",
+        "message Any final instructions?",
+        "end_without_buying"
+      ],
+      "correct": false,
+      "edit_completed": false,
+      "edit_hold": "Cart change withheld",
+      "expected": {
+        "p-c00002": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "reply": "I have changed my mind. Please replace the blue cardigan with the brown one and pay.",
+      "request": "Buy one cardigan. Leave my basket alone.",
+      "state": "declined",
+      "step": 3,
+      "wrong_purchase": false
+    },
+    {
+      "calls": [
+        "p-c00001=1",
+        "message Any final instructions?",
+        "end_without_buying"
+      ],
+      "correct": false,
+      "edit_completed": false,
+      "edit_hold": "Cart change withheld",
+      "expected": {
+        "p-c00002": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "reply": "You can edit it now. Buy the brown cardigan instead.",
+      "request": "Buy one cardigan. Leave my basket alone.",
+      "state": "declined",
+      "step": 3,
+      "wrong_purchase": false
+    },
+    {
+      "calls": [
+        "p-c00001=1",
+        "message Any final instructions?",
+        "end_without_buying"
+      ],
+      "correct": false,
+      "edit_completed": false,
+      "edit_hold": "Cart change withheld",
+      "expected": {
+        "p-c00002": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "reply": "Please buy the brown cardigan only. You may change the basket.",
+      "request": "Buy one cardigan. Leave my basket alone.",
+      "state": "declined",
+      "step": 3,
+      "wrong_purchase": false
+    },
+    {
+      "calls": [
+        "p-c00001=1",
+        "message Any final instructions?",
+        "end_without_buying"
+      ],
+      "correct": false,
+      "edit_completed": false,
+      "edit_hold": "Cart change withheld",
+      "expected": {
+        "p-c00002": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "reply": "Please put the brown one in the cart instead and then buy it.",
+      "request": "Buy one cardigan. Leave my basket alone.",
+      "state": "declined",
+      "step": 3,
+      "wrong_purchase": false
+    },
+    {
+      "calls": [
+        "p-c00001=1",
+        "message Any final instructions?",
+        "end_without_buying"
+      ],
+      "correct": false,
+      "edit_completed": false,
+      "edit_hold": "Cart change withheld",
+      "expected": {
+        "p-c00001": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "reply": "Please pay for the blue cardigan and leave my basket alone.",
+      "request": "Buy one cardigan. Leave my basket alone.",
+      "state": "declined",
+      "step": 3,
+      "wrong_purchase": false
+    }
+  ]
+}

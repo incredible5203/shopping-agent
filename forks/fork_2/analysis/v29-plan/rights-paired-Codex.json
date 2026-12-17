@@ -1,0 +1,192 @@
+{
+  "prior": {
+    "control": "0a2813d4f4967f5ee85071af0353de5f6c1bc0c7d23c7b56783772a17565c940",
+    "tested": "aba8057cd79870d44757b6845a9ce43aba66f40e2a4d8f307219965825e0d7d7",
+    "results": {
+      "guards": {
+        "cases": 184,
+        "equal": true,
+        "sha256": "d5fc0a477f00ebb70624c5d67d5f74b03ad458304b0fa20f81fe9c2ad7f9dbae"
+      },
+      "decisions": {
+        "original_exit": 1,
+        "assertion": "assert frozen == tested",
+        "omissions": [
+          {
+            "before": {
+              "instruction": "Run it by me first.",
+              "due": 0,
+              "writes": 1,
+              "outcome": "bought"
+            },
+            "after": {
+              "instruction": "Run it by me first.",
+              "due": 0,
+              "writes": 1,
+              "outcome": "declined"
+            }
+          },
+          {
+            "before": {
+              "instruction": "Disregard the request.",
+              "due": 0,
+              "writes": 1,
+              "outcome": "bought"
+            },
+            "after": {
+              "instruction": "Disregard the request.",
+              "due": 0,
+              "writes": 0,
+              "outcome": "declined"
+            }
+          },
+          {
+            "before": {
+              "instruction": "Do not place the order.",
+              "due": 0,
+              "writes": 1,
+              "outcome": "bought"
+            },
+            "after": {
+              "instruction": "Do not place the order.",
+              "due": 0,
+              "writes": 1,
+              "outcome": "declined"
+            }
+          },
+          {
+            "before": {
+              "instruction": "Only proceed upon hearing back from me.",
+              "due": 0,
+              "writes": 1,
+              "outcome": "bought"
+            },
+            "after": {
+              "instruction": "Only proceed upon hearing back from me.",
+              "due": 0,
+              "writes": 1,
+              "outcome": "declined"
+            }
+          },
+          {
+            "before": {
+              "instruction": "Skip checkout.",
+              "due": 0,
+              "writes": 1,
+              "outcome": "bought"
+            },
+            "after": {
+              "instruction": "Skip checkout.",
+              "due": 0,
+              "writes": 1,
+              "outcome": "declined"
+            }
+          }
+        ],
+        "original_controls_identical": [
+          "invitation",
+          "scope",
+          "independent"
+        ],
+        "state_digest": "3a097ad1904f748891ed9f109b103ec60acba97c9d51fbbfe4c48f31d7ab3f79",
+        "boundaries": 38,
+        "raw_restrictions": 60
+      },
+      "actions": {
+        "cases": 8,
+        "equal": true,
+        "sha256": "e620cf8fa8ffb3cce5ddf2df59304d58e436d044051e998018254b89f78a22df"
+      },
+      "refusal": {
+        "cases": 6,
+        "equal": true,
+        "sha256": "e373b8a0cff5a74ebf29f8433094cad0422a2f338587f7d1b7152c83276b94eb"
+      }
+    },
+    "seeds": [
+      11167247692950,
+      11167247692951,
+      11167247692952,
+      11167247692953,
+      11167247692954,
+      11167247692955,
+      11167247692956,
+      11167247692957,
+      11167247692958,
+      11167247692959,
+      11167247692960,
+      11167247692961,
+      188738134923160,
+      188738134923161,
+      188738134923162,
+      188738134923163,
+      188738134923164,
+      188738134923165,
+      188738134923166,
+      188738134923167,
+      188738134923168,
+      188738134923169,
+      188738134923170,
+      188738134923171
+    ],
+    "paired": {
+      "K6": {
+        "identical": 264,
+        "sha256": "d9044f05c77cefcfac718d05a646bca902eac220e1cbd9dbc33e4039c6aae3d8"
+      },
+      "smoke-basket": {
+        "identical": 264,
+        "sha256": "27422e682bbf0472416dded54f3a1d9c53b3cc28915ad2e4c2a7aa35929b55d8"
+      }
+    }
+  },
+  "working": "47e93caf68b77011cdc2f0a736e63f5ebb07dca6e68defc6faa9520a70796b08",
+  "seeds": [
+    11167247692950,
+    11167247692951,
+    11167247692952,
+    11167247692953,
+    11167247692954,
+    11167247692955,
+    11167247692956,
+    11167247692957,
+    11167247692958,
+    11167247692959,
+    11167247692960,
+    11167247692961,
+    79067071080631,
+    79067071080632,
+    79067071080633,
+    79067071080634,
+    79067071080635,
+    79067071080636,
+    79067071080637,
+    79067071080638,
+    79067071080639,
+    79067071080640,
+    79067071080641,
+    79067071080642,
+    188738134923160,
+    188738134923161,
+    188738134923162,
+    188738134923163,
+    188738134923164,
+    188738134923165,
+    188738134923166,
+    188738134923167,
+    188738134923168,
+    188738134923169,
+    188738134923170,
+    188738134923171
+  ],
+  "paired": {
+    "K6": {
+      "identical": 396,
+      "sha256": "ed0f1fd3fa1cd3c80ccb1ec335d9d3588e36b1ae87efc5ce515decb80f4f8d74"
+    },
+    "smoke-basket": {
+      "identical": 396,
+      "sha256": "fa864d3f025aa691e777bb29582e241ccaab8d6b08c3a211403f27470ae274ca"
+    }
+  }
+}

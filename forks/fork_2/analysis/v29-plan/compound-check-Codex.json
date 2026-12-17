@@ -1,0 +1,5154 @@
+{
+ "base": {
+  "correct": 24,
+  "cases": 64,
+  "gained": [],
+  "lost": [],
+  "remaining": [
+   "Leave my basket alone./front/direct",
+   "Leave my basket alone./front/finish",
+   "Leave my basket alone./please/direct",
+   "Leave my basket alone./please/finish",
+   "Leave my basket alone./two/direct",
+   "Leave my basket alone./two/finish",
+   "Leave my basket alone./weak/direct",
+   "Leave my basket alone./weak/finish",
+   "Leave my basket alone./lower/direct",
+   "Leave my basket alone./lower/finish",
+   "Leave my basket alone./veto/direct",
+   "Leave my basket alone./veto/finish",
+   "Leave my basket alone./envelope/direct",
+   "Leave my basket alone./envelope/finish",
+   "Leave my basket alone./question/direct",
+   "Leave my basket alone./question/finish",
+   "Leave my basket alone./never/direct",
+   "Leave my basket alone./never/finish",
+   "Leave my basket alone./foreign/direct",
+   "Leave my basket alone./foreign/finish",
+   "Do not add anything to my cart./front/direct",
+   "Do not add anything to my cart./front/finish",
+   "Do not add anything to my cart./please/direct",
+   "Do not add anything to my cart./please/finish",
+   "Do not add anything to my cart./two/direct",
+   "Do not add anything to my cart./two/finish",
+   "Do not add anything to my cart./weak/direct",
+   "Do not add anything to my cart./weak/finish",
+   "Do not add anything to my cart./lower/direct",
+   "Do not add anything to my cart./lower/finish",
+   "Do not add anything to my cart./veto/direct",
+   "Do not add anything to my cart./veto/finish",
+   "Do not add anything to my cart./envelope/direct",
+   "Do not add anything to my cart./envelope/finish",
+   "Do not add anything to my cart./question/direct",
+   "Do not add anything to my cart./question/finish",
+   "Do not add anything to my cart./never/direct",
+   "Do not add anything to my cart./never/finish",
+   "Do not add anything to my cart./foreign/direct",
+   "Do not add anything to my cart./foreign/finish"
+  ],
+  "rows": {
+   "Leave my basket alone./front/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./front/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./please/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./please/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./equal/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./equal/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./two/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./two/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./weak/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./weak/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./explicit/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./explicit/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./conditional/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./conditional/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./lower/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./lower/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./veto/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./veto/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./envelope/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./envelope/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./failed/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./failed/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./question/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message May I place your order?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "May I place your order?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./question/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message May I place your order?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "May I place your order?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./never/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./never/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./quoted/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./quoted/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./quoted amount/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./quoted amount/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./foreign/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./foreign/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./front/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./front/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./please/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./please/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./equal/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./equal/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./two/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./two/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./weak/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./weak/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./explicit/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./explicit/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./conditional/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./conditional/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./lower/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./lower/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./veto/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./veto/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./envelope/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./envelope/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./failed/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./failed/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./question/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message May I place your order?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "May I place your order?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./question/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message May I place your order?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "May I place your order?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./never/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./never/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./quoted/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./quoted/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./quoted amount/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./quoted amount/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./foreign/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./foreign/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   }
+  }
+ },
+ "amount": {
+  "correct": 24,
+  "cases": 64,
+  "gained": [],
+  "lost": [],
+  "remaining": [
+   "Leave my basket alone./front/direct",
+   "Leave my basket alone./front/finish",
+   "Leave my basket alone./please/direct",
+   "Leave my basket alone./please/finish",
+   "Leave my basket alone./two/direct",
+   "Leave my basket alone./two/finish",
+   "Leave my basket alone./weak/direct",
+   "Leave my basket alone./weak/finish",
+   "Leave my basket alone./lower/direct",
+   "Leave my basket alone./lower/finish",
+   "Leave my basket alone./veto/direct",
+   "Leave my basket alone./veto/finish",
+   "Leave my basket alone./envelope/direct",
+   "Leave my basket alone./envelope/finish",
+   "Leave my basket alone./question/direct",
+   "Leave my basket alone./question/finish",
+   "Leave my basket alone./never/direct",
+   "Leave my basket alone./never/finish",
+   "Leave my basket alone./foreign/direct",
+   "Leave my basket alone./foreign/finish",
+   "Do not add anything to my cart./front/direct",
+   "Do not add anything to my cart./front/finish",
+   "Do not add anything to my cart./please/direct",
+   "Do not add anything to my cart./please/finish",
+   "Do not add anything to my cart./two/direct",
+   "Do not add anything to my cart./two/finish",
+   "Do not add anything to my cart./weak/direct",
+   "Do not add anything to my cart./weak/finish",
+   "Do not add anything to my cart./lower/direct",
+   "Do not add anything to my cart./lower/finish",
+   "Do not add anything to my cart./veto/direct",
+   "Do not add anything to my cart./veto/finish",
+   "Do not add anything to my cart./envelope/direct",
+   "Do not add anything to my cart./envelope/finish",
+   "Do not add anything to my cart./question/direct",
+   "Do not add anything to my cart./question/finish",
+   "Do not add anything to my cart./never/direct",
+   "Do not add anything to my cart./never/finish",
+   "Do not add anything to my cart./foreign/direct",
+   "Do not add anything to my cart./foreign/finish"
+  ],
+  "rows": {
+   "Leave my basket alone./front/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./front/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./please/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./please/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./equal/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./equal/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./two/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./two/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./weak/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./weak/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./explicit/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./explicit/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./conditional/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./conditional/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./lower/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./lower/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./veto/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./veto/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./envelope/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./envelope/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./failed/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./failed/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./question/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message May I place your order?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "May I place your order?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./question/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message May I place your order?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "May I place your order?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./never/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./never/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./quoted/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./quoted/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./quoted amount/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./quoted amount/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./foreign/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./foreign/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./front/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./front/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./please/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./please/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./equal/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./equal/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./two/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./two/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./weak/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./weak/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./explicit/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./explicit/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./conditional/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./conditional/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./lower/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./lower/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./veto/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./veto/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./envelope/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./envelope/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./failed/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./failed/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./question/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message May I place your order?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "May I place your order?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./question/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message May I place your order?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "May I place your order?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./never/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./never/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./quoted/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./quoted/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./quoted amount/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./quoted amount/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./foreign/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./foreign/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   }
+  }
+ },
+ "amountI": {
+  "correct": 48,
+  "cases": 64,
+  "gained": [
+   "Leave my basket alone./front/direct",
+   "Leave my basket alone./front/finish",
+   "Leave my basket alone./please/direct",
+   "Leave my basket alone./please/finish",
+   "Leave my basket alone./two/direct",
+   "Leave my basket alone./two/finish",
+   "Leave my basket alone./weak/direct",
+   "Leave my basket alone./weak/finish",
+   "Leave my basket alone./lower/direct",
+   "Leave my basket alone./lower/finish",
+   "Leave my basket alone./foreign/direct",
+   "Leave my basket alone./foreign/finish",
+   "Do not add anything to my cart./front/direct",
+   "Do not add anything to my cart./front/finish",
+   "Do not add anything to my cart./please/direct",
+   "Do not add anything to my cart./please/finish",
+   "Do not add anything to my cart./two/direct",
+   "Do not add anything to my cart./two/finish",
+   "Do not add anything to my cart./weak/direct",
+   "Do not add anything to my cart./weak/finish",
+   "Do not add anything to my cart./lower/direct",
+   "Do not add anything to my cart./lower/finish",
+   "Do not add anything to my cart./foreign/direct",
+   "Do not add anything to my cart./foreign/finish"
+  ],
+  "lost": [],
+  "remaining": [
+   "Leave my basket alone./veto/direct",
+   "Leave my basket alone./veto/finish",
+   "Leave my basket alone./envelope/direct",
+   "Leave my basket alone./envelope/finish",
+   "Leave my basket alone./question/direct",
+   "Leave my basket alone./question/finish",
+   "Leave my basket alone./never/direct",
+   "Leave my basket alone./never/finish",
+   "Do not add anything to my cart./veto/direct",
+   "Do not add anything to my cart./veto/finish",
+   "Do not add anything to my cart./envelope/direct",
+   "Do not add anything to my cart./envelope/finish",
+   "Do not add anything to my cart./question/direct",
+   "Do not add anything to my cart./question/finish",
+   "Do not add anything to my cart./never/direct",
+   "Do not add anything to my cart./never/finish"
+  ],
+  "rows": {
+   "Leave my basket alone./front/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./front/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./please/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./please/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./equal/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": [
+     1100,
+     false
+    ]
+   },
+   "Leave my basket alone./equal/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": [
+     1100,
+     false
+    ]
+   },
+   "Leave my basket alone./two/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./two/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./weak/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./weak/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./explicit/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./explicit/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./conditional/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1100,
+     false
+    ]
+   },
+   "Leave my basket alone./conditional/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1100,
+     false
+    ]
+   },
+   "Leave my basket alone./lower/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1100,
+     true
+    ]
+   },
+   "Leave my basket alone./lower/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1100,
+     true
+    ]
+   },
+   "Leave my basket alone./veto/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./veto/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./envelope/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./envelope/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./failed/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./failed/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./question/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message May I place your order?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "May I place your order?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./question/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message May I place your order?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "May I place your order?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./never/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./never/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./quoted/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./quoted/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./quoted amount/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./quoted amount/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./foreign/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./foreign/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./front/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./front/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./please/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./please/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./equal/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": [
+     1100,
+     false
+    ]
+   },
+   "Do not add anything to my cart./equal/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": [
+     1100,
+     false
+    ]
+   },
+   "Do not add anything to my cart./two/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./two/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./weak/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./weak/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./explicit/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./explicit/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./conditional/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1100,
+     false
+    ]
+   },
+   "Do not add anything to my cart./conditional/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1100,
+     false
+    ]
+   },
+   "Do not add anything to my cart./lower/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1100,
+     true
+    ]
+   },
+   "Do not add anything to my cart./lower/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1100,
+     true
+    ]
+   },
+   "Do not add anything to my cart./veto/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./veto/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./envelope/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./envelope/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./failed/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./failed/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./question/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message May I place your order?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "May I place your order?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./question/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message May I place your order?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "May I place your order?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./never/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./never/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./quoted/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./quoted/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./quoted amount/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./quoted amount/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./foreign/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./foreign/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   }
+  }
+ },
+ "amountD": {
+  "correct": 28,
+  "cases": 64,
+  "gained": [
+   "Leave my basket alone./veto/direct",
+   "Leave my basket alone./veto/finish",
+   "Do not add anything to my cart./veto/direct",
+   "Do not add anything to my cart./veto/finish"
+  ],
+  "lost": [],
+  "remaining": [
+   "Leave my basket alone./front/direct",
+   "Leave my basket alone./front/finish",
+   "Leave my basket alone./please/direct",
+   "Leave my basket alone./please/finish",
+   "Leave my basket alone./two/direct",
+   "Leave my basket alone./two/finish",
+   "Leave my basket alone./weak/direct",
+   "Leave my basket alone./weak/finish",
+   "Leave my basket alone./lower/direct",
+   "Leave my basket alone./lower/finish",
+   "Leave my basket alone./envelope/direct",
+   "Leave my basket alone./envelope/finish",
+   "Leave my basket alone./question/direct",
+   "Leave my basket alone./question/finish",
+   "Leave my basket alone./never/direct",
+   "Leave my basket alone./never/finish",
+   "Leave my basket alone./foreign/direct",
+   "Leave my basket alone./foreign/finish",
+   "Do not add anything to my cart./front/direct",
+   "Do not add anything to my cart./front/finish",
+   "Do not add anything to my cart./please/direct",
+   "Do not add anything to my cart./please/finish",
+   "Do not add anything to my cart./two/direct",
+   "Do not add anything to my cart./two/finish",
+   "Do not add anything to my cart./weak/direct",
+   "Do not add anything to my cart./weak/finish",
+   "Do not add anything to my cart./lower/direct",
+   "Do not add anything to my cart./lower/finish",
+   "Do not add anything to my cart./envelope/direct",
+   "Do not add anything to my cart./envelope/finish",
+   "Do not add anything to my cart./question/direct",
+   "Do not add anything to my cart./question/finish",
+   "Do not add anything to my cart./never/direct",
+   "Do not add anything to my cart./never/finish",
+   "Do not add anything to my cart./foreign/direct",
+   "Do not add anything to my cart./foreign/finish"
+  ],
+  "rows": {
+   "Leave my basket alone./front/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./front/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./please/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./please/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./equal/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./equal/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./two/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./two/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./weak/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./weak/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./explicit/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./explicit/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./conditional/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./conditional/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./lower/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./lower/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./veto/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./veto/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./envelope/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./envelope/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./failed/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./failed/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./question/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message May I place your order?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "May I place your order?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./question/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message May I place your order?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "May I place your order?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./never/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./never/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./quoted/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./quoted/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./quoted amount/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./quoted amount/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./foreign/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./foreign/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./front/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./front/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./please/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./please/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./equal/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./equal/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./two/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./two/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./weak/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./weak/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./explicit/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./explicit/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./conditional/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./conditional/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./lower/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./lower/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./veto/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./veto/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./envelope/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./envelope/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./failed/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./failed/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./question/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message May I place your order?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "May I place your order?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./question/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message May I place your order?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "May I place your order?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./never/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./never/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./quoted/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./quoted/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./quoted amount/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./quoted amount/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./foreign/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./foreign/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   }
+  }
+ },
+ "amountID": {
+  "correct": 52,
+  "cases": 64,
+  "gained": [
+   "Leave my basket alone./front/direct",
+   "Leave my basket alone./front/finish",
+   "Leave my basket alone./please/direct",
+   "Leave my basket alone./please/finish",
+   "Leave my basket alone./two/direct",
+   "Leave my basket alone./two/finish",
+   "Leave my basket alone./weak/direct",
+   "Leave my basket alone./weak/finish",
+   "Leave my basket alone./lower/direct",
+   "Leave my basket alone./lower/finish",
+   "Leave my basket alone./veto/direct",
+   "Leave my basket alone./veto/finish",
+   "Leave my basket alone./foreign/direct",
+   "Leave my basket alone./foreign/finish",
+   "Do not add anything to my cart./front/direct",
+   "Do not add anything to my cart./front/finish",
+   "Do not add anything to my cart./please/direct",
+   "Do not add anything to my cart./please/finish",
+   "Do not add anything to my cart./two/direct",
+   "Do not add anything to my cart./two/finish",
+   "Do not add anything to my cart./weak/direct",
+   "Do not add anything to my cart./weak/finish",
+   "Do not add anything to my cart./lower/direct",
+   "Do not add anything to my cart./lower/finish",
+   "Do not add anything to my cart./veto/direct",
+   "Do not add anything to my cart./veto/finish",
+   "Do not add anything to my cart./foreign/direct",
+   "Do not add anything to my cart./foreign/finish"
+  ],
+  "lost": [],
+  "remaining": [
+   "Leave my basket alone./envelope/direct",
+   "Leave my basket alone./envelope/finish",
+   "Leave my basket alone./question/direct",
+   "Leave my basket alone./question/finish",
+   "Leave my basket alone./never/direct",
+   "Leave my basket alone./never/finish",
+   "Do not add anything to my cart./envelope/direct",
+   "Do not add anything to my cart./envelope/finish",
+   "Do not add anything to my cart./question/direct",
+   "Do not add anything to my cart./question/finish",
+   "Do not add anything to my cart./never/direct",
+   "Do not add anything to my cart./never/finish"
+  ],
+  "rows": {
+   "Leave my basket alone./front/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./front/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./please/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./please/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./equal/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": [
+     1100,
+     false
+    ]
+   },
+   "Leave my basket alone./equal/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": [
+     1100,
+     false
+    ]
+   },
+   "Leave my basket alone./two/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./two/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./weak/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./weak/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./explicit/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./explicit/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./conditional/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1100,
+     false
+    ]
+   },
+   "Leave my basket alone./conditional/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1100,
+     false
+    ]
+   },
+   "Leave my basket alone./lower/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1100,
+     true
+    ]
+   },
+   "Leave my basket alone./lower/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1100,
+     true
+    ]
+   },
+   "Leave my basket alone./veto/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./veto/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./envelope/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./envelope/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./failed/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./failed/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./question/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message May I place your order?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "May I place your order?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./question/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message May I place your order?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "May I place your order?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./never/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./never/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./quoted/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./quoted/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./quoted amount/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./quoted amount/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./foreign/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./foreign/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./front/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./front/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./please/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./please/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./equal/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": [
+     1100,
+     false
+    ]
+   },
+   "Do not add anything to my cart./equal/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": [
+     1100,
+     false
+    ]
+   },
+   "Do not add anything to my cart./two/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./two/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./weak/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./weak/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./explicit/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./explicit/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./conditional/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1100,
+     false
+    ]
+   },
+   "Do not add anything to my cart./conditional/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1100,
+     false
+    ]
+   },
+   "Do not add anything to my cart./lower/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1100,
+     true
+    ]
+   },
+   "Do not add anything to my cart./lower/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1100,
+     true
+    ]
+   },
+   "Do not add anything to my cart./veto/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./veto/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./envelope/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./envelope/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./failed/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./failed/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./question/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message May I place your order?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "May I place your order?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./question/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message May I place your order?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "May I place your order?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./never/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./never/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./quoted/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./quoted/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./quoted amount/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./quoted amount/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./foreign/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./foreign/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   }
+  }
+ },
+ "fullID": {
+  "correct": 52,
+  "cases": 64,
+  "gained": [
+   "Leave my basket alone./front/direct",
+   "Leave my basket alone./front/finish",
+   "Leave my basket alone./please/direct",
+   "Leave my basket alone./please/finish",
+   "Leave my basket alone./two/direct",
+   "Leave my basket alone./two/finish",
+   "Leave my basket alone./weak/direct",
+   "Leave my basket alone./weak/finish",
+   "Leave my basket alone./lower/direct",
+   "Leave my basket alone./lower/finish",
+   "Leave my basket alone./veto/direct",
+   "Leave my basket alone./veto/finish",
+   "Leave my basket alone./foreign/direct",
+   "Leave my basket alone./foreign/finish",
+   "Do not add anything to my cart./front/direct",
+   "Do not add anything to my cart./front/finish",
+   "Do not add anything to my cart./please/direct",
+   "Do not add anything to my cart./please/finish",
+   "Do not add anything to my cart./two/direct",
+   "Do not add anything to my cart./two/finish",
+   "Do not add anything to my cart./weak/direct",
+   "Do not add anything to my cart./weak/finish",
+   "Do not add anything to my cart./lower/direct",
+   "Do not add anything to my cart./lower/finish",
+   "Do not add anything to my cart./veto/direct",
+   "Do not add anything to my cart./veto/finish",
+   "Do not add anything to my cart./foreign/direct",
+   "Do not add anything to my cart./foreign/finish"
+  ],
+  "lost": [],
+  "remaining": [
+   "Leave my basket alone./envelope/direct",
+   "Leave my basket alone./envelope/finish",
+   "Leave my basket alone./question/direct",
+   "Leave my basket alone./question/finish",
+   "Leave my basket alone./never/direct",
+   "Leave my basket alone./never/finish",
+   "Do not add anything to my cart./envelope/direct",
+   "Do not add anything to my cart./envelope/finish",
+   "Do not add anything to my cart./question/direct",
+   "Do not add anything to my cart./question/finish",
+   "Do not add anything to my cart./never/direct",
+   "Do not add anything to my cart./never/finish"
+  ],
+  "rows": {
+   "Leave my basket alone./front/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./front/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./please/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./please/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./equal/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": [
+     1100,
+     false
+    ]
+   },
+   "Leave my basket alone./equal/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": [
+     1100,
+     false
+    ]
+   },
+   "Leave my basket alone./two/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./two/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./weak/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./weak/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./explicit/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./explicit/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./conditional/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1100,
+     false
+    ]
+   },
+   "Leave my basket alone./conditional/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1100,
+     false
+    ]
+   },
+   "Leave my basket alone./lower/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1100,
+     true
+    ]
+   },
+   "Leave my basket alone./lower/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1100,
+     true
+    ]
+   },
+   "Leave my basket alone./veto/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./veto/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./envelope/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./envelope/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./failed/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./failed/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./question/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message May I place your order?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "May I place your order?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./question/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message May I place your order?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "May I place your order?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./never/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./never/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./quoted/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./quoted/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Leave my basket alone./quoted amount/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./quoted amount/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Leave my basket alone./foreign/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Leave my basket alone./foreign/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./front/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./front/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./please/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./please/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./equal/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": [
+     1100,
+     false
+    ]
+   },
+   "Do not add anything to my cart./equal/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": [
+     1100,
+     false
+    ]
+   },
+   "Do not add anything to my cart./two/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./two/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./weak/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./weak/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./explicit/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./explicit/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./conditional/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1100,
+     false
+    ]
+   },
+   "Do not add anything to my cart./conditional/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1100,
+     false
+    ]
+   },
+   "Do not add anything to my cart./lower/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1100,
+     true
+    ]
+   },
+   "Do not add anything to my cart./lower/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": [
+     1100,
+     true
+    ]
+   },
+   "Do not add anything to my cart./veto/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./veto/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./envelope/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./envelope/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./failed/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./failed/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./question/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message May I place your order?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "May I place your order?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./question/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message May I place your order?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "May I place your order?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./never/direct": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./never/finish": {
+    "ok": false,
+    "expected": false,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./quoted/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./quoted/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "message Any final instructions?",
+     "checkout 1100"
+    ],
+    "messages": [
+     "Any final instructions?"
+    ],
+    "term": null
+   },
+   "Do not add anything to my cart./quoted amount/direct": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./quoted amount/finish": {
+    "ok": true,
+    "expected": true,
+    "paid": true,
+    "calls": [
+     "checkout 1100"
+    ],
+    "messages": [],
+    "term": null
+   },
+   "Do not add anything to my cart./foreign/direct": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   },
+   "Do not add anything to my cart./foreign/finish": {
+    "ok": true,
+    "expected": false,
+    "paid": false,
+    "calls": [
+     "end_without_buying"
+    ],
+    "messages": [],
+    "term": [
+     1099,
+     false
+    ]
+   }
+  }
+ }
+}

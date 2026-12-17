@@ -1,0 +1,154 @@
+{
+ "control": "47e93caf68b77011cdc2f0a736e63f5ebb07dca6e68defc6faa9520a70796b08",
+ "guards": 286,
+ "proof": {
+  "full": {
+   "pre_layout": {
+    "sha256": "2f73ae945807e9ed9bb70f031ce2143b17a17ea6682292cc3e78ae8106925d31",
+    "bytes": 903268,
+    "room": -3269
+   },
+   "equivalence": {
+    "tree": "1e068bbae5fe2d08d3d6f58da438585b262bed78a86fb04dbcd1f6191598886f",
+    "code": [
+     "dce086ae77ef760eb43bc4e3dad41c7dedc6d56fe733071899624c9dd286a7fe",
+     2092
+    ]
+   }
+  },
+  "limited": {
+   "pre_layout": {
+    "sha256": "c77307cf30e084b6fba5bb92d67de1d90f01d05364f5054af4142bf28c12be30",
+    "bytes": 900708,
+    "room": -709
+   },
+   "equivalence": {
+    "tree": "f4b9e97d4b8a55777178abf25e90c12d34a77950c5688c48ca327c2893ee2e0d",
+    "code": [
+     "24cd7a9b4db71168cee9d96939995e334161dc662bc467a098f5c5f663dd3f8b",
+     2092
+    ]
+   }
+  },
+  "prior": {
+   "pre_layout": {
+    "sha256": "9f4e6bd23c10428aa40a2273a9da0f6cecfbdd55247abbdb9c24dbce6af415c1",
+    "bytes": 903197,
+    "room": -3198
+   },
+   "equivalence": {
+    "tree": "8a0474b3d6554e9f0f8cca303b0ebb019873ade87a89b57d82eac3df759378e7",
+    "code": [
+     "6d14da2227b022cc9da88fe368b86253090dc07c8cd6cd07f24d6376abcf305c",
+     2092
+    ]
+   }
+  }
+ },
+ "trials": {
+  "base": {
+   "sha256": "47e93caf68b77011cdc2f0a736e63f5ebb07dca6e68defc6faa9520a70796b08",
+   "bytes": 893601,
+   "room": 6398,
+   "methods": []
+  },
+  "lean": {
+   "sha256": "bb33f2848db0e684b2dbd4ac789af8349ae673de85767610880df48768483697",
+   "bytes": 889645,
+   "room": 10354,
+   "methods": []
+  },
+  "rights": {
+   "sha256": "aba8057cd79870d44757b6845a9ce43aba66f40e2a4d8f307219965825e0d7d7",
+   "bytes": 893454,
+   "room": 6545,
+   "methods": [
+    "CartLines.reducing",
+    "Ending.refresh_checkout",
+    "Interview.note_reply",
+    "Request.request_scope",
+    "Runtime.act"
+   ]
+  },
+  "amount": {
+   "sha256": "acd9c28aeb65da232558e3eda75d5442653e264f8ad70eccf8c87ceede0c221c",
+   "bytes": 896014,
+   "room": 3985,
+   "methods": [
+    "CartLines.reducing",
+    "Ending.refresh_checkout",
+    "Interview.note_reply",
+    "Request.read_budget",
+    "Request.request_scope",
+    "Runtime.act"
+   ]
+  },
+  "full": {
+   "sha256": "b959dd5734d1314dc01eaaaf8ae11ca372032515673c15f3f82d6f60af8fad0a",
+   "bytes": 899312,
+   "room": 687,
+   "methods": [
+    "CartLines.reducing",
+    "Ending.proven_basket",
+    "Ending.refresh_checkout",
+    "Interview.note_reply",
+    "Request.read_budget",
+    "Request.request_scope",
+    "Runtime.act"
+   ]
+  },
+  "limited": {
+   "sha256": "c7bc8384b1c1ffc607c712216358ee9adb5bbd4288dfea3005f6720ebea5e52c",
+   "bytes": 896752,
+   "room": 3247,
+   "methods": [
+    "CartLines.reducing",
+    "Ending.proven_basket",
+    "Ending.refresh_checkout",
+    "Interview.note_reply",
+    "Request.request_scope",
+    "Runtime.act"
+   ]
+  },
+  "prior": {
+   "sha256": "ac25742ea85d4ba0e07ef0443555ec9549388c978e0a89c277e571242014f75a",
+   "bytes": 899241,
+   "room": 758,
+   "methods": [
+    "CartLines.reducing",
+    "Ending.proven_basket",
+    "Ending.refresh_checkout",
+    "Interview.note_reply",
+    "Request.read_budget",
+    "Request.request_scope",
+    "Runtime.act"
+   ]
+  }
+ },
+ "basket_check": {
+  "all": {
+   "exit": 1,
+   "ending": "AttributeError: 'Basket' object has no attribute 'held_cart'"
+  },
+  "basket": {
+   "exit": 1,
+   "ending": "AttributeError: 'Basket' object has no attribute 'held_cart'"
+  },
+  "base": {
+   "exit": 0,
+   "ending": "ok L12 finish reserve preserves unknown feasibility"
+  },
+  "limited": {
+   "exit": 0,
+   "ending": "ok L12 finish reserve preserves unknown feasibility"
+  },
+  "prior": {
+   "exit": 0,
+   "ending": "ok L12 finish reserve preserves unknown feasibility"
+  },
+  "full": {
+   "exit": 0,
+   "ending": "ok L12 finish reserve preserves unknown feasibility"
+  }
+ }
+}

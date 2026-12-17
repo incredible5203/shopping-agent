@@ -1,0 +1,7 @@
+# v29 conditional payment protocol
+
+Start with the exact integrated v28 commit `aabed4ce0` and frozen v27. Reconstruct the prior scope, payment and reply interventions followed by `itv`. Keep the optional gate shortcut out of this control and compare it separately. The test target is an independent price reader inside a delivered reply. The action mandate must not be changed merely to enter this reader.
+
+The suspected loss occurs where `record_spending` clears the term before the mandate branch. The alternative explanation is a wrong quote or stale spending ledger. Compare the same final price, ledger, receipt, basket, messages, writes, call counts and termination in controls and disposable variants. Use original and revised limits, failed delivery, unqualified assent, ordinary properties, actual price and waiver questions, format and role attribution, explicit withdrawal, later denial, refreshed quotes and fees. Include the earlier 80 paths, fresh combinations, original payment tests and complete local interview loops. Force the previous ceiling and widen property interpretation in adverse controls to show which errors are observable.
+
+Reject lost successes, new payments or unapproved edits, unnecessary store calls or model requests and any unexplained changes to other features. Trace the old and new internal state before adoption. Retain all failed alternatives and identify the smallest rollback. No paid calls, account actions, working agents, frozen copies or existing test expectations are changed.

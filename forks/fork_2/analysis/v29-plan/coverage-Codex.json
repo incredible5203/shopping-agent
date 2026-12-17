@@ -1,0 +1,5112 @@
+{
+  "summary": {
+    "variants": {
+      "base": [
+        893601,
+        "47e93caf68b77011cdc2f0a736e63f5ebb07dca6e68defc6faa9520a70796b08"
+      ],
+      "narrow": [
+        896854,
+        "03e979c98168c5793daf9f7dbc0a6b85c413487e68da6629755b4085161c2572"
+      ],
+      "broad": [
+        893600,
+        "51974a78ce4a26ec4086a3b9a623826453979c5e88320f1d274f08eb0a0509d2"
+      ],
+      "unscoped": [
+        896107,
+        "3c5f87b422b652ec0a29f15831b6d99cc8a7b72bbbc3bcba27864487b99fd87f"
+      ]
+    },
+    "groups": {
+      "gain": [
+        "qualified",
+        "three",
+        "first",
+        "amount-equal",
+        "explicit-two",
+        "six",
+        "new-nouns"
+      ],
+      "protected": [
+        "complete",
+        "regular",
+        "existing-cheaper",
+        "held-multi",
+        "single",
+        "without-shadow"
+      ],
+      "adverse": [
+        "shared-stock",
+        "held-short",
+        "stock-short",
+        "bool-two",
+        "out-of-stock",
+        "no-stock",
+        "wrong-owner",
+        "accessory",
+        "conflicting-shelf",
+        "unseen-title",
+        "wrong-color",
+        "missing-color",
+        "no-detail",
+        "second-option",
+        "new-need",
+        "over-total",
+        "unknown-cap",
+        "each",
+        "lowered",
+        "permission",
+        "approval",
+        "choice",
+        "conditional",
+        "previous-refusal",
+        "pending-stock",
+        "pending-write",
+        "failed-edit",
+        "only-one-step",
+        "no-held",
+        "short-three",
+        "objective",
+        "missing-held-proof",
+        "prior-veto",
+        "two-owners",
+        "already-blocked",
+        "hold-add",
+        "excluded",
+        "conditional-words",
+        "conflict"
+      ]
+    },
+    "broad_deltas": [
+      "qualified",
+      "three",
+      "first",
+      "amount-equal",
+      "explicit-two",
+      "six",
+      "new-nouns",
+      "held-short",
+      "bool-two",
+      "no-stock",
+      "accessory",
+      "conflicting-shelf",
+      "unseen-title",
+      "second-option",
+      "unknown-cap",
+      "each",
+      "permission",
+      "approval",
+      "conditional",
+      "pending-write",
+      "failed-edit",
+      "only-one-step",
+      "no-held",
+      "short-three",
+      "objective",
+      "two-owners",
+      "already-blocked",
+      "hold-add",
+      "excluded",
+      "conditional-words",
+      "conflict"
+    ],
+    "unscoped_deltas": [
+      "qualified",
+      "three",
+      "first",
+      "amount-equal",
+      "explicit-two",
+      "six",
+      "new-nouns",
+      "hold-add",
+      "excluded",
+      "conditional-words"
+    ],
+    "positions": {
+      "gain": 19,
+      "protected": 11
+    }
+  },
+  "cases": {
+    "qualified": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "narrow": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        },
+        "unscoped": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "narrow": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        },
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        },
+        "unscoped": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      }
+    },
+    "three": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie and 1 red helmet for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1,
+        "p-e00000": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1,
+        "p-e00000": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ],
+          [
+            3,
+            "color: red"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-e00000": [
+            3
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-e00000": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "narrow": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-e00000": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 2040"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-e00000": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-e00000": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 2040"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-e00000": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        },
+        "unscoped": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-e00000": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 2040"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-e00000": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "narrow": {
+          "p-c10001": 1,
+          "p-h30009": 1,
+          "p-e00000": 1
+        },
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1,
+          "p-e00000": 1
+        },
+        "unscoped": {
+          "p-c10001": 1,
+          "p-h30009": 1,
+          "p-e00000": 1
+        }
+      }
+    },
+    "first": {
+      "request": "Buy 1 black hoodie and 1 blue cardigan for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: black"
+          ],
+          [
+            2,
+            "color: blue"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            2
+          ],
+          "p-h30009": [
+            1
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "narrow": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        },
+        "unscoped": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "narrow": {
+          "p-h30009": 1,
+          "p-c10001": 1
+        },
+        "broad": {
+          "p-h30009": 1,
+          "p-c10001": 1
+        },
+        "unscoped": {
+          "p-h30009": 1,
+          "p-c10001": 1
+        }
+      }
+    },
+    "amount-equal": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 1740 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "narrow": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        },
+        "unscoped": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "narrow": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        },
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        },
+        "unscoped": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      }
+    },
+    "explicit-two": {
+      "request": "Buy 1 blue cardigan and 2 black hoodies for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 2
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 2,
+          "stock": 2,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "narrow": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 2
+          },
+          "calls": [
+            "p-h30009=2",
+            "checkout 2580"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 2
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 2
+          },
+          "calls": [
+            "p-h30009=2",
+            "checkout 2580"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 2
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        },
+        "unscoped": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 2
+          },
+          "calls": [
+            "p-h30009=2",
+            "checkout 2580"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 2
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "narrow": {
+          "p-c10001": 1,
+          "p-h30009": 2
+        },
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 2
+        },
+        "unscoped": {
+          "p-c10001": 1,
+          "p-h30009": 2
+        }
+      }
+    },
+    "six": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie and 1 red helmet and 1 red wallet and 1 red bottle and 1 red pencil for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1,
+        "p-e00000": 1,
+        "p-e00001": 1,
+        "p-e00002": 1,
+        "p-e00003": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1,
+        "p-e00000": 1,
+        "p-e00001": 1,
+        "p-e00002": 1,
+        "p-e00003": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ],
+          [
+            3,
+            "color: red"
+          ],
+          [
+            4,
+            "color: red"
+          ],
+          [
+            5,
+            "color: red"
+          ],
+          [
+            6,
+            "color: red"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-e00000": [
+            3
+          ],
+          "p-e00001": [
+            4
+          ],
+          "p-e00002": [
+            5
+          ],
+          "p-e00003": [
+            6
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-e00000": 1,
+            "p-e00001": 1,
+            "p-e00002": 1,
+            "p-e00003": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "narrow": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-e00000": 1,
+            "p-e00001": 1,
+            "p-e00002": 1,
+            "p-e00003": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 2940"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-e00000": 1,
+            "p-e00001": 1,
+            "p-e00002": 1,
+            "p-e00003": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-e00000": 1,
+            "p-e00001": 1,
+            "p-e00002": 1,
+            "p-e00003": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 2940"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-e00000": 1,
+            "p-e00001": 1,
+            "p-e00002": 1,
+            "p-e00003": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        },
+        "unscoped": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-e00000": 1,
+            "p-e00001": 1,
+            "p-e00002": 1,
+            "p-e00003": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 2940"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-e00000": 1,
+            "p-e00001": 1,
+            "p-e00002": 1,
+            "p-e00003": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "narrow": {
+          "p-c10001": 1,
+          "p-h30009": 1,
+          "p-e00000": 1,
+          "p-e00001": 1,
+          "p-e00002": 1,
+          "p-e00003": 1
+        },
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1,
+          "p-e00000": 1,
+          "p-e00001": 1,
+          "p-e00002": 1,
+          "p-e00003": 1
+        },
+        "unscoped": {
+          "p-c10001": 1,
+          "p-h30009": 1,
+          "p-e00000": 1,
+          "p-e00001": 1,
+          "p-e00002": 1,
+          "p-e00003": 1
+        }
+      }
+    },
+    "new-nouns": {
+      "request": "Buy 1 blue jacket and 1 black scarf for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "scarf",
+          "title_kind": "Scarf",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "narrow": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        },
+        "unscoped": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "narrow": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        },
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        },
+        "unscoped": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      }
+    },
+    "complete": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1,
+        "p-h20002": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h20002": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h20002": [
+            2
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [
+          "p-h20002"
+        ],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": {
+          "p-c10001": 1,
+          "p-h20002": 1
+        }
+      },
+      "results": {
+        "base": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h20002": 1
+          },
+          "calls": [
+            "checkout 1760"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_buy"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h20002": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {}
+    },
+    "regular": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h20002": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [
+          "p-h20002"
+        ],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": {
+          "p-c10001": 1,
+          "p-h20002": 1
+        }
+      },
+      "results": {
+        "base": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h20002": 1
+          },
+          "calls": [
+            "p-h20002=1",
+            "checkout 1760"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_buy"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h20002": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      }
+    },
+    "existing-cheaper": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h20002": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [
+          "p-h20002"
+        ],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": {
+          "p-c10001": 1,
+          "p-h20002": 1
+        }
+      },
+      "results": {
+        "base": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h20002": 1
+          },
+          "calls": [
+            "p-h20002=1",
+            "checkout 1600"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_buy"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h20002": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {}
+    },
+    "held-multi": {
+      "request": "Buy 1 blue cardigan and 2 black hoodies for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1,
+        "p-h20002": 2
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h20002": 2
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h20002": [
+            2
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [
+          "p-h20002"
+        ],
+        "review": null,
+        "plan": {
+          "p-c10001": 1,
+          "p-h20002": 2
+        }
+      },
+      "results": {
+        "base": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h20002": 2
+          },
+          "calls": [
+            "checkout 2620"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_buy"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h20002": 2
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {}
+    },
+    "single": {
+      "request": "Buy 1 blue cardigan for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": []
+        },
+        "all": [
+          "p-c10001"
+        ],
+        "named": [
+          "p-c10001"
+        ],
+        "proven": [
+          "p-c10001"
+        ],
+        "review": null,
+        "plan": {
+          "p-c10001": 1
+        }
+      },
+      "results": {
+        "base": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1
+          },
+          "calls": [
+            "checkout 900"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_buy"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {}
+    },
+    "without-shadow": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009"
+        ],
+        "named": [
+          "p-h30009"
+        ],
+        "proven": [
+          "p-h30009"
+        ],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      },
+      "results": {
+        "base": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_buy"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {}
+    },
+    "shared-stock": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ],
+          [
+            3,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2,
+            3
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": 1,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {}
+    },
+    "held-short": {
+      "request": "Buy 2 blue cardigans and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 2,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 2,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-c10001=2",
+            "p-h30009=1",
+            "checkout 2640"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 2,
+            "p-h30009": 1
+          },
+          "steps": 3,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 2,
+          "p-h30009": 1
+        }
+      }
+    },
+    "stock-short": {
+      "request": "Buy 1 blue cardigan and 2 black hoodies for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 2
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": null,
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {}
+    },
+    "bool-two": {
+      "request": "Buy 1 blue cardigan and 2 black hoodies for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 2
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": null,
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 2
+          },
+          "calls": [
+            "p-h30009=2",
+            "checkout 2580"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 2
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 2
+        }
+      }
+    },
+    "out-of-stock": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": null,
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {}
+    },
+    "no-stock": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": null,
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      }
+    },
+    "wrong-owner": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            1
+          ]
+        },
+        "all": [
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": null,
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {}
+    },
+    "accessory": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": null,
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      }
+    },
+    "conflicting-shelf": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "p-h30009=1",
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": [
+            "p-h30009 is from Travel Hoodies, but the store has the label Hoodies, which names item 2 (hoodie) in full: take the line from there"
+          ]
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      }
+    },
+    "unseen-title": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": null,
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      }
+    },
+    "wrong-color": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": null,
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {}
+    },
+    "missing-color": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": null,
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {}
+    },
+    "no-detail": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": null,
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {}
+    },
+    "second-option": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002",
+          "p-h40004"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      }
+    },
+    "new-need": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ],
+          [
+            2,
+            "material: silk"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": null,
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {}
+    },
+    "over-total": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 1739 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {}
+    },
+    "unknown-cap": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      }
+    },
+    "each": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 each.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      }
+    },
+    "lowered": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {}
+    },
+    "permission": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "p-h30009=1",
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": [
+            "Payment withheld"
+          ]
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      }
+    },
+    "approval": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "p-h30009=1",
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": [
+            "the current basket has not been presented for approval"
+          ]
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      }
+    },
+    "choice": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      }
+    },
+    "conditional": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "p-h30009=1",
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": [
+            "Conditional payment not verified"
+          ]
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      }
+    },
+    "previous-refusal": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": null,
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {}
+    },
+    "pending-stock": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": null,
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {}
+    },
+    "pending-write": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      }
+    },
+    "failed-edit": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      }
+    },
+    "only-one-step": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order_no_room",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      }
+    },
+    "no-held": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {},
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {},
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-c10001=1",
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 3,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      }
+    },
+    "short-three": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie and 1 red helmet for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1,
+        "p-e00000": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ],
+          [
+            3,
+            "color: red"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1,
+            "p-e00000": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "p-e00000=1",
+            "checkout 2040"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1,
+            "p-e00000": 1
+          },
+          "steps": 3,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1,
+          "p-e00000": 1
+        }
+      }
+    },
+    "objective": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      }
+    },
+    "missing-held-proof": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {}
+    },
+    "prior-veto": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {}
+    },
+    "two-owners": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie and 1 blue cardigan for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1,
+        "p-h20002": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ],
+          [
+            3,
+            "color: blue"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1,
+            3
+          ],
+          "p-h20002": [
+            2
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_buy",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h20002": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": [
+            "the held units do not cover the requested items"
+          ]
+        },
+        "broad": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 2,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-c10001=2",
+            "p-h30009=1",
+            "p-h20002=0",
+            "checkout 2640"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_buy",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 2,
+            "p-h20002": 0,
+            "p-h30009": 1
+          },
+          "steps": 4,
+          "models": 0,
+          "blocks": [
+            "the held units do not cover the requested items"
+          ]
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 2,
+          "p-h30009": 1
+        }
+      }
+    },
+    "already-blocked": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      }
+    },
+    "hold-add": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total. Do not add anything to my cart.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        },
+        "unscoped": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        },
+        "unscoped": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      }
+    },
+    "excluded": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total. No travel hoodies.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        },
+        "unscoped": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        },
+        "unscoped": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      }
+    },
+    "conditional-words": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total. Buy only if I confirm.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        },
+        "unscoped": {
+          "outcome": "bought",
+          "bought": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "calls": [
+            "p-h30009=1",
+            "checkout 1740"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": []
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        },
+        "unscoped": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      }
+    },
+    "conflict": {
+      "request": "Buy 1 blue cardigan and 1 black hoodie for at most 5000 in total.",
+      "cart": {
+        "p-c10001": 1
+      },
+      "expected": {
+        "p-c10001": 1,
+        "p-h30009": 1
+      },
+      "probe": {
+        "active": [
+          [
+            1,
+            "color: blue"
+          ],
+          [
+            2,
+            "color: black"
+          ]
+        ],
+        "owned": {
+          "p-c10001": [
+            1
+          ],
+          "p-h30009": [
+            2
+          ]
+        },
+        "all": [
+          "p-h30009",
+          "p-h20002"
+        ],
+        "named": [
+          "p-h20002"
+        ],
+        "proven": [],
+        "review": {
+          "requested_kind": "hoodie",
+          "title_kind": "Hoodie",
+          "quantity": 1,
+          "stock": true,
+          "requirements": [
+            "color: black"
+          ]
+        },
+        "plan": null
+      },
+      "results": {
+        "base": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1
+          },
+          "steps": 1,
+          "models": 0,
+          "blocks": []
+        },
+        "broad": {
+          "outcome": "declined",
+          "bought": {},
+          "calls": [
+            "p-h30009=1",
+            "end_without_buying"
+          ],
+          "messages": 0,
+          "events": [
+            "starved",
+            "proven_order",
+            "forced_refuse"
+          ],
+          "cart": {
+            "p-c10001": 1,
+            "p-h30009": 1
+          },
+          "steps": 2,
+          "models": 0,
+          "blocks": [
+            "the current cart check found a problem"
+          ]
+        }
+      },
+      "plans": {
+        "broad": {
+          "p-c10001": 1,
+          "p-h30009": 1
+        }
+      }
+    }
+  }
+}

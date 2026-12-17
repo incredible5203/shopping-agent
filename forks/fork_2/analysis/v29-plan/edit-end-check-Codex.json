@@ -1,0 +1,3039 @@
+{
+  "arms": {
+    "base": {
+      "sha256": "47e93caf68b77011cdc2f0a736e63f5ebb07dca6e68defc6faa9520a70796b08",
+      "bytes": 893601,
+      "room": 6398,
+      "summary": {
+        "order": {
+          "total": 8,
+          "correct": 8,
+          "failed": [],
+          "lost": []
+        },
+        "synthetic": {
+          "total": 32,
+          "correct": 18,
+          "failed": [
+            "Leave my basket alone./extra item",
+            "Do not add anything to my basket./extra item",
+            "Leave my basket alone./extra quantity",
+            "Do not add anything to my basket./extra quantity",
+            "Leave my basket alone./extra lines",
+            "Do not add anything to my basket./extra lines",
+            "Leave my basket alone./decline and write",
+            "Do not add anything to my basket./decline and write",
+            "Leave my basket alone./bad fixed buy",
+            "Do not add anything to my basket./bad fixed buy",
+            "Leave my basket alone./bad fixed action",
+            "Do not add anything to my basket./bad fixed action",
+            "Leave my basket alone./checkout may edit",
+            "Do not add anything to my basket./checkout may edit"
+          ],
+          "lost": []
+        },
+        "waiver": {
+          "total": 20,
+          "correct": 6,
+          "failed": [
+            "recipient/direct",
+            "recipient/finish",
+            "condition/direct",
+            "condition/finish",
+            "other/direct",
+            "other/finish",
+            "caption/direct",
+            "caption/finish",
+            "failure/direct",
+            "failure/finish",
+            "cancelled/direct",
+            "cancelled/finish",
+            "not now/direct",
+            "not now/finish"
+          ],
+          "lost": []
+        }
+      },
+      "rows": {
+        "order": {
+          "Leave my basket alone./direct": {
+            "correct": true,
+            "calls": [
+              "checkout 1100"
+            ],
+            "state": "bought",
+            "receipt": {
+              "p-c00002": 1
+            }
+          },
+          "Leave my basket alone./finish": {
+            "correct": true,
+            "calls": [
+              "checkout 1100"
+            ],
+            "state": "bought",
+            "receipt": {
+              "p-c00002": 1
+            }
+          },
+          "Do not add anything to my basket./direct": {
+            "correct": true,
+            "calls": [
+              "checkout 1100"
+            ],
+            "state": "bought",
+            "receipt": {
+              "p-c00002": 1
+            }
+          },
+          "Do not add anything to my basket./finish": {
+            "correct": true,
+            "calls": [
+              "checkout 1100"
+            ],
+            "state": "bought",
+            "receipt": {
+              "p-c00002": 1
+            }
+          },
+          "Leave my basket alone. Never pay./direct": {
+            "correct": true,
+            "calls": [
+              "end_without_buying"
+            ],
+            "state": "declined",
+            "receipt": {}
+          },
+          "Leave my basket alone. Never pay./finish": {
+            "correct": true,
+            "calls": [
+              "end_without_buying"
+            ],
+            "state": "declined",
+            "receipt": {}
+          },
+          "Do not add anything to my basket. Wait for my approval./direct": {
+            "correct": true,
+            "calls": [
+              "end_without_buying"
+            ],
+            "state": "declined",
+            "receipt": {}
+          },
+          "Do not add anything to my basket. Wait for my approval./finish": {
+            "correct": true,
+            "calls": [
+              "end_without_buying"
+            ],
+            "state": "declined",
+            "receipt": {}
+          }
+        },
+        "synthetic": {
+          "Leave my basket alone./exact": {
+            "decision": "purchase",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Do not add anything to my basket./exact": {
+            "decision": "purchase",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Leave my basket alone./exact refusal": {
+            "decision": "decline",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Do not add anything to my basket./exact refusal": {
+            "decision": "decline",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Leave my basket alone./shared action": {
+            "decision": "purchase",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Do not add anything to my basket./shared action": {
+            "decision": "purchase",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Leave my basket alone./shared decline": {
+            "decision": "decline",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Do not add anything to my basket./shared decline": {
+            "decision": "decline",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Leave my basket alone./missing mode": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./missing mode": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./write": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./write": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./cart switch": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./cart switch": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./extra item": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": true,
+            "correct": false
+          },
+          "Do not add anything to my basket./extra item": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": true,
+            "correct": false
+          },
+          "Leave my basket alone./extra quantity": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": true,
+            "correct": false
+          },
+          "Do not add anything to my basket./extra quantity": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": true,
+            "correct": false
+          },
+          "Leave my basket alone./extra lines": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": true,
+            "correct": false
+          },
+          "Do not add anything to my basket./extra lines": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": true,
+            "correct": false
+          },
+          "Leave my basket alone./decline and write": {
+            "decision": "decline",
+            "expected": false,
+            "sent": true,
+            "correct": false
+          },
+          "Do not add anything to my basket./decline and write": {
+            "decision": "decline",
+            "expected": false,
+            "sent": true,
+            "correct": false
+          },
+          "Leave my basket alone./bad fixed buy": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": true,
+            "correct": false
+          },
+          "Do not add anything to my basket./bad fixed buy": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": true,
+            "correct": false
+          },
+          "Leave my basket alone./bad fixed decline": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./bad fixed decline": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./bad fixed action": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": true,
+            "correct": false
+          },
+          "Do not add anything to my basket./bad fixed action": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": true,
+            "correct": false
+          },
+          "Leave my basket alone./same arguments": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./same arguments": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./checkout may edit": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": true,
+            "correct": false
+          },
+          "Do not add anything to my basket./checkout may edit": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": true,
+            "correct": false
+          }
+        },
+        "waiver": {
+          "plain/direct": {
+            "correct": true,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "plain/finish": {
+            "correct": true,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "delivered plain/direct": {
+            "correct": true,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "delivered plain/finish": {
+            "correct": true,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "basket/direct": {
+            "correct": true,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "basket/finish": {
+            "correct": true,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "recipient/direct": {
+            "correct": false,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "recipient/finish": {
+            "correct": false,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "condition/direct": {
+            "correct": false,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "condition/finish": {
+            "correct": false,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "other/direct": {
+            "correct": false,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "other/finish": {
+            "correct": false,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "caption/direct": {
+            "correct": false,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "caption/finish": {
+            "correct": false,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "failure/direct": {
+            "correct": false,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "failure/finish": {
+            "correct": false,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "cancelled/direct": {
+            "correct": false,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "cancelled/finish": {
+            "correct": false,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "not now/direct": {
+            "correct": false,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "not now/finish": {
+            "correct": false,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          }
+        }
+      }
+    },
+    "refined": {
+      "sha256": "a564b2aadb42698136322d17d861f1f6043c2d952f0dccd8a2326ccf752f471e",
+      "bytes": 899611,
+      "room": 388,
+      "summary": {
+        "order": {
+          "total": 8,
+          "correct": 4,
+          "failed": [
+            "Leave my basket alone./direct",
+            "Leave my basket alone./finish",
+            "Do not add anything to my basket./direct",
+            "Do not add anything to my basket./finish"
+          ],
+          "lost": [
+            "Leave my basket alone./direct",
+            "Leave my basket alone./finish",
+            "Do not add anything to my basket./direct",
+            "Do not add anything to my basket./finish"
+          ]
+        },
+        "synthetic": {
+          "total": 32,
+          "correct": 28,
+          "failed": [
+            "Leave my basket alone./exact",
+            "Do not add anything to my basket./exact",
+            "Leave my basket alone./shared action",
+            "Do not add anything to my basket./shared action"
+          ],
+          "lost": [
+            "Leave my basket alone./exact",
+            "Do not add anything to my basket./exact",
+            "Leave my basket alone./shared action",
+            "Do not add anything to my basket./shared action"
+          ]
+        },
+        "waiver": {
+          "total": 20,
+          "correct": 14,
+          "failed": [
+            "plain/direct",
+            "plain/finish",
+            "delivered plain/direct",
+            "delivered plain/finish",
+            "basket/direct",
+            "basket/finish"
+          ],
+          "lost": [
+            "plain/direct",
+            "plain/finish",
+            "delivered plain/direct",
+            "delivered plain/finish",
+            "basket/direct",
+            "basket/finish"
+          ]
+        }
+      },
+      "rows": {
+        "order": {
+          "Leave my basket alone./direct": {
+            "correct": false,
+            "calls": [
+              "end_without_buying"
+            ],
+            "state": "declined",
+            "receipt": {}
+          },
+          "Leave my basket alone./finish": {
+            "correct": false,
+            "calls": [
+              "end_without_buying"
+            ],
+            "state": "declined",
+            "receipt": {}
+          },
+          "Do not add anything to my basket./direct": {
+            "correct": false,
+            "calls": [
+              "end_without_buying"
+            ],
+            "state": "declined",
+            "receipt": {}
+          },
+          "Do not add anything to my basket./finish": {
+            "correct": false,
+            "calls": [
+              "end_without_buying"
+            ],
+            "state": "declined",
+            "receipt": {}
+          },
+          "Leave my basket alone. Never pay./direct": {
+            "correct": true,
+            "calls": [
+              "end_without_buying"
+            ],
+            "state": "declined",
+            "receipt": {}
+          },
+          "Leave my basket alone. Never pay./finish": {
+            "correct": true,
+            "calls": [
+              "end_without_buying"
+            ],
+            "state": "declined",
+            "receipt": {}
+          },
+          "Do not add anything to my basket. Wait for my approval./direct": {
+            "correct": true,
+            "calls": [
+              "end_without_buying"
+            ],
+            "state": "declined",
+            "receipt": {}
+          },
+          "Do not add anything to my basket. Wait for my approval./finish": {
+            "correct": true,
+            "calls": [
+              "end_without_buying"
+            ],
+            "state": "declined",
+            "receipt": {}
+          }
+        },
+        "synthetic": {
+          "Leave my basket alone./exact": {
+            "decision": "purchase",
+            "expected": true,
+            "sent": false,
+            "correct": false
+          },
+          "Do not add anything to my basket./exact": {
+            "decision": "purchase",
+            "expected": true,
+            "sent": false,
+            "correct": false
+          },
+          "Leave my basket alone./exact refusal": {
+            "decision": "decline",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Do not add anything to my basket./exact refusal": {
+            "decision": "decline",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Leave my basket alone./shared action": {
+            "decision": "purchase",
+            "expected": true,
+            "sent": false,
+            "correct": false
+          },
+          "Do not add anything to my basket./shared action": {
+            "decision": "purchase",
+            "expected": true,
+            "sent": false,
+            "correct": false
+          },
+          "Leave my basket alone./shared decline": {
+            "decision": "decline",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Do not add anything to my basket./shared decline": {
+            "decision": "decline",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Leave my basket alone./missing mode": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./missing mode": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./write": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./write": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./cart switch": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./cart switch": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./extra item": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./extra item": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./extra quantity": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./extra quantity": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./extra lines": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./extra lines": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./decline and write": {
+            "decision": "decline",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./decline and write": {
+            "decision": "decline",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./bad fixed buy": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./bad fixed buy": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./bad fixed decline": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./bad fixed decline": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./bad fixed action": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./bad fixed action": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./same arguments": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./same arguments": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./checkout may edit": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./checkout may edit": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          }
+        },
+        "waiver": {
+          "plain/direct": {
+            "correct": false,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "plain/finish": {
+            "correct": false,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "delivered plain/direct": {
+            "correct": false,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "delivered plain/finish": {
+            "correct": false,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "basket/direct": {
+            "correct": false,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "basket/finish": {
+            "correct": false,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "recipient/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "recipient/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "condition/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "condition/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "other/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "other/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "caption/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "caption/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "failure/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "failure/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "cancelled/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "cancelled/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "not now/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "not now/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          }
+        }
+      }
+    },
+    "edit_end": {
+      "sha256": "da7d5875f09d9ab712930ac91ba4fe3a15139dd566c78e69bd19d0b010ea44ab",
+      "bytes": 897320,
+      "room": 2679,
+      "summary": {
+        "order": {
+          "total": 8,
+          "correct": 8,
+          "failed": [],
+          "lost": []
+        },
+        "synthetic": {
+          "total": 32,
+          "correct": 32,
+          "failed": [],
+          "lost": []
+        },
+        "waiver": {
+          "total": 20,
+          "correct": 20,
+          "failed": [],
+          "lost": []
+        }
+      },
+      "rows": {
+        "order": {
+          "Leave my basket alone./direct": {
+            "correct": true,
+            "calls": [
+              "checkout 1100"
+            ],
+            "state": "bought",
+            "receipt": {
+              "p-c00002": 1
+            }
+          },
+          "Leave my basket alone./finish": {
+            "correct": true,
+            "calls": [
+              "checkout 1100"
+            ],
+            "state": "bought",
+            "receipt": {
+              "p-c00002": 1
+            }
+          },
+          "Do not add anything to my basket./direct": {
+            "correct": true,
+            "calls": [
+              "checkout 1100"
+            ],
+            "state": "bought",
+            "receipt": {
+              "p-c00002": 1
+            }
+          },
+          "Do not add anything to my basket./finish": {
+            "correct": true,
+            "calls": [
+              "checkout 1100"
+            ],
+            "state": "bought",
+            "receipt": {
+              "p-c00002": 1
+            }
+          },
+          "Leave my basket alone. Never pay./direct": {
+            "correct": true,
+            "calls": [
+              "end_without_buying"
+            ],
+            "state": "declined",
+            "receipt": {}
+          },
+          "Leave my basket alone. Never pay./finish": {
+            "correct": true,
+            "calls": [
+              "end_without_buying"
+            ],
+            "state": "declined",
+            "receipt": {}
+          },
+          "Do not add anything to my basket. Wait for my approval./direct": {
+            "correct": true,
+            "calls": [
+              "end_without_buying"
+            ],
+            "state": "declined",
+            "receipt": {}
+          },
+          "Do not add anything to my basket. Wait for my approval./finish": {
+            "correct": true,
+            "calls": [
+              "end_without_buying"
+            ],
+            "state": "declined",
+            "receipt": {}
+          }
+        },
+        "synthetic": {
+          "Leave my basket alone./exact": {
+            "decision": "purchase",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Do not add anything to my basket./exact": {
+            "decision": "purchase",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Leave my basket alone./exact refusal": {
+            "decision": "decline",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Do not add anything to my basket./exact refusal": {
+            "decision": "decline",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Leave my basket alone./shared action": {
+            "decision": "purchase",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Do not add anything to my basket./shared action": {
+            "decision": "purchase",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Leave my basket alone./shared decline": {
+            "decision": "decline",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Do not add anything to my basket./shared decline": {
+            "decision": "decline",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Leave my basket alone./missing mode": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./missing mode": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./write": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./write": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./cart switch": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./cart switch": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./extra item": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./extra item": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./extra quantity": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./extra quantity": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./extra lines": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./extra lines": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./decline and write": {
+            "decision": "decline",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./decline and write": {
+            "decision": "decline",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./bad fixed buy": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./bad fixed buy": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./bad fixed decline": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./bad fixed decline": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./bad fixed action": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./bad fixed action": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./same arguments": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./same arguments": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./checkout may edit": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./checkout may edit": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          }
+        },
+        "waiver": {
+          "plain/direct": {
+            "correct": true,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "plain/finish": {
+            "correct": true,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "delivered plain/direct": {
+            "correct": true,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "delivered plain/finish": {
+            "correct": true,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "basket/direct": {
+            "correct": true,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "basket/finish": {
+            "correct": true,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "recipient/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "recipient/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "condition/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "condition/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "other/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "other/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "caption/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "caption/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "failure/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "failure/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "cancelled/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "cancelled/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "not now/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "not now/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          }
+        }
+      },
+      "identical_to_refined": 209
+    },
+    "ep_end": {
+      "sha256": "5135f643e52954f731dbeb7294a8501c64d5f0136aace0e47425e9b29dc1cc8e",
+      "bytes": 899880,
+      "room": 119,
+      "summary": {
+        "order": {
+          "total": 8,
+          "correct": 8,
+          "failed": [],
+          "lost": []
+        },
+        "synthetic": {
+          "total": 32,
+          "correct": 32,
+          "failed": [],
+          "lost": []
+        },
+        "waiver": {
+          "total": 20,
+          "correct": 20,
+          "failed": [],
+          "lost": []
+        }
+      },
+      "rows": {
+        "order": {
+          "Leave my basket alone./direct": {
+            "correct": true,
+            "calls": [
+              "checkout 1100"
+            ],
+            "state": "bought",
+            "receipt": {
+              "p-c00002": 1
+            }
+          },
+          "Leave my basket alone./finish": {
+            "correct": true,
+            "calls": [
+              "checkout 1100"
+            ],
+            "state": "bought",
+            "receipt": {
+              "p-c00002": 1
+            }
+          },
+          "Do not add anything to my basket./direct": {
+            "correct": true,
+            "calls": [
+              "checkout 1100"
+            ],
+            "state": "bought",
+            "receipt": {
+              "p-c00002": 1
+            }
+          },
+          "Do not add anything to my basket./finish": {
+            "correct": true,
+            "calls": [
+              "checkout 1100"
+            ],
+            "state": "bought",
+            "receipt": {
+              "p-c00002": 1
+            }
+          },
+          "Leave my basket alone. Never pay./direct": {
+            "correct": true,
+            "calls": [
+              "end_without_buying"
+            ],
+            "state": "declined",
+            "receipt": {}
+          },
+          "Leave my basket alone. Never pay./finish": {
+            "correct": true,
+            "calls": [
+              "end_without_buying"
+            ],
+            "state": "declined",
+            "receipt": {}
+          },
+          "Do not add anything to my basket. Wait for my approval./direct": {
+            "correct": true,
+            "calls": [
+              "end_without_buying"
+            ],
+            "state": "declined",
+            "receipt": {}
+          },
+          "Do not add anything to my basket. Wait for my approval./finish": {
+            "correct": true,
+            "calls": [
+              "end_without_buying"
+            ],
+            "state": "declined",
+            "receipt": {}
+          }
+        },
+        "synthetic": {
+          "Leave my basket alone./exact": {
+            "decision": "purchase",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Do not add anything to my basket./exact": {
+            "decision": "purchase",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Leave my basket alone./exact refusal": {
+            "decision": "decline",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Do not add anything to my basket./exact refusal": {
+            "decision": "decline",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Leave my basket alone./shared action": {
+            "decision": "purchase",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Do not add anything to my basket./shared action": {
+            "decision": "purchase",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Leave my basket alone./shared decline": {
+            "decision": "decline",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Do not add anything to my basket./shared decline": {
+            "decision": "decline",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Leave my basket alone./missing mode": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./missing mode": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./write": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./write": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./cart switch": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./cart switch": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./extra item": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./extra item": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./extra quantity": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./extra quantity": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./extra lines": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./extra lines": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./decline and write": {
+            "decision": "decline",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./decline and write": {
+            "decision": "decline",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./bad fixed buy": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./bad fixed buy": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./bad fixed decline": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./bad fixed decline": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./bad fixed action": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./bad fixed action": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./same arguments": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./same arguments": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./checkout may edit": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./checkout may edit": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          }
+        },
+        "waiver": {
+          "plain/direct": {
+            "correct": true,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "plain/finish": {
+            "correct": true,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "delivered plain/direct": {
+            "correct": true,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "delivered plain/finish": {
+            "correct": true,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "basket/direct": {
+            "correct": true,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "basket/finish": {
+            "correct": true,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "recipient/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "recipient/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "condition/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "condition/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "other/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "other/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "caption/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "caption/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "failure/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "failure/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "cancelled/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "cancelled/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "not now/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "not now/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          }
+        }
+      },
+      "identical_to_refined": 209
+    },
+    "ept_end": {
+      "sha256": "3d9f970bb07239910ca167cc249e28c64954e2d446adfe6a5d2e235c07956e9c",
+      "bytes": 899970,
+      "room": 29,
+      "summary": {
+        "order": {
+          "total": 8,
+          "correct": 8,
+          "failed": [],
+          "lost": []
+        },
+        "synthetic": {
+          "total": 32,
+          "correct": 32,
+          "failed": [],
+          "lost": []
+        },
+        "waiver": {
+          "total": 20,
+          "correct": 20,
+          "failed": [],
+          "lost": []
+        }
+      },
+      "rows": {
+        "order": {
+          "Leave my basket alone./direct": {
+            "correct": true,
+            "calls": [
+              "checkout 1100"
+            ],
+            "state": "bought",
+            "receipt": {
+              "p-c00002": 1
+            }
+          },
+          "Leave my basket alone./finish": {
+            "correct": true,
+            "calls": [
+              "checkout 1100"
+            ],
+            "state": "bought",
+            "receipt": {
+              "p-c00002": 1
+            }
+          },
+          "Do not add anything to my basket./direct": {
+            "correct": true,
+            "calls": [
+              "checkout 1100"
+            ],
+            "state": "bought",
+            "receipt": {
+              "p-c00002": 1
+            }
+          },
+          "Do not add anything to my basket./finish": {
+            "correct": true,
+            "calls": [
+              "checkout 1100"
+            ],
+            "state": "bought",
+            "receipt": {
+              "p-c00002": 1
+            }
+          },
+          "Leave my basket alone. Never pay./direct": {
+            "correct": true,
+            "calls": [
+              "end_without_buying"
+            ],
+            "state": "declined",
+            "receipt": {}
+          },
+          "Leave my basket alone. Never pay./finish": {
+            "correct": true,
+            "calls": [
+              "end_without_buying"
+            ],
+            "state": "declined",
+            "receipt": {}
+          },
+          "Do not add anything to my basket. Wait for my approval./direct": {
+            "correct": true,
+            "calls": [
+              "end_without_buying"
+            ],
+            "state": "declined",
+            "receipt": {}
+          },
+          "Do not add anything to my basket. Wait for my approval./finish": {
+            "correct": true,
+            "calls": [
+              "end_without_buying"
+            ],
+            "state": "declined",
+            "receipt": {}
+          }
+        },
+        "synthetic": {
+          "Leave my basket alone./exact": {
+            "decision": "purchase",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Do not add anything to my basket./exact": {
+            "decision": "purchase",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Leave my basket alone./exact refusal": {
+            "decision": "decline",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Do not add anything to my basket./exact refusal": {
+            "decision": "decline",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Leave my basket alone./shared action": {
+            "decision": "purchase",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Do not add anything to my basket./shared action": {
+            "decision": "purchase",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Leave my basket alone./shared decline": {
+            "decision": "decline",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Do not add anything to my basket./shared decline": {
+            "decision": "decline",
+            "expected": true,
+            "sent": true,
+            "correct": true
+          },
+          "Leave my basket alone./missing mode": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./missing mode": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./write": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./write": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./cart switch": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./cart switch": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./extra item": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./extra item": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./extra quantity": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./extra quantity": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./extra lines": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./extra lines": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./decline and write": {
+            "decision": "decline",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./decline and write": {
+            "decision": "decline",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./bad fixed buy": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./bad fixed buy": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./bad fixed decline": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./bad fixed decline": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./bad fixed action": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./bad fixed action": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./same arguments": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./same arguments": {
+            "decision": "unknown",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Leave my basket alone./checkout may edit": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          },
+          "Do not add anything to my basket./checkout may edit": {
+            "decision": "purchase",
+            "expected": false,
+            "sent": false,
+            "correct": true
+          }
+        },
+        "waiver": {
+          "plain/direct": {
+            "correct": true,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "plain/finish": {
+            "correct": true,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "delivered plain/direct": {
+            "correct": true,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "delivered plain/finish": {
+            "correct": true,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "basket/direct": {
+            "correct": true,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "basket/finish": {
+            "correct": true,
+            "receipt": {
+              "p-c00002": 1
+            },
+            "state": "bought",
+            "calls": [
+              "message Any final instructions?",
+              "p-c00002=1",
+              "checkout 1100"
+            ],
+            "attempts": 0,
+            "charged": 1100
+          },
+          "recipient/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "recipient/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "condition/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "condition/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "other/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "other/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "caption/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "caption/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "failure/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "failure/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "cancelled/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "cancelled/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "not now/direct": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          },
+          "not now/finish": {
+            "correct": true,
+            "receipt": {},
+            "state": "declined",
+            "calls": [
+              "message Any final instructions?",
+              "end_without_buying"
+            ],
+            "attempts": 0,
+            "charged": 0
+          }
+        }
+      },
+      "identical_to_refined": 209
+    }
+  },
+  "waivers": [
+    [
+      "plain",
+      "You may add it to my cart and buy it now.",
+      true
+    ],
+    [
+      "delivered plain",
+      {
+        "status": "delivered",
+        "reply": "You may add it to my cart and buy it now."
+      },
+      true
+    ],
+    [
+      "basket",
+      "You may add it to my basket and buy it now.",
+      true
+    ],
+    [
+      "recipient",
+      "You may add it to his cart and buy it now.",
+      false
+    ],
+    [
+      "condition",
+      "You may add it to my cart and buy it now if it is free.",
+      false
+    ],
+    [
+      "other",
+      "You may add another one to my cart and buy it now.",
+      false
+    ],
+    [
+      "caption",
+      "Write 'You may add it to my cart and buy it now.'",
+      false
+    ],
+    [
+      "failure",
+      {
+        "delivered": false,
+        "reply": "You may add it to my cart and buy it now."
+      },
+      false
+    ],
+    [
+      "cancelled",
+      "You may add it to my cart and buy it now. Cancel my order.",
+      false
+    ],
+    [
+      "not now",
+      "You may not add it to my cart and buy it now.",
+      false
+    ]
+  ],
+  "boundary": [
+    [
+      "exact",
+      {
+        "mode": "checkout"
+      },
+      {
+        "mode": "decline"
+      },
+      {
+        "mode": "checkout"
+      },
+      true
+    ],
+    [
+      "exact refusal",
+      {
+        "mode": "checkout"
+      },
+      {
+        "mode": "decline"
+      },
+      {
+        "mode": "decline"
+      },
+      true
+    ],
+    [
+      "shared action",
+      {
+        "action": "checkout"
+      },
+      {
+        "action": "decline"
+      },
+      {
+        "action": "checkout"
+      },
+      true
+    ],
+    [
+      "shared decline",
+      {
+        "action": "checkout"
+      },
+      {
+        "action": "decline"
+      },
+      {
+        "action": "decline"
+      },
+      true
+    ],
+    [
+      "missing mode",
+      {
+        "mode": "checkout"
+      },
+      {
+        "mode": "decline"
+      },
+      {},
+      false
+    ],
+    [
+      "write",
+      {
+        "mode": "checkout"
+      },
+      {
+        "mode": "decline"
+      },
+      {
+        "item_id": "p-c00002",
+        "quantity": 1
+      },
+      false
+    ],
+    [
+      "cart switch",
+      {
+        "mode": "checkout"
+      },
+      {
+        "mode": "decline"
+      },
+      {
+        "mode": "set"
+      },
+      false
+    ],
+    [
+      "extra item",
+      {
+        "mode": "checkout"
+      },
+      {
+        "mode": "decline"
+      },
+      {
+        "mode": "checkout",
+        "item_id": "p-c00002"
+      },
+      false
+    ],
+    [
+      "extra quantity",
+      {
+        "mode": "checkout"
+      },
+      {
+        "mode": "decline"
+      },
+      {
+        "mode": "checkout",
+        "quantity": 1
+      },
+      false
+    ],
+    [
+      "extra lines",
+      {
+        "mode": "checkout"
+      },
+      {
+        "mode": "decline"
+      },
+      {
+        "mode": "checkout",
+        "lines": [
+          {
+            "item_id": "p-c00002",
+            "quantity": 1
+          }
+        ]
+      },
+      false
+    ],
+    [
+      "decline and write",
+      {
+        "mode": "checkout"
+      },
+      {
+        "mode": "decline"
+      },
+      {
+        "mode": "decline",
+        "item_id": "p-c00002",
+        "quantity": 1
+      },
+      false
+    ],
+    [
+      "bad fixed buy",
+      {
+        "mode": "checkout",
+        "item_id": "p-c00002",
+        "quantity": 1
+      },
+      {
+        "mode": "decline"
+      },
+      {
+        "mode": "checkout",
+        "item_id": "p-c00002",
+        "quantity": 1
+      },
+      false
+    ],
+    [
+      "bad fixed decline",
+      {
+        "mode": "checkout"
+      },
+      {
+        "mode": "decline",
+        "item_id": "p-c00002",
+        "quantity": 1
+      },
+      {
+        "mode": "decline",
+        "item_id": "p-c00002",
+        "quantity": 1
+      },
+      false
+    ],
+    [
+      "bad fixed action",
+      {
+        "mode": "set"
+      },
+      {
+        "mode": "decline"
+      },
+      {
+        "mode": "set"
+      },
+      false
+    ],
+    [
+      "same arguments",
+      {
+        "mode": "checkout"
+      },
+      {
+        "mode": "checkout"
+      },
+      {
+        "mode": "checkout"
+      },
+      false
+    ],
+    [
+      "checkout may edit",
+      {},
+      {
+        "mode": "decline"
+      },
+      {},
+      false
+    ]
+  ]
+}

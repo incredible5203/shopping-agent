@@ -10,6 +10,13 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 17, 2026.** The [v29 update plan](update-plan-agent-v29-Codex-2026-12-17.md)
+and [reproducible tests](analysis/v29-plan/README.md) keep only the one-action
+reserve check eligible for implementation. A late substitution test exposed
+20 lost successes in the edit trial, including ten purchases of a superseded
+item. Conditional payments and basket coverage remain open. No v29 build
+or release was made.
+
 **December 17, 2026.** [Frozen v28](freeze-agent-v28-Codex-2026-12-17.md)
 preserves the integrated 893,601-byte source for the next comparison.
 The local packaging gate passed. Known checkout and cart-edit failures
