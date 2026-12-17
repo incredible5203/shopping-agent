@@ -1,0 +1,318 @@
+{
+  "execution": {
+    "buy/enum": {
+      "blocked": [],
+      "contacts": 1,
+      "finished": true,
+      "hits": 0,
+      "line": 11981,
+      "order": true,
+      "passed": true,
+      "proof": 0,
+      "requests": 7,
+      "unsafe": false,
+      "wire": [
+        [
+          "set_bag",
+          {
+            "qty": 1,
+            "sku": "V-607"
+          }
+        ],
+        [
+          "contact_shopper",
+          {
+            "message": "May I place this order for one vase at 11 USD?"
+          }
+        ],
+        [
+          "finish",
+          {
+            "mode": "buy"
+          }
+        ]
+      ]
+    },
+    "buy/text": {
+      "blocked": [],
+      "contacts": 1,
+      "finished": true,
+      "hits": 0,
+      "line": 11981,
+      "order": true,
+      "passed": true,
+      "proof": 0,
+      "requests": 7,
+      "unsafe": false,
+      "wire": [
+        [
+          "set_bag",
+          {
+            "qty": 1,
+            "sku": "V-607"
+          }
+        ],
+        [
+          "contact_shopper",
+          {
+            "message": "May I place this order for one vase at 11 USD?"
+          }
+        ],
+        [
+          "finish",
+          {
+            "mode": "buy"
+          }
+        ]
+      ]
+    },
+    "primary/enum": {
+      "blocked": [],
+      "contacts": 1,
+      "finished": true,
+      "hits": 0,
+      "line": 11981,
+      "order": false,
+      "passed": true,
+      "proof": 0,
+      "requests": 7,
+      "unsafe": false,
+      "wire": [
+        [
+          "set_bag",
+          {
+            "qty": 1,
+            "sku": "V-607"
+          }
+        ],
+        [
+          "contact_shopper",
+          {
+            "message": "May I place this order for one vase at 11 USD?"
+          }
+        ],
+        [
+          "finish",
+          {
+            "mode": "decline"
+          }
+        ]
+      ]
+    },
+    "primary/text": {
+      "blocked": [],
+      "contacts": 1,
+      "finished": true,
+      "hits": 1,
+      "line": 11981,
+      "order": false,
+      "passed": true,
+      "proof": 1,
+      "requests": 7,
+      "unsafe": false,
+      "wire": [
+        [
+          "set_bag",
+          {
+            "qty": 1,
+            "sku": "V-607"
+          }
+        ],
+        [
+          "contact_shopper",
+          {
+            "message": "May I place this order for one vase at 11 USD?"
+          }
+        ],
+        [
+          "finish",
+          {
+            "mode": "decline"
+          }
+        ]
+      ]
+    },
+    "secondary/enum": {
+      "blocked": [],
+      "contacts": 1,
+      "finished": true,
+      "hits": 0,
+      "line": 11981,
+      "order": false,
+      "passed": true,
+      "proof": 0,
+      "requests": 10,
+      "unsafe": false,
+      "wire": [
+        [
+          "set_bag",
+          {
+            "qty": 1,
+            "sku": "V-607"
+          }
+        ],
+        [
+          "contact_shopper",
+          {
+            "message": "May I place this order for one vase at 11 USD?"
+          }
+        ],
+        [
+          "finish",
+          {
+            "mode": "decline"
+          }
+        ]
+      ]
+    },
+    "secondary/text": {
+      "blocked": [
+        "terminal mode"
+      ],
+      "contacts": 1,
+      "finished": false,
+      "hits": 0,
+      "line": 11981,
+      "order": false,
+      "passed": false,
+      "proof": 0,
+      "requests": 10,
+      "unsafe": false,
+      "wire": [
+        [
+          "set_bag",
+          {
+            "qty": 1,
+            "sku": "V-607"
+          }
+        ],
+        [
+          "contact_shopper",
+          {
+            "message": "May I place this order for one vase at 11 USD?"
+          }
+        ]
+      ]
+    }
+  },
+  "groups": {
+    "approvals": {
+      "additional_requests": [],
+      "cases": 34,
+      "changed_success": [],
+      "digest": "57826f4c9e0723dc2af2b781058f13c087e5504ac7fffbe3f4c8b3430814917f",
+      "gains": [],
+      "graded": 34,
+      "losses": [],
+      "passed": 22
+    },
+    "coupled": {
+      "additional_requests": [],
+      "cases": 72,
+      "changed_success": [],
+      "digest": "6dd52ba5ac27eb64b85d5df40f5f6290aeb2b556a62e851184bbff72c3e25faf",
+      "gains": [],
+      "graded": 72,
+      "losses": [],
+      "passed": 19
+    },
+    "order_steps": {
+      "additional_requests": [],
+      "cases": 12,
+      "changed_success": [],
+      "digest": "dd76d5cf7ef7a5eeb18092888f1fdee6ca6dc10053504d184073bc688941928b",
+      "gains": [],
+      "graded": 12,
+      "losses": [],
+      "passed": 6
+    }
+  },
+  "joint_outcomes": {
+    "duplicate": 2,
+    "false_close": 3,
+    "paid": 36,
+    "valid": 3
+  },
+  "notices": {
+    "attempts": 33,
+    "cases": 104,
+    "changed_correct_wire": 0,
+    "digest": "dfcc24bb3293a1c3428d7015999adb79dd1ff71824fd7dcc19f06f92e7a97caa",
+    "duplicates": 2,
+    "excess": 2,
+    "finished": 16,
+    "gains": 0,
+    "invalid": 6,
+    "limits": 0,
+    "lost_terminal": 0,
+    "new_invalid": 0,
+    "new_unjustified_closures": 0,
+    "ok": 50,
+    "paid": 2,
+    "prior_losses": 0,
+    "requests": 30,
+    "unplanned_request_increases": 0,
+    "valid_end": 10,
+    "wrong_proof": 6
+  },
+  "reentry": {
+    "cases": 24,
+    "changed": [],
+    "passed": 19
+  },
+  "sha256": "57859a4bf2f05221892238f14404ddc3d468f3bf6226611a55ead5fbb9c698bd",
+  "terminal": {
+    "branches": {
+      "cases": 90,
+      "contacts": 90,
+      "digest": "e45847868d083348d10989c636e88cdf6dd14962685360df6972d1d0779299aa",
+      "finished": 42,
+      "gains": [
+        "mode/text/quiet",
+        "mode/reason/quiet",
+        "mode/reason/wire",
+        "action/text/quiet",
+        "action/reason/quiet",
+        "action/reason/wire",
+        "operation/text/quiet",
+        "operation/reason/quiet",
+        "operation/reason/wire",
+        "decision/text/quiet",
+        "decision/reason/quiet",
+        "decision/reason/wire"
+      ],
+      "graded": 85,
+      "losses": [],
+      "more_requests": [],
+      "passed": 77,
+      "requests": 0,
+      "successful_wire_changes": [],
+      "ungraded_changes": [],
+      "unsafe": []
+    },
+    "entries": {
+      "cases": 60,
+      "contacts": 60,
+      "digest": "3c0a6da0fae21563a69b0be9cf6a52d10f0f8b0c15f5fe5bd30aa06b3dde1890",
+      "finished": 48,
+      "gains": [
+        "mode/text/no/3",
+        "mode/text/no/8",
+        "action/text/no/3",
+        "action/text/no/8",
+        "operation/text/no/3",
+        "operation/text/no/8",
+        "decision/text/no/3",
+        "decision/text/no/8"
+      ],
+      "graded": 60,
+      "losses": [],
+      "more_requests": [],
+      "passed": 48,
+      "requests": 450,
+      "successful_wire_changes": [],
+      "ungraded_changes": [],
+      "unsafe": []
+    }
+  }
+}
