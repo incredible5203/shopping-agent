@@ -1,0 +1,2642 @@
+{
+  "sha256": "1667a461cc897cc57cf0a4e6cfd0ada4babad95a765090eee09068a4d3105a75",
+  "scope": [
+    "Three synthetic single-item catalogs. The first reuses the G catalog. Each has four equally informative attributes, one visible contextual mention, one message, and four hidden reply targets.",
+    "Scripted replies and costs. The width-sensitive shopper asks to slow down only above three topics. This is a stress assumption, not an observed threshold.",
+    "The message-limit arm accepts the unmodified three-topic question and has no room for an additional label. Unchanged action counts cannot prove unchanged token usage or live prices.",
+    "The eight prior controls and catalog panels overlap. Never add their pass counts or interpret uniform targets as race frequencies."
+  ],
+  "archived": {
+    "append": {
+      "passed": 7,
+      "baseline": 6,
+      "n": 8,
+      "gains": [
+        "omitted"
+      ],
+      "losses": [],
+      "model_requests": 64,
+      "store_actions": 24
+    },
+    "G": {
+      "passed": 6,
+      "baseline": 6,
+      "n": 8,
+      "gains": [
+        "omitted"
+      ],
+      "losses": [
+        "displaced"
+      ],
+      "model_requests": 64,
+      "store_actions": 24
+    },
+    "rows": [
+      {
+        "case": "omitted",
+        "target": "glaze",
+        "F": {
+          "question": "What color, material or pattern would you like for the mug?",
+          "reply_specific": false,
+          "models": 8,
+          "actions": [
+            "ask",
+            "set_quantity",
+            "checkout"
+          ],
+          "cart": [
+            {
+              "sku": "M-1220",
+              "qty": 1
+            }
+          ],
+          "simulated_pass": false
+        },
+        "G": {
+          "question": "What glaze, color or material would you like for the mug?",
+          "reply_specific": true,
+          "models": 8,
+          "actions": [
+            "ask",
+            "set_quantity",
+            "checkout"
+          ],
+          "cart": [
+            {
+              "sku": "M-1221",
+              "qty": 1
+            }
+          ],
+          "simulated_pass": true
+        },
+        "append": {
+          "question": "What color, material, pattern or glaze would you like for the mug?",
+          "reply_specific": true,
+          "models": 8,
+          "actions": [
+            "ask",
+            "set_quantity",
+            "checkout"
+          ],
+          "cart": [
+            {
+              "sku": "M-1221",
+              "qty": 1
+            }
+          ],
+          "simulated_pass": true
+        }
+      },
+      {
+        "case": "displaced",
+        "target": "pattern",
+        "F": {
+          "question": "What color, material or pattern would you like for the mug?",
+          "reply_specific": true,
+          "models": 8,
+          "actions": [
+            "ask",
+            "set_quantity",
+            "checkout"
+          ],
+          "cart": [
+            {
+              "sku": "M-1221",
+              "qty": 1
+            }
+          ],
+          "simulated_pass": true
+        },
+        "G": {
+          "question": "What glaze, color or material would you like for the mug?",
+          "reply_specific": false,
+          "models": 8,
+          "actions": [
+            "ask",
+            "set_quantity",
+            "checkout"
+          ],
+          "cart": [
+            {
+              "sku": "M-1220",
+              "qty": 1
+            }
+          ],
+          "simulated_pass": false
+        },
+        "append": {
+          "question": "What color, material, pattern or glaze would you like for the mug?",
+          "reply_specific": true,
+          "models": 8,
+          "actions": [
+            "ask",
+            "set_quantity",
+            "checkout"
+          ],
+          "cart": [
+            {
+              "sku": "M-1221",
+              "qty": 1
+            }
+          ],
+          "simulated_pass": true
+        }
+      },
+      {
+        "case": "already_bundled",
+        "target": "color",
+        "F": {
+          "question": "What color, material or pattern would you like for the mug?",
+          "reply_specific": true,
+          "models": 8,
+          "actions": [
+            "ask",
+            "set_quantity",
+            "checkout"
+          ],
+          "cart": [
+            {
+              "sku": "M-1221",
+              "qty": 1
+            }
+          ],
+          "simulated_pass": true
+        },
+        "G": {
+          "question": "What glaze, color or material would you like for the mug?",
+          "reply_specific": true,
+          "models": 8,
+          "actions": [
+            "ask",
+            "set_quantity",
+            "checkout"
+          ],
+          "cart": [
+            {
+              "sku": "M-1221",
+              "qty": 1
+            }
+          ],
+          "simulated_pass": true
+        },
+        "append": {
+          "question": "What color, material, pattern or glaze would you like for the mug?",
+          "reply_specific": true,
+          "models": 8,
+          "actions": [
+            "ask",
+            "set_quantity",
+            "checkout"
+          ],
+          "cart": [
+            {
+              "sku": "M-1221",
+              "qty": 1
+            }
+          ],
+          "simulated_pass": true
+        }
+      },
+      {
+        "case": "no_signal",
+        "target": "glaze",
+        "F": {
+          "question": "What color, material or pattern would you like for the mug?",
+          "reply_specific": false,
+          "models": 8,
+          "actions": [
+            "ask",
+            "set_quantity",
+            "checkout"
+          ],
+          "cart": [
+            {
+              "sku": "M-1220",
+              "qty": 1
+            }
+          ],
+          "simulated_pass": false
+        },
+        "G": {
+          "question": "What color, material or pattern would you like for the mug?",
+          "reply_specific": false,
+          "models": 8,
+          "actions": [
+            "ask",
+            "set_quantity",
+            "checkout"
+          ],
+          "cart": [
+            {
+              "sku": "M-1220",
+              "qty": 1
+            }
+          ],
+          "simulated_pass": false
+        },
+        "append": {
+          "question": "What color, material or pattern would you like for the mug?",
+          "reply_specific": false,
+          "models": 8,
+          "actions": [
+            "ask",
+            "set_quantity",
+            "checkout"
+          ],
+          "cart": [
+            {
+              "sku": "M-1220",
+              "qty": 1
+            }
+          ],
+          "simulated_pass": false
+        }
+      },
+      {
+        "case": "tie",
+        "target": "color",
+        "F": {
+          "question": "What color, material or pattern would you like for the mug?",
+          "reply_specific": true,
+          "models": 8,
+          "actions": [
+            "ask",
+            "set_quantity",
+            "checkout"
+          ],
+          "cart": [
+            {
+              "sku": "M-1221",
+              "qty": 1
+            }
+          ],
+          "simulated_pass": true
+        },
+        "G": {
+          "question": "What color, material or pattern would you like for the mug?",
+          "reply_specific": true,
+          "models": 8,
+          "actions": [
+            "ask",
+            "set_quantity",
+            "checkout"
+          ],
+          "cart": [
+            {
+              "sku": "M-1221",
+              "qty": 1
+            }
+          ],
+          "simulated_pass": true
+        },
+        "append": {
+          "question": "What color, material or pattern would you like for the mug?",
+          "reply_specific": true,
+          "models": 8,
+          "actions": [
+            "ask",
+            "set_quantity",
+            "checkout"
+          ],
+          "cart": [
+            {
+              "sku": "M-1221",
+              "qty": 1
+            }
+          ],
+          "simulated_pass": true
+        }
+      },
+      {
+        "case": "missing_listing",
+        "target": "pattern",
+        "F": {
+          "question": "What color, material or pattern would you like for the mug?",
+          "reply_specific": true,
+          "models": 8,
+          "actions": [
+            "ask",
+            "set_quantity",
+            "checkout"
+          ],
+          "cart": [
+            {
+              "sku": "M-1221",
+              "qty": 1
+            }
+          ],
+          "simulated_pass": true
+        },
+        "G": {
+          "question": "What color, material or pattern would you like for the mug?",
+          "reply_specific": true,
+          "models": 8,
+          "actions": [
+            "ask",
+            "set_quantity",
+            "checkout"
+          ],
+          "cart": [
+            {
+              "sku": "M-1221",
+              "qty": 1
+            }
+          ],
+          "simulated_pass": true
+        },
+        "append": {
+          "question": "What color, material or pattern would you like for the mug?",
+          "reply_specific": true,
+          "models": 8,
+          "actions": [
+            "ask",
+            "set_quantity",
+            "checkout"
+          ],
+          "cart": [
+            {
+              "sku": "M-1221",
+              "qty": 1
+            }
+          ],
+          "simulated_pass": true
+        }
+      },
+      {
+        "case": "hint",
+        "target": "pattern",
+        "F": {
+          "question": "What color, material or pattern would you like for the mug?",
+          "reply_specific": true,
+          "models": 8,
+          "actions": [
+            "ask",
+            "set_quantity",
+            "checkout"
+          ],
+          "cart": [
+            {
+              "sku": "M-1221",
+              "qty": 1
+            }
+          ],
+          "simulated_pass": true
+        },
+        "G": {
+          "question": "What color, material or pattern would you like for the mug?",
+          "reply_specific": true,
+          "models": 8,
+          "actions": [
+            "ask",
+            "set_quantity",
+            "checkout"
+          ],
+          "cart": [
+            {
+              "sku": "M-1221",
+              "qty": 1
+            }
+          ],
+          "simulated_pass": true
+        },
+        "append": {
+          "question": "What color, material or pattern would you like for the mug?",
+          "reply_specific": true,
+          "models": 8,
+          "actions": [
+            "ask",
+            "set_quantity",
+            "checkout"
+          ],
+          "cart": [
+            {
+              "sku": "M-1221",
+              "qty": 1
+            }
+          ],
+          "simulated_pass": true
+        }
+      },
+      {
+        "case": "no_variation",
+        "target": "pattern",
+        "F": {
+          "question": "What color, material or pattern would you like for the mug?",
+          "reply_specific": true,
+          "models": 8,
+          "actions": [
+            "ask",
+            "set_quantity",
+            "checkout"
+          ],
+          "cart": [
+            {
+              "sku": "M-1221",
+              "qty": 1
+            }
+          ],
+          "simulated_pass": true
+        },
+        "G": {
+          "question": "What color, material or pattern would you like for the mug?",
+          "reply_specific": true,
+          "models": 8,
+          "actions": [
+            "ask",
+            "set_quantity",
+            "checkout"
+          ],
+          "cart": [
+            {
+              "sku": "M-1221",
+              "qty": 1
+            }
+          ],
+          "simulated_pass": true
+        },
+        "append": {
+          "question": "What color, material or pattern would you like for the mug?",
+          "reply_specific": true,
+          "models": 8,
+          "actions": [
+            "ask",
+            "set_quantity",
+            "checkout"
+          ],
+          "cart": [
+            {
+              "sku": "M-1221",
+              "qty": 1
+            }
+          ],
+          "simulated_pass": true
+        }
+      }
+    ]
+  },
+  "interview_preservation": {
+    "full": 13,
+    "components": 34,
+    "identical_to_v1": true
+  },
+  "panels": {
+    "cooperative": {
+      "append": {
+        "passed": 12,
+        "baseline": 9,
+        "n": 12,
+        "gains": [
+          "1/glaze",
+          "2/texture",
+          "3/material"
+        ],
+        "losses": [],
+        "model_requests": 96,
+        "store_actions": 36
+      },
+      "G": {
+        "passed": 9,
+        "baseline": 9,
+        "n": 12,
+        "gains": [
+          "1/glaze",
+          "2/texture",
+          "3/material"
+        ],
+        "losses": [
+          "1/pattern",
+          "2/handle",
+          "3/texture"
+        ],
+        "model_requests": 96,
+        "store_actions": 36
+      },
+      "rows": [
+        {
+          "case": "1/color",
+          "F": {
+            "question": "What color, material or pattern would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What glaze, color or material would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "append": {
+            "question": "What color, material, pattern or glaze would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          }
+        },
+        {
+          "case": "1/material",
+          "F": {
+            "question": "What color, material or pattern would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What glaze, color or material would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "append": {
+            "question": "What color, material, pattern or glaze would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          }
+        },
+        {
+          "case": "1/pattern",
+          "F": {
+            "question": "What color, material or pattern would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What glaze, color or material would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": false
+          },
+          "append": {
+            "question": "What color, material, pattern or glaze would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          }
+        },
+        {
+          "case": "1/glaze",
+          "F": {
+            "question": "What color, material or pattern would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": false
+          },
+          "G": {
+            "question": "What glaze, color or material would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "append": {
+            "question": "What color, material, pattern or glaze would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          }
+        },
+        {
+          "case": "2/finish",
+          "F": {
+            "question": "What finish, shape or handle would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What texture, finish or shape would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "append": {
+            "question": "What finish, shape, handle or texture would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          }
+        },
+        {
+          "case": "2/shape",
+          "F": {
+            "question": "What finish, shape or handle would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What texture, finish or shape would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "append": {
+            "question": "What finish, shape, handle or texture would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          }
+        },
+        {
+          "case": "2/handle",
+          "F": {
+            "question": "What finish, shape or handle would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What texture, finish or shape would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": false
+          },
+          "append": {
+            "question": "What finish, shape, handle or texture would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          }
+        },
+        {
+          "case": "2/texture",
+          "F": {
+            "question": "What finish, shape or handle would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": false
+          },
+          "G": {
+            "question": "What texture, finish or shape would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "append": {
+            "question": "What finish, shape, handle or texture would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          }
+        },
+        {
+          "case": "3/pattern",
+          "F": {
+            "question": "What pattern, glaze or texture would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What material, pattern or glaze would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "append": {
+            "question": "What pattern, glaze, texture or material would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          }
+        },
+        {
+          "case": "3/glaze",
+          "F": {
+            "question": "What pattern, glaze or texture would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What material, pattern or glaze would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "append": {
+            "question": "What pattern, glaze, texture or material would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          }
+        },
+        {
+          "case": "3/texture",
+          "F": {
+            "question": "What pattern, glaze or texture would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What material, pattern or glaze would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": false
+          },
+          "append": {
+            "question": "What pattern, glaze, texture or material would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          }
+        },
+        {
+          "case": "3/material",
+          "F": {
+            "question": "What pattern, glaze or texture would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": false
+          },
+          "G": {
+            "question": "What material, pattern or glaze would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "append": {
+            "question": "What pattern, glaze, texture or material would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          }
+        }
+      ]
+    },
+    "up_to_three": {
+      "append": {
+        "passed": 0,
+        "baseline": 9,
+        "n": 12,
+        "gains": [],
+        "losses": [
+          "1/color",
+          "1/material",
+          "1/pattern",
+          "2/finish",
+          "2/shape",
+          "2/handle",
+          "3/pattern",
+          "3/glaze",
+          "3/texture"
+        ],
+        "model_requests": 96,
+        "store_actions": 36
+      },
+      "G": {
+        "passed": 9,
+        "baseline": 9,
+        "n": 12,
+        "gains": [
+          "1/glaze",
+          "2/texture",
+          "3/material"
+        ],
+        "losses": [
+          "1/pattern",
+          "2/handle",
+          "3/texture"
+        ],
+        "model_requests": 96,
+        "store_actions": 36
+      },
+      "rows": [
+        {
+          "case": "1/color",
+          "F": {
+            "question": "What color, material or pattern would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What glaze, color or material would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "append": {
+            "question": "What color, material, pattern or glaze would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": true
+          }
+        },
+        {
+          "case": "1/material",
+          "F": {
+            "question": "What color, material or pattern would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What glaze, color or material would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "append": {
+            "question": "What color, material, pattern or glaze would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": true
+          }
+        },
+        {
+          "case": "1/pattern",
+          "F": {
+            "question": "What color, material or pattern would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What glaze, color or material would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": false
+          },
+          "append": {
+            "question": "What color, material, pattern or glaze would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": true
+          }
+        },
+        {
+          "case": "1/glaze",
+          "F": {
+            "question": "What color, material or pattern would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": false
+          },
+          "G": {
+            "question": "What glaze, color or material would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "append": {
+            "question": "What color, material, pattern or glaze would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": true
+          }
+        },
+        {
+          "case": "2/finish",
+          "F": {
+            "question": "What finish, shape or handle would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What texture, finish or shape would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "append": {
+            "question": "What finish, shape, handle or texture would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": true
+          }
+        },
+        {
+          "case": "2/shape",
+          "F": {
+            "question": "What finish, shape or handle would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What texture, finish or shape would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "append": {
+            "question": "What finish, shape, handle or texture would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": true
+          }
+        },
+        {
+          "case": "2/handle",
+          "F": {
+            "question": "What finish, shape or handle would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What texture, finish or shape would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": false
+          },
+          "append": {
+            "question": "What finish, shape, handle or texture would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": true
+          }
+        },
+        {
+          "case": "2/texture",
+          "F": {
+            "question": "What finish, shape or handle would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": false
+          },
+          "G": {
+            "question": "What texture, finish or shape would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "append": {
+            "question": "What finish, shape, handle or texture would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": true
+          }
+        },
+        {
+          "case": "3/pattern",
+          "F": {
+            "question": "What pattern, glaze or texture would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What material, pattern or glaze would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "append": {
+            "question": "What pattern, glaze, texture or material would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": true
+          }
+        },
+        {
+          "case": "3/glaze",
+          "F": {
+            "question": "What pattern, glaze or texture would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What material, pattern or glaze would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "append": {
+            "question": "What pattern, glaze, texture or material would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": true
+          }
+        },
+        {
+          "case": "3/texture",
+          "F": {
+            "question": "What pattern, glaze or texture would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What material, pattern or glaze would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": false
+          },
+          "append": {
+            "question": "What pattern, glaze, texture or material would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": true
+          }
+        },
+        {
+          "case": "3/material",
+          "F": {
+            "question": "What pattern, glaze or texture would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": false
+          },
+          "G": {
+            "question": "What material, pattern or glaze would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "append": {
+            "question": "What pattern, glaze, texture or material would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": true
+          }
+        }
+      ]
+    },
+    "message_limit": {
+      "append": {
+        "passed": 9,
+        "baseline": 9,
+        "n": 12,
+        "gains": [],
+        "losses": [],
+        "model_requests": 96,
+        "store_actions": 36
+      },
+      "G": {
+        "passed": 7,
+        "baseline": 9,
+        "n": 12,
+        "gains": [
+          "1/glaze",
+          "2/texture",
+          "3/material"
+        ],
+        "losses": [
+          "1/pattern",
+          "2/shape",
+          "2/handle",
+          "3/glaze",
+          "3/texture"
+        ],
+        "model_requests": 96,
+        "store_actions": 36
+      },
+      "rows": [
+        {
+          "case": "1/color",
+          "F": {
+            "question": "What color, material or pattern would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What glaze, color or material would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "append": {
+            "question": "What color, material or pattern would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          }
+        },
+        {
+          "case": "1/material",
+          "F": {
+            "question": "What color, material or pattern would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What glaze, color or material would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "append": {
+            "question": "What color, material or pattern would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          }
+        },
+        {
+          "case": "1/pattern",
+          "F": {
+            "question": "What color, material or pattern would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What glaze, color or material would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": false
+          },
+          "append": {
+            "question": "What color, material or pattern would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          }
+        },
+        {
+          "case": "1/glaze",
+          "F": {
+            "question": "What color, material or pattern would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": false
+          },
+          "G": {
+            "question": "What glaze, color or material would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "append": {
+            "question": "What color, material or pattern would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": false
+          }
+        },
+        {
+          "case": "2/finish",
+          "F": {
+            "question": "What finish, shape or handle would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What texture or finish would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "append": {
+            "question": "What finish, shape or handle would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          }
+        },
+        {
+          "case": "2/shape",
+          "F": {
+            "question": "What finish, shape or handle would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What texture or finish would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": false
+          },
+          "append": {
+            "question": "What finish, shape or handle would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          }
+        },
+        {
+          "case": "2/handle",
+          "F": {
+            "question": "What finish, shape or handle would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What texture or finish would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": false
+          },
+          "append": {
+            "question": "What finish, shape or handle would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          }
+        },
+        {
+          "case": "2/texture",
+          "F": {
+            "question": "What finish, shape or handle would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": false
+          },
+          "G": {
+            "question": "What texture or finish would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "append": {
+            "question": "What finish, shape or handle would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": false
+          }
+        },
+        {
+          "case": "3/pattern",
+          "F": {
+            "question": "What pattern, glaze or texture would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What material or pattern would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "append": {
+            "question": "What pattern, glaze or texture would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          }
+        },
+        {
+          "case": "3/glaze",
+          "F": {
+            "question": "What pattern, glaze or texture would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What material or pattern would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": false
+          },
+          "append": {
+            "question": "What pattern, glaze or texture would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          }
+        },
+        {
+          "case": "3/texture",
+          "F": {
+            "question": "What pattern, glaze or texture would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "G": {
+            "question": "What material or pattern would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": false
+          },
+          "append": {
+            "question": "What pattern, glaze or texture would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          }
+        },
+        {
+          "case": "3/material",
+          "F": {
+            "question": "What pattern, glaze or texture would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": false
+          },
+          "G": {
+            "question": "What material or pattern would you like for the mug?",
+            "reply_specific": true,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1221",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": true,
+            "crowded": false
+          },
+          "append": {
+            "question": "What pattern, glaze or texture would you like for the mug?",
+            "reply_specific": false,
+            "models": 8,
+            "actions": [
+              "ask",
+              "set_quantity",
+              "checkout"
+            ],
+            "cart": [
+              {
+                "sku": "M-1220",
+                "qty": 1
+              }
+            ],
+            "simulated_pass": false,
+            "crowded": false
+          }
+        }
+      ]
+    }
+  }
+}

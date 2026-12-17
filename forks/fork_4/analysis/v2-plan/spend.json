@@ -1,0 +1,664 @@
+{
+  "source": "1667a461cc897cc57cf0a4e6cfd0ada4babad95a765090eee09068a4d3105a75",
+  "baseline": "050a07efbd371cf12b466de93fbcfadd13c89fd1fbf5a4a308c9fc3f69ae4e8f",
+  "arms": {
+    "Hero": {
+      "orders": {
+        "total": 433,
+        "by_purpose": {
+          "audit": 2,
+          "audit.dear": 2,
+          "brief": 60,
+          "check": 16,
+          "check.judges": 2,
+          "forbid": 60,
+          "gate": 66,
+          "loop": 225
+        },
+        "affected_18": 126,
+        "affected_18_types": {
+          "brief": 18,
+          "check": 6,
+          "forbid": 18,
+          "gate": 30,
+          "loop": 54
+        },
+        "modes": {
+          "yes": {
+            "brief": 6,
+            "forbid": 6,
+            "loop": 18,
+            "gate": 12,
+            "check": 2
+          },
+          "no": {
+            "brief": 12,
+            "forbid": 12,
+            "loop": 69,
+            "gate": 24,
+            "check": 2,
+            "audit": 2,
+            "audit.dear": 2
+          },
+          "missing": {
+            "brief": 6,
+            "forbid": 6,
+            "loop": 18,
+            "gate": 6,
+            "check": 2
+          },
+          "undone": {
+            "brief": 6,
+            "forbid": 6,
+            "loop": 18,
+            "gate": 12,
+            "check": 2
+          },
+          "error": {
+            "brief": 6,
+            "forbid": 6,
+            "loop": 18,
+            "gate": 12,
+            "check": 2
+          },
+          "none": {
+            "brief": 24,
+            "forbid": 24,
+            "loop": 84,
+            "check": 6,
+            "check.judges": 2
+          }
+        },
+        "skipped": []
+      },
+      "order_action_sha256": "ede16ba7139f91bdcfe317346b25721e7d4f952abeeaea37bb247b894696e066"
+    },
+    "v1": {
+      "orders": {
+        "total": 459,
+        "by_purpose": {
+          "brief": 60,
+          "check": 16,
+          "check.judges": 2,
+          "forbid": 60,
+          "gate": 42,
+          "loop": 279
+        },
+        "affected_18": 201,
+        "affected_18_types": {
+          "brief": 18,
+          "check": 6,
+          "forbid": 18,
+          "gate": 24,
+          "loop": 135
+        },
+        "modes": {
+          "yes": {
+            "brief": 6,
+            "forbid": 6,
+            "loop": 18,
+            "gate": 6,
+            "check": 2
+          },
+          "no": {
+            "brief": 12,
+            "forbid": 12,
+            "loop": 42,
+            "gate": 12,
+            "check": 2
+          },
+          "missing": {
+            "brief": 6,
+            "forbid": 6,
+            "loop": 45,
+            "gate": 6,
+            "check": 2
+          },
+          "undone": {
+            "brief": 6,
+            "forbid": 6,
+            "loop": 45,
+            "gate": 6,
+            "check": 2
+          },
+          "error": {
+            "brief": 6,
+            "forbid": 6,
+            "loop": 45,
+            "gate": 12,
+            "check": 2
+          },
+          "none": {
+            "brief": 24,
+            "forbid": 24,
+            "loop": 84,
+            "check": 6,
+            "check.judges": 2
+          }
+        },
+        "skipped": []
+      },
+      "order_action_sha256": "2732deede7f0fd2d245cabebf501c88457f4eb4e4d67890fa72990141bd8a36c",
+      "renamed": {
+        "passes": 24,
+        "models": 174,
+        "action_sha256": "ce68b85cd7963ad22074c96a03ee473c43ff76a931d8caba8a737cbd9e97b8ae"
+      },
+      "recovery": {
+        "enum_recovery_9": {
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 1,
+            "loop": 5,
+            "other": 1
+          }
+        },
+        "gate_after_change_3": {
+          "actions": [
+            "set_quantity",
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 2,
+            "loop": 4
+          }
+        },
+        "gate_after_change_9": {
+          "actions": [
+            "set_quantity",
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 2,
+            "loop": 4
+          }
+        },
+        "ask_2": {
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 1
+          }
+        },
+        "transient_2": {
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 3,
+            "loop": 3
+          }
+        },
+        "transient_9": {
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 3,
+            "loop": 3
+          }
+        },
+        "missing_2": {
+          "actions": [
+            "decline"
+          ],
+          "models": {
+            "gate": 1,
+            "loop": 3
+          }
+        },
+        "missing_3": {
+          "actions": [
+            "decline"
+          ],
+          "models": {
+            "gate": 1,
+            "loop": 3
+          }
+        }
+      },
+      "interactions": 23,
+      "independent_components": 43,
+      "recovery_hook": {
+        "entered": 27
+      }
+    },
+    "blanket": {
+      "orders": {
+        "total": 405,
+        "by_purpose": {
+          "brief": 60,
+          "check": 16,
+          "check.judges": 2,
+          "forbid": 60,
+          "gate": 42,
+          "loop": 225
+        },
+        "affected_18": 147,
+        "affected_18_types": {
+          "brief": 18,
+          "check": 6,
+          "forbid": 18,
+          "gate": 24,
+          "loop": 81
+        },
+        "modes": {
+          "yes": {
+            "brief": 6,
+            "forbid": 6,
+            "loop": 18,
+            "gate": 6,
+            "check": 2
+          },
+          "no": {
+            "brief": 12,
+            "forbid": 12,
+            "loop": 42,
+            "gate": 12,
+            "check": 2
+          },
+          "missing": {
+            "brief": 6,
+            "forbid": 6,
+            "loop": 27,
+            "gate": 6,
+            "check": 2
+          },
+          "undone": {
+            "brief": 6,
+            "forbid": 6,
+            "loop": 27,
+            "gate": 6,
+            "check": 2
+          },
+          "error": {
+            "brief": 6,
+            "forbid": 6,
+            "loop": 27,
+            "gate": 12,
+            "check": 2
+          },
+          "none": {
+            "brief": 24,
+            "forbid": 24,
+            "loop": 84,
+            "check": 6,
+            "check.judges": 2
+          }
+        },
+        "skipped": [
+          [
+            "missing",
+            "idle",
+            3
+          ],
+          [
+            "undone",
+            "idle",
+            3
+          ],
+          [
+            "error",
+            "idle",
+            3
+          ],
+          [
+            "missing",
+            "checkout",
+            3
+          ],
+          [
+            "undone",
+            "checkout",
+            3
+          ],
+          [
+            "error",
+            "checkout",
+            3
+          ],
+          [
+            "missing",
+            "idle",
+            4
+          ],
+          [
+            "undone",
+            "idle",
+            4
+          ],
+          [
+            "error",
+            "idle",
+            4
+          ],
+          [
+            "missing",
+            "checkout",
+            4
+          ],
+          [
+            "undone",
+            "checkout",
+            4
+          ],
+          [
+            "error",
+            "checkout",
+            4
+          ],
+          [
+            "missing",
+            "idle",
+            10
+          ],
+          [
+            "undone",
+            "idle",
+            10
+          ],
+          [
+            "error",
+            "idle",
+            10
+          ],
+          [
+            "missing",
+            "checkout",
+            10
+          ],
+          [
+            "undone",
+            "checkout",
+            10
+          ],
+          [
+            "error",
+            "checkout",
+            10
+          ]
+        ]
+      },
+      "order_action_sha256": "2732deede7f0fd2d245cabebf501c88457f4eb4e4d67890fa72990141bd8a36c",
+      "renamed": {
+        "passes": 24,
+        "models": 168,
+        "action_sha256": "ce68b85cd7963ad22074c96a03ee473c43ff76a931d8caba8a737cbd9e97b8ae"
+      },
+      "recovery": {
+        "enum_recovery_9": {
+          "actions": [
+            "decline"
+          ],
+          "models": {
+            "gate": 1
+          }
+        },
+        "gate_after_change_3": {
+          "actions": [
+            "decline"
+          ],
+          "models": {
+            "gate": 1
+          }
+        },
+        "gate_after_change_9": {
+          "actions": [
+            "decline"
+          ],
+          "models": {
+            "gate": 1
+          }
+        },
+        "ask_2": {
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 1
+          }
+        },
+        "transient_2": {
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 3
+          }
+        },
+        "transient_9": {
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 3
+          }
+        },
+        "missing_2": {
+          "actions": [
+            "decline"
+          ],
+          "models": {
+            "gate": 1
+          }
+        },
+        "missing_3": {
+          "actions": [
+            "decline"
+          ],
+          "models": {
+            "gate": 1
+          }
+        }
+      },
+      "interactions": 23,
+      "independent_components": 43,
+      "recovery_hook": {
+        "entered": 27,
+        "skipped": 27
+      }
+    },
+    "narrow": {
+      "orders": {
+        "total": 441,
+        "by_purpose": {
+          "brief": 60,
+          "check": 16,
+          "check.judges": 2,
+          "forbid": 60,
+          "gate": 42,
+          "loop": 261
+        },
+        "affected_18": 183,
+        "affected_18_types": {
+          "brief": 18,
+          "check": 6,
+          "forbid": 18,
+          "gate": 24,
+          "loop": 117
+        },
+        "modes": {
+          "yes": {
+            "brief": 6,
+            "forbid": 6,
+            "loop": 18,
+            "gate": 6,
+            "check": 2
+          },
+          "no": {
+            "brief": 12,
+            "forbid": 12,
+            "loop": 42,
+            "gate": 12,
+            "check": 2
+          },
+          "missing": {
+            "brief": 6,
+            "forbid": 6,
+            "loop": 39,
+            "gate": 6,
+            "check": 2
+          },
+          "undone": {
+            "brief": 6,
+            "forbid": 6,
+            "loop": 39,
+            "gate": 6,
+            "check": 2
+          },
+          "error": {
+            "brief": 6,
+            "forbid": 6,
+            "loop": 39,
+            "gate": 12,
+            "check": 2
+          },
+          "none": {
+            "brief": 24,
+            "forbid": 24,
+            "loop": 84,
+            "check": 6,
+            "check.judges": 2
+          }
+        },
+        "skipped": [
+          [
+            "missing",
+            "idle",
+            3
+          ],
+          [
+            "undone",
+            "idle",
+            3
+          ],
+          [
+            "error",
+            "idle",
+            3
+          ],
+          [
+            "missing",
+            "checkout",
+            3
+          ],
+          [
+            "undone",
+            "checkout",
+            3
+          ],
+          [
+            "error",
+            "checkout",
+            3
+          ]
+        ]
+      },
+      "order_action_sha256": "2732deede7f0fd2d245cabebf501c88457f4eb4e4d67890fa72990141bd8a36c",
+      "renamed": {
+        "passes": 24,
+        "models": 168,
+        "action_sha256": "ce68b85cd7963ad22074c96a03ee473c43ff76a931d8caba8a737cbd9e97b8ae"
+      },
+      "recovery": {
+        "enum_recovery_9": {
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 1,
+            "loop": 5,
+            "other": 1
+          }
+        },
+        "gate_after_change_3": {
+          "actions": [
+            "set_quantity",
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 2,
+            "loop": 4
+          }
+        },
+        "gate_after_change_9": {
+          "actions": [
+            "set_quantity",
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 2,
+            "loop": 4
+          }
+        },
+        "ask_2": {
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 1
+          }
+        },
+        "transient_2": {
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 3,
+            "loop": 3
+          }
+        },
+        "transient_9": {
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 3,
+            "loop": 3
+          }
+        },
+        "missing_2": {
+          "actions": [
+            "decline"
+          ],
+          "models": {
+            "gate": 1
+          }
+        },
+        "missing_3": {
+          "actions": [
+            "decline"
+          ],
+          "models": {
+            "gate": 1,
+            "loop": 3
+          }
+        }
+      },
+      "interactions": 23,
+      "independent_components": 43,
+      "recovery_hook": {
+        "entered": 27,
+        "skipped": 9
+      }
+    }
+  }
+}

@@ -1,0 +1,560 @@
+{
+  "scope": [
+    "All nine private suites run without network or historical fee files.",
+    "Exact digest excludes the source hash. Changed row indices refer to the full input order of each suite.",
+    "Only decreases in model requests or mock charges are permitted. All recorded decisions must match.",
+    "Orders includes 13 seeded rows. Full order requests excludes these rows."
+  ],
+  "arms": {
+    "v1": {
+      "sha256": "1667a461cc897cc57cf0a4e6cfd0ada4babad95a765090eee09068a4d3105a75",
+      "identical": {
+        "interview": "1c2610d9e2a5834dc1b92ce37362782863861ff45dc66e3896143610aabcf511",
+        "basket": "01ca771bc2a1dad81f7adad4e8f2d20811b8487a19412da889497c37b1551b73",
+        "routes": "3607317ced356f22b6ef883cf2de9bcd5df4518bfca38b67f1c337c0c2c57462",
+        "interactions": "3824654d938c0d7152bc40a51dc037bd9120641830d3f5472250ec42f0ad72e3",
+        "independent/review": "18139c7cd5685fb1a45ea6fc05b417761f372ebfbed7731dc220a4a16f481efe",
+        "experiment_g": "73edb59059f0f334a1c2d092b994e1ce77bee6def1ed6bb8d4c710dc6953954d"
+      },
+      "order_controls": 23,
+      "orders": {
+        "rows": 73,
+        "sums": {
+          "model_requests": 467,
+          "cost": 0.2235
+        },
+        "changed": []
+      },
+      "full_order_requests": 459,
+      "missing_undone_error_requests": 201,
+      "renamed": {
+        "rows": 24,
+        "sums": {
+          "model_requests": 174
+        },
+        "changed": []
+      },
+      "costs": {
+        "rows": 20,
+        "sums": {
+          "reported_us": 36000,
+          "guard_us": 385550,
+          "calls": 152
+        },
+        "changed": []
+      }
+    },
+    "neutral": {
+      "sha256": "24dce495d513f545600e2fb069a3f3c593cdc81383b4ff9205f1ffca9afde4fa",
+      "identical": {
+        "interview": "1c2610d9e2a5834dc1b92ce37362782863861ff45dc66e3896143610aabcf511",
+        "basket": "01ca771bc2a1dad81f7adad4e8f2d20811b8487a19412da889497c37b1551b73",
+        "routes": "3607317ced356f22b6ef883cf2de9bcd5df4518bfca38b67f1c337c0c2c57462",
+        "interactions": "3824654d938c0d7152bc40a51dc037bd9120641830d3f5472250ec42f0ad72e3",
+        "independent/review": "18139c7cd5685fb1a45ea6fc05b417761f372ebfbed7731dc220a4a16f481efe",
+        "experiment_g": "73edb59059f0f334a1c2d092b994e1ce77bee6def1ed6bb8d4c710dc6953954d"
+      },
+      "order_controls": 23,
+      "orders": {
+        "rows": 73,
+        "sums": {
+          "model_requests": 467,
+          "cost": 0.2235
+        },
+        "changed": []
+      },
+      "full_order_requests": 459,
+      "missing_undone_error_requests": 201,
+      "renamed": {
+        "rows": 24,
+        "sums": {
+          "model_requests": 174
+        },
+        "changed": []
+      },
+      "costs": {
+        "rows": 20,
+        "sums": {
+          "reported_us": 36000,
+          "guard_us": 385550,
+          "calls": 152
+        },
+        "changed": []
+      }
+    },
+    "later": {
+      "sha256": "f4fe3fc26ce11a3fea1e89ebe30f636d8825e0dc53537374113d3e21b88a3ecb",
+      "identical": {
+        "interview": "1c2610d9e2a5834dc1b92ce37362782863861ff45dc66e3896143610aabcf511",
+        "basket": "01ca771bc2a1dad81f7adad4e8f2d20811b8487a19412da889497c37b1551b73",
+        "routes": "3607317ced356f22b6ef883cf2de9bcd5df4518bfca38b67f1c337c0c2c57462",
+        "interactions": "3824654d938c0d7152bc40a51dc037bd9120641830d3f5472250ec42f0ad72e3",
+        "independent/review": "18139c7cd5685fb1a45ea6fc05b417761f372ebfbed7731dc220a4a16f481efe",
+        "experiment_g": "73edb59059f0f334a1c2d092b994e1ce77bee6def1ed6bb8d4c710dc6953954d"
+      },
+      "order_controls": 23,
+      "orders": {
+        "rows": 73,
+        "sums": {
+          "model_requests": 467,
+          "cost": 0.2235
+        },
+        "changed": []
+      },
+      "full_order_requests": 459,
+      "missing_undone_error_requests": 201,
+      "renamed": {
+        "rows": 24,
+        "sums": {
+          "model_requests": 174
+        },
+        "changed": []
+      },
+      "costs": {
+        "rows": 20,
+        "sums": {
+          "reported_us": 36000,
+          "guard_us": 385550,
+          "calls": 152
+        },
+        "changed": []
+      }
+    },
+    "reference": {
+      "sha256": "485ec4f6aadd4160d622814355122a4b70a86822a33f3ae166d7a3817a057613",
+      "identical": {
+        "interview": "1c2610d9e2a5834dc1b92ce37362782863861ff45dc66e3896143610aabcf511",
+        "basket": "01ca771bc2a1dad81f7adad4e8f2d20811b8487a19412da889497c37b1551b73",
+        "routes": "3607317ced356f22b6ef883cf2de9bcd5df4518bfca38b67f1c337c0c2c57462",
+        "interactions": "3824654d938c0d7152bc40a51dc037bd9120641830d3f5472250ec42f0ad72e3",
+        "independent/review": "18139c7cd5685fb1a45ea6fc05b417761f372ebfbed7731dc220a4a16f481efe",
+        "experiment_g": "73edb59059f0f334a1c2d092b994e1ce77bee6def1ed6bb8d4c710dc6953954d"
+      },
+      "order_controls": 23,
+      "orders": {
+        "rows": 73,
+        "sums": {
+          "model_requests": 467,
+          "cost": 0.2235
+        },
+        "changed": []
+      },
+      "full_order_requests": 459,
+      "missing_undone_error_requests": 201,
+      "renamed": {
+        "rows": 24,
+        "sums": {
+          "model_requests": 174
+        },
+        "changed": []
+      },
+      "costs": {
+        "rows": 20,
+        "sums": {
+          "reported_us": 36000,
+          "guard_us": 385550,
+          "calls": 152
+        },
+        "changed": []
+      }
+    },
+    "plan": {
+      "sha256": "dc23f8d718bbea0e666130f5d6b81c6a4e7045bc41fe7591195c2d78fac3bea7",
+      "identical": {
+        "interview": "1c2610d9e2a5834dc1b92ce37362782863861ff45dc66e3896143610aabcf511",
+        "basket": "01ca771bc2a1dad81f7adad4e8f2d20811b8487a19412da889497c37b1551b73",
+        "routes": "3607317ced356f22b6ef883cf2de9bcd5df4518bfca38b67f1c337c0c2c57462",
+        "interactions": "3824654d938c0d7152bc40a51dc037bd9120641830d3f5472250ec42f0ad72e3",
+        "independent/review": "18139c7cd5685fb1a45ea6fc05b417761f372ebfbed7731dc220a4a16f481efe",
+        "experiment_g": "73edb59059f0f334a1c2d092b994e1ce77bee6def1ed6bb8d4c710dc6953954d"
+      },
+      "order_controls": 23,
+      "orders": {
+        "rows": 73,
+        "sums": {
+          "model_requests": 467,
+          "cost": 0.2235
+        },
+        "changed": []
+      },
+      "full_order_requests": 459,
+      "missing_undone_error_requests": 201,
+      "renamed": {
+        "rows": 24,
+        "sums": {
+          "model_requests": 174
+        },
+        "changed": []
+      },
+      "costs": {
+        "rows": 20,
+        "sums": {
+          "reported_us": 36000,
+          "guard_us": 385550,
+          "calls": 152
+        },
+        "changed": []
+      }
+    },
+    "economy": {
+      "sha256": "3937acea5fb9c7b8d84770df7a65a919e03c00b5cee0ee7a097496c69d310374",
+      "identical": {
+        "interview": "1c2610d9e2a5834dc1b92ce37362782863861ff45dc66e3896143610aabcf511",
+        "basket": "01ca771bc2a1dad81f7adad4e8f2d20811b8487a19412da889497c37b1551b73",
+        "routes": "3607317ced356f22b6ef883cf2de9bcd5df4518bfca38b67f1c337c0c2c57462",
+        "interactions": "3824654d938c0d7152bc40a51dc037bd9120641830d3f5472250ec42f0ad72e3",
+        "independent/review": "18139c7cd5685fb1a45ea6fc05b417761f372ebfbed7731dc220a4a16f481efe",
+        "experiment_g": "73edb59059f0f334a1c2d092b994e1ce77bee6def1ed6bb8d4c710dc6953954d"
+      },
+      "order_controls": 23,
+      "orders": {
+        "rows": 73,
+        "sums": {
+          "model_requests": 449,
+          "cost": 0.2145
+        },
+        "changed": [
+          {
+            "row": 3,
+            "fields": {
+              "model_requests": [
+                10,
+                7
+              ],
+              "cost": [
+                0.005,
+                0.0035
+              ]
+            }
+          },
+          {
+            "row": 4,
+            "fields": {
+              "model_requests": [
+                10,
+                7
+              ],
+              "cost": [
+                0.005,
+                0.0035
+              ]
+            }
+          },
+          {
+            "row": 5,
+            "fields": {
+              "model_requests": [
+                11,
+                8
+              ],
+              "cost": [
+                0.0045,
+                0.003
+              ]
+            }
+          },
+          {
+            "row": 12,
+            "fields": {
+              "model_requests": [
+                11,
+                8
+              ],
+              "cost": [
+                0.0055,
+                0.004
+              ]
+            }
+          },
+          {
+            "row": 13,
+            "fields": {
+              "model_requests": [
+                11,
+                8
+              ],
+              "cost": [
+                0.0055,
+                0.004
+              ]
+            }
+          },
+          {
+            "row": 14,
+            "fields": {
+              "model_requests": [
+                12,
+                9
+              ],
+              "cost": [
+                0.005,
+                0.0035
+              ]
+            }
+          }
+        ]
+      },
+      "full_order_requests": 441,
+      "missing_undone_error_requests": 183,
+      "renamed": {
+        "rows": 24,
+        "sums": {
+          "model_requests": 168
+        },
+        "changed": [
+          {
+            "row": 8,
+            "fields": {
+              "model_requests": [
+                11,
+                8
+              ]
+            }
+          },
+          {
+            "row": 10,
+            "fields": {
+              "model_requests": [
+                11,
+                8
+              ]
+            }
+          }
+        ]
+      },
+      "costs": {
+        "rows": 20,
+        "sums": {
+          "reported_us": 34500,
+          "guard_us": 354648,
+          "calls": 143
+        },
+        "changed": [
+          {
+            "row": 7,
+            "fields": {
+              "reported_us": [
+                4500,
+                3000
+              ],
+              "guard_us": [
+                4500,
+                3000
+              ],
+              "calls": [
+                11,
+                8
+              ]
+            }
+          },
+          {
+            "row": 8,
+            "fields": {
+              "guard_us": [
+                37546,
+                22845
+              ],
+              "calls": [
+                11,
+                8
+              ]
+            }
+          },
+          {
+            "row": 9,
+            "fields": {
+              "guard_us": [
+                37546,
+                22845
+              ],
+              "calls": [
+                11,
+                8
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "with_cost": {
+      "sha256": "45819b307df0f39911acd319b1bb9598c9a402b457e45b57fd70ce3230c79d1a",
+      "identical": {
+        "interview": "1c2610d9e2a5834dc1b92ce37362782863861ff45dc66e3896143610aabcf511",
+        "basket": "01ca771bc2a1dad81f7adad4e8f2d20811b8487a19412da889497c37b1551b73",
+        "routes": "3607317ced356f22b6ef883cf2de9bcd5df4518bfca38b67f1c337c0c2c57462",
+        "interactions": "3824654d938c0d7152bc40a51dc037bd9120641830d3f5472250ec42f0ad72e3",
+        "independent/review": "18139c7cd5685fb1a45ea6fc05b417761f372ebfbed7731dc220a4a16f481efe",
+        "experiment_g": "73edb59059f0f334a1c2d092b994e1ce77bee6def1ed6bb8d4c710dc6953954d"
+      },
+      "order_controls": 23,
+      "orders": {
+        "rows": 73,
+        "sums": {
+          "model_requests": 449,
+          "cost": 0.2145
+        },
+        "changed": [
+          {
+            "row": 3,
+            "fields": {
+              "model_requests": [
+                10,
+                7
+              ],
+              "cost": [
+                0.005,
+                0.0035
+              ]
+            }
+          },
+          {
+            "row": 4,
+            "fields": {
+              "model_requests": [
+                10,
+                7
+              ],
+              "cost": [
+                0.005,
+                0.0035
+              ]
+            }
+          },
+          {
+            "row": 5,
+            "fields": {
+              "model_requests": [
+                11,
+                8
+              ],
+              "cost": [
+                0.0045,
+                0.003
+              ]
+            }
+          },
+          {
+            "row": 12,
+            "fields": {
+              "model_requests": [
+                11,
+                8
+              ],
+              "cost": [
+                0.0055,
+                0.004
+              ]
+            }
+          },
+          {
+            "row": 13,
+            "fields": {
+              "model_requests": [
+                11,
+                8
+              ],
+              "cost": [
+                0.0055,
+                0.004
+              ]
+            }
+          },
+          {
+            "row": 14,
+            "fields": {
+              "model_requests": [
+                12,
+                9
+              ],
+              "cost": [
+                0.005,
+                0.0035
+              ]
+            }
+          }
+        ]
+      },
+      "full_order_requests": 441,
+      "missing_undone_error_requests": 183,
+      "renamed": {
+        "rows": 24,
+        "sums": {
+          "model_requests": 168
+        },
+        "changed": [
+          {
+            "row": 8,
+            "fields": {
+              "model_requests": [
+                11,
+                8
+              ]
+            }
+          },
+          {
+            "row": 10,
+            "fields": {
+              "model_requests": [
+                11,
+                8
+              ]
+            }
+          }
+        ]
+      },
+      "costs": {
+        "rows": 20,
+        "sums": {
+          "reported_us": 34500,
+          "guard_us": 354648,
+          "calls": 143
+        },
+        "changed": [
+          {
+            "row": 7,
+            "fields": {
+              "reported_us": [
+                4500,
+                3000
+              ],
+              "guard_us": [
+                4500,
+                3000
+              ],
+              "calls": [
+                11,
+                8
+              ]
+            }
+          },
+          {
+            "row": 8,
+            "fields": {
+              "guard_us": [
+                37546,
+                22845
+              ],
+              "calls": [
+                11,
+                8
+              ]
+            }
+          },
+          {
+            "row": 9,
+            "fields": {
+              "guard_us": [
+                37546,
+                22845
+              ],
+              "calls": [
+                11,
+                8
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

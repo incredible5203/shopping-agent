@@ -44,3 +44,9 @@ The user approved A–F of the [December 17 plan](update-plan-agent-v1-2026-12-1
 The [working build](analysis/v1-build/README.md) reconciles the basket, checks required actions and consent at transmission, reserves messages and steps, bounds inference dispatch and directs clarification to the affected item. The 18 positive orders kept their original action sequences. The 60 full order controls went from 40 unsafe purchases to zero. All 13 interview controls satisfied the required sequence, up from eight. Model requests rose on unresolved approval paths. Two deliberately excessive startup charges stopped the run before completion. General search and ranking changes remain deferred.
 
 [Experiment G](analysis/v1-build/out/experiment_g.json) changed only the offline question order. One previously missed topic was recovered and one successful case was lost. G stays outside the agent. Offline results do not establish qualification or race performance.
+
+## Proposed v2 · 2026-12-17
+
+The [v2 plan](update-plan-agent-v2-2026-12-17.md) targets purchase authorization, later changes to the order and unnecessary recovery after all shopper contacts are spent. The [paired experiments](analysis/v2-plan/README.md) reject both unrestricted acceptance and a strict reply grammar. On the first 16 wordings the selected experiment preserved eight valid orders and blocked eight invalid ones. Other panels still missed valid approvals. The broader retry change exceeded the size limit in combination. Keep v1's question ordering, search, ranking, basket and spending protections.
+
+**Planning only.** The working source and distribution remain v1. The [standing planning procedure](AGENTS.md) applies to every future update on this line.

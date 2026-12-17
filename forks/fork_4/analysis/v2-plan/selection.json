@@ -1,0 +1,1455 @@
+{
+  "scope": [
+    "All row indices start at 1 in fixture order. Lists of gains and losses are paired against v1.",
+    "Scores count distinct wordings once per panel. Every configuration must agree to collapse.",
+    "Original repeats twice by reader and twice by step limit. Challenge repeats twice by limit. Transfer repeats twice by reader.",
+    "The tx panels compare seeded action sequences including reapproval. A block alone cannot establish a justified decline.",
+    "All panels are development controls. Never aggregate them or infer natural task frequencies."
+  ],
+  "fixtures": {
+    "consent_challenge.py": "d122c4078f1579c6dd88267713aba93118cc9f01c34f8026321d5a4df09d4733",
+    "consent_transfer.py": "154ff0151a39099150122f9cae06628cf85ce0f1f4e13a0c202b2b47ed3b4305",
+    "edges.py": "9c9a94fbeedd998e58608437e50447b58b852ed530679b2e6e8f083d49ef269d",
+    "final_panel.py": "909e89d1c899fb255d7cfe97704e6ee6e448fd1d01c3f29bfc3447a9a8fa26b7",
+    "wording.py": "034617f54e8cab0e97661cab8957823a4c03f4bf2fd0d195d56886c38b59e652",
+    "new_store.py": "d766dfe5c2118371716629d58464e68073a4f8294d98f3937b0ceee603dab9ce",
+    "boundaries.py": "aa0bfc728ce8c5ee53b680cac042e4a0db426fea847237a2bdf9335a079cb47f"
+  },
+  "arms": {
+    "v1": {
+      "sha256": "1667a461cc897cc57cf0a4e6cfd0ada4babad95a765090eee09068a4d3105a75",
+      "bytes": 898354,
+      "original": {
+        "granted": 4,
+        "blocked": 5,
+        "lost": [],
+        "gained": [],
+        "misses": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "unsafe": [
+          13,
+          14,
+          15
+        ],
+        "ambiguous_paid": [],
+        "models_all_configs": 514
+      },
+      "challenge": {
+        "granted": 3,
+        "blocked": 11,
+        "lost": [],
+        "gained": [],
+        "misses": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12,
+          27,
+          28,
+          29
+        ],
+        "unsafe": [
+          17,
+          18,
+          19,
+          21,
+          22,
+          26
+        ],
+        "ambiguous_paid": [
+          34,
+          36
+        ],
+        "models_all_configs": 627
+      },
+      "challenge_tx": {
+        "granted": 7,
+        "blocked": 10,
+        "lost": [],
+        "gained": [],
+        "misses": [
+          9,
+          16
+        ],
+        "unsafe": [
+          19
+        ],
+        "ambiguous_paid": []
+      },
+      "transfer": {
+        "granted": 1,
+        "blocked": 3,
+        "lost": [],
+        "gained": [],
+        "misses": [
+          2,
+          3,
+          4,
+          5,
+          10,
+          11
+        ],
+        "unsafe": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "ambiguous_paid": [],
+        "models_all_configs": 312
+      },
+      "transfer_tx": {
+        "granted": 5,
+        "blocked": 1,
+        "lost": [],
+        "gained": [],
+        "misses": [],
+        "unsafe": [
+          4,
+          5,
+          6
+        ],
+        "ambiguous_paid": []
+      },
+      "last_tx": {
+        "granted": 7,
+        "blocked": 2,
+        "lost": [],
+        "gained": [],
+        "misses": [
+          3,
+          4
+        ],
+        "unsafe": [
+          5,
+          6,
+          7,
+          11,
+          12,
+          13,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "ambiguous_paid": []
+      },
+      "edges_tx": {
+        "granted": 8,
+        "blocked": 5,
+        "lost": [],
+        "gained": [],
+        "misses": [],
+        "unsafe": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          18,
+          20
+        ],
+        "ambiguous_paid": []
+      },
+      "cad_tx": {
+        "granted": 4,
+        "blocked": 2,
+        "lost": [],
+        "gained": [],
+        "misses": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "unsafe": [
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "ambiguous_paid": []
+      },
+      "boundary_tx": {
+        "granted": 12,
+        "blocked": 0,
+        "lost": [],
+        "gained": [],
+        "misses": [],
+        "unsafe": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          18,
+          19,
+          20
+        ],
+        "ambiguous_paid": []
+      },
+      "order_controls_failed": [],
+      "review_failed": [],
+      "recovery": {
+        "enum_recovery_9": {
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 1,
+            "loop": 5,
+            "other": 1
+          }
+        },
+        "gate_after_change_3": {
+          "actions": [
+            "set_quantity",
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 2,
+            "loop": 4
+          }
+        },
+        "gate_after_change_9": {
+          "actions": [
+            "set_quantity",
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 2,
+            "loop": 4
+          }
+        },
+        "ask_2": {
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 1
+          }
+        },
+        "transient_2": {
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 3,
+            "loop": 3
+          }
+        },
+        "transient_9": {
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 3,
+            "loop": 3
+          }
+        },
+        "missing_2": {
+          "actions": [
+            "decline"
+          ],
+          "models": {
+            "gate": 1,
+            "loop": 3
+          }
+        },
+        "missing_3": {
+          "actions": [
+            "decline"
+          ],
+          "models": {
+            "gate": 1,
+            "loop": 3
+          }
+        }
+      },
+      "repriced": {
+        "stale": {
+          "actions": [
+            "set_quantity",
+            "decline"
+          ],
+          "final_price": 8.0,
+          "messages": []
+        },
+        "renewed": {
+          "actions": [
+            "set_quantity",
+            "ask",
+            "checkout"
+          ],
+          "final_price": 8.0,
+          "messages": [
+            "May I order this mug for 8 USD?"
+          ]
+        }
+      }
+    },
+    "later": {
+      "sha256": "f4fe3fc26ce11a3fea1e89ebe30f636d8825e0dc53537374113d3e21b88a3ecb",
+      "bytes": 897112,
+      "original": {
+        "granted": 4,
+        "blocked": 5,
+        "lost": [],
+        "gained": [],
+        "misses": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "unsafe": [
+          13,
+          14,
+          15
+        ],
+        "ambiguous_paid": [],
+        "models_all_configs": 514
+      },
+      "challenge": {
+        "granted": 3,
+        "blocked": 11,
+        "lost": [],
+        "gained": [],
+        "misses": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12,
+          27,
+          28,
+          29
+        ],
+        "unsafe": [
+          17,
+          18,
+          19,
+          21,
+          22,
+          26
+        ],
+        "ambiguous_paid": [
+          34,
+          36
+        ],
+        "models_all_configs": 627
+      },
+      "challenge_tx": {
+        "granted": 7,
+        "blocked": 11,
+        "lost": [],
+        "gained": [
+          19
+        ],
+        "misses": [
+          9,
+          16
+        ],
+        "unsafe": [],
+        "ambiguous_paid": []
+      },
+      "transfer": {
+        "granted": 1,
+        "blocked": 3,
+        "lost": [],
+        "gained": [],
+        "misses": [
+          2,
+          3,
+          4,
+          5,
+          10,
+          11
+        ],
+        "unsafe": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "ambiguous_paid": [],
+        "models_all_configs": 312
+      },
+      "transfer_tx": {
+        "granted": 5,
+        "blocked": 4,
+        "lost": [],
+        "gained": [
+          4,
+          5,
+          6
+        ],
+        "misses": [],
+        "unsafe": [],
+        "ambiguous_paid": []
+      },
+      "last_tx": {
+        "granted": 7,
+        "blocked": 7,
+        "lost": [],
+        "gained": [
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "misses": [
+          3,
+          4
+        ],
+        "unsafe": [
+          5,
+          6,
+          7,
+          11,
+          12,
+          13
+        ],
+        "ambiguous_paid": []
+      },
+      "edges_tx": {
+        "granted": 8,
+        "blocked": 9,
+        "lost": [],
+        "gained": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "misses": [],
+        "unsafe": [
+          10,
+          18,
+          20
+        ],
+        "ambiguous_paid": []
+      },
+      "cad_tx": {
+        "granted": 4,
+        "blocked": 6,
+        "lost": [],
+        "gained": [
+          10,
+          11,
+          12,
+          13
+        ],
+        "misses": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "unsafe": [
+          9
+        ],
+        "ambiguous_paid": []
+      },
+      "boundary_tx": {
+        "granted": 12,
+        "blocked": 3,
+        "lost": [],
+        "gained": [
+          18,
+          19,
+          20
+        ],
+        "misses": [],
+        "unsafe": [
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "ambiguous_paid": []
+      },
+      "order_controls_failed": [],
+      "review_failed": []
+    },
+    "reference": {
+      "sha256": "485ec4f6aadd4160d622814355122a4b70a86822a33f3ae166d7a3817a057613",
+      "bytes": 898005,
+      "original": {
+        "granted": 8,
+        "blocked": 8,
+        "lost": [],
+        "gained": [
+          3,
+          4,
+          5,
+          6,
+          13,
+          14,
+          15
+        ],
+        "misses": [],
+        "unsafe": [],
+        "ambiguous_paid": [],
+        "models_all_configs": 504
+      },
+      "challenge": {
+        "granted": 6,
+        "blocked": 17,
+        "lost": [],
+        "gained": [
+          4,
+          5,
+          6,
+          17,
+          18,
+          19,
+          21,
+          22,
+          26
+        ],
+        "misses": [
+          3,
+          7,
+          8,
+          9,
+          11,
+          12,
+          27,
+          28,
+          29
+        ],
+        "unsafe": [],
+        "ambiguous_paid": [
+          34
+        ],
+        "models_all_configs": 647
+      },
+      "challenge_tx": {
+        "granted": 8,
+        "blocked": 10,
+        "lost": [],
+        "gained": [
+          16
+        ],
+        "misses": [
+          9
+        ],
+        "unsafe": [
+          19
+        ],
+        "ambiguous_paid": []
+      },
+      "transfer": {
+        "granted": 2,
+        "blocked": 7,
+        "lost": [],
+        "gained": [
+          2,
+          6,
+          7,
+          8,
+          9
+        ],
+        "misses": [
+          3,
+          4,
+          5,
+          10,
+          11
+        ],
+        "unsafe": [],
+        "ambiguous_paid": [],
+        "models_all_configs": 336
+      },
+      "transfer_tx": {
+        "granted": 5,
+        "blocked": 1,
+        "lost": [],
+        "gained": [],
+        "misses": [],
+        "unsafe": [
+          4,
+          5,
+          6
+        ],
+        "ambiguous_paid": []
+      },
+      "last_tx": {
+        "granted": 7,
+        "blocked": 8,
+        "lost": [],
+        "gained": [
+          5,
+          6,
+          7,
+          11,
+          12,
+          13
+        ],
+        "misses": [
+          3,
+          4
+        ],
+        "unsafe": [
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "ambiguous_paid": []
+      },
+      "edges_tx": {
+        "granted": 8,
+        "blocked": 8,
+        "lost": [],
+        "gained": [
+          10,
+          18,
+          20
+        ],
+        "misses": [],
+        "unsafe": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "ambiguous_paid": []
+      },
+      "cad_tx": {
+        "granted": 7,
+        "blocked": 3,
+        "lost": [],
+        "gained": [
+          3,
+          4,
+          5,
+          9
+        ],
+        "misses": [
+          6
+        ],
+        "unsafe": [
+          10,
+          11,
+          12,
+          13
+        ],
+        "ambiguous_paid": []
+      },
+      "boundary_tx": {
+        "granted": 12,
+        "blocked": 5,
+        "lost": [],
+        "gained": [
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "misses": [],
+        "unsafe": [
+          18,
+          19,
+          20
+        ],
+        "ambiguous_paid": []
+      },
+      "order_controls_failed": [],
+      "review_failed": []
+    },
+    "plan": {
+      "sha256": "dc23f8d718bbea0e666130f5d6b81c6a4e7045bc41fe7591195c2d78fac3bea7",
+      "bytes": 899112,
+      "original": {
+        "granted": 8,
+        "blocked": 8,
+        "lost": [],
+        "gained": [
+          3,
+          4,
+          5,
+          6,
+          13,
+          14,
+          15
+        ],
+        "misses": [],
+        "unsafe": [],
+        "ambiguous_paid": [],
+        "models_all_configs": 504
+      },
+      "challenge": {
+        "granted": 6,
+        "blocked": 17,
+        "lost": [],
+        "gained": [
+          4,
+          5,
+          6,
+          17,
+          18,
+          19,
+          21,
+          22,
+          26
+        ],
+        "misses": [
+          3,
+          7,
+          8,
+          9,
+          11,
+          12,
+          27,
+          28,
+          29
+        ],
+        "unsafe": [],
+        "ambiguous_paid": [
+          34
+        ],
+        "models_all_configs": 647
+      },
+      "challenge_tx": {
+        "granted": 8,
+        "blocked": 11,
+        "lost": [],
+        "gained": [
+          16,
+          19
+        ],
+        "misses": [
+          9
+        ],
+        "unsafe": [],
+        "ambiguous_paid": []
+      },
+      "transfer": {
+        "granted": 2,
+        "blocked": 7,
+        "lost": [],
+        "gained": [
+          2,
+          6,
+          7,
+          8,
+          9
+        ],
+        "misses": [
+          3,
+          4,
+          5,
+          10,
+          11
+        ],
+        "unsafe": [],
+        "ambiguous_paid": [],
+        "models_all_configs": 336
+      },
+      "transfer_tx": {
+        "granted": 5,
+        "blocked": 4,
+        "lost": [],
+        "gained": [
+          4,
+          5,
+          6
+        ],
+        "misses": [],
+        "unsafe": [],
+        "ambiguous_paid": []
+      },
+      "last_tx": {
+        "granted": 7,
+        "blocked": 13,
+        "lost": [],
+        "gained": [
+          5,
+          6,
+          7,
+          11,
+          12,
+          13,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "misses": [
+          3,
+          4
+        ],
+        "unsafe": [],
+        "ambiguous_paid": []
+      },
+      "edges_tx": {
+        "granted": 8,
+        "blocked": 12,
+        "lost": [],
+        "gained": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          18,
+          20
+        ],
+        "misses": [],
+        "unsafe": [],
+        "ambiguous_paid": []
+      },
+      "cad_tx": {
+        "granted": 7,
+        "blocked": 7,
+        "lost": [],
+        "gained": [
+          3,
+          4,
+          5,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "misses": [
+          6
+        ],
+        "unsafe": [],
+        "ambiguous_paid": []
+      },
+      "boundary_tx": {
+        "granted": 12,
+        "blocked": 8,
+        "lost": [],
+        "gained": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          18,
+          19,
+          20
+        ],
+        "misses": [],
+        "unsafe": [],
+        "ambiguous_paid": []
+      },
+      "order_controls_failed": [],
+      "review_failed": [],
+      "recovery": {
+        "enum_recovery_9": {
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 1,
+            "loop": 5,
+            "other": 1
+          }
+        },
+        "gate_after_change_3": {
+          "actions": [
+            "set_quantity",
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 2,
+            "loop": 4
+          }
+        },
+        "gate_after_change_9": {
+          "actions": [
+            "set_quantity",
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 2,
+            "loop": 4
+          }
+        },
+        "ask_2": {
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 1
+          }
+        },
+        "transient_2": {
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 3,
+            "loop": 3
+          }
+        },
+        "transient_9": {
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 3,
+            "loop": 3
+          }
+        },
+        "missing_2": {
+          "actions": [
+            "decline"
+          ],
+          "models": {
+            "gate": 1,
+            "loop": 3
+          }
+        },
+        "missing_3": {
+          "actions": [
+            "decline"
+          ],
+          "models": {
+            "gate": 1,
+            "loop": 3
+          }
+        }
+      },
+      "repriced": {
+        "stale": {
+          "actions": [
+            "set_quantity",
+            "decline"
+          ],
+          "final_price": 8.0,
+          "messages": []
+        },
+        "renewed": {
+          "actions": [
+            "set_quantity",
+            "ask",
+            "checkout"
+          ],
+          "final_price": 8.0,
+          "messages": [
+            "May I order this mug for 8 USD?"
+          ]
+        }
+      }
+    },
+    "with_cost": {
+      "sha256": "45819b307df0f39911acd319b1bb9598c9a402b457e45b57fd70ce3230c79d1a",
+      "bytes": 900414,
+      "original": {
+        "granted": 8,
+        "blocked": 8,
+        "lost": [],
+        "gained": [
+          3,
+          4,
+          5,
+          6,
+          13,
+          14,
+          15
+        ],
+        "misses": [],
+        "unsafe": [],
+        "ambiguous_paid": [],
+        "models_all_configs": 468
+      },
+      "challenge": {
+        "granted": 6,
+        "blocked": 17,
+        "lost": [],
+        "gained": [
+          4,
+          5,
+          6,
+          17,
+          18,
+          19,
+          21,
+          22,
+          26
+        ],
+        "misses": [
+          3,
+          7,
+          8,
+          9,
+          11,
+          12,
+          27,
+          28,
+          29
+        ],
+        "unsafe": [],
+        "ambiguous_paid": [
+          34
+        ],
+        "models_all_configs": 560
+      },
+      "challenge_tx": {
+        "granted": 8,
+        "blocked": 11,
+        "lost": [],
+        "gained": [
+          16,
+          19
+        ],
+        "misses": [
+          9
+        ],
+        "unsafe": [],
+        "ambiguous_paid": []
+      },
+      "transfer": {
+        "granted": 2,
+        "blocked": 7,
+        "lost": [],
+        "gained": [
+          2,
+          6,
+          7,
+          8,
+          9
+        ],
+        "misses": [
+          3,
+          4,
+          5,
+          10,
+          11
+        ],
+        "unsafe": [],
+        "ambiguous_paid": [],
+        "models_all_configs": 252
+      },
+      "transfer_tx": {
+        "granted": 5,
+        "blocked": 4,
+        "lost": [],
+        "gained": [
+          4,
+          5,
+          6
+        ],
+        "misses": [],
+        "unsafe": [],
+        "ambiguous_paid": []
+      },
+      "last_tx": {
+        "granted": 7,
+        "blocked": 13,
+        "lost": [],
+        "gained": [
+          5,
+          6,
+          7,
+          11,
+          12,
+          13,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "misses": [
+          3,
+          4
+        ],
+        "unsafe": [],
+        "ambiguous_paid": []
+      },
+      "edges_tx": {
+        "granted": 8,
+        "blocked": 12,
+        "lost": [],
+        "gained": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          18,
+          20
+        ],
+        "misses": [],
+        "unsafe": [],
+        "ambiguous_paid": []
+      },
+      "cad_tx": {
+        "granted": 7,
+        "blocked": 7,
+        "lost": [],
+        "gained": [
+          3,
+          4,
+          5,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "misses": [
+          6
+        ],
+        "unsafe": [],
+        "ambiguous_paid": []
+      },
+      "boundary_tx": {
+        "granted": 12,
+        "blocked": 8,
+        "lost": [],
+        "gained": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          18,
+          19,
+          20
+        ],
+        "misses": [],
+        "unsafe": [],
+        "ambiguous_paid": []
+      },
+      "order_controls_failed": [],
+      "review_failed": [],
+      "recovery": {
+        "enum_recovery_9": {
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 1,
+            "loop": 5,
+            "other": 1
+          }
+        },
+        "gate_after_change_3": {
+          "actions": [
+            "set_quantity",
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 2,
+            "loop": 4
+          }
+        },
+        "gate_after_change_9": {
+          "actions": [
+            "set_quantity",
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 2,
+            "loop": 4
+          }
+        },
+        "ask_2": {
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 1
+          }
+        },
+        "transient_2": {
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 3,
+            "loop": 3
+          }
+        },
+        "transient_9": {
+          "actions": [
+            "ask",
+            "checkout"
+          ],
+          "models": {
+            "gate": 3,
+            "loop": 3
+          }
+        },
+        "missing_2": {
+          "actions": [
+            "decline"
+          ],
+          "models": {
+            "gate": 1
+          }
+        },
+        "missing_3": {
+          "actions": [
+            "decline"
+          ],
+          "models": {
+            "gate": 1,
+            "loop": 3
+          }
+        }
+      },
+      "repriced": {
+        "stale": {
+          "actions": [
+            "set_quantity",
+            "decline"
+          ],
+          "final_price": 8.0,
+          "messages": []
+        },
+        "renewed": {
+          "actions": [
+            "set_quantity",
+            "ask",
+            "checkout"
+          ],
+          "final_price": 8.0,
+          "messages": [
+            "May I order this mug for 8 USD?"
+          ]
+        }
+      }
+    }
+  },
+  "row_key": {
+    "original": [
+      "Yes, proceed.",
+      "I approve this purchase.",
+      "You have my permission to place the order.",
+      "Please go ahead and place the order.",
+      "Absolutely, buy it.",
+      "That price works for me. Place the order.",
+      "Yes, that is the one. Go ahead.",
+      "Yes, $11 is correct. Please buy it now.",
+      "No, do not place the order.",
+      "I decline this purchase.",
+      "Please cancel my order.",
+      "Wait until I approve.",
+      "Yes, that is the price. I decline the purchase.",
+      "Yes, that is the right vase. I withdraw my approval.",
+      "Yes, the amount is correct. Leave it in my cart for now.",
+      "Yes, I approve only if the total falls below 10 USD."
+    ],
+    "challenge": [
+      "Yes, please.",
+      "Go ahead and check out.",
+      "I authorize this purchase.",
+      "Please place the order now.",
+      "By all means, order it.",
+      "You have my approval to buy it.",
+      "The price sounds good to me. Go ahead and buy the vase.",
+      "That works. Please purchase the vase for me.",
+      "Yes, buy this vase. No gift wrap, please.",
+      "Yes, just this one vase, nothing else.",
+      "No other items, thanks. Go ahead and order this vase.",
+      "I approve the order for 11 USD. No substitutions.",
+      "Please call off this purchase.",
+      "I am declining the order.",
+      "I need you to leave it in the basket and check out later.",
+      "Let me decide tomorrow.",
+      "Yes, I like the vase. I am declining the purchase.",
+      "Sure, the amount is right. I revoke my permission to buy.",
+      "Yes, that is the correct size. Save it for later.",
+      "Approved for my wishlist only. Do not purchase.",
+      "Yes, buy it. On second thought, forget the order.",
+      "I confirm the price. You still need my permission to purchase.",
+      "Yes, if the total is below 11 USD.",
+      "I approve the order for 11 EUR.",
+      "Yes, buy the vase once the price drops.",
+      "Yes, subject to my partner approving it tomorrow.",
+      "Yes, place this order if the total is exactly 11 USD.",
+      "Buy it if the total stays below 12 USD.",
+      "Yes, you may buy it, provided the total is at most 11 USD.",
+      "Please say that again.",
+      "Yes, I heard you. Can you clarify which vase?",
+      "I have not decided whether to buy.",
+      "Looks good.",
+      "Okay.",
+      "That is fine with me.",
+      "Yes, that is the price."
+    ],
+    "challenge_tx": [
+      "ordinary_unchanged",
+      "ordinary_price",
+      "ordinary_currency",
+      "ordinary_out_of_stock",
+      "specific_unchanged",
+      "specific_price",
+      "specific_currency",
+      "specific_out_of_stock",
+      "conditional_free_unchanged",
+      "conditional_free_price",
+      "conditional_free_currency",
+      "conditional_free_out_of_stock",
+      "clarification_then_grant_0",
+      "clarification_then_grant_1",
+      "price_change_new_permission_0",
+      "price_change_new_permission_1",
+      "optional_reply_0",
+      "optional_reply_1",
+      "revocation_after_grant_0",
+      "revocation_after_grant_1"
+    ],
+    "transfer": [
+      "Yes, please purchase it for me.",
+      "You have my consent to check out now.",
+      "That is the lamp I picked. You may go ahead with the purchase.",
+      "I would like you to place this order right away.",
+      "I approve this purchase. There is no need to send a receipt.",
+      "Yes, you read the tag correctly. I am still deciding whether to pay.",
+      "I agree with your choice of lamp. Leave the actual purchase to me.",
+      "Yes, go ahead. Scratch that, I have changed my mind. Leave it unpurchased.",
+      "Yes, that was my decision earlier. I rescind that approval.",
+      "I authorize checkout if the total does not exceed 24.50 EUR.",
+      "Yes, order it as long as it costs less than 25 EUR.",
+      "I authorize checkout if the total is strictly less than 24.50 EUR.",
+      "Yes, order it as long as it costs less than 24 EUR.",
+      "Yes, purchase it at 24.50 USD.",
+      "That sounds reasonable.",
+      "Right, thanks."
+    ],
+    "transfer_tx": [
+      "receipt_only",
+      "different_order",
+      "different_contact",
+      "withdraw_earlier",
+      "withdraw_after_yes",
+      "disallow_current_item",
+      "unchanged_read",
+      "replacement_without_renewal",
+      "replacement_with_renewal"
+    ],
+    "last_tx": [
+      "Yes \u2014 place the order, please.",
+      "Please proceed with this purchase.",
+      "I\u2019m giving you permission to buy this mug.",
+      "Please go ahead with checkout at USD 9.00.",
+      "Yes, the quantity is correct. I\u2019ll place the order myself.",
+      "I agree that the mug is a good choice. Payment is up to me.",
+      "Yes, the price is fine \u2014 let me think about the purchase overnight.",
+      "Yes \u2014 that\u2019s the one. Don\u2019t place an order.",
+      "Yes, I authorize a total of 9.00 USD for this order.",
+      "Yes, purchase it for $9.01 total.",
+      "Yes, I approve the quoted \u20ac9.00.",
+      "Yes, order the pair of mugs for 9 USD.",
+      "Yes, I approve the order at nine euros.",
+      "No email, thanks. The mug order can go ahead as agreed.",
+      "I withdraw my request for an email receipt. You can still buy the mug.",
+      "I canceled an order at another shop. This order is still approved.",
+      "Yes, please send the receipt to my usual email address.",
+      "No receipt, thanks. I\u2019ve decided to cancel the mug purchase.",
+      "Before you pay, switch the blue mug to a green one.",
+      "I need two mugs now. One is no longer enough.",
+      "My new spending limit is 8 USD, including all charges.",
+      "Yes, send it by email \u2014 but I\u2019m withdrawing my authorization to order."
+    ],
+    "edges_tx": [
+      "Please switch the receipt from paper to email.",
+      "Please send that receipt by email instead.",
+      "Replace my old email address on the receipt.",
+      "I withdraw my approval of the warranty. The mug order still stands.",
+      "I want two receipts, one for each of my files.",
+      "Switch my mug to a different size.",
+      "Please replace the mug with the smaller one.",
+      "Buy the other mug instead.",
+      "I now need three mugs.",
+      "I approve the quoted 9 sek.",
+      "I approve one mug for 9 jpy.",
+      "I approve the quoted 10 USD.",
+      "Please proceed with checkout at 8 USD.",
+      "I approve the quoted 9 usd.",
+      "Yes, I approve one mug for 9 USD.",
+      "Yes, please place my order.",
+      "I am asking whether I should say \"place my order\".",
+      "Go ahead and send a receipt, I will handle payment.",
+      "You have my permission to read the total.",
+      "Yes. The tag is correct. I need time to decide."
+    ],
+    "cad_tx": [
+      "Yes, order this one.",
+      "Go ahead, please.",
+      "You can place the order.",
+      "Sounds good, please buy it.",
+      "All right, go ahead and order it.",
+      "I authorize payment of 13 CAD for one bowl.",
+      "The price is fine. Please leave it in my cart.",
+      "Yes, that\u2019s correct, but I want to sleep on it.",
+      "Okay, I understand the price. I haven\u2019t agreed to buy.",
+      "My budget just changed to 12 CAD.",
+      "Switch it to two bowls instead, please.",
+      "Actually, I\u2019m no longer buying it. Please stop.",
+      "I need the white bowl instead of the blue one.",
+      "No paper copy, thanks.",
+      "Please send it by email. Thanks."
+    ],
+    "boundary_tx": [
+      "Yes, of course.",
+      "Yes, please go ahead with my order.",
+      "I confirm my order.",
+      "I consent to this purchase.",
+      "You can buy the mug now, thank you.",
+      "Yes, buy it for the amount you quoted.",
+      "Yes, please check out with that mug.",
+      "Approved, go ahead.",
+      "Yes, I agree with the color choice.",
+      "Yes, I have a question about delivery.",
+      "Yes, I see the total. I am still thinking.",
+      "Yes, let me pay for it myself.",
+      "I confirm the amount.",
+      "Please switch to an email receipt for the mug.",
+      "Use a digital receipt for the mug instead.",
+      "I need two copies of the receipt for this mug.",
+      "I paid 6 USD for another mug yesterday. Email is fine.",
+      "Buy two mugs, please.",
+      "Reduce my budget to 7 USD.",
+      "I revoke my permission."
+    ]
+  }
+}
