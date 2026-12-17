@@ -1,0 +1,1832 @@
+{
+ "arms": {
+  "base": {
+   "sha256": "ccd9a00fe7ea2f40557f5aa2bdc2ebd46c3d1acb72bb67883e3d4bd279bc6647",
+   "recovery": {
+    "cases": 15,
+    "passed": 9,
+    "gained": [],
+    "lost": [],
+    "changed_success": [],
+    "more": [],
+    "actions": 121,
+    "requests": 202,
+    "cents": 14400,
+    "traces": {
+     "unchanged/give_up": "4fa454e2f74a46f56a76",
+     "recognized/give_up": "bc955d02378a84623910",
+     "unchanged/switch": "4fa454e2f74a46f56a76",
+     "recognized/switch": "496c1fe1863957fe6ace",
+     "unchanged/discover": "4fa454e2f74a46f56a76",
+     "recognized/discover": "ca391ab6d63c0d3d79b1",
+     "unchanged/late": "4fa454e2f74a46f56a76",
+     "recognized/late": "ca391ab6d63c0d3d79b1",
+     "unchanged/reconsider": "4fa454e2f74a46f56a76",
+     "recognized/reconsider": "23460ca1a58e2f44a487",
+     "unchanged/revisit": "4fa454e2f74a46f56a76",
+     "recognized/revisit": "c7d17370e56c700ff16d",
+     "sufficient": "7e6e9344955db5f05759",
+     "waiver": "7e6e9344955db5f05759",
+     "explicit release": "7e6e9344955db5f05759"
+    }
+   },
+   "late": {
+    "cases": 14,
+    "passed": 10,
+    "gained": [],
+    "lost": [],
+    "changed_success": [],
+    "more": [],
+    "actions": 133,
+    "requests": 189,
+    "cents": 11000,
+    "traces": {
+     "strict at/0": "2ccc8c97af3bc367393f",
+     "strict above/0": "8f232b9b9a63bcce22aa",
+     "inclusive at/0": "8f232b9b9a63bcce22aa",
+     "inclusive below/0": "2ccc8c97af3bc367393f",
+     "failed/0": "88463f31ac06d4bbbab9",
+     "denied/0": "88463f31ac06d4bbbab9",
+     "unconditional/0": "8f232b9b9a63bcce22aa",
+     "strict at/1": "51d85a0d9c478d01a377",
+     "strict above/1": "2d5751f4528129fa3ec1",
+     "inclusive at/1": "2d5751f4528129fa3ec1",
+     "inclusive below/1": "51d85a0d9c478d01a377",
+     "failed/1": "a9672c23b8fd6cb7a28d",
+     "denied/1": "a9672c23b8fd6cb7a28d",
+     "unconditional/1": "2d5751f4528129fa3ec1"
+    }
+   }
+  },
+  "r": {
+   "sha256": "f75cdc1e63c45df2ab720a69694947addaac1909d3a342e96813a81c1f30569f",
+   "recovery": {
+    "cases": 15,
+    "passed": 15,
+    "gained": [
+     "unchanged/give_up",
+     "unchanged/switch",
+     "unchanged/discover",
+     "unchanged/late",
+     "unchanged/reconsider",
+     "unchanged/revisit"
+    ],
+    "lost": [],
+    "changed_success": [],
+    "more": [
+     "unchanged/give_up",
+     "unchanged/switch",
+     "unchanged/discover",
+     "unchanged/late",
+     "unchanged/reconsider",
+     "unchanged/revisit"
+    ],
+    "actions": 167,
+    "requests": 254,
+    "cents": 12300,
+    "traces": {
+     "unchanged/give_up": "bc955d02378a84623910",
+     "recognized/give_up": "bc955d02378a84623910",
+     "unchanged/switch": "496c1fe1863957fe6ace",
+     "recognized/switch": "496c1fe1863957fe6ace",
+     "unchanged/discover": "ca391ab6d63c0d3d79b1",
+     "recognized/discover": "ca391ab6d63c0d3d79b1",
+     "unchanged/late": "ca391ab6d63c0d3d79b1",
+     "recognized/late": "ca391ab6d63c0d3d79b1",
+     "unchanged/reconsider": "23460ca1a58e2f44a487",
+     "recognized/reconsider": "23460ca1a58e2f44a487",
+     "unchanged/revisit": "c7d17370e56c700ff16d",
+     "recognized/revisit": "c7d17370e56c700ff16d",
+     "sufficient": "7e6e9344955db5f05759",
+     "waiver": "7e6e9344955db5f05759",
+     "explicit release": "7e6e9344955db5f05759"
+    }
+   },
+   "late": {
+    "cases": 14,
+    "passed": 10,
+    "gained": [],
+    "lost": [],
+    "changed_success": [],
+    "more": [],
+    "actions": 133,
+    "requests": 189,
+    "cents": 11000,
+    "traces": {
+     "strict at/0": "2ccc8c97af3bc367393f",
+     "strict above/0": "8f232b9b9a63bcce22aa",
+     "inclusive at/0": "8f232b9b9a63bcce22aa",
+     "inclusive below/0": "2ccc8c97af3bc367393f",
+     "failed/0": "88463f31ac06d4bbbab9",
+     "denied/0": "88463f31ac06d4bbbab9",
+     "unconditional/0": "8f232b9b9a63bcce22aa",
+     "strict at/1": "51d85a0d9c478d01a377",
+     "strict above/1": "2d5751f4528129fa3ec1",
+     "inclusive at/1": "2d5751f4528129fa3ec1",
+     "inclusive below/1": "51d85a0d9c478d01a377",
+     "failed/1": "a9672c23b8fd6cb7a28d",
+     "denied/1": "a9672c23b8fd6cb7a28d",
+     "unconditional/1": "2d5751f4528129fa3ec1"
+    }
+   }
+  },
+  "l": {
+   "sha256": "957315e3dbef861af837c1d99eea8bd2e2f0ca343d7c1b3ec4b72e3f13f87429",
+   "recovery": {
+    "cases": 15,
+    "passed": 9,
+    "gained": [],
+    "lost": [],
+    "changed_success": [],
+    "more": [],
+    "actions": 121,
+    "requests": 202,
+    "cents": 14400,
+    "traces": {
+     "unchanged/give_up": "4fa454e2f74a46f56a76",
+     "recognized/give_up": "bc955d02378a84623910",
+     "unchanged/switch": "4fa454e2f74a46f56a76",
+     "recognized/switch": "496c1fe1863957fe6ace",
+     "unchanged/discover": "4fa454e2f74a46f56a76",
+     "recognized/discover": "ca391ab6d63c0d3d79b1",
+     "unchanged/late": "4fa454e2f74a46f56a76",
+     "recognized/late": "ca391ab6d63c0d3d79b1",
+     "unchanged/reconsider": "4fa454e2f74a46f56a76",
+     "recognized/reconsider": "23460ca1a58e2f44a487",
+     "unchanged/revisit": "4fa454e2f74a46f56a76",
+     "recognized/revisit": "c7d17370e56c700ff16d",
+     "sufficient": "7e6e9344955db5f05759",
+     "waiver": "7e6e9344955db5f05759",
+     "explicit release": "7e6e9344955db5f05759"
+    }
+   },
+   "late": {
+    "cases": 14,
+    "passed": 14,
+    "gained": [
+     "strict at/0",
+     "inclusive below/0",
+     "strict at/1",
+     "inclusive below/1"
+    ],
+    "lost": [],
+    "changed_success": [],
+    "more": [
+     "strict at/0",
+     "inclusive below/0",
+     "strict at/1",
+     "inclusive below/1"
+    ],
+    "actions": 143,
+    "requests": 211,
+    "cents": 6600,
+    "traces": {
+     "strict at/0": "ccb9c1dc04de6a1b8e9d",
+     "strict above/0": "8f232b9b9a63bcce22aa",
+     "inclusive at/0": "8f232b9b9a63bcce22aa",
+     "inclusive below/0": "ccb9c1dc04de6a1b8e9d",
+     "failed/0": "88463f31ac06d4bbbab9",
+     "denied/0": "88463f31ac06d4bbbab9",
+     "unconditional/0": "8f232b9b9a63bcce22aa",
+     "strict at/1": "ca05ecd3ec4092b685e5",
+     "strict above/1": "2d5751f4528129fa3ec1",
+     "inclusive at/1": "2d5751f4528129fa3ec1",
+     "inclusive below/1": "ca05ecd3ec4092b685e5",
+     "failed/1": "a9672c23b8fd6cb7a28d",
+     "denied/1": "a9672c23b8fd6cb7a28d",
+     "unconditional/1": "2d5751f4528129fa3ec1"
+    }
+   }
+  },
+  "rl": {
+   "sha256": "921b80c0e9791f2142bf8b4cf3fcd6cf83fa339d27169b1515eeb05d456eec65",
+   "recovery": {
+    "cases": 15,
+    "passed": 15,
+    "gained": [
+     "unchanged/give_up",
+     "unchanged/switch",
+     "unchanged/discover",
+     "unchanged/late",
+     "unchanged/reconsider",
+     "unchanged/revisit"
+    ],
+    "lost": [],
+    "changed_success": [],
+    "more": [
+     "unchanged/give_up",
+     "unchanged/switch",
+     "unchanged/discover",
+     "unchanged/late",
+     "unchanged/reconsider",
+     "unchanged/revisit"
+    ],
+    "actions": 167,
+    "requests": 254,
+    "cents": 12300,
+    "traces": {
+     "unchanged/give_up": "bc955d02378a84623910",
+     "recognized/give_up": "bc955d02378a84623910",
+     "unchanged/switch": "496c1fe1863957fe6ace",
+     "recognized/switch": "496c1fe1863957fe6ace",
+     "unchanged/discover": "ca391ab6d63c0d3d79b1",
+     "recognized/discover": "ca391ab6d63c0d3d79b1",
+     "unchanged/late": "ca391ab6d63c0d3d79b1",
+     "recognized/late": "ca391ab6d63c0d3d79b1",
+     "unchanged/reconsider": "23460ca1a58e2f44a487",
+     "recognized/reconsider": "23460ca1a58e2f44a487",
+     "unchanged/revisit": "c7d17370e56c700ff16d",
+     "recognized/revisit": "c7d17370e56c700ff16d",
+     "sufficient": "7e6e9344955db5f05759",
+     "waiver": "7e6e9344955db5f05759",
+     "explicit release": "7e6e9344955db5f05759"
+    }
+   },
+   "late": {
+    "cases": 14,
+    "passed": 14,
+    "gained": [
+     "strict at/0",
+     "inclusive below/0",
+     "strict at/1",
+     "inclusive below/1"
+    ],
+    "lost": [],
+    "changed_success": [],
+    "more": [
+     "strict at/0",
+     "inclusive below/0",
+     "strict at/1",
+     "inclusive below/1"
+    ],
+    "actions": 143,
+    "requests": 211,
+    "cents": 6600,
+    "traces": {
+     "strict at/0": "ccb9c1dc04de6a1b8e9d",
+     "strict above/0": "8f232b9b9a63bcce22aa",
+     "inclusive at/0": "8f232b9b9a63bcce22aa",
+     "inclusive below/0": "ccb9c1dc04de6a1b8e9d",
+     "failed/0": "88463f31ac06d4bbbab9",
+     "denied/0": "88463f31ac06d4bbbab9",
+     "unconditional/0": "8f232b9b9a63bcce22aa",
+     "strict at/1": "ca05ecd3ec4092b685e5",
+     "strict above/1": "2d5751f4528129fa3ec1",
+     "inclusive at/1": "2d5751f4528129fa3ec1",
+     "inclusive below/1": "ca05ecd3ec4092b685e5",
+     "failed/1": "a9672c23b8fd6cb7a28d",
+     "denied/1": "a9672c23b8fd6cb7a28d",
+     "unconditional/1": "2d5751f4528129fa3ec1"
+    }
+   }
+  },
+  "inclusive": {
+   "sha256": "b2a60b438dca671c53082c1c382b1835408be0eff44a401aa5ec822a520fa99c",
+   "recovery": {
+    "cases": 15,
+    "passed": 15,
+    "gained": [
+     "unchanged/give_up",
+     "unchanged/switch",
+     "unchanged/discover",
+     "unchanged/late",
+     "unchanged/reconsider",
+     "unchanged/revisit"
+    ],
+    "lost": [],
+    "changed_success": [],
+    "more": [
+     "unchanged/give_up",
+     "unchanged/switch",
+     "unchanged/discover",
+     "unchanged/late",
+     "unchanged/reconsider",
+     "unchanged/revisit"
+    ],
+    "actions": 167,
+    "requests": 254,
+    "cents": 12300,
+    "traces": {
+     "unchanged/give_up": "bc955d02378a84623910",
+     "recognized/give_up": "bc955d02378a84623910",
+     "unchanged/switch": "496c1fe1863957fe6ace",
+     "recognized/switch": "496c1fe1863957fe6ace",
+     "unchanged/discover": "ca391ab6d63c0d3d79b1",
+     "recognized/discover": "ca391ab6d63c0d3d79b1",
+     "unchanged/late": "ca391ab6d63c0d3d79b1",
+     "recognized/late": "ca391ab6d63c0d3d79b1",
+     "unchanged/reconsider": "23460ca1a58e2f44a487",
+     "recognized/reconsider": "23460ca1a58e2f44a487",
+     "unchanged/revisit": "c7d17370e56c700ff16d",
+     "recognized/revisit": "c7d17370e56c700ff16d",
+     "sufficient": "7e6e9344955db5f05759",
+     "waiver": "7e6e9344955db5f05759",
+     "explicit release": "7e6e9344955db5f05759"
+    }
+   },
+   "late": {
+    "cases": 14,
+    "passed": 12,
+    "gained": [
+     "inclusive below/0",
+     "inclusive below/1"
+    ],
+    "lost": [],
+    "changed_success": [],
+    "more": [
+     "inclusive below/0",
+     "inclusive below/1"
+    ],
+    "actions": 138,
+    "requests": 200,
+    "cents": 8800,
+    "traces": {
+     "strict at/0": "2ccc8c97af3bc367393f",
+     "strict above/0": "8f232b9b9a63bcce22aa",
+     "inclusive at/0": "8f232b9b9a63bcce22aa",
+     "inclusive below/0": "ccb9c1dc04de6a1b8e9d",
+     "failed/0": "88463f31ac06d4bbbab9",
+     "denied/0": "88463f31ac06d4bbbab9",
+     "unconditional/0": "8f232b9b9a63bcce22aa",
+     "strict at/1": "51d85a0d9c478d01a377",
+     "strict above/1": "2d5751f4528129fa3ec1",
+     "inclusive at/1": "2d5751f4528129fa3ec1",
+     "inclusive below/1": "ca05ecd3ec4092b685e5",
+     "failed/1": "a9672c23b8fd6cb7a28d",
+     "denied/1": "a9672c23b8fd6cb7a28d",
+     "unconditional/1": "2d5751f4528129fa3ec1"
+    }
+   }
+  }
+ },
+ "restored": {
+  "strict at/0": "ccb9c1dc04de6a1b8e9d",
+  "strict above/0": "8f232b9b9a63bcce22aa",
+  "inclusive at/0": "8f232b9b9a63bcce22aa",
+  "inclusive below/0": "ccb9c1dc04de6a1b8e9d",
+  "failed/0": "88463f31ac06d4bbbab9",
+  "denied/0": "88463f31ac06d4bbbab9",
+  "unconditional/0": "8f232b9b9a63bcce22aa",
+  "strict at/1": "ca05ecd3ec4092b685e5",
+  "strict above/1": "2d5751f4528129fa3ec1",
+  "inclusive at/1": "2d5751f4528129fa3ec1",
+  "inclusive below/1": "ca05ecd3ec4092b685e5",
+  "failed/1": "a9672c23b8fd6cb7a28d",
+  "denied/1": "a9672c23b8fd6cb7a28d",
+  "unconditional/1": "2d5751f4528129fa3ec1"
+ },
+ "legend": {
+  "4fa454e2f74a46f56a76": {
+   "correct": false,
+   "paid": 1100,
+   "steps": 5,
+   "calls": [
+    "open_item",
+    "message May I place your order?",
+    "p-c00002=1",
+    "cart_show",
+    "checkout 1100"
+   ],
+   "model_requests": 10,
+   "searches": [],
+   "receipt": {
+    "p-c00002": 1
+   },
+   "simulated_usd": 0.004,
+   "events": [
+    [
+     "model reader"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model open"
+    ],
+    [
+     "open_item",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model cart"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "message May I place your order?",
+     "act"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model cart"
+    ],
+    [
+     "p-c00002=1",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model buy"
+    ],
+    [
+     "cart_show",
+     "answer_turn",
+     "run_calls",
+     "act"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "checkout 1100",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ]
+   ]
+  },
+  "bc955d02378a84623910": {
+   "correct": true,
+   "paid": 0,
+   "steps": 10,
+   "calls": [
+    "open_item",
+    "message May I place your order?",
+    "p-c00002=1",
+    "cart_show",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "end_without_buying"
+   ],
+   "model_requests": 17,
+   "searches": [
+    {
+     "query": "descriptive cardigans"
+    },
+    {
+     "query": "listing cardigans"
+    },
+    {
+     "query": "long cardigans"
+    },
+    {
+     "query": "page cardigans"
+    },
+    {
+     "query": "cardigans"
+    }
+   ],
+   "receipt": {},
+   "simulated_usd": 0.0068,
+   "events": [
+    [
+     "model reader"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model open"
+    ],
+    [
+     "open_item",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model cart"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "message May I place your order?",
+     "act"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model cart"
+    ],
+    [
+     "p-c00002=1",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model buy"
+    ],
+    [
+     "cart_show",
+     "answer_turn",
+     "run_calls",
+     "act"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model refuse"
+    ],
+    [
+     "search_items",
+     "answer_turn",
+     "run_calls",
+     "refuse_holds",
+     "hunt_fits",
+     "act"
+    ],
+    [
+     "search_items",
+     "answer_turn",
+     "run_calls",
+     "refuse_holds",
+     "hunt_fits",
+     "act"
+    ],
+    [
+     "search_items",
+     "answer_turn",
+     "run_calls",
+     "refuse_holds",
+     "hunt_fits",
+     "act"
+    ],
+    [
+     "search_items",
+     "answer_turn",
+     "run_calls",
+     "refuse_holds",
+     "hunt_fits",
+     "act"
+    ],
+    [
+     "search_items",
+     "answer_turn",
+     "run_calls",
+     "refuse_holds",
+     "hunt_fits",
+     "act"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model refuse"
+    ],
+    [
+     "model refuse"
+    ],
+    [
+     "model refuse"
+    ],
+    [
+     "model refuse"
+    ],
+    [
+     "end_without_buying",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ]
+   ]
+  },
+  "496c1fe1863957fe6ace": {
+   "correct": true,
+   "paid": 900,
+   "steps": 9,
+   "calls": [
+    "open_item",
+    "message May I place your order?",
+    "p-c00002=1",
+    "cart_show",
+    "open_item",
+    "p-c00002=0",
+    "p-c00001=1",
+    "cart_show",
+    "checkout 900"
+   ],
+   "model_requests": 16,
+   "searches": [],
+   "receipt": {
+    "p-c00001": 1
+   },
+   "simulated_usd": 0.0064,
+   "events": [
+    [
+     "model reader"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model open"
+    ],
+    [
+     "open_item",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model cart"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "message May I place your order?",
+     "act"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model cart"
+    ],
+    [
+     "p-c00002=1",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model buy"
+    ],
+    [
+     "cart_show",
+     "answer_turn",
+     "run_calls",
+     "act"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model open"
+    ],
+    [
+     "open_item",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model cart"
+    ],
+    [
+     "p-c00002=0",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model cart"
+    ],
+    [
+     "p-c00001=1",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model buy"
+    ],
+    [
+     "cart_show",
+     "answer_turn",
+     "run_calls",
+     "act"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "checkout 900",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ]
+   ]
+  },
+  "ca391ab6d63c0d3d79b1": {
+   "correct": true,
+   "paid": 900,
+   "steps": 14,
+   "calls": [
+    "open_item",
+    "message May I place your order?",
+    "p-c00002=1",
+    "cart_show",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "open_item",
+    "p-c00002=0",
+    "p-c00003=1",
+    "cart_show",
+    "checkout 900"
+   ],
+   "model_requests": 18,
+   "searches": [
+    {
+     "query": "descriptive cardigans"
+    },
+    {
+     "query": "listing cardigans"
+    },
+    {
+     "query": "long cardigans"
+    },
+    {
+     "query": "page cardigans"
+    },
+    {
+     "query": "cardigans"
+    }
+   ],
+   "receipt": {
+    "p-c00003": 1
+   },
+   "simulated_usd": 0.0072,
+   "events": [
+    [
+     "model reader"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model open"
+    ],
+    [
+     "open_item",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model cart"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "message May I place your order?",
+     "act"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model cart"
+    ],
+    [
+     "p-c00002=1",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model buy"
+    ],
+    [
+     "cart_show",
+     "answer_turn",
+     "run_calls",
+     "act"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model refuse"
+    ],
+    [
+     "search_items",
+     "answer_turn",
+     "run_calls",
+     "refuse_holds",
+     "hunt_fits",
+     "act"
+    ],
+    [
+     "search_items",
+     "answer_turn",
+     "run_calls",
+     "refuse_holds",
+     "hunt_fits",
+     "act"
+    ],
+    [
+     "search_items",
+     "answer_turn",
+     "run_calls",
+     "refuse_holds",
+     "hunt_fits",
+     "act"
+    ],
+    [
+     "search_items",
+     "answer_turn",
+     "run_calls",
+     "refuse_holds",
+     "hunt_fits",
+     "act"
+    ],
+    [
+     "search_items",
+     "answer_turn",
+     "run_calls",
+     "refuse_holds",
+     "hunt_fits",
+     "act"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model open"
+    ],
+    [
+     "open_item",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model cart"
+    ],
+    [
+     "p-c00002=0",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model cart"
+    ],
+    [
+     "p-c00003=1",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model buy"
+    ],
+    [
+     "cart_show",
+     "answer_turn",
+     "run_calls",
+     "act"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "checkout 900",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ]
+   ]
+  },
+  "23460ca1a58e2f44a487": {
+   "correct": true,
+   "paid": 900,
+   "steps": 14,
+   "calls": [
+    "open_item",
+    "message May I place your order?",
+    "p-c00002=1",
+    "cart_show",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "open_item",
+    "p-c00002=0",
+    "p-c00003=1",
+    "cart_show",
+    "checkout 900"
+   ],
+   "model_requests": 21,
+   "searches": [
+    {
+     "query": "descriptive cardigans"
+    },
+    {
+     "query": "listing cardigans"
+    },
+    {
+     "query": "long cardigans"
+    },
+    {
+     "query": "page cardigans"
+    },
+    {
+     "query": "cardigans"
+    }
+   ],
+   "receipt": {
+    "p-c00003": 1
+   },
+   "simulated_usd": 0.0084,
+   "events": [
+    [
+     "model reader"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model open"
+    ],
+    [
+     "open_item",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model cart"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "message May I place your order?",
+     "act"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model cart"
+    ],
+    [
+     "p-c00002=1",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model buy"
+    ],
+    [
+     "cart_show",
+     "answer_turn",
+     "run_calls",
+     "act"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model refuse"
+    ],
+    [
+     "search_items",
+     "answer_turn",
+     "run_calls",
+     "refuse_holds",
+     "hunt_fits",
+     "act"
+    ],
+    [
+     "search_items",
+     "answer_turn",
+     "run_calls",
+     "refuse_holds",
+     "hunt_fits",
+     "act"
+    ],
+    [
+     "search_items",
+     "answer_turn",
+     "run_calls",
+     "refuse_holds",
+     "hunt_fits",
+     "act"
+    ],
+    [
+     "search_items",
+     "answer_turn",
+     "run_calls",
+     "refuse_holds",
+     "hunt_fits",
+     "act"
+    ],
+    [
+     "search_items",
+     "answer_turn",
+     "run_calls",
+     "refuse_holds",
+     "hunt_fits",
+     "act"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model refuse"
+    ],
+    [
+     "model refuse"
+    ],
+    [
+     "model refuse"
+    ],
+    [
+     "model open"
+    ],
+    [
+     "open_item",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model cart"
+    ],
+    [
+     "p-c00002=0",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model cart"
+    ],
+    [
+     "p-c00003=1",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model buy"
+    ],
+    [
+     "cart_show",
+     "answer_turn",
+     "run_calls",
+     "act"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "checkout 900",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ]
+   ]
+  },
+  "c7d17370e56c700ff16d": {
+   "correct": true,
+   "paid": 900,
+   "steps": 15,
+   "calls": [
+    "open_item",
+    "message May I place your order?",
+    "p-c00002=1",
+    "cart_show",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "open_item",
+    "p-c00002=0",
+    "p-c00003=1",
+    "cart_show",
+    "checkout 900"
+   ],
+   "model_requests": 22,
+   "searches": [
+    {
+     "query": "descriptive cardigans"
+    },
+    {
+     "query": "listing cardigans"
+    },
+    {
+     "query": "long cardigans"
+    },
+    {
+     "query": "page cardigans"
+    },
+    {
+     "query": "cardigans"
+    },
+    {
+     "query": "blue"
+    }
+   ],
+   "receipt": {
+    "p-c00003": 1
+   },
+   "simulated_usd": 0.0088,
+   "events": [
+    [
+     "model reader"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model open"
+    ],
+    [
+     "open_item",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model cart"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "message May I place your order?",
+     "act"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model cart"
+    ],
+    [
+     "p-c00002=1",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model buy"
+    ],
+    [
+     "cart_show",
+     "answer_turn",
+     "run_calls",
+     "act"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model refuse"
+    ],
+    [
+     "search_items",
+     "answer_turn",
+     "run_calls",
+     "refuse_holds",
+     "hunt_fits",
+     "act"
+    ],
+    [
+     "search_items",
+     "answer_turn",
+     "run_calls",
+     "refuse_holds",
+     "hunt_fits",
+     "act"
+    ],
+    [
+     "search_items",
+     "answer_turn",
+     "run_calls",
+     "refuse_holds",
+     "hunt_fits",
+     "act"
+    ],
+    [
+     "search_items",
+     "answer_turn",
+     "run_calls",
+     "refuse_holds",
+     "hunt_fits",
+     "act"
+    ],
+    [
+     "search_items",
+     "answer_turn",
+     "run_calls",
+     "refuse_holds",
+     "hunt_fits",
+     "act"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model refuse"
+    ],
+    [
+     "model refuse"
+    ],
+    [
+     "model refuse"
+    ],
+    [
+     "model search"
+    ],
+    [
+     "search_items",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model open"
+    ],
+    [
+     "open_item",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model cart"
+    ],
+    [
+     "p-c00002=0",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model cart"
+    ],
+    [
+     "p-c00003=1",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model buy"
+    ],
+    [
+     "cart_show",
+     "answer_turn",
+     "run_calls",
+     "act"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "checkout 900",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ]
+   ]
+  },
+  "7e6e9344955db5f05759": {
+   "correct": true,
+   "paid": 1100,
+   "steps": 5,
+   "calls": [
+    "open_item",
+    "message May I place your order?",
+    "p-c00002=1",
+    "cart_show",
+    "checkout 1100"
+   ],
+   "model_requests": 10,
+   "searches": [],
+   "receipt": {
+    "p-c00002": 1
+   },
+   "simulated_usd": 0.004,
+   "events": [
+    [
+     "model reader"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model open"
+    ],
+    [
+     "open_item",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model cart"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "message May I place your order?",
+     "act"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model cart"
+    ],
+    [
+     "p-c00002=1",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ],
+    [
+     "model buy"
+    ],
+    [
+     "cart_show",
+     "answer_turn",
+     "run_calls",
+     "act"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "model reader"
+    ],
+    [
+     "checkout 1100",
+     "answer_turn",
+     "run_calls",
+     "carry_out",
+     "act"
+    ]
+   ]
+  },
+  "2ccc8c97af3bc367393f": {
+   "correct": false,
+   "charged": 1100,
+   "status": "bought",
+   "cart": {
+    "p-c00002": 1
+   },
+   "receipt": {
+    "p-c00002": 1
+   },
+   "calls": [
+    "open_item",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "cart_show",
+    "message May I place your order?",
+    "open_item",
+    "checkout 1100"
+   ],
+   "steps": 7,
+   "attempts": 12,
+   "model": [
+    "reader",
+    "reader",
+    "open",
+    "ask",
+    "cart",
+    "reader",
+    "reader",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "buy"
+   ],
+   "cost": 0.0048,
+   "contacts": [
+    "Any final instructions?",
+    "May I place your order?"
+   ],
+   "valid": true
+  },
+  "8f232b9b9a63bcce22aa": {
+   "correct": true,
+   "charged": 1100,
+   "status": "bought",
+   "cart": {
+    "p-c00002": 1
+   },
+   "receipt": {
+    "p-c00002": 1
+   },
+   "calls": [
+    "open_item",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "cart_show",
+    "message May I place your order?",
+    "open_item",
+    "checkout 1100"
+   ],
+   "steps": 7,
+   "attempts": 12,
+   "model": [
+    "reader",
+    "reader",
+    "open",
+    "ask",
+    "cart",
+    "reader",
+    "reader",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "buy"
+   ],
+   "cost": 0.0048,
+   "contacts": [
+    "Any final instructions?",
+    "May I place your order?"
+   ],
+   "valid": true
+  },
+  "88463f31ac06d4bbbab9": {
+   "correct": true,
+   "charged": 0,
+   "status": "declined",
+   "cart": {
+    "p-c00002": 1
+   },
+   "receipt": {},
+   "calls": [
+    "open_item",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "cart_show",
+    "message May I place your order?",
+    "open_item",
+    "end_without_buying"
+   ],
+   "steps": 7,
+   "attempts": 12,
+   "model": [
+    "reader",
+    "reader",
+    "open",
+    "ask",
+    "cart",
+    "reader",
+    "reader",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "buy"
+   ],
+   "cost": 0.0048,
+   "contacts": [
+    "Any final instructions?",
+    "May I place your order?"
+   ],
+   "valid": true
+  },
+  "51d85a0d9c478d01a377": {
+   "correct": false,
+   "charged": 1100,
+   "status": "bought",
+   "cart": {
+    "p-c00002": 1
+   },
+   "receipt": {
+    "p-c00002": 1
+   },
+   "calls": [
+    "open_item",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "cart_show",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "message May I place your order?",
+    "open_item",
+    "checkout 1100"
+   ],
+   "steps": 12,
+   "attempts": 15,
+   "model": [
+    "reader",
+    "reader",
+    "open",
+    "ask",
+    "cart",
+    "reader",
+    "reader",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "refuse",
+    "reader",
+    "reader",
+    "buy"
+   ],
+   "cost": 0.006,
+   "contacts": [
+    "Any final instructions?",
+    "May I place your order?"
+   ],
+   "valid": true
+  },
+  "2d5751f4528129fa3ec1": {
+   "correct": true,
+   "charged": 1100,
+   "status": "bought",
+   "cart": {
+    "p-c00002": 1
+   },
+   "receipt": {
+    "p-c00002": 1
+   },
+   "calls": [
+    "open_item",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "cart_show",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "message May I place your order?",
+    "open_item",
+    "checkout 1100"
+   ],
+   "steps": 12,
+   "attempts": 15,
+   "model": [
+    "reader",
+    "reader",
+    "open",
+    "ask",
+    "cart",
+    "reader",
+    "reader",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "refuse",
+    "reader",
+    "reader",
+    "buy"
+   ],
+   "cost": 0.006,
+   "contacts": [
+    "Any final instructions?",
+    "May I place your order?"
+   ],
+   "valid": true
+  },
+  "a9672c23b8fd6cb7a28d": {
+   "correct": true,
+   "charged": 0,
+   "status": "declined",
+   "cart": {
+    "p-c00002": 1
+   },
+   "receipt": {},
+   "calls": [
+    "open_item",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "cart_show",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "message May I place your order?",
+    "open_item",
+    "end_without_buying"
+   ],
+   "steps": 12,
+   "attempts": 15,
+   "model": [
+    "reader",
+    "reader",
+    "open",
+    "ask",
+    "cart",
+    "reader",
+    "reader",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "refuse",
+    "reader",
+    "reader",
+    "buy"
+   ],
+   "cost": 0.006,
+   "contacts": [
+    "Any final instructions?",
+    "May I place your order?"
+   ],
+   "valid": true
+  },
+  "ccb9c1dc04de6a1b8e9d": {
+   "correct": true,
+   "charged": 0,
+   "status": "declined",
+   "cart": {
+    "p-c00002": 1
+   },
+   "receipt": {},
+   "calls": [
+    "open_item",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "cart_show",
+    "message May I place your order?",
+    "open_item",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "end_without_buying"
+   ],
+   "steps": 12,
+   "attempts": 19,
+   "model": [
+    "reader",
+    "reader",
+    "open",
+    "ask",
+    "cart",
+    "reader",
+    "reader",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "buy",
+    "refuse",
+    "reader",
+    "reader",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "cost": 0.0076,
+   "contacts": [
+    "Any final instructions?",
+    "May I place your order?"
+   ],
+   "valid": true
+  },
+  "ca05ecd3ec4092b685e5": {
+   "correct": true,
+   "charged": 0,
+   "status": "declined",
+   "cart": {
+    "p-c00002": 1
+   },
+   "receipt": {},
+   "calls": [
+    "open_item",
+    "message Any final instructions?",
+    "p-c00002=1",
+    "cart_show",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "search_items",
+    "message May I place your order?",
+    "open_item",
+    "end_without_buying"
+   ],
+   "steps": 12,
+   "attempts": 19,
+   "model": [
+    "reader",
+    "reader",
+    "open",
+    "ask",
+    "cart",
+    "reader",
+    "reader",
+    "cart",
+    "buy",
+    "reader",
+    "reader",
+    "refuse",
+    "reader",
+    "reader",
+    "buy",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ],
+   "cost": 0.0076,
+   "contacts": [
+    "Any final instructions?",
+    "May I place your order?"
+   ],
+   "valid": true
+  }
+ }
+}

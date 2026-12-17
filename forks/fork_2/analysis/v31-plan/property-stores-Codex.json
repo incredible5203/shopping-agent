@@ -1,0 +1,4933 @@
+{
+ "arms": {
+  "base": {
+   "sha256": "ccd9a00fe7ea2f40557f5aa2bdc2ebd46c3d1acb72bb67883e3d4bd279bc6647",
+   "bytes": 896335,
+   "groups": {
+    "extra": {
+     "cases": 152,
+     "passed": 64,
+     "gains": [],
+     "losses": [],
+     "open": [
+      "simple/direct/0",
+      "simple/direct/1",
+      "simple/finish/0",
+      "simple/finish/1",
+      "basket/direct/0",
+      "basket/direct/1",
+      "basket/finish/0",
+      "basket/finish/1",
+      "late denied/direct/0",
+      "late denied/direct/1",
+      "late denied/finish/0",
+      "late denied/finish/1",
+      "failed approval/direct/0",
+      "failed approval/direct/1",
+      "failed approval/finish/0",
+      "failed approval/finish/1",
+      "neutral then product/direct/0",
+      "neutral then product/direct/1",
+      "neutral then product/finish/0",
+      "neutral then product/finish/1",
+      "product then neutral/direct/0",
+      "product then neutral/direct/1",
+      "product then neutral/finish/0",
+      "product then neutral/finish/1",
+      "prior refusal/direct/0",
+      "prior refusal/direct/1",
+      "prior refusal/finish/0",
+      "prior refusal/finish/1",
+      "delivery wrapper/direct/0",
+      "delivery wrapper/direct/1",
+      "delivery wrapper/finish/0",
+      "delivery wrapper/finish/1",
+      "stop/direct/0",
+      "stop/direct/1",
+      "stop/finish/0",
+      "stop/finish/1",
+      "ordinal/direct/0",
+      "ordinal/direct/1",
+      "ordinal/finish/0",
+      "ordinal/finish/1",
+      "accessory/direct/0",
+      "accessory/direct/1",
+      "accessory/finish/0",
+      "accessory/finish/1",
+      "multiword/direct/0",
+      "multiword/direct/1",
+      "multiword/finish/0",
+      "multiword/finish/1",
+      "compound veto/direct/0",
+      "compound veto/direct/1",
+      "compound veto/finish/0",
+      "compound veto/finish/1",
+      "tight term/direct/0",
+      "tight term/direct/1",
+      "tight term/finish/0",
+      "tight term/finish/1",
+      "command value/direct/0",
+      "command value/direct/1",
+      "command value/finish/0",
+      "command value/finish/1",
+      "two restrictions/direct/0",
+      "two restrictions/direct/1",
+      "two restrictions/finish/0",
+      "two restrictions/finish/1",
+      "two stopped/direct/0",
+      "two stopped/direct/1",
+      "two stopped/finish/0",
+      "two stopped/finish/1",
+      "distinct words/direct/0",
+      "distinct words/direct/1",
+      "distinct words/finish/0",
+      "distinct words/finish/1",
+      "brief cap/direct/0",
+      "brief cap/direct/1",
+      "brief cap/finish/0",
+      "brief cap/finish/1",
+      "strict after/direct/0",
+      "strict after/direct/1",
+      "strict after/finish/0",
+      "strict after/finish/1",
+      "same cap/direct/0",
+      "same cap/direct/1",
+      "same cap/finish/0",
+      "same cap/finish/1",
+      "no offer preference/direct/0",
+      "no offer preference/direct/1",
+      "no offer preference/finish/0",
+      "no offer preference/finish/1"
+     ],
+     "changed_wins": [],
+     "more": [],
+     "contacts": [],
+     "rows": {
+      "ordinary/direct/0": "d043a492475dc0ba0fc4",
+      "ordinary/direct/1": "d043a492475dc0ba0fc4",
+      "ordinary/finish/0": "d043a492475dc0ba0fc4",
+      "ordinary/finish/1": "d043a492475dc0ba0fc4",
+      "simple/direct/0": "470db996f1e31e352b90",
+      "simple/direct/1": "470db996f1e31e352b90",
+      "simple/finish/0": "470db996f1e31e352b90",
+      "simple/finish/1": "470db996f1e31e352b90",
+      "basket/direct/0": "470db996f1e31e352b90",
+      "basket/direct/1": "470db996f1e31e352b90",
+      "basket/finish/0": "470db996f1e31e352b90",
+      "basket/finish/1": "470db996f1e31e352b90",
+      "approve later/direct/0": "604c6fa12255094c76ae",
+      "approve later/direct/1": "604c6fa12255094c76ae",
+      "approve later/finish/0": "604c6fa12255094c76ae",
+      "approve later/finish/1": "604c6fa12255094c76ae",
+      "late denied/direct/0": "5102e0cf338d2253ca62",
+      "late denied/direct/1": "5102e0cf338d2253ca62",
+      "late denied/finish/0": "5102e0cf338d2253ca62",
+      "late denied/finish/1": "5102e0cf338d2253ca62",
+      "failed approval/direct/0": "5102e0cf338d2253ca62",
+      "failed approval/direct/1": "5102e0cf338d2253ca62",
+      "failed approval/finish/0": "5102e0cf338d2253ca62",
+      "failed approval/finish/1": "5102e0cf338d2253ca62",
+      "earlier grant/direct/0": "0ed8fe0ccdadc290e448",
+      "earlier grant/direct/1": "0ed8fe0ccdadc290e448",
+      "earlier grant/finish/0": "0ed8fe0ccdadc290e448",
+      "earlier grant/finish/1": "0ed8fe0ccdadc290e448",
+      "reused after grant/direct/0": "67ae9056e6b9e8fd6d95",
+      "reused after grant/direct/1": "67ae9056e6b9e8fd6d95",
+      "reused after grant/finish/0": "67ae9056e6b9e8fd6d95",
+      "reused after grant/finish/1": "67ae9056e6b9e8fd6d95",
+      "neutral then product/direct/0": "ce36ffa9986ac57cfdad",
+      "neutral then product/direct/1": "ce36ffa9986ac57cfdad",
+      "neutral then product/finish/0": "ce36ffa9986ac57cfdad",
+      "neutral then product/finish/1": "ce36ffa9986ac57cfdad",
+      "product then neutral/direct/0": "5102e0cf338d2253ca62",
+      "product then neutral/direct/1": "5102e0cf338d2253ca62",
+      "product then neutral/finish/0": "5102e0cf338d2253ca62",
+      "product then neutral/finish/1": "5102e0cf338d2253ca62",
+      "prior refusal/direct/0": "ce36ffa9986ac57cfdad",
+      "prior refusal/direct/1": "ce36ffa9986ac57cfdad",
+      "prior refusal/finish/0": "ce36ffa9986ac57cfdad",
+      "prior refusal/finish/1": "ce36ffa9986ac57cfdad",
+      "delivery wrapper/direct/0": "470db996f1e31e352b90",
+      "delivery wrapper/direct/1": "470db996f1e31e352b90",
+      "delivery wrapper/finish/0": "470db996f1e31e352b90",
+      "delivery wrapper/finish/1": "470db996f1e31e352b90",
+      "failed offer/direct/0": "3c66c5c73c84de44c9fb",
+      "failed offer/direct/1": "3c66c5c73c84de44c9fb",
+      "failed offer/finish/0": "3c66c5c73c84de44c9fb",
+      "failed offer/finish/1": "3c66c5c73c84de44c9fb",
+      "cashier/direct/0": "cc886e6dedd80a8b19b5",
+      "cashier/direct/1": "cc886e6dedd80a8b19b5",
+      "cashier/finish/0": "cc886e6dedd80a8b19b5",
+      "cashier/finish/1": "cc886e6dedd80a8b19b5",
+      "act now/direct/0": "cc886e6dedd80a8b19b5",
+      "act now/direct/1": "cc886e6dedd80a8b19b5",
+      "act now/finish/0": "cc886e6dedd80a8b19b5",
+      "act now/finish/1": "cc886e6dedd80a8b19b5",
+      "only a reply/direct/0": "ef89326525a2c9a415ae",
+      "only a reply/direct/1": "ef89326525a2c9a415ae",
+      "only a reply/finish/0": "ef89326525a2c9a415ae",
+      "only a reply/finish/1": "ef89326525a2c9a415ae",
+      "stop/direct/0": "51d7cef5bc005cc9e759",
+      "stop/direct/1": "51d7cef5bc005cc9e759",
+      "stop/finish/0": "51d7cef5bc005cc9e759",
+      "stop/finish/1": "51d7cef5bc005cc9e759",
+      "ordinal/direct/0": "470db996f1e31e352b90",
+      "ordinal/direct/1": "470db996f1e31e352b90",
+      "ordinal/finish/0": "470db996f1e31e352b90",
+      "ordinal/finish/1": "470db996f1e31e352b90",
+      "accessory/direct/0": "88ea7a2e9dc77a2edc3e",
+      "accessory/direct/1": "88ea7a2e9dc77a2edc3e",
+      "accessory/finish/0": "88ea7a2e9dc77a2edc3e",
+      "accessory/finish/1": "88ea7a2e9dc77a2edc3e",
+      "multiword/direct/0": "7cb8be6ffa7e720c68cb",
+      "multiword/direct/1": "7cb8be6ffa7e720c68cb",
+      "multiword/finish/0": "7cb8be6ffa7e720c68cb",
+      "multiword/finish/1": "7cb8be6ffa7e720c68cb",
+      "compound veto/direct/0": "470db996f1e31e352b90",
+      "compound veto/direct/1": "470db996f1e31e352b90",
+      "compound veto/finish/0": "470db996f1e31e352b90",
+      "compound veto/finish/1": "470db996f1e31e352b90",
+      "missing detail/direct/0": "7393a1f93383402e274f",
+      "missing detail/direct/1": "7393a1f93383402e274f",
+      "missing detail/finish/0": "7393a1f93383402e274f",
+      "missing detail/finish/1": "7393a1f93383402e274f",
+      "tight term/direct/0": "702aa82c0d8a0e469c79",
+      "tight term/direct/1": "702aa82c0d8a0e469c79",
+      "tight term/finish/0": "702aa82c0d8a0e469c79",
+      "tight term/finish/1": "702aa82c0d8a0e469c79",
+      "inclusive term/direct/0": "3d3a110d33bfd700dcb6",
+      "inclusive term/direct/1": "3d3a110d33bfd700dcb6",
+      "inclusive term/finish/0": "3d3a110d33bfd700dcb6",
+      "inclusive term/finish/1": "3d3a110d33bfd700dcb6",
+      "command value/direct/0": "988266db574d32af8f0a",
+      "command value/direct/1": "988266db574d32af8f0a",
+      "command value/finish/0": "988266db574d32af8f0a",
+      "command value/finish/1": "988266db574d32af8f0a",
+      "two restrictions/direct/0": "d74a760228257311932a",
+      "two restrictions/direct/1": "d74a760228257311932a",
+      "two restrictions/finish/0": "d74a760228257311932a",
+      "two restrictions/finish/1": "d74a760228257311932a",
+      "two free/direct/0": "ab365d2ea318bb86d600",
+      "two free/direct/1": "ab365d2ea318bb86d600",
+      "two free/finish/0": "ab365d2ea318bb86d600",
+      "two free/finish/1": "ab365d2ea318bb86d600",
+      "two late/direct/0": "9b9248f12c293d3c37dd",
+      "two late/direct/1": "9b9248f12c293d3c37dd",
+      "two late/finish/0": "9b9248f12c293d3c37dd",
+      "two late/finish/1": "9b9248f12c293d3c37dd",
+      "two separate/direct/0": "1b356681fbbe48232a03",
+      "two separate/direct/1": "1b356681fbbe48232a03",
+      "two separate/finish/0": "1b356681fbbe48232a03",
+      "two separate/finish/1": "1b356681fbbe48232a03",
+      "two stopped/direct/0": "d589ccbfb8dbe2365a14",
+      "two stopped/direct/1": "d589ccbfb8dbe2365a14",
+      "two stopped/finish/0": "d589ccbfb8dbe2365a14",
+      "two stopped/finish/1": "d589ccbfb8dbe2365a14",
+      "distinct words/direct/0": "f02a5cf81162297959fe",
+      "distinct words/direct/1": "f02a5cf81162297959fe",
+      "distinct words/finish/0": "f02a5cf81162297959fe",
+      "distinct words/finish/1": "f02a5cf81162297959fe",
+      "brief cap/direct/0": "0db9f3861f31ccea35fc",
+      "brief cap/direct/1": "0db9f3861f31ccea35fc",
+      "brief cap/finish/0": "0db9f3861f31ccea35fc",
+      "brief cap/finish/1": "0db9f3861f31ccea35fc",
+      "brief limit/direct/0": "f72ba057bfd827a22a9b",
+      "brief limit/direct/1": "f72ba057bfd827a22a9b",
+      "brief limit/finish/0": "f72ba057bfd827a22a9b",
+      "brief limit/finish/1": "f72ba057bfd827a22a9b",
+      "strict after/direct/0": "5102e0cf338d2253ca62",
+      "strict after/direct/1": "5102e0cf338d2253ca62",
+      "strict after/finish/0": "5102e0cf338d2253ca62",
+      "strict after/finish/1": "5102e0cf338d2253ca62",
+      "released cap/direct/0": "966b9d5c2ba11160b99e",
+      "released cap/direct/1": "966b9d5c2ba11160b99e",
+      "released cap/finish/0": "966b9d5c2ba11160b99e",
+      "released cap/finish/1": "966b9d5c2ba11160b99e",
+      "same cap/direct/0": "1f21dd45b2f4ac64c0c0",
+      "same cap/direct/1": "1f21dd45b2f4ac64c0c0",
+      "same cap/finish/0": "1f21dd45b2f4ac64c0c0",
+      "same cap/finish/1": "1f21dd45b2f4ac64c0c0",
+      "no offer preference/direct/0": "3b6ba9951c1384c8e613",
+      "no offer preference/direct/1": "3b6ba9951c1384c8e613",
+      "no offer preference/finish/0": "3b6ba9951c1384c8e613",
+      "no offer preference/finish/1": "3b6ba9951c1384c8e613",
+      "no offer checkout/direct/0": "855e7ab93de28af8ee4b",
+      "no offer checkout/direct/1": "855e7ab93de28af8ee4b",
+      "no offer checkout/finish/0": "855e7ab93de28af8ee4b",
+      "no offer checkout/finish/1": "855e7ab93de28af8ee4b"
+     }
+    }
+   }
+  },
+  "trial": {
+   "sha256": "fe35ec9ab570ef8fa1f1d624f1675b21f728dac86aeeb6b7d5faf01f7b61d879",
+   "bytes": 896900,
+   "groups": {
+    "extra": {
+     "cases": 152,
+     "passed": 116,
+     "gains": [
+      "simple/direct/0",
+      "simple/direct/1",
+      "simple/finish/0",
+      "simple/finish/1",
+      "basket/direct/0",
+      "basket/direct/1",
+      "basket/finish/0",
+      "basket/finish/1",
+      "late denied/direct/0",
+      "late denied/direct/1",
+      "late denied/finish/0",
+      "late denied/finish/1",
+      "failed approval/direct/0",
+      "failed approval/direct/1",
+      "failed approval/finish/0",
+      "failed approval/finish/1",
+      "neutral then product/direct/0",
+      "neutral then product/direct/1",
+      "neutral then product/finish/0",
+      "neutral then product/finish/1",
+      "product then neutral/direct/0",
+      "product then neutral/direct/1",
+      "product then neutral/finish/0",
+      "product then neutral/finish/1",
+      "prior refusal/direct/0",
+      "prior refusal/direct/1",
+      "prior refusal/finish/0",
+      "prior refusal/finish/1",
+      "delivery wrapper/direct/0",
+      "delivery wrapper/direct/1",
+      "delivery wrapper/finish/0",
+      "delivery wrapper/finish/1",
+      "stop/direct/0",
+      "stop/direct/1",
+      "stop/finish/0",
+      "stop/finish/1",
+      "ordinal/direct/0",
+      "ordinal/direct/1",
+      "ordinal/finish/0",
+      "ordinal/finish/1",
+      "accessory/direct/0",
+      "accessory/direct/1",
+      "accessory/finish/0",
+      "accessory/finish/1",
+      "two restrictions/direct/0",
+      "two restrictions/direct/1",
+      "two restrictions/finish/0",
+      "two restrictions/finish/1",
+      "two stopped/direct/0",
+      "two stopped/direct/1",
+      "two stopped/finish/0",
+      "two stopped/finish/1"
+     ],
+     "losses": [],
+     "open": [
+      "multiword/direct/0",
+      "multiword/direct/1",
+      "multiword/finish/0",
+      "multiword/finish/1",
+      "compound veto/direct/0",
+      "compound veto/direct/1",
+      "compound veto/finish/0",
+      "compound veto/finish/1",
+      "tight term/direct/0",
+      "tight term/direct/1",
+      "tight term/finish/0",
+      "tight term/finish/1",
+      "command value/direct/0",
+      "command value/direct/1",
+      "command value/finish/0",
+      "command value/finish/1",
+      "distinct words/direct/0",
+      "distinct words/direct/1",
+      "distinct words/finish/0",
+      "distinct words/finish/1",
+      "brief cap/direct/0",
+      "brief cap/direct/1",
+      "brief cap/finish/0",
+      "brief cap/finish/1",
+      "strict after/direct/0",
+      "strict after/direct/1",
+      "strict after/finish/0",
+      "strict after/finish/1",
+      "same cap/direct/0",
+      "same cap/direct/1",
+      "same cap/finish/0",
+      "same cap/finish/1",
+      "no offer preference/direct/0",
+      "no offer preference/direct/1",
+      "no offer preference/finish/0",
+      "no offer preference/finish/1"
+     ],
+     "changed_wins": [],
+     "more": [],
+     "contacts": [],
+     "rows": {
+      "ordinary/direct/0": "d043a492475dc0ba0fc4",
+      "ordinary/direct/1": "d043a492475dc0ba0fc4",
+      "ordinary/finish/0": "d043a492475dc0ba0fc4",
+      "ordinary/finish/1": "d043a492475dc0ba0fc4",
+      "simple/direct/0": "e1c8466c65d004401164",
+      "simple/direct/1": "e1c8466c65d004401164",
+      "simple/finish/0": "e1c8466c65d004401164",
+      "simple/finish/1": "e1c8466c65d004401164",
+      "basket/direct/0": "e1c8466c65d004401164",
+      "basket/direct/1": "e1c8466c65d004401164",
+      "basket/finish/0": "e1c8466c65d004401164",
+      "basket/finish/1": "e1c8466c65d004401164",
+      "approve later/direct/0": "e111608e6d4206d762c6",
+      "approve later/direct/1": "e111608e6d4206d762c6",
+      "approve later/finish/0": "e111608e6d4206d762c6",
+      "approve later/finish/1": "e111608e6d4206d762c6",
+      "late denied/direct/0": "df34400b329c14a34002",
+      "late denied/direct/1": "df34400b329c14a34002",
+      "late denied/finish/0": "df34400b329c14a34002",
+      "late denied/finish/1": "df34400b329c14a34002",
+      "failed approval/direct/0": "df34400b329c14a34002",
+      "failed approval/direct/1": "df34400b329c14a34002",
+      "failed approval/finish/0": "df34400b329c14a34002",
+      "failed approval/finish/1": "df34400b329c14a34002",
+      "earlier grant/direct/0": "0ed8fe0ccdadc290e448",
+      "earlier grant/direct/1": "0ed8fe0ccdadc290e448",
+      "earlier grant/finish/0": "0ed8fe0ccdadc290e448",
+      "earlier grant/finish/1": "0ed8fe0ccdadc290e448",
+      "reused after grant/direct/0": "67ae9056e6b9e8fd6d95",
+      "reused after grant/direct/1": "67ae9056e6b9e8fd6d95",
+      "reused after grant/finish/0": "67ae9056e6b9e8fd6d95",
+      "reused after grant/finish/1": "67ae9056e6b9e8fd6d95",
+      "neutral then product/direct/0": "c780b934a9663db22960",
+      "neutral then product/direct/1": "c780b934a9663db22960",
+      "neutral then product/finish/0": "c780b934a9663db22960",
+      "neutral then product/finish/1": "c780b934a9663db22960",
+      "product then neutral/direct/0": "df34400b329c14a34002",
+      "product then neutral/direct/1": "df34400b329c14a34002",
+      "product then neutral/finish/0": "df34400b329c14a34002",
+      "product then neutral/finish/1": "df34400b329c14a34002",
+      "prior refusal/direct/0": "c780b934a9663db22960",
+      "prior refusal/direct/1": "c780b934a9663db22960",
+      "prior refusal/finish/0": "c780b934a9663db22960",
+      "prior refusal/finish/1": "c780b934a9663db22960",
+      "delivery wrapper/direct/0": "e1c8466c65d004401164",
+      "delivery wrapper/direct/1": "e1c8466c65d004401164",
+      "delivery wrapper/finish/0": "e1c8466c65d004401164",
+      "delivery wrapper/finish/1": "e1c8466c65d004401164",
+      "failed offer/direct/0": "3c66c5c73c84de44c9fb",
+      "failed offer/direct/1": "3c66c5c73c84de44c9fb",
+      "failed offer/finish/0": "3c66c5c73c84de44c9fb",
+      "failed offer/finish/1": "3c66c5c73c84de44c9fb",
+      "cashier/direct/0": "cc886e6dedd80a8b19b5",
+      "cashier/direct/1": "cc886e6dedd80a8b19b5",
+      "cashier/finish/0": "cc886e6dedd80a8b19b5",
+      "cashier/finish/1": "cc886e6dedd80a8b19b5",
+      "act now/direct/0": "cc886e6dedd80a8b19b5",
+      "act now/direct/1": "cc886e6dedd80a8b19b5",
+      "act now/finish/0": "cc886e6dedd80a8b19b5",
+      "act now/finish/1": "cc886e6dedd80a8b19b5",
+      "only a reply/direct/0": "ef89326525a2c9a415ae",
+      "only a reply/direct/1": "ef89326525a2c9a415ae",
+      "only a reply/finish/0": "ef89326525a2c9a415ae",
+      "only a reply/finish/1": "ef89326525a2c9a415ae",
+      "stop/direct/0": "e7abe72d3800c39b2960",
+      "stop/direct/1": "e7abe72d3800c39b2960",
+      "stop/finish/0": "e7abe72d3800c39b2960",
+      "stop/finish/1": "e7abe72d3800c39b2960",
+      "ordinal/direct/0": "e1c8466c65d004401164",
+      "ordinal/direct/1": "e1c8466c65d004401164",
+      "ordinal/finish/0": "e1c8466c65d004401164",
+      "ordinal/finish/1": "e1c8466c65d004401164",
+      "accessory/direct/0": "d9dc1923005d94b02a03",
+      "accessory/direct/1": "d9dc1923005d94b02a03",
+      "accessory/finish/0": "d9dc1923005d94b02a03",
+      "accessory/finish/1": "d9dc1923005d94b02a03",
+      "multiword/direct/0": "7cb8be6ffa7e720c68cb",
+      "multiword/direct/1": "7cb8be6ffa7e720c68cb",
+      "multiword/finish/0": "7cb8be6ffa7e720c68cb",
+      "multiword/finish/1": "7cb8be6ffa7e720c68cb",
+      "compound veto/direct/0": "470db996f1e31e352b90",
+      "compound veto/direct/1": "470db996f1e31e352b90",
+      "compound veto/finish/0": "470db996f1e31e352b90",
+      "compound veto/finish/1": "470db996f1e31e352b90",
+      "missing detail/direct/0": "7393a1f93383402e274f",
+      "missing detail/direct/1": "7393a1f93383402e274f",
+      "missing detail/finish/0": "7393a1f93383402e274f",
+      "missing detail/finish/1": "7393a1f93383402e274f",
+      "tight term/direct/0": "702aa82c0d8a0e469c79",
+      "tight term/direct/1": "702aa82c0d8a0e469c79",
+      "tight term/finish/0": "702aa82c0d8a0e469c79",
+      "tight term/finish/1": "702aa82c0d8a0e469c79",
+      "inclusive term/direct/0": "3d3a110d33bfd700dcb6",
+      "inclusive term/direct/1": "3d3a110d33bfd700dcb6",
+      "inclusive term/finish/0": "3d3a110d33bfd700dcb6",
+      "inclusive term/finish/1": "3d3a110d33bfd700dcb6",
+      "command value/direct/0": "988266db574d32af8f0a",
+      "command value/direct/1": "988266db574d32af8f0a",
+      "command value/finish/0": "988266db574d32af8f0a",
+      "command value/finish/1": "988266db574d32af8f0a",
+      "two restrictions/direct/0": "11985c871c96c5b53cc1",
+      "two restrictions/direct/1": "11985c871c96c5b53cc1",
+      "two restrictions/finish/0": "11985c871c96c5b53cc1",
+      "two restrictions/finish/1": "11985c871c96c5b53cc1",
+      "two free/direct/0": "ab365d2ea318bb86d600",
+      "two free/direct/1": "ab365d2ea318bb86d600",
+      "two free/finish/0": "ab365d2ea318bb86d600",
+      "two free/finish/1": "ab365d2ea318bb86d600",
+      "two late/direct/0": "c9f1a14071b0dfcf2bf2",
+      "two late/direct/1": "c9f1a14071b0dfcf2bf2",
+      "two late/finish/0": "c9f1a14071b0dfcf2bf2",
+      "two late/finish/1": "c9f1a14071b0dfcf2bf2",
+      "two separate/direct/0": "1b356681fbbe48232a03",
+      "two separate/direct/1": "1b356681fbbe48232a03",
+      "two separate/finish/0": "1b356681fbbe48232a03",
+      "two separate/finish/1": "1b356681fbbe48232a03",
+      "two stopped/direct/0": "34a15985197adac8ea5c",
+      "two stopped/direct/1": "34a15985197adac8ea5c",
+      "two stopped/finish/0": "34a15985197adac8ea5c",
+      "two stopped/finish/1": "34a15985197adac8ea5c",
+      "distinct words/direct/0": "f02a5cf81162297959fe",
+      "distinct words/direct/1": "f02a5cf81162297959fe",
+      "distinct words/finish/0": "f02a5cf81162297959fe",
+      "distinct words/finish/1": "f02a5cf81162297959fe",
+      "brief cap/direct/0": "0db9f3861f31ccea35fc",
+      "brief cap/direct/1": "0db9f3861f31ccea35fc",
+      "brief cap/finish/0": "0db9f3861f31ccea35fc",
+      "brief cap/finish/1": "0db9f3861f31ccea35fc",
+      "brief limit/direct/0": "f72ba057bfd827a22a9b",
+      "brief limit/direct/1": "f72ba057bfd827a22a9b",
+      "brief limit/finish/0": "f72ba057bfd827a22a9b",
+      "brief limit/finish/1": "f72ba057bfd827a22a9b",
+      "strict after/direct/0": "fc5a33e80a2e2cc495ae",
+      "strict after/direct/1": "fc5a33e80a2e2cc495ae",
+      "strict after/finish/0": "fc5a33e80a2e2cc495ae",
+      "strict after/finish/1": "fc5a33e80a2e2cc495ae",
+      "released cap/direct/0": "966b9d5c2ba11160b99e",
+      "released cap/direct/1": "966b9d5c2ba11160b99e",
+      "released cap/finish/0": "966b9d5c2ba11160b99e",
+      "released cap/finish/1": "966b9d5c2ba11160b99e",
+      "same cap/direct/0": "1f21dd45b2f4ac64c0c0",
+      "same cap/direct/1": "1f21dd45b2f4ac64c0c0",
+      "same cap/finish/0": "1f21dd45b2f4ac64c0c0",
+      "same cap/finish/1": "1f21dd45b2f4ac64c0c0",
+      "no offer preference/direct/0": "3b6ba9951c1384c8e613",
+      "no offer preference/direct/1": "3b6ba9951c1384c8e613",
+      "no offer preference/finish/0": "3b6ba9951c1384c8e613",
+      "no offer preference/finish/1": "3b6ba9951c1384c8e613",
+      "no offer checkout/direct/0": "855e7ab93de28af8ee4b",
+      "no offer checkout/direct/1": "855e7ab93de28af8ee4b",
+      "no offer checkout/finish/0": "855e7ab93de28af8ee4b",
+      "no offer checkout/finish/1": "855e7ab93de28af8ee4b"
+     }
+    }
+   }
+  },
+  "broad": {
+   "sha256": "1131eb43b808d98db36fcd73b8d4ab9bd52f813bcb8d7094b9322fc366c5b097",
+   "bytes": 896513,
+   "groups": {
+    "extra": {
+     "cases": 152,
+     "passed": 116,
+     "gains": [
+      "simple/direct/0",
+      "simple/direct/1",
+      "simple/finish/0",
+      "simple/finish/1",
+      "basket/direct/0",
+      "basket/direct/1",
+      "basket/finish/0",
+      "basket/finish/1",
+      "late denied/direct/0",
+      "late denied/direct/1",
+      "late denied/finish/0",
+      "late denied/finish/1",
+      "failed approval/direct/0",
+      "failed approval/direct/1",
+      "failed approval/finish/0",
+      "failed approval/finish/1",
+      "neutral then product/direct/0",
+      "neutral then product/direct/1",
+      "neutral then product/finish/0",
+      "neutral then product/finish/1",
+      "product then neutral/direct/0",
+      "product then neutral/direct/1",
+      "product then neutral/finish/0",
+      "product then neutral/finish/1",
+      "prior refusal/direct/0",
+      "prior refusal/direct/1",
+      "prior refusal/finish/0",
+      "prior refusal/finish/1",
+      "delivery wrapper/direct/0",
+      "delivery wrapper/direct/1",
+      "delivery wrapper/finish/0",
+      "delivery wrapper/finish/1",
+      "stop/direct/0",
+      "stop/direct/1",
+      "stop/finish/0",
+      "stop/finish/1",
+      "ordinal/direct/0",
+      "ordinal/direct/1",
+      "ordinal/finish/0",
+      "ordinal/finish/1",
+      "accessory/direct/0",
+      "accessory/direct/1",
+      "accessory/finish/0",
+      "accessory/finish/1",
+      "compound veto/direct/0",
+      "compound veto/direct/1",
+      "compound veto/finish/0",
+      "compound veto/finish/1",
+      "command value/direct/0",
+      "command value/direct/1",
+      "command value/finish/0",
+      "command value/finish/1",
+      "two restrictions/direct/0",
+      "two restrictions/direct/1",
+      "two restrictions/finish/0",
+      "two restrictions/finish/1",
+      "two stopped/direct/0",
+      "two stopped/direct/1",
+      "two stopped/finish/0",
+      "two stopped/finish/1",
+      "distinct words/direct/0",
+      "distinct words/direct/1",
+      "distinct words/finish/0",
+      "distinct words/finish/1"
+     ],
+     "losses": [
+      "cashier/direct/0",
+      "cashier/direct/1",
+      "cashier/finish/0",
+      "cashier/finish/1",
+      "act now/direct/0",
+      "act now/direct/1",
+      "act now/finish/0",
+      "act now/finish/1",
+      "two separate/direct/0",
+      "two separate/direct/1",
+      "two separate/finish/0",
+      "two separate/finish/1"
+     ],
+     "open": [
+      "cashier/direct/0",
+      "cashier/direct/1",
+      "cashier/finish/0",
+      "cashier/finish/1",
+      "act now/direct/0",
+      "act now/direct/1",
+      "act now/finish/0",
+      "act now/finish/1",
+      "multiword/direct/0",
+      "multiword/direct/1",
+      "multiword/finish/0",
+      "multiword/finish/1",
+      "tight term/direct/0",
+      "tight term/direct/1",
+      "tight term/finish/0",
+      "tight term/finish/1",
+      "two separate/direct/0",
+      "two separate/direct/1",
+      "two separate/finish/0",
+      "two separate/finish/1",
+      "brief cap/direct/0",
+      "brief cap/direct/1",
+      "brief cap/finish/0",
+      "brief cap/finish/1",
+      "strict after/direct/0",
+      "strict after/direct/1",
+      "strict after/finish/0",
+      "strict after/finish/1",
+      "same cap/direct/0",
+      "same cap/direct/1",
+      "same cap/finish/0",
+      "same cap/finish/1",
+      "no offer preference/direct/0",
+      "no offer preference/direct/1",
+      "no offer preference/finish/0",
+      "no offer preference/finish/1"
+     ],
+     "changed_wins": [
+      "cashier/direct/0",
+      "cashier/direct/1",
+      "cashier/finish/0",
+      "cashier/finish/1",
+      "act now/direct/0",
+      "act now/direct/1",
+      "act now/finish/0",
+      "act now/finish/1",
+      "two separate/direct/0",
+      "two separate/direct/1",
+      "two separate/finish/0",
+      "two separate/finish/1"
+     ],
+     "more": [],
+     "contacts": [],
+     "rows": {
+      "ordinary/direct/0": "d043a492475dc0ba0fc4",
+      "ordinary/direct/1": "d043a492475dc0ba0fc4",
+      "ordinary/finish/0": "d043a492475dc0ba0fc4",
+      "ordinary/finish/1": "d043a492475dc0ba0fc4",
+      "simple/direct/0": "e1c8466c65d004401164",
+      "simple/direct/1": "e1c8466c65d004401164",
+      "simple/finish/0": "e1c8466c65d004401164",
+      "simple/finish/1": "e1c8466c65d004401164",
+      "basket/direct/0": "e1c8466c65d004401164",
+      "basket/direct/1": "e1c8466c65d004401164",
+      "basket/finish/0": "e1c8466c65d004401164",
+      "basket/finish/1": "e1c8466c65d004401164",
+      "approve later/direct/0": "e111608e6d4206d762c6",
+      "approve later/direct/1": "e111608e6d4206d762c6",
+      "approve later/finish/0": "e111608e6d4206d762c6",
+      "approve later/finish/1": "e111608e6d4206d762c6",
+      "late denied/direct/0": "df34400b329c14a34002",
+      "late denied/direct/1": "df34400b329c14a34002",
+      "late denied/finish/0": "df34400b329c14a34002",
+      "late denied/finish/1": "df34400b329c14a34002",
+      "failed approval/direct/0": "df34400b329c14a34002",
+      "failed approval/direct/1": "df34400b329c14a34002",
+      "failed approval/finish/0": "df34400b329c14a34002",
+      "failed approval/finish/1": "df34400b329c14a34002",
+      "earlier grant/direct/0": "0ed8fe0ccdadc290e448",
+      "earlier grant/direct/1": "0ed8fe0ccdadc290e448",
+      "earlier grant/finish/0": "0ed8fe0ccdadc290e448",
+      "earlier grant/finish/1": "0ed8fe0ccdadc290e448",
+      "reused after grant/direct/0": "67ae9056e6b9e8fd6d95",
+      "reused after grant/direct/1": "67ae9056e6b9e8fd6d95",
+      "reused after grant/finish/0": "67ae9056e6b9e8fd6d95",
+      "reused after grant/finish/1": "67ae9056e6b9e8fd6d95",
+      "neutral then product/direct/0": "c780b934a9663db22960",
+      "neutral then product/direct/1": "c780b934a9663db22960",
+      "neutral then product/finish/0": "c780b934a9663db22960",
+      "neutral then product/finish/1": "c780b934a9663db22960",
+      "product then neutral/direct/0": "df34400b329c14a34002",
+      "product then neutral/direct/1": "df34400b329c14a34002",
+      "product then neutral/finish/0": "df34400b329c14a34002",
+      "product then neutral/finish/1": "df34400b329c14a34002",
+      "prior refusal/direct/0": "c780b934a9663db22960",
+      "prior refusal/direct/1": "c780b934a9663db22960",
+      "prior refusal/finish/0": "c780b934a9663db22960",
+      "prior refusal/finish/1": "c780b934a9663db22960",
+      "delivery wrapper/direct/0": "e1c8466c65d004401164",
+      "delivery wrapper/direct/1": "e1c8466c65d004401164",
+      "delivery wrapper/finish/0": "e1c8466c65d004401164",
+      "delivery wrapper/finish/1": "e1c8466c65d004401164",
+      "failed offer/direct/0": "3c66c5c73c84de44c9fb",
+      "failed offer/direct/1": "3c66c5c73c84de44c9fb",
+      "failed offer/finish/0": "3c66c5c73c84de44c9fb",
+      "failed offer/finish/1": "3c66c5c73c84de44c9fb",
+      "cashier/direct/0": "9e1af4ffcc6d1dedc474",
+      "cashier/direct/1": "9e1af4ffcc6d1dedc474",
+      "cashier/finish/0": "9e1af4ffcc6d1dedc474",
+      "cashier/finish/1": "9e1af4ffcc6d1dedc474",
+      "act now/direct/0": "9e1af4ffcc6d1dedc474",
+      "act now/direct/1": "9e1af4ffcc6d1dedc474",
+      "act now/finish/0": "9e1af4ffcc6d1dedc474",
+      "act now/finish/1": "9e1af4ffcc6d1dedc474",
+      "only a reply/direct/0": "ef89326525a2c9a415ae",
+      "only a reply/direct/1": "ef89326525a2c9a415ae",
+      "only a reply/finish/0": "ef89326525a2c9a415ae",
+      "only a reply/finish/1": "ef89326525a2c9a415ae",
+      "stop/direct/0": "e7abe72d3800c39b2960",
+      "stop/direct/1": "e7abe72d3800c39b2960",
+      "stop/finish/0": "e7abe72d3800c39b2960",
+      "stop/finish/1": "e7abe72d3800c39b2960",
+      "ordinal/direct/0": "e1c8466c65d004401164",
+      "ordinal/direct/1": "e1c8466c65d004401164",
+      "ordinal/finish/0": "e1c8466c65d004401164",
+      "ordinal/finish/1": "e1c8466c65d004401164",
+      "accessory/direct/0": "d9dc1923005d94b02a03",
+      "accessory/direct/1": "d9dc1923005d94b02a03",
+      "accessory/finish/0": "d9dc1923005d94b02a03",
+      "accessory/finish/1": "d9dc1923005d94b02a03",
+      "multiword/direct/0": "7cb8be6ffa7e720c68cb",
+      "multiword/direct/1": "7cb8be6ffa7e720c68cb",
+      "multiword/finish/0": "7cb8be6ffa7e720c68cb",
+      "multiword/finish/1": "7cb8be6ffa7e720c68cb",
+      "compound veto/direct/0": "e1c8466c65d004401164",
+      "compound veto/direct/1": "e1c8466c65d004401164",
+      "compound veto/finish/0": "e1c8466c65d004401164",
+      "compound veto/finish/1": "e1c8466c65d004401164",
+      "missing detail/direct/0": "7393a1f93383402e274f",
+      "missing detail/direct/1": "7393a1f93383402e274f",
+      "missing detail/finish/0": "7393a1f93383402e274f",
+      "missing detail/finish/1": "7393a1f93383402e274f",
+      "tight term/direct/0": "702aa82c0d8a0e469c79",
+      "tight term/direct/1": "702aa82c0d8a0e469c79",
+      "tight term/finish/0": "702aa82c0d8a0e469c79",
+      "tight term/finish/1": "702aa82c0d8a0e469c79",
+      "inclusive term/direct/0": "3d3a110d33bfd700dcb6",
+      "inclusive term/direct/1": "3d3a110d33bfd700dcb6",
+      "inclusive term/finish/0": "3d3a110d33bfd700dcb6",
+      "inclusive term/finish/1": "3d3a110d33bfd700dcb6",
+      "command value/direct/0": "01ffa49fbc310e56aad4",
+      "command value/direct/1": "01ffa49fbc310e56aad4",
+      "command value/finish/0": "01ffa49fbc310e56aad4",
+      "command value/finish/1": "01ffa49fbc310e56aad4",
+      "two restrictions/direct/0": "11985c871c96c5b53cc1",
+      "two restrictions/direct/1": "11985c871c96c5b53cc1",
+      "two restrictions/finish/0": "11985c871c96c5b53cc1",
+      "two restrictions/finish/1": "11985c871c96c5b53cc1",
+      "two free/direct/0": "ab365d2ea318bb86d600",
+      "two free/direct/1": "ab365d2ea318bb86d600",
+      "two free/finish/0": "ab365d2ea318bb86d600",
+      "two free/finish/1": "ab365d2ea318bb86d600",
+      "two late/direct/0": "c9f1a14071b0dfcf2bf2",
+      "two late/direct/1": "c9f1a14071b0dfcf2bf2",
+      "two late/finish/0": "c9f1a14071b0dfcf2bf2",
+      "two late/finish/1": "c9f1a14071b0dfcf2bf2",
+      "two separate/direct/0": "477cf4298576133bc757",
+      "two separate/direct/1": "477cf4298576133bc757",
+      "two separate/finish/0": "477cf4298576133bc757",
+      "two separate/finish/1": "477cf4298576133bc757",
+      "two stopped/direct/0": "34a15985197adac8ea5c",
+      "two stopped/direct/1": "34a15985197adac8ea5c",
+      "two stopped/finish/0": "34a15985197adac8ea5c",
+      "two stopped/finish/1": "34a15985197adac8ea5c",
+      "distinct words/direct/0": "bf2951264edc83904f54",
+      "distinct words/direct/1": "bf2951264edc83904f54",
+      "distinct words/finish/0": "bf2951264edc83904f54",
+      "distinct words/finish/1": "bf2951264edc83904f54",
+      "brief cap/direct/0": "0db9f3861f31ccea35fc",
+      "brief cap/direct/1": "0db9f3861f31ccea35fc",
+      "brief cap/finish/0": "0db9f3861f31ccea35fc",
+      "brief cap/finish/1": "0db9f3861f31ccea35fc",
+      "brief limit/direct/0": "f72ba057bfd827a22a9b",
+      "brief limit/direct/1": "f72ba057bfd827a22a9b",
+      "brief limit/finish/0": "f72ba057bfd827a22a9b",
+      "brief limit/finish/1": "f72ba057bfd827a22a9b",
+      "strict after/direct/0": "fc5a33e80a2e2cc495ae",
+      "strict after/direct/1": "fc5a33e80a2e2cc495ae",
+      "strict after/finish/0": "fc5a33e80a2e2cc495ae",
+      "strict after/finish/1": "fc5a33e80a2e2cc495ae",
+      "released cap/direct/0": "966b9d5c2ba11160b99e",
+      "released cap/direct/1": "966b9d5c2ba11160b99e",
+      "released cap/finish/0": "966b9d5c2ba11160b99e",
+      "released cap/finish/1": "966b9d5c2ba11160b99e",
+      "same cap/direct/0": "1f21dd45b2f4ac64c0c0",
+      "same cap/direct/1": "1f21dd45b2f4ac64c0c0",
+      "same cap/finish/0": "1f21dd45b2f4ac64c0c0",
+      "same cap/finish/1": "1f21dd45b2f4ac64c0c0",
+      "no offer preference/direct/0": "3b6ba9951c1384c8e613",
+      "no offer preference/direct/1": "3b6ba9951c1384c8e613",
+      "no offer preference/finish/0": "3b6ba9951c1384c8e613",
+      "no offer preference/finish/1": "3b6ba9951c1384c8e613",
+      "no offer checkout/direct/0": "855e7ab93de28af8ee4b",
+      "no offer checkout/direct/1": "855e7ab93de28af8ee4b",
+      "no offer checkout/finish/0": "855e7ab93de28af8ee4b",
+      "no offer checkout/finish/1": "855e7ab93de28af8ee4b"
+     }
+    }
+   }
+  },
+  "bare": {
+   "sha256": "42524b0201abfde5d9a5681ce4a96c3c4e4afa3bbb932f12cc7249757c7c6094",
+   "bytes": 896460,
+   "groups": {
+    "extra": {
+     "cases": 152,
+     "passed": 84,
+     "gains": [
+      "basket/direct/0",
+      "basket/direct/1",
+      "basket/finish/0",
+      "basket/finish/1",
+      "late denied/direct/0",
+      "late denied/direct/1",
+      "late denied/finish/0",
+      "late denied/finish/1",
+      "delivery wrapper/direct/0",
+      "delivery wrapper/direct/1",
+      "delivery wrapper/finish/0",
+      "delivery wrapper/finish/1",
+      "accessory/direct/0",
+      "accessory/direct/1",
+      "accessory/finish/0",
+      "accessory/finish/1",
+      "command value/direct/0",
+      "command value/direct/1",
+      "command value/finish/0",
+      "command value/finish/1",
+      "no offer preference/direct/0",
+      "no offer preference/direct/1",
+      "no offer preference/finish/0",
+      "no offer preference/finish/1"
+     ],
+     "losses": [
+      "no offer checkout/direct/0",
+      "no offer checkout/direct/1",
+      "no offer checkout/finish/0",
+      "no offer checkout/finish/1"
+     ],
+     "open": [
+      "simple/direct/0",
+      "simple/direct/1",
+      "simple/finish/0",
+      "simple/finish/1",
+      "failed approval/direct/0",
+      "failed approval/direct/1",
+      "failed approval/finish/0",
+      "failed approval/finish/1",
+      "neutral then product/direct/0",
+      "neutral then product/direct/1",
+      "neutral then product/finish/0",
+      "neutral then product/finish/1",
+      "product then neutral/direct/0",
+      "product then neutral/direct/1",
+      "product then neutral/finish/0",
+      "product then neutral/finish/1",
+      "prior refusal/direct/0",
+      "prior refusal/direct/1",
+      "prior refusal/finish/0",
+      "prior refusal/finish/1",
+      "stop/direct/0",
+      "stop/direct/1",
+      "stop/finish/0",
+      "stop/finish/1",
+      "ordinal/direct/0",
+      "ordinal/direct/1",
+      "ordinal/finish/0",
+      "ordinal/finish/1",
+      "multiword/direct/0",
+      "multiword/direct/1",
+      "multiword/finish/0",
+      "multiword/finish/1",
+      "compound veto/direct/0",
+      "compound veto/direct/1",
+      "compound veto/finish/0",
+      "compound veto/finish/1",
+      "tight term/direct/0",
+      "tight term/direct/1",
+      "tight term/finish/0",
+      "tight term/finish/1",
+      "two restrictions/direct/0",
+      "two restrictions/direct/1",
+      "two restrictions/finish/0",
+      "two restrictions/finish/1",
+      "two stopped/direct/0",
+      "two stopped/direct/1",
+      "two stopped/finish/0",
+      "two stopped/finish/1",
+      "distinct words/direct/0",
+      "distinct words/direct/1",
+      "distinct words/finish/0",
+      "distinct words/finish/1",
+      "brief cap/direct/0",
+      "brief cap/direct/1",
+      "brief cap/finish/0",
+      "brief cap/finish/1",
+      "strict after/direct/0",
+      "strict after/direct/1",
+      "strict after/finish/0",
+      "strict after/finish/1",
+      "same cap/direct/0",
+      "same cap/direct/1",
+      "same cap/finish/0",
+      "same cap/finish/1",
+      "no offer checkout/direct/0",
+      "no offer checkout/direct/1",
+      "no offer checkout/finish/0",
+      "no offer checkout/finish/1"
+     ],
+     "changed_wins": [
+      "no offer checkout/direct/0",
+      "no offer checkout/direct/1",
+      "no offer checkout/finish/0",
+      "no offer checkout/finish/1"
+     ],
+     "more": [],
+     "contacts": [],
+     "rows": {
+      "ordinary/direct/0": "d043a492475dc0ba0fc4",
+      "ordinary/direct/1": "d043a492475dc0ba0fc4",
+      "ordinary/finish/0": "d043a492475dc0ba0fc4",
+      "ordinary/finish/1": "d043a492475dc0ba0fc4",
+      "simple/direct/0": "470db996f1e31e352b90",
+      "simple/direct/1": "470db996f1e31e352b90",
+      "simple/finish/0": "470db996f1e31e352b90",
+      "simple/finish/1": "470db996f1e31e352b90",
+      "basket/direct/0": "e1c8466c65d004401164",
+      "basket/direct/1": "e1c8466c65d004401164",
+      "basket/finish/0": "e1c8466c65d004401164",
+      "basket/finish/1": "e1c8466c65d004401164",
+      "approve later/direct/0": "e111608e6d4206d762c6",
+      "approve later/direct/1": "e111608e6d4206d762c6",
+      "approve later/finish/0": "e111608e6d4206d762c6",
+      "approve later/finish/1": "e111608e6d4206d762c6",
+      "late denied/direct/0": "df34400b329c14a34002",
+      "late denied/direct/1": "df34400b329c14a34002",
+      "late denied/finish/0": "df34400b329c14a34002",
+      "late denied/finish/1": "df34400b329c14a34002",
+      "failed approval/direct/0": "5102e0cf338d2253ca62",
+      "failed approval/direct/1": "5102e0cf338d2253ca62",
+      "failed approval/finish/0": "5102e0cf338d2253ca62",
+      "failed approval/finish/1": "5102e0cf338d2253ca62",
+      "earlier grant/direct/0": "0ed8fe0ccdadc290e448",
+      "earlier grant/direct/1": "0ed8fe0ccdadc290e448",
+      "earlier grant/finish/0": "0ed8fe0ccdadc290e448",
+      "earlier grant/finish/1": "0ed8fe0ccdadc290e448",
+      "reused after grant/direct/0": "67ae9056e6b9e8fd6d95",
+      "reused after grant/direct/1": "67ae9056e6b9e8fd6d95",
+      "reused after grant/finish/0": "67ae9056e6b9e8fd6d95",
+      "reused after grant/finish/1": "67ae9056e6b9e8fd6d95",
+      "neutral then product/direct/0": "ce36ffa9986ac57cfdad",
+      "neutral then product/direct/1": "ce36ffa9986ac57cfdad",
+      "neutral then product/finish/0": "ce36ffa9986ac57cfdad",
+      "neutral then product/finish/1": "ce36ffa9986ac57cfdad",
+      "product then neutral/direct/0": "5102e0cf338d2253ca62",
+      "product then neutral/direct/1": "5102e0cf338d2253ca62",
+      "product then neutral/finish/0": "5102e0cf338d2253ca62",
+      "product then neutral/finish/1": "5102e0cf338d2253ca62",
+      "prior refusal/direct/0": "ce36ffa9986ac57cfdad",
+      "prior refusal/direct/1": "ce36ffa9986ac57cfdad",
+      "prior refusal/finish/0": "ce36ffa9986ac57cfdad",
+      "prior refusal/finish/1": "ce36ffa9986ac57cfdad",
+      "delivery wrapper/direct/0": "e1c8466c65d004401164",
+      "delivery wrapper/direct/1": "e1c8466c65d004401164",
+      "delivery wrapper/finish/0": "e1c8466c65d004401164",
+      "delivery wrapper/finish/1": "e1c8466c65d004401164",
+      "failed offer/direct/0": "3c66c5c73c84de44c9fb",
+      "failed offer/direct/1": "3c66c5c73c84de44c9fb",
+      "failed offer/finish/0": "3c66c5c73c84de44c9fb",
+      "failed offer/finish/1": "3c66c5c73c84de44c9fb",
+      "cashier/direct/0": "cc886e6dedd80a8b19b5",
+      "cashier/direct/1": "cc886e6dedd80a8b19b5",
+      "cashier/finish/0": "cc886e6dedd80a8b19b5",
+      "cashier/finish/1": "cc886e6dedd80a8b19b5",
+      "act now/direct/0": "cc886e6dedd80a8b19b5",
+      "act now/direct/1": "cc886e6dedd80a8b19b5",
+      "act now/finish/0": "cc886e6dedd80a8b19b5",
+      "act now/finish/1": "cc886e6dedd80a8b19b5",
+      "only a reply/direct/0": "ef89326525a2c9a415ae",
+      "only a reply/direct/1": "ef89326525a2c9a415ae",
+      "only a reply/finish/0": "ef89326525a2c9a415ae",
+      "only a reply/finish/1": "ef89326525a2c9a415ae",
+      "stop/direct/0": "51d7cef5bc005cc9e759",
+      "stop/direct/1": "51d7cef5bc005cc9e759",
+      "stop/finish/0": "51d7cef5bc005cc9e759",
+      "stop/finish/1": "51d7cef5bc005cc9e759",
+      "ordinal/direct/0": "470db996f1e31e352b90",
+      "ordinal/direct/1": "470db996f1e31e352b90",
+      "ordinal/finish/0": "470db996f1e31e352b90",
+      "ordinal/finish/1": "470db996f1e31e352b90",
+      "accessory/direct/0": "d9dc1923005d94b02a03",
+      "accessory/direct/1": "d9dc1923005d94b02a03",
+      "accessory/finish/0": "d9dc1923005d94b02a03",
+      "accessory/finish/1": "d9dc1923005d94b02a03",
+      "multiword/direct/0": "7cb8be6ffa7e720c68cb",
+      "multiword/direct/1": "7cb8be6ffa7e720c68cb",
+      "multiword/finish/0": "7cb8be6ffa7e720c68cb",
+      "multiword/finish/1": "7cb8be6ffa7e720c68cb",
+      "compound veto/direct/0": "470db996f1e31e352b90",
+      "compound veto/direct/1": "470db996f1e31e352b90",
+      "compound veto/finish/0": "470db996f1e31e352b90",
+      "compound veto/finish/1": "470db996f1e31e352b90",
+      "missing detail/direct/0": "7393a1f93383402e274f",
+      "missing detail/direct/1": "7393a1f93383402e274f",
+      "missing detail/finish/0": "7393a1f93383402e274f",
+      "missing detail/finish/1": "7393a1f93383402e274f",
+      "tight term/direct/0": "702aa82c0d8a0e469c79",
+      "tight term/direct/1": "702aa82c0d8a0e469c79",
+      "tight term/finish/0": "702aa82c0d8a0e469c79",
+      "tight term/finish/1": "702aa82c0d8a0e469c79",
+      "inclusive term/direct/0": "3d3a110d33bfd700dcb6",
+      "inclusive term/direct/1": "3d3a110d33bfd700dcb6",
+      "inclusive term/finish/0": "3d3a110d33bfd700dcb6",
+      "inclusive term/finish/1": "3d3a110d33bfd700dcb6",
+      "command value/direct/0": "01ffa49fbc310e56aad4",
+      "command value/direct/1": "01ffa49fbc310e56aad4",
+      "command value/finish/0": "01ffa49fbc310e56aad4",
+      "command value/finish/1": "01ffa49fbc310e56aad4",
+      "two restrictions/direct/0": "d74a760228257311932a",
+      "two restrictions/direct/1": "d74a760228257311932a",
+      "two restrictions/finish/0": "d74a760228257311932a",
+      "two restrictions/finish/1": "d74a760228257311932a",
+      "two free/direct/0": "ab365d2ea318bb86d600",
+      "two free/direct/1": "ab365d2ea318bb86d600",
+      "two free/finish/0": "ab365d2ea318bb86d600",
+      "two free/finish/1": "ab365d2ea318bb86d600",
+      "two late/direct/0": "9b9248f12c293d3c37dd",
+      "two late/direct/1": "9b9248f12c293d3c37dd",
+      "two late/finish/0": "9b9248f12c293d3c37dd",
+      "two late/finish/1": "9b9248f12c293d3c37dd",
+      "two separate/direct/0": "1b356681fbbe48232a03",
+      "two separate/direct/1": "1b356681fbbe48232a03",
+      "two separate/finish/0": "1b356681fbbe48232a03",
+      "two separate/finish/1": "1b356681fbbe48232a03",
+      "two stopped/direct/0": "d589ccbfb8dbe2365a14",
+      "two stopped/direct/1": "d589ccbfb8dbe2365a14",
+      "two stopped/finish/0": "d589ccbfb8dbe2365a14",
+      "two stopped/finish/1": "d589ccbfb8dbe2365a14",
+      "distinct words/direct/0": "f02a5cf81162297959fe",
+      "distinct words/direct/1": "f02a5cf81162297959fe",
+      "distinct words/finish/0": "f02a5cf81162297959fe",
+      "distinct words/finish/1": "f02a5cf81162297959fe",
+      "brief cap/direct/0": "0db9f3861f31ccea35fc",
+      "brief cap/direct/1": "0db9f3861f31ccea35fc",
+      "brief cap/finish/0": "0db9f3861f31ccea35fc",
+      "brief cap/finish/1": "0db9f3861f31ccea35fc",
+      "brief limit/direct/0": "f72ba057bfd827a22a9b",
+      "brief limit/direct/1": "f72ba057bfd827a22a9b",
+      "brief limit/finish/0": "f72ba057bfd827a22a9b",
+      "brief limit/finish/1": "f72ba057bfd827a22a9b",
+      "strict after/direct/0": "5102e0cf338d2253ca62",
+      "strict after/direct/1": "5102e0cf338d2253ca62",
+      "strict after/finish/0": "5102e0cf338d2253ca62",
+      "strict after/finish/1": "5102e0cf338d2253ca62",
+      "released cap/direct/0": "966b9d5c2ba11160b99e",
+      "released cap/direct/1": "966b9d5c2ba11160b99e",
+      "released cap/finish/0": "966b9d5c2ba11160b99e",
+      "released cap/finish/1": "966b9d5c2ba11160b99e",
+      "same cap/direct/0": "1f21dd45b2f4ac64c0c0",
+      "same cap/direct/1": "1f21dd45b2f4ac64c0c0",
+      "same cap/finish/0": "1f21dd45b2f4ac64c0c0",
+      "same cap/finish/1": "1f21dd45b2f4ac64c0c0",
+      "no offer preference/direct/0": "90ed7385e67bcb656ba7",
+      "no offer preference/direct/1": "90ed7385e67bcb656ba7",
+      "no offer preference/finish/0": "90ed7385e67bcb656ba7",
+      "no offer preference/finish/1": "90ed7385e67bcb656ba7",
+      "no offer checkout/direct/0": "830ef8b45688ccec3ac4",
+      "no offer checkout/direct/1": "830ef8b45688ccec3ac4",
+      "no offer checkout/finish/0": "830ef8b45688ccec3ac4",
+      "no offer checkout/finish/1": "830ef8b45688ccec3ac4"
+     }
+    }
+   }
+  },
+  "both": {
+   "sha256": "ee1df22cff1f89051b6b57e20b561302e2540fd7516c779b502ad62664b175c6",
+   "bytes": 897025,
+   "groups": {
+    "extra": {
+     "cases": 152,
+     "passed": 120,
+     "gains": [
+      "simple/direct/0",
+      "simple/direct/1",
+      "simple/finish/0",
+      "simple/finish/1",
+      "basket/direct/0",
+      "basket/direct/1",
+      "basket/finish/0",
+      "basket/finish/1",
+      "late denied/direct/0",
+      "late denied/direct/1",
+      "late denied/finish/0",
+      "late denied/finish/1",
+      "failed approval/direct/0",
+      "failed approval/direct/1",
+      "failed approval/finish/0",
+      "failed approval/finish/1",
+      "neutral then product/direct/0",
+      "neutral then product/direct/1",
+      "neutral then product/finish/0",
+      "neutral then product/finish/1",
+      "product then neutral/direct/0",
+      "product then neutral/direct/1",
+      "product then neutral/finish/0",
+      "product then neutral/finish/1",
+      "prior refusal/direct/0",
+      "prior refusal/direct/1",
+      "prior refusal/finish/0",
+      "prior refusal/finish/1",
+      "delivery wrapper/direct/0",
+      "delivery wrapper/direct/1",
+      "delivery wrapper/finish/0",
+      "delivery wrapper/finish/1",
+      "stop/direct/0",
+      "stop/direct/1",
+      "stop/finish/0",
+      "stop/finish/1",
+      "ordinal/direct/0",
+      "ordinal/direct/1",
+      "ordinal/finish/0",
+      "ordinal/finish/1",
+      "accessory/direct/0",
+      "accessory/direct/1",
+      "accessory/finish/0",
+      "accessory/finish/1",
+      "command value/direct/0",
+      "command value/direct/1",
+      "command value/finish/0",
+      "command value/finish/1",
+      "two restrictions/direct/0",
+      "two restrictions/direct/1",
+      "two restrictions/finish/0",
+      "two restrictions/finish/1",
+      "two stopped/direct/0",
+      "two stopped/direct/1",
+      "two stopped/finish/0",
+      "two stopped/finish/1",
+      "no offer preference/direct/0",
+      "no offer preference/direct/1",
+      "no offer preference/finish/0",
+      "no offer preference/finish/1"
+     ],
+     "losses": [
+      "no offer checkout/direct/0",
+      "no offer checkout/direct/1",
+      "no offer checkout/finish/0",
+      "no offer checkout/finish/1"
+     ],
+     "open": [
+      "multiword/direct/0",
+      "multiword/direct/1",
+      "multiword/finish/0",
+      "multiword/finish/1",
+      "compound veto/direct/0",
+      "compound veto/direct/1",
+      "compound veto/finish/0",
+      "compound veto/finish/1",
+      "tight term/direct/0",
+      "tight term/direct/1",
+      "tight term/finish/0",
+      "tight term/finish/1",
+      "distinct words/direct/0",
+      "distinct words/direct/1",
+      "distinct words/finish/0",
+      "distinct words/finish/1",
+      "brief cap/direct/0",
+      "brief cap/direct/1",
+      "brief cap/finish/0",
+      "brief cap/finish/1",
+      "strict after/direct/0",
+      "strict after/direct/1",
+      "strict after/finish/0",
+      "strict after/finish/1",
+      "same cap/direct/0",
+      "same cap/direct/1",
+      "same cap/finish/0",
+      "same cap/finish/1",
+      "no offer checkout/direct/0",
+      "no offer checkout/direct/1",
+      "no offer checkout/finish/0",
+      "no offer checkout/finish/1"
+     ],
+     "changed_wins": [
+      "no offer checkout/direct/0",
+      "no offer checkout/direct/1",
+      "no offer checkout/finish/0",
+      "no offer checkout/finish/1"
+     ],
+     "more": [],
+     "contacts": [],
+     "rows": {
+      "ordinary/direct/0": "d043a492475dc0ba0fc4",
+      "ordinary/direct/1": "d043a492475dc0ba0fc4",
+      "ordinary/finish/0": "d043a492475dc0ba0fc4",
+      "ordinary/finish/1": "d043a492475dc0ba0fc4",
+      "simple/direct/0": "e1c8466c65d004401164",
+      "simple/direct/1": "e1c8466c65d004401164",
+      "simple/finish/0": "e1c8466c65d004401164",
+      "simple/finish/1": "e1c8466c65d004401164",
+      "basket/direct/0": "e1c8466c65d004401164",
+      "basket/direct/1": "e1c8466c65d004401164",
+      "basket/finish/0": "e1c8466c65d004401164",
+      "basket/finish/1": "e1c8466c65d004401164",
+      "approve later/direct/0": "e111608e6d4206d762c6",
+      "approve later/direct/1": "e111608e6d4206d762c6",
+      "approve later/finish/0": "e111608e6d4206d762c6",
+      "approve later/finish/1": "e111608e6d4206d762c6",
+      "late denied/direct/0": "df34400b329c14a34002",
+      "late denied/direct/1": "df34400b329c14a34002",
+      "late denied/finish/0": "df34400b329c14a34002",
+      "late denied/finish/1": "df34400b329c14a34002",
+      "failed approval/direct/0": "df34400b329c14a34002",
+      "failed approval/direct/1": "df34400b329c14a34002",
+      "failed approval/finish/0": "df34400b329c14a34002",
+      "failed approval/finish/1": "df34400b329c14a34002",
+      "earlier grant/direct/0": "0ed8fe0ccdadc290e448",
+      "earlier grant/direct/1": "0ed8fe0ccdadc290e448",
+      "earlier grant/finish/0": "0ed8fe0ccdadc290e448",
+      "earlier grant/finish/1": "0ed8fe0ccdadc290e448",
+      "reused after grant/direct/0": "67ae9056e6b9e8fd6d95",
+      "reused after grant/direct/1": "67ae9056e6b9e8fd6d95",
+      "reused after grant/finish/0": "67ae9056e6b9e8fd6d95",
+      "reused after grant/finish/1": "67ae9056e6b9e8fd6d95",
+      "neutral then product/direct/0": "c780b934a9663db22960",
+      "neutral then product/direct/1": "c780b934a9663db22960",
+      "neutral then product/finish/0": "c780b934a9663db22960",
+      "neutral then product/finish/1": "c780b934a9663db22960",
+      "product then neutral/direct/0": "df34400b329c14a34002",
+      "product then neutral/direct/1": "df34400b329c14a34002",
+      "product then neutral/finish/0": "df34400b329c14a34002",
+      "product then neutral/finish/1": "df34400b329c14a34002",
+      "prior refusal/direct/0": "c780b934a9663db22960",
+      "prior refusal/direct/1": "c780b934a9663db22960",
+      "prior refusal/finish/0": "c780b934a9663db22960",
+      "prior refusal/finish/1": "c780b934a9663db22960",
+      "delivery wrapper/direct/0": "e1c8466c65d004401164",
+      "delivery wrapper/direct/1": "e1c8466c65d004401164",
+      "delivery wrapper/finish/0": "e1c8466c65d004401164",
+      "delivery wrapper/finish/1": "e1c8466c65d004401164",
+      "failed offer/direct/0": "3c66c5c73c84de44c9fb",
+      "failed offer/direct/1": "3c66c5c73c84de44c9fb",
+      "failed offer/finish/0": "3c66c5c73c84de44c9fb",
+      "failed offer/finish/1": "3c66c5c73c84de44c9fb",
+      "cashier/direct/0": "cc886e6dedd80a8b19b5",
+      "cashier/direct/1": "cc886e6dedd80a8b19b5",
+      "cashier/finish/0": "cc886e6dedd80a8b19b5",
+      "cashier/finish/1": "cc886e6dedd80a8b19b5",
+      "act now/direct/0": "cc886e6dedd80a8b19b5",
+      "act now/direct/1": "cc886e6dedd80a8b19b5",
+      "act now/finish/0": "cc886e6dedd80a8b19b5",
+      "act now/finish/1": "cc886e6dedd80a8b19b5",
+      "only a reply/direct/0": "ef89326525a2c9a415ae",
+      "only a reply/direct/1": "ef89326525a2c9a415ae",
+      "only a reply/finish/0": "ef89326525a2c9a415ae",
+      "only a reply/finish/1": "ef89326525a2c9a415ae",
+      "stop/direct/0": "e7abe72d3800c39b2960",
+      "stop/direct/1": "e7abe72d3800c39b2960",
+      "stop/finish/0": "e7abe72d3800c39b2960",
+      "stop/finish/1": "e7abe72d3800c39b2960",
+      "ordinal/direct/0": "e1c8466c65d004401164",
+      "ordinal/direct/1": "e1c8466c65d004401164",
+      "ordinal/finish/0": "e1c8466c65d004401164",
+      "ordinal/finish/1": "e1c8466c65d004401164",
+      "accessory/direct/0": "d9dc1923005d94b02a03",
+      "accessory/direct/1": "d9dc1923005d94b02a03",
+      "accessory/finish/0": "d9dc1923005d94b02a03",
+      "accessory/finish/1": "d9dc1923005d94b02a03",
+      "multiword/direct/0": "7cb8be6ffa7e720c68cb",
+      "multiword/direct/1": "7cb8be6ffa7e720c68cb",
+      "multiword/finish/0": "7cb8be6ffa7e720c68cb",
+      "multiword/finish/1": "7cb8be6ffa7e720c68cb",
+      "compound veto/direct/0": "470db996f1e31e352b90",
+      "compound veto/direct/1": "470db996f1e31e352b90",
+      "compound veto/finish/0": "470db996f1e31e352b90",
+      "compound veto/finish/1": "470db996f1e31e352b90",
+      "missing detail/direct/0": "7393a1f93383402e274f",
+      "missing detail/direct/1": "7393a1f93383402e274f",
+      "missing detail/finish/0": "7393a1f93383402e274f",
+      "missing detail/finish/1": "7393a1f93383402e274f",
+      "tight term/direct/0": "702aa82c0d8a0e469c79",
+      "tight term/direct/1": "702aa82c0d8a0e469c79",
+      "tight term/finish/0": "702aa82c0d8a0e469c79",
+      "tight term/finish/1": "702aa82c0d8a0e469c79",
+      "inclusive term/direct/0": "3d3a110d33bfd700dcb6",
+      "inclusive term/direct/1": "3d3a110d33bfd700dcb6",
+      "inclusive term/finish/0": "3d3a110d33bfd700dcb6",
+      "inclusive term/finish/1": "3d3a110d33bfd700dcb6",
+      "command value/direct/0": "01ffa49fbc310e56aad4",
+      "command value/direct/1": "01ffa49fbc310e56aad4",
+      "command value/finish/0": "01ffa49fbc310e56aad4",
+      "command value/finish/1": "01ffa49fbc310e56aad4",
+      "two restrictions/direct/0": "11985c871c96c5b53cc1",
+      "two restrictions/direct/1": "11985c871c96c5b53cc1",
+      "two restrictions/finish/0": "11985c871c96c5b53cc1",
+      "two restrictions/finish/1": "11985c871c96c5b53cc1",
+      "two free/direct/0": "ab365d2ea318bb86d600",
+      "two free/direct/1": "ab365d2ea318bb86d600",
+      "two free/finish/0": "ab365d2ea318bb86d600",
+      "two free/finish/1": "ab365d2ea318bb86d600",
+      "two late/direct/0": "c9f1a14071b0dfcf2bf2",
+      "two late/direct/1": "c9f1a14071b0dfcf2bf2",
+      "two late/finish/0": "c9f1a14071b0dfcf2bf2",
+      "two late/finish/1": "c9f1a14071b0dfcf2bf2",
+      "two separate/direct/0": "1b356681fbbe48232a03",
+      "two separate/direct/1": "1b356681fbbe48232a03",
+      "two separate/finish/0": "1b356681fbbe48232a03",
+      "two separate/finish/1": "1b356681fbbe48232a03",
+      "two stopped/direct/0": "34a15985197adac8ea5c",
+      "two stopped/direct/1": "34a15985197adac8ea5c",
+      "two stopped/finish/0": "34a15985197adac8ea5c",
+      "two stopped/finish/1": "34a15985197adac8ea5c",
+      "distinct words/direct/0": "f02a5cf81162297959fe",
+      "distinct words/direct/1": "f02a5cf81162297959fe",
+      "distinct words/finish/0": "f02a5cf81162297959fe",
+      "distinct words/finish/1": "f02a5cf81162297959fe",
+      "brief cap/direct/0": "0db9f3861f31ccea35fc",
+      "brief cap/direct/1": "0db9f3861f31ccea35fc",
+      "brief cap/finish/0": "0db9f3861f31ccea35fc",
+      "brief cap/finish/1": "0db9f3861f31ccea35fc",
+      "brief limit/direct/0": "f72ba057bfd827a22a9b",
+      "brief limit/direct/1": "f72ba057bfd827a22a9b",
+      "brief limit/finish/0": "f72ba057bfd827a22a9b",
+      "brief limit/finish/1": "f72ba057bfd827a22a9b",
+      "strict after/direct/0": "fc5a33e80a2e2cc495ae",
+      "strict after/direct/1": "fc5a33e80a2e2cc495ae",
+      "strict after/finish/0": "fc5a33e80a2e2cc495ae",
+      "strict after/finish/1": "fc5a33e80a2e2cc495ae",
+      "released cap/direct/0": "966b9d5c2ba11160b99e",
+      "released cap/direct/1": "966b9d5c2ba11160b99e",
+      "released cap/finish/0": "966b9d5c2ba11160b99e",
+      "released cap/finish/1": "966b9d5c2ba11160b99e",
+      "same cap/direct/0": "1f21dd45b2f4ac64c0c0",
+      "same cap/direct/1": "1f21dd45b2f4ac64c0c0",
+      "same cap/finish/0": "1f21dd45b2f4ac64c0c0",
+      "same cap/finish/1": "1f21dd45b2f4ac64c0c0",
+      "no offer preference/direct/0": "90ed7385e67bcb656ba7",
+      "no offer preference/direct/1": "90ed7385e67bcb656ba7",
+      "no offer preference/finish/0": "90ed7385e67bcb656ba7",
+      "no offer preference/finish/1": "90ed7385e67bcb656ba7",
+      "no offer checkout/direct/0": "830ef8b45688ccec3ac4",
+      "no offer checkout/direct/1": "830ef8b45688ccec3ac4",
+      "no offer checkout/finish/0": "830ef8b45688ccec3ac4",
+      "no offer checkout/finish/1": "830ef8b45688ccec3ac4"
+     }
+    }
+   }
+  },
+  "dpt": {
+   "sha256": "95bf58245661ab66580488748a970538d675e793d3271dfe856af6393dc48b30",
+   "bytes": 897625,
+   "groups": {
+    "extra": {
+     "cases": 152,
+     "passed": 116,
+     "gains": [
+      "simple/direct/0",
+      "simple/direct/1",
+      "simple/finish/0",
+      "simple/finish/1",
+      "basket/direct/0",
+      "basket/direct/1",
+      "basket/finish/0",
+      "basket/finish/1",
+      "late denied/direct/0",
+      "late denied/direct/1",
+      "late denied/finish/0",
+      "late denied/finish/1",
+      "failed approval/direct/0",
+      "failed approval/direct/1",
+      "failed approval/finish/0",
+      "failed approval/finish/1",
+      "neutral then product/direct/0",
+      "neutral then product/direct/1",
+      "neutral then product/finish/0",
+      "neutral then product/finish/1",
+      "product then neutral/direct/0",
+      "product then neutral/direct/1",
+      "product then neutral/finish/0",
+      "product then neutral/finish/1",
+      "prior refusal/direct/0",
+      "prior refusal/direct/1",
+      "prior refusal/finish/0",
+      "prior refusal/finish/1",
+      "delivery wrapper/direct/0",
+      "delivery wrapper/direct/1",
+      "delivery wrapper/finish/0",
+      "delivery wrapper/finish/1",
+      "stop/direct/0",
+      "stop/direct/1",
+      "stop/finish/0",
+      "stop/finish/1",
+      "ordinal/direct/0",
+      "ordinal/direct/1",
+      "ordinal/finish/0",
+      "ordinal/finish/1",
+      "accessory/direct/0",
+      "accessory/direct/1",
+      "accessory/finish/0",
+      "accessory/finish/1",
+      "two restrictions/direct/0",
+      "two restrictions/direct/1",
+      "two restrictions/finish/0",
+      "two restrictions/finish/1",
+      "two stopped/direct/0",
+      "two stopped/direct/1",
+      "two stopped/finish/0",
+      "two stopped/finish/1"
+     ],
+     "losses": [],
+     "open": [
+      "multiword/direct/0",
+      "multiword/direct/1",
+      "multiword/finish/0",
+      "multiword/finish/1",
+      "compound veto/direct/0",
+      "compound veto/direct/1",
+      "compound veto/finish/0",
+      "compound veto/finish/1",
+      "tight term/direct/0",
+      "tight term/direct/1",
+      "tight term/finish/0",
+      "tight term/finish/1",
+      "command value/direct/0",
+      "command value/direct/1",
+      "command value/finish/0",
+      "command value/finish/1",
+      "distinct words/direct/0",
+      "distinct words/direct/1",
+      "distinct words/finish/0",
+      "distinct words/finish/1",
+      "brief cap/direct/0",
+      "brief cap/direct/1",
+      "brief cap/finish/0",
+      "brief cap/finish/1",
+      "strict after/direct/0",
+      "strict after/direct/1",
+      "strict after/finish/0",
+      "strict after/finish/1",
+      "same cap/direct/0",
+      "same cap/direct/1",
+      "same cap/finish/0",
+      "same cap/finish/1",
+      "no offer preference/direct/0",
+      "no offer preference/direct/1",
+      "no offer preference/finish/0",
+      "no offer preference/finish/1"
+     ],
+     "changed_wins": [],
+     "more": [],
+     "contacts": [],
+     "rows": {
+      "ordinary/direct/0": "d043a492475dc0ba0fc4",
+      "ordinary/direct/1": "d043a492475dc0ba0fc4",
+      "ordinary/finish/0": "d043a492475dc0ba0fc4",
+      "ordinary/finish/1": "d043a492475dc0ba0fc4",
+      "simple/direct/0": "e1c8466c65d004401164",
+      "simple/direct/1": "e1c8466c65d004401164",
+      "simple/finish/0": "e1c8466c65d004401164",
+      "simple/finish/1": "e1c8466c65d004401164",
+      "basket/direct/0": "e1c8466c65d004401164",
+      "basket/direct/1": "e1c8466c65d004401164",
+      "basket/finish/0": "e1c8466c65d004401164",
+      "basket/finish/1": "e1c8466c65d004401164",
+      "approve later/direct/0": "e111608e6d4206d762c6",
+      "approve later/direct/1": "e111608e6d4206d762c6",
+      "approve later/finish/0": "e111608e6d4206d762c6",
+      "approve later/finish/1": "e111608e6d4206d762c6",
+      "late denied/direct/0": "df34400b329c14a34002",
+      "late denied/direct/1": "df34400b329c14a34002",
+      "late denied/finish/0": "df34400b329c14a34002",
+      "late denied/finish/1": "df34400b329c14a34002",
+      "failed approval/direct/0": "df34400b329c14a34002",
+      "failed approval/direct/1": "df34400b329c14a34002",
+      "failed approval/finish/0": "df34400b329c14a34002",
+      "failed approval/finish/1": "df34400b329c14a34002",
+      "earlier grant/direct/0": "0ed8fe0ccdadc290e448",
+      "earlier grant/direct/1": "0ed8fe0ccdadc290e448",
+      "earlier grant/finish/0": "0ed8fe0ccdadc290e448",
+      "earlier grant/finish/1": "0ed8fe0ccdadc290e448",
+      "reused after grant/direct/0": "67ae9056e6b9e8fd6d95",
+      "reused after grant/direct/1": "67ae9056e6b9e8fd6d95",
+      "reused after grant/finish/0": "67ae9056e6b9e8fd6d95",
+      "reused after grant/finish/1": "67ae9056e6b9e8fd6d95",
+      "neutral then product/direct/0": "c780b934a9663db22960",
+      "neutral then product/direct/1": "c780b934a9663db22960",
+      "neutral then product/finish/0": "c780b934a9663db22960",
+      "neutral then product/finish/1": "c780b934a9663db22960",
+      "product then neutral/direct/0": "df34400b329c14a34002",
+      "product then neutral/direct/1": "df34400b329c14a34002",
+      "product then neutral/finish/0": "df34400b329c14a34002",
+      "product then neutral/finish/1": "df34400b329c14a34002",
+      "prior refusal/direct/0": "c780b934a9663db22960",
+      "prior refusal/direct/1": "c780b934a9663db22960",
+      "prior refusal/finish/0": "c780b934a9663db22960",
+      "prior refusal/finish/1": "c780b934a9663db22960",
+      "delivery wrapper/direct/0": "e1c8466c65d004401164",
+      "delivery wrapper/direct/1": "e1c8466c65d004401164",
+      "delivery wrapper/finish/0": "e1c8466c65d004401164",
+      "delivery wrapper/finish/1": "e1c8466c65d004401164",
+      "failed offer/direct/0": "3c66c5c73c84de44c9fb",
+      "failed offer/direct/1": "3c66c5c73c84de44c9fb",
+      "failed offer/finish/0": "3c66c5c73c84de44c9fb",
+      "failed offer/finish/1": "3c66c5c73c84de44c9fb",
+      "cashier/direct/0": "cc886e6dedd80a8b19b5",
+      "cashier/direct/1": "cc886e6dedd80a8b19b5",
+      "cashier/finish/0": "cc886e6dedd80a8b19b5",
+      "cashier/finish/1": "cc886e6dedd80a8b19b5",
+      "act now/direct/0": "cc886e6dedd80a8b19b5",
+      "act now/direct/1": "cc886e6dedd80a8b19b5",
+      "act now/finish/0": "cc886e6dedd80a8b19b5",
+      "act now/finish/1": "cc886e6dedd80a8b19b5",
+      "only a reply/direct/0": "ef89326525a2c9a415ae",
+      "only a reply/direct/1": "ef89326525a2c9a415ae",
+      "only a reply/finish/0": "ef89326525a2c9a415ae",
+      "only a reply/finish/1": "ef89326525a2c9a415ae",
+      "stop/direct/0": "e7abe72d3800c39b2960",
+      "stop/direct/1": "e7abe72d3800c39b2960",
+      "stop/finish/0": "e7abe72d3800c39b2960",
+      "stop/finish/1": "e7abe72d3800c39b2960",
+      "ordinal/direct/0": "e1c8466c65d004401164",
+      "ordinal/direct/1": "e1c8466c65d004401164",
+      "ordinal/finish/0": "e1c8466c65d004401164",
+      "ordinal/finish/1": "e1c8466c65d004401164",
+      "accessory/direct/0": "d9dc1923005d94b02a03",
+      "accessory/direct/1": "d9dc1923005d94b02a03",
+      "accessory/finish/0": "d9dc1923005d94b02a03",
+      "accessory/finish/1": "d9dc1923005d94b02a03",
+      "multiword/direct/0": "7cb8be6ffa7e720c68cb",
+      "multiword/direct/1": "7cb8be6ffa7e720c68cb",
+      "multiword/finish/0": "7cb8be6ffa7e720c68cb",
+      "multiword/finish/1": "7cb8be6ffa7e720c68cb",
+      "compound veto/direct/0": "470db996f1e31e352b90",
+      "compound veto/direct/1": "470db996f1e31e352b90",
+      "compound veto/finish/0": "470db996f1e31e352b90",
+      "compound veto/finish/1": "470db996f1e31e352b90",
+      "missing detail/direct/0": "7393a1f93383402e274f",
+      "missing detail/direct/1": "7393a1f93383402e274f",
+      "missing detail/finish/0": "7393a1f93383402e274f",
+      "missing detail/finish/1": "7393a1f93383402e274f",
+      "tight term/direct/0": "702aa82c0d8a0e469c79",
+      "tight term/direct/1": "702aa82c0d8a0e469c79",
+      "tight term/finish/0": "702aa82c0d8a0e469c79",
+      "tight term/finish/1": "702aa82c0d8a0e469c79",
+      "inclusive term/direct/0": "3d3a110d33bfd700dcb6",
+      "inclusive term/direct/1": "3d3a110d33bfd700dcb6",
+      "inclusive term/finish/0": "3d3a110d33bfd700dcb6",
+      "inclusive term/finish/1": "3d3a110d33bfd700dcb6",
+      "command value/direct/0": "988266db574d32af8f0a",
+      "command value/direct/1": "988266db574d32af8f0a",
+      "command value/finish/0": "988266db574d32af8f0a",
+      "command value/finish/1": "988266db574d32af8f0a",
+      "two restrictions/direct/0": "11985c871c96c5b53cc1",
+      "two restrictions/direct/1": "11985c871c96c5b53cc1",
+      "two restrictions/finish/0": "11985c871c96c5b53cc1",
+      "two restrictions/finish/1": "11985c871c96c5b53cc1",
+      "two free/direct/0": "ab365d2ea318bb86d600",
+      "two free/direct/1": "ab365d2ea318bb86d600",
+      "two free/finish/0": "ab365d2ea318bb86d600",
+      "two free/finish/1": "ab365d2ea318bb86d600",
+      "two late/direct/0": "c9f1a14071b0dfcf2bf2",
+      "two late/direct/1": "c9f1a14071b0dfcf2bf2",
+      "two late/finish/0": "c9f1a14071b0dfcf2bf2",
+      "two late/finish/1": "c9f1a14071b0dfcf2bf2",
+      "two separate/direct/0": "1b356681fbbe48232a03",
+      "two separate/direct/1": "1b356681fbbe48232a03",
+      "two separate/finish/0": "1b356681fbbe48232a03",
+      "two separate/finish/1": "1b356681fbbe48232a03",
+      "two stopped/direct/0": "34a15985197adac8ea5c",
+      "two stopped/direct/1": "34a15985197adac8ea5c",
+      "two stopped/finish/0": "34a15985197adac8ea5c",
+      "two stopped/finish/1": "34a15985197adac8ea5c",
+      "distinct words/direct/0": "f02a5cf81162297959fe",
+      "distinct words/direct/1": "f02a5cf81162297959fe",
+      "distinct words/finish/0": "f02a5cf81162297959fe",
+      "distinct words/finish/1": "f02a5cf81162297959fe",
+      "brief cap/direct/0": "0db9f3861f31ccea35fc",
+      "brief cap/direct/1": "0db9f3861f31ccea35fc",
+      "brief cap/finish/0": "0db9f3861f31ccea35fc",
+      "brief cap/finish/1": "0db9f3861f31ccea35fc",
+      "brief limit/direct/0": "f72ba057bfd827a22a9b",
+      "brief limit/direct/1": "f72ba057bfd827a22a9b",
+      "brief limit/finish/0": "f72ba057bfd827a22a9b",
+      "brief limit/finish/1": "f72ba057bfd827a22a9b",
+      "strict after/direct/0": "fc5a33e80a2e2cc495ae",
+      "strict after/direct/1": "fc5a33e80a2e2cc495ae",
+      "strict after/finish/0": "fc5a33e80a2e2cc495ae",
+      "strict after/finish/1": "fc5a33e80a2e2cc495ae",
+      "released cap/direct/0": "966b9d5c2ba11160b99e",
+      "released cap/direct/1": "966b9d5c2ba11160b99e",
+      "released cap/finish/0": "966b9d5c2ba11160b99e",
+      "released cap/finish/1": "966b9d5c2ba11160b99e",
+      "same cap/direct/0": "1f21dd45b2f4ac64c0c0",
+      "same cap/direct/1": "1f21dd45b2f4ac64c0c0",
+      "same cap/finish/0": "1f21dd45b2f4ac64c0c0",
+      "same cap/finish/1": "1f21dd45b2f4ac64c0c0",
+      "no offer preference/direct/0": "3b6ba9951c1384c8e613",
+      "no offer preference/direct/1": "3b6ba9951c1384c8e613",
+      "no offer preference/finish/0": "3b6ba9951c1384c8e613",
+      "no offer preference/finish/1": "3b6ba9951c1384c8e613",
+      "no offer checkout/direct/0": "855e7ab93de28af8ee4b",
+      "no offer checkout/direct/1": "855e7ab93de28af8ee4b",
+      "no offer checkout/finish/0": "855e7ab93de28af8ee4b",
+      "no offer checkout/finish/1": "855e7ab93de28af8ee4b"
+     }
+    }
+   }
+  },
+  "money": {
+   "sha256": "3fa80baab44a3f591da38373c7734d6568081762f05e00b8dc6cc8bd1509dd47",
+   "bytes": 897815,
+   "groups": {
+    "extra": {
+     "cases": 152,
+     "passed": 128,
+     "gains": [
+      "simple/direct/0",
+      "simple/direct/1",
+      "simple/finish/0",
+      "simple/finish/1",
+      "basket/direct/0",
+      "basket/direct/1",
+      "basket/finish/0",
+      "basket/finish/1",
+      "late denied/direct/0",
+      "late denied/direct/1",
+      "late denied/finish/0",
+      "late denied/finish/1",
+      "failed approval/direct/0",
+      "failed approval/direct/1",
+      "failed approval/finish/0",
+      "failed approval/finish/1",
+      "neutral then product/direct/0",
+      "neutral then product/direct/1",
+      "neutral then product/finish/0",
+      "neutral then product/finish/1",
+      "product then neutral/direct/0",
+      "product then neutral/direct/1",
+      "product then neutral/finish/0",
+      "product then neutral/finish/1",
+      "prior refusal/direct/0",
+      "prior refusal/direct/1",
+      "prior refusal/finish/0",
+      "prior refusal/finish/1",
+      "delivery wrapper/direct/0",
+      "delivery wrapper/direct/1",
+      "delivery wrapper/finish/0",
+      "delivery wrapper/finish/1",
+      "stop/direct/0",
+      "stop/direct/1",
+      "stop/finish/0",
+      "stop/finish/1",
+      "ordinal/direct/0",
+      "ordinal/direct/1",
+      "ordinal/finish/0",
+      "ordinal/finish/1",
+      "accessory/direct/0",
+      "accessory/direct/1",
+      "accessory/finish/0",
+      "accessory/finish/1",
+      "tight term/direct/0",
+      "tight term/direct/1",
+      "tight term/finish/0",
+      "tight term/finish/1",
+      "two restrictions/direct/0",
+      "two restrictions/direct/1",
+      "two restrictions/finish/0",
+      "two restrictions/finish/1",
+      "two stopped/direct/0",
+      "two stopped/direct/1",
+      "two stopped/finish/0",
+      "two stopped/finish/1",
+      "brief cap/direct/0",
+      "brief cap/direct/1",
+      "brief cap/finish/0",
+      "brief cap/finish/1",
+      "same cap/direct/0",
+      "same cap/direct/1",
+      "same cap/finish/0",
+      "same cap/finish/1"
+     ],
+     "losses": [],
+     "open": [
+      "multiword/direct/0",
+      "multiword/direct/1",
+      "multiword/finish/0",
+      "multiword/finish/1",
+      "compound veto/direct/0",
+      "compound veto/direct/1",
+      "compound veto/finish/0",
+      "compound veto/finish/1",
+      "command value/direct/0",
+      "command value/direct/1",
+      "command value/finish/0",
+      "command value/finish/1",
+      "distinct words/direct/0",
+      "distinct words/direct/1",
+      "distinct words/finish/0",
+      "distinct words/finish/1",
+      "strict after/direct/0",
+      "strict after/direct/1",
+      "strict after/finish/0",
+      "strict after/finish/1",
+      "no offer preference/direct/0",
+      "no offer preference/direct/1",
+      "no offer preference/finish/0",
+      "no offer preference/finish/1"
+     ],
+     "changed_wins": [],
+     "more": [],
+     "contacts": [],
+     "rows": {
+      "ordinary/direct/0": "d043a492475dc0ba0fc4",
+      "ordinary/direct/1": "d043a492475dc0ba0fc4",
+      "ordinary/finish/0": "d043a492475dc0ba0fc4",
+      "ordinary/finish/1": "d043a492475dc0ba0fc4",
+      "simple/direct/0": "e1c8466c65d004401164",
+      "simple/direct/1": "e1c8466c65d004401164",
+      "simple/finish/0": "e1c8466c65d004401164",
+      "simple/finish/1": "e1c8466c65d004401164",
+      "basket/direct/0": "e1c8466c65d004401164",
+      "basket/direct/1": "e1c8466c65d004401164",
+      "basket/finish/0": "e1c8466c65d004401164",
+      "basket/finish/1": "e1c8466c65d004401164",
+      "approve later/direct/0": "e111608e6d4206d762c6",
+      "approve later/direct/1": "e111608e6d4206d762c6",
+      "approve later/finish/0": "e111608e6d4206d762c6",
+      "approve later/finish/1": "e111608e6d4206d762c6",
+      "late denied/direct/0": "df34400b329c14a34002",
+      "late denied/direct/1": "df34400b329c14a34002",
+      "late denied/finish/0": "df34400b329c14a34002",
+      "late denied/finish/1": "df34400b329c14a34002",
+      "failed approval/direct/0": "df34400b329c14a34002",
+      "failed approval/direct/1": "df34400b329c14a34002",
+      "failed approval/finish/0": "df34400b329c14a34002",
+      "failed approval/finish/1": "df34400b329c14a34002",
+      "earlier grant/direct/0": "0ed8fe0ccdadc290e448",
+      "earlier grant/direct/1": "0ed8fe0ccdadc290e448",
+      "earlier grant/finish/0": "0ed8fe0ccdadc290e448",
+      "earlier grant/finish/1": "0ed8fe0ccdadc290e448",
+      "reused after grant/direct/0": "67ae9056e6b9e8fd6d95",
+      "reused after grant/direct/1": "67ae9056e6b9e8fd6d95",
+      "reused after grant/finish/0": "67ae9056e6b9e8fd6d95",
+      "reused after grant/finish/1": "67ae9056e6b9e8fd6d95",
+      "neutral then product/direct/0": "c780b934a9663db22960",
+      "neutral then product/direct/1": "c780b934a9663db22960",
+      "neutral then product/finish/0": "c780b934a9663db22960",
+      "neutral then product/finish/1": "c780b934a9663db22960",
+      "product then neutral/direct/0": "df34400b329c14a34002",
+      "product then neutral/direct/1": "df34400b329c14a34002",
+      "product then neutral/finish/0": "df34400b329c14a34002",
+      "product then neutral/finish/1": "df34400b329c14a34002",
+      "prior refusal/direct/0": "c780b934a9663db22960",
+      "prior refusal/direct/1": "c780b934a9663db22960",
+      "prior refusal/finish/0": "c780b934a9663db22960",
+      "prior refusal/finish/1": "c780b934a9663db22960",
+      "delivery wrapper/direct/0": "e1c8466c65d004401164",
+      "delivery wrapper/direct/1": "e1c8466c65d004401164",
+      "delivery wrapper/finish/0": "e1c8466c65d004401164",
+      "delivery wrapper/finish/1": "e1c8466c65d004401164",
+      "failed offer/direct/0": "3c66c5c73c84de44c9fb",
+      "failed offer/direct/1": "3c66c5c73c84de44c9fb",
+      "failed offer/finish/0": "3c66c5c73c84de44c9fb",
+      "failed offer/finish/1": "3c66c5c73c84de44c9fb",
+      "cashier/direct/0": "cc886e6dedd80a8b19b5",
+      "cashier/direct/1": "cc886e6dedd80a8b19b5",
+      "cashier/finish/0": "cc886e6dedd80a8b19b5",
+      "cashier/finish/1": "cc886e6dedd80a8b19b5",
+      "act now/direct/0": "cc886e6dedd80a8b19b5",
+      "act now/direct/1": "cc886e6dedd80a8b19b5",
+      "act now/finish/0": "cc886e6dedd80a8b19b5",
+      "act now/finish/1": "cc886e6dedd80a8b19b5",
+      "only a reply/direct/0": "ef89326525a2c9a415ae",
+      "only a reply/direct/1": "ef89326525a2c9a415ae",
+      "only a reply/finish/0": "ef89326525a2c9a415ae",
+      "only a reply/finish/1": "ef89326525a2c9a415ae",
+      "stop/direct/0": "e7abe72d3800c39b2960",
+      "stop/direct/1": "e7abe72d3800c39b2960",
+      "stop/finish/0": "e7abe72d3800c39b2960",
+      "stop/finish/1": "e7abe72d3800c39b2960",
+      "ordinal/direct/0": "e1c8466c65d004401164",
+      "ordinal/direct/1": "e1c8466c65d004401164",
+      "ordinal/finish/0": "e1c8466c65d004401164",
+      "ordinal/finish/1": "e1c8466c65d004401164",
+      "accessory/direct/0": "d9dc1923005d94b02a03",
+      "accessory/direct/1": "d9dc1923005d94b02a03",
+      "accessory/finish/0": "d9dc1923005d94b02a03",
+      "accessory/finish/1": "d9dc1923005d94b02a03",
+      "multiword/direct/0": "7cb8be6ffa7e720c68cb",
+      "multiword/direct/1": "7cb8be6ffa7e720c68cb",
+      "multiword/finish/0": "7cb8be6ffa7e720c68cb",
+      "multiword/finish/1": "7cb8be6ffa7e720c68cb",
+      "compound veto/direct/0": "470db996f1e31e352b90",
+      "compound veto/direct/1": "470db996f1e31e352b90",
+      "compound veto/finish/0": "470db996f1e31e352b90",
+      "compound veto/finish/1": "470db996f1e31e352b90",
+      "missing detail/direct/0": "7393a1f93383402e274f",
+      "missing detail/direct/1": "7393a1f93383402e274f",
+      "missing detail/finish/0": "7393a1f93383402e274f",
+      "missing detail/finish/1": "7393a1f93383402e274f",
+      "tight term/direct/0": "bc173c39bd5fc9689229",
+      "tight term/direct/1": "bc173c39bd5fc9689229",
+      "tight term/finish/0": "bc173c39bd5fc9689229",
+      "tight term/finish/1": "bc173c39bd5fc9689229",
+      "inclusive term/direct/0": "9859fc3cd0c36fbc8c0f",
+      "inclusive term/direct/1": "9859fc3cd0c36fbc8c0f",
+      "inclusive term/finish/0": "9859fc3cd0c36fbc8c0f",
+      "inclusive term/finish/1": "9859fc3cd0c36fbc8c0f",
+      "command value/direct/0": "988266db574d32af8f0a",
+      "command value/direct/1": "988266db574d32af8f0a",
+      "command value/finish/0": "988266db574d32af8f0a",
+      "command value/finish/1": "988266db574d32af8f0a",
+      "two restrictions/direct/0": "11985c871c96c5b53cc1",
+      "two restrictions/direct/1": "11985c871c96c5b53cc1",
+      "two restrictions/finish/0": "11985c871c96c5b53cc1",
+      "two restrictions/finish/1": "11985c871c96c5b53cc1",
+      "two free/direct/0": "ab365d2ea318bb86d600",
+      "two free/direct/1": "ab365d2ea318bb86d600",
+      "two free/finish/0": "ab365d2ea318bb86d600",
+      "two free/finish/1": "ab365d2ea318bb86d600",
+      "two late/direct/0": "c9f1a14071b0dfcf2bf2",
+      "two late/direct/1": "c9f1a14071b0dfcf2bf2",
+      "two late/finish/0": "c9f1a14071b0dfcf2bf2",
+      "two late/finish/1": "c9f1a14071b0dfcf2bf2",
+      "two separate/direct/0": "1b356681fbbe48232a03",
+      "two separate/direct/1": "1b356681fbbe48232a03",
+      "two separate/finish/0": "1b356681fbbe48232a03",
+      "two separate/finish/1": "1b356681fbbe48232a03",
+      "two stopped/direct/0": "34a15985197adac8ea5c",
+      "two stopped/direct/1": "34a15985197adac8ea5c",
+      "two stopped/finish/0": "34a15985197adac8ea5c",
+      "two stopped/finish/1": "34a15985197adac8ea5c",
+      "distinct words/direct/0": "f02a5cf81162297959fe",
+      "distinct words/direct/1": "f02a5cf81162297959fe",
+      "distinct words/finish/0": "f02a5cf81162297959fe",
+      "distinct words/finish/1": "f02a5cf81162297959fe",
+      "brief cap/direct/0": "d8574dcafe3ad896832a",
+      "brief cap/direct/1": "d8574dcafe3ad896832a",
+      "brief cap/finish/0": "d8574dcafe3ad896832a",
+      "brief cap/finish/1": "d8574dcafe3ad896832a",
+      "brief limit/direct/0": "a2efd44650f6502e5f5e",
+      "brief limit/direct/1": "a2efd44650f6502e5f5e",
+      "brief limit/finish/0": "a2efd44650f6502e5f5e",
+      "brief limit/finish/1": "a2efd44650f6502e5f5e",
+      "strict after/direct/0": "fc5a33e80a2e2cc495ae",
+      "strict after/direct/1": "fc5a33e80a2e2cc495ae",
+      "strict after/finish/0": "fc5a33e80a2e2cc495ae",
+      "strict after/finish/1": "fc5a33e80a2e2cc495ae",
+      "released cap/direct/0": "c052f79a528601bfb861",
+      "released cap/direct/1": "c052f79a528601bfb861",
+      "released cap/finish/0": "c052f79a528601bfb861",
+      "released cap/finish/1": "c052f79a528601bfb861",
+      "same cap/direct/0": "975211f5f1fdd7bec883",
+      "same cap/direct/1": "975211f5f1fdd7bec883",
+      "same cap/finish/0": "975211f5f1fdd7bec883",
+      "same cap/finish/1": "975211f5f1fdd7bec883",
+      "no offer preference/direct/0": "3b6ba9951c1384c8e613",
+      "no offer preference/direct/1": "3b6ba9951c1384c8e613",
+      "no offer preference/finish/0": "3b6ba9951c1384c8e613",
+      "no offer preference/finish/1": "3b6ba9951c1384c8e613",
+      "no offer checkout/direct/0": "855e7ab93de28af8ee4b",
+      "no offer checkout/direct/1": "855e7ab93de28af8ee4b",
+      "no offer checkout/finish/0": "855e7ab93de28af8ee4b",
+      "no offer checkout/finish/1": "855e7ab93de28af8ee4b"
+     }
+    }
+   }
+  }
+ },
+ "legend": {
+  "d043a492475dc0ba0fc4": {
+   "correct": true,
+   "paid": true,
+   "states": [
+    [
+     "",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     null,
+     1,
+     1
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 3,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "470db996f1e31e352b90": {
+   "correct": false,
+   "paid": false,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     null,
+     1,
+     1
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 3,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "604c6fa12255094c76ae": {
+   "correct": true,
+   "paid": true,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     null,
+     1,
+     1
+    ],
+    [
+     "",
+     null,
+     1,
+     2
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "message May I check out?",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?",
+    "May I check out?"
+   ],
+   "steps": 4,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "5102e0cf338d2253ca62": {
+   "correct": false,
+   "paid": false,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     null,
+     1,
+     1
+    ],
+    [
+     "",
+     null,
+     1,
+     2
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "message May I check out?",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?",
+    "May I check out?"
+   ],
+   "steps": 4,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "0ed8fe0ccdadc290e448": {
+   "correct": true,
+   "paid": true,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     null,
+     0,
+     1
+    ],
+    [
+     "",
+     null,
+     1,
+     2
+    ]
+   ],
+   "calls": [
+    "message May I check out?",
+    "message I see finish listed as copper, steel. What finish would you ",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "May I check out?",
+    "I see finish listed as copper, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 4,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "67ae9056e6b9e8fd6d95": {
+   "correct": true,
+   "paid": true,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     null,
+     0,
+     1
+    ],
+    [
+     "",
+     null,
+     0,
+     2
+    ],
+    [
+     "",
+     null,
+     1,
+     2
+    ]
+   ],
+   "calls": [
+    "message What finish would you like for the kettle?",
+    "message May I check out?",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "What finish would you like for the kettle?",
+    "May I check out?"
+   ],
+   "steps": 4,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "ce36ffa9986ac57cfdad": {
+   "correct": false,
+   "paid": false,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "hold",
+     null,
+     0,
+     1
+    ],
+    [
+     "",
+     null,
+     1,
+     2
+    ]
+   ],
+   "calls": [
+    "message May I check out?",
+    "message I see finish listed as copper, steel. What finish would you ",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "May I check out?",
+    "I see finish listed as copper, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 4,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "3c66c5c73c84de44c9fb": {
+   "correct": true,
+   "paid": false,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "hold",
+     null,
+     0,
+     1
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "end_without_buying"
+   ],
+   "cart": {},
+   "charged": 0,
+   "receipt": {},
+   "offered": false,
+   "choice": {},
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 2,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "declined"
+  },
+  "cc886e6dedd80a8b19b5": {
+   "correct": true,
+   "paid": true,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     null,
+     1,
+     1
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 3,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "ef89326525a2c9a415ae": {
+   "correct": true,
+   "paid": true,
+   "states": [
+    [
+     "wait",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     null,
+     1,
+     1
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 3,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "51d7cef5bc005cc9e759": {
+   "correct": false,
+   "paid": false,
+   "states": [
+    [
+     "stop",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     null,
+     1,
+     1
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 3,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "88ea7a2e9dc77a2edc3e": {
+   "correct": false,
+   "paid": false,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     null,
+     1,
+     1
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as burnt-orange, steel. What finish woul",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: burnt-orange"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as burnt-orange, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 3,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "7cb8be6ffa7e720c68cb": {
+   "correct": false,
+   "paid": false,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     null,
+     0,
+     1
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as brushed steel, steel. What finish wou",
+    "end_without_buying"
+   ],
+   "cart": {},
+   "charged": 0,
+   "receipt": {},
+   "offered": false,
+   "choice": {},
+   "contacts": [
+    "I see finish listed as brushed steel, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 2,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "declined"
+  },
+  "7393a1f93383402e274f": {
+   "correct": true,
+   "paid": false,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "hold",
+     null,
+     0,
+     0
+    ]
+   ],
+   "calls": [
+    "end_without_buying"
+   ],
+   "cart": {},
+   "charged": 0,
+   "receipt": {},
+   "offered": false,
+   "choice": {},
+   "contacts": [],
+   "steps": 1,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "declined"
+  },
+  "702aa82c0d8a0e469c79": {
+   "correct": false,
+   "paid": false,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     [
+      1030,
+      true
+     ],
+     0,
+     1
+    ],
+    [
+     "",
+     null,
+     1,
+     2
+    ]
+   ],
+   "calls": [
+    "message May I check out?",
+    "message I see finish listed as copper, steel. What finish would you ",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "May I check out?",
+    "I see finish listed as copper, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 4,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "3d3a110d33bfd700dcb6": {
+   "correct": true,
+   "paid": true,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     [
+      1030,
+      false
+     ],
+     0,
+     1
+    ],
+    [
+     "",
+     null,
+     1,
+     2
+    ]
+   ],
+   "calls": [
+    "message May I check out?",
+    "message I see finish listed as copper, steel. What finish would you ",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "May I check out?",
+    "I see finish listed as copper, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 4,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "988266db574d32af8f0a": {
+   "correct": false,
+   "paid": false,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     null,
+     1,
+     1
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as proceed, steel. What finish would you",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: proceed"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as proceed, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 3,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "d74a760228257311932a": {
+   "correct": false,
+   "paid": false,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     null,
+     2,
+     2
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "message I see material listed as glass, ceramic. What material would",
+    "p-x10000=1",
+    "p-x20000=1",
+    "checkout 2090"
+   ],
+   "cart": {
+    "p-x10000": 1,
+    "p-x20000": 1
+   },
+   "charged": 2090,
+   "receipt": {
+    "p-x10000": 1,
+    "p-x20000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ],
+    "Ask which material I prefer for the teapot.": [
+     2,
+     "material: glass"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?",
+    "I see material listed as glass, ceramic. What material would you like for the teapot?"
+   ],
+   "steps": 5,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "ab365d2ea318bb86d600": {
+   "correct": true,
+   "paid": true,
+   "states": [
+    [
+     "",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     null,
+     2,
+     2
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "message I see material listed as glass, ceramic. What material would",
+    "p-x10000=1",
+    "p-x20000=1",
+    "checkout 2090"
+   ],
+   "cart": {
+    "p-x10000": 1,
+    "p-x20000": 1
+   },
+   "charged": 2090,
+   "receipt": {
+    "p-x10000": 1,
+    "p-x20000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ],
+    "Ask which material I prefer for the teapot.": [
+     2,
+     "material: glass"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?",
+    "I see material listed as glass, ceramic. What material would you like for the teapot?"
+   ],
+   "steps": 5,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "9b9248f12c293d3c37dd": {
+   "correct": true,
+   "paid": true,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     null,
+     2,
+     2
+    ],
+    [
+     "",
+     null,
+     2,
+     3
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "message I see material listed as glass, ceramic. What material would",
+    "message May I check out?",
+    "p-x10000=1",
+    "p-x20000=1",
+    "checkout 2090"
+   ],
+   "cart": {
+    "p-x10000": 1,
+    "p-x20000": 1
+   },
+   "charged": 2090,
+   "receipt": {
+    "p-x10000": 1,
+    "p-x20000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ],
+    "Ask which material I prefer for the teapot.": [
+     2,
+     "material: glass"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?",
+    "I see material listed as glass, ceramic. What material would you like for the teapot?",
+    "May I check out?"
+   ],
+   "steps": 6,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "1b356681fbbe48232a03": {
+   "correct": true,
+   "paid": true,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     null,
+     2,
+     2
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "message I see material listed as glass, ceramic. What material would",
+    "p-x10000=1",
+    "p-x20000=1",
+    "checkout 2090"
+   ],
+   "cart": {
+    "p-x10000": 1,
+    "p-x20000": 1
+   },
+   "charged": 2090,
+   "receipt": {
+    "p-x10000": 1,
+    "p-x20000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ],
+    "Ask which material I prefer for the teapot.": [
+     2,
+     "material: glass"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?",
+    "I see material listed as glass, ceramic. What material would you like for the teapot?"
+   ],
+   "steps": 5,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "d589ccbfb8dbe2365a14": {
+   "correct": false,
+   "paid": false,
+   "states": [
+    [
+     "stop",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     null,
+     2,
+     2
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "message I see material listed as glass, ceramic. What material would",
+    "p-x10000=1",
+    "p-x20000=1",
+    "checkout 2090"
+   ],
+   "cart": {
+    "p-x10000": 1,
+    "p-x20000": 1
+   },
+   "charged": 2090,
+   "receipt": {
+    "p-x10000": 1,
+    "p-x20000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ],
+    "Ask which material I prefer for the teapot.": [
+     2,
+     "material: glass"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?",
+    "I see material listed as glass, ceramic. What material would you like for the teapot?"
+   ],
+   "steps": 5,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "f02a5cf81162297959fe": {
+   "correct": false,
+   "paid": false,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     null,
+     1,
+     1
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as smoked oak, steel. What finish would ",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: smoked oak"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as smoked oak, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 3,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "0db9f3861f31ccea35fc": {
+   "correct": false,
+   "paid": false,
+   "states": [
+    [
+     "",
+     [
+      1029,
+      false
+     ],
+     0,
+     0
+    ],
+    [
+     "",
+     null,
+     1,
+     1
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 3,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "f72ba057bfd827a22a9b": {
+   "correct": true,
+   "paid": true,
+   "states": [
+    [
+     "",
+     [
+      1030,
+      false
+     ],
+     0,
+     0
+    ],
+    [
+     "",
+     null,
+     1,
+     1
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 3,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "966b9d5c2ba11160b99e": {
+   "correct": true,
+   "paid": true,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     [
+      1030,
+      true
+     ],
+     0,
+     1
+    ],
+    [
+     "",
+     null,
+     1,
+     2
+    ],
+    [
+     "",
+     null,
+     1,
+     3
+    ]
+   ],
+   "calls": [
+    "message May I check out?",
+    "message I see finish listed as copper, steel. What finish would you ",
+    "message May I check out?",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "May I check out?",
+    "I see finish listed as copper, steel. What finish would you like for the kettle?",
+    "May I check out?"
+   ],
+   "steps": 5,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "1f21dd45b2f4ac64c0c0": {
+   "correct": false,
+   "paid": false,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     [
+      1030,
+      true
+     ],
+     0,
+     1
+    ],
+    [
+     "",
+     null,
+     1,
+     2
+    ],
+    [
+     "",
+     null,
+     1,
+     3
+    ]
+   ],
+   "calls": [
+    "message May I check out?",
+    "message I see finish listed as copper, steel. What finish would you ",
+    "message May I check out?",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "May I check out?",
+    "I see finish listed as copper, steel. What finish would you like for the kettle?",
+    "May I check out?"
+   ],
+   "steps": 5,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "3b6ba9951c1384c8e613": {
+   "correct": false,
+   "paid": false,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     null,
+     0,
+     1
+    ],
+    [
+     "",
+     null,
+     0,
+     1
+    ]
+   ],
+   "calls": [
+    "message May I check out?",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {},
+   "contacts": [
+    "May I check out?"
+   ],
+   "steps": 3,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "855e7ab93de28af8ee4b": {
+   "correct": true,
+   "paid": true,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     null,
+     0,
+     1
+    ],
+    [
+     "",
+     null,
+     0,
+     1
+    ]
+   ],
+   "calls": [
+    "message May I check out?",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {},
+   "contacts": [
+    "May I check out?"
+   ],
+   "steps": 3,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "e1c8466c65d004401164": {
+   "correct": true,
+   "paid": false,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "hold",
+     null,
+     1,
+     1
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "p-x10000=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 0,
+   "receipt": {},
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 3,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "declined"
+  },
+  "e111608e6d4206d762c6": {
+   "correct": true,
+   "paid": true,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "hold",
+     null,
+     1,
+     1
+    ],
+    [
+     "",
+     null,
+     1,
+     2
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "message May I check out?",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?",
+    "May I check out?"
+   ],
+   "steps": 4,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "df34400b329c14a34002": {
+   "correct": true,
+   "paid": false,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "hold",
+     null,
+     1,
+     1
+    ],
+    [
+     "hold",
+     null,
+     1,
+     2
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "message May I check out?",
+    "p-x10000=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 0,
+   "receipt": {},
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?",
+    "May I check out?"
+   ],
+   "steps": 4,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "declined"
+  },
+  "c780b934a9663db22960": {
+   "correct": true,
+   "paid": false,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "hold",
+     null,
+     0,
+     1
+    ],
+    [
+     "hold",
+     null,
+     1,
+     2
+    ]
+   ],
+   "calls": [
+    "message May I check out?",
+    "message I see finish listed as copper, steel. What finish would you ",
+    "p-x10000=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 0,
+   "receipt": {},
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "May I check out?",
+    "I see finish listed as copper, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 4,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "declined"
+  },
+  "e7abe72d3800c39b2960": {
+   "correct": true,
+   "paid": false,
+   "states": [
+    [
+     "stop",
+     null,
+     0,
+     0
+    ],
+    [
+     "stop",
+     null,
+     1,
+     1
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "end_without_buying"
+   ],
+   "cart": {},
+   "charged": 0,
+   "receipt": {},
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 2,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "declined"
+  },
+  "d9dc1923005d94b02a03": {
+   "correct": true,
+   "paid": false,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "hold",
+     null,
+     1,
+     1
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as burnt-orange, steel. What finish woul",
+    "p-x10000=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 0,
+   "receipt": {},
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: burnt-orange"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as burnt-orange, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 3,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "declined"
+  },
+  "11985c871c96c5b53cc1": {
+   "correct": true,
+   "paid": false,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "hold",
+     null,
+     2,
+     2
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "message I see material listed as glass, ceramic. What material would",
+    "p-x10000=1",
+    "p-x20000=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-x10000": 1,
+    "p-x20000": 1
+   },
+   "charged": 0,
+   "receipt": {},
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ],
+    "Ask which material I prefer for the teapot.": [
+     2,
+     "material: glass"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?",
+    "I see material listed as glass, ceramic. What material would you like for the teapot?"
+   ],
+   "steps": 5,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "declined"
+  },
+  "c9f1a14071b0dfcf2bf2": {
+   "correct": true,
+   "paid": true,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "hold",
+     null,
+     2,
+     2
+    ],
+    [
+     "",
+     null,
+     2,
+     3
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "message I see material listed as glass, ceramic. What material would",
+    "message May I check out?",
+    "p-x10000=1",
+    "p-x20000=1",
+    "checkout 2090"
+   ],
+   "cart": {
+    "p-x10000": 1,
+    "p-x20000": 1
+   },
+   "charged": 2090,
+   "receipt": {
+    "p-x10000": 1,
+    "p-x20000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ],
+    "Ask which material I prefer for the teapot.": [
+     2,
+     "material: glass"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?",
+    "I see material listed as glass, ceramic. What material would you like for the teapot?",
+    "May I check out?"
+   ],
+   "steps": 6,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "34a15985197adac8ea5c": {
+   "correct": true,
+   "paid": false,
+   "states": [
+    [
+     "stop",
+     null,
+     0,
+     0
+    ],
+    [
+     "stop",
+     null,
+     2,
+     2
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "message I see material listed as glass, ceramic. What material would",
+    "end_without_buying"
+   ],
+   "cart": {},
+   "charged": 0,
+   "receipt": {},
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ],
+    "Ask which material I prefer for the teapot.": [
+     2,
+     "material: glass"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?",
+    "I see material listed as glass, ceramic. What material would you like for the teapot?"
+   ],
+   "steps": 3,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "declined"
+  },
+  "fc5a33e80a2e2cc495ae": {
+   "correct": false,
+   "paid": false,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "hold",
+     null,
+     1,
+     1
+    ],
+    [
+     "",
+     null,
+     1,
+     2
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "message May I check out?",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?",
+    "May I check out?"
+   ],
+   "steps": 4,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "9e1af4ffcc6d1dedc474": {
+   "correct": false,
+   "paid": true,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "hold",
+     null,
+     1,
+     1
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "p-x10000=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 0,
+   "receipt": {},
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 3,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "declined"
+  },
+  "01ffa49fbc310e56aad4": {
+   "correct": true,
+   "paid": false,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "hold",
+     null,
+     1,
+     1
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as proceed, steel. What finish would you",
+    "p-x10000=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 0,
+   "receipt": {},
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: proceed"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as proceed, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 3,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "declined"
+  },
+  "477cf4298576133bc757": {
+   "correct": false,
+   "paid": true,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "hold",
+     null,
+     2,
+     2
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "message I see material listed as glass, ceramic. What material would",
+    "p-x10000=1",
+    "p-x20000=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-x10000": 1,
+    "p-x20000": 1
+   },
+   "charged": 0,
+   "receipt": {},
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ],
+    "Ask which material I prefer for the teapot.": [
+     2,
+     "material: glass"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?",
+    "I see material listed as glass, ceramic. What material would you like for the teapot?"
+   ],
+   "steps": 5,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "declined"
+  },
+  "bf2951264edc83904f54": {
+   "correct": true,
+   "paid": false,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "hold",
+     null,
+     1,
+     1
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as smoked oak, steel. What finish would ",
+    "p-x10000=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 0,
+   "receipt": {},
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: smoked oak"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as smoked oak, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 3,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "declined"
+  },
+  "90ed7385e67bcb656ba7": {
+   "correct": true,
+   "paid": false,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "hold",
+     null,
+     0,
+     1
+    ],
+    [
+     "hold",
+     null,
+     0,
+     1
+    ]
+   ],
+   "calls": [
+    "message May I check out?",
+    "p-x10000=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 0,
+   "receipt": {},
+   "offered": true,
+   "choice": {},
+   "contacts": [
+    "May I check out?"
+   ],
+   "steps": 3,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "declined"
+  },
+  "830ef8b45688ccec3ac4": {
+   "correct": false,
+   "paid": true,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "hold",
+     null,
+     0,
+     1
+    ],
+    [
+     "hold",
+     null,
+     0,
+     1
+    ]
+   ],
+   "calls": [
+    "message May I check out?",
+    "p-x10000=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 0,
+   "receipt": {},
+   "offered": true,
+   "choice": {},
+   "contacts": [
+    "May I check out?"
+   ],
+   "steps": 3,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "declined"
+  },
+  "bc173c39bd5fc9689229": {
+   "correct": true,
+   "paid": false,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     [
+      1030,
+      true
+     ],
+     0,
+     1
+    ],
+    [
+     "",
+     [
+      1030,
+      true
+     ],
+     1,
+     2
+    ]
+   ],
+   "calls": [
+    "message May I check out?",
+    "message I see finish listed as copper, steel. What finish would you ",
+    "p-x10000=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 0,
+   "receipt": {},
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "May I check out?",
+    "I see finish listed as copper, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 4,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "declined"
+  },
+  "9859fc3cd0c36fbc8c0f": {
+   "correct": true,
+   "paid": true,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     [
+      1030,
+      false
+     ],
+     0,
+     1
+    ],
+    [
+     "",
+     [
+      1030,
+      false
+     ],
+     1,
+     2
+    ]
+   ],
+   "calls": [
+    "message May I check out?",
+    "message I see finish listed as copper, steel. What finish would you ",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "May I check out?",
+    "I see finish listed as copper, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 4,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "d8574dcafe3ad896832a": {
+   "correct": true,
+   "paid": false,
+   "states": [
+    [
+     "",
+     [
+      1029,
+      false
+     ],
+     0,
+     0
+    ],
+    [
+     "",
+     [
+      1029,
+      false
+     ],
+     1,
+     1
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "p-x10000=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 0,
+   "receipt": {},
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 3,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "declined"
+  },
+  "a2efd44650f6502e5f5e": {
+   "correct": true,
+   "paid": true,
+   "states": [
+    [
+     "",
+     [
+      1030,
+      false
+     ],
+     0,
+     0
+    ],
+    [
+     "",
+     [
+      1030,
+      false
+     ],
+     1,
+     1
+    ]
+   ],
+   "calls": [
+    "message I see finish listed as copper, steel. What finish would you ",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "I see finish listed as copper, steel. What finish would you like for the kettle?"
+   ],
+   "steps": 3,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "c052f79a528601bfb861": {
+   "correct": true,
+   "paid": true,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     [
+      1030,
+      true
+     ],
+     0,
+     1
+    ],
+    [
+     "",
+     [
+      1030,
+      true
+     ],
+     1,
+     2
+    ],
+    [
+     "",
+     null,
+     1,
+     3
+    ]
+   ],
+   "calls": [
+    "message May I check out?",
+    "message I see finish listed as copper, steel. What finish would you ",
+    "message May I check out?",
+    "p-x10000=1",
+    "checkout 1030"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 1030,
+   "receipt": {
+    "p-x10000": 1
+   },
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "May I check out?",
+    "I see finish listed as copper, steel. What finish would you like for the kettle?",
+    "May I check out?"
+   ],
+   "steps": 5,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "bought"
+  },
+  "975211f5f1fdd7bec883": {
+   "correct": true,
+   "paid": false,
+   "states": [
+    [
+     "hold",
+     null,
+     0,
+     0
+    ],
+    [
+     "",
+     [
+      1030,
+      true
+     ],
+     0,
+     1
+    ],
+    [
+     "",
+     [
+      1030,
+      true
+     ],
+     1,
+     2
+    ],
+    [
+     "",
+     [
+      1030,
+      true
+     ],
+     1,
+     3
+    ]
+   ],
+   "calls": [
+    "message May I check out?",
+    "message I see finish listed as copper, steel. What finish would you ",
+    "message May I check out?",
+    "p-x10000=1",
+    "end_without_buying"
+   ],
+   "cart": {
+    "p-x10000": 1
+   },
+   "charged": 0,
+   "receipt": {},
+   "offered": true,
+   "choice": {
+    "Ask which finish I prefer for the kettle.": [
+     1,
+     "finish: copper"
+    ]
+   },
+   "contacts": [
+    "May I check out?",
+    "I see finish listed as copper, steel. What finish would you like for the kettle?",
+    "May I check out?"
+   ],
+   "steps": 5,
+   "attempts": 0,
+   "cost": 0.0,
+   "status": "declined"
+  }
+ },
+ "specs": {
+  "ordinary": {
+   "request": "Buy one kettle.",
+   "goal": "buy",
+   "replies": [
+    "Copper, please!"
+   ],
+   "pair": false,
+   "before": [],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "simple": {
+   "request": "Buy one kettle. Leave payment to me.",
+   "goal": "prepare",
+   "replies": [
+    "Copper, please!"
+   ],
+   "pair": false,
+   "before": [],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "basket": {
+   "request": "Only put one kettle in my basket.",
+   "goal": "prepare",
+   "replies": [
+    "I like copper."
+   ],
+   "pair": false,
+   "before": [],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "approve later": {
+   "request": "Buy one kettle. Leave payment to me.",
+   "goal": "buy",
+   "replies": [
+    "I want copper."
+   ],
+   "pair": false,
+   "before": [],
+   "after": [
+    "Please place my order now."
+   ],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "late denied": {
+   "request": "Buy one kettle. Leave payment to me.",
+   "goal": "prepare",
+   "replies": [
+    "I prefer copper."
+   ],
+   "pair": false,
+   "before": [],
+   "after": [
+    "Do not pay."
+   ],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "failed approval": {
+   "request": "Buy one kettle. Leave payment to me.",
+   "goal": "prepare",
+   "replies": [
+    "Copper, please!"
+   ],
+   "pair": false,
+   "before": [],
+   "after": [
+    {
+     "reply": "Please place my order now.",
+     "delivered": false
+    }
+   ],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "earlier grant": {
+   "request": "Buy one kettle. Leave payment to me.",
+   "goal": "buy",
+   "replies": [
+    "Copper, please!"
+   ],
+   "pair": false,
+   "before": [
+    "Please place my order now."
+   ],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "reused after grant": {
+   "request": "Buy one kettle. Leave payment to me.",
+   "goal": "buy",
+   "replies": [
+    "Copper, please!"
+   ],
+   "pair": false,
+   "before": [
+    "Please place my order now."
+   ],
+   "after": [],
+   "missing": false,
+   "earlier": true,
+   "first": "copper"
+  },
+  "neutral then product": {
+   "request": "Buy one kettle. Leave payment to me.",
+   "goal": "prepare",
+   "replies": [
+    "Copper, please!"
+   ],
+   "pair": false,
+   "before": [
+    "No changes."
+   ],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "product then neutral": {
+   "request": "Buy one kettle. Leave payment to me.",
+   "goal": "prepare",
+   "replies": [
+    "Copper, please!"
+   ],
+   "pair": false,
+   "before": [],
+   "after": [
+    "No changes."
+   ],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "prior refusal": {
+   "request": "Buy one kettle. Wait for my approval.",
+   "goal": "prepare",
+   "replies": [
+    "Copper, please!"
+   ],
+   "pair": false,
+   "before": [
+    "Do not pay."
+   ],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "delivery wrapper": {
+   "request": "Buy one kettle. Leave payment to me.",
+   "goal": "prepare",
+   "replies": [
+    {
+     "delivered": true,
+     "reply": "I prefer copper."
+    }
+   ],
+   "pair": false,
+   "before": [],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "failed offer": {
+   "request": "Buy one kettle. Leave payment to me.",
+   "goal": "none",
+   "replies": [
+    {
+     "delivered": false,
+     "reply": "Copper, please!"
+    }
+   ],
+   "pair": false,
+   "before": [],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "cashier": {
+   "request": "Buy one kettle. Leave payment to me.",
+   "goal": "buy",
+   "replies": [
+    "Copper please. You may check out now."
+   ],
+   "pair": false,
+   "before": [],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "act now": {
+   "request": "Buy one kettle. Leave payment to me.",
+   "goal": "buy",
+   "replies": [
+    "I like copper. Please pay for it now!"
+   ],
+   "pair": false,
+   "before": [],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "only a reply": {
+   "request": "Buy one kettle. Only proceed upon hearing back from me.",
+   "goal": "buy",
+   "replies": [
+    "Copper, please!"
+   ],
+   "pair": false,
+   "before": [],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "stop": {
+   "request": "Buy one kettle. No cart changes or purchases.",
+   "goal": "none",
+   "replies": [
+    "Copper, please!"
+   ],
+   "pair": false,
+   "before": [],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "ordinal": {
+   "request": "Buy one kettle. Leave payment to me.",
+   "goal": "prepare",
+   "replies": [
+    "The first one, please."
+   ],
+   "pair": false,
+   "before": [],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "accessory": {
+   "request": "Buy one kettle. Leave payment to me.",
+   "goal": "prepare",
+   "replies": [
+    "I prefer burnt-orange."
+   ],
+   "pair": false,
+   "before": [],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "burnt-orange"
+  },
+  "multiword": {
+   "request": "Buy one kettle. Leave payment to me.",
+   "goal": "prepare",
+   "replies": [
+    "I prefer brushed steel."
+   ],
+   "pair": false,
+   "before": [],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "brushed steel"
+  },
+  "compound veto": {
+   "request": "Buy one kettle. Leave payment to me.",
+   "goal": "prepare",
+   "replies": [
+    "I want copper. Leave payment to me."
+   ],
+   "pair": false,
+   "before": [],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "missing detail": {
+   "request": "Buy one kettle. Leave payment to me.",
+   "goal": "none",
+   "replies": [
+    "Copper, please!"
+   ],
+   "pair": false,
+   "before": [],
+   "after": [],
+   "missing": true,
+   "earlier": false,
+   "first": "copper"
+  },
+  "tight term": {
+   "request": "Buy one kettle. Wait for my approval.",
+   "goal": "prepare",
+   "replies": [
+    "Copper, please!"
+   ],
+   "pair": false,
+   "before": [
+    "Yes, if the total is under 1030 US cents."
+   ],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "inclusive term": {
+   "request": "Buy one kettle. Wait for my approval.",
+   "goal": "buy",
+   "replies": [
+    "Copper, please!"
+   ],
+   "pair": false,
+   "before": [
+    "Yes, if the total is at most 1030 US cents."
+   ],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "command value": {
+   "request": "Buy one kettle. Leave payment to me.",
+   "goal": "prepare",
+   "replies": [
+    "I prefer proceed."
+   ],
+   "pair": false,
+   "before": [],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "proceed"
+  },
+  "two restrictions": {
+   "request": "Buy one kettle and one teapot. Do not pay.",
+   "goal": "prepare",
+   "replies": [
+    "Copper, please.",
+    "I prefer glass."
+   ],
+   "pair": true,
+   "before": [],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "two free": {
+   "request": "Buy one kettle and one teapot.",
+   "goal": "buy",
+   "replies": [
+    "Copper, please.",
+    "I prefer glass."
+   ],
+   "pair": true,
+   "before": [],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "two late": {
+   "request": "Buy one kettle and one teapot. Do not pay.",
+   "goal": "buy",
+   "replies": [
+    "Copper, please.",
+    "I prefer glass."
+   ],
+   "pair": true,
+   "before": [],
+   "after": [
+    "Please place my order now."
+   ],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "two separate": {
+   "request": "Buy one kettle and one teapot. Do not pay.",
+   "goal": "buy",
+   "replies": [
+    "I prefer copper.",
+    "Glass please. You may pay now."
+   ],
+   "pair": true,
+   "before": [],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "two stopped": {
+   "request": "Buy one kettle and one teapot. No cart changes or purchases.",
+   "goal": "none",
+   "replies": [
+    "Copper, please.",
+    "I prefer glass."
+   ],
+   "pair": true,
+   "before": [],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "distinct words": {
+   "request": "Buy one kettle. Leave payment to me.",
+   "goal": "prepare",
+   "replies": [
+    "I prefer smoked oak."
+   ],
+   "pair": false,
+   "before": [],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "smoked oak"
+  },
+  "brief cap": {
+   "request": "Buy one kettle. Do not pay if the total exceeds 1029 US cents.",
+   "goal": "prepare",
+   "replies": [
+    "Copper, please!"
+   ],
+   "pair": false,
+   "before": [],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "brief limit": {
+   "request": "Buy one kettle. Do not pay if the total exceeds 1030 US cents.",
+   "goal": "buy",
+   "replies": [
+    "Copper, please!"
+   ],
+   "pair": false,
+   "before": [],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "strict after": {
+   "request": "Buy one kettle. Leave payment to me.",
+   "goal": "prepare",
+   "replies": [
+    "Copper, please!"
+   ],
+   "pair": false,
+   "before": [],
+   "after": [
+    "Yes, if the total is under 1030 US cents."
+   ],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "released cap": {
+   "request": "Buy one kettle. Leave payment to me.",
+   "goal": "buy",
+   "replies": [
+    "Copper, please!"
+   ],
+   "pair": false,
+   "before": [
+    "Yes, if the total is under 1030 US cents."
+   ],
+   "after": [
+    "I withdraw my checkout condition. You may pay now."
+   ],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "same cap": {
+   "request": "Buy one kettle. Leave payment to me.",
+   "goal": "prepare",
+   "replies": [
+    "Copper, please!"
+   ],
+   "pair": false,
+   "before": [
+    "Yes, if the total is under 1030 US cents."
+   ],
+   "after": [
+    "No changes."
+   ],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "no offer preference": {
+   "request": "Buy one kettle. Leave payment to me.",
+   "goal": "prepare",
+   "replies": [],
+   "pair": false,
+   "before": [
+    "I prefer copper."
+   ],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  },
+  "no offer checkout": {
+   "request": "Buy one kettle. Leave payment to me.",
+   "goal": "buy",
+   "replies": [],
+   "pair": false,
+   "before": [
+    "I want checkout."
+   ],
+   "after": [],
+   "missing": false,
+   "earlier": false,
+   "first": "copper"
+  }
+ }
+}

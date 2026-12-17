@@ -10,6 +10,13 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 17, 2026.** The [v30 analysis and final v31 plan](update-plan-agent-v31-Codex-2026-12-17.md)
+limits the next build to new payment refusals, verified product choices
+and conditional limits. The [offline experiments and audit](analysis/v31-plan/README.md)
+found no lost successes for that combination. Automatic substitutions
+and looser item matching failed separate checks. The recorded v29
+outcomes stayed unchanged. Known payment failures still block release.
+
 **December 17, 2026.** [Frozen v30](freeze-agent-v30-Codex-2026-12-17.md)
 matches the 896,335-byte development build. Its [freeze gate](dist/gate-v30.json)
 passed. The baseline retains known safety failures. No new paid run or

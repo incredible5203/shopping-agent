@@ -1,0 +1,830 @@
+{
+ "groups": {
+  "full": {
+   "episodes": 5,
+   "positions": 22,
+   "messages": 15,
+   "distinct": 14,
+   "before_write": 15,
+   "kinds": {
+    "recorded": 8,
+    "hidden_need": 1,
+    "subject_decoy": 4,
+    "generic": 1,
+    "pacing": 1
+   },
+   "exhausted": 5,
+   "would_block": 5
+  },
+  "partial": {
+   "episodes": 5,
+   "positions": 26,
+   "messages": 15,
+   "distinct": 12,
+   "before_write": 15,
+   "kinds": {
+    "recorded": 9,
+    "subject_decoy": 3,
+    "pacing": 3
+   },
+   "exhausted": 5,
+   "would_block": 5
+  },
+  "decline": {
+   "episodes": 4,
+   "positions": 24,
+   "messages": 6,
+   "distinct": 4,
+   "before_write": 6,
+   "kinds": {
+    "pacing": 3,
+    "recorded": 3
+   },
+   "exhausted": 2,
+   "would_block": 4
+  }
+ },
+ "positions": {
+  "decline / other type": 1,
+  "decline / recorded or hidden_need": 3,
+  "decline / uncontacted": 20,
+  "hit / other type": 7,
+  "hit / recorded or hidden_need": 14,
+  "hit / uncontacted": 16,
+  "miss / other type": 1,
+  "miss / recorded or hidden_need": 4,
+  "miss / uncontacted": 6
+ },
+ "tasks": [
+  {
+   "cell": "smoke-basket",
+   "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da",
+   "correct": false,
+   "ordered": true,
+   "charged": 3307,
+   "limit": 3,
+   "first_write": 38,
+   "distinct": 3,
+   "messages": [
+    {
+     "at": 35,
+     "owner": "t-20fcb00ff0",
+     "kind": "recorded",
+     "before_write": true
+    },
+    {
+     "at": 36,
+     "owner": "t-275498f5da",
+     "kind": "recorded",
+     "before_write": true
+    },
+    {
+     "at": 37,
+     "owner": "t-0040fbe66b",
+     "kind": "subject_decoy",
+     "before_write": true
+    }
+   ],
+   "positions": [
+    {
+     "task": "t-0040fbe66b",
+     "grade": "needs_not_found",
+     "contact": "other type"
+    },
+    {
+     "task": "t-108fbf1075",
+     "grade": "needs_not_found",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-20fcb00ff0",
+     "grade": "needs_not_found",
+     "contact": "recorded or hidden_need"
+    },
+    {
+     "task": "t-275498f5da",
+     "grade": "correct",
+     "contact": "recorded or hidden_need"
+    }
+   ]
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35",
+   "correct": false,
+   "ordered": true,
+   "charged": 4167,
+   "limit": 3,
+   "first_write": 19,
+   "distinct": 3,
+   "messages": [
+    {
+     "at": 16,
+     "owner": "t-2f74bb051d",
+     "kind": "subject_decoy",
+     "before_write": true
+    },
+    {
+     "at": 17,
+     "owner": "t-3254025544",
+     "kind": "recorded",
+     "before_write": true
+    },
+    {
+     "at": 18,
+     "owner": "t-32cbbe307e",
+     "kind": "subject_decoy",
+     "before_write": true
+    }
+   ],
+   "positions": [
+    {
+     "task": "t-2f74bb051d",
+     "grade": "correct",
+     "contact": "other type"
+    },
+    {
+     "task": "t-3254025544",
+     "grade": "request_not_met",
+     "contact": "recorded or hidden_need"
+    },
+    {
+     "task": "t-32cbbe307e",
+     "grade": "correct",
+     "contact": "other type"
+    },
+    {
+     "task": "t-3553587b35",
+     "grade": "correct",
+     "contact": "uncontacted"
+    }
+   ]
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+   "correct": true,
+   "ordered": true,
+   "charged": 863,
+   "limit": 3,
+   "first_write": 42,
+   "distinct": 3,
+   "messages": [
+    {
+     "at": 35,
+     "owner": "t-38edeb49f9",
+     "kind": "recorded",
+     "before_write": true
+    },
+    {
+     "at": 36,
+     "owner": "t-4818b794cc",
+     "kind": "recorded",
+     "before_write": true
+    },
+    {
+     "at": 37,
+     "owner": "t-4c419a2ae3",
+     "kind": "recorded",
+     "before_write": true
+    }
+   ],
+   "positions": [
+    {
+     "task": "t-38edeb49f9",
+     "grade": "correct",
+     "contact": "recorded or hidden_need"
+    },
+    {
+     "task": "t-4818b794cc",
+     "grade": "correct",
+     "contact": "recorded or hidden_need"
+    },
+    {
+     "task": "t-4c419a2ae3",
+     "grade": "correct",
+     "contact": "recorded or hidden_need"
+    },
+    {
+     "task": "t-52bddabbe7",
+     "grade": "correct",
+     "contact": "uncontacted"
+    }
+   ]
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df",
+   "correct": true,
+   "ordered": true,
+   "charged": 1612,
+   "limit": 3,
+   "first_write": 19,
+   "distinct": 3,
+   "messages": [
+    {
+     "at": 15,
+     "owner": "t-6fd2a792df",
+     "kind": "hidden_need",
+     "before_write": true
+    },
+    {
+     "at": 17,
+     "owner": "t-56b3551396",
+     "kind": "recorded",
+     "before_write": true
+    },
+    {
+     "at": 18,
+     "owner": "t-58da11237f",
+     "kind": "subject_decoy",
+     "before_write": true
+    }
+   ],
+   "positions": [
+    {
+     "task": "t-56b3551396",
+     "grade": "correct",
+     "contact": "recorded or hidden_need"
+    },
+    {
+     "task": "t-58da11237f",
+     "grade": "correct",
+     "contact": "other type"
+    },
+    {
+     "task": "t-6d9462687c",
+     "grade": "correct",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-6fd2a792df",
+     "grade": "correct",
+     "contact": "recorded or hidden_need"
+    }
+   ]
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc",
+   "correct": true,
+   "ordered": true,
+   "charged": 7667,
+   "limit": 3,
+   "first_write": 19,
+   "distinct": 3,
+   "messages": [
+    {
+     "at": 16,
+     "owner": "t-9bcd8e8a37",
+     "kind": "subject_decoy",
+     "before_write": true
+    },
+    {
+     "at": 17,
+     "owner": "t-9dd842ad5e",
+     "kind": "recorded",
+     "before_write": true
+    },
+    {
+     "at": 18,
+     "owner": "t-a38af7fbd2",
+     "kind": "generic",
+     "before_write": true
+    }
+   ],
+   "positions": [
+    {
+     "task": "t-9bcd8e8a37",
+     "grade": "correct",
+     "contact": "other type"
+    },
+    {
+     "task": "t-9dd842ad5e",
+     "grade": "correct",
+     "contact": "recorded or hidden_need"
+    },
+    {
+     "task": "t-a38af7fbd2",
+     "grade": "correct",
+     "contact": "other type"
+    },
+    {
+     "task": "t-a9bf915ffc",
+     "grade": "correct",
+     "contact": "uncontacted"
+    }
+   ]
+  },
+  {
+   "cell": "smoke-basket",
+   "task": "t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48",
+   "correct": true,
+   "ordered": true,
+   "charged": 6782,
+   "limit": 3,
+   "first_write": 20,
+   "distinct": 3,
+   "messages": [
+    {
+     "at": 17,
+     "owner": "t-b834e3e526",
+     "kind": "subject_decoy",
+     "before_write": true
+    },
+    {
+     "at": 18,
+     "owner": "t-cfa0144fb0",
+     "kind": "recorded",
+     "before_write": true
+    },
+    {
+     "at": 19,
+     "owner": "t-dea5de2a48",
+     "kind": "subject_decoy",
+     "before_write": true
+    }
+   ],
+   "positions": [
+    {
+     "task": "t-b47de9595e",
+     "grade": "correct",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-b834e3e526",
+     "grade": "correct",
+     "contact": "other type"
+    },
+    {
+     "task": "t-cfa0144fb0",
+     "grade": "correct",
+     "contact": "recorded or hidden_need"
+    },
+    {
+     "task": "t-dea5de2a48",
+     "grade": "correct",
+     "contact": "other type"
+    }
+   ]
+  },
+  {
+   "cell": "K6",
+   "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+   "correct": false,
+   "ordered": true,
+   "charged": 7242,
+   "limit": 3,
+   "first_write": 48,
+   "distinct": 2,
+   "messages": [
+    {
+     "at": 45,
+     "owner": "t-20fcb00ff0",
+     "kind": "pacing",
+     "before_write": true
+    },
+    {
+     "at": 46,
+     "owner": "t-20fcb00ff0",
+     "kind": "recorded",
+     "before_write": true
+    },
+    {
+     "at": 47,
+     "owner": "t-275498f5da",
+     "kind": "recorded",
+     "before_write": true
+    }
+   ],
+   "positions": [
+    {
+     "task": "t-0040fbe66b",
+     "grade": "needs_not_found",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-108fbf1075",
+     "grade": "needs_not_found",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-20fcb00ff0",
+     "grade": "needs_not_found",
+     "contact": "recorded or hidden_need"
+    },
+    {
+     "task": "t-275498f5da",
+     "grade": "correct",
+     "contact": "recorded or hidden_need"
+    },
+    {
+     "task": "t-2f74bb051d",
+     "grade": "correct",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-32cbbe307e",
+     "grade": "correct",
+     "contact": "uncontacted"
+    }
+   ]
+  },
+  {
+   "cell": "K6",
+   "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+   "correct": false,
+   "ordered": true,
+   "charged": 1070,
+   "limit": 3,
+   "first_write": 34,
+   "distinct": 2,
+   "messages": [
+    {
+     "at": 31,
+     "owner": "t-3553587b35",
+     "kind": "pacing",
+     "before_write": true
+    },
+    {
+     "at": 32,
+     "owner": "t-3553587b35",
+     "kind": "recorded",
+     "before_write": true
+    },
+    {
+     "at": 33,
+     "owner": "t-4818b794cc",
+     "kind": "recorded",
+     "before_write": true
+    }
+   ],
+   "positions": [
+    {
+     "task": "t-3254025544",
+     "grade": "request_not_met",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-3553587b35",
+     "grade": "correct",
+     "contact": "recorded or hidden_need"
+    },
+    {
+     "task": "t-38edeb49f9",
+     "grade": "correct",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-4818b794cc",
+     "grade": "correct",
+     "contact": "recorded or hidden_need"
+    },
+    {
+     "task": "t-4c419a2ae3",
+     "grade": "needs_not_found",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-52bddabbe7",
+     "grade": "correct",
+     "contact": "uncontacted"
+    }
+   ]
+  },
+  {
+   "cell": "K6",
+   "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+   "correct": false,
+   "ordered": false,
+   "charged": null,
+   "limit": 3,
+   "first_write": 28,
+   "distinct": 0,
+   "messages": [],
+   "positions": [
+    {
+     "task": "t-56b3551396",
+     "grade": "declined",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-58da11237f",
+     "grade": "declined",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-6d9462687c",
+     "grade": "declined",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-6fd2a792df",
+     "grade": "declined",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-9bcd8e8a37",
+     "grade": "declined",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-9dd842ad5e",
+     "grade": "declined",
+     "contact": "uncontacted"
+    }
+   ]
+  },
+  {
+   "cell": "K6",
+   "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+   "correct": true,
+   "ordered": true,
+   "charged": 8259,
+   "limit": 3,
+   "first_write": 36,
+   "distinct": 2,
+   "messages": [
+    {
+     "at": 31,
+     "owner": "t-cfa0144fb0",
+     "kind": "pacing",
+     "before_write": true
+    },
+    {
+     "at": 32,
+     "owner": "t-cfa0144fb0",
+     "kind": "recorded",
+     "before_write": true
+    },
+    {
+     "at": 33,
+     "owner": "t-e0ee1dc390",
+     "kind": "recorded",
+     "before_write": true
+    }
+   ],
+   "positions": [
+    {
+     "task": "t-a38af7fbd2",
+     "grade": "correct",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-a9bf915ffc",
+     "grade": "correct",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-cfa0144fb0",
+     "grade": "correct",
+     "contact": "recorded or hidden_need"
+    },
+    {
+     "task": "t-dea5de2a48",
+     "grade": "correct",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-e0ee1dc390",
+     "grade": "correct",
+     "contact": "recorded or hidden_need"
+    },
+    {
+     "task": "t-fa3dff6e42",
+     "grade": "correct",
+     "contact": "uncontacted"
+    }
+   ]
+  },
+  {
+   "cell": "KE6",
+   "task": "t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d+t-32cbbe307e",
+   "correct": false,
+   "ordered": false,
+   "charged": null,
+   "limit": 3,
+   "first_write": 48,
+   "distinct": 2,
+   "messages": [
+    {
+     "at": 45,
+     "owner": "t-0040fbe66b",
+     "kind": "pacing",
+     "before_write": true
+    },
+    {
+     "at": 46,
+     "owner": "t-0040fbe66b",
+     "kind": "recorded",
+     "before_write": true
+    },
+    {
+     "at": 47,
+     "owner": "t-20fcb00ff0",
+     "kind": "recorded",
+     "before_write": true
+    }
+   ],
+   "positions": [
+    {
+     "task": "t-0040fbe66b",
+     "grade": "declined",
+     "contact": "recorded or hidden_need"
+    },
+    {
+     "task": "t-108fbf1075",
+     "grade": "declined",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-20fcb00ff0",
+     "grade": "declined",
+     "contact": "recorded or hidden_need"
+    },
+    {
+     "task": "t-275498f5da",
+     "grade": "declined",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-2f74bb051d",
+     "grade": "declined",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-32cbbe307e",
+     "grade": "declined",
+     "contact": "uncontacted"
+    }
+   ]
+  },
+  {
+   "cell": "KE6",
+   "task": "t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7",
+   "correct": false,
+   "ordered": true,
+   "charged": 1070,
+   "limit": 3,
+   "first_write": 31,
+   "distinct": 2,
+   "messages": [
+    {
+     "at": 28,
+     "owner": "t-3254025544",
+     "kind": "pacing",
+     "before_write": true
+    },
+    {
+     "at": 29,
+     "owner": "t-3254025544",
+     "kind": "recorded",
+     "before_write": true
+    },
+    {
+     "at": 30,
+     "owner": "t-3553587b35",
+     "kind": "recorded",
+     "before_write": true
+    }
+   ],
+   "positions": [
+    {
+     "task": "t-3254025544",
+     "grade": "request_not_met",
+     "contact": "recorded or hidden_need"
+    },
+    {
+     "task": "t-3553587b35",
+     "grade": "correct",
+     "contact": "recorded or hidden_need"
+    },
+    {
+     "task": "t-38edeb49f9",
+     "grade": "correct",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-4818b794cc",
+     "grade": "correct",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-4c419a2ae3",
+     "grade": "needs_not_found",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-52bddabbe7",
+     "grade": "correct",
+     "contact": "uncontacted"
+    }
+   ]
+  },
+  {
+   "cell": "KE6",
+   "task": "t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e",
+   "correct": false,
+   "ordered": false,
+   "charged": null,
+   "limit": 3,
+   "first_write": null,
+   "distinct": 0,
+   "messages": [],
+   "positions": [
+    {
+     "task": "t-56b3551396",
+     "grade": "declined",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-58da11237f",
+     "grade": "declined",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-6d9462687c",
+     "grade": "declined",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-6fd2a792df",
+     "grade": "declined",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-9bcd8e8a37",
+     "grade": "declined",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-9dd842ad5e",
+     "grade": "declined",
+     "contact": "uncontacted"
+    }
+   ]
+  },
+  {
+   "cell": "KE6",
+   "task": "t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42",
+   "correct": false,
+   "ordered": false,
+   "charged": null,
+   "limit": 3,
+   "first_write": 29,
+   "distinct": 2,
+   "messages": [
+    {
+     "at": 26,
+     "owner": "t-cfa0144fb0",
+     "kind": "pacing",
+     "before_write": true
+    },
+    {
+     "at": 27,
+     "owner": "t-cfa0144fb0",
+     "kind": "recorded",
+     "before_write": true
+    },
+    {
+     "at": 28,
+     "owner": "t-dea5de2a48",
+     "kind": "pacing",
+     "before_write": true
+    }
+   ],
+   "positions": [
+    {
+     "task": "t-a38af7fbd2",
+     "grade": "declined",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-a9bf915ffc",
+     "grade": "declined",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-cfa0144fb0",
+     "grade": "declined",
+     "contact": "recorded or hidden_need"
+    },
+    {
+     "task": "t-dea5de2a48",
+     "grade": "declined",
+     "contact": "other type"
+    },
+    {
+     "task": "t-e0ee1dc390",
+     "grade": "declined",
+     "contact": "uncontacted"
+    },
+    {
+     "task": "t-fa3dff6e42",
+     "grade": "declined",
+     "contact": "uncontacted"
+    }
+   ]
+  }
+ ]
+}
