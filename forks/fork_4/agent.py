@@ -1749,6 +1749,22 @@ class Runtime:
         return self.brief.get('budget_scope') == 'each'
 
     @property
+    def active_lines(self):
+        return [i for i in self.cart_ids() if not self.sold_out(i) and i not in self.dropped]
+
+    @property
+    def open_tool(self):
+        return self.roles.get('offer') or self.roles.get('open')
+
+    @property
+    def live_needs(self):
+        return {need for _, need in self.needs_now()}
+
+    @property
+    def item_numbers(self):
+        return list(range(1, len(self.items) + 1))
+
+    @property
     def by_measure(self):
         return self.brief.get('pick') in ('most', 'least')
 
@@ -2670,7 +2686,7 @@ class Request:
         return text
 
     def task_text(self, text):
-        live = {need for _, need in self.needs_now()}
+        live = self.live_needs
         lookups = self.open_refs(live)
         if lookups and self.buys == 0:
             text += '\n[resolve first: open the listing each of these points at, and every listing its page refers to; the last page gives the value] ' + ' | '.join(lookups[:3])
@@ -3404,7 +3420,7 @@ class CatalogOpens:
         self.bare_pages: Counts = {}
 
     def page_tools(self) -> Names:
-        page = self.roles.get('offer') or self.roles.get('open')
+        page = self.open_tool
         return {t for t in (page, self.roles.get('compare')) if t}
 
     def facts_tool(self) -> str | None:
@@ -4211,7 +4227,7 @@ class SearchDepth:
         if self.finished:
             return ''
         low = self.left() <= self.finish_keep() + self.limits.decline_keep
-        numbers = self.unheld_items() or list(range(1, len(self.items) + 1))
+        numbers = self.unheld_items() or self.item_numbers
         state = {number: self.category_read(number) for number in numbers}
         shut = any((closed for _, _, closed in state.values()))
         said = self.read_said(state)
@@ -5667,7 +5683,7 @@ class SearchRank:
         title = self.title_key()
         cap = self.budget if _fits_kind(self.budget, 'number') else None
         parts = []
-        for number in self.unheld_items() or list(range(1, len(self.items) + 1)):
+        for number in self.unheld_items() or self.item_numbers:
             new = self.unopened_claims(number, cap)
             if new:
                 shown = '; '.join((self.priced(i) + self.row_name(i, title) + self.row_mark(i) for i in new[:room]))
@@ -5952,7 +5968,7 @@ class SearchHunt:
             return ''
         tool, base, field = plan
         room = min(self.limits.hunt_steps, self.left() - self.tail() - self.limits.hunt_keep - 2 * len(self.items))
-        numbers = list(range(1, len(self.items) + 1))
+        numbers = self.item_numbers
         if (room < 3 or self.hunts >= self.limits.hunt_rounds + (1 if self.refused_at >= 0 else 0)) and changed:
             room, numbers = (self.change_room(), changed)
             self.trace.append({'kind': 'change_room', 'items': changed, 'room': room, 'left': self.left()})
@@ -6329,7 +6345,7 @@ class SearchHunt:
     def items_to_hunt(self):
         cat_key = self.category_key()
         held = [_aisle(self.rows, i, cat_key) for i in self.cart_ids() if (self.held_units(i) or 0) > 0] if cat_key else []
-        numbers = [n for n, item in enumerate(self.items, 1) if not any((self.owns(item, label) for label in held))] or list(range(1, len(self.items) + 1))
+        numbers = [n for n, item in enumerate(self.items, 1) if not any((self.owns(item, label) for label in held))] or self.item_numbers
         wanted = {number: {w for value, _ in self.value_words(number) for w in _value_tokens(value)} for number in numbers}
         return (cat_key, numbers, wanted)
 
@@ -6619,7 +6635,7 @@ class SearchOpening:
         return ([line], took < budget)
 
     def parts_order(self) -> Ints:
-        numbers = list(range(1, len(self.items) + 1))
+        numbers = self.item_numbers
         mains = {main for _, main in self.bound}
         parts = {part for part, _ in self.bound}
         order = sorted(numbers, key=lambda n: 0 if n in parts and n not in mains else 1)
@@ -7781,7 +7797,7 @@ class Chains:
         return [need for _, need in self.refs if need in live and need not in self.ref_values]
 
     def refuse_trail(self) -> str:
-        live = {need for _, need in self.needs_now()}
+        live = self.live_needs
         if self.refuse_trailed or self.left() < self.limits.trail_room or self.clock() > self.limits.hunt_by or (not self.open_refs(live)):
             return ''
         self.refuse_trailed = True
@@ -7791,7 +7807,7 @@ class Chains:
         return text + 'Search for those values now and buy what fits; end without a purchase only if nothing does.' if text else ''
 
     def early_trail(self) -> str:
-        live = {need for _, need in self.needs_now()}
+        live = self.live_needs
         if self.left() < self.limits.trail_room or self.clock() > self.limits.hunt_by or (not self.open_refs(live)):
             return ''
         kept = (self.trails, self.trail_blocks, self.hold_mark)
@@ -7807,12 +7823,12 @@ class Chains:
         return len(self.unheld_items()) + self.tail() + 3
 
     def chain_room(self) -> int:
-        live = {need for _, need in self.needs_now()}
+        live = self.live_needs
         open_items = set(self.unheld_items()) | {number for number, need in self.refs if need in live and need not in self.ref_values}
         return self.left() - self.finish_steps() - 2 * len(open_items)
 
     def chain_waits(self) -> bool:
-        live = {need for _, need in self.needs_now()}
+        live = self.live_needs
         return not self.cart_ids() and bool(self.open_refs(live))
 
     def chain_mark(self) -> tuple[int, int, int, int]:
@@ -8066,9 +8082,9 @@ class Chains:
 
     @_part
     def trail(self, stop: float | None=None, read_by: float | None=None) -> tuple[str, bool]:
-        live = {need for _, need in self.needs_now()}
+        live = self.live_needs
         pending = self.open_refs(live)
-        tool = self.roles.get('offer') or self.roles.get('open')
+        tool = self.open_tool
         target = self.single_target(tool)
         seen: Texts = []
         lost: Texts = []
@@ -8996,14 +9012,14 @@ class Follow:
         return seen if seen is not None else {}
 
     def page_view(self, ident: str, keep: int | None=None) -> bool:
-        tool = self.roles.get('offer') or self.roles.get('open')
+        tool = self.open_tool
         if not tool or tool in self.views.get(ident, ()) or ident not in self.rows:
             return False
         return self.view_one(tool, ident, self.tail() + 2 if keep is None else keep) is not None
 
     def facts_view(self, ident: str, keep: int) -> bool:
         tool = self.facts_tool()
-        if not tool or tool == (self.roles.get('offer') or self.roles.get('open')) or _fact_block(self.viewed(ident) or {}) or ((tool, ident) in self.factless):
+        if not tool or tool == (self.open_tool) or _fact_block(self.viewed(ident) or {}) or ((tool, ident) in self.factless):
             return False
         seen = self.view_one(tool, ident, keep)
         if isinstance(seen, dict) and self.ident(seen):
@@ -9154,7 +9170,7 @@ class Follow:
         return min(self.follow_room(spent, keep, sweep), self.limits.fix_steps - spent if sweep.lean else self.sweep_caps(sweep)[0] - spent)
 
     def note_unread(self, ids: Texts, name: str) -> Texts:
-        tool = self.roles.get('offer') or self.roles.get('open')
+        tool = self.open_tool
         if not tool or not self.single_target(tool):
             return []
         shown = {tool, self.roles.get('compare') or tool}
@@ -9832,7 +9848,7 @@ class CartGate:
             if any(w not in filler and not w.isdigit() and w.rstrip('s') not in words and w not in words for w in re.findall(r'[\w-]+',obj[1].lower())):
                 return False
         r = reply.lower().strip(' .!').replace('’',"'").replace('—',',')
-        if plain and self.msg_used==self.msg_limit and 1==len(self.items)==len(self.cart_lines)==self.items[0].qty:
+        if plain and self.msg_used==self.msg_limit and len(self.process)==1 and self.process[0].get('messages')==1 and self.process[0].get('reply') is True and re.fullmatch(r"(?:please )?(?:get|obtain|seek|request|require|need|ask (?:me )?for|wait for) (?:(?:my|(?:the )?(?:shopper|customer|buyer)(?:'s)?) )?(?:explicit )?(?:order |purchase )?(?:approval|permission|consent)(?: (?:before (?:you )?|to |for (?:the )?)(?:ordering|plac(?:e|ing) (?:the |my |an )?order|checkout|buying|paying|purchasing|buy|order|pay|purchase))?[.!]?",self.process[0]['step'],re.I) and 1==len(self.items)==len(self.cart_lines)==self.items[0].qty:
             i,n=next(iter(self.cart_lines.items()))
             amt=r'(\d{1,9}(?:\.\d{1,2})?) ([a-z]{3})'
             item=self.items[0]
@@ -10863,7 +10879,7 @@ class CartFit:
         return [n for n, item in enumerate(self.items, 1) if any((self.owns(item, label) for label in labels)) and (not any((self.owns(item, label) for label in held)))]
 
     def unheld_items(self) -> Ints:
-        return self.missing_items() if self.cart_ids() else list(range(1, len(self.items) + 1))
+        return self.missing_items() if self.cart_ids() else self.item_numbers
 
     def names_item(self, number: int, label: str) -> bool:
         item = self.items[number - 1]
@@ -11188,7 +11204,7 @@ class CartCheck:
             said = self.links_said(faults, unread, untested)
             if said:
                 lines.append(f'part-series links ({pairs}): ' + said)
-        live = {need for _, need in self.needs_now()}
+        live = self.live_needs
         unread = self.open_refs(live)
         if unread:
             lines.append('values still being read from the listings these requirements point at: ' + ' | '.join(unread[:4]))
@@ -11203,7 +11219,7 @@ class CartCheck:
         return said
 
     def offer_tool(self) -> str | None:
-        return self.roles.get('offer') or self.roles.get('open')
+        return self.open_tool
 
     @_part
     def read_cart_facts(self) -> None:
@@ -11435,7 +11451,7 @@ class CartFill:
             self.cart_said = _dump(reply.get('observation'))
             if self.finished:
                 break
-        lines = [i for i in self.cart_ids() if not self.sold_out(i) and i not in self.dropped]
+        lines = self.active_lines
         if len(lines) >= len(self.built):
             self.built = lines
         self.trace.append({'kind': 'early_line', 'lines': picks, 'left': left, 'calls': done})
@@ -11701,7 +11717,7 @@ class Ending:
         if len(self.items) < 2 or not cat_key or (not self.unheld_items()):
             return []
         scope = self.items_off_cart(cat_key)
-        unread = self.open_refs({need for _, need in self.needs_now()})
+        unread = self.open_refs(self.live_needs)
         if len(scope) == len(self.items) or any((n in scope and need in unread for n, need in self.refs)):
             return []
         return scope
@@ -11816,7 +11832,7 @@ class Ending:
                 number = None
             if number is None and len(self.items) == 1:
                 number = 1
-            numbers = [number] if number is not None else list(range(1, len(self.items) + 1))
+            numbers = [number] if number is not None else self.item_numbers
             found = self.aside_hits(numbers, said, number, bad)
             if not found:
                 bad.update(numbers)
@@ -14656,7 +14672,7 @@ class HrUpgrade:
                 if not ok or ident in self.cart_lines:
                     self.trace.append({'kind': 'hr_swap_refused', 'out': ident, 'in': other, 'stage': 'remove'})
                     return -1
-        lines = [i for i in self.cart_ids() if not self.sold_out(i) and i not in self.dropped]
+        lines = self.active_lines
         if len(lines) >= len(self.built):
             self.built = lines
         return took
@@ -14810,7 +14826,7 @@ class HvRepick:
                 self.trace.append({'kind': 'hv_repick_refused', 'swaps': swaps})
                 return ('\n[Aura] After the note, Aura tried to swap ' + ', '.join(f'{a} for the cheaper {b}' for a, b in swaps.items())
                         + ' and the store refused a step of it.\nCart now: ' + self.cart_text())
-        built = [i for i in self.cart_ids() if not self.sold_out(i) and i not in self.dropped]
+        built = self.active_lines
         if len(built) >= len(self.built):
             self.built = built
         self.trace.append({'kind': 'hv_repick', 'swaps': swaps, 'left': self.left()})
@@ -15158,7 +15174,7 @@ class HrNotice:
         self.note_sold = False
         self.hr_sold_swap_at = self.step
         self.trace.append({'kind': 'hr_sold_swap', 'out': gone, 'in': pick, 'left': self.left()})
-        built = [i for i in self.cart_ids() if not self.sold_out(i) and i not in self.dropped]
+        built = self.active_lines
         if len(built) >= len(self.built):
             self.built = built
         done = (f'\n[Aura] {gone} sold out at the checkout with few steps left, so Aura already put {pick} in its place (the cheapest opened '
@@ -15673,7 +15689,7 @@ class HrEndgame:
                         + ', '.join(t['line'] for t in refused) + ' and the store refused it. Cart now: ' + self.cart_text()
                         + '. Fill the missing items if you can, then check out.')
             return ''
-        lines = [i for i in self.cart_ids() if not self.sold_out(i) and i not in self.dropped]
+        lines = self.active_lines
         if len(lines) >= len(self.built):
             self.built = lines
         self.trace.append({'kind': 'hr_complete', 'added': added, 'all': filled, 'left': self.left()})
@@ -16357,7 +16373,7 @@ class HrCore:
         self.rank_unfit()
         self.hunt_fits()
         if (again or not self.fit_hunted) and not self.leads:
-            self.unread_pages(self.unheld_items() or list(range(1, len(self.items) + 1)), self.read_room(), False)
+            self.unread_pages(self.unheld_items() or self.item_numbers, self.read_room(), False)
         review = self.audit()
         return 'Not run yet (no step used). ' + review if review else None
 
@@ -16378,7 +16394,7 @@ class HrCore:
         more = self.claim_note()
         if more:
             return 'Not run yet. ' + more
-        shown = self.open_hits(self.unheld_items() or list(range(1, len(self.items) + 1)))
+        shown = self.open_hits(self.unheld_items() or self.item_numbers)
         if shown:
             return 'Not run yet. ' + shown
         held = self.decline_hold()
@@ -16477,7 +16493,7 @@ class HrCore:
                     self.dropped.add(value)
                 elif counts[0] > 0:
                     self.dropped.discard(value)
-        lines = [i for i in self.cart_ids() if not self.sold_out(i) and i not in self.dropped]
+        lines = self.active_lines
         if len(lines) >= len(self.built):
             self.built = lines
 
