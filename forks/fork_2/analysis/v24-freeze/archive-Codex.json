@@ -1,0 +1,102 @@
+{
+  "source": "21f30e2bfe00ee56b644112d3dd88d03ec3267c2adc7ec1bf97122f6436fcd51",
+  "replay": {
+    "equal_to_development": true,
+    "episodes": 176,
+    "rows_sha256": "a721597d3ce885df15c87bf79d1ce4d078dc36cf250b5dcc42929986a53ea89f",
+    "totals": [
+      {
+        "cohort": "immediate",
+        "clock": "scaled",
+        "totals": {
+          "equal": 18,
+          "stopped_on_model_request": 20,
+          "native_mismatch": 8
+        },
+        "prior_complete": {
+          "stopped_on_model_request": 5,
+          "equal": 12,
+          "native_mismatch": 1
+        },
+        "prior_declines": {
+          "equal": 1,
+          "stopped_on_model_request": 1
+        }
+      },
+      {
+        "cohort": "immediate",
+        "clock": "ticket",
+        "totals": {
+          "equal": 22,
+          "stopped_on_model_request": 24
+        },
+        "prior_complete": {
+          "stopped_on_model_request": 5,
+          "equal": 13
+        },
+        "prior_declines": {
+          "equal": 1,
+          "stopped_on_model_request": 1
+        }
+      },
+      {
+        "cohort": "failed_v22",
+        "clock": "scaled",
+        "totals": {
+          "stopped_on_model_request": 109,
+          "equal": 9,
+          "native_mismatch": 10,
+          "different_ending": 2
+        },
+        "prior_complete": {
+          "stopped_on_model_request": 38,
+          "native_mismatch": 1
+        },
+        "prior_declines": {
+          "equal": 2,
+          "stopped_on_model_request": 2
+        }
+      },
+      {
+        "cohort": "failed_v22",
+        "clock": "ticket",
+        "totals": {
+          "stopped_on_model_request": 116,
+          "equal": 11,
+          "different_ending": 3
+        },
+        "prior_complete": {
+          "stopped_on_model_request": 38,
+          "equal": 1
+        },
+        "prior_declines": {
+          "equal": 2,
+          "stopped_on_model_request": 2
+        }
+      }
+    ]
+  },
+  "archive_checks": {
+    "choice": "28 choice checks passed",
+    "review": "80/80 passed",
+    "spending": "passed 24 of 24",
+    "correction": "37/37 controls passed"
+  },
+  "lead": {
+    "group": "summary",
+    "cases": 13,
+    "passed": 13,
+    "reveals": 160,
+    "contacts": 480,
+    "captured": 160
+  },
+  "prices": {
+    "passed": {
+      "exact": 4,
+      "missing": 4,
+      "higher": 4,
+      "refused": 4
+    },
+    "tests": 16
+  }
+}
