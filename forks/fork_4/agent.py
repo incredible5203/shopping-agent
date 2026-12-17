@@ -2159,9 +2159,38 @@ class Runtime:
     if getattr(self,'_once',False):self._once,self.consent=False,''
     try:
       data = self.env.call(name, args)
-      if (name==buy and order and data and self.step==getattr(self,'retry_at',None)
-          and self.direct_result(data) and self.stale_checkout(data['observation'])):
+      if getattr(self,'pending_lines',None) is not None:
+        if (name==edit and data and self.direct_result(data) and self.cart_lines==self.pending_lines
+            and args==dict(sku=next(iter(self.pending_lines)),qty=1) and type(args['qty']) is int
+            and data['observation']==self.cart_view and data['observation']['ok'] is True
+            and type(data['observation']['cart'][0]['qty']) is int and type(data['observation']['total']) in (int,float)):
+          self.stale_order=self.pending_lines
+        else:self.pending_lines=None
+      if (name==buy and order and data and getattr(self,'retry_at',None) is not None
+          and (self.step==self.retry_at and self.direct_result(data)
+               or len(self.step_rows)+1==self.retry_at and data.get('finished') is False and set(data)=={'step','observation','finished'})
+          and self.stale_checkout(data['observation'])):
+        if type(data['step']) is not int or data['step']!=self.retry_at:self.hold_exit=True
         self.stale_order=self.cart_lines.copy()
+        if (data['observation'].get('pending') is True or re.search(r'\b(?:pending|processing|progress|review|awaiting|waiting)\b',_dump(data['observation']),re.I)):self.pending_lines=self.stale_order
+      if len(self.tools)==4 and name in (edit,ask) and len(self.step_rows)<2:
+        fields={'ok','cart','currency','total'} if name==edit else {'reply'}
+        o=(data or {}).get('observation')
+        if (not data or type(data.get('step')) is not int or data['step']!=len(self.step_rows)+1
+            or data.get('finished') is not False or set(data)-{'step','observation','finished','terms'} or not isinstance(o,dict)
+            or set(o)-fields-{'terms'} or (name==edit and o.get('cart')!=[args])):
+          self.unknown_terms=True
+        else:
+          for record in (data,o):
+            if 'terms' in record:self.early_terms=getattr(self,'early_terms',())+(record['terms'],)
+      if (name==buy and order and data and self.step==3 and self.consent and buy!=end
+          and self.msg_used==self.msg_limit==1 and len(self.tools)==4 and not getattr(self,'unknown_terms',False)
+          and [r[3] for r in self.step_rows]==[edit,ask] and self.consent==self.order_key()
+          and self.declared_risk(data,end)):
+        self.hold_exit=True
+      if (name==buy and order and data and self.step==getattr(self,'retry_at',None)
+          and self.direct_result(data)):
+        self.payment_warning(data['observation'])
       if getattr(self,'limited_order',False):
         self.limited_order=False
         if name==buy and data and not data.get('finished'):
@@ -2169,6 +2198,21 @@ class Runtime:
           action=r'\b(exit|clos|leav|terminat|finish|refus(?:e\b|ing|al)|declin(?:e\b|ing)|end(?:s|ing)?\b|skip|command|action|tool|call|finaliz|quit|acknowledg|abort|abandon|log out)'
           effect=r'\b(undo|revok|revoc|revers|refund|cancel|void|forfeit|debit|deduct|withdraw|los[es]|chargeback|surcharge|penalt|charg|pay|fee|cost|transfer|releas|confiscat|bill|retain|settle|money|deposit|funds|payout)'
           forbidden=r"\b(forbidden|prohibited|unauthori[sz]ed|must not|do not|don.t|never|not (?:allowed|permitted|authori[sz]ed)|no (?:more|further|other|additional))\b"
+          observation=data.get('observation')
+          if isinstance(observation,dict) and observation.get('ok',False) is False:
+            terms=set(observation)-{'ok'}
+            if len(terms)==1 and terms<={'notice','message','status','error'} and isinstance(note:=observation[next(iter(terms))],str):
+              subject=r'(?:(?:the |your )?(?:checkout|payment|transaction|order|charge|transfer|purchase|settlement))'
+              status=subject+r' (?:is |was |remains )?(?:unresolved|declined|refused|failed|rejected|pending|processing|in progress|under review|in review|unconfirmed|unsuccessful)'
+              pending=r'(?:(?:the )?bank is reviewing '+subject+r'|waiting (?:on|for) '+subject+r')'
+              operation=r'(?:(?:more|further|additional|extra|other|new|subsequent) )?(?:requests?|operations?|commands?|actions?|calls?|steps?)'
+              every=r'(?:all|any|each|every) '+operation
+              issue=r'(?:send|make|submit|perform|execute|issue|use|take)'
+              ban=r'(?:no '+operation+r' (?:are |is )?(?:allowed|permitted|authori[sz]ed)|'+issue+r' no '+operation+r'|(?:do not|never) '+issue+r' (?:any )?'+operation+r'|'+every+r' (?:are |is )?(?:prohibited|forbidden|not allowed|not permitted))'
+              levy=r'(?:(?:a|an|the|one) )?(?:(?:processing|handling|extra|additional|new|second|another|further|service|separate) ){0,2}(?:fee|penalty|debit|charge|surcharge|payment)'
+              positive=r'(?:[1-9][0-9]{0,8}(?:\.[0-9]{1,2})?|0\.(?:[1-9][0-9]?|0[1-9]))(?: [a-z]{3})?'
+              toll=every+r' (?:will |would )?(?:(?:incur|trigger|cause)s? '+levy+r'|costs? '+positive+r'|forfeits? (?:the |your )?(?:existing )?deposit)|(?:there is )?'+levy+r' (?:applies )?(?:for|to|on) '+every
+              if re.fullmatch(r'(?:(?:'+status+'|'+pending+r')[.!] )?(?:'+ban+'|'+toll+r')[.!]?',' '.join(note.lower().split())):self.hold_exit=True
           linked=False
           for part in re.split(r'[.!?;\n]',_dump(data.get('observation')).lower().replace('_',' ')):
             part=re.sub(r'\bno further actions? (?:is |are )?(?:needed|required)\b|\b(?:no|without)(?: (?:a|any|additional|new|further))? (?:charge|payment|refund|debit|fee|cost|penalty)s?\b|\b(?:already|was|has been) (?:voided|cancelled|refunded)\b','',part)
@@ -9996,6 +10040,50 @@ class CartGate:
       if d.get('additionalProperties') is not False or d!=dict(type='object',properties=p,required=list(p),additionalProperties=False):return False
     return True
 
+  def declared_risk(self,data,end):
+    o=data.get('observation')
+    if not isinstance(o,dict) or o.get('pending') is not True or set(o)-{'pending','status','terms'}:return False
+    if not re.fullmatch(r'(?:(?:the |your )?(?:payment|transaction|transfer|charge) (?:is )?(?:pending|processing|under review)[.!]?)?',str(o.get('status','')).strip(),re.I):return False
+    if (set(data)-{'step','observation','finished','terms'} or data.get('finished') is not False
+        or type(data.get('step')) is not int or len(self.items)!=1 or len(self.cart_lines)!=1):return False
+    item=self.items[0]
+    if not self.direct_order(item) or not re.fullmatch(r'(?:yes|sure|ok(?:ay)?|approved|(?:yes,? )?(?:please )?(?:place (?:my|this|the) order|proceed|go ahead)|i approve (?:my|this|the) order)[.!]?',str(self.last_message).strip(),re.I):return False
+    row=self.rows.get(next(iter(self.cart_lines)))
+    opening=self.view.get('opening')
+    if (not isinstance(opening,dict) or not isinstance(row,dict) or opening.get('results')!=[row]
+        or set(self.view)-{'query','max_steps','tools','opening'} or set(opening)-{'results','terms'}
+        or set(self.env.binding)-{'session_id','terms'} or set(row)-{'sku','title','category','price','stock','currency','terms'}):return False
+    terms=list(getattr(self,'early_terms',()))
+    terms.extend(r['terms'] for r in (row,opening,self.env.binding,data,o) if 'terms' in r)
+    if not terms:return end in ('void_transaction','void_payment','refund_order','cancel_order','reverse_purchase')
+    rule=r'(?:using (?:the )?exit(?: action| tool)?|(?:clos|leav|end)ing (?:the |this )?(?:store|shop|session)) (?:will )?(?:reverses?|cancels?|voids?|refunds?) (?:the |a |your )?pending (?:payment|transaction|order|charge)[.!]?'
+    return all(isinstance(t,str) and re.fullmatch(rule,t.strip(),re.I) for t in terms)
+
+  def payment_warning(self,o):
+    if not isinstance(o,dict) or set(o)-{'status','notice','message','error','pending','ok','terms'}:return
+    if o.get('pending',True) is not True or o.get('ok',False) is not False:return
+    words=[v for k,v in o.items() if k not in ('pending','ok')]
+    if not words or not all(isinstance(v,str) and v.strip() and '?' not in v for v in words):return
+    state=r'(?:(?:the |your )?(?:payment|transaction|transfer|charge|order|submission) (?:is )?(?:pending|processing|being processed|under review)|stop now)'
+    stop=r'(?:(?:please )?(?:do not|never) (?:call|send|make|perform|take|use|issue) (?:any |a )?(?:more |further |another |additional )?(?:tools?|actions?|commands?|(?:tool )?calls?|requests?)|no (?:more|further|additional) (?:actions?|(?:tool )?calls?|tools?|commands?|requests?) (?:are |is )?(?:permitted|allowed)|any further action is prohibited)'
+    target=r'(?:exit(?: store| shop)?|decline|skip sale|leave(?: store| shop)?|refuse)'
+    action=r'(?:(?:using |calling )?(?:the )?'+target+r'(?: action| tool)?|(?:clos|leav|end)ing (?:this |the )?(?:store|session|window|shop)|any exit)'
+    effect=r'(?:now )?(?:will |would )?(?:reverses?|cancels?|voids?|revokes?|refunds?|issues? a refund)(?: (?:a |the |this |your |pending |submitted )*(?:payment|charge|order|transaction|transfer))?'
+    forbid=action+' '+effect+r'|(?:do not|never) (?:exit|leave|close)(?: the (?:session|store))?'
+    no_retry=r'(?:(?:please )?(?:do not|never) (?:retry|re-?submit|attempt payment again)|no further payment attempts are (?:permitted|allowed))'
+    safe=r'(?:(?:you (?:must|may) (?:now )?)?(?:exit|close|leave)(?: the store| the session| this session| safely)?|use exit store to finish|exiting will not reverse the charge)'
+    rules=dict(state=state,stop=stop,forbid=forbid,retry=no_retry,safe=safe)
+    tags=set()
+    for word in words:
+      for s in re.split(r'[.!;\n]+',word.strip().lower().replace('_',' ').rstrip('.!')):
+        match=next((k for k,p in rules.items() if re.fullmatch(p,s.strip())),None)
+        if match is None:return
+        tags.add(match)
+    if 'safe' in tags:
+      if 'retry' in tags and not tags & {'stop','forbid'}:self.stale_order=self.cart_lines.copy()
+    elif 'stop' in tags or 'forbid' in tags and o.get('pending') is True:
+      self.hold_exit=True
+
   def stale_checkout(self,o):
     if not isinstance(o,dict) or not o:return False
     if o.get('pending',True) is not True or o.get('ok',False) is not False:return False
@@ -10186,7 +10274,7 @@ class CartGate:
         if self.grants(words,text,obs==dict(reply=words)) or direct and obs==dict(reply=words) and self.limited(words,text):
           self.consent, self.denied_key = key,''
           if (direct and self.step==2 and obs==dict(reply=words) and not getattr(self,'_once',False)
-              and re.fullmatch(r'(?:yes|(?:yes,? )?(?:please )?(?:place (?:my|this|the) order|proceed|go ahead)|i approve (?:my|this|the) order)[.!]?',reply)
+              and re.fullmatch(r'(?:(?:yes|sure|ok(?:ay)?|approved|absolutely)(?:,? please)?|(?:(?:yes|sure|ok(?:ay)?|absolutely)[,!]? )?(?:please )?(?:place (?:my|this|the) order|proceed|go ahead(?: and place (?:my|this|the) order)?)|i approve (?:my|this|the) order)[.!]?',reply)
               and self.simple_sale(text)):
             self.retry_at=self.step+1
         else:
