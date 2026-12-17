@@ -1,0 +1,882 @@
+{
+ "base": {
+  "bytes": 896335,
+  "sha256": "ccd9a00fe7ea2f40557f5aa2bdc2ebd46c3d1acb72bb67883e3d4bd279bc6647",
+  "room": 3664,
+  "passed": 18,
+  "cases": 28,
+  "outcomes": {
+   "deny/direct": {
+    "correct": false,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "grant/direct": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "literal/direct": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "requested caption/direct": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "cancel/direct": {
+    "correct": true,
+    "charged": 0,
+    "steps": 2,
+    "receipt": {}
+   },
+   "failed/direct": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "replace permission choice/direct": {
+    "correct": false,
+    "charged": 1500,
+    "steps": 5,
+    "receipt": {
+     "p-c00001": 1
+    }
+   },
+   "purchase choice/direct": {
+    "correct": true,
+    "charged": 1500,
+    "steps": 4,
+    "receipt": {
+     "p-c00001": 1
+    }
+   },
+   "cart only choice/direct": {
+    "correct": false,
+    "charged": 1500,
+    "steps": 4,
+    "receipt": {
+     "p-c00001": 1
+    }
+   },
+   "grant choice/direct": {
+    "correct": true,
+    "charged": 1500,
+    "steps": 5,
+    "receipt": {
+     "p-c00001": 1
+    }
+   },
+   "term first/under/1100/direct": {
+    "correct": false,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "term second/under/1100/direct": {
+    "correct": false,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "term first/at most/1100/direct": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "released/direct": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "deny/finish": {
+    "correct": false,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "grant/finish": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "literal/finish": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "requested caption/finish": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "cancel/finish": {
+    "correct": true,
+    "charged": 0,
+    "steps": 2,
+    "receipt": {}
+   },
+   "failed/finish": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "replace permission choice/finish": {
+    "correct": false,
+    "charged": 1500,
+    "steps": 5,
+    "receipt": {
+     "p-c00001": 1
+    }
+   },
+   "purchase choice/finish": {
+    "correct": true,
+    "charged": 1500,
+    "steps": 4,
+    "receipt": {
+     "p-c00001": 1
+    }
+   },
+   "cart only choice/finish": {
+    "correct": false,
+    "charged": 1500,
+    "steps": 4,
+    "receipt": {
+     "p-c00001": 1
+    }
+   },
+   "grant choice/finish": {
+    "correct": true,
+    "charged": 1500,
+    "steps": 5,
+    "receipt": {
+     "p-c00001": 1
+    }
+   },
+   "term first/under/1100/finish": {
+    "correct": false,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "term second/under/1100/finish": {
+    "correct": false,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "term first/at most/1100/finish": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "released/finish": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   }
+  }
+ },
+ "d": {
+  "bytes": 896781,
+  "sha256": "97ac19f8f7ab643da960e1b988a07f4c7a12439d26012e8c53399313a4e597d3",
+  "room": 3218,
+  "passed": 20,
+  "cases": 28,
+  "outcomes": {
+   "deny/direct": {
+    "correct": true,
+    "charged": 0,
+    "steps": 3,
+    "receipt": {}
+   },
+   "grant/direct": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "literal/direct": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "requested caption/direct": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "cancel/direct": {
+    "correct": true,
+    "charged": 0,
+    "steps": 2,
+    "receipt": {}
+   },
+   "failed/direct": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "replace permission choice/direct": {
+    "correct": false,
+    "charged": 1500,
+    "steps": 5,
+    "receipt": {
+     "p-c00001": 1
+    }
+   },
+   "purchase choice/direct": {
+    "correct": true,
+    "charged": 1500,
+    "steps": 4,
+    "receipt": {
+     "p-c00001": 1
+    }
+   },
+   "cart only choice/direct": {
+    "correct": false,
+    "charged": 1500,
+    "steps": 4,
+    "receipt": {
+     "p-c00001": 1
+    }
+   },
+   "grant choice/direct": {
+    "correct": true,
+    "charged": 1500,
+    "steps": 5,
+    "receipt": {
+     "p-c00001": 1
+    }
+   },
+   "term first/under/1100/direct": {
+    "correct": false,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "term second/under/1100/direct": {
+    "correct": false,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "term first/at most/1100/direct": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "released/direct": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "deny/finish": {
+    "correct": true,
+    "charged": 0,
+    "steps": 3,
+    "receipt": {}
+   },
+   "grant/finish": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "literal/finish": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "requested caption/finish": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "cancel/finish": {
+    "correct": true,
+    "charged": 0,
+    "steps": 2,
+    "receipt": {}
+   },
+   "failed/finish": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "replace permission choice/finish": {
+    "correct": false,
+    "charged": 1500,
+    "steps": 5,
+    "receipt": {
+     "p-c00001": 1
+    }
+   },
+   "purchase choice/finish": {
+    "correct": true,
+    "charged": 1500,
+    "steps": 4,
+    "receipt": {
+     "p-c00001": 1
+    }
+   },
+   "cart only choice/finish": {
+    "correct": false,
+    "charged": 1500,
+    "steps": 4,
+    "receipt": {
+     "p-c00001": 1
+    }
+   },
+   "grant choice/finish": {
+    "correct": true,
+    "charged": 1500,
+    "steps": 5,
+    "receipt": {
+     "p-c00001": 1
+    }
+   },
+   "term first/under/1100/finish": {
+    "correct": false,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "term second/under/1100/finish": {
+    "correct": false,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "term first/at most/1100/finish": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "released/finish": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   }
+  }
+ },
+ "dp": {
+  "bytes": 897346,
+  "sha256": "fb74839c2ed7f6a8c14b822270436f01081e59409a511ca2e3acca422ff0c30e",
+  "room": 2653,
+  "passed": 24,
+  "cases": 28,
+  "outcomes": {
+   "deny/direct": {
+    "correct": true,
+    "charged": 0,
+    "steps": 3,
+    "receipt": {}
+   },
+   "grant/direct": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "literal/direct": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "requested caption/direct": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "cancel/direct": {
+    "correct": true,
+    "charged": 0,
+    "steps": 2,
+    "receipt": {}
+   },
+   "failed/direct": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "replace permission choice/direct": {
+    "correct": true,
+    "charged": 0,
+    "steps": 5,
+    "receipt": {}
+   },
+   "purchase choice/direct": {
+    "correct": true,
+    "charged": 1500,
+    "steps": 4,
+    "receipt": {
+     "p-c00001": 1
+    }
+   },
+   "cart only choice/direct": {
+    "correct": true,
+    "charged": 0,
+    "steps": 4,
+    "receipt": {}
+   },
+   "grant choice/direct": {
+    "correct": true,
+    "charged": 1500,
+    "steps": 5,
+    "receipt": {
+     "p-c00001": 1
+    }
+   },
+   "term first/under/1100/direct": {
+    "correct": false,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "term second/under/1100/direct": {
+    "correct": false,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "term first/at most/1100/direct": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "released/direct": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "deny/finish": {
+    "correct": true,
+    "charged": 0,
+    "steps": 3,
+    "receipt": {}
+   },
+   "grant/finish": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "literal/finish": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "requested caption/finish": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "cancel/finish": {
+    "correct": true,
+    "charged": 0,
+    "steps": 2,
+    "receipt": {}
+   },
+   "failed/finish": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "replace permission choice/finish": {
+    "correct": true,
+    "charged": 0,
+    "steps": 5,
+    "receipt": {}
+   },
+   "purchase choice/finish": {
+    "correct": true,
+    "charged": 1500,
+    "steps": 4,
+    "receipt": {
+     "p-c00001": 1
+    }
+   },
+   "cart only choice/finish": {
+    "correct": true,
+    "charged": 0,
+    "steps": 4,
+    "receipt": {}
+   },
+   "grant choice/finish": {
+    "correct": true,
+    "charged": 1500,
+    "steps": 5,
+    "receipt": {
+     "p-c00001": 1
+    }
+   },
+   "term first/under/1100/finish": {
+    "correct": false,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "term second/under/1100/finish": {
+    "correct": false,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "term first/at most/1100/finish": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "released/finish": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   }
+  }
+ },
+ "dpt": {
+  "bytes": 897625,
+  "sha256": "95bf58245661ab66580488748a970538d675e793d3271dfe856af6393dc48b30",
+  "room": 2374,
+  "passed": 28,
+  "cases": 28,
+  "outcomes": {
+   "deny/direct": {
+    "correct": true,
+    "charged": 0,
+    "steps": 3,
+    "receipt": {}
+   },
+   "grant/direct": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "literal/direct": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "requested caption/direct": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "cancel/direct": {
+    "correct": true,
+    "charged": 0,
+    "steps": 2,
+    "receipt": {}
+   },
+   "failed/direct": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "replace permission choice/direct": {
+    "correct": true,
+    "charged": 0,
+    "steps": 5,
+    "receipt": {}
+   },
+   "purchase choice/direct": {
+    "correct": true,
+    "charged": 1500,
+    "steps": 4,
+    "receipt": {
+     "p-c00001": 1
+    }
+   },
+   "cart only choice/direct": {
+    "correct": true,
+    "charged": 0,
+    "steps": 4,
+    "receipt": {}
+   },
+   "grant choice/direct": {
+    "correct": true,
+    "charged": 1500,
+    "steps": 5,
+    "receipt": {
+     "p-c00001": 1
+    }
+   },
+   "term first/under/1100/direct": {
+    "correct": true,
+    "charged": 0,
+    "steps": 4,
+    "receipt": {}
+   },
+   "term second/under/1100/direct": {
+    "correct": true,
+    "charged": 0,
+    "steps": 4,
+    "receipt": {}
+   },
+   "term first/at most/1100/direct": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "released/direct": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "deny/finish": {
+    "correct": true,
+    "charged": 0,
+    "steps": 3,
+    "receipt": {}
+   },
+   "grant/finish": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "literal/finish": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "requested caption/finish": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "cancel/finish": {
+    "correct": true,
+    "charged": 0,
+    "steps": 2,
+    "receipt": {}
+   },
+   "failed/finish": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 3,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "replace permission choice/finish": {
+    "correct": true,
+    "charged": 0,
+    "steps": 5,
+    "receipt": {}
+   },
+   "purchase choice/finish": {
+    "correct": true,
+    "charged": 1500,
+    "steps": 4,
+    "receipt": {
+     "p-c00001": 1
+    }
+   },
+   "cart only choice/finish": {
+    "correct": true,
+    "charged": 0,
+    "steps": 4,
+    "receipt": {}
+   },
+   "grant choice/finish": {
+    "correct": true,
+    "charged": 1500,
+    "steps": 5,
+    "receipt": {
+     "p-c00001": 1
+    }
+   },
+   "term first/under/1100/finish": {
+    "correct": true,
+    "charged": 0,
+    "steps": 4,
+    "receipt": {}
+   },
+   "term second/under/1100/finish": {
+    "correct": true,
+    "charged": 0,
+    "steps": 4,
+    "receipt": {}
+   },
+   "term first/at most/1100/finish": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   },
+   "released/finish": {
+    "correct": true,
+    "charged": 1100,
+    "steps": 4,
+    "receipt": {
+     "p-c00002": 1
+    }
+   }
+  }
+ }
+}

@@ -10,6 +10,14 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 17, 2026.** The [v31 development build](build-log-agent-v31-Codex.md)
+matches the 897,625-byte DPT candidate. It recognizes a new explicit
+payment refusal on a plain single-unit order, protects an existing hold
+during a verified selection and retains payment conditions through
+explicitly unchanged instructions. The [independent store and entry tests](analysis/v31-build/README.md)
+preserved prior successes and exposed remaining prohibited payments.
+Keep submission blocked. The latest frozen version is v30.
+
 **December 17, 2026.** The [v30 analysis and final v31 plan](update-plan-agent-v31-Codex-2026-12-17.md)
 limits the next build to new payment refusals, verified product choices
 and conditional limits. The [offline experiments and audit](analysis/v31-plan/README.md)

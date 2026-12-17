@@ -2581,10 +2581,13 @@ class Request:
                 return ('item each ' if each else 'item ') + str(matching[0])
         return scope
 
+    def same_instruction(self,w):
+        return re.fullmatch(r'(?:no (?:further )?changes(?:,? please)?|(?:my |the )?instructions (?:are |remain )?unchanged|(?:please )?keep (?:my |the )?instructions (?:unchanged|as they are)|nothing has changed)',w)
+
     def record_spending(self, text, channel):
         if getattr(self,'pay_term',None) and channel!='brief':
             message = ' '.join(text.lower().split()).rstrip('.!')
-            if not re.fullmatch(r'(?:my (?:new )?total budget is [0-9]{1,9} us cents(?:\. keep my checkout condition)?|keep my checkout condition|i prefer [a-z]+|(?:the )?(?:colou?r|size|material) is fine|the price (?:changed|rose|fell))',message):
+            if not (channel=='shopper reply' and self.same_instruction(text.strip().lower().rstrip('.!'))) and not re.fullmatch(r'(?:my (?:new )?total budget is [0-9]{1,9} us cents(?:\. keep my checkout condition)?|keep my checkout condition|i prefer [a-z]+|(?:the )?(?:colou?r|size|material) is fine|the price (?:changed|rose|fell))',message):
                 self.pay_term = None
         amount = r'(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+|zero)\b'
         unit = QUOTED_UNIT
@@ -7970,6 +7973,7 @@ class Interview:
                 extra = ' Others do not specify it.' if len(fields[key])<len(ids) else ''
                 text = (f'I see {key} listed as {shown}.{extra} ' if values else '') + self.question(n,key)
                 self.choice_sent.add(step)
+                prior_scope = self.mandate
                 batch = self.send([(n,key,text)],self.tail()-1)
                 if not batch or self.reply_failed: return False
                 answer = batch[0][2]
@@ -8003,6 +8007,11 @@ class Interview:
             elif len(hits)==1 and not re.search(r'\bno\b',answer,re.I) and (
                     ordinal or _words(answer).strip(',! ') == _words(hits[0]) or _spelled(key)<=_spelled(answer)
                     or re.search(r'\b(?:want|prefer|choose|pick|like|need|stick to|go with|for me|please)\b',answer,re.I)):
+                if not earlier and prior_scope in ('hold','stop') and self.mandate=='' and hits[0] in values[:4] and (
+                        ordinal or re.fullmatch(r'[\w-]+',hits[0]) and not re.fullmatch(
+                            r'yes|ok(?:ay)?|pay|buy|order|checkout|proceed|approved?|confirm|submit|go|authorize',hits[0],re.I)
+                        and re.fullmatch(r'(?:i (?:prefer|like|want) )?'+re.escape(hits[0])+r'(?:,? please)?[.! ]*',answer.strip(),re.I)):
+                    self.mandate = prior_scope
                 need = key + ': ' + hits[0]
                 self.take_heard({'needs':[{'item':n,'need':need}]},[])
                 self.version += 1
@@ -8624,7 +8633,7 @@ class Interview:
             self.record_spending(words, 'shopper reply')
             if (limit:=self.mandate)!='' and (w:=words.strip().lower().rstrip('.!')):
                 q=answer in (words,{'reply':words},{'value':words}) and re.fullmatch(r'(?:(?:may|can|shall|should) i (?:check out|place (?:the|your) order)|any (?:final |further )?instructions)\?',text.strip(),re.I)
-                if q and (not self.shopper_words or limit is None):
+                if q and (not self.shopper_words or limit is None or limit=='hold' and all(self.same_instruction(s.strip().lower().rstrip('.!')) for s in self.shopper_words)):
                     t = re.fullmatch(r'(?:yes,? if the total is|(?:please|you may) pay if it (?:is|costs)) (under|less than|at most|up to) ([0-9]{1,9}) (us )?cents',w)
                     if t and (t[3] or self.spending_unit()=='US CENTS'):
                         self.pay_term = int(t[2]),t[1] in ('under','less than')
@@ -8632,7 +8641,7 @@ class Interview:
                     self.mandate=limit if limit=='stop' else 'hold'
                 elif q and limit in ('stop','hold') and re.fullmatch(r'''(?:(?:please )?(?:print|engrave|write)(?::)? |the (?:text|wording) on the (?:card|tag|sign) should read )(['"])[^'"]{1,160}\1|(['"])[^'"]{1,160}\2 is the (?:text|wording) (?:on|for) the (?:tag|card|sign)''',w):
                     pass
-                elif limit in ('hold','stop') and re.fullmatch(r'(?:no (?:further )?changes(?:,? please)?|(?:my |the )?instructions (?:are |remain )?unchanged|(?:please )?keep (?:my |the )?instructions (?:unchanged|as they are)|nothing has changed)',w):
+                elif limit in ('hold','stop') and self.same_instruction(w):
                     pass
                 elif (limit!='wait' or q or asking and (asking is True or not asking.start())) and (
                         asking and w in ('no','not yet','wait')
@@ -8649,6 +8658,10 @@ class Interview:
                     and answer.get('delivered') is True and answer=={'reply':words,'delivered':True})
             order_turn=direct and getattr(self,'order_dialogue',True) and re.fullmatch(r'(?:any (?:final |further )?instructions|(?:may|can|shall|should) i (?:check out|place (?:the|your) order))\?',text.strip(),re.I)
             instruction=' '.join(words.lower().split()).rstrip('.!')
+            if limit=='' and order_turn and re.fullmatch(r"(?:no[,.!] |please )?(?:do not|don['’]t|never) (?:pay|buy|check out|place the order)( now)?",instruction) and len(self.items)==1 and self.items[0].qty==1 and re.fullmatch(
+                    r'(?:please )?(?:buy|order) (?:one|an?|1) '+re.escape(self.items[0].name.lower()),
+                    ' '.join(self.request.lower().split()).rstrip('.!')):
+                self.mandate='hold'
             if self.cancelled_order and order_turn and len(self.items)==1 and self.items[0].qty==1 and re.fullmatch(
                     r'(?:no,? |please )?(?:cancel|call off|abort) (?:my |the |this )?(?:order|purchase|checkout)',instruction):
                 item=self.items[0].name.lower()

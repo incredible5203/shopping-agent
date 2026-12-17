@@ -1,0 +1,178 @@
+{
+ "control": "ccd9a00fe7ea2f40557f5aa2bdc2ebd46c3d1acb72bb67883e3d4bd279bc6647",
+ "installed": "95bf58245661ab66580488748a970538d675e793d3271dfe856af6393dc48b30",
+ "working_equals_dist": true,
+ "bytes": 897625,
+ "added_bytes": 1290,
+ "room": 2374,
+ "old_signatures": 1281,
+ "new_signatures": 1282,
+ "old_signature_hash": "2b1799086f7de6c21c24769d5861aa5dd5b9da2e71b20fd76d4477391d0e9e8e",
+ "method_changes": [
+  "Interview.note_reply",
+  "Interview.offer_choices",
+  "Request.record_spending"
+ ],
+ "method_added": "Request.same_instruction",
+ "sources": {
+  "shared matcher": {
+   "lines": [
+    2584,
+    2586
+   ],
+   "bytes": 253,
+   "sha256": "808c76c2f711d239a05f87d3ccc92291fac69534b81c5ea1be38f4fa410c4a91"
+  },
+  "retention": {
+   "lines": [
+    2590,
+    2590
+   ],
+   "bytes": 96,
+   "sha256": "3b67985d5631726a52d4de7a4710641be0e936222035a91794ae7044f124e62b"
+  },
+  "snapshot": {
+   "lines": [
+    7976,
+    7976
+   ],
+   "bytes": 43,
+   "sha256": "1017d8840f5916ea012149374dfc306e7bc841cb910a979c2a0d246efbb5236e"
+  },
+  "restoration": {
+   "lines": [
+    8010,
+    8014
+   ],
+   "bytes": 522,
+   "sha256": "5bc760f7b6a2c4d82a7ac3ab32169e70df9b6a58590beb2e639671f1da9bf4e0"
+  },
+  "timing": {
+   "lines": [
+    8636,
+    8636
+   ],
+   "bytes": 108,
+   "sha256": "05111267c400d4a66537427f4e3d3c2157e3c645a96a3a1b319047e353135114"
+  },
+  "continuity": {
+   "lines": [
+    8644,
+    8644
+   ],
+   "bytes": -178,
+   "sha256": "4989fe356d70d631508a28a74c7a01e45d34b824801d07c61d78e186248eede6"
+  },
+  "denial": {
+   "lines": [
+    8661,
+    8664
+   ],
+   "bytes": 446,
+   "sha256": "c378b873d0ed9c95a91b1a3f643741d38bb38aca620be6848fe9f9f94c835d54"
+  }
+ },
+ "prior_calls": [
+  [
+   "Runtime.act",
+   "self.offer_choices(lines)"
+  ],
+  [
+   "Request.read_budget",
+   "self.record_spending(self.request, 'brief')"
+  ],
+  [
+   "CatalogNotes.take_note",
+   "self.record_spending('\\n'.join(lines), 'store note')"
+  ],
+  [
+   "Interview.interview",
+   "self.offer_choices()"
+  ],
+  [
+   "Interview.send",
+   "self.note_reply(reply, sent, number, text)"
+  ],
+  [
+   "Interview.note_reply",
+   "self.record_spending(words, 'shopper reply')"
+  ],
+  [
+   "Ending.finish",
+   "self.offer_choices()"
+  ],
+  [
+   "Ending.checkout_refused",
+   "self.record_spending(text, 'checkout refusal')"
+  ],
+  [
+   "Ending.order_proven",
+   "self.offer_choices()"
+  ]
+ ],
+ "added_calls": [
+  [
+   "Request.record_spending",
+   "self.same_instruction(text.strip().lower().rstrip('.!'))"
+  ],
+  [
+   "Interview.note_reply",
+   "self.same_instruction(w)"
+  ],
+  [
+   "Interview.note_reply",
+   "self.same_instruction(s.strip().lower().rstrip('.!'))"
+  ]
+ ],
+ "counts": {
+  "imports": 11,
+  "formatted": 443
+ },
+ "original_strings": 7218,
+ "new_literals": {
+  "": 2,
+  " ": 1,
+  ".!": 3,
+  "stop": 1,
+  "shopper reply": 1,
+  "hold": 3,
+  "(?:no[,.!] |please )?(?:do not|don['\u2019]t|never) (?:pay|buy|check out|place the order)( now)?": 1,
+  "(?:please )?(?:buy|order) (?:one|an?|1) ": 1,
+  "[\\w-]+": 1,
+  "yes|ok(?:ay)?|pay|buy|order|checkout|proceed|approved?|confirm|submit|go|authorize": 1,
+  "(?:,? please)?[.! ]*": 1,
+  "(?:i (?:prefer|like|want) )?": 1
+ },
+ "reversed_ast": "ac4f8b0ce733da4a9c26641588bd08e43daf2f753221d653724811303f2b82d1",
+ "original_ast": "ac4f8b0ce733da4a9c26641588bd08e43daf2f753221d653724811303f2b82d1",
+ "compiled": {
+  "old": 2089,
+  "new": 2091,
+  "unchanged": 2085,
+  "changed": [
+   "Interview.note_reply",
+   "Interview.offer_choices",
+   "Request",
+   "Request.record_spending"
+  ],
+  "added": [
+   "Interview.note_reply.<locals>.<genexpr>#3",
+   "Request.same_instruction"
+  ],
+  "control": "74ce35e7bed316a6eff57cc9caefa752daec130fc4311fa43824059275dbdbca",
+  "candidate": "d3874bb1b27b8e4f659df50d17b1543135f2ba4ca95597905d87ff8ed6a38ae3",
+  "ignored": [
+   "source path",
+   "first line",
+   "line and position tables"
+  ]
+ },
+ "detected": [
+  "allow old choices",
+  "all reply channels",
+  "open scope",
+  "partial history",
+  "extraneous refresh change"
+ ],
+ "python": "3.12.15"
+}
