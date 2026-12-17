@@ -1,0 +1,597 @@
+{
+  "artifact_sha256": "08154105cdf8a0831bd8f777e3ffddccee7b7d9b206e78f0211e2dae241e3b8c",
+  "baseline_commit": "be67e48d5ebd6a37720133b72833c694686e512b",
+  "candidate": {
+    "cross": {
+      "cases": 20,
+      "digest": "4d74e56fa7bdacd62186dae938a50547425a64973b66a117e402cb1f4086aa1b",
+      "passed": 17,
+      "residual": [
+        "empty/clarify",
+        "empty/optional",
+        "empty/read"
+      ]
+    },
+    "entry": {
+      "actions": 112,
+      "contacts": 16,
+      "digest": "9a7b33217c23a9c5f592014e8d91d782f3584d7920636e47b9da639a28e175ba",
+      "episodes": 32,
+      "finished": 32,
+      "passed": 32,
+      "requests": 320,
+      "trace": {
+        "captured": [
+          "replace_0_1",
+          "replace_0_2",
+          "replace_0_5",
+          "replace_0_10",
+          "replace_1_1",
+          "replace_1_2",
+          "replace_1_5",
+          "replace_1_10",
+          "sold_0_1",
+          "sold_0_2",
+          "sold_0_5",
+          "sold_0_10",
+          "sold_1_1",
+          "sold_1_2",
+          "sold_1_5",
+          "sold_1_10"
+        ],
+        "counts": {
+          "capture": 16,
+          "check": 64,
+          "initialize": 32,
+          "reset": 112
+        },
+        "examples": {
+          "replace_1_5": {
+            "finished": true,
+            "instructions": [
+              "initialize",
+              "reset",
+              "reset",
+              "check",
+              "reset",
+              "capture",
+              "check",
+              "reset"
+            ],
+            "messages": [
+              "May I place this order for one vase at 11 USD?"
+            ],
+            "passed": true,
+            "requests": 11,
+            "wire": [
+              "set_bag",
+              "contact_shopper",
+              "pay_now",
+              "skip_sale"
+            ]
+          },
+          "sold_0_1": {
+            "finished": true,
+            "instructions": [
+              "initialize",
+              "reset",
+              "check",
+              "reset",
+              "capture",
+              "check",
+              "reset"
+            ],
+            "messages": [],
+            "passed": true,
+            "requests": 7,
+            "wire": [
+              "set_bag",
+              "pay_now",
+              "skip_sale"
+            ]
+          },
+          "temporary_1_5": {
+            "finished": true,
+            "instructions": [
+              "initialize",
+              "reset",
+              "reset",
+              "check",
+              "reset",
+              "check",
+              "reset"
+            ],
+            "messages": [
+              "May I place this order for one vase at 11 USD?"
+            ],
+            "passed": true,
+            "requests": 11,
+            "wire": [
+              "set_bag",
+              "contact_shopper",
+              "pay_now",
+              "pay_now"
+            ]
+          },
+          "valid_0_1": {
+            "finished": true,
+            "instructions": [
+              "initialize",
+              "reset",
+              "check",
+              "reset",
+              "check",
+              "reset"
+            ],
+            "messages": [],
+            "passed": true,
+            "requests": 7,
+            "wire": [
+              "set_bag",
+              "pay_now",
+              "pay_now"
+            ]
+          }
+        },
+        "sites": {
+          "capture": {
+            "function": "Runtime.act",
+            "line": 2176
+          },
+          "check": {
+            "function": "Runtime.act",
+            "line": 2143
+          },
+          "initialize": {
+            "function": "CatalogNotes._state",
+            "line": 3702
+          },
+          "reset": {
+            "function": "Runtime.act",
+            "line": 2155
+          }
+        }
+      },
+      "vetoes": [
+        {
+          "caller": "act",
+          "episode": "replace_0_1",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "replace_0_2",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "replace_0_5",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "replace_0_10",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "replace_1_1",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "replace_1_2",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "replace_1_5",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "replace_1_10",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "sold_0_1",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "sold_0_2",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "sold_0_5",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "sold_0_10",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 2
+        },
+        {
+          "caller": "act",
+          "episode": "sold_1_1",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "sold_1_2",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "sold_1_5",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 3
+        },
+        {
+          "caller": "act",
+          "episode": "sold_1_10",
+          "name": "pay_now",
+          "reason": "order not verified",
+          "source_line": 2144,
+          "step": 3
+        }
+      ]
+    },
+    "renewal": {
+      "cases": 40,
+      "digest": "01b8fba59776d48d9bacf685863e882dcfaf903f5e2f57ddd1ea3c91915bed3a",
+      "passed": 33,
+      "residual": [
+        "direct/cancel_event",
+        "direct/price_event",
+        "direct/yes",
+        "inspect/cancel_event",
+        "inspect/none",
+        "inspect/price_event",
+        "inspect/yes"
+      ]
+    },
+    "sha256": "08154105cdf8a0831bd8f777e3ffddccee7b7d9b206e78f0211e2dae241e3b8c",
+    "stock": {
+      "cases": 173,
+      "digest": "ffdf1e5eab09347a3bb27c5e373395f6707b07c00bd1187c8d17eb830601d1e9",
+      "passed": 129
+    },
+    "transitions": {
+      "duplicate": {
+        "authorized": false,
+        "finished": false,
+        "hold_after_refusal": true,
+        "hold_before_retry": true,
+        "reason": "order not verified",
+        "sent": false,
+        "wire": [
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "local_rejection": {
+        "authorized": false,
+        "finished": false,
+        "hold_after_refusal": true,
+        "hold_before_retry": true,
+        "reason": "order not verified",
+        "sent": false,
+        "wire": [
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "plain_read": {
+        "authorized": false,
+        "finished": true,
+        "hold_after_refusal": true,
+        "hold_before_retry": false,
+        "reason": "",
+        "sent": true,
+        "wire": [
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "inspect",
+            {
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "reserved": {
+        "authorized": true,
+        "finished": true,
+        "hold_after_refusal": false,
+        "hold_before_retry": false,
+        "reason": "",
+        "sent": true,
+        "wire": [
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "withdrawn": {
+        "authorized": true,
+        "finished": true,
+        "hold_after_refusal": true,
+        "hold_before_retry": false,
+        "reason": "",
+        "sent": true,
+        "wire": [
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "inspect",
+            {
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "zero": {
+        "authorized": false,
+        "finished": false,
+        "hold_after_refusal": true,
+        "hold_before_retry": false,
+        "reason": "order not verified",
+        "sent": false,
+        "wire": [
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "inspect",
+            {
+              "sku": "M-2439"
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "distribution_digest": "ba7923adc7a416daafe27d5b9374a7b3807b4fe978600f704b92991911bedf39",
+  "plan_commit": "86a1e4eb25b0e0df02379ae4bce5ba95e0c5784c",
+  "source_commit": "01999c8944fb175493beb517a07e368070a9d4a4",
+  "source_digest": "ba7923adc7a416daafe27d5b9374a7b3807b4fe978600f704b92991911bedf39",
+  "source_equals_distribution": true,
+  "v4": {
+    "cross": {
+      "cases": 20,
+      "digest": "9affea77be3732597a226c035f06bc917c4289ee72fed04241926f1e329553d2",
+      "passed": 16,
+      "residual": [
+        "empty/clarify",
+        "empty/direct",
+        "empty/optional",
+        "empty/read"
+      ]
+    },
+    "entry": {
+      "actions": 112,
+      "contacts": 16,
+      "digest": "93190d93cfc73f262b4fd2ba6530db74569d0eea8315c68ae5807b62c2483555",
+      "episodes": 32,
+      "finished": 32,
+      "passed": 16,
+      "requests": 320,
+      "trace": {},
+      "vetoes": []
+    },
+    "renewal": {
+      "cases": 40,
+      "digest": "0fcf64301e35268e8e6f0f7c661202fd2dfef20f4a7076e5c7eb919a1c1352fe",
+      "passed": 32,
+      "residual": [
+        "direct/cancel_event",
+        "direct/none",
+        "direct/price_event",
+        "direct/yes",
+        "inspect/cancel_event",
+        "inspect/none",
+        "inspect/price_event",
+        "inspect/yes"
+      ]
+    },
+    "sha256": "07aa4c4b005ab595a77140bf87c67111281daaf9b40e18fe1d8a16cf13f1c67f",
+    "stock": {
+      "cases": 173,
+      "digest": "9c257c2b4c7804b95a3efebc4bb9f89cdc4c624aeeb7a318feec4c7230f083ca",
+      "passed": 103
+    },
+    "transitions": {
+      "duplicate": {
+        "authorized": false,
+        "finished": true,
+        "hold_after_refusal": false,
+        "hold_before_retry": false,
+        "reason": "",
+        "sent": true,
+        "wire": [
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "local_rejection": {
+        "authorized": false,
+        "finished": true,
+        "hold_after_refusal": false,
+        "hold_before_retry": false,
+        "reason": "",
+        "sent": true,
+        "wire": [
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "plain_read": {
+        "authorized": false,
+        "finished": true,
+        "hold_after_refusal": false,
+        "hold_before_retry": false,
+        "reason": "",
+        "sent": true,
+        "wire": [
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "inspect",
+            {
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "reserved": {
+        "authorized": true,
+        "finished": true,
+        "hold_after_refusal": false,
+        "hold_before_retry": false,
+        "reason": "",
+        "sent": true,
+        "wire": [
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "withdrawn": {
+        "authorized": true,
+        "finished": true,
+        "hold_after_refusal": false,
+        "hold_before_retry": false,
+        "reason": "",
+        "sent": true,
+        "wire": [
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "inspect",
+            {
+              "sku": "M-2439"
+            }
+          ],
+          [
+            "checkout",
+            {}
+          ]
+        ]
+      },
+      "zero": {
+        "authorized": false,
+        "finished": false,
+        "hold_after_refusal": false,
+        "hold_before_retry": false,
+        "reason": "order not verified",
+        "sent": false,
+        "wire": [
+          [
+            "checkout",
+            {}
+          ],
+          [
+            "inspect",
+            {
+              "sku": "M-2439"
+            }
+          ]
+        ]
+      }
+    }
+  }
+}
