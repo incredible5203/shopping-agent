@@ -10511,44 +10511,43 @@ class CartGate:
                 return True
             if label in ('status','availability') and _words(value) in (
                     'partial','stale','failed','rejected','pending','cancelled','canceled','expired',
-                    'out of stock','unavailable','sold out','incomplete','unconfirmed'):
+                    'out of stock','unavailable','sold out','incomplete','unconfirmed','not available','not orderable'):
                 return True
         return False
 
     def read_basket(self, view):
         groups, totals, subtotals, units = [], [], [], set()
-        stack = [(view, True)]
-        envelopes = []
+        stack = [(view, True, False)]
         extra = False
         while stack:
-            node, root = stack.pop()
+            node, root, unreliable = stack.pop()
             if isinstance(node, dict):
+                unreliable = unreliable or self.unreliable_cart(node)
                 for key, value in node.items():
                     label = _words(key)
                     extra = extra or self.added_charge(label, value)
                     if isinstance(value, dict):
-                        stack.append((value,False))
+                        stack.append((value,False,unreliable))
                     elif isinstance(value,list):
                         basket = bool(set(label.split()) & {'basket','cart','bag','contents','selection','lines','items'})
                         if basket or any(isinstance(v,dict) and any(isinstance(i,str) and i in self.rows for i in v.values()) for v in value):
-                            stack.append((value,basket))
-                            if node is not view:
-                                envelopes.append(node)
+                            stack.append((value,basket,unreliable))
                     elif re.search(r'\b(total|subtotal|amount due|balance due)\b',label) and not re.search(r'\b(count|units|items|qty|quantity|discount|tax|shipping)\b',label):
                         target = subtotals if 'subtotal' in label or 'sub total' in label else totals
                         target.append(self.amount_of(value))
                     elif label in ('currency','currency code') and isinstance(value,str):
                         units.add(value.strip().upper())
             elif isinstance(node,list) and (node or root):
-                groups.append(node)
+                groups.append((node,unreliable))
         if len(groups) > 1:
             return {}, {}, None, set(), ['ambiguous cart groups'], False
         if not groups:
             return None
         bag, costs, issues = {}, {}, []
-        if any(self.unreliable_cart(part) for part in (view, *envelopes, *groups[0])):
+        lines, unreliable = groups[0]
+        if unreliable or any(self.unreliable_cart(line) for line in lines):
             issues.append('unconfirmed cart status')
-        for line in groups[0]:
+        for line in lines:
             if not isinstance(line,dict):
                 issues.append('unread line')
                 continue
@@ -10559,6 +10558,7 @@ class CartGate:
                 continue
             ident = ids.pop()
             counts, amounts, fees = [], [], []
+            malformed_count = False
             for field,value in line.items():
                 label = _words(field)
                 extra = extra or self.added_charge(label, value)
@@ -10568,6 +10568,8 @@ class CartGate:
                         fees.append(self.amount_of(value))
                     continue
                 if type(value) not in (int,float):
+                    if field == self.units_key or label in ('qty','quantity','count','units','pieces','held'):
+                        malformed_count = True
                     continue
                 if field == self.units_key or re.search(r'\b(?:qty|quantity|count|units?|pieces|held)\b',label):
                     counts.append(_count(value))
@@ -10586,6 +10588,8 @@ class CartGate:
             if len(counts) != 1 or counts[0] is None or counts[0] < 0 or ident in bag:
                 issues.append('uncertain quantity')
                 continue
+            if malformed_count:
+                issues.append('conflicting line quantities')
             if counts[0] == 0:
                 continue
             bag[ident] = counts[0]
@@ -11806,6 +11810,7 @@ class CartLines:
                 self.recent_cart = None
                 self.cart_uncertain = True
             return
+        prior_issue = self.cart_touched and bool(self.cart_lines) and bool(self.order_view()[-1])
         reserved = (isinstance(seen, dict) and seen.get('reserved') is True
                     and seen.get('reservation_expired') is not True and seen.get('reservation_valid') is not False
                     and _words(seen.get('reservation_status')) not in ('expired','cancelled','canceled','released'))
@@ -11870,13 +11875,20 @@ class CartLines:
                     or (totals and (None in totals or set(totals) != {self.order_view()[2]}))):
                 self.cart_uncertain = True
                 self.reserved_at = None
+        incremental = prior_issue and self.recent_cart is None and not self.cart_uncertain
+        if incremental:
+            self.cart_uncertain = True
+            self.reserved_at = None
         if (self.cart_uncertain and not removal and len(lines) == 1 and isinstance(seen, dict)
                 and lines[0][1] and lines[0][1] > 0 and self.id_key
-                and seen.keys() == {self.id_key, self.units_key} and seen[self.id_key] == lines[0][0]
+                and seen.get(self.id_key) == lines[0][0]
                 and _words(self.units_key) in ('qty','quantity','units','count')
-                and type(seen[self.units_key]) is int and seen[self.units_key] > 0
+                and type(seen.get(self.units_key)) is int and seen[self.units_key] > 0
                 and seen[self.units_key] == self.cart_lines.get(lines[0][0])):
-            self.echo_at = self.cart_at
+            fields = {self.id_key, self.units_key}
+            if seen.keys() == fields or (incremental and len(seen) == 3
+                    and seen.keys() - fields in ({'ok'}, {'applied'})):
+                self.echo_at = self.cart_at
 
     def count_line(self, ident, removal, spec, count, sets):
         have = self.cart_lines.get(ident, 0)

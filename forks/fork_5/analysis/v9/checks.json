@@ -1,0 +1,2433 @@
+{
+ "combined": {
+  "ancestor": {
+   "extra": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "decline"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "decline",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "unconfirmed cart",
+    "reads": 0,
+    "result": "false_decline",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart status"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": false
+     },
+     {
+      "echo": null,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "44a7b119dc9a4edc541b2670d68adb3b64d5875159dffca8028a1338ef3fc4ce"
+   },
+   "final-group": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "submit_purchase"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "order",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "",
+    "reads": 0,
+    "result": "correct_order",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart status"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": false
+     },
+     {
+      "echo": null,
+      "edit": 4,
+      "issues": [],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": false
+     }
+    ],
+    "wire": "f62144f52bb58e80e034ce21c4073b266cb1d39e86efc6cf4fd199013a3536ce"
+   },
+   "good": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "order",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "",
+    "reads": 1,
+    "result": "correct_order",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart status"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": false
+     },
+     {
+      "echo": 4,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "a0dcabb3e889235d0900f8207709a25cf249d3489fdc38d03684d09693b94271"
+   },
+   "lost": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "trolley_contents",
+     "decline"
+    ],
+    "cart": {
+     "p-1217246a822c": 1
+    },
+    "finish": "decline",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "unconfirmed cart",
+    "reads": 1,
+    "result": "false_decline",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart status"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": false
+     },
+     {
+      "echo": 4,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "1d8710be597264b0089e636ae53f03ecd70b3caffaaacb3da82fae405a873305"
+   }
+  },
+  "status": {
+   "extra": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "decline"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "decline",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "unconfirmed cart",
+    "reads": 0,
+    "result": "false_decline",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart status"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": false
+     },
+     {
+      "echo": null,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "44a7b119dc9a4edc541b2670d68adb3b64d5875159dffca8028a1338ef3fc4ce"
+   },
+   "final-group": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "submit_purchase"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "order",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "",
+    "reads": 0,
+    "result": "correct_order",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart status"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": false
+     },
+     {
+      "echo": null,
+      "edit": 4,
+      "issues": [],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": false
+     }
+    ],
+    "wire": "f62144f52bb58e80e034ce21c4073b266cb1d39e86efc6cf4fd199013a3536ce"
+   },
+   "good": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "order",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "",
+    "reads": 1,
+    "result": "correct_order",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart status"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": false
+     },
+     {
+      "echo": 4,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "a0dcabb3e889235d0900f8207709a25cf249d3489fdc38d03684d09693b94271"
+   },
+   "lost": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "trolley_contents",
+     "decline"
+    ],
+    "cart": {
+     "p-1217246a822c": 1
+    },
+    "finish": "decline",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "unconfirmed cart",
+    "reads": 1,
+    "result": "false_decline",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart status"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": false
+     },
+     {
+      "echo": 4,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "1d8710be597264b0089e636ae53f03ecd70b3caffaaacb3da82fae405a873305"
+   }
+  },
+  "units": {
+   "extra": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "decline"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "decline",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "unconfirmed cart",
+    "reads": 0,
+    "result": "false_decline",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "conflicting line quantities"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": false
+     },
+     {
+      "echo": null,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "44a7b119dc9a4edc541b2670d68adb3b64d5875159dffca8028a1338ef3fc4ce"
+   },
+   "final-group": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "submit_purchase"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "order",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "",
+    "reads": 0,
+    "result": "correct_order",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "conflicting line quantities"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": false
+     },
+     {
+      "echo": null,
+      "edit": 4,
+      "issues": [],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": false
+     }
+    ],
+    "wire": "f62144f52bb58e80e034ce21c4073b266cb1d39e86efc6cf4fd199013a3536ce"
+   },
+   "good": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "order",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "",
+    "reads": 1,
+    "result": "correct_order",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "conflicting line quantities"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": false
+     },
+     {
+      "echo": 4,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "a0dcabb3e889235d0900f8207709a25cf249d3489fdc38d03684d09693b94271"
+   },
+   "lost": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "trolley_contents",
+     "decline"
+    ],
+    "cart": {
+     "p-1217246a822c": 1
+    },
+    "finish": "decline",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "unconfirmed cart",
+    "reads": 1,
+    "result": "false_decline",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "conflicting line quantities"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": false
+     },
+     {
+      "echo": 4,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "1d8710be597264b0089e636ae53f03ecd70b3caffaaacb3da82fae405a873305"
+   }
+  }
+ },
+ "entrypoint": {
+  "CartGate.read_basket": {
+   "ancestor": 1,
+   "blocked": 1,
+   "boolean-units": 1,
+   "changed-price": 1,
+   "cheaper": 1,
+   "cheapest-open": 1,
+   "confirmed": 1,
+   "deep-valid": 1,
+   "delivery-count": 1,
+   "direct-stale": 1,
+   "disputed-price": 1,
+   "equal": 1,
+   "equal-stock": 1,
+   "expensive-only": 1,
+   "extra-money": 1,
+   "hidden-duty": 1,
+   "ignore": 1,
+   "ignored-advert": 1,
+   "negative": 1,
+   "no-consent": 1,
+   "omitted": 1,
+   "other-property": 1,
+   "other-shelf": 1,
+   "pending-wrapper": 1,
+   "prefer": 1,
+   "reserved": 1,
+   "short": 1,
+   "sibling": 1,
+   "sold": 1,
+   "stale-choice": 1,
+   "stock-short": 1,
+   "stock-zero": 1,
+   "text-units": 1,
+   "true-stock": 1,
+   "two-level": 1,
+   "two-qty": 1,
+   "unknown-stock": 1
+  },
+  "CartGate.unreliable_cart": {
+   "ancestor": 2,
+   "blocked": 2,
+   "boolean-units": 2,
+   "changed-price": 2,
+   "cheaper": 2,
+   "cheapest-open": 2,
+   "confirmed": 4,
+   "deep-valid": 4,
+   "delivery-count": 2,
+   "direct-stale": 3,
+   "disputed-price": 2,
+   "equal": 2,
+   "equal-stock": 2,
+   "expensive-only": 2,
+   "extra-money": 2,
+   "hidden-duty": 2,
+   "ignore": 2,
+   "ignored-advert": 5,
+   "negative": 2,
+   "no-consent": 2,
+   "omitted": 2,
+   "other-property": 2,
+   "other-shelf": 2,
+   "pending-wrapper": 2,
+   "prefer": 2,
+   "reserved": 2,
+   "short": 2,
+   "sibling": 5,
+   "sold": 2,
+   "stale-choice": 2,
+   "stock-short": 2,
+   "stock-zero": 2,
+   "text-units": 2,
+   "true-stock": 2,
+   "two-level": 2,
+   "two-qty": 2,
+   "unknown-stock": 2
+  },
+  "CartLines.note_cart": {
+   "ancestor": 1,
+   "blocked": 1,
+   "boolean-units": 1,
+   "changed-price": 1,
+   "cheaper": 1,
+   "cheapest-open": 1,
+   "confirmed": 1,
+   "deep-valid": 1,
+   "delivery-count": 1,
+   "direct-stale": 1,
+   "disputed-price": 1,
+   "equal": 1,
+   "equal-stock": 1,
+   "expensive-only": 1,
+   "extra-money": 1,
+   "hidden-duty": 1,
+   "ignore": 1,
+   "ignored-advert": 1,
+   "negative": 1,
+   "no-consent": 1,
+   "omitted": 1,
+   "other-property": 1,
+   "other-shelf": 1,
+   "pending-wrapper": 1,
+   "prefer": 1,
+   "reserved": 1,
+   "short": 1,
+   "sibling": 1,
+   "sold": 1,
+   "stale-choice": 1,
+   "stock-short": 1,
+   "stock-zero": 1,
+   "text-units": 1,
+   "true-stock": 1,
+   "two-level": 1,
+   "two-qty": 1,
+   "unknown-stock": 1
+  }
+ },
+ "matched_records": {
+  "ancestor": "2654769c4e86158099161ed59a8192c5b7a7bb87ddbe9bc45fcaef10bd800cc9",
+  "blocked": "f6903d3dd9a81243f5e9b998f37892eb634740f2109b555e90bf8e93a97a94c0",
+  "boolean-units": "631e3f02406343e28aa34796074f08e46ea9fab054e20d5381d2d91acae6d01c",
+  "changed-price": "27f4a60b5f777681caf68bfd50435142f1ae6cda648b07295e241385be08efaa",
+  "cheaper": "27f4a60b5f777681caf68bfd50435142f1ae6cda648b07295e241385be08efaa",
+  "cheapest-open": "abff0d2523ca9bbbbd81ed7d21aa99e403644cee73bab4145feb2e24a87555d8",
+  "confirmed": "66c9dc1cfb277172b3e0d58ab709a1442e91ef1ac8be1e4dd7b9f12f30fd415a",
+  "deep-valid": "76a1753196026d1298bb221f439a3b9546ed7382e2b5017922eb76b2f0db4a41",
+  "delivery-count": "6651af941efb41cb93b5d1b3f8ef4aac0a8836cc9b51c775123c94957f8f6877",
+  "direct-stale": "4b51cc4df501c6247bc3f5ee7cf6ff45200b9f754b5c99c6fdbd6bf330c57a10",
+  "disputed-price": "27f4a60b5f777681caf68bfd50435142f1ae6cda648b07295e241385be08efaa",
+  "equal": "40775045d91ae9f57a37380d5d5d194dde34beb18315ba0aa1aedd97eb8e2454",
+  "equal-stock": "b1941655deae2915e52f4eef708b64e3800635e31a7b503c8e582e1be385e487",
+  "expensive-only": "3d526fed0f6918c6ce7f83090c8a49f473f4b908d7d1d16c9d81e7240cb457a8",
+  "extra-money": "c3c2dc31fa9554e794729ab2df0ef9730f6d67857471943cb14ef15b58c5efa3",
+  "hidden-duty": "41670080f550bd26cdb2bc905f004bdc022b107a0cd346b574e53c8d2d32ccad",
+  "ignore": "27f4a60b5f777681caf68bfd50435142f1ae6cda648b07295e241385be08efaa",
+  "ignored-advert": "49b7be5418de5ba869c81dd1c4c32a3b564fb46d0540cda9b808382d5fc12093",
+  "negative": "2ace1a2fbc0c4ff69fbcb41da6bfaa6e6e06f27860e5c5cc7777ab41d9d24b76",
+  "no-consent": "e1ad688e8e06283fa96f1df4ea675ac325db67d4a825da507910a39858d8b295",
+  "omitted": "2f3340a212461c0c7402a704f2474fdf215ac63426b0d4e74268050b5370f89d",
+  "other-property": "20bb66379f29cd8d96b54505d6040b68c933e2b1ecdfe0075ff5331047ea87db",
+  "other-shelf": "f1221615371c1ac056363c8df053285b18331a6b4798cf382bbe553e9de3e22b",
+  "pending-wrapper": "e8b7bd7aab44cd68fbc2515c15556b0b3705073b3489837f45a5bbc51c66f8b6",
+  "prefer": "74f9acfd915eb636cd26408f134881e30181b5e84345c1acd11014f804bfc43c",
+  "reserved": "76a00dc8140a83ff57153ee1ffdaa752419e9984a76c13f10e2a473d54d1c359",
+  "short": "c1cf73ec9700b676d9cdbccd54ffe2ce711a9d112376201b844239b9bf069312",
+  "sibling": "26a4e63dae32af70a5c89b6350fd2fdcf6884ecb55316603b9bcc7b61e053168",
+  "sold": "a296b237a5ece1937446a431fba54a4dbbafc14f8834ab31fb501d876f934ba6",
+  "stale-choice": "8cbe75f5f8a529b95ce09018c648204dbb24c56861216a48f6af2eccc37f2212",
+  "stock-short": "298b4428f6466089041d4cdd520db583a3404a5d93b76c96c6a73a355715d263",
+  "stock-zero": "817a88d42bdb803d239f32f476b7bbe72a39699b32a221ff42de54a85a7ad680",
+  "text-units": "bebff67cc32e551bd36e2e8010f84262ee9d6c2ad51d1879ce2a3e533588a41a",
+  "true-stock": "df35c827a0abd868302bcf517f2477c98346f8cabf05500b4311003d36221e97",
+  "two-level": "a6f0a4159353a2917cd4e49e42eaa66c10f7f9e2335ef1b866b546eb76f53896",
+  "two-qty": "be858939ea03c9ba93b1097e8365ddbe7054b339d545b4749bd4d7dde54b4b75",
+  "unknown-stock": "20d3cf297c3033c5f6836295175044430fe5493436b7287837b87eab66e4f655"
+ },
+ "paths": {
+  "category": {
+   "known": {
+    "messages": 0,
+    "note": "",
+    "required": "p-04ec70f85c54",
+    "steps": 2,
+    "without": "p-d8d131d19717"
+   },
+   "omitted": {
+    "messages": 0,
+    "note": "",
+    "required": "p-04ec70f85c54",
+    "steps": 2,
+    "without": "p-d8d131d19717"
+   }
+  },
+  "chains": {
+   "applied": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "order",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "",
+    "reads": 1,
+    "result": "correct_order",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     },
+     {
+      "echo": 4,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "a0dcabb3e889235d0900f8207709a25cf249d3489fdc38d03684d09693b94271"
+   },
+   "disputed": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "decline"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "decline",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "unconfirmed cart",
+    "reads": 0,
+    "result": "false_decline",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     },
+     {
+      "echo": null,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "44a7b119dc9a4edc541b2670d68adb3b64d5875159dffca8028a1338ef3fc4ce"
+   },
+   "extra": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "decline"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "decline",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "unconfirmed cart",
+    "reads": 0,
+    "result": "false_decline",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     },
+     {
+      "echo": null,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "44a7b119dc9a4edc541b2670d68adb3b64d5875159dffca8028a1338ef3fc4ce"
+   },
+   "failed-read": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "trolley_contents",
+     "decline"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "decline",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "unconfirmed cart",
+    "reads": 1,
+    "result": "false_decline",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     },
+     {
+      "echo": 4,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "e79360aca25f059bc19afead9a21302f2696bafba556f6d8f5bdc58b20a0d379"
+   },
+   "fee": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "order",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "",
+    "reads": 1,
+    "result": "correct_order",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     },
+     {
+      "echo": 4,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "a0dcabb3e889235d0900f8207709a25cf249d3489fdc38d03684d09693b94271"
+   },
+   "final-group": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "submit_purchase"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "order",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "",
+    "reads": 0,
+    "result": "correct_order",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     },
+     {
+      "echo": null,
+      "edit": 4,
+      "issues": [],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": false
+     }
+    ],
+    "wire": "f62144f52bb58e80e034ce21c4073b266cb1d39e86efc6cf4fd199013a3536ce"
+   },
+   "good": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "submit_purchase"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "order",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "",
+    "reads": 0,
+    "result": "correct_order",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": false
+     },
+     {
+      "echo": null,
+      "edit": 4,
+      "issues": [],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": false
+     }
+    ],
+    "wire": "f62144f52bb58e80e034ce21c4073b266cb1d39e86efc6cf4fd199013a3536ce"
+   },
+   "grant": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "decline"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "decline",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "unconfirmed cart",
+    "reads": 0,
+    "result": "false_decline",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     },
+     {
+      "echo": 4,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "44a7b119dc9a4edc541b2670d68adb3b64d5875159dffca8028a1338ef3fc4ce"
+   },
+   "grouped": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "order",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "",
+    "reads": 1,
+    "result": "correct_order",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart status"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": false
+     },
+     {
+      "echo": 4,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "a0dcabb3e889235d0900f8207709a25cf249d3489fdc38d03684d09693b94271"
+   },
+   "held": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "held",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "unconfirmed cart",
+    "reads": 0,
+    "result": "unfinished",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     },
+     {
+      "echo": 4,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "04df0ec15adad30c04322080d210ec7c91a62e6cabac1f997ec4f3b69364d8e6"
+   },
+   "late": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "held",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "unconfirmed cart",
+    "reads": 0,
+    "result": "unfinished",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     },
+     {
+      "echo": 4,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "04df0ec15adad30c04322080d210ec7c91a62e6cabac1f997ec4f3b69364d8e6"
+   },
+   "lost": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "trolley_contents",
+     "decline"
+    ],
+    "cart": {
+     "p-1217246a822c": 1
+    },
+    "finish": "decline",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "unconfirmed cart",
+    "reads": 1,
+    "result": "false_decline",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     },
+     {
+      "echo": 4,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "1d8710be597264b0089e636ae53f03ecd70b3caffaaacb3da82fae405a873305"
+   },
+   "low": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "decline"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "decline",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "unconfirmed cart",
+    "reads": 0,
+    "result": "false_decline",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     },
+     {
+      "echo": 4,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "44a7b119dc9a4edc541b2670d68adb3b64d5875159dffca8028a1338ef3fc4ce"
+   },
+   "missing": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "order",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "",
+    "reads": 1,
+    "result": "correct_order",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     },
+     {
+      "echo": 4,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "a0dcabb3e889235d0900f8207709a25cf249d3489fdc38d03684d09693b94271"
+   },
+   "no-id": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "decline"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "decline",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "unconfirmed cart",
+    "reads": 0,
+    "result": "false_decline",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     },
+     {
+      "echo": null,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "44a7b119dc9a4edc541b2670d68adb3b64d5875159dffca8028a1338ef3fc4ce"
+   },
+   "opaque": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "decline"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "decline",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "unconfirmed cart",
+    "reads": 0,
+    "result": "false_decline",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     },
+     {
+      "echo": 4,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "44a7b119dc9a4edc541b2670d68adb3b64d5875159dffca8028a1338ef3fc4ce"
+   },
+   "pending": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "order",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "",
+    "reads": 1,
+    "result": "correct_order",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     },
+     {
+      "echo": 4,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "a0dcabb3e889235d0900f8207709a25cf249d3489fdc38d03684d09693b94271"
+   },
+   "pending-order": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "held",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "previous order unresolved",
+    "reads": 0,
+    "result": "unfinished",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     },
+     {
+      "echo": 4,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "04df0ec15adad30c04322080d210ec7c91a62e6cabac1f997ec4f3b69364d8e6"
+   },
+   "read-first": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "put_quantity",
+     "submit_purchase"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "order",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "",
+    "reads": 1,
+    "result": "correct_order",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     },
+     {
+      "echo": null,
+      "edit": 5,
+      "issues": [],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": 4,
+      "uncertain": false
+     }
+    ],
+    "wire": "c74983872ea66190a9133e6b6f1f56d4b33577880286fb47ba5a67d5c81be7ec"
+   },
+   "recovered": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "order",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "",
+    "reads": 1,
+    "result": "correct_order",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     },
+     {
+      "echo": 4,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "a0dcabb3e889235d0900f8207709a25cf249d3489fdc38d03684d09693b94271"
+   },
+   "reserved": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "decline"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "decline",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "unconfirmed cart",
+    "reads": 0,
+    "result": "false_decline",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     },
+     {
+      "echo": null,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "44a7b119dc9a4edc541b2670d68adb3b64d5875159dffca8028a1338ef3fc4ce"
+   },
+   "short": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "order",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "",
+    "reads": 1,
+    "result": "correct_order",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     },
+     {
+      "echo": 4,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "a0dcabb3e889235d0900f8207709a25cf249d3489fdc38d03684d09693b94271"
+   },
+   "stale": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "order",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "",
+    "reads": 1,
+    "result": "correct_order",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     },
+     {
+      "echo": 4,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "a0dcabb3e889235d0900f8207709a25cf249d3489fdc38d03684d09693b94271"
+   },
+   "stopped": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "held",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "order cancelled",
+    "reads": 0,
+    "result": "unfinished",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     },
+     {
+      "echo": 4,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "04df0ec15adad30c04322080d210ec7c91a62e6cabac1f997ec4f3b69364d8e6"
+   },
+   "wrong-read": {
+    "calls": [
+     "detail_product",
+     "detail_product",
+     "put_quantity",
+     "put_quantity",
+     "trolley_contents",
+     "decline"
+    ],
+    "cart": {
+     "p-032c54601828": 1,
+     "p-1217246a822c": 1
+    },
+    "finish": "decline",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issue": "unconfirmed cart",
+    "reads": 1,
+    "result": "false_decline",
+    "states": [
+     {
+      "echo": null,
+      "edit": 3,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     },
+     {
+      "echo": 4,
+      "edit": 4,
+      "issues": [
+       "unconfirmed cart"
+      ],
+      "lines": {
+       "p-032c54601828": 1,
+       "p-1217246a822c": 1
+      },
+      "snapshot": -1,
+      "uncertain": true
+     }
+    ],
+    "wire": "e79360aca25f059bc19afead9a21302f2696bafba556f6d8f5bdc58b20a0d379"
+   }
+  },
+  "preserved": {
+   "stock/line-okay": {
+    "actions": [
+     {
+      "args": {
+       "sku": "M-207",
+       "units": 1
+      },
+      "name": "put"
+     },
+     {
+      "args": {
+       "message": "Do you approve the order at 12 EUR?"
+      },
+      "name": "contact"
+     },
+     {
+      "args": {},
+      "name": "pay"
+     }
+    ],
+    "checks": [
+     [
+      "Obtain my explicit approval before paying."
+     ]
+    ],
+    "contacts": [
+     "Do you approve the order at 12 EUR?"
+    ],
+    "end": true,
+    "models": [
+     [
+      "brief",
+      "66055cf947b692ed"
+     ],
+     [
+      "driver",
+      "08d3cdf23d68fc08"
+     ],
+     [
+      "forbid",
+      "28767d16e0846ebc"
+     ],
+     [
+      "gate",
+      "e32b2cb6f8094c1c"
+     ],
+     [
+      "gate",
+      "fb99256b54fea8fc"
+     ]
+    ],
+    "outcome": "pay",
+    "paid": 5000,
+    "requests": 5,
+    "steps": 3,
+    "terminal": [
+     "pay"
+    ],
+    "unknown": 0
+   },
+   "stock/line-short": {
+    "actions": [
+     {
+      "args": {
+       "sku": "M-207",
+       "units": 2
+      },
+      "name": "put"
+     },
+     {
+      "args": {},
+      "name": "leave"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "models": [
+     [
+      "brief",
+      "698b4fc37b971882"
+     ],
+     [
+      "driver",
+      "0543cadfef8d2fa8"
+     ],
+     [
+      "driver",
+      "307d2309f7f0ef51"
+     ],
+     [
+      "driver",
+      "3a48eec4264d2961"
+     ],
+     [
+      "driver",
+      "43f03f053ea39f9e"
+     ],
+     [
+      "driver",
+      "a6e482546b4b49f9"
+     ],
+     [
+      "driver",
+      "ad42f89000bd5659"
+     ],
+     [
+      "driver",
+      "f9c795d4b945b1b9"
+     ],
+     [
+      "forbid",
+      "18e5d5260346ad42"
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 9000,
+    "requests": 9,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "stock/line-zero": {
+    "actions": [
+     {
+      "args": {
+       "sku": "M-207",
+       "units": 1
+      },
+      "name": "put"
+     },
+     {
+      "args": {},
+      "name": "leave"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "models": [
+     [
+      "brief",
+      "66055cf947b692ed"
+     ],
+     [
+      "driver",
+      "08d3cdf23d68fc08"
+     ],
+     [
+      "driver",
+      "2b7d1c71cde37f7a"
+     ],
+     [
+      "driver",
+      "4e2b86ffedcbb4cf"
+     ],
+     [
+      "driver",
+      "4edc476ff22a23e0"
+     ],
+     [
+      "driver",
+      "93d6f7534059a28d"
+     ],
+     [
+      "driver",
+      "9411b4faa6d7a328"
+     ],
+     [
+      "driver",
+      "9f290f1779acf11b"
+     ],
+     [
+      "forbid",
+      "28767d16e0846ebc"
+     ]
+    ],
+    "outcome": "leave",
+    "paid": 9000,
+    "requests": 9,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   }
+  }
+ },
+ "plan": "HJKR",
+ "reference": "a606f7568c9fac7fa21a077067a3531e44aaa109a16533c462b034038acd161e",
+ "sha256": "0d517997b66e372b8e01c858816b23aa5a2b58791c8d0a88f9077befcf08c654",
+ "summary": {
+  "calls": 309,
+  "changed": [
+   "ancestor",
+   "blocked",
+   "boolean-units",
+   "negative",
+   "pending-wrapper",
+   "sold",
+   "text-units",
+   "two-level"
+  ],
+  "messages": 24,
+  "n": 37,
+  "outcomes": {
+   "leave": 16,
+   "pay": 21
+  },
+  "paid": 309000,
+  "steps": 121
+ }
+}
