@@ -408,3 +408,7 @@ The [freeze check](analysis/v26-build/freeze.py) recorded [v26](agent_v26.json) 
 ## December 18 · v30 implementation and verification
 
 [The physical build](analysis/v30-build/README.md) implements the [approved changes](update-plan-agent-v30-2026-12-18.md) at source commit `58153f0f418e68e8d4b29355061a64bf8b4d80d1`. [The audit](analysis/v30-build/out/verified.json) covers each physical file separately, with 140 retained jobs per file and 740 further matched observations. The [offline commands](analysis/v30-build/replay.md) retain the original exceptions. Wrong orders decreased from 57 to 22 in the 240 added purchase cases. Stale direct consent, exit restrictions and unresolved product evidence still prevent release.
+
+## December 18 · v30 freeze
+
+[The immutable record](agent_v30.json) identifies build `580150680f86fb2e9bcc9cd0aac7f186fea88a23`. [The archive](agent_v30.py), working source and distribution match at 894,404 bytes with SHA-256 `9a160c3897a793555493cebc445c255a5e7ad3d7a43b5f45ce1576e098c5fbe9`. [The fresh gate](dist/gate-v30.json) passed 439 comparisons. All 25 preceding versions and their records remain unchanged. See [the build report](analysis/v30-build/README.md) for reproduction and limitations. No paid v30 run, registration or submission. Release remains on hold.
