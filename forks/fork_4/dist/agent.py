@@ -2224,7 +2224,10 @@ class Runtime:
           self.decline_at=self.step
       if getattr(self,'pending_lines',None) is not None:
         if (name==edit and data and self.cart_lines==self.pending_lines
-            and (self.direct_result(data) or len(self.step_rows)==getattr(self,'terminal_at',None)
+            and (self.direct_result(data) or (set(data)=={'step','observation','finished','replayed'} and data['replayed'] is False
+                 and data['finished'] is False and type(data['step']) is int
+                 and data['step']==edit_step==self.step==self.env.count==len(self.step_rows)+1==count+1
+                 and getattr(self,'checkout_step',None)==3 and self.consent and self.consent==self.order_key()) or len(self.step_rows)==getattr(self,'terminal_at',None)
                  and isinstance(data.get('terms'),str) and data['terms'] in getattr(self,'early_terms',())
                  and len(self.pending_lines)==1 and self.msg_used==self.msg_limit==1
                  and not getattr(self,'unknown_terms',False) and self.consent and self.consent==self.order_key() and not self.stopped()
@@ -2256,12 +2259,24 @@ class Runtime:
         else:
           self.paid_delivery=self.step,self.consent
           self.stale_order=self.cart_lines.copy()
-      if (name==buy and order and data and getattr(self,'retry_at',None) is not None
+      if (data and len(self.tools) in (4,8) and data.get('replayed') is False and data.get('finished') is False
+          and set(data)=={'step','observation','finished','replayed'} and type(data['step']) is int
+          and data['step']==self.step==len(self.step_rows)+1==self.env.count==count+1
+          and 1<=self.step<=min(3,self.max_steps) and getattr(self,'checkout_step',0)==self.step-1
+          and name==(edit,ask,buy)[self.step-1]):
+        self.checkout_step=self.step
+      if (name==buy and order and data and ((getattr(self,'retry_at',None) is not None
           and (self.step==self.retry_at and self.direct_result(data)
-               or len(self.step_rows)+1==self.retry_at and data.get('finished') is False and set(data) in ({'step','observation','finished'},{'observation','finished'}))
+               or len(self.step_rows)+1==self.retry_at and data.get('finished') is False and set(data) in ({'step','observation','finished'},{'observation','finished'})))
+               or self.step==getattr(self,'checkout_step',None)==3 and self.msg_used==self.msg_limit==1
+                  and self.consent and buy!=end and self.consent==self.order_key()
+                  and isinstance(data['observation'],dict) and set(data['observation'])<={'status','notice','message','ok','pending'}
+                  and set(data['observation'])&{'status','notice','message'})
           and self.stale_checkout(data['observation'])
-          and ('step' in data or data['observation'].get('pending') is True or data['observation'].get('ok') is False)):
-        if 'step' in data and (type(data['step']) is not int or data['step']!=self.retry_at):self.hold_exit=True
+          and ('step' in data or data['observation'].get('pending') is True or data['observation'].get('ok') is False
+               or self.retry_at==self.step==self.env.count and len(data['observation'])==1
+                  and set(data['observation'])<={'status','notice','message'})):
+        if 'step' in data and (type(data['step']) is not int or data['step']!=getattr(self,'retry_at',self.step)):self.hold_exit=True
         self.stale_order=self.cart_lines.copy()
         if (data['observation'].get('pending') is True or re.search(r'\b(?:pending|processing|progress|review|awaiting|waiting|retry|resubmit|pay again|charge again|try again|submit a second payment)\b',_dump(data['observation']),re.I)):self.pending_lines=self.stale_order
       if len(self.tools)==4 and name in (edit,ask) and len(self.step_rows)<2:
@@ -10436,7 +10451,7 @@ class CartGate:
     if re.fullmatch(article+' '+gone+'[.!]?',text):return True
     change=r'(?:(?:the )?(?:price|total) (?:has )?(?:changed|increased)|cannot proceed at the specified price)'
     price=re.fullmatch(change+r'[.,;!] (?:the )?new total(?: is|:)? '+ORDER_AMOUNT+r'[.!]?',text)
-    return bool('source' not in o and price and price[2].upper()==self.money and float(price[1])>self.payable)
+    return bool('source' not in o and price and (price[2].upper()==self.money and float(price[1])>self.payable or price[2].upper()!=self.money and price[2].upper() in ('USD','EUR','GBP','CHF','CAD','AUD','NZD','JPY','CNY','INR','KRW','SEK','NOK','DKK')))
 
   def grants(self,reply,question,plain=False):
     if not self.quote_matches(question) or not self.quote_matches(reply):
@@ -17271,19 +17286,24 @@ class HrCore:
     if re.fullmatch(r'(?:i (?:need|want)|please (?:get|pick)(?: me)?) a (?:smaller|larger) (?:one|'+re.escape(row['title'].lower())+r') instead[.!]?',reply):return True
     if re.fullmatch(r'(?:that one is (?:much )?too (?:small|large) for me|i have decided to buy something else|could you get me a (?:smaller|larger) (?:one|'+re.escape(row['title'].lower())+r') instead)[.?!]?',reply):return True
     if re.fullmatch(r'no[.!] the '+re.escape((row['color']+' '+row['title']).lower())+r' would clash with (?:the|my) [a-z]+[.!]?',reply):return True
-    included=re.fullmatch(r'only if (?:shipping|delivery) is included and (?:the total is|i pay) ((?:below|under|less than|at most|no more than) [0-9]{1,9} [a-z]{3})[.!]?',reply)
+    included=re.fullmatch(r'only if (?:shipping|delivery) is included and (?:the total is|i pay) ((?:below|under|less than|at most|no more than) [0-9]{1,9}(?:[.][0-9]{1,2})? [a-z]{3})[.!]?',reply)
     if included:reply='only if the total is '+included[1]
-    free=re.fullmatch(r'only if (?:shipping|delivery) is free and (?:the total is|i pay) ((?:below|under|less than|at most|no more than) [0-9]{1,9} [a-z]{3})[.!]?',reply)
-    if free:
+    free=re.fullmatch(r'only if (?:shipping|delivery) is free and (?:the total is|i pay) ((?:below|under|less than|at most|no more than) [0-9]{1,9}(?:[.][0-9]{1,2})? [a-z]{3})[.!]?',reply)
+    if re.fullmatch(r'only if (?:shipping|delivery) is free[.!]?',reply):self.free_delivery=row['sku']
+    elif free:
       self.free_delivery=row['sku']
       reply='only if the total is '+free[1]
     elif getattr(self,'free_delivery',None)==row['sku']:
       bound=getattr(self,'choice_ceiling',None)
       accept=r'i (?:will|can) pay (?:for )?(?:shipping|delivery)'
-      if re.fullmatch(accept+r'[.!]?',reply) or (bound and bound[0]==row['sku'] and re.fullmatch(accept+r'[.!] keep the '+str(bound[2])+' '+bound[1].lower()+r' limit and (?:get|buy|order) (?:it|the '+re.escape(row['title'].lower())+r')[.!]?',reply)):
+      if bound:
+        amount=re.escape(str(bound[2]))
+        if type(bound[2]) is float:
+          amount=(str(int(bound[2]))+r'(?:[.]00?)?' if bound[2].is_integer() else amount+('0?' if len(str(bound[2]).split('.')[1])==1 else ''))
+      if re.fullmatch(accept+r'[.!]?',reply) or (bound and bound[0]==row['sku'] and re.fullmatch(accept+r'[.!] keep the '+amount+' '+bound[1].lower()+r' limit and (?:get|buy|order) (?:it|the '+re.escape(row['title'].lower())+r')[.!]?',reply)):
         self.free_delivery=None
-    cap=re.fullmatch(r'only if the total is (below|under|less than|at most|no more than) ([0-9]{1,9}) ([a-z]{3})[.!]?',reply)
-    if cap:self.choice_ceiling=(row['sku'],cap[3].upper(),int(cap[2]),cap[1] in ('at most','no more than'))
+    cap=re.fullmatch(r'only if the total is (below|under|less than|at most|no more than) ([0-9]{1,9}(?:[.][0-9]{1,2})?) ([a-z]{3})[.!]?',reply)
+    if cap:self.choice_ceiling=(row['sku'],cap[3].upper(),(float(cap[2]) if '.' in cap[2] else int(cap[2])),cap[1] in ('at most','no more than'))
     elif (getattr(self,'choice_ceiling',None) and self.choice_ceiling[0]==row['sku']
           and re.fullmatch(r'(?:i changed my mind[.!] )?(?:i withdraw|remove|drop) (?:the|that|my) (?:total |price |spending )?limit(?:[.!] | and )(?:please )?(?:buy|order|get) (?:it|the '+re.escape(row['title'].lower())+r')(?: now)?[.!]?',reply)):
       self.choice_ceiling=None
@@ -17387,13 +17407,20 @@ class HrCore:
           subject=re.escape(row['color']+' '+row['title'])
           money=str(row['price'])+' '+row['currency']
           claim=proposal.strip()
+          if re.fullmatch(r'the '+subject+r' costs '+money+r' and (?:includes|comes with) free (?:delivery|shipping)[.!] (?:do you want it|would you like it)\?',claim,re.I):break
+          tint=re.fullmatch(r'there is (?:a|an) ([a-z]+) '+re.escape(row['title'])+r' (?:at|for) '+money+r'[.!] (?:would you like it|do you want it)\?',claim,re.I)
+          if tint:
+            known=('red','orange','yellow','green','blue','purple','pink','brown','black','white','gray')
+            listed_tone,offered_tone=(tone.lower().replace('grey','gray') for tone in (row['color'],tint[1]))
+            if listed_tone in known and offered_tone in known and listed_tone!=offered_tone:break
           if re.fullmatch(r'the '+subject+r' costs '+money+r' and (?:includes|comes with) (?:a|an) free [a-z]+(?: [a-z]+)?[.!] (?:do you want it|would you like it)\?',claim,re.I):break
           material=re.fullmatch(r'(?:i found|i have) (?:an?|the) '+re.escape(row['color'])+r' ([a-z]+) '+re.escape(row['title'])+r' (?:at|for) '+money+r'[.!] (?:would you like it|do you want it)\?',claim,re.I)
           if material:
             actual=str(row.get('material')).lower()
             stated=material[1].lower()
             metals=('steel','stainless steel','aluminum','aluminium','metal')
-            if actual=='ceramic' and stated in metals or actual in metals and stated=='ceramic':break
+            kinds=(metals,('wood','wooden'),('ceramic',),('plastic',))
+            if any(actual in group and stated not in group for group in kinds) and any(stated in group for group in kinds):break
           price=re.fullmatch(r'(?:the price of the '+subject+r' is |the '+subject+r' (?:costs |is priced at |is )|(?:i found|i have) (?:an? |the )'+subject+r' (?:at|for) )([0-9]{1,9}) ([a-z]{3})[.!](?: [^.!?0-9]+\?)?',claim,re.I)
           if price and (int(price[1])!=row['price'] or price[2].upper()!=row['currency']):
             break
