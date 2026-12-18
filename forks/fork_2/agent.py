@@ -8645,15 +8645,30 @@ class Interview:
         words=self.spoken(answer)
         asking=self.order_question(text)
         if isinstance(body,dict) and (asking or self.mandate or self.held_grant or getattr(self,'pay_term',None) or self.order_approval_steps()):
+            vendors=('merchant','seller','vendor','store','supplier','warehouse','carrier','courier','driver','dispatcher','shipper','logistics','delivery service','fulfillment','broker','reseller','shop manager')
             node=body
             for depth in range(5):
                 if not isinstance(node,dict):break
-                if any(str(node.get(k)).strip().lower() in ('merchant','seller','vendor','store','supplier','warehouse','carrier','courier','driver','dispatcher','shipper','logistics','delivery service','fulfillment') for k in ('sender','role','speaker')) or depth and (
+                if any(str(node.get(k)).strip().lower() in vendors for k in ('sender','role','speaker','author','from_role')) or depth and (
                     any(node.get(k) for k in ('error','fault','failed','failure','fault_text')) or any(node.get(k) is False for k in ('delivered','sent','success','ok')) or _words(node.get('status') or '') in ('failed','delivery failed','undelivered')):
                     self.reply_failed=True
                     words=''
                     break
                 node=node.get('reply',node.get('data'))
+            if not self.reply_failed and isinstance(answer,dict) and not isinstance(answer.get('reply'),str) and (self.mandate in ('hold','stop') or self.order_approval_steps()):
+                stack=[(answer,0,False,False)]
+                while stack:
+                    node,depth,bad,field=stack.pop()
+                    if isinstance(node,str):
+                        if bad and field and node.strip():
+                            words=''
+                            self.reply_failed=True
+                            break
+                    elif depth<4 and (isinstance(node,dict) or _is_list(node)):
+                        if isinstance(node,dict):
+                            bad=bad or any(str(node.get(k)).strip().lower() in vendors for k in ('sender','role','speaker','author','from_role')) or any(node.get(k) for k in ('error','fault','failed','failure','fault_text')) or any(node.get(k) is False for k in ('delivered','sent','success','ok')) or any(_words(node.get(k) or '') in ('failed','delivery failed','undelivered') for k in ('status','delivery_status'))
+                            stack.extend((v,depth+1,bad,k in ('text','content','message','messages','data','reply','response','answer','payload') or k=='value' and 'reply' not in answer) for k,v in node.items())
+                        else:stack.extend((v,depth+1,bad,field) for v in node)
         approval=self.approval_context() if asking and self.order_approval_steps() else None
         if not self.reply_failed:
             active=getattr(self,'pay_term',None)
@@ -8794,6 +8809,13 @@ class Interview:
                 if re.fullmatch(pref+r"\. i(?: will|'ll) (?:pay(?: for it)?|handle payment) myself",instruction):
                     self.mandate=limit
                     self.pay_term=active
+            if direct and not asking and not self.order_events and re.fullmatch(r'what (?:colou?r(?: or material)?|finish|material|size) would you like for the [\w -]+\?',text.strip(),re.I) and not re.search(r'\b(?:wording|print|engrave|label|copy|text)\b',brief):
+                cancel=r'(?:please )?(?:cancel|call off|abort) (?:my |the |this )?(?:order|purchase|checkout)'
+                other=r'''(?:i (?:prefer|like|want) [\w-]+(?: [\w-]+){0,11}|(?:please )?(?:write|print|engrave) (?:"[^"]+"|'[^']+'|“[^”]+”) on (?:the |my )?(?:card|tag|label))'''
+                join=r'(?:[.!] |, then )'
+                if re.fullmatch(other+join+cancel+'|'+cancel+join+other+'|'+cancel,instruction):
+                    self.cancel_pair=self.cancelled_order=words[:300]
+                    self.mandate='stop'
             if limit=='stop' and self.cancelled_order and self.cancelled_order==getattr(self,'cancel_pair',None) and instruction in ('yes','i approve','go ahead','yes, proceed','maybe','not sure','still deciding','i am still deciding'):self.mandate='stop'
             if simple and not active and not self.order_events and limit in ('hold','stop') and instruction in ('yes','yes, proceed','go ahead','i approve','yes, that’s fine',"yes, that's fine",'yes please','yes, please') and re.fullmatch(r'(?:(?:should|can|may|shall|could) i (?:gift[ -])?wrap (?:the|this|your) (?:order|gift|purchase|item)|(?:do you like|would you prefer) (?:[a-z-]+ ){0,3}(?:tissue paper|wrapping paper|gift wrap|ribbon))\?|(?:should|can|may|shall|could) (?:the |your )?(?:(?:outer |gift )?(?:box|wrapper|wrapping|ribbon|packaging|envelope|bag|paper) be [a-z]+(?:[ -][a-z]+){0,2}|(?:outer |gift )?(?:box|wrapper|wrapping|ribbon|packaging|envelope|bag|paper|card) be (?:(?:dark|light|pale|bright|deep|soft|warm|cool|pearl|rust|forest|navy|sky) ){0,2}(?:matte|glossy|satin|velvet|recycled|embossed|textured|silk|linen|metallic|organza|cotton|jute|lace|burlap|black|white|off-white|ivory|gr[ae]y|navy|blue|red|green|purple|pink|gold|silver|yellow|brown|orange|teal))\?',text.strip(),re.I):self.mandate=limit
             if self.order_events and self.cancelled_order and limit=='stop' and direct and topic and (re.fullmatch(r"(?:(?:i am|i'm) )?(?:still )?deciding",instruction) or instruction in ('yes','yes, proceed','go ahead','i approve','maybe','perhaps','not sure','i am not sure',"i'm not sure","i'm not certain",'i am not certain','undecided','i need more time','let me consider it','let me think about it','give me a moment')):self.mandate='stop'
@@ -8837,6 +8859,8 @@ class Interview:
                     if re.fullmatch(r'(?:please )?do not (?:change|edit|modify) '+basket+r'(?:\. | and )do not (?:pay|check out)',instruction):self.mandate='stop'
                     elif re.fullmatch(r"(?:please )?(?:(?:never|do not|don't) (?:pay|check out)|wait until .+|i (?:will|would prefer to|would rather) (?:pay|handle payment|settle the bill) myself)|"+change+r'\. do not pay',command):self.mandate='stop' if self.held_grant or self.mandate=='stop' else 'hold'
             if self.held_grant and direct and topic and (self.mandate or re.match(r'(i changed my mind[.,] )?(please |you (can|may|have permission to) |i (authorize|allow) you to )((edit|change|update|prepare) (my|the) (cart|basket)\b|put |add |switch )',instruction)):self.held_grant=None
+            if limit=='' and self.mandate=='' and asking and self.shopper_words and re.fullmatch(r'(?:please |you may )?(?:pay|check out|place (?:the|my) order)(?: now)?[.!]?',self.shopper_words[-1].strip(),re.I) and isinstance(answer,dict) and answer.get('reply')==words and re.fullmatch(r'(?:please )?do not (?:pay|check out|place (?:the|my) order)(?: now)?',instruction):
+                self.mandate='hold'
             if self.cart_lines:
                 self.note_exclusions(words)
         elif getattr(self,'joint_at',-1)==self.msg_used-1:self.joint_at+=1
