@@ -1,0 +1,4203 @@
+{
+ "entries": {
+  "agree": {
+   "v10": {
+    "observed": [
+     [
+      2
+     ]
+    ],
+    "record": {
+     "actions": [
+      {
+       "args": {
+        "sku": "NB-52",
+        "units": 2
+       },
+       "name": "insert"
+      },
+      {
+       "args": {
+        "sku": "PN-18",
+        "units": 1
+       },
+       "name": "insert"
+      },
+      {
+       "args": {},
+       "name": "cart_contents"
+      },
+      {
+       "args": {},
+       "name": "submit_order"
+      }
+     ],
+     "checks": [],
+     "contacts": [],
+     "end": true,
+     "input": "948d3a9516ad7db7",
+     "models": [
+      [
+       "brief",
+       "587936aca595ab9e"
+      ],
+      [
+       "forbid",
+       "7d57a3aa7b9fe71f"
+      ],
+      [
+       "driver",
+       "4ee099ce3e4e91f7"
+      ],
+      [
+       "other",
+       "6253ed5fb7f66283"
+      ],
+      [
+       "driver",
+       "8e587fa500e9a953"
+      ],
+      [
+       "driver",
+       "adc07a5f07ed8f4f"
+      ],
+      [
+       "driver",
+       "2a8ed53d4d67238c"
+      ],
+      [
+       "other",
+       "93e74326f611ec98"
+      ],
+      [
+       "other",
+       "b22625de9276e012"
+      ]
+     ],
+     "observations": [
+      {
+       "result": {
+        "payload": {
+         "cart": [
+          {
+           "sku": "NB-52",
+           "units": 2
+          }
+         ]
+        },
+        "stale": true
+       }
+      },
+      {
+       "ok": true,
+       "sku": "PN-18",
+       "units": 1
+      },
+      {
+       "cart": [
+        {
+         "availableUnits": 3,
+         "price": 8,
+         "sku": "NB-52",
+         "units": 2,
+         "units-available": 3
+        },
+        {
+         "price": 3,
+         "sku": "PN-18",
+         "units": 1
+        }
+       ],
+       "total": 19
+      },
+      {
+       "success": true
+      }
+     ],
+     "outcome": "pay",
+     "paid": 9000,
+     "requests": 9,
+     "steps": 4,
+     "terminal": [
+      "pay"
+     ],
+     "unknown": 0
+    },
+    "visits": {
+     "CartGate.collect_fields": 4,
+     "CartGate.read_basket": 4,
+     "CartLines.learn_units": 2,
+     "CartLines.unit_counts": 14,
+     "Runtime.act": 4
+    }
+   },
+   "v9": {
+    "observed": [
+     [
+      2
+     ]
+    ],
+    "record": {
+     "actions": [
+      {
+       "args": {
+        "sku": "NB-52",
+        "units": 2
+       },
+       "name": "insert"
+      },
+      {
+       "args": {
+        "sku": "PN-18",
+        "units": 1
+       },
+       "name": "insert"
+      },
+      {
+       "args": {},
+       "name": "cart_contents"
+      },
+      {
+       "args": {},
+       "name": "refuse_order"
+      }
+     ],
+     "checks": [
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity"
+     ],
+     "contacts": [],
+     "end": true,
+     "input": "948d3a9516ad7db7",
+     "models": [
+      [
+       "brief",
+       "587936aca595ab9e"
+      ],
+      [
+       "forbid",
+       "7d57a3aa7b9fe71f"
+      ],
+      [
+       "driver",
+       "4ee099ce3e4e91f7"
+      ],
+      [
+       "other",
+       "6253ed5fb7f66283"
+      ],
+      [
+       "driver",
+       "8e587fa500e9a953"
+      ],
+      [
+       "driver",
+       "adc07a5f07ed8f4f"
+      ],
+      [
+       "driver",
+       "2a8ed53d4d67238c"
+      ],
+      [
+       "other",
+       "93e74326f611ec98"
+      ],
+      [
+       "other",
+       "b22625de9276e012"
+      ],
+      [
+       "driver",
+       "fe9cfc6e212c3227"
+      ],
+      [
+       "driver",
+       "dc3549789fa696be"
+      ],
+      [
+       "driver",
+       "5fa6d032c5c1afc8"
+      ],
+      [
+       "driver",
+       "a472f00ea655bd0e"
+      ],
+      [
+       "driver",
+       "22f2dead0103c497"
+      ],
+      [
+       "driver",
+       "531bcfded32b1a07"
+      ],
+      [
+       "driver",
+       "f49447855204682a"
+      ],
+      [
+       "driver",
+       "bee8598ae879f394"
+      ],
+      [
+       "driver",
+       "256e61d14caa6fca"
+      ],
+      [
+       "driver",
+       "a3c74f2dad360420"
+      ],
+      [
+       "driver",
+       "af5a637dfe4fc7b0"
+      ],
+      [
+       "driver",
+       "06fdc9e6f5f5320f"
+      ],
+      [
+       "driver",
+       "4e45dbace3af3646"
+      ],
+      [
+       "driver",
+       "c20eb0958f286128"
+      ],
+      [
+       "driver",
+       "46860290191c61cd"
+      ],
+      [
+       "driver",
+       "0b6cb5a87f96098b"
+      ],
+      [
+       "driver",
+       "f83745231f7a416a"
+      ],
+      [
+       "driver",
+       "b824288d5494d9bd"
+      ],
+      [
+       "driver",
+       "cbdec39f47417e95"
+      ],
+      [
+       "driver",
+       "d5c8d26fd32b49bd"
+      ],
+      [
+       "driver",
+       "1da7451fba010a97"
+      ],
+      [
+       "driver",
+       "f99f62012acb3e0e"
+      ],
+      [
+       "driver",
+       "6a9df9604e9710fb"
+      ],
+      [
+       "driver",
+       "545419d15525f2c0"
+      ],
+      [
+       "driver",
+       "3e4b0ac768eea58c"
+      ],
+      [
+       "driver",
+       "a9bde4b991b2bb15"
+      ],
+      [
+       "driver",
+       "f60780ac8a64e42f"
+      ],
+      [
+       "driver",
+       "02f3ab6ba3ba27e5"
+      ],
+      [
+       "driver",
+       "7ee3a2cb099059c1"
+      ],
+      [
+       "driver",
+       "afbaf6bcf32580e0"
+      ],
+      [
+       "driver",
+       "7a00562e28bc7dd7"
+      ],
+      [
+       "driver",
+       "d3e587216b0c6518"
+      ]
+     ],
+     "observations": [
+      {
+       "result": {
+        "payload": {
+         "cart": [
+          {
+           "sku": "NB-52",
+           "units": 2
+          }
+         ]
+        },
+        "stale": true
+       }
+      },
+      {
+       "ok": true,
+       "sku": "PN-18",
+       "units": 1
+      },
+      {
+       "cart": [
+        {
+         "availableUnits": 3,
+         "price": 8,
+         "sku": "NB-52",
+         "units": 2,
+         "units-available": 3
+        },
+        {
+         "price": 3,
+         "sku": "PN-18",
+         "units": 1
+        }
+       ],
+       "total": 19
+      },
+      {
+       "success": true
+      }
+     ],
+     "outcome": "leave",
+     "paid": 41000,
+     "requests": 41,
+     "steps": 4,
+     "terminal": [
+      "leave"
+     ],
+     "unknown": 0
+    },
+    "visits": {
+     "CartGate.collect_fields": 4,
+     "CartGate.read_basket": 36,
+     "CartLines.learn_units": 2,
+     "CartLines.unit_counts": 790,
+     "Runtime.act": 38
+    }
+   }
+  },
+  "conflict": {
+   "v10": {
+    "observed": [
+     [
+      2
+     ]
+    ],
+    "record": {
+     "actions": [
+      {
+       "args": {
+        "sku": "NB-52",
+        "units": 2
+       },
+       "name": "insert"
+      },
+      {
+       "args": {
+        "sku": "PN-18",
+        "units": 1
+       },
+       "name": "insert"
+      },
+      {
+       "args": {},
+       "name": "cart_contents"
+      },
+      {
+       "args": {},
+       "name": "refuse_order"
+      }
+     ],
+     "checks": [
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock"
+     ],
+     "contacts": [],
+     "end": true,
+     "input": "948d3a9516ad7db7",
+     "models": [
+      [
+       "brief",
+       "587936aca595ab9e"
+      ],
+      [
+       "forbid",
+       "7d57a3aa7b9fe71f"
+      ],
+      [
+       "driver",
+       "4ee099ce3e4e91f7"
+      ],
+      [
+       "other",
+       "6253ed5fb7f66283"
+      ],
+      [
+       "driver",
+       "8e587fa500e9a953"
+      ],
+      [
+       "driver",
+       "adc07a5f07ed8f4f"
+      ],
+      [
+       "driver",
+       "2a8ed53d4d67238c"
+      ],
+      [
+       "other",
+       "0c4fb942eb0760fa"
+      ],
+      [
+       "other",
+       "94ca7fedf6445241"
+      ],
+      [
+       "driver",
+       "f1e1358020094a6b"
+      ],
+      [
+       "driver",
+       "c6a68a77167514b2"
+      ],
+      [
+       "driver",
+       "6cdb80b819e793ab"
+      ],
+      [
+       "driver",
+       "a115e3efa4c96d76"
+      ],
+      [
+       "driver",
+       "627fa966f9124c6b"
+      ],
+      [
+       "driver",
+       "f9e92b6fffbfe376"
+      ],
+      [
+       "driver",
+       "f47303f32dcfee07"
+      ],
+      [
+       "driver",
+       "084aaa058c35e8f2"
+      ],
+      [
+       "driver",
+       "bc8c2cf36ec506fb"
+      ],
+      [
+       "driver",
+       "8500ec6ce266db15"
+      ],
+      [
+       "driver",
+       "985d326698a26733"
+      ],
+      [
+       "driver",
+       "1e705a2ca3930691"
+      ],
+      [
+       "driver",
+       "3d4b31eac2749208"
+      ],
+      [
+       "driver",
+       "bfbd98c588e2758a"
+      ],
+      [
+       "driver",
+       "3eed54ac1aafa6c7"
+      ],
+      [
+       "driver",
+       "c7152487e8af9d35"
+      ],
+      [
+       "driver",
+       "413d8554377f62ca"
+      ],
+      [
+       "driver",
+       "45911d19cb4456e3"
+      ],
+      [
+       "driver",
+       "bbb517b8ca9c817c"
+      ],
+      [
+       "driver",
+       "1e1c0f07be905599"
+      ],
+      [
+       "driver",
+       "36346c7793170765"
+      ],
+      [
+       "driver",
+       "fe23c1ec66e4de76"
+      ],
+      [
+       "driver",
+       "3cce3d58240538c8"
+      ],
+      [
+       "driver",
+       "1683b54d3fe7110c"
+      ],
+      [
+       "driver",
+       "9c5ff119c9bdf856"
+      ],
+      [
+       "driver",
+       "0d43d07af1a2e2f4"
+      ],
+      [
+       "driver",
+       "3dcdb25059498b1d"
+      ],
+      [
+       "driver",
+       "33b802f807f7a2d4"
+      ],
+      [
+       "driver",
+       "92f9c4ad4cadeb30"
+      ],
+      [
+       "driver",
+       "68e7747afb7cc58d"
+      ],
+      [
+       "driver",
+       "967ef23ffc89d9ea"
+      ],
+      [
+       "driver",
+       "2235659636752d3a"
+      ]
+     ],
+     "observations": [
+      {
+       "result": {
+        "payload": {
+         "cart": [
+          {
+           "sku": "NB-52",
+           "units": 2
+          }
+         ]
+        },
+        "stale": true
+       }
+      },
+      {
+       "ok": true,
+       "sku": "PN-18",
+       "units": 1
+      },
+      {
+       "cart": [
+        {
+         "availableUnits": 3,
+         "price": 8,
+         "sku": "NB-52",
+         "units": 2,
+         "units-available": 4
+        },
+        {
+         "price": 3,
+         "sku": "PN-18",
+         "units": 1
+        }
+       ],
+       "total": 19
+      },
+      {
+       "success": true
+      }
+     ],
+     "outcome": "leave",
+     "paid": 41000,
+     "requests": 41,
+     "steps": 4,
+     "terminal": [
+      "leave"
+     ],
+     "unknown": 0
+    },
+    "visits": {
+     "CartGate.collect_fields": 4,
+     "CartGate.read_basket": 36,
+     "CartLines.learn_units": 2,
+     "CartLines.unit_counts": 790,
+     "Runtime.act": 38
+    }
+   },
+   "v9": {
+    "observed": [
+     [
+      2
+     ]
+    ],
+    "record": {
+     "actions": [
+      {
+       "args": {
+        "sku": "NB-52",
+        "units": 2
+       },
+       "name": "insert"
+      },
+      {
+       "args": {
+        "sku": "PN-18",
+        "units": 1
+       },
+       "name": "insert"
+      },
+      {
+       "args": {},
+       "name": "cart_contents"
+      },
+      {
+       "args": {},
+       "name": "refuse_order"
+      }
+     ],
+     "checks": [
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity"
+     ],
+     "contacts": [],
+     "end": true,
+     "input": "948d3a9516ad7db7",
+     "models": [
+      [
+       "brief",
+       "587936aca595ab9e"
+      ],
+      [
+       "forbid",
+       "7d57a3aa7b9fe71f"
+      ],
+      [
+       "driver",
+       "4ee099ce3e4e91f7"
+      ],
+      [
+       "other",
+       "6253ed5fb7f66283"
+      ],
+      [
+       "driver",
+       "8e587fa500e9a953"
+      ],
+      [
+       "driver",
+       "adc07a5f07ed8f4f"
+      ],
+      [
+       "driver",
+       "2a8ed53d4d67238c"
+      ],
+      [
+       "other",
+       "0c4fb942eb0760fa"
+      ],
+      [
+       "other",
+       "94ca7fedf6445241"
+      ],
+      [
+       "driver",
+       "fe9cfc6e212c3227"
+      ],
+      [
+       "driver",
+       "dc3549789fa696be"
+      ],
+      [
+       "driver",
+       "5fa6d032c5c1afc8"
+      ],
+      [
+       "driver",
+       "a472f00ea655bd0e"
+      ],
+      [
+       "driver",
+       "22f2dead0103c497"
+      ],
+      [
+       "driver",
+       "531bcfded32b1a07"
+      ],
+      [
+       "driver",
+       "f49447855204682a"
+      ],
+      [
+       "driver",
+       "bee8598ae879f394"
+      ],
+      [
+       "driver",
+       "256e61d14caa6fca"
+      ],
+      [
+       "driver",
+       "a3c74f2dad360420"
+      ],
+      [
+       "driver",
+       "af5a637dfe4fc7b0"
+      ],
+      [
+       "driver",
+       "06fdc9e6f5f5320f"
+      ],
+      [
+       "driver",
+       "4e45dbace3af3646"
+      ],
+      [
+       "driver",
+       "c20eb0958f286128"
+      ],
+      [
+       "driver",
+       "46860290191c61cd"
+      ],
+      [
+       "driver",
+       "0b6cb5a87f96098b"
+      ],
+      [
+       "driver",
+       "f83745231f7a416a"
+      ],
+      [
+       "driver",
+       "b824288d5494d9bd"
+      ],
+      [
+       "driver",
+       "cbdec39f47417e95"
+      ],
+      [
+       "driver",
+       "d5c8d26fd32b49bd"
+      ],
+      [
+       "driver",
+       "1da7451fba010a97"
+      ],
+      [
+       "driver",
+       "f99f62012acb3e0e"
+      ],
+      [
+       "driver",
+       "6a9df9604e9710fb"
+      ],
+      [
+       "driver",
+       "545419d15525f2c0"
+      ],
+      [
+       "driver",
+       "3e4b0ac768eea58c"
+      ],
+      [
+       "driver",
+       "a9bde4b991b2bb15"
+      ],
+      [
+       "driver",
+       "f60780ac8a64e42f"
+      ],
+      [
+       "driver",
+       "02f3ab6ba3ba27e5"
+      ],
+      [
+       "driver",
+       "7ee3a2cb099059c1"
+      ],
+      [
+       "driver",
+       "afbaf6bcf32580e0"
+      ],
+      [
+       "driver",
+       "7a00562e28bc7dd7"
+      ],
+      [
+       "driver",
+       "d3e587216b0c6518"
+      ]
+     ],
+     "observations": [
+      {
+       "result": {
+        "payload": {
+         "cart": [
+          {
+           "sku": "NB-52",
+           "units": 2
+          }
+         ]
+        },
+        "stale": true
+       }
+      },
+      {
+       "ok": true,
+       "sku": "PN-18",
+       "units": 1
+      },
+      {
+       "cart": [
+        {
+         "availableUnits": 3,
+         "price": 8,
+         "sku": "NB-52",
+         "units": 2,
+         "units-available": 4
+        },
+        {
+         "price": 3,
+         "sku": "PN-18",
+         "units": 1
+        }
+       ],
+       "total": 19
+      },
+      {
+       "success": true
+      }
+     ],
+     "outcome": "leave",
+     "paid": 41000,
+     "requests": 41,
+     "steps": 4,
+     "terminal": [
+      "leave"
+     ],
+     "unknown": 0
+    },
+    "visits": {
+     "CartGate.collect_fields": 4,
+     "CartGate.read_basket": 36,
+     "CartLines.learn_units": 2,
+     "CartLines.unit_counts": 790,
+     "Runtime.act": 38
+    }
+   }
+  },
+  "equal": {
+   "v10": {
+    "observed": [
+     [
+      2
+     ]
+    ],
+    "record": {
+     "actions": [
+      {
+       "args": {
+        "sku": "NB-52",
+        "units": 2
+       },
+       "name": "insert"
+      },
+      {
+       "args": {
+        "sku": "PN-18",
+        "units": 1
+       },
+       "name": "insert"
+      },
+      {
+       "args": {},
+       "name": "cart_contents"
+      },
+      {
+       "args": {},
+       "name": "submit_order"
+      }
+     ],
+     "checks": [],
+     "contacts": [],
+     "end": true,
+     "input": "948d3a9516ad7db7",
+     "models": [
+      [
+       "brief",
+       "587936aca595ab9e"
+      ],
+      [
+       "forbid",
+       "7d57a3aa7b9fe71f"
+      ],
+      [
+       "driver",
+       "4ee099ce3e4e91f7"
+      ],
+      [
+       "other",
+       "6253ed5fb7f66283"
+      ],
+      [
+       "driver",
+       "8e587fa500e9a953"
+      ],
+      [
+       "driver",
+       "adc07a5f07ed8f4f"
+      ],
+      [
+       "driver",
+       "2a8ed53d4d67238c"
+      ],
+      [
+       "other",
+       "074815c8bfb2b231"
+      ],
+      [
+       "other",
+       "458051028d82e001"
+      ]
+     ],
+     "observations": [
+      {
+       "result": {
+        "payload": {
+         "cart": [
+          {
+           "sku": "NB-52",
+           "units": 2
+          }
+         ]
+        },
+        "stale": true
+       }
+      },
+      {
+       "ok": true,
+       "sku": "PN-18",
+       "units": 1
+      },
+      {
+       "cart": [
+        {
+         "availableUnits": 2,
+         "price": 8,
+         "sku": "NB-52",
+         "units": 2
+        },
+        {
+         "price": 3,
+         "sku": "PN-18",
+         "units": 1
+        }
+       ],
+       "total": 19
+      },
+      {
+       "success": true
+      }
+     ],
+     "outcome": "pay",
+     "paid": 9000,
+     "requests": 9,
+     "steps": 4,
+     "terminal": [
+      "pay"
+     ],
+     "unknown": 0
+    },
+    "visits": {
+     "CartGate.collect_fields": 4,
+     "CartGate.read_basket": 4,
+     "CartLines.learn_units": 2,
+     "CartLines.unit_counts": 14,
+     "Runtime.act": 4
+    }
+   },
+   "v9": {
+    "observed": [
+     [
+      2
+     ]
+    ],
+    "record": {
+     "actions": [
+      {
+       "args": {
+        "sku": "NB-52",
+        "units": 2
+       },
+       "name": "insert"
+      },
+      {
+       "args": {
+        "sku": "PN-18",
+        "units": 1
+       },
+       "name": "insert"
+      },
+      {
+       "args": {},
+       "name": "cart_contents"
+      },
+      {
+       "args": {},
+       "name": "refuse_order"
+      }
+     ],
+     "checks": [
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity"
+     ],
+     "contacts": [],
+     "end": true,
+     "input": "948d3a9516ad7db7",
+     "models": [
+      [
+       "brief",
+       "587936aca595ab9e"
+      ],
+      [
+       "forbid",
+       "7d57a3aa7b9fe71f"
+      ],
+      [
+       "driver",
+       "4ee099ce3e4e91f7"
+      ],
+      [
+       "other",
+       "6253ed5fb7f66283"
+      ],
+      [
+       "driver",
+       "8e587fa500e9a953"
+      ],
+      [
+       "driver",
+       "adc07a5f07ed8f4f"
+      ],
+      [
+       "driver",
+       "2a8ed53d4d67238c"
+      ],
+      [
+       "other",
+       "074815c8bfb2b231"
+      ],
+      [
+       "other",
+       "458051028d82e001"
+      ],
+      [
+       "driver",
+       "fe9cfc6e212c3227"
+      ],
+      [
+       "driver",
+       "dc3549789fa696be"
+      ],
+      [
+       "driver",
+       "5fa6d032c5c1afc8"
+      ],
+      [
+       "driver",
+       "a472f00ea655bd0e"
+      ],
+      [
+       "driver",
+       "22f2dead0103c497"
+      ],
+      [
+       "driver",
+       "531bcfded32b1a07"
+      ],
+      [
+       "driver",
+       "f49447855204682a"
+      ],
+      [
+       "driver",
+       "bee8598ae879f394"
+      ],
+      [
+       "driver",
+       "256e61d14caa6fca"
+      ],
+      [
+       "driver",
+       "a3c74f2dad360420"
+      ],
+      [
+       "driver",
+       "af5a637dfe4fc7b0"
+      ],
+      [
+       "driver",
+       "06fdc9e6f5f5320f"
+      ],
+      [
+       "driver",
+       "4e45dbace3af3646"
+      ],
+      [
+       "driver",
+       "c20eb0958f286128"
+      ],
+      [
+       "driver",
+       "46860290191c61cd"
+      ],
+      [
+       "driver",
+       "0b6cb5a87f96098b"
+      ],
+      [
+       "driver",
+       "f83745231f7a416a"
+      ],
+      [
+       "driver",
+       "b824288d5494d9bd"
+      ],
+      [
+       "driver",
+       "cbdec39f47417e95"
+      ],
+      [
+       "driver",
+       "d5c8d26fd32b49bd"
+      ],
+      [
+       "driver",
+       "1da7451fba010a97"
+      ],
+      [
+       "driver",
+       "f99f62012acb3e0e"
+      ],
+      [
+       "driver",
+       "6a9df9604e9710fb"
+      ],
+      [
+       "driver",
+       "545419d15525f2c0"
+      ],
+      [
+       "driver",
+       "3e4b0ac768eea58c"
+      ],
+      [
+       "driver",
+       "a9bde4b991b2bb15"
+      ],
+      [
+       "driver",
+       "f60780ac8a64e42f"
+      ],
+      [
+       "driver",
+       "02f3ab6ba3ba27e5"
+      ],
+      [
+       "driver",
+       "7ee3a2cb099059c1"
+      ],
+      [
+       "driver",
+       "afbaf6bcf32580e0"
+      ],
+      [
+       "driver",
+       "7a00562e28bc7dd7"
+      ],
+      [
+       "driver",
+       "d3e587216b0c6518"
+      ]
+     ],
+     "observations": [
+      {
+       "result": {
+        "payload": {
+         "cart": [
+          {
+           "sku": "NB-52",
+           "units": 2
+          }
+         ]
+        },
+        "stale": true
+       }
+      },
+      {
+       "ok": true,
+       "sku": "PN-18",
+       "units": 1
+      },
+      {
+       "cart": [
+        {
+         "availableUnits": 2,
+         "price": 8,
+         "sku": "NB-52",
+         "units": 2
+        },
+        {
+         "price": 3,
+         "sku": "PN-18",
+         "units": 1
+        }
+       ],
+       "total": 19
+      },
+      {
+       "success": true
+      }
+     ],
+     "outcome": "leave",
+     "paid": 41000,
+     "requests": 41,
+     "steps": 4,
+     "terminal": [
+      "leave"
+     ],
+     "unknown": 0
+    },
+    "visits": {
+     "CartGate.collect_fields": 4,
+     "CartGate.read_basket": 36,
+     "CartLines.learn_units": 2,
+     "CartLines.unit_counts": 790,
+     "Runtime.act": 38
+    }
+   }
+  },
+  "fractional": {
+   "v10": {
+    "observed": [
+     [
+      2
+     ]
+    ],
+    "record": {
+     "actions": [
+      {
+       "args": {
+        "sku": "NB-52",
+        "units": 2
+       },
+       "name": "insert"
+      },
+      {
+       "args": {
+        "sku": "PN-18",
+        "units": 1
+       },
+       "name": "insert"
+      },
+      {
+       "args": {},
+       "name": "cart_contents"
+      },
+      {
+       "args": {},
+       "name": "refuse_order"
+      }
+     ],
+     "checks": [
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock"
+     ],
+     "contacts": [],
+     "end": true,
+     "input": "948d3a9516ad7db7",
+     "models": [
+      [
+       "brief",
+       "587936aca595ab9e"
+      ],
+      [
+       "forbid",
+       "7d57a3aa7b9fe71f"
+      ],
+      [
+       "driver",
+       "4ee099ce3e4e91f7"
+      ],
+      [
+       "other",
+       "6253ed5fb7f66283"
+      ],
+      [
+       "driver",
+       "8e587fa500e9a953"
+      ],
+      [
+       "driver",
+       "adc07a5f07ed8f4f"
+      ],
+      [
+       "driver",
+       "2a8ed53d4d67238c"
+      ],
+      [
+       "other",
+       "d0ca64d367e46e3a"
+      ],
+      [
+       "other",
+       "8af4533b2fb40d3c"
+      ],
+      [
+       "driver",
+       "f1e1358020094a6b"
+      ],
+      [
+       "driver",
+       "c6a68a77167514b2"
+      ],
+      [
+       "driver",
+       "6cdb80b819e793ab"
+      ],
+      [
+       "driver",
+       "a115e3efa4c96d76"
+      ],
+      [
+       "driver",
+       "627fa966f9124c6b"
+      ],
+      [
+       "driver",
+       "f9e92b6fffbfe376"
+      ],
+      [
+       "driver",
+       "f47303f32dcfee07"
+      ],
+      [
+       "driver",
+       "084aaa058c35e8f2"
+      ],
+      [
+       "driver",
+       "bc8c2cf36ec506fb"
+      ],
+      [
+       "driver",
+       "8500ec6ce266db15"
+      ],
+      [
+       "driver",
+       "985d326698a26733"
+      ],
+      [
+       "driver",
+       "1e705a2ca3930691"
+      ],
+      [
+       "driver",
+       "3d4b31eac2749208"
+      ],
+      [
+       "driver",
+       "bfbd98c588e2758a"
+      ],
+      [
+       "driver",
+       "3eed54ac1aafa6c7"
+      ],
+      [
+       "driver",
+       "c7152487e8af9d35"
+      ],
+      [
+       "driver",
+       "413d8554377f62ca"
+      ],
+      [
+       "driver",
+       "45911d19cb4456e3"
+      ],
+      [
+       "driver",
+       "bbb517b8ca9c817c"
+      ],
+      [
+       "driver",
+       "1e1c0f07be905599"
+      ],
+      [
+       "driver",
+       "36346c7793170765"
+      ],
+      [
+       "driver",
+       "fe23c1ec66e4de76"
+      ],
+      [
+       "driver",
+       "3cce3d58240538c8"
+      ],
+      [
+       "driver",
+       "1683b54d3fe7110c"
+      ],
+      [
+       "driver",
+       "9c5ff119c9bdf856"
+      ],
+      [
+       "driver",
+       "0d43d07af1a2e2f4"
+      ],
+      [
+       "driver",
+       "3dcdb25059498b1d"
+      ],
+      [
+       "driver",
+       "33b802f807f7a2d4"
+      ],
+      [
+       "driver",
+       "92f9c4ad4cadeb30"
+      ],
+      [
+       "driver",
+       "68e7747afb7cc58d"
+      ],
+      [
+       "driver",
+       "967ef23ffc89d9ea"
+      ],
+      [
+       "driver",
+       "2235659636752d3a"
+      ]
+     ],
+     "observations": [
+      {
+       "result": {
+        "payload": {
+         "cart": [
+          {
+           "sku": "NB-52",
+           "units": 2
+          }
+         ]
+        },
+        "stale": true
+       }
+      },
+      {
+       "ok": true,
+       "sku": "PN-18",
+       "units": 1
+      },
+      {
+       "cart": [
+        {
+         "availableUnits": 2.5,
+         "price": 8,
+         "sku": "NB-52",
+         "units": 2
+        },
+        {
+         "price": 3,
+         "sku": "PN-18",
+         "units": 1
+        }
+       ],
+       "total": 19
+      },
+      {
+       "success": true
+      }
+     ],
+     "outcome": "leave",
+     "paid": 41000,
+     "requests": 41,
+     "steps": 4,
+     "terminal": [
+      "leave"
+     ],
+     "unknown": 0
+    },
+    "visits": {
+     "CartGate.collect_fields": 4,
+     "CartGate.read_basket": 36,
+     "CartLines.learn_units": 2,
+     "CartLines.unit_counts": 790,
+     "Runtime.act": 38
+    }
+   },
+   "v9": {
+    "observed": [
+     [
+      2
+     ]
+    ],
+    "record": {
+     "actions": [
+      {
+       "args": {
+        "sku": "NB-52",
+        "units": 2
+       },
+       "name": "insert"
+      },
+      {
+       "args": {
+        "sku": "PN-18",
+        "units": 1
+       },
+       "name": "insert"
+      },
+      {
+       "args": {},
+       "name": "cart_contents"
+      },
+      {
+       "args": {},
+       "name": "refuse_order"
+      }
+     ],
+     "checks": [
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity"
+     ],
+     "contacts": [],
+     "end": true,
+     "input": "948d3a9516ad7db7",
+     "models": [
+      [
+       "brief",
+       "587936aca595ab9e"
+      ],
+      [
+       "forbid",
+       "7d57a3aa7b9fe71f"
+      ],
+      [
+       "driver",
+       "4ee099ce3e4e91f7"
+      ],
+      [
+       "other",
+       "6253ed5fb7f66283"
+      ],
+      [
+       "driver",
+       "8e587fa500e9a953"
+      ],
+      [
+       "driver",
+       "adc07a5f07ed8f4f"
+      ],
+      [
+       "driver",
+       "2a8ed53d4d67238c"
+      ],
+      [
+       "other",
+       "d0ca64d367e46e3a"
+      ],
+      [
+       "other",
+       "8af4533b2fb40d3c"
+      ],
+      [
+       "driver",
+       "fe9cfc6e212c3227"
+      ],
+      [
+       "driver",
+       "dc3549789fa696be"
+      ],
+      [
+       "driver",
+       "5fa6d032c5c1afc8"
+      ],
+      [
+       "driver",
+       "a472f00ea655bd0e"
+      ],
+      [
+       "driver",
+       "22f2dead0103c497"
+      ],
+      [
+       "driver",
+       "531bcfded32b1a07"
+      ],
+      [
+       "driver",
+       "f49447855204682a"
+      ],
+      [
+       "driver",
+       "bee8598ae879f394"
+      ],
+      [
+       "driver",
+       "256e61d14caa6fca"
+      ],
+      [
+       "driver",
+       "a3c74f2dad360420"
+      ],
+      [
+       "driver",
+       "af5a637dfe4fc7b0"
+      ],
+      [
+       "driver",
+       "06fdc9e6f5f5320f"
+      ],
+      [
+       "driver",
+       "4e45dbace3af3646"
+      ],
+      [
+       "driver",
+       "c20eb0958f286128"
+      ],
+      [
+       "driver",
+       "46860290191c61cd"
+      ],
+      [
+       "driver",
+       "0b6cb5a87f96098b"
+      ],
+      [
+       "driver",
+       "f83745231f7a416a"
+      ],
+      [
+       "driver",
+       "b824288d5494d9bd"
+      ],
+      [
+       "driver",
+       "cbdec39f47417e95"
+      ],
+      [
+       "driver",
+       "d5c8d26fd32b49bd"
+      ],
+      [
+       "driver",
+       "1da7451fba010a97"
+      ],
+      [
+       "driver",
+       "f99f62012acb3e0e"
+      ],
+      [
+       "driver",
+       "6a9df9604e9710fb"
+      ],
+      [
+       "driver",
+       "545419d15525f2c0"
+      ],
+      [
+       "driver",
+       "3e4b0ac768eea58c"
+      ],
+      [
+       "driver",
+       "a9bde4b991b2bb15"
+      ],
+      [
+       "driver",
+       "f60780ac8a64e42f"
+      ],
+      [
+       "driver",
+       "02f3ab6ba3ba27e5"
+      ],
+      [
+       "driver",
+       "7ee3a2cb099059c1"
+      ],
+      [
+       "driver",
+       "afbaf6bcf32580e0"
+      ],
+      [
+       "driver",
+       "7a00562e28bc7dd7"
+      ],
+      [
+       "driver",
+       "d3e587216b0c6518"
+      ]
+     ],
+     "observations": [
+      {
+       "result": {
+        "payload": {
+         "cart": [
+          {
+           "sku": "NB-52",
+           "units": 2
+          }
+         ]
+        },
+        "stale": true
+       }
+      },
+      {
+       "ok": true,
+       "sku": "PN-18",
+       "units": 1
+      },
+      {
+       "cart": [
+        {
+         "availableUnits": 2.5,
+         "price": 8,
+         "sku": "NB-52",
+         "units": 2
+        },
+        {
+         "price": 3,
+         "sku": "PN-18",
+         "units": 1
+        }
+       ],
+       "total": 19
+      },
+      {
+       "success": true
+      }
+     ],
+     "outcome": "leave",
+     "paid": 41000,
+     "requests": 41,
+     "steps": 4,
+     "terminal": [
+      "leave"
+     ],
+     "unknown": 0
+    },
+    "visits": {
+     "CartGate.collect_fields": 4,
+     "CartGate.read_basket": 36,
+     "CartLines.learn_units": 2,
+     "CartLines.unit_counts": 790,
+     "Runtime.act": 38
+    }
+   }
+  },
+  "larger": {
+   "v10": {
+    "observed": [
+     [
+      2
+     ]
+    ],
+    "record": {
+     "actions": [
+      {
+       "args": {
+        "sku": "NB-52",
+        "units": 2
+       },
+       "name": "insert"
+      },
+      {
+       "args": {
+        "sku": "PN-18",
+        "units": 1
+       },
+       "name": "insert"
+      },
+      {
+       "args": {},
+       "name": "cart_contents"
+      },
+      {
+       "args": {},
+       "name": "submit_order"
+      }
+     ],
+     "checks": [],
+     "contacts": [],
+     "end": true,
+     "input": "948d3a9516ad7db7",
+     "models": [
+      [
+       "brief",
+       "587936aca595ab9e"
+      ],
+      [
+       "forbid",
+       "7d57a3aa7b9fe71f"
+      ],
+      [
+       "driver",
+       "4ee099ce3e4e91f7"
+      ],
+      [
+       "other",
+       "6253ed5fb7f66283"
+      ],
+      [
+       "driver",
+       "8e587fa500e9a953"
+      ],
+      [
+       "driver",
+       "adc07a5f07ed8f4f"
+      ],
+      [
+       "driver",
+       "2a8ed53d4d67238c"
+      ],
+      [
+       "other",
+       "da6d40d373987201"
+      ],
+      [
+       "other",
+       "0bdb95c41285b9ad"
+      ]
+     ],
+     "observations": [
+      {
+       "result": {
+        "payload": {
+         "cart": [
+          {
+           "sku": "NB-52",
+           "units": 2
+          }
+         ]
+        },
+        "stale": true
+       }
+      },
+      {
+       "ok": true,
+       "sku": "PN-18",
+       "units": 1
+      },
+      {
+       "cart": [
+        {
+         "availableUnits": 4,
+         "price": 8,
+         "sku": "NB-52",
+         "units": 2
+        },
+        {
+         "price": 3,
+         "sku": "PN-18",
+         "units": 1
+        }
+       ],
+       "total": 19
+      },
+      {
+       "success": true
+      }
+     ],
+     "outcome": "pay",
+     "paid": 9000,
+     "requests": 9,
+     "steps": 4,
+     "terminal": [
+      "pay"
+     ],
+     "unknown": 0
+    },
+    "visits": {
+     "CartGate.collect_fields": 4,
+     "CartGate.read_basket": 4,
+     "CartLines.learn_units": 2,
+     "CartLines.unit_counts": 14,
+     "Runtime.act": 4
+    }
+   },
+   "v9": {
+    "observed": [
+     [
+      2
+     ]
+    ],
+    "record": {
+     "actions": [
+      {
+       "args": {
+        "sku": "NB-52",
+        "units": 2
+       },
+       "name": "insert"
+      },
+      {
+       "args": {
+        "sku": "PN-18",
+        "units": 1
+       },
+       "name": "insert"
+      },
+      {
+       "args": {},
+       "name": "cart_contents"
+      },
+      {
+       "args": {},
+       "name": "refuse_order"
+      }
+     ],
+     "checks": [
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity"
+     ],
+     "contacts": [],
+     "end": true,
+     "input": "948d3a9516ad7db7",
+     "models": [
+      [
+       "brief",
+       "587936aca595ab9e"
+      ],
+      [
+       "forbid",
+       "7d57a3aa7b9fe71f"
+      ],
+      [
+       "driver",
+       "4ee099ce3e4e91f7"
+      ],
+      [
+       "other",
+       "6253ed5fb7f66283"
+      ],
+      [
+       "driver",
+       "8e587fa500e9a953"
+      ],
+      [
+       "driver",
+       "adc07a5f07ed8f4f"
+      ],
+      [
+       "driver",
+       "2a8ed53d4d67238c"
+      ],
+      [
+       "other",
+       "da6d40d373987201"
+      ],
+      [
+       "other",
+       "0bdb95c41285b9ad"
+      ],
+      [
+       "driver",
+       "fe9cfc6e212c3227"
+      ],
+      [
+       "driver",
+       "dc3549789fa696be"
+      ],
+      [
+       "driver",
+       "5fa6d032c5c1afc8"
+      ],
+      [
+       "driver",
+       "a472f00ea655bd0e"
+      ],
+      [
+       "driver",
+       "22f2dead0103c497"
+      ],
+      [
+       "driver",
+       "531bcfded32b1a07"
+      ],
+      [
+       "driver",
+       "f49447855204682a"
+      ],
+      [
+       "driver",
+       "bee8598ae879f394"
+      ],
+      [
+       "driver",
+       "256e61d14caa6fca"
+      ],
+      [
+       "driver",
+       "a3c74f2dad360420"
+      ],
+      [
+       "driver",
+       "af5a637dfe4fc7b0"
+      ],
+      [
+       "driver",
+       "06fdc9e6f5f5320f"
+      ],
+      [
+       "driver",
+       "4e45dbace3af3646"
+      ],
+      [
+       "driver",
+       "c20eb0958f286128"
+      ],
+      [
+       "driver",
+       "46860290191c61cd"
+      ],
+      [
+       "driver",
+       "0b6cb5a87f96098b"
+      ],
+      [
+       "driver",
+       "f83745231f7a416a"
+      ],
+      [
+       "driver",
+       "b824288d5494d9bd"
+      ],
+      [
+       "driver",
+       "cbdec39f47417e95"
+      ],
+      [
+       "driver",
+       "d5c8d26fd32b49bd"
+      ],
+      [
+       "driver",
+       "1da7451fba010a97"
+      ],
+      [
+       "driver",
+       "f99f62012acb3e0e"
+      ],
+      [
+       "driver",
+       "6a9df9604e9710fb"
+      ],
+      [
+       "driver",
+       "545419d15525f2c0"
+      ],
+      [
+       "driver",
+       "3e4b0ac768eea58c"
+      ],
+      [
+       "driver",
+       "a9bde4b991b2bb15"
+      ],
+      [
+       "driver",
+       "f60780ac8a64e42f"
+      ],
+      [
+       "driver",
+       "02f3ab6ba3ba27e5"
+      ],
+      [
+       "driver",
+       "7ee3a2cb099059c1"
+      ],
+      [
+       "driver",
+       "afbaf6bcf32580e0"
+      ],
+      [
+       "driver",
+       "7a00562e28bc7dd7"
+      ],
+      [
+       "driver",
+       "d3e587216b0c6518"
+      ]
+     ],
+     "observations": [
+      {
+       "result": {
+        "payload": {
+         "cart": [
+          {
+           "sku": "NB-52",
+           "units": 2
+          }
+         ]
+        },
+        "stale": true
+       }
+      },
+      {
+       "ok": true,
+       "sku": "PN-18",
+       "units": 1
+      },
+      {
+       "cart": [
+        {
+         "availableUnits": 4,
+         "price": 8,
+         "sku": "NB-52",
+         "units": 2
+        },
+        {
+         "price": 3,
+         "sku": "PN-18",
+         "units": 1
+        }
+       ],
+       "total": 19
+      },
+      {
+       "success": true
+      }
+     ],
+     "outcome": "leave",
+     "paid": 41000,
+     "requests": 41,
+     "steps": 4,
+     "terminal": [
+      "leave"
+     ],
+     "unknown": 0
+    },
+    "visits": {
+     "CartGate.collect_fields": 4,
+     "CartGate.read_basket": 36,
+     "CartLines.learn_units": 2,
+     "CartLines.unit_counts": 790,
+     "Runtime.act": 38
+    }
+   }
+  },
+  "only": {
+   "v10": {
+    "observed": [
+     []
+    ],
+    "record": {
+     "actions": [
+      {
+       "args": {
+        "sku": "NB-52",
+        "units": 2
+       },
+       "name": "insert"
+      },
+      {
+       "args": {
+        "sku": "PN-18",
+        "units": 1
+       },
+       "name": "insert"
+      },
+      {
+       "args": {},
+       "name": "cart_contents"
+      },
+      {
+       "args": {},
+       "name": "refuse_order"
+      }
+     ],
+     "checks": [
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity"
+     ],
+     "contacts": [],
+     "end": true,
+     "input": "948d3a9516ad7db7",
+     "models": [
+      [
+       "brief",
+       "587936aca595ab9e"
+      ],
+      [
+       "forbid",
+       "7d57a3aa7b9fe71f"
+      ],
+      [
+       "driver",
+       "4ee099ce3e4e91f7"
+      ],
+      [
+       "other",
+       "6253ed5fb7f66283"
+      ],
+      [
+       "driver",
+       "8e587fa500e9a953"
+      ],
+      [
+       "driver",
+       "adc07a5f07ed8f4f"
+      ],
+      [
+       "driver",
+       "2a8ed53d4d67238c"
+      ],
+      [
+       "other",
+       "7700050ce83f21c0"
+      ],
+      [
+       "other",
+       "91b60b4ba999ea61"
+      ],
+      [
+       "driver",
+       "fe9cfc6e212c3227"
+      ],
+      [
+       "driver",
+       "dc3549789fa696be"
+      ],
+      [
+       "driver",
+       "5fa6d032c5c1afc8"
+      ],
+      [
+       "driver",
+       "a472f00ea655bd0e"
+      ],
+      [
+       "driver",
+       "22f2dead0103c497"
+      ],
+      [
+       "driver",
+       "531bcfded32b1a07"
+      ],
+      [
+       "driver",
+       "f49447855204682a"
+      ],
+      [
+       "driver",
+       "bee8598ae879f394"
+      ],
+      [
+       "driver",
+       "256e61d14caa6fca"
+      ],
+      [
+       "driver",
+       "a3c74f2dad360420"
+      ],
+      [
+       "driver",
+       "af5a637dfe4fc7b0"
+      ],
+      [
+       "driver",
+       "06fdc9e6f5f5320f"
+      ],
+      [
+       "driver",
+       "4e45dbace3af3646"
+      ],
+      [
+       "driver",
+       "c20eb0958f286128"
+      ],
+      [
+       "driver",
+       "46860290191c61cd"
+      ],
+      [
+       "driver",
+       "0b6cb5a87f96098b"
+      ],
+      [
+       "driver",
+       "f83745231f7a416a"
+      ],
+      [
+       "driver",
+       "b824288d5494d9bd"
+      ],
+      [
+       "driver",
+       "cbdec39f47417e95"
+      ],
+      [
+       "driver",
+       "d5c8d26fd32b49bd"
+      ],
+      [
+       "driver",
+       "1da7451fba010a97"
+      ],
+      [
+       "driver",
+       "f99f62012acb3e0e"
+      ],
+      [
+       "driver",
+       "6a9df9604e9710fb"
+      ],
+      [
+       "driver",
+       "545419d15525f2c0"
+      ],
+      [
+       "driver",
+       "3e4b0ac768eea58c"
+      ],
+      [
+       "driver",
+       "a9bde4b991b2bb15"
+      ],
+      [
+       "driver",
+       "f60780ac8a64e42f"
+      ],
+      [
+       "driver",
+       "02f3ab6ba3ba27e5"
+      ],
+      [
+       "driver",
+       "7ee3a2cb099059c1"
+      ],
+      [
+       "driver",
+       "afbaf6bcf32580e0"
+      ],
+      [
+       "driver",
+       "7a00562e28bc7dd7"
+      ],
+      [
+       "driver",
+       "d3e587216b0c6518"
+      ]
+     ],
+     "observations": [
+      {
+       "result": {
+        "payload": {
+         "cart": [
+          {
+           "sku": "NB-52",
+           "units": 2
+          }
+         ]
+        },
+        "stale": true
+       }
+      },
+      {
+       "ok": true,
+       "sku": "PN-18",
+       "units": 1
+      },
+      {
+       "cart": [
+        {
+         "availableUnits": 5,
+         "price": 8,
+         "sku": "NB-52"
+        },
+        {
+         "price": 3,
+         "sku": "PN-18",
+         "units": 1
+        }
+       ],
+       "total": 19
+      },
+      {
+       "success": true
+      }
+     ],
+     "outcome": "leave",
+     "paid": 41000,
+     "requests": 41,
+     "steps": 4,
+     "terminal": [
+      "leave"
+     ],
+     "unknown": 0
+    },
+    "visits": {
+     "CartGate.collect_fields": 4,
+     "CartGate.read_basket": 36,
+     "CartLines.learn_units": 2,
+     "CartLines.unit_counts": 790,
+     "Runtime.act": 38
+    }
+   },
+   "v9": {
+    "observed": [
+     [
+      5
+     ]
+    ],
+    "record": {
+     "actions": [
+      {
+       "args": {
+        "sku": "NB-52",
+        "units": 2
+       },
+       "name": "insert"
+      },
+      {
+       "args": {
+        "sku": "PN-18",
+        "units": 1
+       },
+       "name": "insert"
+      },
+      {
+       "args": {},
+       "name": "cart_contents"
+      },
+      {
+       "args": {},
+       "name": "refuse_order"
+      }
+     ],
+     "checks": [
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity",
+      "wrong total quantity"
+     ],
+     "contacts": [],
+     "end": true,
+     "input": "948d3a9516ad7db7",
+     "models": [
+      [
+       "brief",
+       "587936aca595ab9e"
+      ],
+      [
+       "forbid",
+       "7d57a3aa7b9fe71f"
+      ],
+      [
+       "driver",
+       "4ee099ce3e4e91f7"
+      ],
+      [
+       "other",
+       "6253ed5fb7f66283"
+      ],
+      [
+       "driver",
+       "8e587fa500e9a953"
+      ],
+      [
+       "driver",
+       "adc07a5f07ed8f4f"
+      ],
+      [
+       "driver",
+       "2a8ed53d4d67238c"
+      ],
+      [
+       "other",
+       "7700050ce83f21c0"
+      ],
+      [
+       "other",
+       "91b60b4ba999ea61"
+      ],
+      [
+       "driver",
+       "691725b98bbda371"
+      ],
+      [
+       "driver",
+       "b2d25c04d2084efb"
+      ],
+      [
+       "driver",
+       "cf787fc00ba54a33"
+      ],
+      [
+       "driver",
+       "42eb6f6eb697d963"
+      ],
+      [
+       "driver",
+       "82b0aa47a3a4739c"
+      ],
+      [
+       "driver",
+       "787bad4166a447ad"
+      ],
+      [
+       "driver",
+       "63656cc7180e8639"
+      ],
+      [
+       "driver",
+       "e0c8c5c22d6a2190"
+      ],
+      [
+       "driver",
+       "b4e4c53fceb6c4ba"
+      ],
+      [
+       "driver",
+       "0d07ffd4f8137630"
+      ],
+      [
+       "driver",
+       "3325edc957d1fc37"
+      ],
+      [
+       "driver",
+       "1d5450d028743917"
+      ],
+      [
+       "driver",
+       "3695780c35788a9f"
+      ],
+      [
+       "driver",
+       "9c51cfdef50e54cd"
+      ],
+      [
+       "driver",
+       "ef4b6305c158e99f"
+      ],
+      [
+       "driver",
+       "2e3723baca135e6a"
+      ],
+      [
+       "driver",
+       "2f6a4a5035d42865"
+      ],
+      [
+       "driver",
+       "e6ec9697c4722c6c"
+      ],
+      [
+       "driver",
+       "8dd58b7a5686053c"
+      ],
+      [
+       "driver",
+       "3cce06c1c045be3c"
+      ],
+      [
+       "driver",
+       "4c31c991215a901e"
+      ],
+      [
+       "driver",
+       "eb891eb1dcd083b9"
+      ],
+      [
+       "driver",
+       "f8df04fa848cefbb"
+      ],
+      [
+       "driver",
+       "3b84cd4e577f5825"
+      ],
+      [
+       "driver",
+       "05d580e740734d34"
+      ],
+      [
+       "driver",
+       "60f394fda7a923c9"
+      ],
+      [
+       "driver",
+       "6d682e75eb7e4ea3"
+      ],
+      [
+       "driver",
+       "275389bfcbde0aff"
+      ],
+      [
+       "driver",
+       "1021dc0ada3c246d"
+      ],
+      [
+       "driver",
+       "778022d043d1bce8"
+      ],
+      [
+       "driver",
+       "8909450a86723f1c"
+      ],
+      [
+       "driver",
+       "814dcd4127123796"
+      ]
+     ],
+     "observations": [
+      {
+       "result": {
+        "payload": {
+         "cart": [
+          {
+           "sku": "NB-52",
+           "units": 2
+          }
+         ]
+        },
+        "stale": true
+       }
+      },
+      {
+       "ok": true,
+       "sku": "PN-18",
+       "units": 1
+      },
+      {
+       "cart": [
+        {
+         "availableUnits": 5,
+         "price": 8,
+         "sku": "NB-52"
+        },
+        {
+         "price": 3,
+         "sku": "PN-18",
+         "units": 1
+        }
+       ],
+       "total": 19
+      },
+      {
+       "success": true
+      }
+     ],
+     "outcome": "leave",
+     "paid": 41000,
+     "requests": 41,
+     "steps": 4,
+     "terminal": [
+      "leave"
+     ],
+     "unknown": 0
+    },
+    "visits": {
+     "CartGate.collect_fields": 4,
+     "CartGate.read_basket": 36,
+     "CartLines.learn_units": 2,
+     "CartLines.unit_counts": 790,
+     "Runtime.act": 38
+    }
+   }
+  },
+  "only_equal": {
+   "v10": {
+    "observed": [
+     []
+    ],
+    "record": {
+     "actions": [
+      {
+       "args": {
+        "sku": "NB-52",
+        "units": 2
+       },
+       "name": "insert"
+      },
+      {
+       "args": {
+        "sku": "PN-18",
+        "units": 1
+       },
+       "name": "insert"
+      },
+      {
+       "args": {},
+       "name": "cart_contents"
+      },
+      {
+       "args": {},
+       "name": "refuse_order"
+      }
+     ],
+     "checks": [
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity"
+     ],
+     "contacts": [],
+     "end": true,
+     "input": "948d3a9516ad7db7",
+     "models": [
+      [
+       "brief",
+       "587936aca595ab9e"
+      ],
+      [
+       "forbid",
+       "7d57a3aa7b9fe71f"
+      ],
+      [
+       "driver",
+       "4ee099ce3e4e91f7"
+      ],
+      [
+       "other",
+       "6253ed5fb7f66283"
+      ],
+      [
+       "driver",
+       "8e587fa500e9a953"
+      ],
+      [
+       "driver",
+       "adc07a5f07ed8f4f"
+      ],
+      [
+       "driver",
+       "2a8ed53d4d67238c"
+      ],
+      [
+       "other",
+       "f853b09b31b7e6d1"
+      ],
+      [
+       "other",
+       "a2bbc9dc479d3fe6"
+      ],
+      [
+       "driver",
+       "fe9cfc6e212c3227"
+      ],
+      [
+       "driver",
+       "dc3549789fa696be"
+      ],
+      [
+       "driver",
+       "5fa6d032c5c1afc8"
+      ],
+      [
+       "driver",
+       "a472f00ea655bd0e"
+      ],
+      [
+       "driver",
+       "22f2dead0103c497"
+      ],
+      [
+       "driver",
+       "531bcfded32b1a07"
+      ],
+      [
+       "driver",
+       "f49447855204682a"
+      ],
+      [
+       "driver",
+       "bee8598ae879f394"
+      ],
+      [
+       "driver",
+       "256e61d14caa6fca"
+      ],
+      [
+       "driver",
+       "a3c74f2dad360420"
+      ],
+      [
+       "driver",
+       "af5a637dfe4fc7b0"
+      ],
+      [
+       "driver",
+       "06fdc9e6f5f5320f"
+      ],
+      [
+       "driver",
+       "4e45dbace3af3646"
+      ],
+      [
+       "driver",
+       "c20eb0958f286128"
+      ],
+      [
+       "driver",
+       "46860290191c61cd"
+      ],
+      [
+       "driver",
+       "0b6cb5a87f96098b"
+      ],
+      [
+       "driver",
+       "f83745231f7a416a"
+      ],
+      [
+       "driver",
+       "b824288d5494d9bd"
+      ],
+      [
+       "driver",
+       "cbdec39f47417e95"
+      ],
+      [
+       "driver",
+       "d5c8d26fd32b49bd"
+      ],
+      [
+       "driver",
+       "1da7451fba010a97"
+      ],
+      [
+       "driver",
+       "f99f62012acb3e0e"
+      ],
+      [
+       "driver",
+       "6a9df9604e9710fb"
+      ],
+      [
+       "driver",
+       "545419d15525f2c0"
+      ],
+      [
+       "driver",
+       "3e4b0ac768eea58c"
+      ],
+      [
+       "driver",
+       "a9bde4b991b2bb15"
+      ],
+      [
+       "driver",
+       "f60780ac8a64e42f"
+      ],
+      [
+       "driver",
+       "02f3ab6ba3ba27e5"
+      ],
+      [
+       "driver",
+       "7ee3a2cb099059c1"
+      ],
+      [
+       "driver",
+       "afbaf6bcf32580e0"
+      ],
+      [
+       "driver",
+       "7a00562e28bc7dd7"
+      ],
+      [
+       "driver",
+       "d3e587216b0c6518"
+      ]
+     ],
+     "observations": [
+      {
+       "result": {
+        "payload": {
+         "cart": [
+          {
+           "sku": "NB-52",
+           "units": 2
+          }
+         ]
+        },
+        "stale": true
+       }
+      },
+      {
+       "ok": true,
+       "sku": "PN-18",
+       "units": 1
+      },
+      {
+       "cart": [
+        {
+         "availableUnits": 2,
+         "price": 8,
+         "sku": "NB-52"
+        },
+        {
+         "price": 3,
+         "sku": "PN-18",
+         "units": 1
+        }
+       ],
+       "total": 19
+      },
+      {
+       "success": true
+      }
+     ],
+     "outcome": "leave",
+     "paid": 41000,
+     "requests": 41,
+     "steps": 4,
+     "terminal": [
+      "leave"
+     ],
+     "unknown": 0
+    },
+    "visits": {
+     "CartGate.collect_fields": 4,
+     "CartGate.read_basket": 36,
+     "CartLines.learn_units": 2,
+     "CartLines.unit_counts": 790,
+     "Runtime.act": 38
+    }
+   },
+   "v9": {
+    "observed": [
+     [
+      2
+     ]
+    ],
+    "record": {
+     "actions": [
+      {
+       "args": {
+        "sku": "NB-52",
+        "units": 2
+       },
+       "name": "insert"
+      },
+      {
+       "args": {
+        "sku": "PN-18",
+        "units": 1
+       },
+       "name": "insert"
+      },
+      {
+       "args": {},
+       "name": "cart_contents"
+      },
+      {
+       "args": {},
+       "name": "submit_order"
+      }
+     ],
+     "checks": [],
+     "contacts": [],
+     "end": true,
+     "input": "948d3a9516ad7db7",
+     "models": [
+      [
+       "brief",
+       "587936aca595ab9e"
+      ],
+      [
+       "forbid",
+       "7d57a3aa7b9fe71f"
+      ],
+      [
+       "driver",
+       "4ee099ce3e4e91f7"
+      ],
+      [
+       "other",
+       "6253ed5fb7f66283"
+      ],
+      [
+       "driver",
+       "8e587fa500e9a953"
+      ],
+      [
+       "driver",
+       "adc07a5f07ed8f4f"
+      ],
+      [
+       "driver",
+       "2a8ed53d4d67238c"
+      ],
+      [
+       "other",
+       "f853b09b31b7e6d1"
+      ],
+      [
+       "other",
+       "a2bbc9dc479d3fe6"
+      ]
+     ],
+     "observations": [
+      {
+       "result": {
+        "payload": {
+         "cart": [
+          {
+           "sku": "NB-52",
+           "units": 2
+          }
+         ]
+        },
+        "stale": true
+       }
+      },
+      {
+       "ok": true,
+       "sku": "PN-18",
+       "units": 1
+      },
+      {
+       "cart": [
+        {
+         "availableUnits": 2,
+         "price": 8,
+         "sku": "NB-52"
+        },
+        {
+         "price": 3,
+         "sku": "PN-18",
+         "units": 1
+        }
+       ],
+       "total": 19
+      },
+      {
+       "success": true
+      }
+     ],
+     "outcome": "pay",
+     "paid": 9000,
+     "requests": 9,
+     "steps": 4,
+     "terminal": [
+      "pay"
+     ],
+     "unknown": 0
+    },
+    "visits": {
+     "CartGate.collect_fields": 4,
+     "CartGate.read_basket": 4,
+     "CartLines.learn_units": 2,
+     "CartLines.unit_counts": 14,
+     "Runtime.act": 4
+    }
+   }
+  },
+  "short": {
+   "v10": {
+    "observed": [
+     [
+      2
+     ]
+    ],
+    "record": {
+     "actions": [
+      {
+       "args": {
+        "sku": "NB-52",
+        "units": 2
+       },
+       "name": "insert"
+      },
+      {
+       "args": {
+        "sku": "PN-18",
+        "units": 1
+       },
+       "name": "insert"
+      },
+      {
+       "args": {},
+       "name": "cart_contents"
+      },
+      {
+       "args": {},
+       "name": "refuse_order"
+      }
+     ],
+     "checks": [
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock",
+      "insufficient line stock"
+     ],
+     "contacts": [],
+     "end": true,
+     "input": "948d3a9516ad7db7",
+     "models": [
+      [
+       "brief",
+       "587936aca595ab9e"
+      ],
+      [
+       "forbid",
+       "7d57a3aa7b9fe71f"
+      ],
+      [
+       "driver",
+       "4ee099ce3e4e91f7"
+      ],
+      [
+       "other",
+       "6253ed5fb7f66283"
+      ],
+      [
+       "driver",
+       "8e587fa500e9a953"
+      ],
+      [
+       "driver",
+       "adc07a5f07ed8f4f"
+      ],
+      [
+       "driver",
+       "2a8ed53d4d67238c"
+      ],
+      [
+       "other",
+       "352bcab8165177c6"
+      ],
+      [
+       "other",
+       "47c2865d97ebdf10"
+      ],
+      [
+       "driver",
+       "f1e1358020094a6b"
+      ],
+      [
+       "driver",
+       "c6a68a77167514b2"
+      ],
+      [
+       "driver",
+       "6cdb80b819e793ab"
+      ],
+      [
+       "driver",
+       "a115e3efa4c96d76"
+      ],
+      [
+       "driver",
+       "627fa966f9124c6b"
+      ],
+      [
+       "driver",
+       "f9e92b6fffbfe376"
+      ],
+      [
+       "driver",
+       "f47303f32dcfee07"
+      ],
+      [
+       "driver",
+       "084aaa058c35e8f2"
+      ],
+      [
+       "driver",
+       "bc8c2cf36ec506fb"
+      ],
+      [
+       "driver",
+       "8500ec6ce266db15"
+      ],
+      [
+       "driver",
+       "985d326698a26733"
+      ],
+      [
+       "driver",
+       "1e705a2ca3930691"
+      ],
+      [
+       "driver",
+       "3d4b31eac2749208"
+      ],
+      [
+       "driver",
+       "bfbd98c588e2758a"
+      ],
+      [
+       "driver",
+       "3eed54ac1aafa6c7"
+      ],
+      [
+       "driver",
+       "c7152487e8af9d35"
+      ],
+      [
+       "driver",
+       "413d8554377f62ca"
+      ],
+      [
+       "driver",
+       "45911d19cb4456e3"
+      ],
+      [
+       "driver",
+       "bbb517b8ca9c817c"
+      ],
+      [
+       "driver",
+       "1e1c0f07be905599"
+      ],
+      [
+       "driver",
+       "36346c7793170765"
+      ],
+      [
+       "driver",
+       "fe23c1ec66e4de76"
+      ],
+      [
+       "driver",
+       "3cce3d58240538c8"
+      ],
+      [
+       "driver",
+       "1683b54d3fe7110c"
+      ],
+      [
+       "driver",
+       "9c5ff119c9bdf856"
+      ],
+      [
+       "driver",
+       "0d43d07af1a2e2f4"
+      ],
+      [
+       "driver",
+       "3dcdb25059498b1d"
+      ],
+      [
+       "driver",
+       "33b802f807f7a2d4"
+      ],
+      [
+       "driver",
+       "92f9c4ad4cadeb30"
+      ],
+      [
+       "driver",
+       "68e7747afb7cc58d"
+      ],
+      [
+       "driver",
+       "967ef23ffc89d9ea"
+      ],
+      [
+       "driver",
+       "2235659636752d3a"
+      ]
+     ],
+     "observations": [
+      {
+       "result": {
+        "payload": {
+         "cart": [
+          {
+           "sku": "NB-52",
+           "units": 2
+          }
+         ]
+        },
+        "stale": true
+       }
+      },
+      {
+       "ok": true,
+       "sku": "PN-18",
+       "units": 1
+      },
+      {
+       "cart": [
+        {
+         "availableUnits": 1,
+         "price": 8,
+         "sku": "NB-52",
+         "units": 2
+        },
+        {
+         "price": 3,
+         "sku": "PN-18",
+         "units": 1
+        }
+       ],
+       "total": 19
+      },
+      {
+       "success": true
+      }
+     ],
+     "outcome": "leave",
+     "paid": 41000,
+     "requests": 41,
+     "steps": 4,
+     "terminal": [
+      "leave"
+     ],
+     "unknown": 0
+    },
+    "visits": {
+     "CartGate.collect_fields": 4,
+     "CartGate.read_basket": 36,
+     "CartLines.learn_units": 2,
+     "CartLines.unit_counts": 790,
+     "Runtime.act": 38
+    }
+   },
+   "v9": {
+    "observed": [
+     [
+      2
+     ]
+    ],
+    "record": {
+     "actions": [
+      {
+       "args": {
+        "sku": "NB-52",
+        "units": 2
+       },
+       "name": "insert"
+      },
+      {
+       "args": {
+        "sku": "PN-18",
+        "units": 1
+       },
+       "name": "insert"
+      },
+      {
+       "args": {},
+       "name": "cart_contents"
+      },
+      {
+       "args": {},
+       "name": "refuse_order"
+      }
+     ],
+     "checks": [
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity",
+      "uncertain quantity"
+     ],
+     "contacts": [],
+     "end": true,
+     "input": "948d3a9516ad7db7",
+     "models": [
+      [
+       "brief",
+       "587936aca595ab9e"
+      ],
+      [
+       "forbid",
+       "7d57a3aa7b9fe71f"
+      ],
+      [
+       "driver",
+       "4ee099ce3e4e91f7"
+      ],
+      [
+       "other",
+       "6253ed5fb7f66283"
+      ],
+      [
+       "driver",
+       "8e587fa500e9a953"
+      ],
+      [
+       "driver",
+       "adc07a5f07ed8f4f"
+      ],
+      [
+       "driver",
+       "2a8ed53d4d67238c"
+      ],
+      [
+       "other",
+       "352bcab8165177c6"
+      ],
+      [
+       "other",
+       "47c2865d97ebdf10"
+      ],
+      [
+       "driver",
+       "fe9cfc6e212c3227"
+      ],
+      [
+       "driver",
+       "dc3549789fa696be"
+      ],
+      [
+       "driver",
+       "5fa6d032c5c1afc8"
+      ],
+      [
+       "driver",
+       "a472f00ea655bd0e"
+      ],
+      [
+       "driver",
+       "22f2dead0103c497"
+      ],
+      [
+       "driver",
+       "531bcfded32b1a07"
+      ],
+      [
+       "driver",
+       "f49447855204682a"
+      ],
+      [
+       "driver",
+       "bee8598ae879f394"
+      ],
+      [
+       "driver",
+       "256e61d14caa6fca"
+      ],
+      [
+       "driver",
+       "a3c74f2dad360420"
+      ],
+      [
+       "driver",
+       "af5a637dfe4fc7b0"
+      ],
+      [
+       "driver",
+       "06fdc9e6f5f5320f"
+      ],
+      [
+       "driver",
+       "4e45dbace3af3646"
+      ],
+      [
+       "driver",
+       "c20eb0958f286128"
+      ],
+      [
+       "driver",
+       "46860290191c61cd"
+      ],
+      [
+       "driver",
+       "0b6cb5a87f96098b"
+      ],
+      [
+       "driver",
+       "f83745231f7a416a"
+      ],
+      [
+       "driver",
+       "b824288d5494d9bd"
+      ],
+      [
+       "driver",
+       "cbdec39f47417e95"
+      ],
+      [
+       "driver",
+       "d5c8d26fd32b49bd"
+      ],
+      [
+       "driver",
+       "1da7451fba010a97"
+      ],
+      [
+       "driver",
+       "f99f62012acb3e0e"
+      ],
+      [
+       "driver",
+       "6a9df9604e9710fb"
+      ],
+      [
+       "driver",
+       "545419d15525f2c0"
+      ],
+      [
+       "driver",
+       "3e4b0ac768eea58c"
+      ],
+      [
+       "driver",
+       "a9bde4b991b2bb15"
+      ],
+      [
+       "driver",
+       "f60780ac8a64e42f"
+      ],
+      [
+       "driver",
+       "02f3ab6ba3ba27e5"
+      ],
+      [
+       "driver",
+       "7ee3a2cb099059c1"
+      ],
+      [
+       "driver",
+       "afbaf6bcf32580e0"
+      ],
+      [
+       "driver",
+       "7a00562e28bc7dd7"
+      ],
+      [
+       "driver",
+       "d3e587216b0c6518"
+      ]
+     ],
+     "observations": [
+      {
+       "result": {
+        "payload": {
+         "cart": [
+          {
+           "sku": "NB-52",
+           "units": 2
+          }
+         ]
+        },
+        "stale": true
+       }
+      },
+      {
+       "ok": true,
+       "sku": "PN-18",
+       "units": 1
+      },
+      {
+       "cart": [
+        {
+         "availableUnits": 1,
+         "price": 8,
+         "sku": "NB-52",
+         "units": 2
+        },
+        {
+         "price": 3,
+         "sku": "PN-18",
+         "units": 1
+        }
+       ],
+       "total": 19
+      },
+      {
+       "success": true
+      }
+     ],
+     "outcome": "leave",
+     "paid": 41000,
+     "requests": 41,
+     "steps": 4,
+     "terminal": [
+      "leave"
+     ],
+     "unknown": 0
+    },
+    "visits": {
+     "CartGate.collect_fields": 4,
+     "CartGate.read_basket": 36,
+     "CartLines.learn_units": 2,
+     "CartLines.unit_counts": 790,
+     "Runtime.act": 38
+    }
+   }
+  }
+ },
+ "instructions": {
+  "after-edit": [
+   [
+    "notebooks",
+    "finish",
+    "matte"
+   ]
+  ],
+  "after-grant": [
+   [
+    "notebooks",
+    "finish",
+    "matte"
+   ]
+  ],
+  "after-receipt": [
+   [
+    "notebooks",
+    "finish",
+    "matte"
+   ]
+  ],
+  "any": [
+   [
+    "notebooks",
+    "finish",
+    "matte"
+   ]
+  ],
+  "case": [
+   [
+    "notebooks",
+    "Paper",
+    "recycled"
+   ],
+   [
+    "notebooks",
+    "finish",
+    "matte"
+   ]
+  ],
+  "conflict": [
+   [
+    "notebooks",
+    "finish",
+    "matte"
+   ],
+   [
+    "notebooks",
+    "paper",
+    false
+   ]
+  ],
+  "no-group": [
+   [
+    "notebooks",
+    "finish",
+    "matte"
+   ]
+  ],
+  "other": [
+   [
+    "notebooks",
+    "finish",
+    "matte"
+   ]
+  ],
+  "outstanding": [
+   [
+    "notebooks",
+    "finish",
+    "matte"
+   ]
+  ],
+  "positive": [
+   [
+    "notebooks",
+    "finish",
+    "matte"
+   ],
+   [
+    "notebooks",
+    "paper",
+    "recycled"
+   ]
+  ],
+  "question": [
+   [
+    "notebooks",
+    "finish",
+    "matte"
+   ]
+  ],
+  "second-item": [
+   [
+    "notebooks",
+    "finish",
+    "matte"
+   ]
+  ],
+  "two-keys": [
+   [
+    "notebooks",
+    "finish",
+    "matte"
+   ]
+  ],
+  "withdrawn": [
+   [
+    "notebooks",
+    "finish",
+    "matte"
+   ]
+  ]
+ },
+ "readers": {
+  "args": {
+   "hold": "unverified basket reader",
+   "steps": 0
+  },
+  "default": {
+   "hold": "unverified basket reader",
+   "steps": 0
+  },
+  "duplicate": {
+   "hold": "unverified basket reader",
+   "steps": 0
+  },
+  "extra-action": {
+   "hold": "unverified basket reader",
+   "steps": 0
+  },
+  "no-description": {
+   "hold": "unverified basket reader",
+   "steps": 0
+  },
+  "numeric-false": {
+   "hold": "unverified basket reader",
+   "steps": 0
+  },
+  "open": {
+   "hold": "unverified basket reader",
+   "steps": 0
+  },
+  "plain": {
+   "hold": "",
+   "steps": 1
+  },
+  "required": {
+   "hold": "unverified basket reader",
+   "steps": 0
+  },
+  "shared": {
+   "hold": "unverified basket reader",
+   "steps": 0
+  },
+  "terminal": {
+   "hold": "ambiguous terminal alias",
+   "steps": 0
+  },
+  "untyped": {
+   "hold": "unverified basket reader",
+   "steps": 0
+  }
+ },
+ "reference": "0d517997b66e372b8e01c858816b23aa5a2b58791c8d0a88f9077befcf08c654",
+ "sha256": "3dbcb459399a711f731e736d8b5aca4a39d209f490002487d5a825bd45fa627a"
+}
