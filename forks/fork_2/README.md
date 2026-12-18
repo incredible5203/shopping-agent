@@ -10,6 +10,12 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 18, 2026.** The [v34 development build](build-log-agent-v34-Codex.md)
+retains checkout conditions across factual observations and verified product choices.
+It also recognizes additional paired prohibitions and edit-only renewals.
+The [independent stores](analysis/v34-build/README.md) preserved the previous clean
+traces. Unauthorized payments and edits remain, so submission is blocked.
+
 **December 18, 2026.** The [v34 development plan](update-plan-agent-v34-Codex-2026-12-18.md)
 traces unauthorized payments and cart writes from [buyer instructions to dispatch](analysis/v34-plan/authority-Codex.md).
 The [offline comparisons](analysis/v34-plan/README.md) support four limited changes.
