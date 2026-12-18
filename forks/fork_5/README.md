@@ -282,3 +282,9 @@ The next development scope reconciles budget, question and live currency checks 
 The build checks agreement between budget, basket, consent wording and live offer currency. It extends verified approval questions, checks material evidence per listing and permits a narrow correction to stale edit advice. A new counterexample led to one refinement of the planned exclusion check. An unknown or mixed material cannot establish an alternative to a prohibited material. All 18 supported choices in 74 additional histories survive and all 56 disputed choices stop.
 
 The distribution reproduces the 3,559 primary pairs. It retains 129 verified purchases in the property cases and recovers six. Twelve feasible refusals remain. All 12 wrong-unit payments in 33 additional currency controls stop. One separate case reaches uncertain settlement and stays unresolved without a repeat attempt. The 14 eligible rewrites among 137 historical proposals do not establish later outcomes. Release remains on hold. There was no v13 paid evaluation or submission.
+
+## Frozen v13 review and v14 decision · 2026-12-18
+
+[Decision and rollback](update-plan-agent-v14-Codex-2026-12-18.md) · [Investigation](analysis/v14-plan/README.md) · [2,612 paired decisions](analysis/v14-plan/effects.csv) · [Verifier](analysis/v14-plan/verify14.py)
+
+Select a pre-write price suggestion for fully supported offers under an explicit minimum objective. In 540 controlled decisions the selected experiment preserves 308 correct orders and 90 necessary refusals, recovers 28 purchases and leaves 66 avoidable refusals and 48 above-minimum payments. Ignoring advice produces no gain. Keep title-based approval expansion, automatic cart repair and final price vetoes out of this change. Preserve the two inherited comparison failures and the new price-history difference. V13 remains frozen. Release stays on hold.
