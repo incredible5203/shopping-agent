@@ -376,3 +376,7 @@ The [freeze check](analysis/v26-build/freeze.py) recorded [v26](agent_v26.json) 
 ## December 18 · v27 implementation
 
 [The physical v27 build](analysis/v27-build/README.md) implements the [RAF decision](update-plan-agent-v27-2026-12-18.md) at 897,749 bytes. It preserves product requirements after one rejected group of reads, clarifies selected approval questions and checks conflicting fabric replies. [The audit](analysis/v27-build/out/verified.json) compares both physical files, 106 checks per file and 486 further scripted observations. Accepted groups, combined approval and ending duties, some interview answers, repeat payment and recovery after blocked orders remain open. Release stays on hold. No new paid run or submission.
+
+## December 18 · v27 freeze
+
+[The v27 record](agent_v27.json) identifies build `7aeab528e7e07eb1b7695b05c20933b6781d2389`. [The archive](agent_v27.py), working source and distribution match at 897,749 bytes with SHA-256 `ec474d6658ab4fb96af2c5dfbeb14dec18eb80a4b3081d812955ca0c007a7abf`. [The fresh gate](dist/gate-v27.json) passed 434 comparisons. All 22 earlier frozen agents and their records remain unchanged. [The verification report](analysis/v27-build/README.md) details remaining approval, payment, product and recovery risks. Release stays on hold. No paid v27 evaluation or submission was run.
