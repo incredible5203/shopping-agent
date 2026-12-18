@@ -1,6 +1,6 @@
 # fork_5 · MAGIC v3
 
-**Frozen at [v11](agent_v11.py) on 2026-12-18.** Release remains on hold. [Checks and limitations](analysis/v11/README.md) · [Version record](agent_v11.json)
+**Frozen at [v12](agent_v12.py) on 2026-12-18.** Release remains on hold. [Checks and limitations](analysis/v12/README.md) · [Version record](agent_v12.json)
 
 | Provenance | Record |
 | --- | --- |
@@ -29,6 +29,7 @@ The user selected MAGIC v3 and requested an exact reference. Its public record c
 | [v9](agent_v9.py) · 2026-12-18 | `5b7937aaa2f98c709e53c17d155bb7fbfdbcf513` · no added identity | 849,561 · `0d517997b66e372b8e01c858816b23aa5a2b58791c8d0a88f9077befcf08c654` | [Record](agent_v9.json) · [build](analysis/v9/gates.json) · [comparison](analysis/v9/audit.json) · [offline checks](analysis/v9/checks.json) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 | [v10](agent_v10.py) · 2026-12-18 | `e4ed20c7c3f9eca699ef716888e512b060a004ff` · no added identity | 852,898 · `a440004065b50b7faa932db829fe39ca3614fa04133a2944739f34ad266703d7` | [Record](agent_v10.json) · [build](analysis/v10/gates.json) · [comparison](analysis/v10/audit.json) · [offline checks](analysis/v10/README.md) · [paid simulation, 279/540](analysis/v10-paid/README.md) | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 | [v11](agent_v11.py) · 2026-12-18 | `bf2f03d599712c78cd681a3db5f99db3e5ef89da` · no added identity | 858,816 · `3dbcb459399a711f731e736d8b5aca4a39d209f490002487d5a825bd45fa627a` | [Record](agent_v11.json) · [build](analysis/v11/gates.json) · [comparison](analysis/v11/audit.json) · [offline checks](analysis/v11/README.md) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
+| [v12](agent_v12.py) · 2026-12-18 | `f93c9d528317a0f95f532a5eca620677fe00c9f6` · no added identity | 861,743 · `c6fb1f4a1736df9ee4b3a1426c406647f1aa4fbc087bdd6b945bf1de2fc57901` | [Record](agent_v12.json) · [build](analysis/v12/gates.json) · [comparison](analysis/v12/audit.json) · [offline checks](analysis/v12/README.md) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 
 All four v0 copies matched at capture. The 900,000-byte exclusive limit leaves room for 77,976 bytes. The builder found 495 comments and no new team identity, task-identity or security findings. Structural and prompt Jaccard against the source both equal 1.0. No substantive change was made. The builder's diagnostic similarity flag does not establish originality. Its closest other fork by structure was fork_2 v0 (0.478304 structural, 0.914701 prompt, 728 normalized function matches). These measurements alone cannot establish lineage.
 
@@ -258,3 +259,11 @@ In the 80 alternate stores, two earlier successes survived and nine more purchas
 [Decision and rollback](update-plan-agent-v12-Codex-2026-12-18.md) · [Reproduction](analysis/v12-plan/README.md) · [Paired cases](analysis/v12-plan/effects.csv) · [Historical wording risk](analysis/v12-plan/projection.json)
 
 The next development scope covers approval integrity at the contact boundary and narrowly evidenced product conditions. The combined offline trial preserves all 126 verified product cases, recovers three supported choices and stops twelve unsupported payments. One unkeyed short condition still escapes in a separate store. The guarded transaction grammar withholds 132 of 137 prior questions under reconstructed labels. Its real-world cost is unknown. Basket repair, minimum price, broader interpretation and terminal recovery remain separate. V11 stays frozen. This decision created no candidate, paid evaluation or submission.
+
+## v12 freeze · 2026-12-18
+
+[Implementation and verification](analysis/v12/README.md) · [Decision](update-plan-agent-v12-Codex-2026-12-18.md) · [Execution traces](analysis/v12/independent.json) · [Behavioral checks](analysis/v12/behavior.json) · [Verifier](analysis/v12/verify.py)
+
+The working source, distribution and frozen v12 match. Direct and generic approval duties share the proposal checks. A shopper prohibition reaches the ask tool and conflicting instructions block payment. Short product requirements use scoped listing evidence. A duplicate key can disqualify one listing while an independently verified alternative remains available.
+
+The 3,350 paired histories reproduce the selected outcomes. All 126 previously verified product purchases survive. Of 15 unsupported purchases, three recover with suitable products and twelve stop. Eighteen feasible orders remain missed. One separate request with an unrecognized property still permits an unsupported purchase. In the fixed historical projection, 132 of 137 approval proposals are withheld. Real response behavior and the effect on score are unknown. Release stays on hold. No paid evaluation or submission took place.
