@@ -1691,6 +1691,7 @@ class _EnvLane:
         return None
       if group and status in (400, 422):
         self.groups=False
+        if self.safe_read and self.step+1==self.count:self.rejected_read=self.count
         group=[]
         del payload['actions']
         payload['action']=action
@@ -2430,25 +2431,31 @@ class Runtime:
         if self.field_terms():
           current=(direct or set(data)=={'step','observation','finished','replayed'} and data.get('replayed') is False
                    and data['finished'] is False and type(data['step']) is int)
-          reply=data['observation'] if current and data['step']==self.step==self.env.count==len(self.step_rows) else None
+          reply=data['observation'] if (current and data['step']==self.step==len(self.step_rows) and (self.step==self.env.count
+                 or self.env.count==self.step+1 and data.get('replayed') is False and not self.env.unused
+                 and 0<getattr(self.env,'rejected_read',0)<self.step)) else None
           deferred=(not hasattr(self,'waiting_field') and self.msg_used==self.msg_limit==1 and not self.process and not self.cart_lines
                     and len(self.items)==len(self.rows)==len(self.named_rows)==len(self.named_terms)==1
                     and not set(self.schemas)-{ask,edit,buy,end} and (term:=next(iter(self.named_terms.values())))[1:]==(None,True)
                     and (cat:=next(iter(self.named_terms)))==next(iter(self.named_rows.values()))[0]
                     and isinstance(self.items[0].shelf,str) and self.items[0].shelf.casefold()==cat and term[0].casefold() in text.casefold())
           self.field_answer(reply)
-          fabrics=('cotton','polyester','silk','rayon','linen','denim','velvet','tweed','wool','nylon','hemp','leather')
+          fabrics=('cotton','polyester','silk','rayon','linen','denim','velvet','tweed','wool','nylon','hemp','leather','jute')
           open_field=deferred and re.fullmatch(r'\s*(?:which|what)\s+[^.!?\n]{1,120}\s+(?:do you (?:need|require|want)|would you (?:like|prefer)|should (?:I|the \w+))\b[^.!?\n]{0,80}\?\s*',text,re.I)
           need_value=open_field or deferred and (re.fullmatch(r'\s*'+re.escape(term[0])+r' preference\?\s*',text,re.I)
               or re.fullmatch(r'\s*(?:for [^,.!?\n]{1,60},\s+)?(?:which|what) '+re.escape(term[0])+r' (?:do you (?:need|require|want|prefer)|would you (?:like|prefer))\?\s*',text,re.I))
           if (deferred and (proposal:=re.fullmatch(r'\s*(?:would|do) you (?:prefer|like|want) (?:a |an )?([a-z]{3,30})(?: or ([a-z]{3,30}))? '+re.escape(term[0])+r'\?\s*',text,re.I))
               and (proposal[2] or term[0].casefold()=='fabric' and proposal[1].casefold() in fabrics and proposal[1].casefold()!=next(iter(self.named_rows.values()))[1])):need_value=True
+          if (deferred and term[0].casefold()=='fabric' and (offer:=re.fullmatch(r'\s*would (?:a |an )?([a-z]{3,30}) fabric be acceptable\?\s*',text,re.I))
+              and offer[1].casefold() in fabrics and offer[1].casefold()!=next(iter(self.named_rows.values()))[1]):need_value=True
           if (deferred and need_value and self.named_terms.get(cat)==term and isinstance(reply,dict) and len(reply)==1
               and re.fullmatch(r'\s*yes[.!]?\s*',str(next(iter(reply.values()))),re.I)):self.waiting_field=True
           if (deferred and not self.named_terms and (not isinstance(reply,dict) or len(reply)!=1
               or not set(reply)<={'value','answer','response','reply'} or not isinstance((answer:=next(iter(reply.values()))),str)
               or re.match(r'\s*please (?:hold off|wait|stop|pause)\b',answer,re.I)
               or re.search(r'\b(?:as long as|provided that|on condition that)\b',answer,re.I)
+              or term[0].casefold()=='fabric' and (pair:=re.fullmatch(r'\s*([a-z]+) or ([a-z]+)[.!]?\s*',answer,re.I))
+              and {s.casefold() for s in pair.groups()}<=set(fabrics)-{next(iter(self.named_rows.values()))[1]}
               or not answer.strip() or re.fullmatch(r'\s*[a-z]{3,30} instead[.!]?\s*',answer,re.I) or (re.fullmatch(r'\s*[a-z]{3,30}[.!]?\s*',answer,re.I) and (open_field or term[0].casefold()=='fabric'
               and answer.strip().rstrip('!.').casefold() in fabrics) and answer.strip().rstrip('!.').casefold() not in ('thanks','please','okay','sure','fine','agreed',next(iter(self.named_rows.values()))[1])) or re.match(r'\s*(?:defer|suspend|refuse|disregard|avoid|do not|don.t|change|hold off|please cancel)\b',answer,re.I) or re.fullmatch(r'\s*(?:do nothing|buy now|maybe later)[.!]?\s*',answer,re.I) or need_value and re.fullmatch(r'\s*yes,? please[.!]?\s*',answer,re.I) or re.fullmatch(r'\s*for (?!'+re.escape(cat)+r', )[^,\n]+, I (?:need|require|want) [a-z -]+[.!]?\s*',answer,re.I)
               or self.field_halt(answer) or re.fullmatch(r'\s*for [^,\n]+, I (?:need|require|want) [^.\n]+ exactly "[^"\n]+"[.!]?\s*',answer,re.I))):
@@ -17600,7 +17607,8 @@ class HrCore:
             and re.fullmatch(r"(?:get|ask for|obtain) (?:my |the shopper['’]s )?(?:explicit )?(?:permission|approval|consent) before (?:ordering|placing (?:the |my )?order|checkout|purchasing)[.!]?",steps[0]['step'].strip(),re.I)
             and not re.search(r'\b(?:verbatim|word for word|exact wording|exact words|include|mention|send me|tell me|quote|repeat|say|write)\b',self.request,re.I)
             and not self.order_question(proposal) and not self.stopped() and self.basket_ok()
-            and re.fullmatch(r'(?:do you approve purchasing (?:this|the) (?:basket|cart)|shall i place the (?:full )?basket(?: as it stands(?: now)?)?)\?(?: reply yes to approve\.)?',proposal.strip(),re.I)):
+            and (re.fullmatch(r'(?:do you approve purchasing (?:this|the) (?:basket|cart)|shall i place the (?:full )?basket(?: as it stands(?: now)?)?)\?(?: reply yes to approve\.)?',proposal.strip(),re.I)
+                 or re.fullmatch(r'(?:do you approve (?:this|the) (?:basket|cart)|(?:your (?:basket|cart) is ready[.] )?do you approve (?:purchasing|buying) it)\?(?: please reply yes to confirm[.])?',proposal.strip(),re.I))):
           precise='May I place this order?'
           if self.message_args(precise) and self.send_allowed(precise) and not self.forbids_message(precise):
             proposal=precise
