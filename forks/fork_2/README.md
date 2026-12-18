@@ -10,6 +10,11 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 18, 2026.** [Frozen v33](freeze-agent-v33-Codex-2026-12-18.md)
+matches both files from `23776c6ab` and the independently regenerated candidate.
+It is the evaluation baseline. Prohibited payments and cart edits still
+block submission. No new paid evaluation was run.
+
 **December 18, 2026.** The [v33 development build](build-log-agent-v33-Codex.md)
 retains checkout conditions on verified multiword preferences and protects
 an existing stock stop on two additional replies. The [independent stores
@@ -24,7 +29,7 @@ basket changes. The plan used frozen v32 as its control.
 
 **December 17, 2026.** [Frozen v32](freeze-agent-v32-Codex-2026-12-17.md)
 matches both files from `5cc2794cb` and the complete local gate report.
-It is the evaluation baseline. Existing payment and cart authorization
+It served as the control for v33. Existing payment and cart authorization
 failures still block submission. v31 remains a development checkpoint.
 
 **December 17, 2026.** The [v32 development build](build-log-agent-v32-Codex.md)
@@ -1275,6 +1280,7 @@ submissions are added to this table and to their own ledgers, which name the ver
 | [v29](agent_v29.py) ([record](agent_v29.json)) | 2026-12-17 | U30. [Scoped cancellation and checkout reserve](freeze-agent-v29-Codex-2026-12-17.md) | `3714ddfa0` (source `da4a2e5dd`) | 895,921 | `d0192b6c6b9622d72aafd0a59ec37557434fbe76ed3d5c5b7559d954cbcb4014` | [Passed locally](dist/gate-v29.json) | [51/74](paid-eval-agent-v29-Codex-2026-12-17.md) | None | Frozen, not submitted |
 | [v30](agent_v30.py) ([record](agent_v30.json)) | 2026-12-17 | U31. [Existing payment restrictions and choice preparation](freeze-agent-v30-Codex-2026-12-17.md) | `2f6aaac8b` | 896,335 | `ccd9a00fe7ea2f40557f5aa2bdc2ebd46c3d1acb72bb67883e3d4bd279bc6647` | [Passed locally](dist/gate-v30.json) | None | None | Frozen baseline, known safety failures, not submitted |
 | [v32](agent_v32.py) ([record](agent_v32.json)) | 2026-12-17 | U33. [Buyer instructions, payment terms and stock stops](freeze-agent-v32-Codex-2026-12-17.md) | `5cc2794cb` | 899,817 | `1c3083ead580864f935b212d412f9844e9e4aa63297c94bc016b30492e8ece4c` | [Passed locally](dist/gate-v32.json) | None | None | Frozen baseline, known safety failures, not submitted |
+| [v33](agent_v33.py) ([record](agent_v33.json)) | 2026-12-18 | U34. [Verified preferences and post-stock edit protections](freeze-agent-v33-Codex-2026-12-18.md) | `23776c6ab` | 899,995 | `1b2ecaca62aa8976ea81f1a95b13aa10183e1b1f983c98d529da9d5e857f3205` | [Passed locally](dist/gate-v33.json) | None | None | Frozen for evaluation, known safety failures, not submitted |
 
 **Original v2 plan.** [`agent_v2.py` plan](update-plan-agent-v2-2026-12-11.md), confirmed December 11, 2026. Its evidence is the
 [race process analysis](analysis/phase0-race-process-2026-12-11.md): in race 49, process misses are set by the task for
