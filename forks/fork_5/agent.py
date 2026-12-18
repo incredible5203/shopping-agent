@@ -2039,11 +2039,13 @@ class Runtime:
     def offer_matches(self, obs, ident, count, price, unit):
         if not isinstance(obs, dict) or obs.get(self.id_key) != ident or _failed(obs):
             return False
+        def agrees(value):
+            return isinstance(value, str) and value.isascii() and value.strip().upper() == unit
         stock = obs.get(self.stock_key or 'stock')
         amount = obs.get(self.price_key or 'price')
         if (type(stock) not in (int,float) or stock < count or not math.isfinite(stock)
                 or type(amount) not in (int,float) or amount != price or not math.isfinite(amount)
-                or (unit and obs.get('currency') != unit)):
+                or (unit and not agrees(obs.get('currency')))):
             return False
         for key, value in obs.items():
             label = _words(key)
@@ -2063,7 +2065,7 @@ class Runtime:
                 return False
             if label == 'status' and _words(value) not in ('ok','available','success','current','in stock'):
                 return False
-            if label in ('currency','currency code') and value != unit:
+            if label in ('currency','currency code') and not agrees(value):
                 return False
             if label in ('available units','units available','stock') and (type(value) not in (int,float) or value != stock):
                 return False
@@ -10692,7 +10694,7 @@ class CartGate:
         if total is None and not unknown:
             total = subtotal
         unit = str(self.brief.get('budget_unit') or '').strip()
-        if re.fullmatch('[A-Z]{3}',unit.upper()):
+        if (unit and units) or re.fullmatch('[A-Z]{3}',unit.upper()):
             units.add(unit.upper())
         if len(units) > 1:
             issues.append('mixed currencies')
@@ -10731,6 +10733,11 @@ class CartGate:
         owner = owners.pop() if len(owners) == 1 else None
         clauses = []
         mandatory = r'(?:it must use|it has to use|use only|i require) '
+        def material_request(clause, key):
+            return (key in {'thread','fabric','wire','cord','lining','yarn','paper','cover','binding','cloth','fibre','fiber'}
+                    and re.fullmatch(r'(?:(?:i need|choose|please select) )?(?:cotton|wool|linen|leather|nylon|silk|hemp|'
+                                     r'copper|steel|brass|polyester|bamboo|recycled) ' + re.escape(key)
+                                     + r'(?:, please)?', clause, re.I))
         if owner and groups and len(self.items) == 1 and self.items[0].shelf == owner:
             clauses = re.split(r'[.!?\n]+', self.request.rstrip().rstrip('.!').rstrip())
             while len(clauses) > 1 and re.fullmatch(r'(?:you may )?send at most [0-9]+ messages?', clauses[-1].strip(), re.I):
@@ -10748,6 +10755,12 @@ class CartGate:
                 if not keys and re.match(mandatory, last, re.I):
                     keys.add(key)
                 ambiguous = len(keys) > 1
+                if not keys and material_request(last, key):
+                    desc = groups[0].get('material description')
+                    ambiguous = (len(groups) != 1 or not isinstance(desc, str)
+                                 or desc.strip().casefold() != final[1].casefold() + ' ' + key
+                                 or any(k != 'material description' and (owner, k) not in self.field_terms for k in groups[0])
+                                 or bool(re.search('"' + re.escape(key) + '"', self.request, re.I)))
                 if len(keys) == 1 and not self.cart_touched and not self.receipts and not self.gate_ok:
                     target = (owner, keys.pop())
                     value = final[1].casefold()
@@ -10758,6 +10771,29 @@ class CartGate:
                     if self.field_terms.get(target, value) != value:
                         value = False
                     self.field_terms[target] = value
+        if clauses:
+            excluded = re.fullmatch(r'it must not use ([a-z][a-z-]*) ([a-z][a-z-]*)', clauses[-1].strip(), re.I)
+            if excluded:
+                observed = [v for g in groups for k, v in g.items()
+                            if isinstance(k, str) and k.casefold() == excluded[2].casefold()]
+                for g in groups:
+                    for k, v in g.items():
+                        if isinstance(k, str) and k.casefold() == excluded[2].casefold():
+                            continue
+                        label = _words(k)
+                        if (excluded[2].casefold() in label.split()
+                                or excluded[1].casefold() in _words(str(v)).split()):
+                            ambiguous = True
+                if (len(observed) != 1 or not isinstance(observed[0], str)
+                        or not re.fullmatch(r'[a-z]+', observed[0].strip(), re.I)
+                        or observed[0].strip().casefold() in {
+                            'unknown', 'unspecified', 'missing', 'blank', 'null', 'none', 'na', 'tbd', 'tba',
+                            'true', 'false', 'undefined', 'unavailable', 'unlisted', 'unstated', 'undisclosed',
+                            'unreported', 'unconfirmed', 'unclear', 'uncertain', 'undetermined', 'pending',
+                            'withheld', 'any', 'other', 'varies', 'variable', 'various', 'assorted', 'random',
+                            'mixed', 'mix', 'blend', 'blended', 'multiple', 'combination', 'composite'}
+                        or observed[0].strip().casefold() == excluded[1].casefold()):
+                    ambiguous = True
         fields = {}
         for shelf, prop in self.field_terms:
             if shelf != owner:
@@ -10771,7 +10807,10 @@ class CartGate:
                 wanted = self.field_terms[(shelf, prop)]
                 material = groups[0].get('material description')
                 if (wanted and isinstance(material, str) and material.strip().casefold() == wanted + ' ' + prop.casefold()
-                        and re.fullmatch(mandatory + re.escape(wanted + ' ' + prop), clauses[-1].strip(), re.I)):
+                        and (re.fullmatch(mandatory + re.escape(wanted + ' ' + prop), clauses[-1].strip(), re.I)
+                             or (material_request(clauses[-1].strip(), prop.casefold()) and
+                                 re.fullmatch(r'(?:(?:i need|choose|please select) )?' + re.escape(wanted + ' ' + prop)
+                                              + r'(?:, please)?', clauses[-1].strip(), re.I)))):
                     values.append(wanted)
             if prop in ('brand', 'manufacturer', 'model') and prop in node:
                 values.append(node[prop])
@@ -11010,12 +11049,13 @@ class CartGate:
                     or _words(count[2]) != _words(self.items[0].name)):
                 return False
             question = question[:count.start(1)] + question[count.end(1):]
+        question = question.rstrip()
         currencies = set(re.findall(r'(?<=\d)\s*([A-Z]{3})\b|\b([A-Z]{3})\s*(?=\d)',question))
         codes = {a or b for a,b in currencies}
         codes.update(c.upper() for c in re.findall(r'(?i)\b(?:at|for|is)\s+([a-z]{3})\s+[$€£]?\d', question))
         codes.update(c.upper() for c in re.findall(r'(?i)(?<=\d)\s+([a-z]{3})\b(?=[?.!]|$|\s+with\b)', question))
         codes.update(code for sign,code in (('$','USD'),('€','EUR'),('£','GBP')) if sign in question)
-        if codes and (len(codes)>1 or (re.fullmatch('[A-Z]{3}',unit) and codes != {unit})):
+        if codes and (len(codes)>1 or (unit and codes != {unit})):
             return False
         numeric = r'([0-9][0-9,]*(?:\.[0-9]+)?)'
         offers = re.findall(r'(?i)(?:\b(?:at|for|total|amount|cost|price|paying|pay|sum)(?:\s+(?:of|is|comes to))?\s*[:=]?\s*(?:[A-Z]{3}\s+)?[$€£]?|[$€£])'+numeric,question)
@@ -11526,7 +11566,7 @@ class CartGate:
                    r'|approve (?:purchasing |buying )?(?:(?:this|the) )?' + target +
                    r'|(?:shall|may|can|should) i buy (?:the|this) (?:basket|cart))')
         amount = r'([0-9]{1,10}(?:[.][0-9]{1,4})?) ([a-z]+(?: [a-z]+)??)'
-        price = r'(?: for (?:a total of )?| with a total of | at | totali[sz]ing )' + amount + r'(?: total)?'
+        price = r'(?: for (?:a total of )?| with a total of | at | totali[sz]ing | totall?ing )' + amount + r'(?: total)?'
         close = r'[?](?: reply yes to (?:buy|purchase|proceed|place the order)[.]?)?'
         offer = re.fullmatch(request + price + close, text.strip(), re.I)
         if len(self.cart_lines) == len(self.items) == 1 and self.items[0].qty == 1:
@@ -11545,6 +11585,16 @@ class CartGate:
             prefix = r'(?:your|the|this) (?:cart|basket|order) totals? '
             question = r'[.] (?:may|can|shall|should) i (?:place|submit) (?:the|this) order(?: now)?'
             offer = re.fullmatch(prefix + amount + question + close, text.strip(), re.I)
+            if offer:
+                text = 'Total ' + offer[1] + ' ' + offer[2]
+        if not offer:
+            lead = r'(?:your|the|this) ' + target + r' (?:totals?|is ready with a total of) '
+            decision = r'[.] (?:do you )?approve (?:this|the) ' + target
+            purpose = r'(?: for purchase| to buy| to place the order)?'
+            answer = r'[?](?: (?:please )?reply yes to (?:buy|purchase|confirm|proceed|place the order)[.]?)?'
+            offer = re.fullmatch(lead + amount + decision + purpose + answer, text.strip(), re.I)
+            if not offer:
+                offer = re.fullmatch(request + price + purpose + answer, text.strip(), re.I)
             if offer:
                 text = 'Total ' + offer[1] + ' ' + offer[2]
         _, _, total, unit, _ = self.order_view()
@@ -14831,8 +14881,26 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
                 if not isinstance(need, str):
                     return ''
                 name, sep, value = need.partition(':')
-                if not sep or not value.strip() or wants.get(name.strip()) != value.strip().casefold():
+                if not sep or not value.strip():
                     return ''
+                prop, val = name.strip(), value.strip().casefold()
+                if wants.get(prop) == val:
+                    continue
+                if (len(self.items) != 1 or self.cart_touched or self.msg_used or matched[0].told
+                        or self.field_questions or self.cart_lines
+                        or not re.fullmatch(r'[a-z][a-z-]*', val) or not re.fullmatch(r'[a-z][a-z-]*', prop)
+                        or sum(t.partition(':')[0].strip() == prop for t in matched[0].musts) != 1):
+                    return ''
+                clauses = [s.strip() for s in re.split(r'[.!?\n]+', self.request) if s.strip()]
+                if not clauses or any(re.search(r'\b' + re.escape(prop) + r'\b', s, re.I) for s in clauses[:-1]):
+                    return ''
+                last = clauses[-1].casefold()
+                if (wants.get(prop) and re.fullmatch(r'(?:it must use|it has to use|use only|i require) '
+                                                      + re.escape(wants[prop] + ' ' + prop), last)):
+                    continue
+                if prop not in wants and last == 'it must not use ' + val + ' ' + prop:
+                    continue
+                return ''
         missing = not wants.keys() <= seen.keys()
         if missing:
             if ident not in self.blank_details and not _fact_block(self.rows[ident]):
