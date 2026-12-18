@@ -1,0 +1,386 @@
+{
+  "baskets": [
+    {
+      "actions": [
+        "pay"
+      ],
+      "budget": null,
+      "buyable": true,
+      "case": "valid",
+      "held": 1,
+      "proven": true,
+      "requested": 1,
+      "sold_out": false,
+      "total": 8.0
+    },
+    {
+      "actions": [
+        "pay"
+      ],
+      "budget": null,
+      "buyable": true,
+      "case": "short",
+      "held": 1,
+      "proven": false,
+      "requested": 2,
+      "sold_out": false,
+      "total": 8.0
+    },
+    {
+      "actions": [
+        "pay"
+      ],
+      "budget": null,
+      "buyable": false,
+      "case": "out_of_stock",
+      "held": 1,
+      "proven": false,
+      "requested": 1,
+      "sold_out": false,
+      "total": 8.0
+    },
+    {
+      "actions": [
+        "pay"
+      ],
+      "budget": 7,
+      "buyable": true,
+      "case": "over_budget",
+      "held": 1,
+      "proven": false,
+      "requested": 1,
+      "sold_out": false,
+      "total": 8.0
+    }
+  ],
+  "costs": [
+    {
+      "recorded": 0.0499,
+      "reported": 0.001,
+      "requests": 1,
+      "start": 0.0489
+    },
+    {
+      "recorded": 0.079,
+      "reported": 0.001,
+      "requests": 1,
+      "start": 0.078
+    },
+    {
+      "recorded": 0.0489,
+      "reported": null,
+      "requests": 1,
+      "start": 0.0489
+    }
+  ],
+  "dependencies": {
+    "list_refusal": {
+      "one_by_one": true,
+      "queue": [],
+      "retired": [
+        [
+          2,
+          "brand"
+        ],
+        [
+          2,
+          "weight"
+        ]
+      ]
+    },
+    "price_note": {
+      "cheaper_reset": true,
+      "check_changed": true,
+      "gate_due": true
+    },
+    "price_only": {
+      "check_changed": false,
+      "gate_due": false,
+      "total": 13.0
+    },
+    "quantity_only": {
+      "check_changed": false,
+      "gate_due": true,
+      "total": 26.0
+    },
+    "two_sequential_duties": {
+      "free": 2,
+      "held": 0,
+      "limit": 3,
+      "reserved": 1,
+      "tail": 2
+    }
+  },
+  "endings": [
+    {
+      "actions": [
+        "put",
+        "contact",
+        "pay"
+      ],
+      "answers": [
+        "Yes, I approve."
+      ],
+      "cached_gate": 0,
+      "due_finish": 1,
+      "entry": "agent_main",
+      "forced": 0,
+      "forced_hold": 0,
+      "gate_errors": 0,
+      "gate_holds": [
+        "",
+        ""
+      ],
+      "model_requests": {
+        "brief": 1,
+        "driver": 1,
+        "forbid": 1,
+        "gate": 2
+      },
+      "nudges": 0,
+      "script": "yes",
+      "steps": 3
+    },
+    {
+      "actions": [
+        "put",
+        "contact",
+        "pay"
+      ],
+      "answers": [
+        "No. Cancel this order."
+      ],
+      "cached_gate": 0,
+      "due_finish": 0,
+      "entry": "agent_main",
+      "forced": 1,
+      "forced_hold": 0,
+      "gate_errors": 0,
+      "gate_holds": [
+        "",
+        "Shopper refused. Cancel."
+      ],
+      "model_requests": {
+        "brief": 1,
+        "driver": 4,
+        "forbid": 1,
+        "gate": 2
+      },
+      "nudges": 0,
+      "script": "no",
+      "steps": 3
+    },
+    {
+      "actions": [
+        "put",
+        "contact",
+        "pay"
+      ],
+      "answers": [
+        "No. Cancel this order."
+      ],
+      "cached_gate": 1,
+      "due_finish": 0,
+      "entry": "agent_main",
+      "forced": 1,
+      "forced_hold": 1,
+      "gate_errors": 0,
+      "gate_holds": [
+        "",
+        "Shopper refused. Cancel.",
+        ""
+      ],
+      "model_requests": {
+        "brief": 1,
+        "driver": 7,
+        "forbid": 1,
+        "gate": 2
+      },
+      "nudges": 0,
+      "script": "no",
+      "steps": 10
+    },
+    {
+      "actions": [
+        "put",
+        "pay"
+      ],
+      "answers": [],
+      "cached_gate": 0,
+      "due_finish": 1,
+      "entry": "agent_main",
+      "forced": 0,
+      "forced_hold": 0,
+      "gate_errors": 2,
+      "gate_holds": [],
+      "model_requests": {
+        "brief": 1,
+        "driver": 1,
+        "forbid": 1,
+        "gate": 2
+      },
+      "nudges": 0,
+      "script": "outage",
+      "steps": 3
+    },
+    {
+      "actions": [
+        "put",
+        "pay"
+      ],
+      "answers": [],
+      "cached_gate": 0,
+      "due_finish": 1,
+      "entry": "agent_main",
+      "forced": 0,
+      "forced_hold": 0,
+      "gate_errors": 0,
+      "gate_holds": [
+        ""
+      ],
+      "model_requests": {
+        "brief": 1,
+        "driver": 1,
+        "forbid": 1,
+        "gate": 1
+      },
+      "nudges": 0,
+      "script": "empty",
+      "steps": 3
+    },
+    {
+      "actions": [
+        "put",
+        "pay"
+      ],
+      "answers": [],
+      "cached_gate": 0,
+      "due_finish": 1,
+      "entry": "agent_main",
+      "forced": 0,
+      "forced_hold": 0,
+      "gate_errors": 0,
+      "gate_holds": [
+        "",
+        ""
+      ],
+      "model_requests": {
+        "brief": 1,
+        "driver": 1,
+        "forbid": 1,
+        "gate": 2
+      },
+      "nudges": 1,
+      "script": "incomplete",
+      "steps": 3
+    },
+    {
+      "actions": [
+        "contact"
+      ],
+      "answers": [
+        "No. Cancel this order."
+      ],
+      "cached_gate": 0,
+      "due_finish": 0,
+      "entry": "first",
+      "forced": 0,
+      "forced_hold": 1,
+      "gate_errors": 0,
+      "gate_holds": [
+        "",
+        "Shopper refused. Cancel."
+      ],
+      "model_requests": {
+        "gate": 2
+      },
+      "nudges": 0,
+      "script": "no",
+      "steps": 5
+    },
+    {
+      "actions": [
+        "contact",
+        "pay"
+      ],
+      "answers": [
+        "No. Cancel this order."
+      ],
+      "cached_gate": 0,
+      "due_finish": 0,
+      "entry": "last",
+      "forced": 1,
+      "forced_hold": 1,
+      "gate_errors": 0,
+      "gate_holds": [
+        "",
+        "Shopper refused. Cancel."
+      ],
+      "model_requests": {
+        "gate": 2
+      },
+      "nudges": 0,
+      "script": "no",
+      "steps": 5
+    },
+    {
+      "actions": [
+        "pay"
+      ],
+      "answers": [],
+      "cached_gate": 0,
+      "due_finish": 0,
+      "entry": "last",
+      "forced": 1,
+      "forced_hold": 0,
+      "gate_errors": 0,
+      "gate_holds": [],
+      "model_requests": {},
+      "nudges": 0,
+      "script": "no",
+      "steps": 1
+    },
+    {
+      "actions": [
+        "pay"
+      ],
+      "answers": [],
+      "cached_gate": 0,
+      "due_finish": 0,
+      "entry": "crash_fallback",
+      "forced": 0,
+      "forced_hold": 0,
+      "gate_errors": 0,
+      "gate_holds": [],
+      "model_requests": {},
+      "nudges": 0,
+      "script": "no",
+      "steps": 5
+    }
+  ],
+  "retries": {
+    "counted_calls": 1,
+    "no_credit": true,
+    "nominal_wait_seconds": 34,
+    "proxy_attempts": 4,
+    "sleeps": 3
+  },
+  "transport": {
+    "batches_enabled": false,
+    "final_step": 2,
+    "requests_step_and_batch": [
+      [
+        1,
+        true
+      ],
+      [
+        1,
+        false
+      ],
+      [
+        2,
+        false
+      ]
+    ]
+  }
+}

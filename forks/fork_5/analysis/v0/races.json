@@ -1,0 +1,702 @@
+{
+  "csv_sha256": "211540d970dfbd9eef10e543c053789c66df92556f0b1e121ba3099c841a4bbf",
+  "pooled": {
+    "by_terminal": {
+      "declined": {
+        "declined_unmet": 162,
+        "passed": 2
+      },
+      "placed_order": {
+        "changes_missed": 1,
+        "not_the_best_option": 41,
+        "ordered_unmet": 31,
+        "passed": 179,
+        "process_requirement_missed": 304
+      }
+    },
+    "ended": {
+      "finished": 720
+    },
+    "hero_matched": {
+      "both": 28,
+      "hero_only": 16,
+      "magic_only": 6,
+      "neither": 130
+    },
+    "max_steps": 194,
+    "median_by_outcome": {
+      "changes_missed": {
+        "first_reply": 4,
+        "steps": 20
+      },
+      "declined_unmet": {
+        "first_reply": 20.0,
+        "steps": 78.0
+      },
+      "not_the_best_option": {
+        "first_reply": 14,
+        "steps": 43
+      },
+      "ordered_unmet": {
+        "first_reply": 23,
+        "steps": 66
+      },
+      "passed": {
+        "first_reply": 10,
+        "steps": 28
+      },
+      "process_requirement_missed": {
+        "first_reply": 16.0,
+        "steps": 44.0
+      }
+    },
+    "median_steps": 42.0,
+    "n": 720,
+    "p90_steps": 109,
+    "paired_labels": {
+      "changes_missed / passed": 1,
+      "declined_unmet / declined_unmet": 56,
+      "declined_unmet / not_the_best_option": 3,
+      "declined_unmet / ordered_unmet": 5,
+      "declined_unmet / passed": 7,
+      "declined_unmet / process_requirement_missed": 35,
+      "not_the_best_option / not_the_best_option": 14,
+      "not_the_best_option / ordered_unmet": 1,
+      "not_the_best_option / passed": 5,
+      "not_the_best_option / process_requirement_missed": 4,
+      "ordered_unmet / ordered_unmet": 7,
+      "ordered_unmet / passed": 6,
+      "ordered_unmet / process_requirement_missed": 5,
+      "passed / passed": 71,
+      "passed / process_requirement_missed": 20,
+      "process_requirement_missed / process_requirement_missed": 120
+    },
+    "passes_per_task": {
+      "0": 250,
+      "1": 39,
+      "2": 71
+    },
+    "repeated_last_tool": {
+      "changes_missed": 1,
+      "declined_unmet": 6,
+      "not_the_best_option": 6,
+      "passed": 37,
+      "process_requirement_missed": 30
+    },
+    "results": {
+      "changes_missed": 1,
+      "declined_unmet": 162,
+      "not_the_best_option": 41,
+      "ordered_unmet": 31,
+      "passed": 181,
+      "process_requirement_missed": 304
+    },
+    "same_ending": 310,
+    "same_outcome": 268,
+    "shopper_replies": {
+      "2": {
+        "declined_unmet": 87,
+        "not_the_best_option": 15,
+        "ordered_unmet": 16,
+        "passed": 67,
+        "process_requirement_missed": 136
+      },
+      "3": {
+        "changes_missed": 1,
+        "declined_unmet": 75,
+        "not_the_best_option": 26,
+        "ordered_unmet": 15,
+        "passed": 114,
+        "process_requirement_missed": 168
+      }
+    },
+    "split_loss": {
+      "changes_missed": 1,
+      "declined_unmet": 7,
+      "not_the_best_option": 5,
+      "ordered_unmet": 6,
+      "process_requirement_missed": 20
+    }
+  },
+  "races": {
+    "53": {
+      "by_terminal": {
+        "declined": {
+          "declined_unmet": 42
+        },
+        "placed_order": {
+          "not_the_best_option": 11,
+          "ordered_unmet": 6,
+          "passed": 38,
+          "process_requirement_missed": 83
+        }
+      },
+      "by_world": {
+        "w-0ce5e4072945": {
+          "replies": {
+            "2": 13,
+            "3": 47
+          },
+          "results": {
+            "declined_unmet": 12,
+            "not_the_best_option": 5,
+            "ordered_unmet": 2,
+            "passed": 26,
+            "process_requirement_missed": 15
+          }
+        },
+        "w-3c4469463556": {
+          "replies": {
+            "2": 60
+          },
+          "results": {
+            "declined_unmet": 17,
+            "not_the_best_option": 5,
+            "ordered_unmet": 2,
+            "process_requirement_missed": 36
+          }
+        },
+        "w-ee5000788d43": {
+          "replies": {
+            "2": 60
+          },
+          "results": {
+            "declined_unmet": 13,
+            "not_the_best_option": 1,
+            "ordered_unmet": 2,
+            "passed": 12,
+            "process_requirement_missed": 32
+          }
+        }
+      },
+      "ended": {
+        "finished": 180
+      },
+      "hero_matched": {
+        "both": 12,
+        "hero_only": 11,
+        "magic_only": 4,
+        "neither": 63
+      },
+      "max_steps": 145,
+      "median_by_outcome": {
+        "declined_unmet": {
+          "first_reply": 22.5,
+          "steps": 89.0
+        },
+        "not_the_best_option": {
+          "first_reply": 26,
+          "steps": 81
+        },
+        "ordered_unmet": {
+          "first_reply": 23.0,
+          "steps": 81.5
+        },
+        "passed": {
+          "first_reply": 11.0,
+          "steps": 41.0
+        },
+        "process_requirement_missed": {
+          "first_reply": 19,
+          "steps": 44
+        }
+      },
+      "median_steps": 44.0,
+      "n": 180,
+      "p90_steps": 115,
+      "paired_labels": {
+        "declined_unmet / declined_unmet": 16,
+        "declined_unmet / ordered_unmet": 2,
+        "declined_unmet / passed": 1,
+        "declined_unmet / process_requirement_missed": 7,
+        "not_the_best_option / not_the_best_option": 3,
+        "not_the_best_option / passed": 4,
+        "not_the_best_option / process_requirement_missed": 1,
+        "ordered_unmet / ordered_unmet": 1,
+        "ordered_unmet / process_requirement_missed": 2,
+        "passed / passed": 14,
+        "passed / process_requirement_missed": 5,
+        "process_requirement_missed / process_requirement_missed": 34
+      },
+      "passes_by_run": [
+        22,
+        16
+      ],
+      "passes_per_task": {
+        "0": 66,
+        "1": 10,
+        "2": 14
+      },
+      "repeated_last_tool": {
+        "not_the_best_option": 1,
+        "passed": 5,
+        "process_requirement_missed": 6
+      },
+      "results": {
+        "declined_unmet": 42,
+        "not_the_best_option": 11,
+        "ordered_unmet": 6,
+        "passed": 38,
+        "process_requirement_missed": 83
+      },
+      "same_ending": 80,
+      "same_outcome": 68,
+      "shopper_replies": {
+        "2": {
+          "declined_unmet": 42,
+          "not_the_best_option": 6,
+          "ordered_unmet": 4,
+          "passed": 12,
+          "process_requirement_missed": 69
+        },
+        "3": {
+          "not_the_best_option": 5,
+          "ordered_unmet": 2,
+          "passed": 26,
+          "process_requirement_missed": 14
+        }
+      },
+      "split_loss": {
+        "declined_unmet": 1,
+        "not_the_best_option": 4,
+        "process_requirement_missed": 5
+      }
+    },
+    "54": {
+      "by_terminal": {
+        "declined": {
+          "declined_unmet": 65,
+          "passed": 2
+        },
+        "placed_order": {
+          "changes_missed": 1,
+          "not_the_best_option": 11,
+          "ordered_unmet": 7,
+          "passed": 37,
+          "process_requirement_missed": 57
+        }
+      },
+      "by_world": {
+        "w-08976aa5bd58": {
+          "replies": {
+            "2": 60
+          },
+          "results": {
+            "declined_unmet": 21,
+            "not_the_best_option": 3,
+            "ordered_unmet": 4,
+            "passed": 10,
+            "process_requirement_missed": 22
+          }
+        },
+        "w-583a30c71cc5": {
+          "replies": {
+            "2": 2,
+            "3": 58
+          },
+          "results": {
+            "changes_missed": 1,
+            "declined_unmet": 29,
+            "not_the_best_option": 7,
+            "passed": 11,
+            "process_requirement_missed": 12
+          }
+        },
+        "w-d79724be2b95": {
+          "replies": {
+            "3": 60
+          },
+          "results": {
+            "declined_unmet": 15,
+            "not_the_best_option": 1,
+            "ordered_unmet": 3,
+            "passed": 18,
+            "process_requirement_missed": 23
+          }
+        }
+      },
+      "ended": {
+        "finished": 180
+      },
+      "hero_matched": {
+        "both": 16,
+        "hero_only": 5,
+        "magic_only": 2,
+        "neither": 67
+      },
+      "max_steps": 124,
+      "median_by_outcome": {
+        "changes_missed": {
+          "first_reply": 4,
+          "steps": 20
+        },
+        "declined_unmet": {
+          "first_reply": 22,
+          "steps": 78
+        },
+        "not_the_best_option": {
+          "first_reply": 16,
+          "steps": 81
+        },
+        "ordered_unmet": {
+          "first_reply": 17,
+          "steps": 66
+        },
+        "passed": {
+          "first_reply": 11,
+          "steps": 33
+        },
+        "process_requirement_missed": {
+          "first_reply": 19,
+          "steps": 50
+        }
+      },
+      "median_steps": 59.5,
+      "n": 180,
+      "p90_steps": 103,
+      "paired_labels": {
+        "changes_missed / passed": 1,
+        "declined_unmet / declined_unmet": 24,
+        "declined_unmet / not_the_best_option": 3,
+        "declined_unmet / ordered_unmet": 2,
+        "declined_unmet / passed": 1,
+        "declined_unmet / process_requirement_missed": 11,
+        "not_the_best_option / not_the_best_option": 3,
+        "not_the_best_option / process_requirement_missed": 2,
+        "ordered_unmet / ordered_unmet": 1,
+        "ordered_unmet / passed": 2,
+        "ordered_unmet / process_requirement_missed": 1,
+        "passed / passed": 16,
+        "passed / process_requirement_missed": 3,
+        "process_requirement_missed / process_requirement_missed": 20
+      },
+      "passes_by_run": [
+        18,
+        21
+      ],
+      "passes_per_task": {
+        "0": 67,
+        "1": 7,
+        "2": 16
+      },
+      "repeated_last_tool": {
+        "changes_missed": 1,
+        "declined_unmet": 1,
+        "passed": 11,
+        "process_requirement_missed": 3
+      },
+      "results": {
+        "changes_missed": 1,
+        "declined_unmet": 65,
+        "not_the_best_option": 11,
+        "ordered_unmet": 7,
+        "passed": 39,
+        "process_requirement_missed": 57
+      },
+      "same_ending": 73,
+      "same_outcome": 64,
+      "shopper_replies": {
+        "2": {
+          "declined_unmet": 23,
+          "not_the_best_option": 3,
+          "ordered_unmet": 4,
+          "passed": 10,
+          "process_requirement_missed": 22
+        },
+        "3": {
+          "changes_missed": 1,
+          "declined_unmet": 42,
+          "not_the_best_option": 8,
+          "ordered_unmet": 3,
+          "passed": 29,
+          "process_requirement_missed": 35
+        }
+      },
+      "split_loss": {
+        "changes_missed": 1,
+        "declined_unmet": 1,
+        "ordered_unmet": 2,
+        "process_requirement_missed": 3
+      }
+    },
+    "55": {
+      "by_terminal": {
+        "declined": {
+          "declined_unmet": 30
+        },
+        "placed_order": {
+          "not_the_best_option": 8,
+          "ordered_unmet": 10,
+          "passed": 54,
+          "process_requirement_missed": 78
+        }
+      },
+      "by_world": {
+        "w-3efe9e38bcbd": {
+          "replies": {
+            "3": 60
+          },
+          "results": {
+            "declined_unmet": 9,
+            "not_the_best_option": 2,
+            "ordered_unmet": 2,
+            "passed": 12,
+            "process_requirement_missed": 35
+          }
+        },
+        "w-5b4ef211636c": {
+          "replies": {
+            "2": 6,
+            "3": 54
+          },
+          "results": {
+            "declined_unmet": 5,
+            "not_the_best_option": 6,
+            "ordered_unmet": 5,
+            "passed": 19,
+            "process_requirement_missed": 25
+          }
+        },
+        "w-c93b483198fd": {
+          "replies": {
+            "2": 60
+          },
+          "results": {
+            "declined_unmet": 16,
+            "ordered_unmet": 3,
+            "passed": 23,
+            "process_requirement_missed": 18
+          }
+        }
+      },
+      "ended": {
+        "finished": 180
+      },
+      "hero_matched": {},
+      "max_steps": 194,
+      "median_by_outcome": {
+        "declined_unmet": {
+          "first_reply": 26.0,
+          "steps": 93.5
+        },
+        "not_the_best_option": {
+          "first_reply": 12.5,
+          "steps": 32.0
+        },
+        "ordered_unmet": {
+          "first_reply": 24.5,
+          "steps": 60.0
+        },
+        "passed": {
+          "first_reply": 11.0,
+          "steps": 26.5
+        },
+        "process_requirement_missed": {
+          "first_reply": 15.0,
+          "steps": 48.0
+        }
+      },
+      "median_steps": 42.5,
+      "n": 180,
+      "p90_steps": 109,
+      "paired_labels": {
+        "declined_unmet / declined_unmet": 9,
+        "declined_unmet / ordered_unmet": 1,
+        "declined_unmet / passed": 2,
+        "declined_unmet / process_requirement_missed": 9,
+        "not_the_best_option / not_the_best_option": 3,
+        "not_the_best_option / ordered_unmet": 1,
+        "not_the_best_option / passed": 1,
+        "ordered_unmet / ordered_unmet": 3,
+        "ordered_unmet / passed": 1,
+        "ordered_unmet / process_requirement_missed": 1,
+        "passed / passed": 21,
+        "passed / process_requirement_missed": 8,
+        "process_requirement_missed / process_requirement_missed": 30
+      },
+      "passes_by_run": [
+        29,
+        25
+      ],
+      "passes_per_task": {
+        "0": 57,
+        "1": 12,
+        "2": 21
+      },
+      "repeated_last_tool": {
+        "declined_unmet": 1,
+        "passed": 7,
+        "process_requirement_missed": 7
+      },
+      "results": {
+        "declined_unmet": 30,
+        "not_the_best_option": 8,
+        "ordered_unmet": 10,
+        "passed": 54,
+        "process_requirement_missed": 78
+      },
+      "same_ending": 78,
+      "same_outcome": 66,
+      "shopper_replies": {
+        "2": {
+          "declined_unmet": 21,
+          "ordered_unmet": 3,
+          "passed": 23,
+          "process_requirement_missed": 19
+        },
+        "3": {
+          "declined_unmet": 9,
+          "not_the_best_option": 8,
+          "ordered_unmet": 7,
+          "passed": 31,
+          "process_requirement_missed": 59
+        }
+      },
+      "split_loss": {
+        "declined_unmet": 2,
+        "not_the_best_option": 1,
+        "ordered_unmet": 1,
+        "process_requirement_missed": 8
+      }
+    },
+    "56": {
+      "by_terminal": {
+        "declined": {
+          "declined_unmet": 25
+        },
+        "placed_order": {
+          "not_the_best_option": 11,
+          "ordered_unmet": 8,
+          "passed": 50,
+          "process_requirement_missed": 86
+        }
+      },
+      "by_world": {
+        "w-5533b804f75e": {
+          "replies": {
+            "2": 60
+          },
+          "results": {
+            "declined_unmet": 1,
+            "not_the_best_option": 6,
+            "ordered_unmet": 5,
+            "passed": 22,
+            "process_requirement_missed": 26
+          }
+        },
+        "w-dcf173dff9e2": {
+          "replies": {
+            "3": 60
+          },
+          "results": {
+            "declined_unmet": 12,
+            "not_the_best_option": 2,
+            "ordered_unmet": 2,
+            "passed": 20,
+            "process_requirement_missed": 24
+          }
+        },
+        "w-e4cffcd36fdc": {
+          "replies": {
+            "3": 60
+          },
+          "results": {
+            "declined_unmet": 12,
+            "not_the_best_option": 3,
+            "ordered_unmet": 1,
+            "passed": 8,
+            "process_requirement_missed": 36
+          }
+        }
+      },
+      "ended": {
+        "finished": 180
+      },
+      "hero_matched": {},
+      "max_steps": 154,
+      "median_by_outcome": {
+        "declined_unmet": {
+          "first_reply": 12,
+          "steps": 35
+        },
+        "not_the_best_option": {
+          "first_reply": 12,
+          "steps": 37
+        },
+        "ordered_unmet": {
+          "first_reply": 10.5,
+          "steps": 43.0
+        },
+        "passed": {
+          "first_reply": 8.0,
+          "steps": 21.0
+        },
+        "process_requirement_missed": {
+          "first_reply": 14.0,
+          "steps": 35.0
+        }
+      },
+      "median_steps": 34.5,
+      "n": 180,
+      "p90_steps": 107,
+      "paired_labels": {
+        "declined_unmet / declined_unmet": 7,
+        "declined_unmet / passed": 3,
+        "declined_unmet / process_requirement_missed": 8,
+        "not_the_best_option / not_the_best_option": 5,
+        "not_the_best_option / process_requirement_missed": 1,
+        "ordered_unmet / ordered_unmet": 2,
+        "ordered_unmet / passed": 3,
+        "ordered_unmet / process_requirement_missed": 1,
+        "passed / passed": 20,
+        "passed / process_requirement_missed": 4,
+        "process_requirement_missed / process_requirement_missed": 36
+      },
+      "passes_by_run": [
+        27,
+        23
+      ],
+      "passes_per_task": {
+        "0": 60,
+        "1": 10,
+        "2": 20
+      },
+      "repeated_last_tool": {
+        "declined_unmet": 4,
+        "not_the_best_option": 5,
+        "passed": 14,
+        "process_requirement_missed": 14
+      },
+      "results": {
+        "declined_unmet": 25,
+        "not_the_best_option": 11,
+        "ordered_unmet": 8,
+        "passed": 50,
+        "process_requirement_missed": 86
+      },
+      "same_ending": 79,
+      "same_outcome": 70,
+      "shopper_replies": {
+        "2": {
+          "declined_unmet": 1,
+          "not_the_best_option": 6,
+          "ordered_unmet": 5,
+          "passed": 22,
+          "process_requirement_missed": 26
+        },
+        "3": {
+          "declined_unmet": 24,
+          "not_the_best_option": 5,
+          "ordered_unmet": 3,
+          "passed": 28,
+          "process_requirement_missed": 60
+        }
+      },
+      "split_loss": {
+        "declined_unmet": 3,
+        "ordered_unmet": 3,
+        "process_requirement_missed": 4
+      }
+    }
+  }
+}

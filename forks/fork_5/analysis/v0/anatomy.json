@@ -1,0 +1,300 @@
+{
+  "attributes": {
+    "bound": {
+      "groups": [
+        "Cart",
+        "Ending",
+        "Loom",
+        "Request",
+        "Search"
+      ],
+      "methods": 37
+    },
+    "budget": {
+      "groups": [
+        "Cart",
+        "Catalog",
+        "Interview",
+        "Request",
+        "Search"
+      ],
+      "methods": 23
+    },
+    "cart_lines": {
+      "groups": [
+        "Cart",
+        "Ending",
+        "Loom"
+      ],
+      "methods": 21
+    },
+    "checked": {
+      "groups": [
+        "Cart"
+      ],
+      "methods": 2
+    },
+    "cost": {
+      "groups": [
+        "Chains",
+        "Ending",
+        "Follow",
+        "Loom",
+        "Runtime"
+      ],
+      "methods": 11
+    },
+    "full": {
+      "groups": [
+        "Cart",
+        "Catalog",
+        "Chains",
+        "Ending",
+        "Follow",
+        "Interview",
+        "Request",
+        "Search"
+      ],
+      "methods": 109
+    },
+    "gate_ok": {
+      "groups": [
+        "Cart"
+      ],
+      "methods": 4
+    },
+    "gone": {
+      "groups": [
+        "Cart",
+        "Catalog",
+        "Ending",
+        "Loom",
+        "Request"
+      ],
+      "methods": 17
+    },
+    "items": {
+      "groups": [
+        "Cart",
+        "Catalog",
+        "Chains",
+        "Ending",
+        "Follow",
+        "Interview",
+        "Loom",
+        "Request",
+        "Search"
+      ],
+      "methods": 164
+    },
+    "limits": {
+      "groups": [
+        "Cart",
+        "Catalog",
+        "Chains",
+        "Ending",
+        "Follow",
+        "Interview",
+        "Loom",
+        "Request",
+        "Runtime",
+        "Search"
+      ],
+      "methods": 153
+    },
+    "msg_used": {
+      "groups": [
+        "Cart",
+        "Interview",
+        "Request",
+        "Runtime"
+      ],
+      "methods": 12
+    },
+    "process": {
+      "groups": [
+        "Cart",
+        "Interview",
+        "Request",
+        "Runtime"
+      ],
+      "methods": 8
+    },
+    "ref_values": {
+      "groups": [
+        "Cart",
+        "Catalog",
+        "Chains",
+        "Ending",
+        "Interview",
+        "Request",
+        "Search"
+      ],
+      "methods": 20
+    },
+    "roles": {
+      "groups": [
+        "Cart",
+        "Catalog",
+        "Chains",
+        "Ending",
+        "Follow",
+        "Interview",
+        "Loom",
+        "Request",
+        "Runtime",
+        "Search"
+      ],
+      "methods": 84
+    },
+    "rows": {
+      "groups": [
+        "Cart",
+        "Catalog",
+        "Chains",
+        "Ending",
+        "Follow",
+        "Interview",
+        "Loom",
+        "Request",
+        "Runtime",
+        "Search"
+      ],
+      "methods": 135
+    },
+    "step": {
+      "groups": [
+        "Cart",
+        "Catalog",
+        "Ending",
+        "Follow",
+        "Interview",
+        "Loom",
+        "Request",
+        "Runtime",
+        "Search"
+      ],
+      "methods": 42
+    },
+    "version": {
+      "groups": [
+        "Cart",
+        "Catalog",
+        "Chains",
+        "Ending",
+        "Interview",
+        "Loom",
+        "Request",
+        "Search"
+      ],
+      "methods": 29
+    }
+  },
+  "classes": 39,
+  "direct_self_call_sites": {
+    "Cart": {
+      "Cart": 287,
+      "Catalog": 148,
+      "Chains": 2,
+      "Ending": 4,
+      "Interview": 4,
+      "Request": 17,
+      "Runtime": 55,
+      "Search": 8
+    },
+    "Catalog": {
+      "Catalog": 129,
+      "Follow": 1,
+      "Request": 3,
+      "Runtime": 10,
+      "Search": 1
+    },
+    "Chains": {
+      "Cart": 5,
+      "Catalog": 38,
+      "Chains": 109,
+      "Follow": 30,
+      "Request": 6,
+      "Runtime": 23,
+      "Search": 4
+    },
+    "Ending": {
+      "Cart": 128,
+      "Catalog": 97,
+      "Chains": 5,
+      "Ending": 83,
+      "Interview": 1,
+      "Request": 14,
+      "Runtime": 75,
+      "Search": 24
+    },
+    "Follow": {
+      "Cart": 1,
+      "Catalog": 51,
+      "Chains": 10,
+      "Follow": 245,
+      "Runtime": 26,
+      "Search": 7
+    },
+    "Interview": {
+      "Cart": 5,
+      "Catalog": 27,
+      "Chains": 1,
+      "Interview": 85,
+      "Request": 3,
+      "Runtime": 29,
+      "Search": 4
+    },
+    "Loom": {
+      "Cart": 18,
+      "Catalog": 42,
+      "Chains": 1,
+      "Ending": 9,
+      "Interview": 6,
+      "Loom": 30,
+      "Request": 9,
+      "Runtime": 18,
+      "Search": 24
+    },
+    "Request": {
+      "Cart": 5,
+      "Catalog": 10,
+      "Chains": 1,
+      "Loom": 2,
+      "Request": 63,
+      "Runtime": 19,
+      "Search": 4
+    },
+    "Runtime": {
+      "Cart": 1,
+      "Catalog": 7,
+      "Request": 1,
+      "Runtime": 26
+    },
+    "Search": {
+      "Cart": 56,
+      "Catalog": 381,
+      "Interview": 1,
+      "Loom": 2,
+      "Request": 19,
+      "Runtime": 84,
+      "Search": 421
+    }
+  },
+  "functions_including_nested": 1110,
+  "loom_classes": 26,
+  "methods_by_group": {
+    "Cart": 156,
+    "Catalog": 109,
+    "Chains": 71,
+    "Ending": 64,
+    "Follow": 104,
+    "Interview": 69,
+    "Loom": 28,
+    "Request": 60,
+    "Runtime": 29,
+    "Search": 250
+  },
+  "registered_call_kinds": 26,
+  "soft_wrappers": 63
+}
