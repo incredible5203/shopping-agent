@@ -2361,6 +2361,13 @@ class Runtime:
           t=self.spoken(o)
           if (o in (dict(ok=False,notice=t),dict(refusal=[t])) or any(o==dict(observation={k:True},refusal=[t]) for k in ('ok','fine','success','fine_flag','was_fine'))) and re.fullmatch(r'(?:(?:one of )?(?:the|your|this|that|one|both|all) (?:selected )?(?:items?|products?|listings?|pick|selection|choice) (?:is|has|are|have) (?:now |just )?(?:sold[ -]out|out of stock|run out|gone|unavailable))(?:[.,] (?:please )?(?:(?:choose|pick|select|find) (?:a replacement|another (?:item|one|product)|a (?:new|different) (?:item|one|product))|do not retry(?: this (?:order|purchase))?))?[.!]?',t.strip(),re.I):
             self.stale_order = self.cart_lines.copy()
+      if getattr(self,'supply_hold',None) is not None:
+        if (self.supply_hold==self.cart_lines and name in reads and name==r.get('open')
+            and self.same_listing(data,args)):
+          self.stale_order=self.supply_hold
+        else:self.supply_hold=None
+      if (name==buy and order and len(self.cart_lines)>1 and self.replacement_required(data)):
+        self.stale_order=self.supply_hold=self.cart_lines.copy()
       self.basket_effect(name, args, data)
     if data is not None:
       self.note_seen(data, name, args)
@@ -2370,6 +2377,46 @@ class Runtime:
           self.evidence_line(f'{name} {_dump(args)} -> {self.show(obs)[:300]}', name)
     return data
 
+
+  def current_supply_reply(self,data):
+    return (data and data.get('finished') is False and type(data.get('step')) is int
+        and 1<=data['step']==self.step==self.env.count==len(self.step_rows)<=self.max_steps
+        and not set(data)-{'step','observation','finished','replayed'} and data.get('replayed',False) is False)
+
+  def same_listing(self,data,args):
+    if not self.current_supply_reply(data):return False
+    row=data.get('observation')
+    if not isinstance(row,dict):return False
+    sku=row.get(self.id_key)
+    return (isinstance(sku,str) and sku in self.cart_lines and args=={self.id_key:sku}
+        and self.price_key in row and self.stock_key in row and _dump(row)==_dump(self.rows.get(sku))
+        and not set(row)-{self.id_key,self.price_key,self.stock_key,'title','category','currency'})
+
+  def replacement_required(self,data):
+    if not self.current_supply_reply(data):return False
+    o=data.get('observation')
+    if not isinstance(o,dict):return False
+    t=self.spoken(o)
+    if not (o==dict(refusal=[t]) or o==dict(observation={'fine':True},refusal=[t]) and o['observation']['fine'] is True):return False
+    if not re.fullmatch(r'(?:(?:one of (?:the|your|these) (?:selected )?(?:items|products|selections)|(?:an? |one )(?:unit|item|product)(?: in (?:this|the|your) (?:cart|basket))?) (?:has |is )?(?:just |now )?(?:sold out|run out|out of stock|unavailable)|there are no units left of an item in (?:the|your) (?:cart|basket))[.!](?: (?:its identifier is unavailable|we cannot identify which one|(?:please )?(?:pick|choose|select) a replacement)[.!])?',t.strip(),re.I):return False
+    terms=self.view.get('terms')
+    delay=r'(?:(?:the )?catalog (?:stock is (?:a )?delayed(?: estimate)?|(?:can|may) take (?:a day|time|hours) to update)|an unchanged (?:listing|product page) is not (?:proof|evidence) of recovery)'
+    action=r'(?:(?:if (?:the|your) order has a shortage, )?(?:you must )?replace (?:an? |the )?(?:missing |unavailable |sold out )?(?:item|unit|product) before (?:paying|retrying|checkout)|wait for a (?:named |confirmed )?replacement)'
+    return (isinstance(terms,str) and re.fullmatch(delay+r'[.!] '+action+r'[.!]?',terms.strip(),re.I)
+        and not set(self.view)-{'query','max_steps','tools','opening','terms'}
+        and not set(self.env.binding)-{'session_id'}
+        and self.plain_store()
+        and ('opening' not in self.view or self.view['opening']==dict(results=list(self.rows.values())))
+        and all(not set(self.rows.get(s,{}))-{self.id_key,self.price_key,self.stock_key,'title','category','currency'} for s in self.cart_lines))
+
+  def plain_store(self):
+    for t in self.tools:
+      f=t['function']
+      if set(t)-{'type','function'} or set(f)-{'name','description','parameters'} or f.get('description') not in (None,'',f['name']):return False
+    for s in self.schemas.values():
+      if set(s)-{'type','properties','required','additionalProperties'}:return False
+      if any(not isinstance(p,dict) or set(p)-{'type','maxLength'} for p in s.get('properties',{}).values()):return False
+    return True
 
   def note_seen(self, data, name, args):
     seen = data.get('observation')
@@ -17157,6 +17204,25 @@ class HrCore:
     finally:
       self.gate_stage, self.in_gate_step = '', False
 
+  def display_row(self):
+    if (len(self.process)!=1 or len(self.items)!=1 or self.cart_lines or len(self.rows)!=1
+        or self.brief.get('ask_first') or self.cancelled):return
+    p=self.process[0]
+    item=self.items[0]
+    if (item.qty!=1 or item.musts or item.told or p.get('when')!='choose' or p.get('messages')!=1
+        or p.get('reply') is not False or self.choice_fields(p) or not re.fullmatch(r'[a-zA-Z]+(?: [a-zA-Z]+){0,3}',item.name)
+        or not re.fullmatch(r'(?:please )?(?:show|display|describe|present) (?:me )?(?:the |an? )?(?:available |selected )?'+re.escape(item.name)+r' before (?:choosing|selecting|picking)[.!]?',p['step'],re.I)):return
+    sku,row=next(iter(self.rows.items()))
+    if (not isinstance(sku,str) or row.get('sku')!=sku or self.options.get(sku) or sku in self.gone
+        or str(row.get('title','')).casefold()!=item.name.casefold() or type(row.get('stock')) is not int or row['stock']<1
+        or type(row.get('price')) is not int or not 0<row['price']<10**9
+        or not isinstance(row.get('currency'),str) or not re.fullmatch('[A-Z]{3}',row['currency'])
+        or not isinstance(row.get('color'),str) or not re.fullmatch('[a-zA-Z]+',row['color'])
+        or not set(row)<={'sku','title','category','price','stock','currency','color','material','capacity','shape','height','width','weight','finish','handle','pattern'}
+        or not self.simple_view(row) or not self.plain_store()
+        or not re.fullmatch(r'(?:please )?(?:buy|order|purchase) (?:one|1|an?) '+re.escape(item.name)+r'[.!] '+re.escape(p['step'])+r'(?: you may send (?:[0-9]+|one|two|three) messages?[.!]?)?',self.request.strip(),re.I)):return
+    return row
+
   def check_duties(self, stage):
     steps = list(self.due(stage))
     ending = {self.buy_tool,self.roles.get('refuse')}
@@ -17206,7 +17272,17 @@ class HrCore:
       if faults or not isinstance(args,dict):
         break
       if name == self.ask_tool:
-        if not self.send([(1,'',max(_strings(args),key=len,default=''))],1):
+        proposal=max(_strings(args),key=len,default='')
+        if stage=='choose' and (row:=self.display_row()):
+          subject=re.escape(row['color']+' '+row['title'])
+          money=str(row['price'])+' '+row['currency']
+          claim=proposal.strip()
+          price=re.fullmatch(r'(?:the price of the '+subject+r' is |the '+subject+r' (?:costs |is priced at |is )|(?:i found|i have) (?:an? |the )'+subject+r' (?:at|for) )([0-9]{1,9}) ([a-z]{3})[.!](?: [^.!?0-9]+\?)?',claim,re.I)
+          if price and (int(price[1])!=row['price'] or price[2].upper()!=row['currency']):
+            break
+          if re.fullmatch(r'(?:no '+subject+r's? (?:is|are) available(?: (?:at|for) '+money+r')?|the '+subject+r'(?: (?:at|for) '+money+r')? is (?:out of stock|unavailable|sold out)|i (?:cannot|can.t) find (?:an? |the )'+subject+r' (?:at|for) '+money+r')[.!](?: [^.!?0-9]+\?)?',claim,re.I):
+            break
+        if not self.send([(1,'',proposal)],1):
           break
       else:
         if name == self.cart_tool and stage != 'order':
