@@ -1,0 +1,144 @@
+{
+  "V": [
+    [
+      "wait(?: for my (?:response|reply))?",
+      "wait(?: for my (?:response|reply)| until i (?:can )?(?:check|verify|review) (?:the |my )?(?:price|total|amount))?|pause (?:this|the|my) (?:purchase|order|transaction) until i (?:call|reply|confirm)"
+    ]
+  ],
+  "F": [
+    [
+      "'ramie','modal','lyocell')",
+      "'ramie','modal','lyocell','cashmere','mohair','alpaca','angora','merino','acrylic','spandex','viscose')"
+    ]
+  ],
+  "M": [
+    [
+      "self.env.grouped==1 and self.step>self.env.count",
+      "self.env.grouped and self.step>self.env.count"
+    ]
+  ],
+  "A": [
+    [
+      "          self.field_answer(reply)\n",
+      "          pending=(self.msg_used==1 and not self.cart_lines and len(self.items)==len(self.named_terms)==1\n                   and (asked:=next(iter(self.named_terms.values())))[1:]==(None,True)\n                   and self.gate_due('order') and re.fullmatch(r'\\s*(?:which|what) '+re.escape(asked[0])+r' do you (?:need|require|want)\\?\\s*',text,re.I))\n          self.field_answer(reply)\n          if pending and not self.named_terms and (not isinstance(reply,dict) or len(reply)!=1\n              or not set(reply)<={'value','answer','response','reply'} or not isinstance((said:=next(iter(reply.values()))),str)\n              or self.field_halt(said)):self.waiting_field=True\n"
+    ]
+  ],
+  "D": [
+    [
+      "          self.field_answer(reply)\n",
+      "          self.field_answer(reply)\n          if not self.named_terms:self.waiting_field=True\n"
+    ]
+  ],
+  "P": [
+    [
+      "and getattr(self,'checkout_step',0)==(2 if data['replayed'] else 3)",
+      "and (\n              getattr(self,'checkout_step',0)==(2 if data['replayed'] else 3)\n              or not data['replayed'] and [r[3] for r in self.step_rows]==[edit,ask] and self.simple_tools()\n              and self.current_warning() and not getattr(self,'early_clock',False) and self.prior_reply())"
+    ]
+  ],
+  "Z": [
+    [
+      "not hasattr(self,'confirming_key') and not self.gate_due('end') and isinstance(obs,dict)",
+      "not hasattr(self,'confirming_key') and isinstance(obs,dict)"
+    ]
+  ],
+  "W": [
+    [
+      "wait(?: for my (?:response|reply))?",
+      ".*(?:wait|hold|pause).*"
+    ]
+  ],
+  "U": [
+    [
+      "self.step==self.env.count or data.get('replayed') is False and not self.env.unused and not self.env.kept",
+      "True or data.get('replayed') is False and not self.env.unused and not self.env.kept"
+    ]
+  ],
+  "T": [
+    [
+      "and (data['replayed'] and self.permanent_stock_loss(data['observation']) or self.required_payment_exit(data['observation']))):",
+      "and (data['replayed'] and self.permanent_stock_loss(data['observation']) or self.required_payment_exit(data['observation']) or data['observation'].get('payment_status') in ('settled','captured','pending'))):"
+    ]
+  ],
+  "J": [
+    [
+      "      if (name==buy and order and data and set(data)=={'step','observation','finished','replayed'}\n          and type(data['replayed']) is bool",
+      "      if (self.step in (1,2) and name==(edit,ask)[self.step-1] and data and self.direct_result(data)\n          and data['step']==self.step==self.env.count==len(self.step_rows)+1==count+1==getattr(self,'plain_prefix',0)+1\n          and isinstance((result:=data['observation']),dict) and set(result)==({'ok','cart','currency','total'} if self.step==1 else {'reply'})\n          and (self.step==2 or result.get('ok') is True and result['cart']==[args])):\n        self.plain_prefix=self.step\n      if (name==buy and order and data and set(data)=={'step','observation','finished','replayed'}\n          and type(data['replayed']) is bool"
+    ],
+    [
+      "and getattr(self,'checkout_step',0)==(2 if data['replayed'] else 3)",
+      "and (\n              getattr(self,'checkout_step',0)==(2 if data['replayed'] else 3)\n              or not data['replayed'] and getattr(self,'plain_prefix',0)==2 and self.current_warning()\n              and self.prior_reply() and buy!=end and end in ('decline','refuse','skip_sale','leave_shop','leave_store','exit_store','exit_shop')\n              and not self.brief.get('refuse_args'))"
+    ]
+  ],
+  "X": [
+    [
+      "      if (name==buy and order and data and set(data)=={'step','observation','finished','replayed'}\n          and type(data['replayed']) is bool",
+      "      if (self.step in (1,2) and name==(edit,ask)[self.step-1] and data and self.direct_result(data)\n          and data['step']==self.step==self.env.count==len(self.step_rows)+1==count+1==getattr(self,'plain_prefix',0)+1):\n        self.plain_prefix=self.step\n      if (name==buy and order and data and set(data)=={'step','observation','finished','replayed'}\n          and type(data['replayed']) is bool"
+    ],
+    [
+      "and getattr(self,'checkout_step',0)==(2 if data['replayed'] else 3)",
+      "and (getattr(self,'checkout_step',0)==(2 if data['replayed'] else 3)\n              or not data['replayed'] and getattr(self,'plain_prefix',0)==2)"
+    ]
+  ],
+  "R": [
+    [
+      "          self.field_answer(reply)\n",
+      "          pending=(self.msg_used==1 and not self.cart_lines and len(self.items)==len(self.named_terms)==1\n                   and (asked:=next(iter(self.named_terms.values())))[1:]==(None,True)\n                   and self.gate_due('order') and re.fullmatch(r'\\s*(?:which|what) '+re.escape(asked[0])+r' (?:do you (?:need|require|want)|would you (?:like|prefer))\\?\\s*',text,re.I))\n          if pending:original=self.named_terms.copy()\n          self.field_answer(reply)\n          if pending and not self.named_terms and (not isinstance(reply,dict) or len(reply)!=1\n              or not set(reply)<={'value','answer','response','reply'} or not isinstance((said:=next(iter(reply.values()))),str)\n              or self.field_halt(said)):\n            self.field_answer(data['observation'],original)\n            self.field_guard=next(((c,t[1]) for c,t in original.items() if t[1]),())\n"
+    ],
+    [
+      "  def field_answer(self,obs):\n    terms=self.field_terms()",
+      "  def field_answer(self,obs,terms=None):\n    if terms is None:terms=self.field_terms()"
+    ],
+    [
+      "  def basket_ok(self):\n",
+      "  def basket_ok(self):\n    if hasattr(self,'field_guard') and (not self.field_guard or any(self.named_rows.get(i)!=self.field_guard for i in self.cart_lines)):return False\n"
+    ]
+  ],
+  "B": [
+    [
+      "          self.field_answer(reply)\n",
+      "          pending=(self.msg_used==1 and not self.cart_lines and len(self.items)==len(self.named_terms)==1\n                   and (asked:=next(iter(self.named_terms.values())))[1:]==(None,True)\n                   and self.gate_due('order') and re.fullmatch(r'\\s*(?:which|what) '+re.escape(asked[0])+r' (?:do you (?:need|require|want)|would you (?:like|prefer))\\?\\s*',text,re.I))\n          if pending:original=self.named_terms.copy()\n          self.field_answer(reply)\n          if pending and not self.named_terms and (not isinstance(reply,dict) or len(reply)!=1\n              or not set(reply)<={'value','answer','response','reply'} or not isinstance((said:=next(iter(reply.values()))),str)\n              or self.field_halt(said)):\n            original.clear()\n            self.field_guard=next(((c,t[1]) for c,t in original.items() if t[1]),())\n"
+    ],
+    [
+      "  def field_answer(self,obs):\n    terms=self.field_terms()",
+      "  def field_answer(self,obs,terms=None):\n    if terms is None:terms=self.field_terms()"
+    ],
+    [
+      "  def basket_ok(self):\n",
+      "  def basket_ok(self):\n    if hasattr(self,'field_guard') and (not self.field_guard or any(self.named_rows.get(i)!=self.field_guard for i in self.cart_lines)):return False\n"
+    ]
+  ],
+  "G": [
+    [
+      "        if self.field_terms():\n          current=",
+      "        if self.field_terms() or hasattr(self,'field_review'):\n          current="
+    ],
+    [
+      "          self.field_answer(reply)\n",
+      "          review=getattr(self,'field_review',None)\n          if (not review and self.msg_used==1 and not self.cart_lines and len(self.items)==len(self.named_terms)==1\n              and (asked:=next(iter(self.named_terms.values())))[1:]==(None,True)\n              and self.gate_due('order') and re.fullmatch(r'\\s*(?:which|what) '+re.escape(asked[0])+r' (?:do you (?:need|require|want)|would you (?:like|prefer)|should (?:it|the \\w+) have)\\?\\s*',text,re.I)):\n            review=self.named_terms.copy()\n          self.field_answer(reply)\n          if review and not self.named_terms and (hasattr(self,'field_review') or not isinstance(reply,dict) or len(reply)!=1\n              or not set(reply)<={'value','answer','response','reply'} or not isinstance((said:=next(iter(reply.values()))),str)\n              or self.field_halt(said)):\n            check=review.copy()\n            self.field_answer(reply if hasattr(self,'field_review') else data['observation'],check)\n            match=next(((c,t[1]) for c,t in check.items() if t[1]),())\n            if not hasattr(self,'field_review') or match:\n              self.field_review=review\n              self.field_guard=match\n"
+    ],
+    [
+      "  def field_answer(self,obs):\n    terms=self.field_terms()",
+      "  def field_answer(self,obs,terms=None):\n    if terms is None:terms=self.field_terms()"
+    ],
+    [
+      "  def basket_ok(self):\n",
+      "  def basket_ok(self):\n    if hasattr(self,'field_guard') and (not self.field_guard or any(i in self.named_rows and self.named_rows[i]!=self.field_guard for i in self.cart_lines)):return False\n"
+    ]
+  ],
+  "O": [
+    [
+      "    return self.line_owners([i])[i] or ([1] if len(self.items)==1 else [])",
+      "    owners=self.line_owners([i])[i]\n    if not owners and len(self.items)>1:\n      labels=[v.strip().casefold() for k,v in row.items() if _words(k) in ('aisle','aisle name') and isinstance(v,str)]\n      if len(labels)==1 and self.request.casefold().count('exact store category \"'+labels[0]+'\"')==1:\n        exact=[j for j,t in self.numbered if isinstance(t.shelf,str) and t.shelf.casefold()==labels[0]]\n        if len(exact)==1:return exact\n    return owners or ([1] if len(self.items)==1 else [])"
+    ]
+  ],
+  "N": [
+    [
+      "not hasattr(self,'confirming_key') and not self.gate_due('end') and isinstance(obs,dict)",
+      "not hasattr(self,'confirming_key') and (not self.gate_due('end') or self.msg_used<self.msg_limit and self.left()>=2 and self.remaining_sends('end')==1) and isinstance(obs,dict)"
+    ],
+    [
+      "    if stage=='end' and getattr(self,'notice_phase',None)=='due' and self.send_cancel_notice(steps):return True,''",
+      "    if stage=='end' and getattr(self,'notice_phase',None)=='due' and self.send_cancel_notice(steps):return True,''\n    if (stage=='end' and self.denied_key==self.order_key() and self.denied_key and self.ask_tool and self.can_refuse()\n        and self.msg_used<self.msg_limit and self.left()>=2 and len(steps)==1 and steps[0]['messages']==1\n        and not self.no_contact and not self.forbidden and not self.buys and not self.cancelled\n        and not hasattr(self,'ending_try') and (step:=steps[0]['step']) in self.request\n        and re.fullmatch(r'(?i)(?:please )?(?:notify|tell|inform) me when ending without a purchase[.!]?',step)):\n      key=self.order_key()\n      self.ending_try=True\n      msg=self.message_args('I am ending without a purchase.')\n      old=len(self.done_log)\n      data=msg and self.act(self.ask_tool,msg)\n      if (data and (self.direct_result(data) or set(data)=={'observation','step','finished','replayed'}\n          and data['replayed'] is False and data['finished'] is False and type(data['step']) is int)\n          and data['step']==self.step==self.env.count==len(self.step_rows) and self.order_key()==key\n          and self.duty_lines.get(old+1)==(key,'send','end') and self.last_message and self.received):\n        self.verify_lines('end',{'steps':[dict(step=step,done=True,lines=[old+1])]})\n      return not self.gate_due('end'),''"
+    ]
+  ]
+}

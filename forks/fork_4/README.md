@@ -400,3 +400,7 @@ The [freeze check](analysis/v26-build/freeze.py) recorded [v26](agent_v26.json) 
 ## December 18 · v29 freeze
 
 [The immutable record](agent_v29.json) identifies build `fb46397f2babf94215563e669e4ccbc738be1ed7`. [The archive](agent_v29.py), working source and distribution match at 892,000 bytes with SHA-256 `fa4496553bf241d0c21c2691178f5d75bb81fd8a9f1474813aad7f998cd6d6f9`. [The fresh gate](dist/gate-v29.json) passed 437 comparisons. The 24 earlier frozen versions and their records remain unchanged. [The verification report](analysis/v29-build/README.md) records 121 comparisons per file and the residual risks. Release stays on hold. No paid v29 evaluation or submission was run.
+
+## December 18 · v29 diagnosis and v30 decision
+
+[The update plan](update-plan-agent-v30-2026-12-18.md) selects the disposable `VFGMJ` trial for bounded approval, product evidence, fabric, grouped-read and payment changes. [The evidence](analysis/v30-plan/README.md) includes the [case audit](analysis/v30-plan/out/verified.json), failed alternatives, the exact payment and reader-count differences, and [reproduction commands](analysis/v30-plan/replay.md). The trial is 894,404 bytes. v29 remains frozen. Unverified purchases, end duties, payment restrictions and normal purchase recovery remain open. No new paid run or submission.
