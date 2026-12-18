@@ -1,5 +1,7 @@
 # fork_5 · MAGIC v3
 
+**Frozen at [v2](agent_v2.py) on 2026-12-18.** Development stopped at this version. Release remains on hold. [Checks and limitations](analysis/v2/README.md) · [Version record](agent_v2.json)
+
 | Provenance | Record |
 | --- | --- |
 | Source | [MAGIC v3](https://api.oroagents.com/v1/public/agent-versions/06b1ecfd-1371-786f-8000-5b873eb45357) · `06b1ecfd-1371-786f-8000-5b873eb45357` · [race 56 winner](https://api.oroagents.com/v1/public/races/83fbbddd-0cb1-4db2-99e8-d311ca5b5351) |
@@ -17,8 +19,9 @@ The user selected MAGIC v3 and requested an exact reference. Its public record c
 | --- | --- | --- | --- | --- |
 | [v0](agent_v0.py) · 2026-12-18 | `3042c6294bc71e916d6287e01e99a5e42e8f8905` · no added identity | 822,023 · `ef21166ac98cdd9c8e69317156940a14f0170ae1789848bb7cdfb3f1b8fafa49` | [Record](agent_v0.json) · [gate](analysis/v0/build-gate.json) · [offline checks](analysis/v0/probes.json) · no paid evaluation | **Reference only. Release held.** No submission. |
 | [v1](agent_v1.py) · 2026-12-18 | `e7017b013fce12a541e369f910e72869707167cd` · no added identity | 800,611 · `e17087d9f872773a113ff46ec925a962b1a40cc89c88e861b2bf11406c2f3fe0` | [Record](agent_v1.json) · [build](analysis/v1/build.json) · [comparison](analysis/v1/audit.json) · [offline checks](analysis/v1/checks.json) · no paid evaluation | **Not submitted. Release held.** No wallet or hotkey assigned. |
+| [v2](agent_v2.py) · 2026-12-18 | `60082c11745c28e7dfd720ed92e41b79b2caca0f` · no added identity | 799,014 · `151deba5337e901925e7fb6acca8da8378e86c47916743b73f397b3f440034b8` | [Record](agent_v2.json) · [build](analysis/v2/build.json) · [comparison](analysis/v2/audit.json) · [offline checks](analysis/v2/checks.json) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 
-All four copies matched at capture. The 900,000-byte exclusive limit leaves room for 77,976 bytes. The builder found 495 comments and no new team identity, task-identity or security findings. Structural and prompt Jaccard against the source both equal 1.0. No substantive change was made. The builder's diagnostic similarity flag does not establish originality. Its closest other fork by structure was fork_2 v0 (0.478304 structural, 0.914701 prompt, 728 normalized function matches). These measurements alone cannot establish lineage.
+All four v0 copies matched at capture. The 900,000-byte exclusive limit leaves room for 77,976 bytes. The builder found 495 comments and no new team identity, task-identity or security findings. Structural and prompt Jaccard against the source both equal 1.0. No substantive change was made. The builder's diagnostic similarity flag does not establish originality. Its closest other fork by structure was fork_2 v0 (0.478304 structural, 0.914701 prompt, 728 normalized function matches). These measurements alone cannot establish lineage.
 
 ## Findings and decisions
 
@@ -49,7 +52,7 @@ These are findings about the reference. No repair, plan approval, new release or
 
 [Decisions, evidence and reproduction](analysis/v1/README.md) · [receipt checks](analysis/v1/observations.json) · [verify the frozen candidate](analysis/v1/verify.py)
 
-The working source and distribution now match v1. The original v0 remains byte-identical to MAGIC v3. The update binds required approval and reporting to the current order, checks quantities, competing item assignments, stock, price and currency before payment, and separates a rejected checkout from one whose result is unknown. Every inference attempt shares a per-episode reservation ledger. Search, interview scheduling and ranking remain separate work.
+The working source and distribution matched v1 at its freeze. The original v0 remains byte-identical to MAGIC v3. The update binds required approval and reporting to the current order, checks quantities, competing item assignments, stock, price and currency before payment, and separates a rejected checkout from one whose result is unknown. Every inference attempt shares a per-episode reservation ledger. Search, interview scheduling and ranking remain separate work.
 
 The 36 paired simulations changed 21 action sequences and raised inference requests from 198 to 224. Two uncertain payments and one ambiguous ending stayed open. No duplicate payment or conflicting decline followed either uncertain payment. These unresolved outcomes and the effect of shorter model outputs on task quality remain release concerns. No live score or run cost was measured.
 
@@ -62,4 +65,12 @@ The 36 paired simulations changed 21 action sequences and raised inference reque
 | Couple single-action transport, same-step recovery and terminal state. Resolve roles from explicit schema evidence. | A lost receipt can be recovered without a second accepted purchase. A confirmed pending order and an opaque terminal remain open. Three public families use a shared tool, including 46 passing episodes. |
 | Verify the operation the shopper authorized. Check decline receipts, unresolved fees and partial cart writes together with freshness. | An inference shortcut paid after consent to search. Reject it. Keep required verification even at a short clock. Preserve an explicit unchanged refusal and require fresh evidence after ambiguous edits. |
 | Pause only when the current order check finds a problem and the remaining steps cannot cover repair. | The selected trial reduces simulated requests from 224 to 193 on the original 36. A blanket stop loses three feasible corrections. In 32 further runs, ordinary completions rise from 22 to 25, including three newly open cases where earlier completion lacked evidence. |
-| Keep other work separate and release on hold. | No general interview, search, ranking or model-budget change is selected. These are disposable comparisons. v1 remains the latest frozen artifact. No paid result, v2 artifact or submission was created. |
+| Keep other work separate and release on hold. | No general interview, search, ranking or model-budget change is selected. The disposable comparisons used the v1 working files at `9758ac77b5c804089f51615a147f581cbd7e19d0`. The implementation is recorded below. |
+
+## v2 freeze · 2026-12-18
+
+[Implementation, outcomes and limits](analysis/v2/README.md) · [HTTP attempts](analysis/v2/client.json) · [verify the frozen candidate](analysis/v2/verify.py)
+
+The working source and distribution match v2. Recovery uses the same step and payload. The last dispatch checks the current basket, approval and required notices. Explicit product categories can resolve a currency column mistaken for a shelf during multi-item checkout. Speculative grouped requests were removed. The model allowance and general search and ranking policies are unchanged.
+
+Across 68 paired simulations, model requests fell from 454 to 361. Nine cases stayed open or became open because the store acknowledged a pending purchase, the ending lacked an unambiguous mapping or a required notice lacked evidence. Separate tests cover 19 further EUR and GBP scenarios. The archived receipt checks matched 1,276 of 1,276 identifiable snapshots. These are offline results. No paid run or submission was made.
