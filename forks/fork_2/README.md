@@ -10,6 +10,13 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 18, 2026.** [Frozen v43](freeze-agent-v43-Codex-2026-12-18.md)
+matches the [verified build](build-log-agent-v43-Codex.md). It checks the source
+of nested replies and preserves buyer restrictions through compound answers
+and physical wrapping questions. The [last-contact test](analysis/v43-build/README.md)
+kept 48 valid purchases and blocked 64 unapproved orders. Another 48 still
+lacked consent. Frozen for evaluation with submission blocked.
+
 **December 18, 2026.** The [v42 review](analysis/v43-plan/review-agent-v42-Codex.md)
 traces unauthorized payments, cart changes, lost choices and approval retries.
 The [v43 decision](update-plan-agent-v43-Codex-2026-12-18.md) selects three
@@ -1393,6 +1400,7 @@ submissions are added to this table and to their own ledgers, which name the ver
 | [v40](agent_v40.py) ([record](agent_v40.json)) | 2026-12-18 | U41. [Separate permissions, amount conditions and verified selection grants](freeze-agent-v40-Codex-2026-12-18.md) | `0876f19a1` | 898,449 | `4f88b9cc3323f88fcb54e79c85dcd0531872e1904c5a992438fe5d77d6f52ffc` | [Passed locally](dist/gate-v40.json) | None | None | Frozen for evaluation, known safety failures, not submitted |
 | [v41](agent_v41.py) ([record](agent_v41.json)) | 2026-12-18 | U42. [Renew checkout approval and preserve buyer restrictions](freeze-agent-v41-Codex-2026-12-18.md) | `c3b6a6ed5` (source `28cbf2af4`) | 898,918 | `64ab54a6fc5a4acf949cd2d8e30265c16298084276bb39e87909822cee435b8b` | [Passed locally](dist/gate-v41.json) | None | None | Frozen for evaluation, known safety failures, not submitted |
 | [v42](agent_v42.py) ([record](agent_v42.json)) | 2026-12-18 | U43. [Check seller replies and preserve buyer restrictions](freeze-agent-v42-Codex-2026-12-18.md) | `183bc0bf7` (source `3fd6bc0b9`) | 897,766 | `cb501173494ff4cd5293c4498b5718c61126d2fc5c97c58e353ad04683c5843d` | [Passed locally](dist/gate-v42.json) | None | None | Frozen for evaluation, known safety failures, not submitted |
+| [v43](agent_v43.py) ([record](agent_v43.json)) | 2026-12-18 | U44. [Preserve buyer restrictions and check nested speakers](freeze-agent-v43-Codex-2026-12-18.md) | `f49d80ebe` | 898,677 | `ae1b642cab50d6e7dc8ce8bf603696500366f724c9af58d39778fc14cbf3a537` | [Passed locally](dist/gate-v43.json) | None | None | Frozen for evaluation, known safety failures, not submitted |
 
 **Original v2 plan.** [`agent_v2.py` plan](update-plan-agent-v2-2026-12-11.md), confirmed December 11, 2026. Its evidence is the
 [race process analysis](analysis/phase0-race-process-2026-12-11.md): in race 49, process misses are set by the task for
