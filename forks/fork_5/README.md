@@ -1,6 +1,6 @@
 # fork_5 · MAGIC v3
 
-**Frozen at [v7](agent_v7.py) on 2026-12-18.** Release remains on hold. [Checks and limitations](analysis/v7/README.md) · [Version record](agent_v7.json)
+**Frozen at [v8](agent_v8.py) on 2026-12-18.** Release remains on hold. [Checks and limitations](analysis/v8/README.md) · [Version record](agent_v8.json)
 
 | Provenance | Record |
 | --- | --- |
@@ -25,6 +25,7 @@ The user selected MAGIC v3 and requested an exact reference. Its public record c
 | [v5](agent_v5.py) · 2026-12-18 | `e06a49a4c5a6b610617bcf89f940683a4f4c9988` · no added identity | 821,091 · `b0ec388ab84ecdeeb64386d80e57acf8da4c7717783bd5697dc2c95c91615b5d` | [Record](agent_v5.json) · [build](analysis/v5/build.json) · [comparison](analysis/v5/audit.json) · [offline checks](analysis/v5/checks.json) · [subsequent paid simulation, 129/540](../../notes/race52-57-simulation-Codex/results-Codex.md) | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 | [v6](agent_v6.py) · 2026-12-18 | `a4253b7130dc7fef1e64c98ec44afe2cf51858c3` · no added identity | 832,294 · `575bbf8472335a2af0293a102944f2a4d66488eb178ec1a3db1d7ff7a87e11f1` | [Record](agent_v6.json) · [build](analysis/v6/build.json) · [comparison](analysis/v6/audit.json) · [offline checks](analysis/v6/checks.json) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 | [v7](agent_v7.py) · 2026-12-18 | `d66f521a97c90edaada6ce50bf31035fa23a8954` · no added identity | 842,685 · `2db9f1e14fa37b78d51eff21e834889f2232fd70769132fb1fc317b9bce199e7` | [Record](agent_v7.json) · [build](analysis/v7/build.json) · [comparison](analysis/v7/audit.json) · [offline checks](analysis/v7/checks.json) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
+| [v8](agent_v8.py) · 2026-12-18 | `fcb2d0b1ebec0bdb2ffa6782bd31d6b9bd6963b9` · no added identity | 848,776 · `a606f7568c9fac7fa21a077067a3531e44aaa109a16533c462b034038acd161e` | [Record](agent_v8.json) · [build](analysis/v8/gates.json) · [comparison](analysis/v8/audit.json) · [offline checks](analysis/v8/checks.json) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 
 All four v0 copies matched at capture. The 900,000-byte exclusive limit leaves room for 77,976 bytes. The builder found 495 comments and no new team identity, task-identity or security findings. Structural and prompt Jaccard against the source both equal 1.0. No substantive change was made. The builder's diagnostic similarity flag does not establish originality. Its closest other fork by structure was fork_2 v0 (0.478304 structural, 0.914701 prompt, 728 normalized function matches). These measurements alone cannot establish lineage.
 
@@ -180,3 +181,11 @@ All eleven changed or new functions ran through the entrypoint. The 79 planned s
 The v8 plan first closes contradictory positive receipts, negative status and conflicting unit-price paths. It then prioritizes one unresolved named question in an existing interview and allows guarded reconsideration of redundant duties, explicit empty details and ties. When further results are visible the buyer receives one notice before choosing. Only the buyer can issue the next read or edit.
 
 The cooperative full-menu simulation recovered all 50 remaining feasible refusals. Stopping at a page notice lost 91 previously valid purchases while preventing six orders above the minimum. Reading on restored all 91. A buyer who ignored product advice or saw only the proposed products recovered none of 449 affordable conflicts. In 57 independent scripted stores the trial blocked 14 contradictory payments, kept six clean orders and added seven. One terminal attempt remained unresolved. The working agent and distribution remain at v7. There was no v8 build, freeze, paid evaluation or submission.
+
+## v8 freeze · 2026-12-18
+
+[Implementation and limits](analysis/v8/README.md) · [Entrypoint checks](analysis/v8/checks.json) · [Independent additions](analysis/v8/additional.json) · [Decision matrix](analysis/v8/panel.json) · [Preservation](analysis/v8/preserved.json) · [Verifier](analysis/v8/verify.py)
+
+The working source, distribution and version file match v8. The implementation checks contradictory positive receipts and unit prices. It prioritizes a single named question inside an interview and distinguishes an incomplete search from a complete observed choice. A new read or edit still belongs to the buyer.
+
+All nine changed functions ran through the entrypoint. The 57 planned stores, 25 new stores and 8,091 decision records reproduced the agreed outcomes. The full-menu buyer recovered 449 affordable conflicts. When the buyer ignored the page notice, 91 prior valid orders were lost and six previously overpriced purchases were held. Reading on recovered all 91. One terminal attempt remained unconfirmed in the planned stores and was never repeated. Release remains on hold. No paid v8 evaluation or submission occurred.
