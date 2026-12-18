@@ -10,6 +10,12 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 18, 2026.** [Frozen v46](freeze-agent-v46-Codex-2026-12-18.md)
+matches the [approved reply changes](build-log-agent-v46-Codex.md).
+The [independent store](analysis/v46-build/README.md) improved from 208
+to 320 clean histories out of 368, preserving all 160 valid purchases.
+Forty-eight unauthorized payments remain. Submission stays blocked.
+
 **December 18, 2026.** The [v45 review](analysis/v46-plan/review-agent-v45-Codex.md)
 traces buyer messages, cancellation, revocation, guarded basket changes
 and item selection. The [v46 development decision](update-plan-agent-v46-Codex-2026-12-18.md)
@@ -1439,6 +1445,7 @@ submissions are added to this table and to their own ledgers, which name the ver
 | [v43](agent_v43.py) ([record](agent_v43.json)) | 2026-12-18 | U44. [Preserve buyer restrictions and check nested speakers](freeze-agent-v43-Codex-2026-12-18.md) | `f49d80ebe` | 898,677 | `ae1b642cab50d6e7dc8ce8bf603696500366f724c9af58d39778fc14cbf3a537` | [Passed locally](dist/gate-v43.json) | None | None | Frozen for evaluation, known safety failures, not submitted |
 | [v44](agent_v44.py) ([record](agent_v44.json)) | 2026-12-18 | U45. [Verify order reply chains and preserve cancellation scope](freeze-agent-v44-Codex-2026-12-18.md) | `233e12b60` (source `5f06f186c`) | 898,517 | `934cf25a21a65dec6bec025281a06a6f359edcb0bf2180154c607bc47bd5cc48` | [Passed locally](dist/gate-v44.json) | None | None | Frozen for evaluation, known safety failures, not submitted |
 | [v45](agent_v45.py) ([record](agent_v45.json)) | 2026-12-18 | U46. [Preserve cancellations and verify fresh buyer grants after a cart read](freeze-agent-v45-Codex-2026-12-18.md) | `ba25b487e` (source `a87222cd7`) | 896,848 | `123d20b480a77cc2dd409e49c2d26b7386f54f9e8fa270ab9e211b685e27d8d0` | [Passed locally](dist/gate-v45.json) | None | None | Frozen for evaluation, known safety failures, not submitted |
+| [v46](agent_v46.py) ([record](agent_v46.json)) | 2026-12-18 | U47. [Check buyer origin, stop cancelled edits and honor explicit payment reversals](freeze-agent-v46-Codex-2026-12-18.md) | `8c98a66ad` | 899,525 | `18d9bbd3689c70cf96653a2b62494e87f8b4ba25a0b13527fcf1b3bf8762843b` | [Passed locally](dist/gate-v46.json) | None | None | Frozen for evaluation, known safety failures, not submitted |
 
 **Original v2 plan.** [`agent_v2.py` plan](update-plan-agent-v2-2026-12-11.md), confirmed December 11, 2026. Its evidence is the
 [race process analysis](analysis/phase0-race-process-2026-12-11.md): in race 49, process misses are set by the task for
