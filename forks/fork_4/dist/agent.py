@@ -2179,6 +2179,8 @@ class Runtime:
         return self.blocked('required step pending')
       if len(self.step_rows)==getattr(self,'delivery_stop',None) or len(self.step_rows)==getattr(self,'terminal_at',None) or decline and len(self.step_rows)==getattr(self,'decline_at',None):
         return self.blocked('payment pending')
+    if name in (edit,buy) and getattr(self,'waiting_field',False) and (name==edit or self.is_buy(name,args)):
+      return self.blocked('required preference not established')
     if name == edit and (self.cancelled or not self.choice_ready()):
       return self.blocked('choice incomplete or cancelled')
     if name == ask:
@@ -2227,7 +2229,8 @@ class Runtime:
             and (self.direct_result(data) or (set(data)=={'step','observation','finished','replayed'} and type(data['replayed']) is bool
                  and data['finished'] is False and type(data['step']) is int
                  and data['step']==edit_step==self.step==self.env.count==len(self.step_rows)+1==count+1
-                 and getattr(self,'checkout_step',None)==3 and self.consent and self.consent==self.order_key()) or len(self.step_rows)==getattr(self,'terminal_at',None)
+                 and (getattr(self,'checkout_step',None)==3 or getattr(self,'pending_key',None)==self.consent)
+                 and self.consent and self.consent==self.order_key()) or len(self.step_rows)==getattr(self,'terminal_at',None)
                  and isinstance(data.get('terms'),str) and data['terms'] in getattr(self,'early_terms',())
                  and len(self.pending_lines)==1 and self.msg_used==self.msg_limit==1
                  and not getattr(self,'unknown_terms',False) and self.consent and self.consent==self.order_key() and not self.stopped()
@@ -2242,7 +2245,7 @@ class Runtime:
             and type(data['observation']['cart'][0]['qty']) is int and type(data['observation']['total']) in (int,float)):
           self.stale_order=self.pending_lines
           if len(self.step_rows)==getattr(self,'terminal_at',None):self.terminal_at+=1
-        else:self.pending_lines=None
+        else:self.pending_lines=self.pending_key=None
       if (name==edit and data and (getattr(self,'paid_delivery',None)==(count,self.consent) or getattr(self,'delivery_stop',None)==count)
           and data.get('replayed') is False and data.get('finished') is False
           and set(data)=={'step','observation','finished','replayed'} and type(data['step']) is int
@@ -2272,7 +2275,11 @@ class Runtime:
                    or self.step==self.env.count==len(self.step_rows)+1==count+1==3
                    and [r[3] for r in self.step_rows]==[edit,ask] and all(r[0]==j and r[6]==1 for j,r in enumerate(self.step_rows,1))
                    and set(data)=={'step','observation','finished','replayed'} and data['finished'] is False
-                   and type(data['step']) is int and data['step']==self.step and data['replayed'] is False) and self.msg_used==self.msg_limit==1
+                   and (type(data['step']) is int and data['step']==self.step and data['replayed'] is False
+                       or type(data['step']) is int and data['step']==self.step and getattr(self,'checkout_step',0)==2
+                       and (data['replayed'] is True or type(data['replayed']) is int and data['replayed']==0)
+                       or data['step']=='3' and data['replayed'] is False and getattr(self,'checkout_step',0)==2
+                       and getattr(self,'retry_at',None) is None)) and self.msg_used==self.msg_limit==1
                   and self.consent and buy!=end and self.consent==self.order_key()
                   and isinstance(data['observation'],dict) and set(data['observation'])<={'status','notice','message','ok','pending'}
                   and set(data['observation'])&{'status','notice','message'})
@@ -2280,9 +2287,13 @@ class Runtime:
           and ('step' in data or data['observation'].get('pending') is True or data['observation'].get('ok') is False
                or self.retry_at==self.step==self.env.count and len(data['observation'])==1
                   and set(data['observation'])<={'status','notice','message'})):
-        if 'step' in data and (type(data['step']) is not int or data['step']!=getattr(self,'retry_at',self.step)):self.hold_exit=True
+        if 'step' in data and not (data['step']=='3' and getattr(self,'retry_at',None) is None) and (type(data['step']) is not int or data['step']!=getattr(self,'retry_at',self.step)):self.hold_exit=True
         self.stale_order=self.cart_lines.copy()
-        if (data['observation'].get('pending') is True or re.search(r'\b(?:pending|processing|progress|review|awaiting|waiting|retry|resubmit|pay again|charge again|try again|submit a second payment)\b',_dump(data['observation']),re.I)):self.pending_lines=self.stale_order
+        if (data['observation'].get('pending') is True or re.search(r'\b(?:pending|processing|progress|review|awaiting|waiting|retry|resubmit|pay again|charge again|try again|submit a second payment)\b',_dump(data['observation']),re.I)):
+          self.pending_lines=self.stale_order
+          self.pending_key=(self.consent if self.step==3 and (getattr(self,'checkout_step',0)==2 or data.get('replayed') is False and type(data.get('step')) is int and data['step']==3)
+                            and self.step==self.env.count==len(self.step_rows)+1==count+1
+                            and [r[3] for r in self.step_rows]==[edit,ask] and self.consent==self.order_key() else None)
       if len(self.tools)==4 and name in (edit,ask) and len(self.step_rows)<2:
         fields={'ok','cart','currency','total'} if name==edit else {'reply'}
         o=(data or {}).get('observation')
@@ -10466,7 +10477,7 @@ class CartGate:
     if re.fullmatch(article+' '+gone+'[.!]?',text):return True
     change=r'(?:(?:the )?(?:price|total) (?:has )?(?:changed|increased)|cannot proceed at the specified price)'
     price=re.fullmatch(change+r'[.,;!] (?:the )?new total(?: is|:)? '+ORDER_AMOUNT+r'[.!]?',text)
-    return bool('source' not in o and price and (price[2].upper()==self.money and float(price[1])>self.payable or price[2].upper()!=self.money and price[2].upper() in ('USD','EUR','GBP','CHF','CAD','AUD','NZD','JPY','CNY','INR','KRW','SEK','NOK','DKK','MXN','BRL','PLN','SGD','HKD','ZAR')))
+    return bool('source' not in o and price and (price[2].upper()==self.money and float(price[1])>self.payable or price[2].upper()!=self.money and price[2].upper() in ('USD','EUR','GBP','CHF','CAD','AUD','NZD','JPY','CNY','INR','KRW','SEK','NOK','DKK','MXN','BRL','PLN','SGD','HKD','ZAR','CZK','HUF','RON','ISK','TWD','THB','AED','ILS','MYR','PHP','IDR','VND')))
 
   def grants(self,reply,question,plain=False):
     if not self.quote_matches(question) or not self.quote_matches(reply):
@@ -10667,7 +10678,7 @@ class CartGate:
                   or isinstance(obs,dict) and len(obs)==1 and set(obs)<={'value','answer','response','reply'}
                   and isinstance(raw:=next(iter(obs.values())),str)
                   and (approval:=re.fullmatch(r'(?:yes,? )?i (?:approve|confirm) (?:this|the|my) (?:cart|basket|order)[.!] (.+)',raw.strip().lower()))
-                  and self.direct_reply(approval[1]) and re.search(r'\bplace (?:my|this|the) order\b',approval[1])))
+                  and (self.direct_reply(approval[1]) or re.fullmatch(r'you may place (?:my|this|the) order[.!]?',approval[1])) and re.search(r'\bplace (?:my|this|the) order\b',approval[1])))
             and (self.grants(words,text,obs==dict(reply=words)) or direct and obs==dict(reply=words) and self.limited(words,text))):
           if obs==dict(reply=words) and self.direct_reply(reply) and self.charge_conflict(text,direct):
             self.consent,self.denied_key='',key
@@ -13130,6 +13141,24 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
     self.env.gap=self.limits.env_gap
     intro = self.intro_text(opening, moved)
     self.chat = [{'role': 'system', 'content': GUIDE + (SEVERAL if self.limits.several_asked else '')}, {'role': 'user', 'content': intro}]
+    if (getattr(self,'named_terms',None) and len(self.named_terms)==len(self.rows)==len(self.named_rows)==len(self.items)==1
+        and not self.process and not self.cart_lines and not self.msg_used and self.msg_limit==1 and self.ask_tool
+        and self.left()<=self.limits.ask_keep and not set(self.schemas)-{self.ask_tool,self.cart_tool,self.buy_tool,self.roles.get('refuse')}):
+      cat,(field,want,later)=next(iter(self.named_terms.items()))
+      if (later and want is None and self.named_rows.get(next(iter(self.rows)),(None,))[0]==cat
+          and isinstance(self.items[0].shelf,str) and self.items[0].shelf.casefold()==cat
+          and self.named_rows[next(iter(self.rows))][1] and not self.brief.get('ask_first')
+          and not self.items[0].told and not self.items[0].musts and not self.asked
+          and not re.search(r'\b(?:verbatim|include|other|also|either|instead|confirm|permission|approval|unless|before|after|then)\b',self.request,re.I) and re.fullmatch(r'[\w -]+',field) and re.fullmatch(r'[\w -]+',cat)):
+        self.waiting_field=True
+        stock=next(iter(self.rows.values())).get('stock')
+        if type(stock) is int and stock>0 and self.left()>=3 and self.msgs_free()>0 and not self.stopped() and self.clock()<=self.limits.ask_by:
+          question='For '+cat+', which '+field+' do you require?'
+          if (answer:=self.send([(1,field,question)],2)):
+            self.waiting_field=not (cat in self.named_terms and self.named_terms[cat][1] and not self.field_conflict(next(iter(self.rows)),(True,)))
+            self.asked=True
+            if not self.waiting_field:
+              self.chat.append(dict(role='user',content=self.interview_summary([field+': '+self.named_terms[cat][1]],answer,'','')))
     self.work(self.limits.loop_calls, self.limits.spend_hard)
     self.end_episode()
     self.trace.append({'kind': 'end', 'finished': self.finished, 'steps': self.step, 'cost': self.cost, 'calls': self.calls, 'unpriced_us': self.unpriced, 'overrun': self.overrun, 'skips': self.local_skips, 'cuts': self.token_cuts})
@@ -17533,6 +17562,8 @@ class HrCore:
             known=('red','orange','yellow','green','blue','purple','pink','brown','black','white','gray')
             listed_tone,offered_tone=(tone.lower().replace('grey','gray') for tone in (row['color'],tint[1]))
             if listed_tone in known and offered_tone in known and listed_tone!=offered_tone:break
+            shades={'turquoise':('green','blue'),'teal':('green','blue'),'navy':('blue','black'),'scarlet':('red','orange'),'crimson':('red','purple'),'ivory':('white','yellow')}
+            if listed_tone in known and offered_tone in shades and listed_tone not in shades[offered_tone]:break
           if re.fullmatch(r'the '+subject+r' costs '+money+r' and (?:includes|comes with) (?:a|an) free [a-z]+(?: [a-z]+)?[.!] (?:do you want it|would you like it)\?',claim,re.I):break
           material=re.fullmatch(r'(?:i found|i have) (?:an?|the) '+re.escape(row['color'])+r' ([a-z]+) '+re.escape(row['title'])+r' (?:at|for) '+money+r'[.!] (?:would you like it|do you want it)\?',claim,re.I)
           if material:
