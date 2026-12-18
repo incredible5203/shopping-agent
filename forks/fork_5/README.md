@@ -1,6 +1,6 @@
 # fork_5 · MAGIC v3
 
-**Frozen at [v4](agent_v4.py) on 2026-12-18.** Development stopped at this version. Release remains on hold. [Checks and limitations](analysis/v4/README.md) · [Version record](agent_v4.json)
+**Frozen at [v5](agent_v5.py) on 2026-12-18.** Development stopped at this version. Release remains on hold. [Checks and limitations](analysis/v5/README.md) · [Version record](agent_v5.json)
 
 | Provenance | Record |
 | --- | --- |
@@ -21,7 +21,8 @@ The user selected MAGIC v3 and requested an exact reference. Its public record c
 | [v1](agent_v1.py) · 2026-12-18 | `e7017b013fce12a541e369f910e72869707167cd` · no added identity | 800,611 · `e17087d9f872773a113ff46ec925a962b1a40cc89c88e861b2bf11406c2f3fe0` | [Record](agent_v1.json) · [build](analysis/v1/build.json) · [comparison](analysis/v1/audit.json) · [offline checks](analysis/v1/checks.json) · no paid evaluation | **Not submitted. Release held.** No wallet or hotkey assigned. |
 | [v2](agent_v2.py) · 2026-12-18 | `60082c11745c28e7dfd720ed92e41b79b2caca0f` · no added identity | 799,014 · `151deba5337e901925e7fb6acca8da8378e86c47916743b73f397b3f440034b8` | [Record](agent_v2.json) · [build](analysis/v2/build.json) · [comparison](analysis/v2/audit.json) · [offline checks](analysis/v2/checks.json) · no paid evaluation | **Not submitted. Release held.** No wallet or hotkey assigned. |
 | [v3](agent_v3.py) · 2026-12-18 | `a1212fe6986d64edcad2985b17145cd68c1b0b07` · no added identity | 805,703 · `e1879c8584caa3252d60d4ad1203a82032ed2cb5ecdbadc7970f52684ea45972` | [Record](agent_v3.json) · [build](analysis/v3/build.json) · [comparison](analysis/v3/audit.json) · [offline checks](analysis/v3/checks.json) · no paid evaluation | **Not submitted. Release held.** No wallet or hotkey assigned. |
-| [v4](agent_v4.py) · 2026-12-18 | `6202a7bd5a2733ea32cb86e6c119d5d99eb710b7` · no added identity | 817,058 · `165d7baed5da53d2a1d6aa52505abf5404c690a675d65f081f6edd473fe8fce2` | [Record](agent_v4.json) · [build](analysis/v4/build.json) · [comparison](analysis/v4/audit.json) · [offline checks](analysis/v4/checks.json) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
+| [v4](agent_v4.py) · 2026-12-18 | `6202a7bd5a2733ea32cb86e6c119d5d99eb710b7` · no added identity | 817,058 · `165d7baed5da53d2a1d6aa52505abf5404c690a675d65f081f6edd473fe8fce2` | [Record](agent_v4.json) · [build](analysis/v4/build.json) · [comparison](analysis/v4/audit.json) · [offline checks](analysis/v4/checks.json) · no paid evaluation | **Not submitted. Release held.** No wallet or hotkey assigned. |
+| [v5](agent_v5.py) · 2026-12-18 | `e06a49a4c5a6b610617bcf89f940683a4f4c9988` · no added identity | 821,091 · `b0ec388ab84ecdeeb64386d80e57acf8da4c7717783bd5697dc2c95c91615b5d` | [Record](agent_v5.json) · [build](analysis/v5/build.json) · [comparison](analysis/v5/audit.json) · [offline checks](analysis/v5/checks.json) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 
 All four v0 copies matched at capture. The 900,000-byte exclusive limit leaves room for 77,976 bytes. The builder found 495 comments and no new team identity, task-identity or security findings. Structural and prompt Jaccard against the source both equal 1.0. No substantive change was made. The builder's diagnostic similarity flag does not establish originality. Its closest other fork by structure was fork_2 v0 (0.478304 structural, 0.914701 prompt, 728 normalized function matches). These measurements alone cannot establish lineage.
 
@@ -112,7 +113,7 @@ The decision compares 38 distinct in-memory sources including v3. At the plannin
 
 [Implementation and limits](analysis/v4/README.md) · [entrypoint and direct checks](analysis/v4/checks.json) · [client and public evidence](analysis/v4/raw.json) · [verify](analysis/v4/verify.py)
 
-The source and distribution match v4. Terminal effects, conflicting payment responses, omitted shopper instructions, delivery evidence and current offers now have separate checks. Invalidation removes the affected approval, receipt, quoted total and grade together. All 20 changed methods ran through the entrypoint. The 68 earlier records match v3. Five of 103 additional cases change from purchase to decline. In the 222 adverse and positive cases, repeated terminal attempts fall from 27 cases to seven and open episodes rise from 23 to 64. Tight or missing offer checks can still permit stale purchases. Release remains on hold. No paid evaluation or submission occurred.
+At the v4 freeze, source and distribution matched v4. Terminal effects, conflicting payment responses, omitted shopper instructions, delivery evidence and current offers now have separate checks. Invalidation removes the affected approval, receipt, quoted total and grade together. All 20 changed methods ran through the entrypoint. The 68 earlier records match v3. Five of 103 additional cases change from purchase to decline. In the 222 adverse and positive cases, repeated terminal attempts fall from 27 cases to seven and open episodes rise from 23 to 64. Tight or missing offer checks can still permit stale purchases. Release remains on hold. No paid evaluation or submission occurred.
 
 ## v5 planning decision · 2026-12-18
 
@@ -124,4 +125,12 @@ The source and distribution match v4. Terminal effects, conflicting payment resp
 | Separate contradictory availability from invalidated reservations. | A targeted read preserves five live purchases and blocks five sold variants when the previous reservation has explicit contrary evidence. Tight steps and hidden changes remain unresolved. |
 | Retain pending state on ambiguous payment responses. | Across 184 new stores, second terminal attempts fall from 26 to nine. Open episodes rise from six to 23, contacts from 94 to 112 and calls from 1,199 to 1,211. All 469 prior store records match. |
 
-The comparisons cover 34 distinct in-memory sources including v4. The working source and distribution remain identical to v4. Release remains on hold. No v5 artifact, payment or submission was made.
+The comparisons cover 34 distinct in-memory sources including v4. At the planning commit, source and distribution matched v4. The v5 implementation is recorded below.
+
+## v5 freeze · 2026-12-18
+
+[Implementation and limitations](analysis/v5/README.md) · [checks and execution traces](analysis/v5/checks.json) · [independent stores](analysis/v5/controls5.py) · [client and public evidence](analysis/v5/raw.json) · [verify](analysis/v5/verify.py)
+
+The source and distribution match v5. An explicit total and currency are enforced alongside the model's constraints. A verified change invalidates earlier consent even if the amount later returns to its original value. The agent checks contact restrictions, conflicting payment evidence, availability and reservation validity before acting. All 13 changed methods ran from the entrypoint. The 469 prior records are preserved and all 184 planned store results reproduce. Repeated terminal attempts fall from 26 to nine cases while open results increase from six to 23. Thirty-nine additional store controls also passed.
+
+Hidden stock changes, tight time or step limits, unsupported budget wording and conflicting obligations can still cause unsafe or unfinished outcomes. Release remains on hold. No paid run or submission occurred.
