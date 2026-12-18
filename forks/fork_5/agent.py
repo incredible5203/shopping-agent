@@ -3764,6 +3764,15 @@ class CatalogPages:
         props = (self.schemas.get(name) or {}).get('properties') or {}
         kept: dict[str, Any] = {}
         turn = (self.shapes.get(name) or {}).get('next_arg')
+        if name == self.roles.get('search'):
+            required = (self.schemas.get(name) or {}).get('required') or []
+            for key, value in sorted(args.items()):
+                spec = props.get(key)
+                if (type(value) is int and key not in required and isinstance(spec, dict)
+                        and type(spec.get('default')) is int and value == spec['default']):
+                    continue
+                kept[key] = value
+            return name + _dump(kept)
         numbered = (self.page_steps.get(name) or (None, '', 1, 1))[3] == 1
         for key, value in sorted(args.items()):
             first = self.opens_paging(props, key, value, name, turn, numbered)
@@ -6214,12 +6223,8 @@ class SearchHunt:
                 page = self.known_page(name, later)
                 if page is None:
                     continue
-                at = self.read_at[self.call_mark(name, later)][1]
-                words = ' '.join(str(v) for k, v in other.items() if isinstance(v, str) and k != turn)
-                self.trace.append({'kind': 'same_view', 'step': at, 'twin': words[:60]})
-                return (f'Not run (no step used): this search showed the same first page and count as "{words}", so the two are one list '
-                        f"(the store reads only some of the words), and that list's same page was read at step {at}. It showed:\n"
-                        + self.show(page) + self.held_pages(name, later, page))
+                if self.left() <= self.tail() + self.limits.last_page_keep or self.rushed():
+                    return 'No step used. Similar initial results, later page unverified. Keep time for the ending.'
         return ''
 
     @_soft('')
@@ -8469,6 +8474,14 @@ class Interview:
         if any((len(w) > 2 and w in known for w in heard - best)):
             return need
         kept = ' '.join((w for w in words if w.lower() in best))
+        literal = re.escape(kept)
+        if not re.fullmatch(r'(?:(?:please|exactly|only|(?:settled|decided|final|fixed|closed), with) ' + literal + r'|' + literal
+                            + r'(?:,? please| only| exactly|, nothing else|, no (?:substitutes|alternatives)))', value.strip(), re.I):
+            return need
+        if not any(_spelled(prop) == _spelled(key) and isinstance(have, str)
+                   and have.strip().casefold() == kept.casefold()
+                   for record in self.full.values() for key, have in (_fact_block(record) or {}).items()):
+            return need
         self.trace.append({'kind': 'store_form', 'heard': need, 'kept': kept})
         return f'{prop.strip()}: {kept}'
 
@@ -12542,6 +12555,14 @@ class CartFit:
         return min(fits, key=lambda i: self.price_of(i) or 0.0) if fits else None
 
     def states_needs(self, ident: str, number: int, anykey: bool = False) -> bool:
+        item = self.items[number-1]
+        if item.told and item.shelf and re.search(r'\b(?:category|shelf|aisle|department) "'
+                + re.escape(item.shelf) + r'"', self.request, re.I):
+            for record in (self.rows.get(ident) or {},self.full.get(ident) or {}):
+                for label,value in record.items():
+                    if _words(label) in FIELD_OWNERS and (not isinstance(value,str)
+                            or value.strip().casefold() != item.shelf.strip().casefold()):
+                        return False
         block = _fact_block(self.full.get(ident) or {}) or {}
         if self.kind_fault(ident, number):
             return False

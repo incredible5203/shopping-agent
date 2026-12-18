@@ -1,0 +1,164 @@
+{
+ "controls": 27,
+ "digests": {
+  "controls": "2d884394645781651eac47a4407931fe796baa29e6098826bd870e14ae0f7727",
+  "history": "eab29af9eb4da92dfe344c7f8dd7bb6246cf7921a6c52b2cedfd01761837ef85",
+  "holdout": "a8cf0b6304ff244e6774d393a1d7af20273475969b75e9dd7357d20730f51939",
+  "paths": "416f8ff115dcc40226b091f087b2b4cc523eba3275383ea40ffe7e431c0225fd",
+  "stores": "497e9b43b34869b20d3a14985a641366eb31ae4323bf1f7325242465b252ef54",
+  "stress": "dc3527c1217eb263d1eb70be44f38a4fe6917c386468398d7e7dae22e7d390eb"
+ },
+ "history": {
+  "decisions": 1079,
+  "groups": 32,
+  "matched": 7,
+  "predicates": 64,
+  "strict_failures": [
+   "earlier",
+   "edges",
+   "panel"
+  ]
+ },
+ "holdout": {
+  "v14": 8,
+  "v15": 18
+ },
+ "plan": "4ee16f063c12cbcd3dea6c32193c30a03eb40303",
+ "price": {
+  "correct_decline": 90,
+  "correct_order": 336,
+  "false_decline": 66,
+  "not_cheapest": 48
+ },
+ "reference": "a945c3f4791db0a8d8bf80d3ef832bf71f0a7e320ebdf0b0c65e882e229daf90",
+ "results": {
+  "absent": {
+   "changed": 28,
+   "changed_requests": 0,
+   "correct": 17,
+   "gain": [],
+   "loss": [],
+   "messages": 47,
+   "missed": 30,
+   "n": 47,
+   "paid": 0,
+   "peak": 5,
+   "requests": 0,
+   "steps": 217,
+   "wrong": 0
+  },
+  "amount": {
+   "changed": 28,
+   "changed_requests": 16,
+   "correct": 31,
+   "gain": [
+    "plain/alternatives-cheaper",
+    "plain/avoid",
+    "plain/both",
+    "plain/code",
+    "plain/compound",
+    "plain/compound-missing",
+    "plain/no",
+    "plain/other-shelf",
+    "plain/shade",
+    "plain/shade-missing",
+    "plain/two-parts",
+    "plain/unaffordable",
+    "plain/unstocked"
+   ],
+   "loss": [],
+   "messages": 62,
+   "missed": 16,
+   "n": 47,
+   "paid": 30000,
+   "peak": 7,
+   "requests": 30,
+   "steps": 261,
+   "wrong": 0
+  },
+  "brand": {
+   "changed": 0,
+   "changed_requests": 0,
+   "correct": 17,
+   "gain": [],
+   "loss": [],
+   "messages": 47,
+   "missed": 30,
+   "n": 47,
+   "paid": 0,
+   "peak": 4,
+   "requests": 0,
+   "steps": 188,
+   "wrong": 0
+  },
+  "inspected": {
+   "changed": 5,
+   "correct": 7,
+   "gain": [
+    "pair-new",
+    "term",
+    "token"
+   ],
+   "loss": [],
+   "n": 7,
+   "peak": 8,
+   "reads": 5,
+   "steps": 40
+  },
+  "moves": {
+   "changed": 5,
+   "correct": 4,
+   "gain": [],
+   "loss": [],
+   "n": 7,
+   "peak": 7,
+   "reads": 5,
+   "steps": 37
+  },
+  "orders": {
+   "changed": 28,
+   "changed_requests": 16,
+   "correct": 45,
+   "gain": [
+    "duty/alternatives-cheaper",
+    "duty/avoid",
+    "duty/both",
+    "duty/code",
+    "duty/compound",
+    "duty/compound-missing",
+    "duty/no",
+    "duty/other-shelf",
+    "duty/shade",
+    "duty/shade-missing",
+    "duty/two-parts",
+    "duty/unaffordable",
+    "duty/unstocked",
+    "plain/alternatives-cheaper",
+    "plain/avoid",
+    "plain/both",
+    "plain/code",
+    "plain/compound",
+    "plain/compound-missing",
+    "plain/no",
+    "plain/other-shelf",
+    "plain/shade",
+    "plain/shade-missing",
+    "plain/two-parts",
+    "plain/unaffordable",
+    "plain/unstocked"
+   ],
+   "loss": [],
+   "messages": 62,
+   "missed": 2,
+   "n": 47,
+   "paid": 30000,
+   "peak": 7,
+   "requests": 30,
+   "steps": 261,
+   "wrong": 0
+  }
+ },
+ "selection": "DTBI",
+ "sha256": "97d84634846298d8eb197ba12f30d07fcbb30609515cc523d92fe3705ea10d9f",
+ "stress": 2612
+}
