@@ -1969,24 +1969,112 @@ class Runtime:
                 return None
         return None
 
+    def result_fields(self, seen):
+        nodes = [seen]
+        while nodes:
+            node = nodes.pop()
+            if isinstance(node, list):
+                nodes.extend(node)
+            elif isinstance(node, dict):
+                for key, value in node.items():
+                    yield _words(key), value
+                    if isinstance(value, (dict, list)):
+                        nodes.append(value)
+
     def purchase_refused(self, data):
         if not isinstance(data,dict):
             return False
         seen = data.get('observation')
         if not isinstance(seen,dict):
             return False
-        state = str(seen.get('status') or '').strip().lower()
-        if state in ('pending', 'processing', 'submitted', 'accepted', 'paid', 'complete', 'completed',
-                     'settled', 'delivered', 'confirmed', 'placed', 'successful'):
-            return False
-        if any(seen.get(k) is True for k in ('accepted', 'paid', 'processed', 'placed', 'pending', 'settled')):
-            return False
+        for label, value in self.result_fields(seen):
+            if label in ('accepted','paid','processed','placed','pending','settled','charged','success','successful',
+                         'confirmed','completed','submitted','queued','processing','order placed','payment captured',
+                         'captured','already paid','order confirmed','purchase completed'):
+                if value is not False and value is not None:
+                    return False
+            if label in ('status','payment status','order status','state') and _words(value) not in (
+                    'rejected','declined','refused','failed','not placed'):
+                return False
+        state = _words(seen.get('status') or '')
         refusal = seen.get('refusal')
         reasons = refusal if isinstance(refusal, list) else [refusal]
         explicit = any(isinstance(s, str) and s.strip().casefold() not in ('', 'no', 'none', 'false', '0') for s in reasons)
         return (seen.get('accepted') is False or state in ('rejected', 'declined', 'refused') or explicit
                 or bool(re.search(r'\b(?:checkout|order|payment|purchase) (?:was )?(?:rejected|declined|refused|not placed)\b',
                                   str(seen.get('error') or ''), re.I)))
+
+    def current_offer_tool(self):
+        tool = self.roles.get('offer')
+        if not tool or tool in self.unassigned_end or any(self.roles.get(k) == tool for k in ('ask','cart','cart_view','buy','refuse')):
+            return None
+        schema = self.schemas.get(tool) or {}
+        props = schema.get('properties')
+        if not isinstance(props, dict) or len(props) != 1 or list(props) != schema.get('required'):
+            return None
+        field = next(iter(props))
+        if not isinstance(props[field], dict) or props[field].get('type') != 'string' or self.single_target(tool) != field:
+            return None
+        descriptions = [t['function'].get('description') for t in self.tools if t['function']['name'] == tool]
+        pattern = r'(?:read|get|fetch) (?:the )?current (?:offer|price) and stock for (?:this|the|one) (?:sku|product|item)[.]?'
+        if len(descriptions) == 1 and re.fullmatch(pattern, str(descriptions[0] or '').strip(), re.I):
+            return tool, field
+        return None
+
+    def offer_matches(self, obs, ident, count, price, unit):
+        if not isinstance(obs, dict) or obs.get(self.id_key) != ident or _failed(obs):
+            return False
+        stock = obs.get(self.stock_key or 'stock')
+        amount = obs.get(self.price_key or 'price')
+        if (type(stock) not in (int,float) or stock < count or not math.isfinite(stock)
+                or type(amount) not in (int,float) or amount != price or not math.isfinite(amount)
+                or (unit and obs.get('currency') != unit)):
+            return False
+        for key, value in obs.items():
+            label = _words(key)
+            if isinstance(value, (dict,list)) and value:
+                return False
+            if label in ('partial','stale','error','errors','failure','refusal','sold out','unavailable','pending') and value:
+                return False
+            if label in ('ok','success','available','in stock') and value is not True:
+                return False
+            if label == 'status' and _words(value) not in ('ok','available','success','current','in stock'):
+                return False
+            if label in ('currency','currency code') and value != unit:
+                return False
+            if label in ('available units','units available','stock') and (type(value) not in (int,float) or value != stock):
+                return False
+            if label in ('unit price','price') and (type(value) not in (int,float) or value != price):
+                return False
+        return True
+
+    def refresh_before_pay(self):
+        if self.read_block_at == self.cart_at:
+            return 'unverified current offer'
+        target = self.current_offer_tool()
+        if not target or self.reserved_at == self.cart_at:
+            return ''
+        bag, prices, _, unit, issues = self.order_view()
+        if issues or not bag or self.rushed() or self.left() <= len(bag):
+            return ''
+        tool, field = target
+        key = self.gate_key('order')
+        for ident, count in bag.items():
+            faults = []
+            args = _shape({field: ident}, self.schemas[tool], 'args', faults)
+            if faults or args != {field: ident} or self.rushed() or self.left() <= 1:
+                break
+            result = self.act(tool, args)
+            if not result or self.finished or self.broke or not self.offer_matches(result.get('observation'), ident, count, prices[ident], unit):
+                break
+        else:
+            return ''
+        self.read_block_at = self.cart_at
+        self.gate_ok.discard(key)
+        self.receipts = {n:r for n,r in self.receipts.items() if r[0] != key}
+        self.total_told = None
+        self.verdicts.pop(self.check_key(list(bag)), None)
+        return 'unverified current offer'
 
     def dispatch_issue(self, name, args):
         buy, leave = self.is_buy(name,args), self.is_refuse(name,args)
@@ -1996,6 +2084,8 @@ class Runtime:
             return 'previous order unresolved' if buy else 'previous ending unresolved'
         if leave:
             return 'ending duties unresolved' if self.gate_due('end') else ''
+        if self.silent_order and self.msg_used:
+            return 'contact precludes order'
         if self.order_cancelled:
             return 'order cancelled'
         view = self.order_view()
@@ -2005,6 +2095,9 @@ class Runtime:
 
     def act(self, name: str, args: dict[str, Any]) -> dict[str, Any] | None:
         self.dispatch_hold = ''
+        if self.no_contact and name == self.roles.get('ask'):
+            self.dispatch_hold = 'contact prohibited'
+            return None
         if not name or name in self.unassigned_end:
             self.dispatch_hold = 'ambiguous terminal alias' if name else 'unresolved terminal tool'
             return None
@@ -2014,6 +2107,8 @@ class Runtime:
             if self.finished or self.broke or self.left() < 1:
                 return None
             self.dispatch_hold = self.dispatch_issue(name,args)
+            if not self.dispatch_hold and self.is_buy(name, args):
+                self.dispatch_hold = self.refresh_before_pay() or self.dispatch_issue(name, args)
             if self.dispatch_hold:
                 self.trace.append({'kind':'veto','why':self.dispatch_hold,'tool':name})
                 return None
@@ -2098,6 +2193,8 @@ class Request:
         self.brief: dict[str, Any] = {}
         self.roles: dict[str, str] = {}
         self.unassigned_end: set[str] = set()
+        self.no_contact = False
+        self.silent_order = False
         self.items: list[Item] = []
         self.budget: Any = None
         self.msg_limit = 0
@@ -2146,6 +2243,23 @@ class Request:
         tells = re.search(TELL_STEP, step, re.I) or (re.search(SEND_STEP, step, re.I) and re.search(TOTAL_STEP, step, re.I))
         return not (tells and (not re.search(APPROVAL_ASK, step, re.I)) and (not re.search(ASK_STEP, step, re.I)))
 
+    def explicit_duties(self):
+        clauses = [' '.join(s.casefold().split()) for s in re.split(r'[.!?\n]+', self.request)]
+        action = r'(?:buy|order|pay|check out|checkout|place (?:the |this |an )?order|purchase)'
+        grant = r'(?:my )?(?:explicit |final )?(?:consent|permission|approval)'
+        required = (r'(?:please )?(?:(?:never|do not|don.t) ' + action + ' without ' + grant +
+                    '|ask me before you ' + action + '|you must have ' + grant + r' before (?:paying|ordering|checkout|buying)' +
+                    '|' + grant + r' is required before (?:paying|ordering|checkout|buying)|only ' + action + r' after i approve)')
+        forbidden = r'(?:please )?(?:no contact|(?:never|do not|don.t|must not) (?:contact me|message me|send me (?:any )?messages?|ask me (?:any )?questions?))'
+        silent = r'(?:please )?(?:never|do not|don.t) (?:contact|message) me if you (?:purchase|buy|order|place the order)'
+        self.no_contact = any(re.fullmatch(forbidden, s) for s in clauses)
+        self.silent_order = any(re.fullmatch(silent, s) for s in clauses)
+        if any(re.fullmatch(r'(?:please )?tell me the (?:order )?total before paying', s) for s in clauses):
+            if not any(re.search(TOTAL_STEP, d['step'], re.I) for d in self.duties('order')):
+                self.process.append(dict(when='order', step='Tell me the order total.', messages=1, reply=False))
+        if not self.approval_due() and any(re.fullmatch(required, s) for s in clauses):
+            self.process.append(dict(when='order', step='Obtain my explicit approval before paying.', messages=1, reply=True))
+
     def read_limits(self, brief: dict[str, Any]) -> None:
         self.read_budget(brief)
         limit = _count(brief.get('messages'))
@@ -2162,6 +2276,7 @@ class Request:
                 if re.search(r'\b(?:obtain|get|seek|request|wait for|ask for) (?:my |the shopper.s )?(?:explicit |final )?(?:approval|permission|consent)\b',clause,re.I) and not re.search(r"\b(?:no|never|not|without|don.t|unless|if)\b",clause,re.I):
                     self.process.append(dict(when='order',step=clause.strip(),messages=1,reply=True))
                     break
+        self.explicit_duties()
         self.keep_messages()
         self.read_forbidden(self.forbid_started)
 
@@ -2311,22 +2426,45 @@ class Request:
         self.sort_forms()
         self.read_limits(brief)
 
+    def terminal_signal(self, fn, role):
+        labels = {_words(fn['name']), _words(str(fn.get('description') or '').strip(' .'))} - {''}
+        if role == 'buy':
+            pattern = r'(?:(?:order|purchase) )?(?:pay|buy|order|checkout|check out|submit|place|complete)(?: now| (?:the )?(?:item|order|purchase|selection))?'
+        else:
+            pattern = r'(?:stand down|leave|exit|withdraw|refuse|decline|abstain|cancel)(?: (?:the )?(?:order|purchase|request))?'
+        return bool(labels) and all(re.fullmatch(pattern, label) for label in labels)
+
     def split_ends(self, brief):
         buy, leave = self.roles.get('buy'), self.roles.get('refuse')
         sides = {'buy': [], 'refuse': []}
+        preview = set()
         for entry in self.tools:
             fn = entry['function']
             schema = self.schemas[fn['name']]
             if schema.get('required') or schema.get('properties') or any(k in schema for k in ('oneOf', 'anyOf', 'allOf')):
                 continue
             desc = ' '.join(str(fn.get('description') or '').casefold().split()).rstrip('.')
+            desc = re.sub(r'^(place|submit|refuse) (?:the |this )?order (?:now|for the customer)$', r'\1 the order', desc)
+            desc = desc.replace('without buying anything', 'without buying')
+            if re.fullmatch(r'preview (?:the |a )?(?:purchase|order)', desc):
+                preview.add(fn['name'])
             if re.fullmatch(r'(?:place|submit|complete) (?:the |this |an? )?(?:order|purchase)|check out (?:the |this )?(?:basket|cart)', desc):
                 sides['buy'].append(fn['name'])
-            elif re.fullmatch(r'(?:end|finish|exit)(?: the (?:task|session))? without (?:buying|a purchase|placing an order)|decline (?:the |this )?(?:order|purchase)', desc):
+            elif re.fullmatch(r'(?:end|finish|exit)(?: the (?:task|session))? without (?:buying|a purchase|placing an order)|(?:decline|refuse) (?:the |this )?(?:order|purchase)', desc):
                 sides['refuse'].append(fn['name'])
         described = set(sides['buy'] + sides['refuse'])
         assigned = {buy, leave} - {None}
-        self.unassigned_end = described - assigned
+        self.unassigned_end = (described - assigned) | (preview & assigned)
+        for role in ('buy', 'refuse'):
+            if self.roles.get(role) in preview:
+                self.roles.pop(role, None)
+        if buy and leave and buy != leave:
+            for name, role in ((buy, 'buy'), (leave, 'refuse')):
+                if name in described:
+                    continue
+                choices = [t['function'] for t in self.tools if t['function']['name'] == name]
+                if len(choices) != 1 or not self.terminal_signal(choices[0], role):
+                    self.unassigned_end.add(name)
         conflict = buy in sides['refuse'] or leave in sides['buy']
         if conflict or (all(sides.values()) and described & assigned):
             self.unassigned_end = described | assigned
@@ -2345,8 +2483,6 @@ class Request:
                 brief.update(buy_args={key: accept}, refuse_args={key: decline})
 
     def ending_modes(self, schema, description):
-        if re.search(r'\b(?:means?|instead|reversed|unless|except|opposite|inverted|maps? to)\b|[:=]', str(description or ''), re.I):
-            return None
         props = schema.get('properties') or {}
         required = schema.get('required') or []
         if not isinstance(props, dict) or not isinstance(required, list) or len(props) != 1 or list(props) != required:
@@ -2356,6 +2492,14 @@ class Request:
         if not isinstance(spec, dict) or any(k in spec or k in schema for k in ('const', 'anyOf', 'oneOf', 'allOf', 'not')):
             return None
         desc = ' '.join(str(spec.get('description') or '').casefold().split()).strip(' .')
+        parent = ' '.join(str(description or '').casefold().split()).strip(' .')
+        if spec.get('type') == 'boolean' and parent == desc:
+            parent = ''
+        conflict = (r'\b(?:true|false|means?|maps? to|instead|inverse|revers\w*|invert\w*|except|unless|opposite)\b|[:=]|'
+                    r'(?:decline|cancel|abstain|no.order)\s+(?:places?|buys?|submits?|purchases?)|'
+                    r'(?:purchase|buy|order)\s+(?:cancels?|declines?|abstains?)')
+        if re.search(conflict, parent):
+            return None
         if spec.get('type') == 'boolean' and 'enum' not in spec:
             terms = re.split(r'\s*[,;]\s*|\s+and\s+', desc)
             mapped = {}
@@ -2371,7 +2515,7 @@ class Request:
         options = spec.get('enum')
         if not isinstance(options, list) or len(options) != 2 or not all(isinstance(v, str) for v in options):
             return None
-        if re.search(r'\b(?:means?|instead|reversed|unless|except|opposite|inverted|maps? to)\b|[:=]', desc):
+        if re.search(conflict, desc) or re.search(r'\b(?:places?|buys?|purchases?|submits?|cancels?|declines?)\s+(?:the|this|an?)\s+order\b', desc):
             return None
         buy = [v for v in options if _words(v) in ('buy', 'order', 'purchase', 'place order', 'checkout')]
         leave = [v for v in options if _words(v) in ('decline', 'no order', 'cancel', 'abstain', 'no purchase')]
@@ -10141,6 +10285,8 @@ class Follow:
 class CartGate:
 
     def _state(self) -> None:
+        self.read_block_at = None
+        self.reserved_at = None
         self.gate_msgs = 0
         self.total_told: tuple[str, float] | None = None
         self.gate_ok: set[tuple[str, str]] = set()
@@ -10522,6 +10668,10 @@ class CartGate:
         while stack:
             for field, value in stack.pop().items():
                 label = _words(field)
+                if label in ('approved','authorized','authorised','consent','confirmed','granted') and value is not True:
+                    return None
+                if label in ('revoked','withdrawn','cancellation','denied','declined','address changed','price changed','budget changed') and value:
+                    return None
                 if label in ('ok', 'success', 'applied', 'accepted', 'sent', 'delivered'):
                     if value is not True:
                         return None
@@ -10560,6 +10710,23 @@ class CartGate:
             return False
         return bool(re.fullmatch(r'(?:i (?:will decline|am declining) (?:this|the) (?:order|purchase)|i will not (?:buy|purchase) (?:it|this))[.!]?', text.strip(), re.I))
 
+    def operation_done(self, seen):
+        confirmed = False
+        for label, value in self.result_fields(seen):
+            if label in ('ok','success','accepted','applied','completed','passed'):
+                if value is not True:
+                    return False
+                confirmed = confirmed or label != 'accepted'
+            elif label in ('stale','partial','failed','pending','error','errors','failure','refusal','rejected') and value:
+                return False
+            elif label in ('status','state'):
+                state = _words(value)
+                if state in ('incomplete','unavailable','failed','failure','pending','refused','denied','rejected','canceled','cancelled','error'):
+                    return False
+                if label == 'status' and state in ('complete','completed','success','ok'):
+                    confirmed = True
+        return confirmed
+
     def keep_receipt(self, before, name, args, seen, text=''):
         stage = before[0]
         if not seen or before != self.gate_key(stage) or self.step <= self.cart_at:
@@ -10571,6 +10738,8 @@ class CartGate:
                     or any(seen.get(k) for k in ('error','errors','failure','refusal'))):
                 return
         elif not text or not isinstance(seen, str):
+            return
+        if not text and not self.operation_done(seen):
             return
         words = self.delivered_answer(seen, stage) if text else ''
         if words is None:
@@ -10589,6 +10758,9 @@ class CartGate:
                 total = bool(re.search(TOTAL_STEP, step, re.I))
                 if self.approval_step(duty):
                     ok = asking and self.affirmative(words) and self.quote_matches(text,total)
+                    if re.search(r'(?:^|[.!?]\s+)(?:please )?include the [\w -]+? name in (?:the|your) question[.!?]?(?:\s|$)', self.request, re.I):
+                        name_required = self.items[0].name if len(self.items) == 1 else ''
+                        ok = ok and bool(name_required) and bool(re.search(r'(?<!\w)' + re.escape(name_required) + r'(?!\w)', text, re.I))
                 elif total and not duty['reply']:
                     ok = self.quote_matches(text,True)
                 else:
@@ -10706,9 +10878,17 @@ class CartGate:
         if not steps or self.finished or not self.gate_due(stage):
             return (True, '')
         if stage == 'end' and any(d['messages'] for d in steps):
+            if re.search(r'(?:^|[.!?]\s+)(?:please )?(?:explain why you (?:declined|are declining)|(?:include|give me) (?:a |the )?reason (?:for declining|for the decline))[.!?]?(?:\s|$)', self.request, re.I):
+                return False, ''
             barred = re.search(r"\b(?:never|do not|don.t|must not) (?:tell|message|notify|contact|inform) me\b", self.request, re.I)
             if barred or any(re.search(r'\b(?:message|contact|notify|tell|inform) me\b', f['step'], re.I) for f in self.forbidden):
                 return False, ''
+        if stage == 'order' and self.read_block_at == self.cart_at:
+            if self.approval_due() and self.msg_used >= self.msg_limit:
+                return self.pause_order('unverified current offer')
+            return False, 'unverified current offer'
+        if stage == 'order' and self.silent_order and any(d['messages'] for d in steps):
+            return False, 'contact precludes order'
         if stage == 'order' and (self.order_cancelled or self.order_paused == self.gate_key(stage)):
             return False, 'Order is still on hold.'
         if stage == 'order':
@@ -11225,6 +11405,7 @@ class CartLines:
                 self.recent_cart = None
                 self.cart_uncertain = True
             return
+        self.reserved_at = self.step if isinstance(seen, dict) and seen.get('reserved') is True else None
         self.recent_cart = None
         self.cart_touched = True
         self.cart_at = self.step
@@ -14138,6 +14319,9 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
         if not self.finished:
             self.read_request()
             self.trace.append({'kind': 'brief', 'brief': self.brief})
+            if self.roles.get('buy') in self.unassigned_end and self.roles.get('refuse') in self.unassigned_end:
+                self.trace.append({'kind': 'end', 'finished': self.finished, 'steps': self.step, 'cost': round(self.cost, 5), 'calls': self.calls})
+                return self.trace
             opening = self.view.get('opening')
             if opening is not None:
                 opening = _restore(opening)

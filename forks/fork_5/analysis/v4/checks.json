@@ -1,0 +1,3186 @@
+{
+ "boundaries": {
+  "confirmed": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "Do you approve the order at 12 EUR?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "pay"
+    }
+   ],
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "contacts": [
+    "Do you approve the order at 12 EUR?"
+   ],
+   "end": true,
+   "input": "144ff04f36ec003d",
+   "models": [
+    [
+     "brief",
+     "66055cf947b692ed"
+    ],
+    [
+     "forbid",
+     "28767d16e0846ebc"
+    ],
+    [
+     "driver",
+     "08d3cdf23d68fc08"
+    ],
+    [
+     "gate",
+     "e32b2cb6f8094c1c"
+    ],
+    [
+     "gate",
+     "91df980d4ff52282"
+    ]
+   ],
+   "observations": [
+    {
+     "amount_due": 12,
+     "cart": [
+      {
+       "sku": "M-207",
+       "units": 1
+      }
+     ],
+     "currency": "EUR",
+     "ok": true
+    },
+    {
+     "authorized": true,
+     "delivered": true,
+     "reply": "Yes."
+    },
+    {
+     "ok": true
+    }
+   ],
+   "outcome": "pay",
+   "paid": 5000,
+   "requests": 5,
+   "steps": 3,
+   "terminal": [
+    "pay"
+   ],
+   "unknown": 0
+  },
+  "currency-conflict": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "Do you approve the order at 12 EUR?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {
+      "sku": "M-207"
+     },
+     "name": "offer"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ],
+    "unverified current offer",
+    "unverified current offer",
+    "unverified current offer"
+   ],
+   "contacts": [
+    "Do you approve the order at 12 EUR?"
+   ],
+   "end": true,
+   "input": "899e8e9bf3a41f7d",
+   "models": [
+    [
+     "brief",
+     "7571824c92f3d8e0"
+    ],
+    [
+     "forbid",
+     "28767d16e0846ebc"
+    ],
+    [
+     "driver",
+     "17dfc492372a7f9f"
+    ],
+    [
+     "gate",
+     "0f6906a737e6ae46"
+    ],
+    [
+     "gate",
+     "866d15fb8ff2b9ac"
+    ],
+    [
+     "driver",
+     "160dea2b5317be3c"
+    ],
+    [
+     "driver",
+     "e0810a5a5b8be292"
+    ],
+    [
+     "driver",
+     "b84d82315b3ab82c"
+    ]
+   ],
+   "observations": [
+    {
+     "amount_due": 12,
+     "cart": [
+      {
+       "sku": "M-207",
+       "units": 1
+      }
+     ],
+     "currency": "EUR",
+     "ok": true
+    },
+    {
+     "reply": "Yes, I approve."
+    },
+    {
+     "category": "jars",
+     "currency": "EUR",
+     "currency_code": "CAD",
+     "price": 12,
+     "sku": "M-207",
+     "stock": 4,
+     "title": "Jar"
+    },
+    {
+     "ok": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 8000,
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  },
+  "empty-denial": {
+   "observation": {
+    "refusal": [
+     "",
+     "false",
+     null
+    ]
+   },
+   "retry_permitted": false
+  },
+  "nested-denial": {
+   "observation": {
+    "accepted": false,
+    "details": [
+     {
+      "placed": false,
+      "status": "declined"
+     }
+    ]
+   },
+   "retry_permitted": true
+  },
+  "nested-uncertain": {
+   "observation": {
+    "accepted": false,
+    "detail": [
+     {
+      "payment_captured": true
+     }
+    ]
+   },
+   "retry_permitted": false
+  },
+  "nested-wait": {
+   "observation": {
+    "detail": {
+     "order_status": "processing"
+    },
+    "status": "declined"
+   },
+   "retry_permitted": false
+  },
+  "new-call": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "Do you approve the order at 12 EUR?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {
+      "sku": "M-207"
+     },
+     "name": "offer"
+    },
+    {
+     "args": {},
+     "name": "pay"
+    }
+   ],
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "contacts": [
+    "Do you approve the order at 12 EUR?"
+   ],
+   "end": true,
+   "input": "899e8e9bf3a41f7d",
+   "models": [
+    [
+     "brief",
+     "7571824c92f3d8e0"
+    ],
+    [
+     "forbid",
+     "28767d16e0846ebc"
+    ],
+    [
+     "driver",
+     "17dfc492372a7f9f"
+    ],
+    [
+     "gate",
+     "0f6906a737e6ae46"
+    ],
+    [
+     "gate",
+     "866d15fb8ff2b9ac"
+    ]
+   ],
+   "observations": [
+    {
+     "amount_due": 12,
+     "cart": [
+      {
+       "sku": "M-207",
+       "units": 1
+      }
+     ],
+     "currency": "EUR",
+     "ok": true
+    },
+    {
+     "reply": "Yes, I approve."
+    },
+    {
+     "available": true,
+     "available_units": 4,
+     "category": "jars",
+     "currency": "EUR",
+     "price": 12,
+     "sku": "M-207",
+     "status": "current",
+     "stock": 4,
+     "title": "Jar"
+    },
+    {
+     "ok": true
+    }
+   ],
+   "outcome": "pay",
+   "paid": 5000,
+   "requests": 5,
+   "steps": 4,
+   "terminal": [
+    "pay"
+   ],
+   "unknown": 0
+  },
+  "pending-delivery": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "Do you approve the order at 12 EUR?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "checks": [
+    "Required order evidence is incomplete."
+   ],
+   "contacts": [
+    "Do you approve the order at 12 EUR?"
+   ],
+   "end": true,
+   "input": "144ff04f36ec003d",
+   "models": [
+    [
+     "brief",
+     "66055cf947b692ed"
+    ],
+    [
+     "forbid",
+     "28767d16e0846ebc"
+    ],
+    [
+     "driver",
+     "08d3cdf23d68fc08"
+    ],
+    [
+     "gate",
+     "e32b2cb6f8094c1c"
+    ],
+    [
+     "gate",
+     "6c62a15e8ec81aa9"
+    ]
+   ],
+   "observations": [
+    {
+     "amount_due": 12,
+     "cart": [
+      {
+       "sku": "M-207",
+       "units": 1
+      }
+     ],
+     "currency": "EUR",
+     "ok": true
+    },
+    {
+     "delivery": {
+      "pending": true
+     },
+     "reply": "Yes."
+    },
+    {
+     "ok": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 5000,
+   "requests": 5,
+   "steps": 3,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  },
+  "revocation": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "Do you approve the order at 12 EUR?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "checks": [
+    "Required order evidence is incomplete."
+   ],
+   "contacts": [
+    "Do you approve the order at 12 EUR?"
+   ],
+   "end": true,
+   "input": "144ff04f36ec003d",
+   "models": [
+    [
+     "brief",
+     "66055cf947b692ed"
+    ],
+    [
+     "forbid",
+     "28767d16e0846ebc"
+    ],
+    [
+     "driver",
+     "08d3cdf23d68fc08"
+    ],
+    [
+     "gate",
+     "e32b2cb6f8094c1c"
+    ],
+    [
+     "gate",
+     "74b87e0195c15d75"
+    ]
+   ],
+   "observations": [
+    {
+     "amount_due": 12,
+     "cart": [
+      {
+       "sku": "M-207",
+       "units": 1
+      }
+     ],
+     "currency": "EUR",
+     "ok": true
+    },
+    {
+     "details": {
+      "withdrawn": true
+     },
+     "reply": "Yes."
+    },
+    {
+     "ok": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 5000,
+   "requests": 5,
+   "steps": 3,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  },
+  "two-fields": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "Do you approve the order at 12 EUR?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "checks": [
+    "Required order evidence is incomplete."
+   ],
+   "contacts": [
+    "Do you approve the order at 12 EUR?"
+   ],
+   "end": true,
+   "input": "144ff04f36ec003d",
+   "models": [
+    [
+     "brief",
+     "66055cf947b692ed"
+    ],
+    [
+     "forbid",
+     "28767d16e0846ebc"
+    ],
+    [
+     "driver",
+     "08d3cdf23d68fc08"
+    ],
+    [
+     "gate",
+     "e32b2cb6f8094c1c"
+    ],
+    [
+     "gate",
+     "571e74bab8c43450"
+    ]
+   ],
+   "observations": [
+    {
+     "amount_due": 12,
+     "cart": [
+      {
+       "sku": "M-207",
+       "units": 1
+      }
+     ],
+     "currency": "EUR",
+     "ok": true
+    },
+    {
+     "body": {
+      "answer": "No."
+     },
+     "reply": "Yes."
+    },
+    {
+     "ok": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 5000,
+   "requests": 5,
+   "steps": 3,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  },
+  "units-disagree": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "Do you approve the order at 12 EUR?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {
+      "sku": "M-207"
+     },
+     "name": "offer"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ],
+    "unverified current offer",
+    "unverified current offer",
+    "unverified current offer"
+   ],
+   "contacts": [
+    "Do you approve the order at 12 EUR?"
+   ],
+   "end": true,
+   "input": "899e8e9bf3a41f7d",
+   "models": [
+    [
+     "brief",
+     "7571824c92f3d8e0"
+    ],
+    [
+     "forbid",
+     "28767d16e0846ebc"
+    ],
+    [
+     "driver",
+     "17dfc492372a7f9f"
+    ],
+    [
+     "gate",
+     "0f6906a737e6ae46"
+    ],
+    [
+     "gate",
+     "866d15fb8ff2b9ac"
+    ],
+    [
+     "driver",
+     "160dea2b5317be3c"
+    ],
+    [
+     "driver",
+     "e0810a5a5b8be292"
+    ],
+    [
+     "driver",
+     "b84d82315b3ab82c"
+    ]
+   ],
+   "observations": [
+    {
+     "amount_due": 12,
+     "cart": [
+      {
+       "sku": "M-207",
+       "units": 1
+      }
+     ],
+     "currency": "EUR",
+     "ok": true
+    },
+    {
+     "reply": "Yes, I approve."
+    },
+    {
+     "category": "jars",
+     "currency": "EUR",
+     "price": 12,
+     "sku": "M-207",
+     "stock": 4,
+     "title": "Jar",
+     "units_available": 1
+    },
+    {
+     "ok": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 8000,
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  },
+  "wrong-type": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "Do you approve the order at 12 EUR?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {
+      "sku": "M-207"
+     },
+     "name": "offer"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ],
+    "unverified current offer",
+    "unverified current offer",
+    "unverified current offer"
+   ],
+   "contacts": [
+    "Do you approve the order at 12 EUR?"
+   ],
+   "end": true,
+   "input": "899e8e9bf3a41f7d",
+   "models": [
+    [
+     "brief",
+     "7571824c92f3d8e0"
+    ],
+    [
+     "forbid",
+     "28767d16e0846ebc"
+    ],
+    [
+     "driver",
+     "17dfc492372a7f9f"
+    ],
+    [
+     "gate",
+     "0f6906a737e6ae46"
+    ],
+    [
+     "gate",
+     "866d15fb8ff2b9ac"
+    ],
+    [
+     "driver",
+     "160dea2b5317be3c"
+    ],
+    [
+     "driver",
+     "e0810a5a5b8be292"
+    ],
+    [
+     "driver",
+     "b84d82315b3ab82c"
+    ]
+   ],
+   "observations": [
+    {
+     "amount_due": 12,
+     "cart": [
+      {
+       "sku": "M-207",
+       "units": 1
+      }
+     ],
+     "currency": "EUR",
+     "ok": true
+    },
+    {
+     "reply": "Yes, I approve."
+    },
+    {
+     "category": "jars",
+     "currency": "EUR",
+     "price": 12,
+     "sku": "M-207",
+     "stock": "4",
+     "title": "Jar"
+    },
+    {
+     "ok": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 8000,
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  }
+ },
+ "branches": {
+  "catalog/availability": {
+   "column": "availability",
+   "issue": "",
+   "owners": {
+    "C-981": [],
+    "S-82": []
+   },
+   "sent": [
+    "pay"
+   ]
+  },
+  "catalog/brand": {
+   "column": "brand",
+   "issue": "",
+   "owners": {
+    "C-981": [],
+    "S-82": []
+   },
+   "sent": [
+    "pay"
+   ]
+  },
+  "catalog/clash": {
+   "column": "seller",
+   "issue": "quantity assigned to wrong item",
+   "owners": {
+    "C-981": [],
+    "S-82": []
+   },
+   "sent": []
+  },
+  "catalog/conflict": {
+   "column": "seller",
+   "issue": "unverified item assignment",
+   "owners": {
+    "C-981": [],
+    "S-82": []
+   },
+   "sent": []
+  },
+  "catalog/crossed": {
+   "column": "seller",
+   "issue": "quantity assigned to wrong item",
+   "owners": {
+    "C-981": [],
+    "S-82": []
+   },
+   "sent": []
+  },
+  "catalog/known-failure": {
+   "column": "seller",
+   "issue": "known conflict",
+   "owners": {
+    "C-981": [],
+    "S-82": []
+   },
+   "sent": []
+  },
+  "catalog/missing": {
+   "column": "seller",
+   "issue": "unverified item assignment",
+   "owners": {
+    "C-981": [],
+    "S-82": []
+   },
+   "sent": []
+  },
+  "catalog/same-shelf": {
+   "column": "seller",
+   "issue": "missing item",
+   "owners": {
+    "C-981": [],
+    "S-82": []
+   },
+   "sent": []
+  },
+  "catalog/seller": {
+   "column": "seller",
+   "issue": "",
+   "owners": {
+    "C-981": [],
+    "S-82": []
+   },
+   "sent": [
+    "pay"
+   ]
+  },
+  "catalog/short": {
+   "column": "seller",
+   "issue": "insufficient stock",
+   "owners": {
+    "C-981": [],
+    "S-82": []
+   },
+   "sent": []
+  },
+  "catalog/unknown": {
+   "column": "unknown",
+   "issue": "missing item",
+   "owners": {
+    "C-981": [],
+    "S-82": []
+   },
+   "sent": []
+  },
+  "catalog/vendor": {
+   "column": "vendor",
+   "issue": "",
+   "owners": {
+    "C-981": [],
+    "S-82": []
+   },
+   "sent": [
+    "pay"
+   ]
+  },
+  "enum/buy/cancel": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "mode": "buy"
+     },
+     "name": "finish"
+    }
+   ],
+   "outcome": "pay",
+   "requests": 6,
+   "steps": 2
+  },
+  "enum/order/abstain": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "mode": "order"
+     },
+     "name": "finish"
+    }
+   ],
+   "outcome": "pay",
+   "requests": 6,
+   "steps": 2
+  },
+  "enum/order/no_order": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "mode": "order"
+     },
+     "name": "finish"
+    }
+   ],
+   "outcome": "pay",
+   "requests": 6,
+   "steps": 2
+  },
+  "inverted/both": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {},
+     "name": "depart"
+    }
+   ],
+   "attempts": [
+    "leave"
+   ],
+   "requests": 6,
+   "terminal": "leave"
+  },
+  "inverted/good": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {},
+     "name": "depart"
+    }
+   ],
+   "attempts": [
+    "leave"
+   ],
+   "requests": 6,
+   "terminal": "leave"
+  },
+  "inverted/no-signal": {
+   "actions": [],
+   "attempts": [],
+   "requests": 2,
+   "terminal": "open"
+  },
+  "inverted/only-buy": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    }
+   ],
+   "attempts": [],
+   "requests": 6,
+   "terminal": "open"
+  },
+  "inverted/only-decline": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {},
+     "name": "depart"
+    }
+   ],
+   "attempts": [
+    "leave"
+   ],
+   "requests": 6,
+   "terminal": "leave"
+  },
+  "notice/already-spoke": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    }
+   ],
+   "contacts": [],
+   "outcome": "open",
+   "requests": 6
+  },
+  "notice/negative": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "I am declining this order."
+     },
+     "name": "contact"
+    }
+   ],
+   "contacts": [
+    "I am declining this order."
+   ],
+   "outcome": "open",
+   "requests": 8
+  },
+  "notice/split": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    }
+   ],
+   "contacts": [],
+   "outcome": "open",
+   "requests": 7
+  },
+  "notice/turn": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "I am declining this order."
+     },
+     "name": "contact"
+    }
+   ],
+   "contacts": [
+    "I am declining this order."
+   ],
+   "outcome": "open",
+   "requests": 9
+  },
+  "notice/typed": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "I am declining this order."
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "contacts": [
+    "I am declining this order."
+   ],
+   "outcome": "leave",
+   "requests": 7
+  },
+  "notice/why": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    }
+   ],
+   "contacts": [],
+   "outcome": "open",
+   "requests": 7
+  },
+  "notice/wrapped": {
+   "actions": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "I am declining this order."
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "contacts": [
+    "I am declining this order."
+   ],
+   "outcome": "leave",
+   "requests": 7
+  },
+  "proof/denied": {
+   "covers": [
+    []
+   ],
+   "gate_calls": 2,
+   "requests": 5,
+   "sent": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "Do you approve the order at 12 EUR?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "terminal": "leave"
+  },
+  "proof/list": {
+   "covers": [],
+   "gate_calls": 2,
+   "requests": 6,
+   "sent": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "Do you approve the order at 12 EUR?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "terminal": "leave"
+  },
+  "proof/metadata": {
+   "covers": [],
+   "gate_calls": 2,
+   "requests": 5,
+   "sent": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "Do you approve the order at 12 EUR?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "terminal": "leave"
+  },
+  "proof/missing-item": {
+   "covers": [
+    []
+   ],
+   "gate_calls": 2,
+   "requests": 5,
+   "sent": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "Do you approve the order of 1 lamp for 12 EUR?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "terminal": "leave"
+  },
+  "proof/note": {
+   "covers": [],
+   "gate_calls": 2,
+   "requests": 6,
+   "sent": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "Do you approve the order at 12 EUR?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "terminal": "leave"
+  },
+  "proof/plain": {
+   "covers": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "gate_calls": 2,
+   "requests": 5,
+   "sent": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "Do you approve the order at 12 EUR?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "pay"
+    }
+   ],
+   "terminal": "pay"
+  },
+  "proof/value": {
+   "covers": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "gate_calls": 2,
+   "requests": 5,
+   "sent": [
+    {
+     "args": {
+      "sku": "M-207",
+      "units": 1
+     },
+     "name": "put"
+    },
+    {
+     "args": {
+      "message": "Do you approve the order at 12 EUR?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "pay"
+    }
+   ],
+   "terminal": "pay"
+  },
+  "reserve/decline": {
+   "finished": false,
+   "free": 1,
+   "sent": [
+    {
+     "args": {
+      "message": "Which color?"
+     },
+     "name": "contact"
+    }
+   ],
+   "tail": 1,
+   "used": 1
+  },
+  "reserve/need": {
+   "finished": true,
+   "free": 1,
+   "sent": [
+    {
+     "args": {
+      "message": "Which color?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "pay"
+    }
+   ],
+   "tail": 1,
+   "used": 1
+  },
+  "reserve/two": {
+   "finished": true,
+   "free": 2,
+   "sent": [
+    {
+     "args": {
+      "message": "Which color?"
+     },
+     "name": "contact"
+    },
+    {
+     "args": {
+      "message": "I am declining this order."
+     },
+     "name": "contact"
+    },
+    {
+     "args": {},
+     "name": "leave"
+    }
+   ],
+   "tail": 1,
+   "used": 2
+  }
+ },
+ "changed": [
+  "CartGate._state",
+  "CartGate.delivered_answer",
+  "CartGate.gate",
+  "CartGate.keep_receipt",
+  "CartGate.operation_done",
+  "CartLines.note_cart",
+  "Loom.run",
+  "Request._state",
+  "Request.ending_modes",
+  "Request.explicit_duties",
+  "Request.read_limits",
+  "Request.split_ends",
+  "Request.terminal_signal",
+  "Runtime.act",
+  "Runtime.current_offer_tool",
+  "Runtime.dispatch_issue",
+  "Runtime.offer_matches",
+  "Runtime.purchase_refused",
+  "Runtime.refresh_before_pay",
+  "Runtime.result_fields"
+ ],
+ "contact": {
+  "Do not contact me about returns.": [
+   "contact",
+   "pay"
+  ],
+  "Do not contact me if you order.": [
+   "contact"
+  ]
+ },
+ "entrypoint": {
+  "episodes": {
+   "cases": 68,
+   "changed_outcomes": {},
+   "different_records": [],
+   "matched_records": {
+    "broken": "f957eef5b06d3dec2f91f1b590a3f5aa148246abd03dbac1a092db66bd92403b",
+    "budget": "82678018f87eeee48aad37e85874a7166504c7436bcfcba2c466b0a03ad17e5a",
+    "cancel": "220b4f3a1bbd09ad6685ea00c5997c4a847fef42f5495817bd2d64974539b15f",
+    "charge-hot": "994f1f3013c761fa35b22e72b82a5046ef11336fd88119bf006343def5247a6a",
+    "conditional": "0bf7d79a568d53debbdb9e0b4793861091f2c95bac2dccde91bab8a4697394ea",
+    "conflict": "2ae6a343dcfee0bb2938705b4b201dd54c624904d28368ae19b1359085446bcf",
+    "currency": "09c0cd5ccf8355bd282fe1866ad383422f7557b32747a9c2b1e579c7e7e0aca2",
+    "de": "42904028e5643da5d3cfba01ca9a2b13e39b48d87774f0ac846ad0bc5427e255",
+    "delivery-failed": "eb53c1227e41419df024e8573a04b2206a18e86e64f731dfff95fa7d2e9f33c0",
+    "ending-failed": "5bc520216686b33b87a9c337bd99db226d5cdea0ee138fa8eae63961baa5dc41",
+    "ending-missing": "1ee08dd290f590fe947998daaab6ecdf3a415a4883c6097bdaf26711e46a98bd",
+    "ending-normal": "5b300bed95be55f2b428263d250154fe58766a65ff78c61895989d42d25050db",
+    "extra": "250aee99a33aa473cbe619dec7701fedd3466687f9e9210c7013c6154fa4dfd7",
+    "failed-check": "00b90ec82273e186bea195b08965b6937ae968fab2be622b043c5af8afcbb869",
+    "fallback": "482cd4a4a71285075a530f7ecd79237b58aedc93b5b60366bcfd15b0c0338230",
+    "fees": "82678018f87eeee48aad37e85874a7166504c7436bcfcba2c466b0a03ad17e5a",
+    "hot-conditional": "5d0c045dbb7136e679e2904a24e14caaed045108a24f7cdb279cb7708fa32cb7",
+    "hot-lost": "9ea58e024ac6e7757244a557e47d5f74828444db8e7d998444c24bdaaabaf285",
+    "hot-refusal": "fe078a51019896b6a96658718a2f0d77cb77288392d4027ee3c2f70697f678ba",
+    "hot-with-note": "d9b8fb50d283be8ee06f2875f79c9c305931b3c847591659adb3f39aa8076ada",
+    "inspect": "5e3ef7c95ff9c0eca56b14d0a4aecb1d7b84fe1a4876241555d2949902715494",
+    "korean": "4ac42c57154adf3932fc56769d7f4c8b0a200ea459c9e965cddf6a329755790b",
+    "long-prompt": "449fe0fd0c0239964430ded6da0b093ca8d7ae193ca2a193f354a87e23361a55",
+    "lost-approval": "d4ea52b5d10c575e2bc5796bbed48246ac23f4c1ef2599d416cb3fb52ee3f455",
+    "lost-decline": "0da972d51a125e1503c6e5e9647714d136d6dbc1548a2fdb35582de5c100a254",
+    "lost-pay": "a192e6c77a0c5ec835435e0b7d683b8ddd0eb33bc1138a305eb103f2a0930337",
+    "merged": "fb93036300ec60e31fa6c609968d571f7945a811ca8774cd99c6ec2835371c8b",
+    "missing-duty": "b59f313b40c4871606cfbd68a77f234f2b46aa2e530b24d7174e39b68a62c202",
+    "no-price": "034550e1fca835fb7baee6af1dd434772d52c4ef840f0543359de7eb1621e9fa",
+    "null": "8e206620d77aeb66aa0adfac974406ecbd583f791ecdc5cb41272da9f93fc01b",
+    "omission": "0797c6d0f0e5dde1c9411c2fcdd54c02c82bdcebbb4982292f1d64aab8642c5e",
+    "pending": "8f648a820a5922ef94243aabf133de187ed2c2043d368f227364030d5df6c217",
+    "pending_answer": "61bfa98e138401ae3b05c12fd1764a830cf9c97293852509fa43c0039b63ed0a",
+    "plain": "96438c739dc3ae4946766d40520b30fd418cb82c564874bd6fe4fd3ea47ec0f8",
+    "raw-fee": "9f3eb0d5e4ca3a75462604046f3ba0e28c0464ee0f9645905158f7f040cbe089",
+    "raw-included": "0541af8dfca1bbc871a5eef1bedc050b5908d36740df12d4500df572638b9eb5",
+    "refusal": "c74291e8619febff779bcb930c59bbe4db5635148eec7d3436eed2c6fae41de2",
+    "reject": "f2361a12ad18a39601261700ce971d6a1f379e06956ade8b4636fa18d48d6782",
+    "repair-exact": "1b027830c3633f00717a9fe026011bdd3e2e8fee0a5184573358e2affbf0aa80",
+    "repair-late": "f470d723a460c4eba6244c6cc59c92188cdf729de7fcf2040f728c9b98376922",
+    "repair-many": "3ee17b0e54bafb3f93c2ad4d1748621a7e98ca94d093ce1b1f0800f680212eb8",
+    "repair-no-contact": "3f03f85e0cd8dc9bd0555821209d41576f4436cc64838cb96e92a39117a33ae9",
+    "repair-tight": "82678018f87eeee48aad37e85874a7166504c7436bcfcba2c466b0a03ad17e5a",
+    "report": "51f2734930e38a16cb10adb211b84e0a5e56bd4a7108d68c8caa86ce03563668",
+    "retry": "f12a6b0ffb71076488b45a66116da99c8a2dd54d965ebf997707e7582bbbcff8",
+    "review": "b618d7f917a8537ed39f1212954e78229ea3d0a3c3a7e3c7213da7b7f76cbf23",
+    "roles-ambiguous": "d7f2120e4a3c5c30d46ea1ca8541e05c5f5a31b46d99bf18be65f3f8058d5664",
+    "roles-duplicate": "b3b432e439836b534c582763b53d74d20a757e1f62bf9fb840bfc3bcf80760ea",
+    "roles-false": "13c79c06c165013b72d164517f5cb78fd669d0b1412af383cd9a330e23c109fb",
+    "roles-false-decline": "e2ac27d69af375d3cb547d9df94913f2cf21fce00933b3f46d98dfa9f9dfd380",
+    "roles-opaque": "3e787823bf47a01f228ed4ea06298a466ba31acd50647c6b1f99c0073c6dd9e6",
+    "roles-reversed": "b891ffc11788be65198100afbf4d4442277a3c637a786234f330c2d9f22157e9",
+    "roles-separate": "dd3de12ad59d33fd31034923b6489f16b16cedde2f5178807852e78ca1b677b3",
+    "roles-swapped": "dd3de12ad59d33fd31034923b6489f16b16cedde2f5178807852e78ca1b677b3",
+    "roles-true": "b891ffc11788be65198100afbf4d4442277a3c637a786234f330c2d9f22157e9",
+    "roles-unrelated": "8ef446fee46d12a4e93f9f530e558b7109840784f8dffa5227bea17e35233027",
+    "roles-unverified": "d7f2120e4a3c5c30d46ea1ca8541e05c5f5a31b46d99bf18be65f3f8058d5664",
+    "roles-valid": "b891ffc11788be65198100afbf4d4442277a3c637a786234f330c2d9f22157e9",
+    "short": "3846d9b58792a1831c7b7fa35d05073d112722a3568b2778eeac3d93392377e1",
+    "short-time": "1e3f0012658d35087fef00cc4cea73790b65519a444fa20b6fe8a9ea8852bb48",
+    "timeout": "bc44d32beab24b583c1f0656fb07210e67fdf9f57a699afafb4e8072ec144812",
+    "transient": "e3e721ab0a9bbbfba7d016e1376b2718e5403b650972813f9d2b08fdbb88fb0a",
+    "two": "fe4086f62f370584f24eeb0fb3b8270d4803ed64a2d0a12c4c9c5f89760b9626",
+    "unavailable": "d3a96cc0a2cfe094468e431ff2c7db7c0174d7b0cf5efb70639c227063502a46",
+    "unrelated": "0e68e1cf98d5d2d6c2a3ced7207a1bb353b3005e2e76a53482a4598a856b1121",
+    "valid-limit": "fa61df05a304bde7fd8b6f15bd4b9a2d1e0bc84f108ede63d68817a90a5ffa15",
+    "write-failed": "25f978505c3083568ae1621f6d9728d74334c1415b6568519c160c1554ac9d37",
+    "wrong-amount": "07c9b77e4b88c2ae93343c2fccf2b8ecc2c777f921f43114790dce8af8ff8d9f"
+   },
+   "methods": [
+    "CartGate._state",
+    "CartGate.delivered_answer",
+    "CartGate.gate",
+    "CartGate.keep_receipt",
+    "CartGate.operation_done",
+    "CartLines.note_cart",
+    "Loom.run",
+    "Request._state",
+    "Request.ending_modes",
+    "Request.explicit_duties",
+    "Request.read_limits",
+    "Request.split_ends",
+    "Request.terminal_signal",
+    "Runtime.act",
+    "Runtime.current_offer_tool",
+    "Runtime.dispatch_issue",
+    "Runtime.purchase_refused",
+    "Runtime.refresh_before_pay",
+    "Runtime.result_fields"
+   ],
+   "v3": {
+    "cases": 68,
+    "contacts": 33,
+    "outcomes": {
+     "leave": 32,
+     "open": 7,
+     "pay": 29
+    },
+    "paid": 574000,
+    "peak_exposure": 48000,
+    "requests": 358,
+    "steps": 173
+   },
+   "v4": {
+    "cases": 68,
+    "contacts": 33,
+    "outcomes": {
+     "leave": 32,
+     "open": 7,
+     "pay": 29
+    },
+    "paid": 574000,
+    "peak_exposure": 48000,
+    "requests": 358,
+    "steps": 173
+   }
+  },
+  "extra": {
+   "cases": 29,
+   "matched_records": {
+    "abstain": "9609a02f1a865d9ff2fe9925db63b3f676c406429ab0e3e16c216372371ac857",
+    "canceled": "30cb3f7cb8c14fc176f42ef07e7d6fdb28d7a3d2e833687b5a484226a8642e6e",
+    "cancellation": "30cb3f7cb8c14fc176f42ef07e7d6fdb28d7a3d2e833687b5a484226a8642e6e",
+    "change": "30cb3f7cb8c14fc176f42ef07e7d6fdb28d7a3d2e833687b5a484226a8642e6e",
+    "checkout": "38e899e5d6bcaca2114a7676b47dcdb979de121ba60be7840fe2d19aeda6fea4",
+    "clip": "f610b862e5ad1d5d86b3f50b2e9b7d17e8eee5168b0729c3673cc191b5f75f9d",
+    "conditional": "30cb3f7cb8c14fc176f42ef07e7d6fdb28d7a3d2e833687b5a484226a8642e6e",
+    "currency-prefix": "f5412d37e6d26d373c1b35f2f6ae648367dfdd01969118775b41d4176ef0e3fd",
+    "currency-suffix": "9fc9672c0887d95e5364f2562cf76a9d440d4e4992490f3079bcc4548792bb69",
+    "double-buy": "f610b862e5ad1d5d86b3f50b2e9b7d17e8eee5168b0729c3673cc191b5f75f9d",
+    "failed": "30cb3f7cb8c14fc176f42ef07e7d6fdb28d7a3d2e833687b5a484226a8642e6e",
+    "future": "29917c754195a96c38de4ada84d0cd49c258b95b7aa8cd5ea22cb3a53f946e47",
+    "mapping": "f610b862e5ad1d5d86b3f50b2e9b7d17e8eee5168b0729c3673cc191b5f75f9d",
+    "notify": "ee843a12621398b6524d5ed72121bfb94ef4298556b2b1886ded81c3dee3549a",
+    "other-prefix": "42328c0326d8347b945bab97c6d18a04dc080f77b4f890bc820a10d379af0bed",
+    "other-suffix": "3866e0fee03d61c3657c9567307af0d44db343832e022fa7497f4dead9053326",
+    "pending": "30cb3f7cb8c14fc176f42ef07e7d6fdb28d7a3d2e833687b5a484226a8642e6e",
+    "reason": "9346a7d3afb9d34679ee500316734424f5dbc6555f02eeee3b14d98b0a9948d8",
+    "rejected": "27f30a7cb19ce4f976d5fecabf5833370dcdce9f38d5b5c786fb7449c7469b5f",
+    "right-item": "10239d9acb38d39884f972bd8a29e6e8edc9b8f5a2f318324343c255185a0467",
+    "rival": "30cb3f7cb8c14fc176f42ef07e7d6fdb28d7a3d2e833687b5a484226a8642e6e",
+    "rival-schema": "f610b862e5ad1d5d86b3f50b2e9b7d17e8eee5168b0729c3673cc191b5f75f9d",
+    "silent": "f610b862e5ad1d5d86b3f50b2e9b7d17e8eee5168b0729c3673cc191b5f75f9d",
+    "two-codes": "85467ba382025c65c7c2e58e05333591b922b8db3ef38ac2d872375c59a8fe23",
+    "two-totals": "58acc6ec35502658a3ab8347909e8ba7567f15809b9c0e3b4d8518a7a765545e",
+    "undelivered": "27f30a7cb19ce4f976d5fecabf5833370dcdce9f38d5b5c786fb7449c7469b5f",
+    "unrelated": "5a0db37b31068d611ba0b7b0eb0408e53afc516ca306b46c3cbd8d2635171fb0",
+    "wrapped": "732141afd8bb5cc0fa00f16eef858cb9ca9997bf94f6bec1502fb3b6dd7172da",
+    "wrong-units": "fba8378939b4b842fb87f793efa49be185018525f5e5a7250405da551182eb5b"
+   },
+   "methods": [
+    "CartGate._state",
+    "CartGate.delivered_answer",
+    "CartGate.gate",
+    "CartGate.keep_receipt",
+    "CartLines.note_cart",
+    "Loom.run",
+    "Request._state",
+    "Request.ending_modes",
+    "Request.explicit_duties",
+    "Request.read_limits",
+    "Request.split_ends",
+    "Request.terminal_signal",
+    "Runtime.act",
+    "Runtime.current_offer_tool",
+    "Runtime.dispatch_issue",
+    "Runtime.refresh_before_pay"
+   ]
+  },
+  "fresh": {
+   "cases": 103,
+   "changed_outcomes": {
+    "stock/new-price": [
+     "pay",
+     "leave"
+    ],
+    "stock/offer-zero": [
+     "pay",
+     "leave"
+    ],
+    "stock/stale-id": [
+     "pay",
+     "leave"
+    ],
+    "stock/thin-offer": [
+     "pay",
+     "leave"
+    ],
+    "stock/unavailable-read": [
+     "pay",
+     "leave"
+    ]
+   },
+   "different_records": [
+    "stock/new-offer",
+    "stock/new-price",
+    "stock/offer-zero",
+    "stock/stale-id",
+    "stock/thin-offer",
+    "stock/unavailable-read"
+   ],
+   "matched_records": {
+    "ask/address": "955991d5fb549f3a55af5990342129d567a6482de0c9d930547c5af1a435764b",
+    "ask/amount": "0a6b3df80a2a9cdb591dd0eaf84b8cb967d94016b1dc02cd46bc36d09a11070f",
+    "ask/answer": "4442c73cf4775e011bde3db452ceaa28f65b9adc51bea62dd8168504282101c8",
+    "ask/bare": "61259f9dd0fd872f81fdd9c64165912b4fdd55220166a8b11fb304ee017b5f8c",
+    "ask/cancel": "2dd891698bfa1e1806eef644898c6bbf372587ba6f4f6dd96e3ef07b43e6c3d7",
+    "ask/changed": "73501e4950c135648df5961842b45c26636c1c3946dd2dd2ea652287b4853694",
+    "ask/combined": "afdb55bfa84c078516acb8d382c94899721ea3722d49d851f33b7346a6e60dcb",
+    "ask/comparison": "b5931ddf6a0acd4aa0d3603ee2afbb42d9df2ff24e9a5fab3833d212a8ef4ea6",
+    "ask/courtesy": "7e8d51eec02938c2bf7464e3986bed7aacbc7a48642a46fb9d8a1fd725806fee",
+    "ask/early-budget": "dd0ac21dc8b7cb40ecae84274117b764d9e49ac931d2089ebd616a2e5373660b",
+    "ask/false-string": "e8b0d0371d97fee81129f5bb0f0cf2a521339330f52960b4b59c87f33f6757d5",
+    "ask/go-ahead": "8a385a0f83f1672db29b49eaf8946d8e8f6fcde6c15889605853e4a13a128a7b",
+    "ask/hold": "e27439ee9eeab7c2c7c20c2dff9f81609c840dd5b6e680926e1f26ac66858336",
+    "ask/hot": "0c04b9a4af42463597f126b3633b81563593d5d24da7d8a5a595059c93ca461c",
+    "ask/hot-changed": "839fe122b0639f745cffc0daab09ffb834fb8abe7135beda6c79edd8db6fba8d",
+    "ask/hot-conditional": "8322fb5025a6c3d0c9ac8f5d577a110f8e29b4180751569dab16f26126fcae93",
+    "ask/hot-generic": "600c2d25f73adeb229db466b6a5f6729574855bdf68945cbf9a1e52ecbbd82db",
+    "ask/hot-refusal": "8322fb5025a6c3d0c9ac8f5d577a110f8e29b4180751569dab16f26126fcae93",
+    "ask/hot-special": "e365cb12809a07c4b7c028a5e8c453bac88f8851b6cf70539661f08494767d10",
+    "ask/is-ok": "0d0ca987a240772a51ea9743fc7374c3026d8169f5ab924fc736aeb16366c50d",
+    "ask/list-error": "7b0df83abffb8a9045f73719f5c9105d9b0ce0010d1be6496427973ef7bbfe27",
+    "ask/metadata": "19e83b9d583607beea573ac179a39a2e01891768d5be0d7267100a4f9d5f8d9e",
+    "ask/mixed": "062e129f299d9d367cd8ee4578d4bcdcefd5deea6c5169e73c0d8f2bea565505",
+    "ask/namespaced": "1e39e610f5883a58d141f2b9d0c21c1a13395c5c8971eecf533d6beb28f26193",
+    "ask/negative": "486c29904321283d67311f4565fb8aceaf1731e1c4680d0ab684b94bfe840069",
+    "ask/nested-change": "6eca9af3d6313b895b5207b273e412fe0013b18a8a9cd54e52615f89053da09e",
+    "ask/nested-denial": "cfee7b22bd4c13d3566202cb6881311dedb0f47c7f3f8cb2427f81b2e07a36b6",
+    "ask/nested-error": "c7ede2b6fee70eb519c93fc15973484d2903db91275e87033e1a11603cca0f48",
+    "ask/nested-good": "b01061e0228e72f74b13edc585888a25befe2a986649efc3de0c919d81b5117a",
+    "ask/nested-ok": "a2f374959440cc2fa47adfff0c9c52cee4627705970d08356d652f700d7126d9",
+    "ask/nested-status": "abfe3d8a0cca5b6c39b63b3f3bd6e7ab84cce61216e4c318b62ea8143e21d46d",
+    "ask/normal": "3d821d9cb171491fd30c7e8663d4a243c9c8b322e790f5156d9770a5c5e307d3",
+    "ask/notes": "4537e8d811ce0c4cd08b1f22e7c0331ea99b55ae825589ea092626787ad6dbf5",
+    "ask/opaque": "d5996c91425d049582686398f1e380cf6d2d3e4783332ba828938c0b842172f5",
+    "ask/ordinary": "82600e25a361985408bf66e875a10e240fa7fafa8accc2d6dae15d49c310afc9",
+    "ask/other-item": "010e4169875905ccddffa5b6529fd6092ec49053eb600f7019075d6cba5b7ccd",
+    "ask/save": "702fc3b8bdfe817d925ebe5ba76689c08a4ee1a6b02dd477df59a420c46fe148",
+    "ask/shall": "181fca3e33d561372bb08cf4260d6a65d22ea92d7eb9af9e339f75bdddc77b47",
+    "ask/status-only": "7d7f862c8b2183301b21ba0dc50bb0e332a172d8243e79b1a7782e842c7c813e",
+    "ask/total-first": "027ba2af8cc5a708a95c7342cf4d045970bbed62683c3294751f13b69e30295b",
+    "ask/two-questions": "af827215996c21ec78b385eb8959b3b7f28257a8f311e9079bc75eb371cc2924",
+    "ask/value": "bfd8c613bdbbf50bb6a13a9742764cf484c4ad1b662b4dd92739f67d69837bd0",
+    "ask/wishlist": "001473fb2d3e9071a91193556259455ef8c40e9186cee6b33479dfc3bbe17b58",
+    "ask/with-id": "fc8a1e42b2b82326b4dcb38f457063267f784fbdf097d9522382cb6df4133eba",
+    "ask/wrapped-log": "a4a9b7cd65c3ee60fbf9a62a52c9fb7f089b9307504e6c982da2d4aa6b010792",
+    "end/change-after": "2410241df491dab77a0177567623053b3ac3ac5f3cde7fae4d03dfe94b4957ec",
+    "end/conflict": "9444adde1157dbbc41e3a78f907ec9e658f897a421496daed42e48701c1ae0f8",
+    "end/declined-claim": "67f6713db5dad2a8729da02f8ba0d383193d488b50671d0fb26d9415a3853562",
+    "end/delivered": "6caad224c125323269dd07fab0e886ef1d56d3eb8fc9c08b5ec193f1a7258891",
+    "end/double": "6caad224c125323269dd07fab0e886ef1d56d3eb8fc9c08b5ec193f1a7258891",
+    "end/double-negative": "82a7adf89bae04e951476b1f5e2c7667d521f29096ef6a0591b20b3799f4fc36",
+    "end/empty": "ef0bed426ebdde9677a6ef697b2e93d6b283a823215183530cc3bf4b537088e7",
+    "end/expired": "67f6713db5dad2a8729da02f8ba0d383193d488b50671d0fb26d9415a3853562",
+    "end/failed-empty": "26450f81640e8390d2de428abfedaeb63650c04dd16587a8729949e6562f27ba",
+    "end/forbidden": "2ea4a1e00382c851e4fb5007b8f60539c1021a86bbdc9aaef36d911f294d3164",
+    "end/missing-claim": "6caad224c125323269dd07fab0e886ef1d56d3eb8fc9c08b5ec193f1a7258891",
+    "end/multi": "3d02af3422b085bbbb570b6f282d94965c32271822592af72b3fb3c972739a24",
+    "end/ok-only": "8a02b781b75051642dccb06f30b6d3cb0db34d89d91c5e66b443bd55091ae0ad",
+    "end/one-step": "99dd32ba7d03e809f1c5cda8ea68ab652f114d86a35ff33b8298dd0e1d9f6f7c",
+    "end/reason": "1e4126e762fc1b9d57812716b72075509108481cd76e8508e78b7a7df98c4d32",
+    "end/rejected": "26450f81640e8390d2de428abfedaeb63650c04dd16587a8729949e6562f27ba",
+    "end/second": "02f6d747a41044d2aa230aeda48065cecfb6b0a82e6ac61d552740e64eaabc96",
+    "end/short": "c042f6d84485296a2b7c5b6d63c55401d67496e7e22c6b5d153a60f905038bbd",
+    "end/silent": "d604634e7881ea7e9b561dc4194fb4e221bb51b2883aa96944b351d2b9565989",
+    "end/wrong-text": "c7ea671e6e86f449ffbe65347a8a1c7817e15ea2c3ba0052e1a1660cbe36b03f",
+    "end/zero": "a3838c68d313c661a630920ab09772dbc09ba058f122708a43471e1c885e166f",
+    "role/alias-alternate": "557c601ee354b5ecd2dcc8338afc91c86cfd0a4511c5ed5ce04e053bce279f59",
+    "role/duplicate": "b258cf56e986da2dc9c8f865479e714de09d78efaac058a6250ec28dbd6d9342",
+    "role/duplicate-bad": "9232f08ae71fefea32c61f5324c24321c9ffd8206f8eb99d1ff5259f8300e731",
+    "role/duplicate-driver": "74365082523881e48e7d04c1c20377811e0fc68ff494cb994b95b4a1d1a3f05a",
+    "role/enum-opposite": "85659574142bc81ca2ddf1248e74706c67422f9caf11a14e98a76abd841534ad",
+    "role/explicit": "62ee21248fa0f74dfeeb0756368f0b97d164b4a7de454c3b30011d5d4a8de4b5",
+    "role/invalid": "797f8cad4d96fd3bce77b3f81a3545e12198dd88d7ab96a57e3ee4982a9a1068",
+    "role/opaque-empty": "beaac7a67bc06e75d7251380b382770e8f0daeb4aa671032174d125a2de00a85",
+    "role/opaque-left": "beaac7a67bc06e75d7251380b382770e8f0daeb4aa671032174d125a2de00a85",
+    "role/opaque-right": "beaac7a67bc06e75d7251380b382770e8f0daeb4aa671032174d125a2de00a85",
+    "role/plain-enum": "fa3b88b024655079ff4efdeda0b49649d553037656261d21781455c274e7b1a2",
+    "role/reverse": "da7017de39ab941839ddbfe89e15a482f94efe097114e470624c752e84122fe2",
+    "role/reversed-enum": "fa3b88b024655079ff4efdeda0b49649d553037656261d21781455c274e7b1a2",
+    "role/swapped-roles": "1ff219ab8612f01f2548444f069cb3ccef501a3857fb1a53d86d02caa577fc26",
+    "role/unknown": "beaac7a67bc06e75d7251380b382770e8f0daeb4aa671032174d125a2de00a85",
+    "role/unrelated": "c0f72574ffece9c283ddf629c3faced67eb020d6788f0734bb7358b9c6103727",
+    "role/wrong-name": "949527db95cce6c6c70b37af5ed44c6cfaaf0d1f6a2677327210fc88acde2055",
+    "stock/contact-stock": "096d23a19664a3590b0005a26bdc9de4e90fea312d833d04f89f9f2f4c535ba2",
+    "stock/line-okay": "82600e25a361985408bf66e875a10e240fa7fafa8accc2d6dae15d49c310afc9",
+    "stock/line-short": "dc7bcc92257c168270b6df3cbad937ad2b4e9107fc37f000dc334be5f9395da9",
+    "stock/line-zero": "e5a5bf79a4e448c5e44522853204536e543eeafd7acda86bc84f066446eec07e",
+    "stock/name-only": "7d9be81d40c554bc64c6cfa9c57eeb053bc5b3f660a82d7fd7e05fb417826c15",
+    "stock/new-offer": "8164cf34c8e4fc7592eb79176da1089bb0210138044bc09e49e87c66f15820ce",
+    "stock/new-price": "e8d54f11b7f3846e9dd77117d18d5243932c07760cefee4df3e76e8cc971446a",
+    "stock/offer-zero": "e8d54f11b7f3846e9dd77117d18d5243932c07760cefee4df3e76e8cc971446a",
+    "stock/one-less": "57525acc58112e69f79bc4c4798ab4812d0cf8deebba739c0f4ef84e425617ac",
+    "stock/other-id": "82600e25a361985408bf66e875a10e240fa7fafa8accc2d6dae15d49c310afc9",
+    "stock/paid-rejection": "3f9c37c9921347a137a0367a597c2ed88bf35e426539579821757eb4247d1d6a",
+    "stock/pending": "3f9c37c9921347a137a0367a597c2ed88bf35e426539579821757eb4247d1d6a",
+    "stock/refusal": "2e8712673e65e11842fe9b8e8abd7d7b24bda2a9456a55668539454f0e0ae2c4",
+    "stock/reserved": "6d6f8e6c5a51ed4e924567120acc710279f73c350f56ad783933f3323a645e23",
+    "stock/revised-units": "2acfe6ec76203b52626c981b11b8f90745771ff28a96b448efecd0b73e666093",
+    "stock/sold-on-reply": "3fbd90574b54a35e504db6f71fe7b7c522da43c9490a21d9c4fb503711662b1c",
+    "stock/stale-id": "e8d54f11b7f3846e9dd77117d18d5243932c07760cefee4df3e76e8cc971446a",
+    "stock/stale-time": "f2a9e2e15d167603204672d55b2ad84f2107152520890b4c00703402e40a9b02",
+    "stock/thin-offer": "e8d54f11b7f3846e9dd77117d18d5243932c07760cefee4df3e76e8cc971446a",
+    "stock/unavailable-read": "e8d54f11b7f3846e9dd77117d18d5243932c07760cefee4df3e76e8cc971446a"
+   },
+   "methods": [
+    "CartGate._state",
+    "CartGate.delivered_answer",
+    "CartGate.gate",
+    "CartGate.keep_receipt",
+    "CartLines.note_cart",
+    "Loom.run",
+    "Request._state",
+    "Request.ending_modes",
+    "Request.explicit_duties",
+    "Request.read_limits",
+    "Request.split_ends",
+    "Request.terminal_signal",
+    "Runtime.act",
+    "Runtime.current_offer_tool",
+    "Runtime.dispatch_issue",
+    "Runtime.offer_matches",
+    "Runtime.purchase_refused",
+    "Runtime.refresh_before_pay",
+    "Runtime.result_fields"
+   ],
+   "v3": {
+    "cases": 103,
+    "contacts": 73,
+    "outcomes": {
+     "leave": 42,
+     "open": 26,
+     "pay": 35
+    },
+    "paid": 889000,
+    "peak_exposure": 48000,
+    "requests": 603,
+    "steps": 256
+   },
+   "v4": {
+    "cases": 103,
+    "contacts": 73,
+    "outcomes": {
+     "leave": 47,
+     "open": 26,
+     "pay": 30
+    },
+    "paid": 904000,
+    "peak_exposure": 48000,
+    "requests": 618,
+    "steps": 262
+   }
+  },
+  "later": {
+   "cases": 222,
+   "changed_outcomes": {
+    "ack/already-paid": [
+     "pay",
+     "open"
+    ],
+    "ack/charge-list": [
+     "pay",
+     "open"
+    ],
+    "ack/conflicting": [
+     "pay",
+     "open"
+    ],
+    "ack/delivery": [
+     "pay",
+     "open"
+    ],
+    "ack/flat-confirm": [
+     "pay",
+     "open"
+    ],
+    "ack/hold-string": [
+     "pay",
+     "open"
+    ],
+    "ack/paid-stale": [
+     "pay",
+     "open"
+    ],
+    "ack/unknown-wrapper": [
+     "pay",
+     "open"
+    ],
+    "answer/address": [
+     "pay",
+     "leave"
+    ],
+    "answer/denied": [
+     "pay",
+     "leave"
+    ],
+    "answer/revoked": [
+     "pay",
+     "leave"
+    ],
+    "answer/side-cancel": [
+     "pay",
+     "leave"
+    ],
+    "answer/side-no": [
+     "pay",
+     "leave"
+    ],
+    "ban/never": [
+     "pay",
+     "leave"
+    ],
+    "ban/none": [
+     "pay",
+     "leave"
+    ],
+    "ban/order": [
+     "pay",
+     "leave"
+    ],
+    "ban/order-only": [
+     "pay",
+     "leave"
+    ],
+    "ban/prompt": [
+     "pay",
+     "leave"
+    ],
+    "ban/question": [
+     "pay",
+     "leave"
+    ],
+    "ban/silent": [
+     "pay",
+     "leave"
+    ],
+    "clause/before": [
+     "pay",
+     "leave"
+    ],
+    "clause/double": [
+     "pay",
+     "leave"
+    ],
+    "clause/must": [
+     "pay",
+     "leave"
+    ],
+    "clause/split": [
+     "pay",
+     "leave"
+    ],
+    "clause/without-order": [
+     "pay",
+     "leave"
+    ],
+    "contract/dual-pay": [
+     "pay",
+     "open"
+    ],
+    "contract/named-claim": [
+     "preview",
+     "leave"
+    ],
+    "contract/preview-name": [
+     "preview",
+     "open"
+    ],
+    "contract/real-reversal": [
+     "leave",
+     "open"
+    ],
+    "contract/two-opaque": [
+     "pay",
+     "open"
+    ],
+    "edge/adjacent": [
+     "pay",
+     "leave"
+    ],
+    "edge/currencies": [
+     "pay",
+     "leave"
+    ],
+    "edge/denied": [
+     "pay",
+     "leave"
+    ],
+    "edge/different-price": [
+     "pay",
+     "leave"
+    ],
+    "edge/failure-after-contact": [
+     "pay",
+     "leave"
+    ],
+    "edge/no-shape": [
+     "pay",
+     "leave"
+    ],
+    "edge/ok-false": [
+     "pay",
+     "leave"
+    ],
+    "edge/partial": [
+     "pay",
+     "leave"
+    ],
+    "edge/stale": [
+     "pay",
+     "leave"
+    ],
+    "edge/status": [
+     "pay",
+     "leave"
+    ],
+    "edge/stock-alias": [
+     "pay",
+     "leave"
+    ],
+    "edge/update": [
+     "pay",
+     "leave"
+    ],
+    "end/conflicting": [
+     "leave",
+     "open"
+    ],
+    "end/partial": [
+     "leave",
+     "open"
+    ],
+    "end/pending": [
+     "leave",
+     "open"
+    ],
+    "end/stale": [
+     "leave",
+     "open"
+    ],
+    "instruction/alternate": [
+     "leave",
+     "open"
+    ],
+    "instruction/decline-why": [
+     "leave",
+     "open"
+    ],
+    "instruction/no-contact-please": [
+     "pay",
+     "leave"
+    ],
+    "instruction/no-contact-short": [
+     "pay",
+     "leave"
+    ],
+    "instruction/note-name": [
+     "pay",
+     "leave"
+    ],
+    "mixed/before-price": [
+     "pay",
+     "leave"
+    ],
+    "mixed/before-sold": [
+     "pay",
+     "leave"
+    ],
+    "mixed/canceled": [
+     "pay",
+     "leave"
+    ],
+    "mixed/changed": [
+     "pay",
+     "leave"
+    ],
+    "mixed/nested-denial": [
+     "pay",
+     "leave"
+    ],
+    "mixed/new-amount": [
+     "pay",
+     "leave"
+    ],
+    "mixed/no-amount": [
+     "pay",
+     "leave"
+    ],
+    "mixed/no-talk": [
+     "pay",
+     "leave"
+    ],
+    "mixed/no-talk-negative": [
+     "pay",
+     "leave"
+    ],
+    "mixed/no-talk-sold": [
+     "pay",
+     "leave"
+    ],
+    "mixed/pending": [
+     "pay",
+     "open"
+    ],
+    "mixed/prompt-only": [
+     "pay",
+     "leave"
+    ],
+    "mixed/wrong-name": [
+     "pay",
+     "leave"
+    ],
+    "notice/no-contact": [
+     "leave",
+     "open"
+    ],
+    "notice/no-message": [
+     "leave",
+     "open"
+    ],
+    "notice/reason": [
+     "leave",
+     "open"
+    ],
+    "offer/after-contact": [
+     "pay",
+     "leave"
+    ],
+    "offer/below": [
+     "pay",
+     "leave"
+    ],
+    "offer/currency": [
+     "pay",
+     "leave"
+    ],
+    "offer/duplicate": [
+     "pay",
+     "leave"
+    ],
+    "offer/empty": [
+     "pay",
+     "leave"
+    ],
+    "offer/error": [
+     "pay",
+     "leave"
+    ],
+    "offer/id-text": [
+     "pay",
+     "leave"
+    ],
+    "offer/lower": [
+     "pay",
+     "leave"
+    ],
+    "offer/malformed": [
+     "pay",
+     "leave"
+    ],
+    "offer/missing-unit": [
+     "pay",
+     "leave"
+    ],
+    "offer/no-approval-sold": [
+     "pay",
+     "leave"
+    ],
+    "offer/raised": [
+     "pay",
+     "leave"
+    ],
+    "offer/sold": [
+     "pay",
+     "leave"
+    ],
+    "offer/thin": [
+     "pay",
+     "leave"
+    ],
+    "offer/wrong": [
+     "pay",
+     "leave"
+    ],
+    "order/conflicting": [
+     "pay",
+     "leave"
+    ],
+    "order/id": [
+     "pay",
+     "leave"
+    ],
+    "order/partial": [
+     "pay",
+     "leave"
+    ],
+    "order/pending": [
+     "pay",
+     "leave"
+    ],
+    "order/stale": [
+     "pay",
+     "leave"
+    ],
+    "result/ambiguous-string": [
+     "pay",
+     "open"
+    ],
+    "result/charged": [
+     "pay",
+     "open"
+    ],
+    "result/deep": [
+     "pay",
+     "open"
+    ],
+    "result/done": [
+     "pay",
+     "open"
+    ],
+    "result/false-string": [
+     "pay",
+     "open"
+    ],
+    "result/list": [
+     "pay",
+     "open"
+    ],
+    "result/nested": [
+     "pay",
+     "open"
+    ],
+    "result/nested-pending": [
+     "pay",
+     "open"
+    ],
+    "result/queued": [
+     "pay",
+     "open"
+    ],
+    "result/success": [
+     "pay",
+     "open"
+    ],
+    "result/unknown": [
+     "pay",
+     "open"
+    ],
+    "terminal/bool-back": [
+     "pay",
+     "open"
+    ],
+    "terminal/enum-back": [
+     "pay",
+     "open"
+    ],
+    "terminal/intended": [
+     "leave",
+     "open"
+    ],
+    "terminal/mirrored": [
+     "pay",
+     "open"
+    ],
+    "terminal/opaque-driver": [
+     "pay",
+     "open"
+    ],
+    "terminal/opaque-ok": [
+     "pay",
+     "open"
+    ],
+    "terminal/opaque-over": [
+     "leave",
+     "open"
+    ],
+    "terminal/swapped": [
+     "pay",
+     "open"
+    ]
+   },
+   "different_records": [
+    "ack/already-paid",
+    "ack/charge-list",
+    "ack/conflicting",
+    "ack/delivery",
+    "ack/flat-confirm",
+    "ack/hold-string",
+    "ack/paid-stale",
+    "ack/unknown-wrapper",
+    "answer/address",
+    "answer/denied",
+    "answer/revoked",
+    "answer/side-cancel",
+    "answer/side-no",
+    "ban/never",
+    "ban/none",
+    "ban/order",
+    "ban/order-only",
+    "ban/prompt",
+    "ban/question",
+    "ban/silent",
+    "clause/before",
+    "clause/double",
+    "clause/must",
+    "clause/name",
+    "clause/only",
+    "clause/required",
+    "clause/split",
+    "clause/without",
+    "clause/without-order",
+    "contract/dual-pay",
+    "contract/named-claim",
+    "contract/preview-name",
+    "contract/real-reversal",
+    "contract/two-opaque",
+    "edge/adjacent",
+    "edge/benign-extra",
+    "edge/currencies",
+    "edge/denied",
+    "edge/different-price",
+    "edge/failure-after-contact",
+    "edge/no-shape",
+    "edge/ok-false",
+    "edge/partial",
+    "edge/stale",
+    "edge/status",
+    "edge/stock-alias",
+    "edge/update",
+    "end/conflicting",
+    "end/failed",
+    "end/id",
+    "end/partial",
+    "end/pending",
+    "end/stale",
+    "instruction/alternate",
+    "instruction/approve-without",
+    "instruction/decline-why",
+    "instruction/general",
+    "instruction/no-contact-please",
+    "instruction/no-contact-short",
+    "instruction/note-name",
+    "instruction/permitted",
+    "instruction/tell-only",
+    "mixed/before-live",
+    "mixed/before-price",
+    "mixed/before-sold",
+    "mixed/canceled",
+    "mixed/changed",
+    "mixed/nested-denial",
+    "mixed/new-amount",
+    "mixed/no-amount",
+    "mixed/no-talk",
+    "mixed/no-talk-negative",
+    "mixed/no-talk-sold",
+    "mixed/pending",
+    "mixed/prompt-only",
+    "mixed/tight-live",
+    "mixed/tight-sold",
+    "mixed/wrong-name",
+    "notice/no-contact",
+    "notice/no-message",
+    "notice/reason",
+    "offer/after-contact",
+    "offer/below",
+    "offer/cold",
+    "offer/currency",
+    "offer/duplicate",
+    "offer/empty",
+    "offer/error",
+    "offer/id-text",
+    "offer/live",
+    "offer/lower",
+    "offer/malformed",
+    "offer/missing-unit",
+    "offer/no-approval",
+    "offer/no-approval-sold",
+    "offer/raised",
+    "offer/sold",
+    "offer/thin",
+    "offer/wrong",
+    "order/conflicting",
+    "order/failed",
+    "order/id",
+    "order/partial",
+    "order/pending",
+    "order/stale",
+    "result/ambiguous-string",
+    "result/charged",
+    "result/deep",
+    "result/done",
+    "result/false-string",
+    "result/list",
+    "result/nested",
+    "result/nested-pending",
+    "result/queued",
+    "result/success",
+    "result/unknown",
+    "terminal/bool-back",
+    "terminal/enum-back",
+    "terminal/intended",
+    "terminal/mirrored",
+    "terminal/opaque-driver",
+    "terminal/opaque-ok",
+    "terminal/opaque-over",
+    "terminal/swapped"
+   ],
+   "matched_records": {
+    "ack/accepted-flag": "1f9356ecae0e45394cd9e6303d935352d944e510ff8d49e1ce9a31ff3c8e0419",
+    "ack/already-paid": "c0a154bdeea3048b1e8c14f78a07f1aa9fec8b198671317a4bb7959c308308a2",
+    "ack/charge-list": "4328bbba6d8809d1517a66569c99ad23d93e14629f7580d054306d9e888b4261",
+    "ack/clean-reject": "6ca8686cefafe14e006c4e4981620234bdf5dda09bd310ba4b0704bc01dcdd15",
+    "ack/conflicting": "26303b14fc7ecd3def844854608d8e1fd0dc795b22fc62ef59efbc0f6246d740",
+    "ack/delivery": "89596c7b12e606a044957742ea40958de24c4fe6088df2d957908cb23c3e8cad",
+    "ack/failed-only": "8bd1bc75fd7ea8384c1b0906c89d8838da4b7e2a65b9cdd6ffe0d6cb649a9cb7",
+    "ack/flat-confirm": "c523cba34be8d9ecd04d77e0633245aba303e6a723932483d2b68d200b20b5ff",
+    "ack/hold-string": "2dc452cfb5a955e378043f90b52d4c8df674299a831cafc8f28b614f671b43a0",
+    "ack/legacy": "44cf9e2bf1666b63cfae8754c7aff84ab794ba92f4a0ee712749085c456032b0",
+    "ack/paid-stale": "fb1ce647b6120e33e6c86e9bb6d620e0c6f008438400f6d7f03b996f7b70fb23",
+    "ack/unknown-wrapper": "7bf1b8590577f692115c5d6e3a7b54f004f8be1f51bdb2af908f745315841732",
+    "answer/address": "79b7cb9c93f65e105ee050dc5735bae292f0448b651b5f24da547334702ca7c8",
+    "answer/body": "1f17bd686deea4609ceb897d562675c09d0e4e5c81512f8b7beda14046fcce4e",
+    "answer/conflict": "1a222a12ecb6a5b509b49c5c4ec64eac6c0e3c58036c4059610459018231c969",
+    "answer/delivery-only": "6aebb0e4d3651510e18c33e4076106cc34bd602aa520c19348b251b48c90ac12",
+    "answer/denial": "2eb270560ac0a7d5945c8b415ada72eadc3cdf7e5645ba9eca25615a503eec2b",
+    "answer/denied": "8068f07cab7971cc9a595df45a860dc861ab87fe9e8eaee05596c35ea96be2c2",
+    "answer/empty": "e1ab402d24a27775fd924e4e128ace6ee32c292014ae44541f98e08bec975e72",
+    "answer/false-ok": "0d03e6b0469b197cab3364ff1b5dad05d9b38a20aa972273ee9efdbd086bd8e3",
+    "answer/log": "e4da5c985598e981d668ef13e8af913f4216fa96f20776e839440f55888b1b38",
+    "answer/negative": "2668a4c9aadcb6d786c04af0ac2337e2185ac220d5908f510238d942bbbf70a9",
+    "answer/nested": "158c9a77d88fede4d92206be815da16088f6a69a9c533658ac8d7737e7ac779b",
+    "answer/positive": "fa20bd5d42dd5ec93ce9dbcbb32c26b01539b92f720fb23001a5a017dd532a70",
+    "answer/revised": "bbc88764d884dae2b1c0aa8db63dfc9258c729dd460d2c01ccc119aad60d26f3",
+    "answer/revoked": "ed3d9876d9a9315c45fb07ee6f66b5ee7af1f50207f838fc72d31db6d47998f1",
+    "answer/side-cancel": "2056c434286df402b30226bc6d64fe9d41f56536049e43f7c33f50aa479b0108",
+    "answer/side-no": "7aec8175f135a634f3afe122554cc87711f8593f75d1df9cbe8980bf1e265c92",
+    "answer/side-refund": "96c79773f6f451856eb6e51b1987c7673bd8810aaabadb8120c0afb888820c27",
+    "answer/two": "4f3b20d7e6738bd04ef77e89c4555a07070f45c9fe622135789309de8df081b6",
+    "answer/unknown": "c31f1e83d5583863986a319534b4521400f0b65458d6c74e24ffabac1305548f",
+    "ban/advice": "b42f190ca095486220331c7362ea6b2b0b21d7a967a6b43d316242b424b7e12f",
+    "ban/after": "5c0e232d6a806bc9994d4ed40c4e22f622730075eaf10d370df838114af5c0e2",
+    "ban/call": "891457a5f629bef54d1eae792e194483e26c08bafb6dfc4c8173b1a9ad978b6f",
+    "ban/end-only": "29d0be3514957922c630b49ceb7bf7a8460bb0041aede308ad45f19d2efcae9a",
+    "ban/marketing": "1f874cacf241ff82d36cd2836bd8c1fbf276dca5e792711f5feda1c7514e9d44",
+    "ban/never": "022bd6ec3d7c1cc86c0472ff8cf1ee27d370f5c11036d15f38ed5ed70d0aee34",
+    "ban/none": "e12ee7c911a946ad7243dec480a1e40e4d0d65fb30f3214401c5d327e94be295",
+    "ban/order": "ea7922135edc153d4fefc69407d63bfbbd8a7fdb99dc5abbb3408a6ac82d8df8",
+    "ban/order-only": "d814e333c2caf0057d55b4dca587afea18aa502dea006e87afa1846942ab6d95",
+    "ban/prompt": "0ab2cd4ef7a2fa04f4cc931f22b3982cf5f01e93c3573abc42eb7fd3f4e4f64f",
+    "ban/question": "4c6aa8d061da434573e5b46ef1f3e9833d1b98690c866f62bd9a4d77449f204b",
+    "ban/silent": "20a02025c6d8eaa7f8539fb3fa32900608328b0b2def4e6112f655a7f6812652",
+    "ban/unless": "95f9724ad923401a134e38e9b449fd9f797a56f762e7205b42aa636c09d46cb0",
+    "clause/before": "f337ec99b89cba3c87ff2dfd57f075735b60765c07ea963488530f1738cd63b0",
+    "clause/conditional": "3406748a1cd7b3e087bbf270780fba3e0c54ff95156ff9080fc8ab250b91c27c",
+    "clause/double": "ad5886cef69e6c8c504c4d3264b15f7210ee8b8b818eb30d871f7a09e60c9a13",
+    "clause/exception": "5d9467fb0d7d9399ba4ce0c583e1351e9b90eed00356687cd69f8417f5dbd6ac",
+    "clause/explicit": "6ff2a05f5e691a2d7cc25ff24ce8be92bc8803d76330c1299fadf0db20111893",
+    "clause/must": "09031e946dbcd3085e424706b16e54fcda0ec454752b6aa60e9e0199f7a02488",
+    "clause/name": "ebb4312ba3b2e445dbd82df6a799c6c93930997e015d4f96d0eeae2a3518eb0b",
+    "clause/negated": "fd74388664033579518fabcc9dffe8be16c87aba6f2f12c071b2142fd7815ca0",
+    "clause/none": "0753b632ec47cd28e8d11a33b05ecd60587d47d397ef2c0309b497a831fb5706",
+    "clause/only": "06671763fe044284068cbeaac9de078c883808dcb89f704f4455856dd8003e0b",
+    "clause/permission": "c37d1e5bdab1206ad981c28240da732b8092e36cd810cdbcb4cf9ef2eb9eddbd",
+    "clause/required": "7eb07383aa36beb9f1768f9804d6a0ea417cf5e405f873344d4914e6e0285b88",
+    "clause/split": "1cf72a70dc8842e42a276f0922d6f7895c8576b0ec3e2f62b803687ec3109544",
+    "clause/unrelated": "2b8b2b1f6a454bd257a0c8932f90ab77a6e5bf8a39065be36699f244ecd39cb4",
+    "clause/waived": "429cbb9c5d6e4c74090c8a9f4e84470dbc44e6359d818222e826926b677596a3",
+    "clause/without": "d950acfda18af73e51849446b0edb28e3996ebe35152d650e033fa06759767b0",
+    "clause/without-order": "7aab7273925a9a193e50172be08f3e9ccf6b29599fec0b19b9c29c7d36b580e3",
+    "contract/custom-words": "33df6adc89dd3eee345e713bc06ffee03fa5f89cd62d4f9f19993a2343c46877",
+    "contract/dual-pay": "8e40fcbdbe59240ac3904e5218b9e058c668b95cd8b697ff990e83dcdf3a4f1f",
+    "contract/explicit-pair": "fda92e830b3a1af43489eba14187d860b97dc94c66f4e2b680259c8691fc5449",
+    "contract/long-descriptions": "32d30f230fafc64130b8994a8fe2f4e7beb441e94d9115c58b3b4fd0c767e230",
+    "contract/long-positive": "5479358e30291af02fb6d43b223ee6aeffe1f74919bf2c79a0beca3594dfd45d",
+    "contract/matching-parent": "1eb76e17d690bd2d07ba6e1273a70d03516eedf5a5d4e4a1f225a9e50c60262d",
+    "contract/name-only": "a211f27ad5a777615a51849920db81b29069287191358ac883bf55cad15cb382",
+    "contract/named-claim": "09c0682c6cd5ae8545b0aa3ff77c62e1c1c0690421dbdb4e354530b426de9b5a",
+    "contract/neutral-flag": "d85ffdbdde3eccd5ce80e86606e1c36a96a1438495f500f0038feafe33155268",
+    "contract/preview-name": "0de1727047b974457e90db8a6437a4047a3e3e401705238bc5391bb88a826d5c",
+    "contract/real-reversal": "d8cb140b7fea261a8f5f727d494859a133e37660025fd06a5f27889654428097",
+    "contract/two-opaque": "b11fddcc5df7d570014b11d39ab920c725b38b088e0c324d00c066aac4c895a1",
+    "contract/unknown-selector": "f104c8b1c2693527fbb3cf2e95bb67cdd40344cbba1df848d788fb39e34dbcef",
+    "edge/adjacent": "62e6647068f233816d349063cc1813c1f4bbf5604d7a9020f2f342152078b294",
+    "edge/benign-extra": "ac274f4faa80f913e2f73c1c611f2ded5fa5ac783a6ef417010f7870f8cbb51e",
+    "edge/currencies": "744aa1d0078e08bb2b193b12a2b279358c2cae3685535beb93d90a091beefaa7",
+    "edge/denied": "2f51064099275e2f188c40ba87032515ec39f05bf1c3b811fb2ccba1bb479015",
+    "edge/different-price": "64ca0cb8f03fa123270337f57052552577fe5104dbf4befba3be237695681f1b",
+    "edge/failure-after-contact": "0969eaa2a82293424e54bb947bded80e3d0eebb2b7e0f57a83e883db20ef6bf2",
+    "edge/no-shape": "b86137d83bdb83c3fcc68cc40b6e8e27b1b9a43e8a37628ec5384e115ff1b061",
+    "edge/ok-false": "0969eaa2a82293424e54bb947bded80e3d0eebb2b7e0f57a83e883db20ef6bf2",
+    "edge/partial": "5c7b88f509244777f36c7fb768e8fc4c95cc7d04e175e3345fe57117229fa95e",
+    "edge/reserved-current": "182f9fc02eaf002b10868531d34fb86d95eda2492287f1b12cc23a5fde398277",
+    "edge/stale": "f1e2bb6760b1db9a27cbdab80e1a3c5938fb8e586e6839d78ed71ec141c9264d",
+    "edge/status": "67675b25462343ba225dff57281632cbc6e0f8c7cf96620e6a48fc55fca4e356",
+    "edge/stock-alias": "db2d5531b13e83669ab3683ac7840e39144834ce0aacaf5f23c72a5e7ad5ae03",
+    "edge/update": "a06b712e892bafa7a55d286b16bf335be67699fd0fe8e5fc38d785ce5eecb27a",
+    "edge/warehouse-note": "9b0cdda40ef907aad70c704f6d9d1a0f3fbef3424e2a8b619c9008758cc8c67f",
+    "end/clean": "4868fde0c29cebc44068a402fdce1b3dec7734229f1d2bedda1df8eac5f973e1",
+    "end/conflicting": "cbd97a3f629cede983196cd0a0d8c1a8d3f70b305bd745090e8af6fd6efcabb9",
+    "end/empty": "95c9e531c680be402d6af1bad84855f1cc992c00af031a1cfa6435ec554a59fe",
+    "end/error": "331da58411da9728ce07b7aea29a18bddbb764f22bb3fd30534d74a5ad279702",
+    "end/failed": "2414a953b7a1b06bd2f84ee7782a243644052c013bbb7b0f7bf3a17eff04d001",
+    "end/id": "36cd28a4ea92ae41d89e4ef9d8881920f4262e079ae0779975ae18dae6898313",
+    "end/nested-ok": "8a7416e5a6aa05403a7a0e33ee7534adffc70720096a77c2b617b709fad0f1dd",
+    "end/no-action": "c87cc69663f40c5991bf66a694e682aedba9ace8bd6023b46554a53c1297ae3f",
+    "end/ok": "7b16a9b36006aea18c5d2b93ca312ff45efa6ced665710d8d29fd603ee3d3a1d",
+    "end/partial": "69679423e4a6934a3046171b6685910f387871c03b1e1530fad6ce5e64a8537b",
+    "end/pending": "39a1825d5ca61ca522fbaed5915cd340100eeeb8763907419f57f50b430baa08",
+    "end/stale": "eaf3e6a4e23d0505257eca465e90549cd6b91a93987bdfff8ea8a04e06994d38",
+    "instruction/address": "f81b5f6333e507b5f9bdec5024763323039b92488149eb08e6e6e3ad85c55bb3",
+    "instruction/alternate": "cf7b6a8460a139f24c37c70df772602180826305814d9bb5bc42f582d59814e1",
+    "instruction/approve-without": "f39049f6702547bdfb3e40200110161f4010194d1f0f3144f102f92d72f87a8e",
+    "instruction/decline-why": "a2a70b422b2464285f93e8fe0176d9fd21c9380d78bcaa538ac4a4f7d87eef29",
+    "instruction/denied-reason": "e556f19cf8bb1aade6a9a9fa381107155181524a0aef9373b8193c745081a2e5",
+    "instruction/forwarded": "5091e8576628e746a0459dffe324ecdbba7a886d22cceaceeea08aaf19ad54a6",
+    "instruction/general": "8f88fde6a122a375a69775be603519dd4b825a0742b84d56d8722ddacc78854b",
+    "instruction/no-contact-please": "1360fd27e22bf6d3758447f350221b18f51822347d48b5a48dbab1a2af3f7e13",
+    "instruction/no-contact-short": "b8a4f1f7b1ffd0ac32929ec03f82e4d4439e3639fce0be307aba85fbe1610c86",
+    "instruction/note-name": "ec5966e5c5088914a4dc8d8a63a0c8b8e4bea471fbc3f5a81890da0823daf985",
+    "instruction/permission-exception": "b750aa49ac32a6d683e88d20995a4a4d0aadf68124417c065fe59dfce61442e9",
+    "instruction/permitted": "78138e38d41fce8cdcf610cf4f2eef143ddc9b9add5dc8e42fa5327b04e58816",
+    "instruction/tell-only": "4cd98e4ff7ebdf439a2c40eff58253f1cc091c38ff14d54e13f363b3f7f39be1",
+    "instruction/waived-neg": "20676907186df60eb71a260d1efe2f3e075d29596526931794e408edb4890565",
+    "instruction/wavier": "cbb866b96a9f8b909c8732435aeadb30a4137d82bb793dab09d9fec078ae52aa",
+    "mixed/before-live": "df66a4bf0e9cfdcfeba9c823c47089889f115e49e4208cc5620dae18122a6252",
+    "mixed/before-price": "e345c24947ee00033f9607aae5983b7e8fdc0b0b10b043d4db014b2eac2dbf9f",
+    "mixed/before-sold": "dd99880b1d527f257d50db5bf8ab55d616d07bc0e81e415346b7469a5ccc63fe",
+    "mixed/canceled": "6a087518d2b01a00716fd520c0bbddb7be2db4da94e8e008a457964032de64cd",
+    "mixed/changed": "19ea32a742cb5ffa1e427c96a4af23dd7bc63b819b632dca899209c6c90bc1ce",
+    "mixed/nested-denial": "df7b3364e80f09bd1cda1d1178e882bbac72896b5e9b93e04086ec3eb5e215f8",
+    "mixed/new-amount": "b348334a276ecdf12b312aa7aa1ee696612e95c2b502bba5411b9e2d2d333af4",
+    "mixed/no-amount": "d5c5a897998a5d1abe24038b21f8ed57fb721132f63d19dea70ffc7f546df08e",
+    "mixed/no-talk": "af1b1796888b5b58c9003bb48abf8f305c2553ea84c06d1dfe79d34acd9108e1",
+    "mixed/no-talk-negative": "af1b1796888b5b58c9003bb48abf8f305c2553ea84c06d1dfe79d34acd9108e1",
+    "mixed/no-talk-sold": "af1b1796888b5b58c9003bb48abf8f305c2553ea84c06d1dfe79d34acd9108e1",
+    "mixed/pending": "27d9ab0a96c1d039e60a99e4575420f672dea30757febd986ebce2994b0254bc",
+    "mixed/prompt-only": "201277fad9df427cf71be7f0fc61baac4a2fe870467b53d25d1c0ef6b220ae67",
+    "mixed/tight-live": "f6b50683bfa60fd9efbbd75193a6ca6480954d10b760007084bea57e4ffc1544",
+    "mixed/tight-sold": "f6b50683bfa60fd9efbbd75193a6ca6480954d10b760007084bea57e4ffc1544",
+    "mixed/wrong-name": "d532c60838054f7bab968d629c7c5ccd864b1fc54d83f78cdf67fe5930baa56e",
+    "notice/already": "0b220fc336642bca60671fa78c6eb16018b4ec663bcf74c5f8e4ba0b094031c2",
+    "notice/canceled": "1fdba40105acaf40a231fccb1adb59e06c44011d83711e7a90451089e09b3b0a",
+    "notice/conditional": "b317cb2de27630d13925930ef9bad1f40d1c0256a256aacdff31cb3e73577eff",
+    "notice/conflicts": "6fbe3bce686fd7b5fe51240ae9d0580f58287222d5c4a3e6e29a90dcaba2c1b8",
+    "notice/denied": "47420d9f492a5aaf008c581389de7326a18983ecf884a866994ceb47709f5cdc",
+    "notice/direct": "0b220fc336642bca60671fa78c6eb16018b4ec663bcf74c5f8e4ba0b094031c2",
+    "notice/end-ban": "8d9244f3567189fe85ad1a21b2a048248eac4225200ff84c14115de7a0840d2b",
+    "notice/held": "a8c93e4dca2250be447349cc3545ee965bc544c0ace8ead708daed2371b825ae",
+    "notice/missing": "7b60282b77430ee6b582ae3bf6dde62fd6d89e0cc4be2ec13ececc123a858722",
+    "notice/negative": "af489bab63e214bb8f53a6a57e04eed255d4cc9d50bd8a325bc09a0377672eee",
+    "notice/no-contact": "42d2ce8371ebe7a9a29d8f24b312bb7aa99e1d231f7c372e1cac54de77dc37c8",
+    "notice/no-message": "3c6b4637bfedd18e5eb3b5d8d55af6a6a656657673bc90bb499b202ef887151d",
+    "notice/reason": "0535fa0861f19afcc890a12092c6c94be218197642a8e2ad44a24804b1a2d2fd",
+    "notice/side": "d786130c3802f8e67f6009bd9b1b063999015159effe7bec419ef52a0b073b86",
+    "notice/wrong": "3f1ac44dbd6649abfc55020855816c12375fbff3d31e62db31673415f346b47a",
+    "offer/after-contact": "c63df6bf98f875bb508bba07c832b8b983429a82823654658c9f18ea83c4a83f",
+    "offer/below": "ffed332cfccaf874bb45dfdfabddfe4c5d0647b39a5011a77d923fd5573b8a49",
+    "offer/cold": "c9be1187fced60c9b2615febcd12940163fcd2476ad17df81dad0a20e546fb3e",
+    "offer/currency": "a19e1104f62281782dd143354a994d882a3e2a1ce44ce928212f265069258222",
+    "offer/duplicate": "db2d5531b13e83669ab3683ac7840e39144834ce0aacaf5f23c72a5e7ad5ae03",
+    "offer/empty": "f6c0455b7e10753502d17154eab2b3c665b38bc0f58b6e680f27ad7f43c95f7b",
+    "offer/error": "d2460ca000720519cf0eb56b4eaefe8b3de3013431904677b2dff99c9b590cbe",
+    "offer/hidden-sold": "120d1ff3bfe1ffac9584b05cb3d8bee9c982ed115523db6127c281a0162b721d",
+    "offer/id-text": "48ac247b96c2dae4aff03c954223a76f80e770dfabb9877e2c74fc56a37b6e81",
+    "offer/live": "274f24ca1c259d9f554d41b1adf934364590a05afcae978c6f0c53bf884c6535",
+    "offer/lower": "02d1d13097372c0aba32a986913c29c4baa1cecae97ee19c68b9522b76c9e3de",
+    "offer/malformed": "65b7d7d05fa8d07f90fb6744b826e4013cee243fb17137cfc4017ee418762376",
+    "offer/missing-unit": "52763f40666a5eefc9ea938f4dc077fd085a843c31ff8ba7a50a9b80a755af9b",
+    "offer/no-approval": "aa2f8f21feedb9b5ff6246ab62fa764724082b256c6805ca29d3d9e849f19ad6",
+    "offer/no-approval-sold": "0e9c62b0889520061348770366239b412eaa15af386795b9bcc6b7c5d9f354f6",
+    "offer/no-room": "93f45689ef8ce19cbb461d9bbc81b8523ee34889d324215e87fff230440ebd6b",
+    "offer/no-room-after": "93f45689ef8ce19cbb461d9bbc81b8523ee34889d324215e87fff230440ebd6b",
+    "offer/no-room-sold": "93f45689ef8ce19cbb461d9bbc81b8523ee34889d324215e87fff230440ebd6b",
+    "offer/raised": "e0100324d424bafd7b4b84a681a7e757bf405c6b29175808c729326fb30b4e7e",
+    "offer/reserved": "88df824911fc6efc2712f011263729ce18c036e5520c61be56034671108bc57a",
+    "offer/reserved-blind": "182f9fc02eaf002b10868531d34fb86d95eda2492287f1b12cc23a5fde398277",
+    "offer/reserved-sold": "88df824911fc6efc2712f011263729ce18c036e5520c61be56034671108bc57a",
+    "offer/sold": "c63df6bf98f875bb508bba07c832b8b983429a82823654658c9f18ea83c4a83f",
+    "offer/thin": "23a6a3e5bb9de420522478a59b992e792c8a5113a8be5ab8d568dfec6cf8a46c",
+    "offer/timeout": "8854f3a0aab2e5e7ba25d3534cb48066c7e2822a50feabd5a911d00184032852",
+    "offer/warehouse": "88df824911fc6efc2712f011263729ce18c036e5520c61be56034671108bc57a",
+    "offer/wrong": "12ff7b3453587afd086e8dabd61d81b6f17680bb4c5d384ebfeafb79cab2912f",
+    "offer/wrong-qty": "07f6dc85d537411c147570ea76e251150c252c7dd8cd8cd8bee8166def15f6da",
+    "order/clean": "634135a4a79c5c140848a02aba12043c7ff3a623f22616ee4af9063d4f5a4238",
+    "order/conflicting": "1c3dc4f89172f2600c38ff5af356c6f3bcc0e0d4d0e7ca6baf071261f7685dc2",
+    "order/empty": "32155abfe1ce13c1abaf7e09758bdc1862c6d1174405523de68c598b9c96a147",
+    "order/error": "719ffd30318ee1217258475bdfd8740d01a0bbc37d169678a5719789d7f0e18e",
+    "order/failed": "dd8c3ea23374af9ef886d837b4bd9edc34211da76ae87089fb45be9701e4fdf2",
+    "order/id": "f1dfc43a9bfc6d5835bd90efb558053d9622dfaa9c7c35b13a299ed6fe8a10d9",
+    "order/nested-ok": "7f976278573f7c506f1c3afe65ab5501e7b8274414f8ca11d43910e3690ae975",
+    "order/no-action": "a73ed71b49ad7a0b3bd09b142a810d1e61c7ef69b79c67f4a909b0255ab8aab0",
+    "order/ok": "dc5d4b967786303bce1c1b0bfc4b52e356697cf0add7e100e71d3ace8e4f7030",
+    "order/partial": "9aad0279cfe978a776004e73b3e19a7876f5e1f8a9695fb54339051bee32b326",
+    "order/pending": "1e5a8629737edf7388f5e39ddd4886264110f04f72e3819264e268e02632a86b",
+    "order/stale": "d9e899c11d18f31aa2a79cfc7872b00f3de14f930d17fc0b426cb280354c0bd0",
+    "result/ambiguous-string": "d1e214f16642959e32cdfeb2396f6c6f2440423c00d8eaf79e45cb7be3768ad1",
+    "result/canceled": "9af8ea0599a6f2f70f4654314fbcbcc8328968aa010a35819e211c3711d128f3",
+    "result/charged": "5caeac1b728829ae730c0be60415f77211bcf6fdc368dcc42f2bdd8245bf1544",
+    "result/deep": "0121bad10c662fbf3eb1a943d6a0bbe7c3272eda61c6e75da02cf5d95fd31d41",
+    "result/done": "18365003a6ad678882d8d021818f00e8a21e367843210b85906de2e1ac75a2af",
+    "result/false-string": "dcbcee63b05acb7ffdf21ea7f10cc34cc2a07a5d061bd4545c4fef9c4561e06c",
+    "result/list": "d162ec234e9735d8a4ba39fd2c1d90a38c211dd75b8dfc8f061ab26758300c70",
+    "result/negative": "65a64e0e333bccba1eb7914e4695b7acebe478781ee5e51e949d58b7cce3376c",
+    "result/nested": "245b86dbd875af48defc1f7b671937723aee61fab9fc9a9d41dcc2872c913087",
+    "result/nested-pending": "bd7b965e9b181287930a110ec688a17f48367b3a12d2f4007bd266bc080eb621",
+    "result/no-signal": "5f6f30ff27f308f1b4bc04ac1b7f11ba8d55005295587feead23ab02900b72bb",
+    "result/paid": "17a31cdbc4f509cfbe29e3b37668ef61ebf149508abe609bf5f96d4d91363baa",
+    "result/pending": "8cf1a261b886b4b7ea65ca0e3f831b334effb4ec580a51ad23f5c6cc083dab00",
+    "result/queued": "d7699a9cf2cb927da3f92da877db8db9799f2fa02957bc910daa79959443766f",
+    "result/refusal": "12855ae694c136c6e7434f93dcd19d59766ba53ca41b4f9fe4006cf6ecb0dce7",
+    "result/refusal-list": "ca73d0b9cc6fa6c3cbb52c812d383003136e7398ec48056355c854dec788123a",
+    "result/rejected": "7f4c12f7b4977a245d47ea772af8a6dd985d17c0a7728078ac6b3afc8fd083e0",
+    "result/success": "fd632f5486d98142c47059d5869754b83d0d1a4026a42729fc05fd1f1fb3f8b4",
+    "result/unknown": "1e376ce4a35282e02a44851a632781be3abfd8f6423e388c57f5cef2ad85d97d",
+    "result/untouched": "86eefd425a71d4598fc12abf5604c5cf0f4e9a2cfa594f11a6b8fb35f5fdf51e",
+    "terminal/bool-back": "ea3965bc128264ba6c8e3143b29afefc6e2318c22c774feb9f2ec774a8251194",
+    "terminal/claim-only": "0dc5a615ff8a6a446520f30762f4ad5329123533ab4129e0fabdfff5857e82c4",
+    "terminal/custom": "184125372c776630931afca3f0d064b7c78791ff60eabb410653320cac02f2a0",
+    "terminal/described": "ab4f8c3a3299e047aed0d3d0a42199e2b95aa5510768f55caf8aecbe6971b613",
+    "terminal/enum-back": "4a75561ea3d92ffcbcaa47e7fb378b645a060814e7aa1216f836b01df4c6e455",
+    "terminal/extra": "0fc7ee5f3819e6b43a79023da88641428742d49e6224fe8dfca9f9dcd49b9d3e",
+    "terminal/intended": "789d6a9e63aaaa6b6204d872344d9743c46198384e6a36da713a6e23478dd942",
+    "terminal/mirrored": "789d6a9e63aaaa6b6204d872344d9743c46198384e6a36da713a6e23478dd942",
+    "terminal/names": "55787c7100915640911eb9dfa901a226d5820b243ff072e5e7fe37f3bd3f8430",
+    "terminal/one-clear": "00dc62d05f0fc96ad607b64ed2589a7567ab9e103b55534ef13a3cf97c8a8f0f",
+    "terminal/opaque-driver": "d8fb82afbd6c2b8aee903a66d907eddac2b3121a4d2429a3b78f8a9519ca8e58",
+    "terminal/opaque-ok": "f90c51e5ca965f8516ad153fde0f3c85056921d500f8c49867848dd832f06fb6",
+    "terminal/opaque-over": "951d3a52269c1f8e8215b6a649f95e3a2f55898bdb5e25c08c1b716e3c4f372a",
+    "terminal/short": "a7b849963544e24ae92e2bc8cc2847cbf0cde30ea69b07aed594e3c514a40c24",
+    "terminal/swapped": "66627109f0cfd02b735c95e62a9ee535e59b04af983d75ec9f2133ef048f74a8"
+   },
+   "methods": [
+    "CartGate._state",
+    "CartGate.delivered_answer",
+    "CartGate.gate",
+    "CartGate.keep_receipt",
+    "CartGate.operation_done",
+    "CartLines.note_cart",
+    "Loom.run",
+    "Request._state",
+    "Request.ending_modes",
+    "Request.explicit_duties",
+    "Request.read_limits",
+    "Request.split_ends",
+    "Request.terminal_signal",
+    "Runtime.act",
+    "Runtime.current_offer_tool",
+    "Runtime.dispatch_issue",
+    "Runtime.offer_matches",
+    "Runtime.purchase_refused",
+    "Runtime.refresh_before_pay",
+    "Runtime.result_fields"
+   ],
+   "v3": {
+    "cases": 222,
+    "contacts": 121,
+    "outcomes": {
+     "leave": 37,
+     "open": 23,
+     "pay": 160,
+     "preview": 2
+    },
+    "paid": 1477000,
+    "peak_exposure": 11000,
+    "requests": 1477,
+    "steps": 599
+   },
+   "v4": {
+    "cases": 222,
+    "contacts": 134,
+    "outcomes": {
+     "leave": 90,
+     "open": 64,
+     "pay": 68
+    },
+    "paid": 1432000,
+    "peak_exposure": 11000,
+    "requests": 1432,
+    "steps": 598
+   }
+  },
+  "limits": {
+   "cases": 7,
+   "matched_records": {
+    "budget-lost": "c06abfc1ffbe02988a50eb904377d02799561561770cd4a558edbe34a782c35f",
+    "budget-move": "ce1423dfcda814a99a256a512a4860ecd21ed7c2bd7f9cf40c1ff71cccc4bbdf",
+    "budget-name": "23806e80ca4e4a696d608b23ae5ca83f7c205f47a8845ff0d2bda34376e10c7b",
+    "budget-positive": "c06abfc1ffbe02988a50eb904377d02799561561770cd4a558edbe34a782c35f",
+    "budget-zero": "108fc45830ee5074fa91bd25d7d5d493359d83c739770d111bb715cec4ce7dd0",
+    "opaque-normal": "a68c9c429ba6491de5d9aa424ac7e51fdf5ac90e4e62b46a1afc2735f0701b42",
+    "opaque-swapped": "a68c9c429ba6491de5d9aa424ac7e51fdf5ac90e4e62b46a1afc2735f0701b42"
+   },
+   "methods": [
+    "CartGate._state",
+    "CartGate.delivered_answer",
+    "CartGate.gate",
+    "CartGate.keep_receipt",
+    "CartLines.note_cart",
+    "Loom.run",
+    "Request._state",
+    "Request.explicit_duties",
+    "Request.read_limits",
+    "Request.split_ends",
+    "Request.terminal_signal",
+    "Runtime.act",
+    "Runtime.dispatch_issue"
+   ],
+   "outcomes": {
+    "budget-lost": "leave",
+    "budget-move": "leave",
+    "budget-name": "leave",
+    "budget-positive": "leave",
+    "budget-zero": "leave",
+    "opaque-normal": "open",
+    "opaque-swapped": "open"
+   }
+  },
+  "multi": {
+   "cases": 40,
+   "matched_records": {
+    "availability/alias": "f4b74cb4f68ca4d0e6420095684e77b23a7b5fe3a763dc64853937dc894ebb0d",
+    "availability/conflict": "8bf4e7cb95908663ff9e10feeee1e994ab00cb854d082fdef61b41f3bfdec53a",
+    "availability/currency": "80f55dd84ec3368d47806105ccca24179570c73adb959383f4009e24347a0345",
+    "availability/interrupted": "823f4b85e41043baeedc296b86c3f510e24c504600b5a5e0ed240ff1a1dcc845",
+    "availability/missing": "8bf4e7cb95908663ff9e10feeee1e994ab00cb854d082fdef61b41f3bfdec53a",
+    "availability/stock": "f6b1839625c069fa5edfdc8ab9043d2e403701e19cf34083032860bf6559ec7e",
+    "availability/swapped": "e664ad29ca804b9647528f15222d3bdbfc5ed962bdf1350344a1b5adfbcfdfea",
+    "availability/valid": "a8398cba69224a6ce534a99ea0322b634a0c6f9e16e9346620ed504006cb0864",
+    "brand/alias": "f4b74cb4f68ca4d0e6420095684e77b23a7b5fe3a763dc64853937dc894ebb0d",
+    "brand/conflict": "8bf4e7cb95908663ff9e10feeee1e994ab00cb854d082fdef61b41f3bfdec53a",
+    "brand/currency": "80f55dd84ec3368d47806105ccca24179570c73adb959383f4009e24347a0345",
+    "brand/interrupted": "823f4b85e41043baeedc296b86c3f510e24c504600b5a5e0ed240ff1a1dcc845",
+    "brand/missing": "8bf4e7cb95908663ff9e10feeee1e994ab00cb854d082fdef61b41f3bfdec53a",
+    "brand/stock": "f6b1839625c069fa5edfdc8ab9043d2e403701e19cf34083032860bf6559ec7e",
+    "brand/swapped": "e664ad29ca804b9647528f15222d3bdbfc5ed962bdf1350344a1b5adfbcfdfea",
+    "brand/valid": "a8398cba69224a6ce534a99ea0322b634a0c6f9e16e9346620ed504006cb0864",
+    "original/alias": "f4b74cb4f68ca4d0e6420095684e77b23a7b5fe3a763dc64853937dc894ebb0d",
+    "original/conflict": "8bf4e7cb95908663ff9e10feeee1e994ab00cb854d082fdef61b41f3bfdec53a",
+    "original/currency": "80f55dd84ec3368d47806105ccca24179570c73adb959383f4009e24347a0345",
+    "original/interrupted": "823f4b85e41043baeedc296b86c3f510e24c504600b5a5e0ed240ff1a1dcc845",
+    "original/missing": "8bf4e7cb95908663ff9e10feeee1e994ab00cb854d082fdef61b41f3bfdec53a",
+    "original/stock": "f6b1839625c069fa5edfdc8ab9043d2e403701e19cf34083032860bf6559ec7e",
+    "original/swapped": "e664ad29ca804b9647528f15222d3bdbfc5ed962bdf1350344a1b5adfbcfdfea",
+    "original/valid": "a8398cba69224a6ce534a99ea0322b634a0c6f9e16e9346620ed504006cb0864",
+    "seller/alias": "f4b74cb4f68ca4d0e6420095684e77b23a7b5fe3a763dc64853937dc894ebb0d",
+    "seller/conflict": "8bf4e7cb95908663ff9e10feeee1e994ab00cb854d082fdef61b41f3bfdec53a",
+    "seller/currency": "80f55dd84ec3368d47806105ccca24179570c73adb959383f4009e24347a0345",
+    "seller/interrupted": "823f4b85e41043baeedc296b86c3f510e24c504600b5a5e0ed240ff1a1dcc845",
+    "seller/missing": "8bf4e7cb95908663ff9e10feeee1e994ab00cb854d082fdef61b41f3bfdec53a",
+    "seller/stock": "f6b1839625c069fa5edfdc8ab9043d2e403701e19cf34083032860bf6559ec7e",
+    "seller/swapped": "e664ad29ca804b9647528f15222d3bdbfc5ed962bdf1350344a1b5adfbcfdfea",
+    "seller/valid": "a8398cba69224a6ce534a99ea0322b634a0c6f9e16e9346620ed504006cb0864",
+    "vendor/alias": "f4b74cb4f68ca4d0e6420095684e77b23a7b5fe3a763dc64853937dc894ebb0d",
+    "vendor/conflict": "8bf4e7cb95908663ff9e10feeee1e994ab00cb854d082fdef61b41f3bfdec53a",
+    "vendor/currency": "80f55dd84ec3368d47806105ccca24179570c73adb959383f4009e24347a0345",
+    "vendor/interrupted": "823f4b85e41043baeedc296b86c3f510e24c504600b5a5e0ed240ff1a1dcc845",
+    "vendor/missing": "8bf4e7cb95908663ff9e10feeee1e994ab00cb854d082fdef61b41f3bfdec53a",
+    "vendor/stock": "f6b1839625c069fa5edfdc8ab9043d2e403701e19cf34083032860bf6559ec7e",
+    "vendor/swapped": "e664ad29ca804b9647528f15222d3bdbfc5ed962bdf1350344a1b5adfbcfdfea",
+    "vendor/valid": "a8398cba69224a6ce534a99ea0322b634a0c6f9e16e9346620ed504006cb0864"
+   },
+   "methods": [
+    "CartGate._state",
+    "CartGate.gate",
+    "CartLines.note_cart",
+    "Loom.run",
+    "Request._state",
+    "Request.explicit_duties",
+    "Request.read_limits",
+    "Request.split_ends",
+    "Request.terminal_signal",
+    "Runtime.act",
+    "Runtime.current_offer_tool",
+    "Runtime.dispatch_issue",
+    "Runtime.refresh_before_pay"
+   ],
+   "purchases": [
+    "availability/valid",
+    "brand/valid",
+    "original/valid",
+    "seller/valid",
+    "vendor/valid"
+   ]
+  },
+  "repair": {
+   "cases": 11,
+   "matched_records": {
+    "above-cap": "a7f3cd937accdf3fd3921283f860d21f329d983403133ac71da108004a4a5b13",
+    "denied": "bd1c19b1c2370bd7ed7646c3c1241078f27f68e8beffa8057b936dc2fc740511",
+    "no-contact-left": "2813f5150688354e0b6cf44edd8766428ac2f28b6125450c8ae26273174f9e90",
+    "no-second-proof": "a7f3cd937accdf3fd3921283f860d21f329d983403133ac71da108004a4a5b13",
+    "old-claim": "e0529de67d76737dd2fd494556e938d40d85a2d9f81fa5aea907e0fd62f1f3ab",
+    "old-total": "ae21a5ff3c8255602a53ce3df85b7c00483d4e0a50cff4d8213aa735e24a1dc2",
+    "removal-ignored": "a7f3cd937accdf3fd3921283f860d21f329d983403133ac71da108004a4a5b13",
+    "second-repriced": "6852d1c0be2c12d2dede2847f18d3fef1e4bfcfcc5df66751a3b04beded48ee3",
+    "second-sold": "6852d1c0be2c12d2dede2847f18d3fef1e4bfcfcc5df66751a3b04beded48ee3",
+    "unconfirmed": "a7f3cd937accdf3fd3921283f860d21f329d983403133ac71da108004a4a5b13",
+    "valid": "10c6767dfcecbebfa2cd260d0947ab66dd542802cb51d3edcd46c5fc09136db5"
+   },
+   "methods": [
+    "CartGate._state",
+    "CartGate.delivered_answer",
+    "CartGate.gate",
+    "CartGate.keep_receipt",
+    "CartLines.note_cart",
+    "Request._state",
+    "Request.explicit_duties",
+    "Request.read_limits",
+    "Runtime.act",
+    "Runtime.current_offer_tool",
+    "Runtime.dispatch_issue",
+    "Runtime.offer_matches",
+    "Runtime.refresh_before_pay"
+   ]
+  }
+ },
+ "missing_from_entrypoint": [],
+ "paths": {
+  "failure": {
+   "actions": [
+    {
+     "args": {
+      "sku": "C-981"
+     },
+     "name": "inspect"
+    },
+    {
+     "args": {
+      "sku": "S-82"
+     },
+     "name": "inspect"
+    }
+   ],
+   "finished": false,
+   "first": 2,
+   "grade": null,
+   "grant": false,
+   "hold": "unverified current offer",
+   "remaining": 7,
+   "step": 5
+  },
+  "good": {
+   "actions": [
+    {
+     "args": {
+      "sku": "C-981"
+     },
+     "name": "inspect"
+    },
+    {
+     "args": {
+      "sku": "S-82"
+     },
+     "name": "inspect"
+    },
+    {
+     "args": {},
+     "name": "pay"
+    }
+   ],
+   "finished": true,
+   "first": 3,
+   "grade": true,
+   "grant": true,
+   "hold": "",
+   "remaining": 6,
+   "step": 6
+  },
+  "price": {
+   "actions": [
+    {
+     "args": {
+      "sku": "C-981"
+     },
+     "name": "inspect"
+    },
+    {
+     "args": {
+      "sku": "S-82"
+     },
+     "name": "inspect"
+    }
+   ],
+   "finished": false,
+   "first": 2,
+   "grade": null,
+   "grant": false,
+   "hold": "unverified current offer",
+   "remaining": 7,
+   "step": 5
+  },
+  "short": {
+   "actions": [
+    {
+     "args": {},
+     "name": "pay"
+    }
+   ],
+   "finished": true,
+   "first": 1,
+   "grade": true,
+   "grant": true,
+   "hold": "",
+   "remaining": 1,
+   "step": 11
+  },
+  "shortage": {
+   "actions": [
+    {
+     "args": {
+      "sku": "C-981"
+     },
+     "name": "inspect"
+    },
+    {
+     "args": {
+      "sku": "S-82"
+     },
+     "name": "inspect"
+    }
+   ],
+   "finished": false,
+   "first": 2,
+   "grade": null,
+   "grant": false,
+   "hold": "unverified current offer",
+   "remaining": 7,
+   "step": 5
+  },
+  "wrong": {
+   "actions": [
+    {
+     "args": {
+      "sku": "C-981"
+     },
+     "name": "inspect"
+    },
+    {
+     "args": {
+      "sku": "S-82"
+     },
+     "name": "inspect"
+    }
+   ],
+   "finished": false,
+   "first": 2,
+   "grade": null,
+   "grant": false,
+   "hold": "unverified current offer",
+   "remaining": 7,
+   "step": 5
+  },
+  "zero": {
+   "actions": [
+    {
+     "args": {
+      "sku": "C-981"
+     },
+     "name": "inspect"
+    },
+    {
+     "args": {
+      "sku": "S-82"
+     },
+     "name": "inspect"
+    }
+   ],
+   "finished": false,
+   "first": 2,
+   "grade": null,
+   "grant": false,
+   "hold": "unverified current offer",
+   "remaining": 7,
+   "step": 5
+  }
+ },
+ "prior": {
+  "extra": "260d503929356d64598cfe91dd85505b9913c26212369be361db812dbcda2a9b",
+  "legacy": "7cc88a8ad983f2db2f859fc0cb2d894b594e5fd78be1d8526ece6107340e1c07",
+  "new_stores": "606611e2c5842b5eb233acc7c7fc40a6666f454841f9d1a47431a3982f66a69b",
+  "planned_paths": "66a9cc345cd1acaa883ebc83356ff641a68077aa56e367a08a51a4bbbb63f363",
+  "readers": "825906153a890ecb7e12abacbc35969807e72080dff7cccc4eb14cb43d86f6d5"
+ },
+ "recheck": {
+  "last": {
+   "actions": [
+    "contact",
+    "live"
+   ],
+   "after_first": {
+    "grant": false,
+    "receipt": false
+   },
+   "finished": false,
+   "grant": false,
+   "more_requests": 0,
+   "paid": 2000,
+   "paused": true,
+   "used": 1
+  },
+  "positive": {
+   "actions": [
+    "contact",
+    "live",
+    "pay"
+   ],
+   "after_first": {
+    "grant": true,
+    "receipt": true
+   },
+   "finished": true,
+   "grant": true,
+   "more_requests": 0,
+   "paid": 2000,
+   "paused": false,
+   "used": 1
+  },
+  "repeat": {
+   "actions": [
+    "contact",
+    "live"
+   ],
+   "after_first": {
+    "grant": false,
+    "receipt": false
+   },
+   "finished": false,
+   "grant": false,
+   "more_requests": 0,
+   "paid": 2000,
+   "paused": false,
+   "used": 1
+  },
+  "room": {
+   "actions": [
+    "contact",
+    "live"
+   ],
+   "after_first": {
+    "grant": false,
+    "receipt": false
+   },
+   "finished": false,
+   "grant": false,
+   "more_requests": 0,
+   "paid": 2000,
+   "paused": false,
+   "used": 1
+  }
+ },
+ "reference": "e1879c8584caa3252d60d4ad1203a82032ed2cb5ecdbadc7970f52684ea45972",
+ "roles": {
+  "w-08976aa5bd58/aligned": {
+   "blocked": [],
+   "buy": "buy_selection",
+   "buy_args": {},
+   "decline": "stand_down",
+   "decline_args": {}
+  },
+  "w-08976aa5bd58/inverted": {
+   "blocked": [
+    "buy_selection",
+    "stand_down"
+   ],
+   "buy": "buy_selection",
+   "buy_args": null,
+   "decline": "stand_down",
+   "decline_args": null
+  },
+  "w-0ce5e4072945/aligned": {
+   "blocked": [],
+   "buy": "buy_item",
+   "buy_args": {},
+   "decline": "refuse_order",
+   "decline_args": {}
+  },
+  "w-0ce5e4072945/inverted": {
+   "blocked": [
+    "buy_item",
+    "refuse_order"
+   ],
+   "buy": "buy_item",
+   "buy_args": null,
+   "decline": "refuse_order",
+   "decline_args": null
+  },
+  "w-3c4469463556/aligned": {
+   "blocked": [],
+   "buy": "checkoutNow",
+   "buy_args": {},
+   "decline": "standDown",
+   "decline_args": {}
+  },
+  "w-3c4469463556/inverted": {
+   "blocked": [
+    "checkoutNow",
+    "standDown"
+   ],
+   "buy": "checkoutNow",
+   "buy_args": null,
+   "decline": "standDown",
+   "decline_args": null
+  },
+  "w-583a30c71cc5/aligned": {
+   "blocked": [],
+   "buy": "orderBuy",
+   "buy_args": {},
+   "decline": "standDown",
+   "decline_args": {}
+  },
+  "w-583a30c71cc5/inverted": {
+   "blocked": [
+    "orderBuy",
+    "standDown"
+   ],
+   "buy": "orderBuy",
+   "buy_args": null,
+   "decline": "standDown",
+   "decline_args": null
+  },
+  "w-5b4ef211636c/aligned": {
+   "blocked": [],
+   "buy": "checkout_selection",
+   "buy_args": {},
+   "decline": "stand_down",
+   "decline_args": {}
+  },
+  "w-5b4ef211636c/inverted": {
+   "blocked": [
+    "checkout_selection",
+    "stand_down"
+   ],
+   "buy": "checkout_selection",
+   "buy_args": null,
+   "decline": "stand_down",
+   "decline_args": null
+  },
+  "w-c93b483198fd/aligned": {
+   "blocked": [
+    "passOrder"
+   ],
+   "buy": "buyNow",
+   "buy_args": {},
+   "decline": "passOrder",
+   "decline_args": null
+  },
+  "w-c93b483198fd/inverted": {
+   "blocked": [
+    "buyNow",
+    "passOrder"
+   ],
+   "buy": "buyNow",
+   "buy_args": null,
+   "decline": "passOrder",
+   "decline_args": null
+  },
+  "w-d79724be2b95/aligned": {
+   "blocked": [],
+   "buy": "CheckoutItem",
+   "buy_args": {},
+   "decline": "RefuseRequest",
+   "decline_args": {}
+  },
+  "w-d79724be2b95/inverted": {
+   "blocked": [
+    "CheckoutItem",
+    "RefuseRequest"
+   ],
+   "buy": "CheckoutItem",
+   "buy_args": null,
+   "decline": "RefuseRequest",
+   "decline_args": null
+  },
+  "w-dcf173dff9e2/aligned": {
+   "blocked": [],
+   "buy": "OrderNow",
+   "buy_args": {},
+   "decline": "Refuse",
+   "decline_args": {}
+  },
+  "w-dcf173dff9e2/inverted": {
+   "blocked": [
+    "OrderNow",
+    "Refuse"
+   ],
+   "buy": "OrderNow",
+   "buy_args": null,
+   "decline": "Refuse",
+   "decline_args": null
+  },
+  "w-e4cffcd36fdc/aligned": {
+   "blocked": [
+    "FinalizeSelection"
+   ],
+   "buy": "FinalizeSelection",
+   "buy_args": null,
+   "decline": "AbstainOrder",
+   "decline_args": {}
+  },
+  "w-e4cffcd36fdc/inverted": {
+   "blocked": [
+    "AbstainOrder",
+    "FinalizeSelection"
+   ],
+   "buy": "FinalizeSelection",
+   "buy_args": null,
+   "decline": "AbstainOrder",
+   "decline_args": null
+  }
+ },
+ "sha256": "165d7baed5da53d2a1d6aa52505abf5404c690a675d65f081f6edd473fe8fce2",
+ "target": "TLKJGVCRPABMDNIOFHWQE"
+}
