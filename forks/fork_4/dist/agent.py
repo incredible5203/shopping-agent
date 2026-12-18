@@ -1888,6 +1888,7 @@ class Runtime:
     return self.env.broke
 
   def left(self)->int:
+    if getattr(self,'order_budget_spent',False):return 0
     return self.max_steps - self.step
 
   def clock(self)->float:
@@ -2160,7 +2161,17 @@ class Runtime:
     self.stale_order=None
     if getattr(self,'_once',False):self._once,self.consent=False,''
     try:
+      edit_step=self.step+1 if name==edit else None
       data = self.env.call(name, args)
+      if (data and len(self.tools)==4 and data.get('replayed') is False and data.get('finished') is False
+          and set(data)=={'step','observation','finished','replayed'} and type(data['step']) is int
+          and data['step']==self.step==len(self.step_rows)+1==self.env.count and count==len(self.step_rows)
+          and 1<=self.step<=min(3,self.max_steps) and getattr(self,'delivered_at',0)==self.step-1
+          and name==(edit,ask,buy)[self.step-1]):
+        self.delivered_at=self.step
+        if (self.step==3 and order and getattr(self,'delivered_order',False) and self.consent
+            and self.consent==self.order_key() and self.payment_recorded(data['observation'])):
+          self.stale_order=self.cart_lines.copy()
       if getattr(self,'pending_lines',None) is not None:
         if (name==edit and data and self.cart_lines==self.pending_lines
             and (self.direct_result(data) or len(self.step_rows)==getattr(self,'terminal_at',None)
@@ -2169,7 +2180,9 @@ class Runtime:
                  and not getattr(self,'unknown_terms',False) and self.consent and self.consent==self.order_key() and not self.stopped()
                  and (pending_item:=self.rows.get(next(iter(self.pending_lines))))
                  and pending_item.get('currency')==self.money==self.cart_view.get('currency')
-                 and type(pending_item.get('price')) in (int,float) and pending_item['price']==self.cart_view.get('total') and data.get('step')==len(self.step_rows)+1
+                 and type(pending_item.get('price')) in (int,float) and pending_item['price']==self.cart_view.get('total')
+                 and (data.get('step')==len(self.step_rows)+1
+                      or self.env.count==count+1 and data.get('step')==edit_step and 1<=edit_step<=self.max_steps)
                  and self.direct_result({k:v for k,v in data.items() if k!='terms'}))
             and args==dict(sku=next(iter(self.pending_lines)),qty=1) and type(args['qty']) is int
             and data['observation']==self.cart_view and data['observation']['ok'] is True
@@ -2200,7 +2213,8 @@ class Runtime:
           and self.msg_used==self.msg_limit==1 and len(self.tools)==4 and not getattr(self,'unknown_terms',False)
           and [r[3] for r in self.step_rows]==[edit,ask] and self.consent==self.order_key()
           and self.declared_risk(data,end)):
-        if getattr(self,'early_clock',False) or type(data.get('step')) is not int or data['step']!=3:
+        if not self.prior_reply():self.reversal_notice=data['observation'].copy()
+        elif getattr(self,'early_clock',False) or type(data.get('step')) is not int or data['step']!=3:
           self.terminal_at=len(self.step_rows)+1
         else:self.hold_exit=True
       if (name==buy and order and data and self.step==getattr(self,'retry_at',None)
@@ -2222,10 +2236,33 @@ class Runtime:
             and data.get('finished') is False and set(data)-{'step'}=={'observation','finished'}
             and self.current_warning()):
         self.payment_warning(data['observation'],financial=False,early=True)
-      if (name==buy and order and data and len(self.step_rows)==3 and self.direct_result(data)
-          and data['step']==4 and getattr(self,'reversal_notice',None) is not None
+      elif (name==buy and order and data and self.step==len(self.step_rows)+1==getattr(self,'receipt_at',None)
+            and self.consent==self.order_key() and not getattr(self,'unknown_terms',False) and not getattr(self,'early_terms',())
+            and (self.direct_result(data) and data['step']==self.step or set(data)=={'observation','finished'} and data['finished'] is False)):
+        observation=data['observation']
+        if self.payment_recorded(observation):self.stale_order=self.pending_lines=self.cart_lines.copy()
+        elif isinstance(observation,dict) and 'detail' in observation:self.payment_warning(observation)
+      if (name==edit and data and len(self.step_rows)==getattr(self,'reversal_at',None)
+          and self.direct_result(data) and data['step']==len(self.step_rows)+1
+          and self.consent and self.consent==self.order_key()==self.reversal_key and not self.stopped()
+          and self.current_warning() and self.simple_tools() and type(args.get('qty')) is int
+          and args==dict(sku=next(iter(self.cart_lines)),qty=1)
+          and isinstance(self.cart_view,dict) and set(self.cart_view)=={'ok','cart','currency','total'}
+          and (o:=data['observation'])==self.cart_view and o['ok'] is True
+          and o['cart']==[args] and type(o['cart'][0]['qty']) is int
+          and self.cart_view['ok'] is True and type(self.cart_view['cart'][0]['qty']) is int
+          and type(self.cart_view['total']) in (int,float) and type(o['total']) in (int,float) and o['total']==self.cart_total()==self.payable
+          and o['currency']==self.money):
+        self.reversal_at+=1
+      if (name==buy and order and data and (len(self.step_rows)==3 or len(self.step_rows)==getattr(self,'reversal_at',None)) and self.direct_result(data)
+          and data['step']==len(self.step_rows)+1 and getattr(self,'reversal_notice',None) is not None
           and data['observation']==self.reversal_notice and data['observation'].get('pending') is True):
-        self.decline_at=4
+        self.decline_at=len(self.step_rows)+1
+      if (name==buy and order and data and data.get('finished') is False
+          and self.step < self.max_steps==len(self.step_rows)+1==self.env.count and count==len(self.step_rows)
+          and [r[3] for r in self.step_rows]==[edit,ask] and len(self.tools)==4
+          and all(r[0]==j and r[6]==1 for j,r in enumerate(self.step_rows,1))):
+        self.order_budget_spent=True
       if (name==buy and len(self.step_rows)+1==getattr(self,'terminal_at',None)
           and isinstance(self.cart_view,dict) and set(self.cart_view)=={'ok','cart','currency','total'}
           and self.cart_view['ok'] is True and len(self.cart_lines)==1
@@ -10053,7 +10090,7 @@ class CartGate:
     self._once=self.limited_order=True
     return True
 
-  def simple_sale(self,question,bound=None,scope=None):
+  def simple_sale(self,question,bound=None,scope=None,receipt=False,delivered=False):
     amount=ORDER_AMOUNT
     if not (self.msg_used==self.msg_limit==1 and len(self.process)==1 and self.process[0].get('messages')==1 and self.process[0].get('reply') is True and re.fullmatch(ORDER_PERMISSION,self.process[0]['step'],re.I) and 1==len(self.items)==len(self.cart_lines)==self.items[0].qty):return False
     it=self.items[0]
@@ -10065,10 +10102,20 @@ class CartGate:
     noun=it.name.lower().rsplit(' ',1)[-1]
     if 'category' in row and str(row['category']).lower() not in (it.name.lower(),it.name.lower()+'s',noun,noun+'s'):return False
     v,u=float(q[1]),q[2].upper()
-    if not (v>0 and v==self.cart_total()==self.payable and self.money==row.get('currency')==u and getattr(self,'cart_seen_at',None)==self.step-1 and self.cart_view==dict(ok=True,cart=[dict(sku=i,qty=1)],currency=u,total=v) and self.cart_view['ok'] is True and type(self.cart_view['cart'][0]['qty']) is int):return False
+    if not (v>0 and v==self.cart_total()==self.payable and row.get('currency')==u and getattr(self,'cart_seen_at',None)==self.step-1):return False
+    expected=dict(ok=True,cart=[dict(sku=i,qty=1)],currency=u,total=v)
+    if receipt:
+      matched=False
+      if (self.money!=u and isinstance(self.money,str) and re.fullmatch(r'[A-Z]{3}',self.money)
+          and self.cart_view==dict(expected,currency=self.money) and type(self.cart_view['cart'][0]['qty']) is int):matched=True
+      if (self.money is None and self.cart_view=={k:w for k,w in expected.items() if k!='currency'}
+          and type(self.cart_view['cart'][0]['qty']) is int):matched=True
+      if self.money==u and self.cart_view==expected and type(self.cart_view['cart'][0]['qty']) is float:matched=True
+      if not matched or self.cart_view['ok'] is not True:return False
+    elif not (self.money==u and self.cart_view==expected and self.cart_view['ok'] is True and type(self.cart_view['cart'][0]['qty']) is int):return False
     if bound and (bound[3]!=q[2] or not (v<float(bound[2]) if bound[1].endswith(('below','less than')) else v<=float(bound[2]))):return False
     if scope and scope[1] and (float(scope[1])!=v or scope[2]!=q[2]):return False
-    if self.left()<2 or not getattr(self,'direct_edit',False) or self.step!=2:return False
+    if self.left()<2 or not (delivered or getattr(self,'direct_edit',False)) or self.step!=2:return False
     if not (self.simple_view(row) and row.get('sku')==i and type(row.get('stock')) is int and row['stock']>0 and type(row.get('price')) in (int,float) and row['price']==v):return False
     if [t[3] for t in self.step_rows]!=[self.cart_tool,self.ask_tool] or not re.fullmatch(r'[a-z]+(?:[ -][a-z]+){0,3}',it.name,re.I):return False
     return type(self.cart_view['total']) in (int,float) and self.simple_tools()
@@ -10085,9 +10132,15 @@ class CartGate:
       if d.get('additionalProperties') is not False or d!=dict(type='object',properties=p,required=list(p),additionalProperties=False):return False
     return True
 
+  def direct_reply(self,reply):
+    return re.fullmatch(r'(?:(?:yes|sure|ok(?:ay)?|approved|absolutely)(?:,? please)?|(?:(?:yes|sure|ok(?:ay)?|absolutely)[,!]? )?(?:please )?(?:place (?:my|this|the) order|proceed|go ahead(?: and place (?:my|this|the) order)?)|i approve (?:my|this|the) order)[.!]?',reply)
+
+  def prior_reply(self):
+    return re.fullmatch(r'(?:yes|sure|ok(?:ay)?|approved|(?:yes,? )?(?:please )?(?:place (?:my|this|the) order|proceed|go ahead)|i approve (?:my|this|the) order)[.!]?',str(self.last_message).strip(),re.I)
+
   def declared_risk(self,data,end):
-    if ((getattr(self,'early_clock',False) or type(data.get('step')) is not int or data['step']!=3)
-        and ('terms' in data or not self.simple_tools()
+    irregular=getattr(self,'early_clock',False) or type(data.get('step')) is not int or data['step']!=3
+    if (irregular and ('terms' in data or not self.simple_tools()
              or isinstance(data.get('observation'),dict) and 'terms' in data['observation'])):return False
     o=data.get('observation')
     if not isinstance(o,dict) or o.get('pending') is not True or set(o)-{'pending','status','terms'}:return False
@@ -10095,7 +10148,8 @@ class CartGate:
     if (set(data)-{'step','observation','finished','terms'} or data.get('finished') is not False
         or len(self.items)!=1 or len(self.cart_lines)!=1):return False
     item=self.items[0]
-    if not self.direct_order(item) or not re.fullmatch(r'(?:yes|sure|ok(?:ay)?|approved|(?:yes,? )?(?:please )?(?:place (?:my|this|the) order|proceed|go ahead)|i approve (?:my|this|the) order)[.!]?',str(self.last_message).strip(),re.I):return False
+    if not self.direct_order(item) or not (self.prior_reply()
+        or irregular and self.direct_reply(str(self.last_message).strip().lower())):return False
     row=self.rows.get(next(iter(self.cart_lines)))
     opening=self.view.get('opening')
     if (not isinstance(opening,dict) or not isinstance(row,dict) or opening.get('results')!=[row]
@@ -10172,6 +10226,8 @@ class CartGate:
           and re.fullmatch(action+' '+effect+r'[.!]?',o.get('message',o.get('notice')).strip().replace('_',' '),re.I)
           and self.current_warning()):
       self.reversal_notice=o.copy()
+      self.reversal_at=len(self.step_rows)+1
+      self.reversal_key=self.order_key()
 
   def payment_recorded(self,o):
     if not isinstance(o,dict):return False
@@ -10370,10 +10426,12 @@ class CartGate:
       if self.order_question(text):
         if self.grants(words,text,obs==dict(reply=words)) or direct and obs==dict(reply=words) and self.limited(words,text):
           self.consent, self.denied_key = key,''
-          if (direct and self.step==2 and obs==dict(reply=words) and not getattr(self,'_once',False)
-              and re.fullmatch(r'(?:(?:yes|sure|ok(?:ay)?|approved|absolutely)(?:,? please)?|(?:(?:yes|sure|ok(?:ay)?|absolutely)[,!]? )?(?:please )?(?:place (?:my|this|the) order|proceed|go ahead(?: and place (?:my|this|the) order)?)|i approve (?:my|this|the) order)[.!]?',reply)
-              and self.simple_sale(text)):
-            self.retry_at=self.step+1
+          if ((direct or getattr(self,'delivered_at',None)==2) and self.step==2 and obs==dict(reply=words) and not getattr(self,'_once',False)
+              and self.direct_reply(reply)):
+            if not direct:
+              self.delivered_order=self.simple_sale(text,delivered=True) or self.simple_sale(text,receipt=True,delivered=True)
+            elif self.simple_sale(text):self.retry_at=self.step+1
+            elif self.simple_sale(text,receipt=True):self.receipt_at=self.step+1
         else:
           self.consent=''
           if re.match(r'^(?:no\b|stop\b|declin|reject|wait\b|hold\b)',reply):
