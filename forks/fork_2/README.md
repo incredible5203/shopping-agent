@@ -10,7 +10,8 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
-**December 18, 2026.** The [v38 build](build-log-agent-v38-Codex.md) implements
+**December 18, 2026.** [Frozen v38](freeze-agent-v38-Codex-2026-12-18.md)
+matches the [verified build](build-log-agent-v38-Codex.md). It implements
 the [four planned changes](update-plan-agent-v38-Codex-2026-12-18.md) after the
 [v37 analysis](analysis/v38-plan/README.md). [Verification](analysis/v38-build/README.md)
 includes 484 additional paths and 70 consecutive-question cases. Known payment
@@ -1334,6 +1335,7 @@ submissions are added to this table and to their own ledgers, which name the ver
 | [v34](agent_v34.py) ([record](agent_v34.json)) | 2026-12-18 | U35. [Buyer restrictions and conditional payments](freeze-agent-v34-Codex-2026-12-18.md) | `c1076dc42` | 899,816 | `8a508aa754cfc8553013a533afbeefd04015453cea0ab125cc768f11c9a35d25` | [Passed locally](dist/gate-v34.json) | None | None | Frozen for evaluation, known safety failures, not submitted |
 | [v36](agent_v36.py) ([record](agent_v36.json)) | 2026-12-18 | U37. [Scoped permissions, cart protections and buyer choices](freeze-agent-v36-Codex-2026-12-18.md) | `82ca497d2` (source `96316515e`) | 899,916 | `7bb95502066341a4d2308d82c602ac752981ad3169e718c84a3cff313f0e3dc2` | [Passed locally](dist/gate-v36.json) | None | None | Frozen for evaluation, known safety failures, not submitted |
 | [v37](agent_v37.py) ([record](agent_v37.json)) | 2026-12-18 | U38. [Independent price limits, partial grants and buyer choices](freeze-agent-v37-Codex-2026-12-18.md) | `bcc02d3d1` | 898,940 | `5712d5125cf766a238f999954f699a75b87fe45d6af5124be80db79d11ce7922` | [Passed locally](dist/gate-v37.json) | None | None | Frozen for evaluation, known safety failures, not submitted |
+| [v38](agent_v38.py) ([record](agent_v38.json)) | 2026-12-18 | U39. [Scoped packaging answers, cancellation stops and buyer choices](freeze-agent-v38-Codex-2026-12-18.md) | `73049d776` (source `b89cf210a`) | 899,739 | `add1b2d7d7e90b5048821443d629613a93220404cd8fb7691c26e33078ba6aa1` | [Passed locally](dist/gate-v38.json) | None | None | Frozen for evaluation, known safety failures, not submitted |
 
 **Original v2 plan.** [`agent_v2.py` plan](update-plan-agent-v2-2026-12-11.md), confirmed December 11, 2026. Its evidence is the
 [race process analysis](analysis/phase0-race-process-2026-12-11.md): in race 49, process misses are set by the task for
