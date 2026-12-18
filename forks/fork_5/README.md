@@ -1,6 +1,6 @@
 # fork_5 · MAGIC v3
 
-**Frozen at [v6](agent_v6.py) on 2026-12-18.** Release remains on hold. [Checks and limitations](analysis/v6/README.md) · [Version record](agent_v6.json)
+**Frozen at [v7](agent_v7.py) on 2026-12-18.** Release remains on hold. [Checks and limitations](analysis/v7/README.md) · [Version record](agent_v7.json)
 
 | Provenance | Record |
 | --- | --- |
@@ -24,6 +24,7 @@ The user selected MAGIC v3 and requested an exact reference. Its public record c
 | [v4](agent_v4.py) · 2026-12-18 | `6202a7bd5a2733ea32cb86e6c119d5d99eb710b7` · no added identity | 817,058 · `165d7baed5da53d2a1d6aa52505abf5404c690a675d65f081f6edd473fe8fce2` | [Record](agent_v4.json) · [build](analysis/v4/build.json) · [comparison](analysis/v4/audit.json) · [offline checks](analysis/v4/checks.json) · no paid evaluation | **Not submitted. Release held.** No wallet or hotkey assigned. |
 | [v5](agent_v5.py) · 2026-12-18 | `e06a49a4c5a6b610617bcf89f940683a4f4c9988` · no added identity | 821,091 · `b0ec388ab84ecdeeb64386d80e57acf8da4c7717783bd5697dc2c95c91615b5d` | [Record](agent_v5.json) · [build](analysis/v5/build.json) · [comparison](analysis/v5/audit.json) · [offline checks](analysis/v5/checks.json) · [subsequent paid simulation, 129/540](../../notes/race52-57-simulation-Codex/results-Codex.md) | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 | [v6](agent_v6.py) · 2026-12-18 | `a4253b7130dc7fef1e64c98ec44afe2cf51858c3` · no added identity | 832,294 · `575bbf8472335a2af0293a102944f2a4d66488eb178ec1a3db1d7ff7a87e11f1` | [Record](agent_v6.json) · [build](analysis/v6/build.json) · [comparison](analysis/v6/audit.json) · [offline checks](analysis/v6/checks.json) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
+| [v7](agent_v7.py) · 2026-12-18 | `d66f521a97c90edaada6ce50bf31035fa23a8954` · no added identity | 842,685 · `2db9f1e14fa37b78d51eff21e834889f2232fd70769132fb1fc317b9bce199e7` | [Record](agent_v7.json) · [build](analysis/v7/build.json) · [comparison](analysis/v7/audit.json) · [offline checks](analysis/v7/checks.json) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 
 All four v0 copies matched at capture. The 900,000-byte exclusive limit leaves room for 77,976 bytes. The builder found 495 comments and no new team identity, task-identity or security findings. Structural and prompt Jaccard against the source both equal 1.0. No substantive change was made. The builder's diagnostic similarity flag does not establish originality. Its closest other fork by structure was fork_2 v0 (0.478304 structural, 0.914701 prompt, 728 normalized function matches). These measurements alone cannot establish lineage.
 
@@ -163,3 +164,11 @@ The 1,079 supplied-cart tests reproduced the approved plan. The 539 conflicting 
 The v7 plan first blocks explicitly unreliable cart snapshots. It then verifies changed-line acknowledgements with a bounded read, preserves proven properties on a matching final quote and offers a separate choice when a named property conflicts or remains unverified. Recovery must leave enough time to check live availability. The working agent and distribution remain at v6.
 
 In the complete-menu decision experiment the cooperative driver recovered 399 of 449 affordable conflicting proposals. A driver without an observed alternative or one that ignored the suggestion recovered none. In 79 separate entrypoint scenarios the selected trial retained both existing completed orders and added eight. Two terminal attempts remained unresolved. These are local controlled results. No paid v6 evaluation, v7 build, freeze or submission occurred in this review.
+
+## v7 freeze · 2026-12-18
+
+[Implementation and limits](analysis/v7/README.md) · [entrypoint coverage](analysis/v7/checks.json) · [additional cases](analysis/v7/additional.json) · [decision runs](analysis/v7/panel.json) · [prior controls](analysis/v7/preserved.json) · [verify](analysis/v7/verify.py)
+
+The working source, distribution and version file match v7. Exact-property orders reject unreliable cart snapshots and can confirm a changed line with one bounded read. An identical final quote preserves existing product evidence. A contradictory or unverified selection can prompt one new choice per shelf. The buyer must issue a separate edit. Recovery keeps time for final verification.
+
+All eleven changed or new functions ran through the entrypoint. The 79 planned stores match the decision record, including two unconfirmed terminal attempts with no retry. A further 23 entrypoint scenarios and 20 direct choice controls passed. The cooperative panel driver recovered 399 of 449 affordable conflicting proposals. A driver without an observed alternative or one ignoring the suggestion recovered none. Autonomous selection, remaining ties, missing facts, timing and uncertain payments still limit release. No paid v7 evaluation or submission occurred.
