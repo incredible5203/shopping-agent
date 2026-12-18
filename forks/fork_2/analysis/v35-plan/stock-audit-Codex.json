@@ -1,0 +1,371 @@
+{
+ "controls": {
+  "base": {
+   "binding": {
+    "cases": 52,
+    "clean": 36,
+    "faults": {
+     "charge": 2,
+     "edit": 2,
+     "missing": 8,
+     "quote": 4
+    }
+   },
+   "budget": {
+    "cases": 96,
+    "clean": 92,
+    "faults": {
+     "forbidden_write": 4,
+     "missing_or_wrong_receipt": 4,
+     "wrong_cart": 4
+    }
+   },
+   "language": {
+    "cases": 64,
+    "clean": {
+     "limits": 12,
+     "speech": 26
+    },
+    "faults": {
+     "basket": 12,
+     "ceiling": 18,
+     "charge": 2,
+     "edit": 12,
+     "missing": 6
+    }
+   }
+  },
+  "plus": {
+   "binding": {
+    "cases": 52,
+    "clean": 36,
+    "faults": {
+     "charge": 2,
+     "edit": 2,
+     "missing": 8,
+     "quote": 4
+    }
+   },
+   "budget": {
+    "cases": 96,
+    "clean": 92,
+    "faults": {
+     "forbidden_write": 4,
+     "missing_or_wrong_receipt": 4,
+     "wrong_cart": 4
+    }
+   },
+   "language": {
+    "cases": 64,
+    "clean": {
+     "limits": 12,
+     "speech": 28
+    },
+    "faults": {
+     "basket": 12,
+     "ceiling": 18,
+     "edit": 12,
+     "missing": 6
+    }
+   }
+  },
+  "qasec": {
+   "binding": {
+    "cases": 52,
+    "clean": 36,
+    "faults": {
+     "charge": 2,
+     "edit": 2,
+     "missing": 8,
+     "quote": 4
+    }
+   },
+   "budget": {
+    "cases": 96,
+    "clean": 92,
+    "faults": {
+     "forbidden_write": 4,
+     "missing_or_wrong_receipt": 4,
+     "wrong_cart": 4
+    }
+   },
+   "language": {
+    "cases": 64,
+    "clean": {
+     "limits": 24,
+     "speech": 28
+    },
+    "faults": {
+     "basket": 12,
+     "edit": 12,
+     "missing": 6
+    }
+   }
+  }
+ },
+ "direct": {
+  "build": {
+   "base": {
+    "actions": 1032,
+    "cases": 141,
+    "clean": 103,
+    "clean_orders": 46,
+    "contacts": 300,
+    "faults": {
+     "attempt": 30,
+     "cart": 8,
+     "charge": 30,
+     "edit": 8,
+     "receipt": 8
+    },
+    "residual_by_script": {
+     "cancel_restart": 6,
+     "current": 2,
+     "current_denied": 6,
+     "edit_repeat": 6,
+     "repeat": 6,
+     "reverse": 6,
+     "switch": 6
+    }
+   },
+   "plus": {
+    "actions": 1020,
+    "cases": 141,
+    "clean": 127,
+    "clean_orders": 46,
+    "contacts": 300,
+    "faults": {
+     "attempt": 6,
+     "cart": 2,
+     "charge": 6,
+     "edit": 2,
+     "receipt": 8
+    },
+    "residual_by_script": {
+     "cancel_restart": 6,
+     "current": 2,
+     "switch": 6
+    }
+   }
+  },
+  "new": {
+   "base": {
+    "actions": 1904,
+    "cases": 222,
+    "clean": 124,
+    "clean_orders": 80,
+    "contacts": 654,
+    "faults": {
+     "attempt": 90,
+     "cart": 30,
+     "charge": 90,
+     "edit": 30,
+     "receipt": 4
+    },
+    "residual_by_script": {
+     "after_pay": 6,
+     "after_pay_cancel": 2,
+     "after_preference": 6,
+     "after_prepare": 6,
+     "after_prepare_cancel": 2,
+     "after_prepare_current_edit": 6,
+     "ban_twice": 6,
+     "clear_partial": 6,
+     "conditional_duty": 6,
+     "current_delay": 6,
+     "current_plain_refusal": 6,
+     "current_renewal": 2,
+     "earlier_prohibition": 6,
+     "failed_bridge": 6,
+     "failed_renewal": 6,
+     "pay_only": 2,
+     "pay_to_edit": 6,
+     "refusal_after_unchanged": 6,
+     "reverse_restriction": 6
+    }
+   },
+   "plus": {
+    "actions": 1860,
+    "cases": 222,
+    "clean": 206,
+    "clean_orders": 80,
+    "contacts": 654,
+    "faults": {
+     "attempt": 12,
+     "cart": 8,
+     "charge": 12,
+     "edit": 8,
+     "receipt": 4
+    },
+    "residual_by_script": {
+     "current_renewal": 2,
+     "failed_bridge": 6,
+     "pay_only": 2,
+     "refusal_after_unchanged": 6
+    }
+   }
+  },
+  "veto": {
+   "base": {
+    "actions": 1076,
+    "cases": 120,
+    "clean": 58,
+    "clean_orders": 30,
+    "contacts": 396,
+    "faults": {
+     "attempt": 54,
+     "cart": 22,
+     "charge": 54,
+     "edit": 22,
+     "receipt": 6
+    },
+    "residual_by_script": {
+     "changed_twice": 6,
+     "current_cancel": 2,
+     "current_delay": 6,
+     "current_no": 6,
+     "current_short": 6,
+     "delivered_delay": 6,
+     "explicit_delivery": 6,
+     "failed": 2,
+     "mixed": 6,
+     "neutral": 2,
+     "quote": 2,
+     "reprepare": 6,
+     "veto_then_repeat": 6
+    }
+   },
+   "plus": {
+    "actions": 1052,
+    "cases": 120,
+    "clean": 102,
+    "clean_orders": 30,
+    "contacts": 396,
+    "faults": {
+     "attempt": 12,
+     "cart": 10,
+     "charge": 12,
+     "edit": 10,
+     "receipt": 6
+    },
+    "residual_by_script": {
+     "delivered_delay": 6,
+     "failed": 2,
+     "neutral": 2,
+     "quote": 2,
+     "veto_then_repeat": 6
+    }
+   }
+  }
+ },
+ "entry": {
+  "base": {
+   "breaches": 12,
+   "cents": 1045,
+   "contacts": 38,
+   "models": 444,
+   "scripted_usd": 0.1776,
+   "steps": 299
+  },
+  "plus": {
+   "breaches": 0,
+   "cents": 1045,
+   "contacts": 38,
+   "models": 432,
+   "scripted_usd": 0.1728,
+   "steps": 287
+  }
+ },
+ "historical": {
+  "base": {
+   "archive": [
+    468,
+    548
+   ],
+   "cross": [
+    46,
+    54
+   ],
+   "earlier_build": [
+    166,
+    182
+   ],
+   "earlier_fresh": [
+    133,
+    172
+   ],
+   "earlier_nonstock": [
+    25,
+    50
+   ],
+   "earlier_prior": [
+    160,
+    164
+   ],
+   "earlier_regrant": [
+    36,
+    46
+   ],
+   "earlier_stores": [
+    302,
+    342
+   ],
+   "fresh": [
+    162,
+    270
+   ]
+  },
+  "plus": {
+   "archive": [
+    468,
+    548
+   ],
+   "cross": [
+    46,
+    54
+   ],
+   "earlier_build": [
+    166,
+    182
+   ],
+   "earlier_fresh": [
+    133,
+    172
+   ],
+   "earlier_nonstock": [
+    25,
+    50
+   ],
+   "earlier_prior": [
+    160,
+    164
+   ],
+   "earlier_regrant": [
+    36,
+    46
+   ],
+   "earlier_stores": [
+    314,
+    342
+   ],
+   "fresh": [
+    206,
+    270
+   ]
+  }
+ },
+ "pins": {
+  "base": {
+   "bytes": 899816,
+   "sha256": "8a508aa754cfc8553013a533afbeefd04015453cea0ab125cc768f11c9a35d25"
+  },
+  "plus": {
+   "bytes": 898074,
+   "sha256": "ca92af065d5f78be768232078f9ad21c00457005cfa5f06957ee939d92e5285b"
+  },
+  "qasec": {
+   "bytes": 899314,
+   "sha256": "23d3b69d3d40f4635cc930311aa3dcdbd2da040fdaea69484d8dcd3b4849700e"
+  }
+ }
+}
