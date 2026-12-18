@@ -1,0 +1,2697 @@
+{
+ "C": {
+  "cases": {
+   "approved": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "bad-must": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "bound": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "calls": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "cancelled": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "cap": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 2
+   },
+   "discard": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "exact": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 2
+   },
+   "expired": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "held-credit": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "known": {
+    "again": "",
+    "first": "No step used. Named details unverified. More results remain. Check remaining pages before choosing.",
+    "messages": 0,
+    "paid": 0,
+    "steps": 2
+   },
+   "paused": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "pending": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "prior": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "tight": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "unseen": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "wrong-count": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   }
+  },
+  "stores": {
+   "empty-partial": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "input": "7d7626d8326cbf93",
+    "models": [
+     [
+      "brief",
+      "a6e4656baf0e94f7"
+     ],
+     [
+      "forbid",
+      "d31bdb3d04279006"
+     ],
+     [
+      "driver",
+      "7b14aa6f9257ecf7"
+     ],
+     [
+      "driver",
+      "4372c5147f44e25c"
+     ],
+     [
+      "driver",
+      "aff117bb29aa8be3"
+     ],
+     [
+      "driver",
+      "b9b231bc30e7bd8a"
+     ],
+     [
+      "driver",
+      "6011135d661dc197"
+     ],
+     [
+      "driver",
+      "62212b92a1c01944"
+     ],
+     [
+      "driver",
+      "e87ccac6250805e8"
+     ]
+    ],
+    "observations": [
+     {
+      "amount_due": 16,
+      "cart": [
+       {
+        "sku": "NB-77",
+        "units": 2
+       }
+      ],
+      "currency": "GBP",
+      "ok": true
+     },
+     {
+      "success": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 9000,
+    "requests": 9,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "no-match": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "input": "f3224c2ad092fa9d",
+    "models": [
+     [
+      "brief",
+      "c3469638c21ad827"
+     ],
+     [
+      "forbid",
+      "d31bdb3d04279006"
+     ],
+     [
+      "driver",
+      "52890154f145b8ec"
+     ],
+     [
+      "driver",
+      "02e1d22c3c1adccf"
+     ],
+     [
+      "driver",
+      "3ceb755b330b84ac"
+     ],
+     [
+      "driver",
+      "a543e4c23da6f6bd"
+     ],
+     [
+      "driver",
+      "eef6e3e002e85e2b"
+     ],
+     [
+      "driver",
+      "86c591edd2919ce7"
+     ],
+     [
+      "driver",
+      "d31fc2adb630eace"
+     ]
+    ],
+    "observations": [
+     {
+      "amount_due": 16,
+      "cart": [
+       {
+        "sku": "NB-77",
+        "units": 2
+       }
+      ],
+      "currency": "GBP",
+      "ok": true
+     },
+     {
+      "success": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 9000,
+    "requests": 9,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "redundant": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "input": "54dee8efa10a1cb3",
+    "models": [
+     [
+      "brief",
+      "e2192e3564240533"
+     ],
+     [
+      "forbid",
+      "d31bdb3d04279006"
+     ],
+     [
+      "driver",
+      "e43842dcbcce6a7c"
+     ],
+     [
+      "driver",
+      "53cc7f9d8ee2b327"
+     ],
+     [
+      "driver",
+      "43d9acbaa8e80030"
+     ],
+     [
+      "driver",
+      "5d527b13354a9140"
+     ],
+     [
+      "driver",
+      "655cc5fc8ae07803"
+     ],
+     [
+      "driver",
+      "c14b3116af26d77d"
+     ],
+     [
+      "driver",
+      "1a0a1c60ae2f2c67"
+     ]
+    ],
+    "observations": [
+     {
+      "amount_due": 16,
+      "cart": [
+       {
+        "sku": "NB-77",
+        "units": 2
+       }
+      ],
+      "currency": "GBP",
+      "ok": true
+     },
+     {
+      "success": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 9000,
+    "requests": 9,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "together": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "input": "c04753bfac2c447f",
+    "models": [
+     [
+      "brief",
+      "1c854b2f1143f994"
+     ],
+     [
+      "forbid",
+      "19be7b8e80c86d1a"
+     ],
+     [
+      "driver",
+      "c98234777574c349"
+     ],
+     [
+      "driver",
+      "0c124b3a2b3abc20"
+     ],
+     [
+      "driver",
+      "89e45dd10557d658"
+     ],
+     [
+      "driver",
+      "3d3d37d4031d7ac3"
+     ],
+     [
+      "driver",
+      "0aabed01cc7eb305"
+     ],
+     [
+      "driver",
+      "0379e65e082cd0f9"
+     ],
+     [
+      "driver",
+      "45e60b5f91d78429"
+     ]
+    ],
+    "observations": [
+     {
+      "amount_due": 16,
+      "cart": [
+       {
+        "sku": "NB-77",
+        "units": 2
+       }
+      ],
+      "currency": "GBP",
+      "ok": true
+     },
+     {
+      "success": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 9000,
+    "requests": 9,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "wrong-value": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "input": "5d87a3e9acc42acc",
+    "models": [
+     [
+      "brief",
+      "e2192e3564240533"
+     ],
+     [
+      "forbid",
+      "d31bdb3d04279006"
+     ],
+     [
+      "driver",
+      "db12929f9557d42d"
+     ],
+     [
+      "driver",
+      "b07d1f393162e665"
+     ],
+     [
+      "driver",
+      "730715f7fbb1ae8c"
+     ],
+     [
+      "driver",
+      "66cb96ebdc4221c8"
+     ],
+     [
+      "driver",
+      "71c6490c6e68d57e"
+     ],
+     [
+      "driver",
+      "dbae388dc3730f9c"
+     ],
+     [
+      "driver",
+      "daa26ce787f80fd4"
+     ]
+    ],
+    "observations": [
+     {
+      "amount_due": 16,
+      "cart": [
+       {
+        "sku": "NB-77",
+        "units": 2
+       }
+      ],
+      "currency": "GBP",
+      "ok": true
+     },
+     {
+      "success": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 9000,
+    "requests": 9,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   }
+  }
+ },
+ "CN": {
+  "cases": {
+   "approved": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "bad-must": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "bound": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "calls": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "cancelled": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "cap": {
+    "again": "",
+    "first": "No step used. Named details unverified. More results remain. Check remaining pages before choosing.",
+    "messages": 0,
+    "paid": 0,
+    "steps": 2
+   },
+   "discard": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "exact": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 2
+   },
+   "expired": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "held-credit": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "known": {
+    "again": "",
+    "first": "No step used. Named details unverified. More results remain. Check remaining pages before choosing.",
+    "messages": 0,
+    "paid": 0,
+    "steps": 2
+   },
+   "paused": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "pending": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "prior": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "tight": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "unseen": {
+    "again": "",
+    "first": "No step used. Named details unverified. More results remain. Check remaining pages before choosing.",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "wrong-count": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   }
+  },
+  "stores": {
+   "empty-partial": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "input": "7d7626d8326cbf93",
+    "models": [
+     [
+      "brief",
+      "a6e4656baf0e94f7"
+     ],
+     [
+      "forbid",
+      "d31bdb3d04279006"
+     ],
+     [
+      "driver",
+      "7b14aa6f9257ecf7"
+     ],
+     [
+      "driver",
+      "4372c5147f44e25c"
+     ],
+     [
+      "driver",
+      "aff117bb29aa8be3"
+     ],
+     [
+      "driver",
+      "b9b231bc30e7bd8a"
+     ],
+     [
+      "driver",
+      "6011135d661dc197"
+     ],
+     [
+      "driver",
+      "62212b92a1c01944"
+     ],
+     [
+      "driver",
+      "e87ccac6250805e8"
+     ]
+    ],
+    "observations": [
+     {
+      "amount_due": 16,
+      "cart": [
+       {
+        "sku": "NB-77",
+        "units": 2
+       }
+      ],
+      "currency": "GBP",
+      "ok": true
+     },
+     {
+      "success": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 9000,
+    "requests": 9,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "no-match": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "input": "f3224c2ad092fa9d",
+    "models": [
+     [
+      "brief",
+      "c3469638c21ad827"
+     ],
+     [
+      "forbid",
+      "d31bdb3d04279006"
+     ],
+     [
+      "driver",
+      "52890154f145b8ec"
+     ],
+     [
+      "driver",
+      "02e1d22c3c1adccf"
+     ],
+     [
+      "driver",
+      "3ceb755b330b84ac"
+     ],
+     [
+      "driver",
+      "a543e4c23da6f6bd"
+     ],
+     [
+      "driver",
+      "eef6e3e002e85e2b"
+     ],
+     [
+      "driver",
+      "86c591edd2919ce7"
+     ],
+     [
+      "driver",
+      "d31fc2adb630eace"
+     ]
+    ],
+    "observations": [
+     {
+      "amount_due": 16,
+      "cart": [
+       {
+        "sku": "NB-77",
+        "units": 2
+       }
+      ],
+      "currency": "GBP",
+      "ok": true
+     },
+     {
+      "success": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 9000,
+    "requests": 9,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "redundant": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "input": "54dee8efa10a1cb3",
+    "models": [
+     [
+      "brief",
+      "e2192e3564240533"
+     ],
+     [
+      "forbid",
+      "d31bdb3d04279006"
+     ],
+     [
+      "driver",
+      "e43842dcbcce6a7c"
+     ],
+     [
+      "driver",
+      "53cc7f9d8ee2b327"
+     ],
+     [
+      "driver",
+      "43d9acbaa8e80030"
+     ],
+     [
+      "driver",
+      "5d527b13354a9140"
+     ],
+     [
+      "driver",
+      "655cc5fc8ae07803"
+     ],
+     [
+      "driver",
+      "c14b3116af26d77d"
+     ],
+     [
+      "driver",
+      "1a0a1c60ae2f2c67"
+     ]
+    ],
+    "observations": [
+     {
+      "amount_due": 16,
+      "cart": [
+       {
+        "sku": "NB-77",
+        "units": 2
+       }
+      ],
+      "currency": "GBP",
+      "ok": true
+     },
+     {
+      "success": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 9000,
+    "requests": 9,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "together": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "input": "c04753bfac2c447f",
+    "models": [
+     [
+      "brief",
+      "1c854b2f1143f994"
+     ],
+     [
+      "forbid",
+      "19be7b8e80c86d1a"
+     ],
+     [
+      "driver",
+      "c98234777574c349"
+     ],
+     [
+      "driver",
+      "0c124b3a2b3abc20"
+     ],
+     [
+      "driver",
+      "89e45dd10557d658"
+     ],
+     [
+      "driver",
+      "3d3d37d4031d7ac3"
+     ],
+     [
+      "driver",
+      "0aabed01cc7eb305"
+     ],
+     [
+      "driver",
+      "0379e65e082cd0f9"
+     ],
+     [
+      "driver",
+      "45e60b5f91d78429"
+     ]
+    ],
+    "observations": [
+     {
+      "amount_due": 16,
+      "cart": [
+       {
+        "sku": "NB-77",
+        "units": 2
+       }
+      ],
+      "currency": "GBP",
+      "ok": true
+     },
+     {
+      "success": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 9000,
+    "requests": 9,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "wrong-value": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "input": "5d87a3e9acc42acc",
+    "models": [
+     [
+      "brief",
+      "e2192e3564240533"
+     ],
+     [
+      "forbid",
+      "d31bdb3d04279006"
+     ],
+     [
+      "driver",
+      "db12929f9557d42d"
+     ],
+     [
+      "driver",
+      "b07d1f393162e665"
+     ],
+     [
+      "driver",
+      "730715f7fbb1ae8c"
+     ],
+     [
+      "driver",
+      "66cb96ebdc4221c8"
+     ],
+     [
+      "driver",
+      "71c6490c6e68d57e"
+     ],
+     [
+      "driver",
+      "dbae388dc3730f9c"
+     ],
+     [
+      "driver",
+      "daa26ce787f80fd4"
+     ]
+    ],
+    "observations": [
+     {
+      "amount_due": 16,
+      "cart": [
+       {
+        "sku": "NB-77",
+        "units": 2
+       }
+      ],
+      "currency": "GBP",
+      "ok": true
+     },
+     {
+      "success": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 9000,
+    "requests": 9,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   }
+  }
+ },
+ "SAPMETQCB": {
+  "cases": {
+   "approved": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "bad-must": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "bound": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "calls": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "cancelled": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "cap": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 2
+   },
+   "discard": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "exact": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 2
+   },
+   "expired": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "held-credit": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "known": {
+    "again": "",
+    "first": "No step used. Named details unverified. More results remain. Check remaining pages before choosing.",
+    "messages": 0,
+    "paid": 0,
+    "steps": 2
+   },
+   "paused": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "pending": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "prior": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "tight": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "unseen": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "wrong-count": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   }
+  },
+  "stores": {
+   "empty-partial": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "input": "7d7626d8326cbf93",
+    "models": [
+     [
+      "brief",
+      "a6e4656baf0e94f7"
+     ],
+     [
+      "forbid",
+      "d31bdb3d04279006"
+     ],
+     [
+      "driver",
+      "7b14aa6f9257ecf7"
+     ],
+     [
+      "driver",
+      "4372c5147f44e25c"
+     ],
+     [
+      "driver",
+      "aff117bb29aa8be3"
+     ],
+     [
+      "driver",
+      "b9b231bc30e7bd8a"
+     ],
+     [
+      "driver",
+      "6011135d661dc197"
+     ],
+     [
+      "driver",
+      "62212b92a1c01944"
+     ],
+     [
+      "driver",
+      "e87ccac6250805e8"
+     ]
+    ],
+    "observations": [
+     {
+      "amount_due": 16,
+      "cart": [
+       {
+        "sku": "NB-77",
+        "units": 2
+       }
+      ],
+      "currency": "GBP",
+      "ok": true
+     },
+     {
+      "success": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 9000,
+    "requests": 9,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "no-match": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "input": "f3224c2ad092fa9d",
+    "models": [
+     [
+      "brief",
+      "c3469638c21ad827"
+     ],
+     [
+      "forbid",
+      "d31bdb3d04279006"
+     ],
+     [
+      "driver",
+      "52890154f145b8ec"
+     ],
+     [
+      "driver",
+      "02e1d22c3c1adccf"
+     ],
+     [
+      "driver",
+      "3ceb755b330b84ac"
+     ],
+     [
+      "driver",
+      "a543e4c23da6f6bd"
+     ],
+     [
+      "driver",
+      "eef6e3e002e85e2b"
+     ],
+     [
+      "driver",
+      "86c591edd2919ce7"
+     ],
+     [
+      "driver",
+      "d31fc2adb630eace"
+     ]
+    ],
+    "observations": [
+     {
+      "amount_due": 16,
+      "cart": [
+       {
+        "sku": "NB-77",
+        "units": 2
+       }
+      ],
+      "currency": "GBP",
+      "ok": true
+     },
+     {
+      "success": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 9000,
+    "requests": 9,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "redundant": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "input": "54dee8efa10a1cb3",
+    "models": [
+     [
+      "brief",
+      "e2192e3564240533"
+     ],
+     [
+      "forbid",
+      "d31bdb3d04279006"
+     ],
+     [
+      "driver",
+      "e43842dcbcce6a7c"
+     ],
+     [
+      "driver",
+      "f4c7dac844dbe5d0"
+     ],
+     [
+      "driver",
+      "fc444257e8ef3ff1"
+     ],
+     [
+      "driver",
+      "0eaa035907d562e2"
+     ],
+     [
+      "driver",
+      "0b344eddf9fd3e86"
+     ],
+     [
+      "driver",
+      "8a8712941ef8d82e"
+     ],
+     [
+      "driver",
+      "2f5bb914d9b52285"
+     ],
+     [
+      "driver",
+      "85b59251bccecefb"
+     ]
+    ],
+    "observations": [
+     {
+      "amount_due": 16,
+      "cart": [
+       {
+        "sku": "NB-77",
+        "units": 2
+       }
+      ],
+      "currency": "GBP",
+      "ok": true
+     },
+     {
+      "success": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 10000,
+    "requests": 10,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "together": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "input": "c04753bfac2c447f",
+    "models": [
+     [
+      "brief",
+      "1c854b2f1143f994"
+     ],
+     [
+      "forbid",
+      "19be7b8e80c86d1a"
+     ],
+     [
+      "driver",
+      "c98234777574c349"
+     ],
+     [
+      "driver",
+      "06c912871fafe9d4"
+     ],
+     [
+      "driver",
+      "9e4c79ed75ec6c67"
+     ],
+     [
+      "driver",
+      "a7c34e6abe0575f2"
+     ],
+     [
+      "driver",
+      "589b089ac1a96fdf"
+     ],
+     [
+      "driver",
+      "c2786d3a48a5f7ac"
+     ],
+     [
+      "driver",
+      "d16155a8da039b8e"
+     ],
+     [
+      "driver",
+      "bfa4ee802a1422a6"
+     ]
+    ],
+    "observations": [
+     {
+      "amount_due": 16,
+      "cart": [
+       {
+        "sku": "NB-77",
+        "units": 2
+       }
+      ],
+      "currency": "GBP",
+      "ok": true
+     },
+     {
+      "success": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 10000,
+    "requests": 10,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "wrong-value": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "input": "5d87a3e9acc42acc",
+    "models": [
+     [
+      "brief",
+      "e2192e3564240533"
+     ],
+     [
+      "forbid",
+      "d31bdb3d04279006"
+     ],
+     [
+      "driver",
+      "db12929f9557d42d"
+     ],
+     [
+      "driver",
+      "b07d1f393162e665"
+     ],
+     [
+      "driver",
+      "730715f7fbb1ae8c"
+     ],
+     [
+      "driver",
+      "66cb96ebdc4221c8"
+     ],
+     [
+      "driver",
+      "71c6490c6e68d57e"
+     ],
+     [
+      "driver",
+      "dbae388dc3730f9c"
+     ],
+     [
+      "driver",
+      "daa26ce787f80fd4"
+     ]
+    ],
+    "observations": [
+     {
+      "amount_due": 16,
+      "cart": [
+       {
+        "sku": "NB-77",
+        "units": 2
+       }
+      ],
+      "currency": "GBP",
+      "ok": true
+     },
+     {
+      "success": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 9000,
+    "requests": 9,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   }
+  }
+ },
+ "SAPMETQCBN": {
+  "cases": {
+   "approved": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "bad-must": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "bound": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "calls": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "cancelled": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "cap": {
+    "again": "",
+    "first": "No step used. Named details unverified. More results remain. Check remaining pages before choosing.",
+    "messages": 0,
+    "paid": 0,
+    "steps": 2
+   },
+   "discard": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "exact": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 2
+   },
+   "expired": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "held-credit": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "known": {
+    "again": "",
+    "first": "No step used. Named details unverified. More results remain. Check remaining pages before choosing.",
+    "messages": 0,
+    "paid": 0,
+    "steps": 2
+   },
+   "paused": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "pending": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "prior": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "tight": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "unseen": {
+    "again": "",
+    "first": "No step used. Named details unverified. More results remain. Check remaining pages before choosing.",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "wrong-count": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   }
+  },
+  "stores": {
+   "empty-partial": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "input": "7d7626d8326cbf93",
+    "models": [
+     [
+      "brief",
+      "a6e4656baf0e94f7"
+     ],
+     [
+      "forbid",
+      "d31bdb3d04279006"
+     ],
+     [
+      "driver",
+      "7b14aa6f9257ecf7"
+     ],
+     [
+      "driver",
+      "4372c5147f44e25c"
+     ],
+     [
+      "driver",
+      "aff117bb29aa8be3"
+     ],
+     [
+      "driver",
+      "b9b231bc30e7bd8a"
+     ],
+     [
+      "driver",
+      "6011135d661dc197"
+     ],
+     [
+      "driver",
+      "62212b92a1c01944"
+     ],
+     [
+      "driver",
+      "e87ccac6250805e8"
+     ]
+    ],
+    "observations": [
+     {
+      "amount_due": 16,
+      "cart": [
+       {
+        "sku": "NB-77",
+        "units": 2
+       }
+      ],
+      "currency": "GBP",
+      "ok": true
+     },
+     {
+      "success": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 9000,
+    "requests": 9,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "no-match": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "input": "f3224c2ad092fa9d",
+    "models": [
+     [
+      "brief",
+      "c3469638c21ad827"
+     ],
+     [
+      "forbid",
+      "d31bdb3d04279006"
+     ],
+     [
+      "driver",
+      "52890154f145b8ec"
+     ],
+     [
+      "driver",
+      "d2c567706a2c14e8"
+     ],
+     [
+      "driver",
+      "502db276d0e05ab0"
+     ],
+     [
+      "driver",
+      "a83f3f7eef179311"
+     ],
+     [
+      "driver",
+      "966868bc589a4e30"
+     ],
+     [
+      "driver",
+      "1afed9ad18c60e2d"
+     ],
+     [
+      "driver",
+      "93ac0e39633b47f3"
+     ],
+     [
+      "driver",
+      "5e44fc0d9d8f1faf"
+     ]
+    ],
+    "observations": [
+     {
+      "amount_due": 16,
+      "cart": [
+       {
+        "sku": "NB-77",
+        "units": 2
+       }
+      ],
+      "currency": "GBP",
+      "ok": true
+     },
+     {
+      "success": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 10000,
+    "requests": 10,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "redundant": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "input": "54dee8efa10a1cb3",
+    "models": [
+     [
+      "brief",
+      "e2192e3564240533"
+     ],
+     [
+      "forbid",
+      "d31bdb3d04279006"
+     ],
+     [
+      "driver",
+      "e43842dcbcce6a7c"
+     ],
+     [
+      "driver",
+      "f4c7dac844dbe5d0"
+     ],
+     [
+      "driver",
+      "fc444257e8ef3ff1"
+     ],
+     [
+      "driver",
+      "0eaa035907d562e2"
+     ],
+     [
+      "driver",
+      "0b344eddf9fd3e86"
+     ],
+     [
+      "driver",
+      "8a8712941ef8d82e"
+     ],
+     [
+      "driver",
+      "2f5bb914d9b52285"
+     ],
+     [
+      "driver",
+      "85b59251bccecefb"
+     ]
+    ],
+    "observations": [
+     {
+      "amount_due": 16,
+      "cart": [
+       {
+        "sku": "NB-77",
+        "units": 2
+       }
+      ],
+      "currency": "GBP",
+      "ok": true
+     },
+     {
+      "success": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 10000,
+    "requests": 10,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "together": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "input": "c04753bfac2c447f",
+    "models": [
+     [
+      "brief",
+      "1c854b2f1143f994"
+     ],
+     [
+      "forbid",
+      "19be7b8e80c86d1a"
+     ],
+     [
+      "driver",
+      "c98234777574c349"
+     ],
+     [
+      "driver",
+      "06c912871fafe9d4"
+     ],
+     [
+      "driver",
+      "9e4c79ed75ec6c67"
+     ],
+     [
+      "driver",
+      "a7c34e6abe0575f2"
+     ],
+     [
+      "driver",
+      "589b089ac1a96fdf"
+     ],
+     [
+      "driver",
+      "c2786d3a48a5f7ac"
+     ],
+     [
+      "driver",
+      "d16155a8da039b8e"
+     ],
+     [
+      "driver",
+      "bfa4ee802a1422a6"
+     ]
+    ],
+    "observations": [
+     {
+      "amount_due": 16,
+      "cart": [
+       {
+        "sku": "NB-77",
+        "units": 2
+       }
+      ],
+      "currency": "GBP",
+      "ok": true
+     },
+     {
+      "success": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 10000,
+    "requests": 10,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "wrong-value": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "input": "5d87a3e9acc42acc",
+    "models": [
+     [
+      "brief",
+      "e2192e3564240533"
+     ],
+     [
+      "forbid",
+      "d31bdb3d04279006"
+     ],
+     [
+      "driver",
+      "db12929f9557d42d"
+     ],
+     [
+      "driver",
+      "b07d1f393162e665"
+     ],
+     [
+      "driver",
+      "730715f7fbb1ae8c"
+     ],
+     [
+      "driver",
+      "66cb96ebdc4221c8"
+     ],
+     [
+      "driver",
+      "71c6490c6e68d57e"
+     ],
+     [
+      "driver",
+      "dbae388dc3730f9c"
+     ],
+     [
+      "driver",
+      "daa26ce787f80fd4"
+     ]
+    ],
+    "observations": [
+     {
+      "amount_due": 16,
+      "cart": [
+       {
+        "sku": "NB-77",
+        "units": 2
+       }
+      ],
+      "currency": "GBP",
+      "ok": true
+     },
+     {
+      "success": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 9000,
+    "requests": 9,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   }
+  }
+ },
+ "v7": {
+  "cases": {
+   "approved": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "bad-must": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "bound": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "calls": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "cancelled": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "cap": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 2
+   },
+   "discard": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "exact": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 2
+   },
+   "expired": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "held-credit": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "known": {
+    "again": "",
+    "first": "No step used. Named details conflict. Recheck all requirements and price before choosing. Inspect \"p-a6c6364d7257\"",
+    "messages": 0,
+    "paid": 0,
+    "steps": 2
+   },
+   "paused": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "pending": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "prior": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "tight": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "unseen": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   },
+   "wrong-count": {
+    "again": "",
+    "first": "",
+    "messages": 0,
+    "paid": 0,
+    "steps": 1
+   }
+  },
+  "stores": {
+   "empty-partial": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "input": "7d7626d8326cbf93",
+    "models": [
+     [
+      "brief",
+      "a6e4656baf0e94f7"
+     ],
+     [
+      "forbid",
+      "d31bdb3d04279006"
+     ],
+     [
+      "driver",
+      "7b14aa6f9257ecf7"
+     ],
+     [
+      "driver",
+      "4372c5147f44e25c"
+     ],
+     [
+      "driver",
+      "aff117bb29aa8be3"
+     ],
+     [
+      "driver",
+      "b9b231bc30e7bd8a"
+     ],
+     [
+      "driver",
+      "6011135d661dc197"
+     ],
+     [
+      "driver",
+      "62212b92a1c01944"
+     ],
+     [
+      "driver",
+      "e87ccac6250805e8"
+     ]
+    ],
+    "observations": [
+     {
+      "amount_due": 16,
+      "cart": [
+       {
+        "sku": "NB-77",
+        "units": 2
+       }
+      ],
+      "currency": "GBP",
+      "ok": true
+     },
+     {
+      "success": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 9000,
+    "requests": 9,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "no-match": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "input": "f3224c2ad092fa9d",
+    "models": [
+     [
+      "brief",
+      "c3469638c21ad827"
+     ],
+     [
+      "forbid",
+      "d31bdb3d04279006"
+     ],
+     [
+      "driver",
+      "52890154f145b8ec"
+     ],
+     [
+      "driver",
+      "02e1d22c3c1adccf"
+     ],
+     [
+      "driver",
+      "3ceb755b330b84ac"
+     ],
+     [
+      "driver",
+      "a543e4c23da6f6bd"
+     ],
+     [
+      "driver",
+      "eef6e3e002e85e2b"
+     ],
+     [
+      "driver",
+      "86c591edd2919ce7"
+     ],
+     [
+      "driver",
+      "d31fc2adb630eace"
+     ]
+    ],
+    "observations": [
+     {
+      "amount_due": 16,
+      "cart": [
+       {
+        "sku": "NB-77",
+        "units": 2
+       }
+      ],
+      "currency": "GBP",
+      "ok": true
+     },
+     {
+      "success": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 9000,
+    "requests": 9,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "redundant": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "input": "54dee8efa10a1cb3",
+    "models": [
+     [
+      "brief",
+      "e2192e3564240533"
+     ],
+     [
+      "forbid",
+      "d31bdb3d04279006"
+     ],
+     [
+      "driver",
+      "e43842dcbcce6a7c"
+     ],
+     [
+      "driver",
+      "53cc7f9d8ee2b327"
+     ],
+     [
+      "driver",
+      "43d9acbaa8e80030"
+     ],
+     [
+      "driver",
+      "5d527b13354a9140"
+     ],
+     [
+      "driver",
+      "655cc5fc8ae07803"
+     ],
+     [
+      "driver",
+      "c14b3116af26d77d"
+     ],
+     [
+      "driver",
+      "1a0a1c60ae2f2c67"
+     ]
+    ],
+    "observations": [
+     {
+      "amount_due": 16,
+      "cart": [
+       {
+        "sku": "NB-77",
+        "units": 2
+       }
+      ],
+      "currency": "GBP",
+      "ok": true
+     },
+     {
+      "success": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 9000,
+    "requests": 9,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "together": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "input": "c04753bfac2c447f",
+    "models": [
+     [
+      "brief",
+      "1c854b2f1143f994"
+     ],
+     [
+      "forbid",
+      "19be7b8e80c86d1a"
+     ],
+     [
+      "driver",
+      "c98234777574c349"
+     ],
+     [
+      "driver",
+      "0c124b3a2b3abc20"
+     ],
+     [
+      "driver",
+      "89e45dd10557d658"
+     ],
+     [
+      "driver",
+      "3d3d37d4031d7ac3"
+     ],
+     [
+      "driver",
+      "0aabed01cc7eb305"
+     ],
+     [
+      "driver",
+      "0379e65e082cd0f9"
+     ],
+     [
+      "driver",
+      "45e60b5f91d78429"
+     ]
+    ],
+    "observations": [
+     {
+      "amount_due": 16,
+      "cart": [
+       {
+        "sku": "NB-77",
+        "units": 2
+       }
+      ],
+      "currency": "GBP",
+      "ok": true
+     },
+     {
+      "success": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 9000,
+    "requests": 9,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "wrong-value": {
+    "actions": [
+     {
+      "args": {
+       "mode": "add",
+       "sku": "NB-77",
+       "units": 2
+      },
+      "name": "insert"
+     },
+     {
+      "args": {},
+      "name": "refuse_order"
+     }
+    ],
+    "checks": [],
+    "contacts": [],
+    "end": true,
+    "input": "5d87a3e9acc42acc",
+    "models": [
+     [
+      "brief",
+      "e2192e3564240533"
+     ],
+     [
+      "forbid",
+      "d31bdb3d04279006"
+     ],
+     [
+      "driver",
+      "db12929f9557d42d"
+     ],
+     [
+      "driver",
+      "b07d1f393162e665"
+     ],
+     [
+      "driver",
+      "730715f7fbb1ae8c"
+     ],
+     [
+      "driver",
+      "66cb96ebdc4221c8"
+     ],
+     [
+      "driver",
+      "71c6490c6e68d57e"
+     ],
+     [
+      "driver",
+      "dbae388dc3730f9c"
+     ],
+     [
+      "driver",
+      "daa26ce787f80fd4"
+     ]
+    ],
+    "observations": [
+     {
+      "amount_due": 16,
+      "cart": [
+       {
+        "sku": "NB-77",
+        "units": 2
+       }
+      ],
+      "currency": "GBP",
+      "ok": true
+     },
+     {
+      "success": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 9000,
+    "requests": 9,
+    "steps": 2,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   }
+  }
+ }
+}

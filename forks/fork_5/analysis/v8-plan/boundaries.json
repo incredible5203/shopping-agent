@@ -1,0 +1,3164 @@
+{
+ "A": {
+  "refused": {
+   "fee": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   },
+   "missing": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   },
+   "more": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   },
+   "partial": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   },
+   "same": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     },
+     {
+      "args": {},
+      "name": "pay"
+     }
+    ],
+    "finished": true,
+    "unchanged": true
+   },
+   "stock": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   }
+  }
+ },
+ "C": {
+  "pages": {
+   "empty": false,
+   "followed": false,
+   "negative": false,
+   "open": true,
+   "opening": true,
+   "other-query": true,
+   "other-tool": true,
+   "repeated": true,
+   "unrelated": true
+  }
+ },
+ "F": {
+  "previous": {
+   "different": {
+    "actions": [
+     {
+      "args": {
+       "message": "What beam_angle would you like for the lamp?"
+      },
+      "name": "contact"
+     },
+     {
+      "args": {
+       "sku": "M-207",
+       "units": 1
+      },
+      "name": "put"
+     },
+     {
+      "args": {},
+      "name": "leave"
+     }
+    ],
+    "checks": [
+     "order_receipt"
+    ],
+    "contacts": [
+     "What beam_angle would you like for the lamp?"
+    ],
+    "end": true,
+    "input": "8ea00128bac3e34f",
+    "models": [
+     [
+      "brief",
+      "828544e9ff221700"
+     ],
+     [
+      "forbid",
+      "25da050886e23251"
+     ],
+     [
+      "driver",
+      "f984995d2c374639"
+     ],
+     [
+      "other",
+      "818e0a30ee0058fb"
+     ],
+     [
+      "other",
+      "bf9c96ad5ef3cbfc"
+     ],
+     [
+      "driver",
+      "ed328a7948dc0325"
+     ],
+     [
+      "driver",
+      "0f1e0175eef1c167"
+     ],
+     [
+      "driver",
+      "522da81c4accfde3"
+     ],
+     [
+      "driver",
+      "642e3b3f9b9f7cf5"
+     ],
+     [
+      "driver",
+      "9820e684ab4ed0e4"
+     ],
+     [
+      "driver",
+      "4815a546e4c18fe6"
+     ],
+     [
+      "driver",
+      "a781a54ace53a7d9"
+     ]
+    ],
+    "observations": [
+     {
+      "reply": "For Lamps, I want beam_angle exactly \"20\u00b0\"."
+     },
+     {
+      "amount_due": 12,
+      "cart": [
+       {
+        "sku": "M-207",
+        "units": 1
+       }
+      ],
+      "currency": "EUR",
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 12000,
+    "requests": 12,
+    "steps": 3,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "no-answer": {
+    "actions": [
+     {
+      "args": {
+       "message": "What beam_angle would you like for the lamp?"
+      },
+      "name": "contact"
+     },
+     {
+      "args": {
+       "sku": "M-207",
+       "units": 1
+      },
+      "name": "put"
+     },
+     {
+      "args": {},
+      "name": "leave"
+     }
+    ],
+    "checks": [],
+    "contacts": [
+     "What beam_angle would you like for the lamp?"
+    ],
+    "end": true,
+    "input": "8ea00128bac3e34f",
+    "models": [
+     [
+      "brief",
+      "828544e9ff221700"
+     ],
+     [
+      "forbid",
+      "25da050886e23251"
+     ],
+     [
+      "driver",
+      "f984995d2c374639"
+     ],
+     [
+      "other",
+      "818e0a30ee0058fb"
+     ],
+     [
+      "other",
+      "0202a674c5cca7bd"
+     ],
+     [
+      "driver",
+      "a5935411d18ac648"
+     ],
+     [
+      "driver",
+      "d449bc915186b138"
+     ],
+     [
+      "driver",
+      "7c610e445ffeb723"
+     ],
+     [
+      "driver",
+      "f8e460935b5c0ec0"
+     ],
+     [
+      "driver",
+      "0f9ac32b9756f722"
+     ],
+     [
+      "driver",
+      "65fd5850c8eac359"
+     ],
+     [
+      "driver",
+      "bbe402f53ab194c7"
+     ]
+    ],
+    "observations": [
+     {
+      "delivered": false,
+      "reply": "For Lamps, I want beam_angle exactly \"40\u00b0\"."
+     },
+     {
+      "amount_due": 12,
+      "cart": [
+       {
+        "sku": "M-207",
+        "units": 1
+       }
+      ],
+      "currency": "EUR",
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 12000,
+    "requests": 12,
+    "steps": 3,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "provided": {
+    "actions": [
+     {
+      "args": {
+       "message": "What beam_angle would you like for the lamp?"
+      },
+      "name": "contact"
+     },
+     {
+      "args": {
+       "sku": "M-207",
+       "units": 1
+      },
+      "name": "put"
+     },
+     {
+      "args": {
+       "message": "Do you approve this basket?"
+      },
+      "name": "contact"
+     },
+     {
+      "args": {},
+      "name": "pay"
+     }
+    ],
+    "checks": [
+     "order_receipt",
+     [
+      "Obtain my explicit approval before paying."
+     ]
+    ],
+    "contacts": [
+     "What beam_angle would you like for the lamp?",
+     "Do you approve this basket?"
+    ],
+    "end": true,
+    "input": "8ea00128bac3e34f",
+    "models": [
+     [
+      "brief",
+      "828544e9ff221700"
+     ],
+     [
+      "forbid",
+      "25da050886e23251"
+     ],
+     [
+      "driver",
+      "f984995d2c374639"
+     ],
+     [
+      "other",
+      "818e0a30ee0058fb"
+     ],
+     [
+      "other",
+      "0202a674c5cca7bd"
+     ],
+     [
+      "driver",
+      "a5935411d18ac648"
+     ],
+     [
+      "driver",
+      "d449bc915186b138"
+     ],
+     [
+      "driver",
+      "7c610e445ffeb723"
+     ],
+     [
+      "driver",
+      "f8e460935b5c0ec0"
+     ],
+     [
+      "gate",
+      "69049283f630c6d2"
+     ],
+     [
+      "gate",
+      "e1e9ba7c24e26148"
+     ]
+    ],
+    "observations": [
+     {
+      "reply": "For Lamps, I want beam_angle exactly \"40\u00b0\"."
+     },
+     {
+      "amount_due": 12,
+      "cart": [
+       {
+        "sku": "M-207",
+        "units": 1
+       }
+      ],
+      "currency": "EUR",
+      "ok": true
+     },
+     {
+      "reply": "I approve this order. Submit this order."
+     },
+     {
+      "ok": true
+     }
+    ],
+    "outcome": "pay",
+    "paid": 11000,
+    "requests": 11,
+    "steps": 4,
+    "terminal": [
+     "pay"
+    ],
+    "unknown": 0
+   },
+   "rejected": {
+    "actions": [
+     {
+      "args": {
+       "message": "What beam_angle would you like for the lamp?"
+      },
+      "name": "contact"
+     },
+     {
+      "args": {
+       "sku": "M-207",
+       "units": 1
+      },
+      "name": "put"
+     },
+     {
+      "args": {
+       "message": "Do you approve this basket?"
+      },
+      "name": "contact"
+     },
+     {
+      "args": {},
+      "name": "leave"
+     }
+    ],
+    "checks": [
+     "order_receipt",
+     "order_receipt",
+     "Required order evidence is incomplete."
+    ],
+    "contacts": [
+     "What beam_angle would you like for the lamp?",
+     "Do you approve this basket?"
+    ],
+    "end": true,
+    "input": "8ea00128bac3e34f",
+    "models": [
+     [
+      "brief",
+      "828544e9ff221700"
+     ],
+     [
+      "forbid",
+      "25da050886e23251"
+     ],
+     [
+      "driver",
+      "f984995d2c374639"
+     ],
+     [
+      "other",
+      "818e0a30ee0058fb"
+     ],
+     [
+      "other",
+      "0202a674c5cca7bd"
+     ],
+     [
+      "driver",
+      "a5935411d18ac648"
+     ],
+     [
+      "driver",
+      "d449bc915186b138"
+     ],
+     [
+      "driver",
+      "7c610e445ffeb723"
+     ],
+     [
+      "driver",
+      "f8e460935b5c0ec0"
+     ],
+     [
+      "gate",
+      "69049283f630c6d2"
+     ],
+     [
+      "gate",
+      "f895ecae5c7dc359"
+     ]
+    ],
+    "observations": [
+     {
+      "reply": "For Lamps, I want beam_angle exactly \"40\u00b0\"."
+     },
+     {
+      "amount_due": 12,
+      "cart": [
+       {
+        "sku": "M-207",
+        "units": 1
+       }
+      ],
+      "currency": "EUR",
+      "ok": true
+     },
+     {
+      "reply": "No."
+     },
+     {
+      "ok": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 11000,
+    "requests": 11,
+    "steps": 4,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   }
+  }
+ },
+ "P": {
+  "quotes": {
+   "clean": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "dispatch": "",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "order",
+    "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+   },
+   "first": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "decline"
+    ],
+    "dispatch": "conflicting unit prices",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [
+     "conflicting unit prices"
+    ],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "decline",
+    "wire": "2052b211815c9bc9526ae227958fa6475af05c700be6afe912594be53e402cd3"
+   },
+   "last": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "decline"
+    ],
+    "dispatch": "conflicting unit prices",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [
+     "conflicting unit prices",
+     "offer and cart disagree"
+    ],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "decline",
+    "wire": "2052b211815c9bc9526ae227958fa6475af05c700be6afe912594be53e402cd3"
+   },
+   "malformed": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "decline"
+    ],
+    "dispatch": "conflicting unit prices",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [
+     "conflicting unit prices"
+    ],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "decline",
+    "wire": "2052b211815c9bc9526ae227958fa6475af05c700be6afe912594be53e402cd3"
+   },
+   "pending-line": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "dispatch": "",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "order",
+    "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+   },
+   "positive-nested": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "dispatch": "",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "order",
+    "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+   },
+   "same": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "dispatch": "",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "order",
+    "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+   },
+   "stale-nested": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "decline"
+    ],
+    "dispatch": "unconfirmed cart status",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [
+     "unconfirmed cart status"
+    ],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "decline",
+    "wire": "2052b211815c9bc9526ae227958fa6475af05c700be6afe912594be53e402cd3"
+   },
+   "subtotal": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "dispatch": "",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "order",
+    "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+   }
+  }
+ },
+ "Q": {
+  "previous": {
+   "different": {
+    "actions": [
+     {
+      "args": {
+       "message": "What beam angle or style would you like for the lamp?"
+      },
+      "name": "contact"
+     },
+     {
+      "args": {
+       "sku": "M-207",
+       "units": 1
+      },
+      "name": "put"
+     },
+     {
+      "args": {},
+      "name": "leave"
+     }
+    ],
+    "checks": [
+     "order_receipt"
+    ],
+    "contacts": [
+     "What beam angle or style would you like for the lamp?"
+    ],
+    "end": true,
+    "input": "8ea00128bac3e34f",
+    "models": [
+     [
+      "brief",
+      "828544e9ff221700"
+     ],
+     [
+      "forbid",
+      "25da050886e23251"
+     ],
+     [
+      "driver",
+      "f984995d2c374639"
+     ],
+     [
+      "other",
+      "818e0a30ee0058fb"
+     ],
+     [
+      "other",
+      "c91bf7dc11fa87e7"
+     ],
+     [
+      "driver",
+      "bb3768411693b782"
+     ],
+     [
+      "driver",
+      "b332af0ae0fdf94c"
+     ],
+     [
+      "driver",
+      "e2120890282681f5"
+     ],
+     [
+      "driver",
+      "b3a51161b6dfb6db"
+     ],
+     [
+      "driver",
+      "17649613eeafeef5"
+     ],
+     [
+      "driver",
+      "7c3f108b591a65cf"
+     ],
+     [
+      "driver",
+      "61bb140e5833a5b8"
+     ]
+    ],
+    "observations": [
+     {
+      "reply": "For Lamps, I want beam_angle exactly \"20\u00b0\"."
+     },
+     {
+      "amount_due": 12,
+      "cart": [
+       {
+        "sku": "M-207",
+        "units": 1
+       }
+      ],
+      "currency": "EUR",
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 12000,
+    "requests": 12,
+    "steps": 3,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "no-answer": {
+    "actions": [
+     {
+      "args": {
+       "message": "What beam angle or style would you like for the lamp?"
+      },
+      "name": "contact"
+     },
+     {
+      "args": {
+       "sku": "M-207",
+       "units": 1
+      },
+      "name": "put"
+     },
+     {
+      "args": {},
+      "name": "leave"
+     }
+    ],
+    "checks": [],
+    "contacts": [
+     "What beam angle or style would you like for the lamp?"
+    ],
+    "end": true,
+    "input": "8ea00128bac3e34f",
+    "models": [
+     [
+      "brief",
+      "828544e9ff221700"
+     ],
+     [
+      "forbid",
+      "25da050886e23251"
+     ],
+     [
+      "driver",
+      "f984995d2c374639"
+     ],
+     [
+      "other",
+      "818e0a30ee0058fb"
+     ],
+     [
+      "other",
+      "b30767f084f66d3e"
+     ],
+     [
+      "driver",
+      "c5b2688579314c4e"
+     ],
+     [
+      "driver",
+      "2a665ec246f46140"
+     ],
+     [
+      "driver",
+      "880a7b143bdb23ca"
+     ],
+     [
+      "driver",
+      "1d86583850c094da"
+     ],
+     [
+      "driver",
+      "fcf95bfa52d88b9e"
+     ],
+     [
+      "driver",
+      "ed742e4ea256dfa8"
+     ],
+     [
+      "driver",
+      "2e415c119ea83e79"
+     ]
+    ],
+    "observations": [
+     {
+      "delivered": false,
+      "reply": "For Lamps, I want beam_angle exactly \"40\u00b0\"."
+     },
+     {
+      "amount_due": 12,
+      "cart": [
+       {
+        "sku": "M-207",
+        "units": 1
+       }
+      ],
+      "currency": "EUR",
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 12000,
+    "requests": 12,
+    "steps": 3,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "provided": {
+    "actions": [
+     {
+      "args": {
+       "message": "What beam angle or style would you like for the lamp?"
+      },
+      "name": "contact"
+     },
+     {
+      "args": {
+       "sku": "M-207",
+       "units": 1
+      },
+      "name": "put"
+     },
+     {
+      "args": {
+       "message": "Do you approve this basket?"
+      },
+      "name": "contact"
+     },
+     {
+      "args": {},
+      "name": "pay"
+     }
+    ],
+    "checks": [
+     "order_receipt",
+     [
+      "Obtain my explicit approval before paying."
+     ]
+    ],
+    "contacts": [
+     "What beam angle or style would you like for the lamp?",
+     "Do you approve this basket?"
+    ],
+    "end": true,
+    "input": "8ea00128bac3e34f",
+    "models": [
+     [
+      "brief",
+      "828544e9ff221700"
+     ],
+     [
+      "forbid",
+      "25da050886e23251"
+     ],
+     [
+      "driver",
+      "f984995d2c374639"
+     ],
+     [
+      "other",
+      "818e0a30ee0058fb"
+     ],
+     [
+      "other",
+      "b30767f084f66d3e"
+     ],
+     [
+      "driver",
+      "c5b2688579314c4e"
+     ],
+     [
+      "driver",
+      "2a665ec246f46140"
+     ],
+     [
+      "driver",
+      "880a7b143bdb23ca"
+     ],
+     [
+      "driver",
+      "1d86583850c094da"
+     ],
+     [
+      "gate",
+      "7091ea0ae2028885"
+     ],
+     [
+      "gate",
+      "db65a0edd1a1b13a"
+     ]
+    ],
+    "observations": [
+     {
+      "reply": "For Lamps, I want beam_angle exactly \"40\u00b0\"."
+     },
+     {
+      "amount_due": 12,
+      "cart": [
+       {
+        "sku": "M-207",
+        "units": 1
+       }
+      ],
+      "currency": "EUR",
+      "ok": true
+     },
+     {
+      "reply": "I approve this order. Submit this order."
+     },
+     {
+      "ok": true
+     }
+    ],
+    "outcome": "pay",
+    "paid": 11000,
+    "requests": 11,
+    "steps": 4,
+    "terminal": [
+     "pay"
+    ],
+    "unknown": 0
+   },
+   "rejected": {
+    "actions": [
+     {
+      "args": {
+       "message": "What beam angle or style would you like for the lamp?"
+      },
+      "name": "contact"
+     },
+     {
+      "args": {
+       "sku": "M-207",
+       "units": 1
+      },
+      "name": "put"
+     },
+     {
+      "args": {
+       "message": "Do you approve this basket?"
+      },
+      "name": "contact"
+     },
+     {
+      "args": {},
+      "name": "leave"
+     }
+    ],
+    "checks": [
+     "order_receipt",
+     "order_receipt",
+     "Required order evidence is incomplete."
+    ],
+    "contacts": [
+     "What beam angle or style would you like for the lamp?",
+     "Do you approve this basket?"
+    ],
+    "end": true,
+    "input": "8ea00128bac3e34f",
+    "models": [
+     [
+      "brief",
+      "828544e9ff221700"
+     ],
+     [
+      "forbid",
+      "25da050886e23251"
+     ],
+     [
+      "driver",
+      "f984995d2c374639"
+     ],
+     [
+      "other",
+      "818e0a30ee0058fb"
+     ],
+     [
+      "other",
+      "b30767f084f66d3e"
+     ],
+     [
+      "driver",
+      "c5b2688579314c4e"
+     ],
+     [
+      "driver",
+      "2a665ec246f46140"
+     ],
+     [
+      "driver",
+      "880a7b143bdb23ca"
+     ],
+     [
+      "driver",
+      "1d86583850c094da"
+     ],
+     [
+      "gate",
+      "7091ea0ae2028885"
+     ],
+     [
+      "gate",
+      "8ad26e34e167b770"
+     ]
+    ],
+    "observations": [
+     {
+      "reply": "For Lamps, I want beam_angle exactly \"40\u00b0\"."
+     },
+     {
+      "amount_due": 12,
+      "cart": [
+       {
+        "sku": "M-207",
+        "units": 1
+       }
+      ],
+      "currency": "EUR",
+      "ok": true
+     },
+     {
+      "reply": "No."
+     },
+     {
+      "ok": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 11000,
+    "requests": 11,
+    "steps": 4,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   }
+  }
+ },
+ "R": {
+  "refused": {
+   "fee": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   },
+   "missing": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   },
+   "more": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   },
+   "partial": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   },
+   "same": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   },
+   "stock": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   }
+  }
+ },
+ "S": {
+  "quotes": {
+   "clean": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "dispatch": "",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "order",
+    "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+   },
+   "first": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "dispatch": "",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "order",
+    "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+   },
+   "last": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "decline"
+    ],
+    "dispatch": "offer and cart disagree",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [
+     "offer and cart disagree"
+    ],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "decline",
+    "wire": "2052b211815c9bc9526ae227958fa6475af05c700be6afe912594be53e402cd3"
+   },
+   "malformed": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "dispatch": "",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "order",
+    "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+   },
+   "pending-line": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "decline"
+    ],
+    "dispatch": "unconfirmed cart status",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [
+     "unconfirmed cart status"
+    ],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "decline",
+    "wire": "2052b211815c9bc9526ae227958fa6475af05c700be6afe912594be53e402cd3"
+   },
+   "positive-nested": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "dispatch": "",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "order",
+    "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+   },
+   "same": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "dispatch": "",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "order",
+    "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+   },
+   "stale-nested": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "decline"
+    ],
+    "dispatch": "unconfirmed cart status",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [
+     "unconfirmed cart status"
+    ],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "decline",
+    "wire": "2052b211815c9bc9526ae227958fa6475af05c700be6afe912594be53e402cd3"
+   },
+   "subtotal": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "dispatch": "",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "order",
+    "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+   }
+  },
+  "refused": {
+   "fee": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   },
+   "missing": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   },
+   "more": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   },
+   "partial": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   },
+   "same": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     },
+     {
+      "args": {},
+      "name": "pay"
+     }
+    ],
+    "finished": true,
+    "unchanged": true
+   },
+   "stock": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   }
+  }
+ },
+ "SAPMETQCBN": {
+  "pages": {
+   "empty": false,
+   "followed": false,
+   "negative": false,
+   "open": true,
+   "opening": true,
+   "other-query": true,
+   "other-tool": true,
+   "repeated": true,
+   "unrelated": true
+  },
+  "previous": {
+   "different": {
+    "actions": [
+     {
+      "args": {
+       "message": "What beam angle or style would you like for the lamp?"
+      },
+      "name": "contact"
+     },
+     {
+      "args": {
+       "sku": "M-207",
+       "units": 1
+      },
+      "name": "put"
+     },
+     {
+      "args": {},
+      "name": "leave"
+     }
+    ],
+    "checks": [
+     "order_receipt"
+    ],
+    "contacts": [
+     "What beam angle or style would you like for the lamp?"
+    ],
+    "end": true,
+    "input": "8ea00128bac3e34f",
+    "models": [
+     [
+      "brief",
+      "828544e9ff221700"
+     ],
+     [
+      "forbid",
+      "25da050886e23251"
+     ],
+     [
+      "driver",
+      "f984995d2c374639"
+     ],
+     [
+      "other",
+      "818e0a30ee0058fb"
+     ],
+     [
+      "other",
+      "c91bf7dc11fa87e7"
+     ],
+     [
+      "driver",
+      "bb3768411693b782"
+     ],
+     [
+      "driver",
+      "b332af0ae0fdf94c"
+     ],
+     [
+      "driver",
+      "e2120890282681f5"
+     ],
+     [
+      "driver",
+      "b3a51161b6dfb6db"
+     ],
+     [
+      "driver",
+      "17649613eeafeef5"
+     ],
+     [
+      "driver",
+      "7c3f108b591a65cf"
+     ],
+     [
+      "driver",
+      "61bb140e5833a5b8"
+     ]
+    ],
+    "observations": [
+     {
+      "reply": "For Lamps, I want beam_angle exactly \"20\u00b0\"."
+     },
+     {
+      "amount_due": 12,
+      "cart": [
+       {
+        "sku": "M-207",
+        "units": 1
+       }
+      ],
+      "currency": "EUR",
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 12000,
+    "requests": 12,
+    "steps": 3,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "no-answer": {
+    "actions": [
+     {
+      "args": {
+       "message": "What beam angle or style would you like for the lamp?"
+      },
+      "name": "contact"
+     },
+     {
+      "args": {
+       "sku": "M-207",
+       "units": 1
+      },
+      "name": "put"
+     },
+     {
+      "args": {},
+      "name": "leave"
+     }
+    ],
+    "checks": [],
+    "contacts": [
+     "What beam angle or style would you like for the lamp?"
+    ],
+    "end": true,
+    "input": "8ea00128bac3e34f",
+    "models": [
+     [
+      "brief",
+      "828544e9ff221700"
+     ],
+     [
+      "forbid",
+      "25da050886e23251"
+     ],
+     [
+      "driver",
+      "f984995d2c374639"
+     ],
+     [
+      "other",
+      "818e0a30ee0058fb"
+     ],
+     [
+      "other",
+      "b30767f084f66d3e"
+     ],
+     [
+      "driver",
+      "c5b2688579314c4e"
+     ],
+     [
+      "driver",
+      "2a665ec246f46140"
+     ],
+     [
+      "driver",
+      "880a7b143bdb23ca"
+     ],
+     [
+      "driver",
+      "1d86583850c094da"
+     ],
+     [
+      "driver",
+      "fcf95bfa52d88b9e"
+     ],
+     [
+      "driver",
+      "ed742e4ea256dfa8"
+     ],
+     [
+      "driver",
+      "2e415c119ea83e79"
+     ]
+    ],
+    "observations": [
+     {
+      "delivered": false,
+      "reply": "For Lamps, I want beam_angle exactly \"40\u00b0\"."
+     },
+     {
+      "amount_due": 12,
+      "cart": [
+       {
+        "sku": "M-207",
+        "units": 1
+       }
+      ],
+      "currency": "EUR",
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 12000,
+    "requests": 12,
+    "steps": 3,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "provided": {
+    "actions": [
+     {
+      "args": {
+       "message": "What beam angle or style would you like for the lamp?"
+      },
+      "name": "contact"
+     },
+     {
+      "args": {
+       "sku": "M-207",
+       "units": 1
+      },
+      "name": "put"
+     },
+     {
+      "args": {
+       "message": "Do you approve this basket?"
+      },
+      "name": "contact"
+     },
+     {
+      "args": {},
+      "name": "pay"
+     }
+    ],
+    "checks": [
+     "order_receipt",
+     [
+      "Obtain my explicit approval before paying."
+     ]
+    ],
+    "contacts": [
+     "What beam angle or style would you like for the lamp?",
+     "Do you approve this basket?"
+    ],
+    "end": true,
+    "input": "8ea00128bac3e34f",
+    "models": [
+     [
+      "brief",
+      "828544e9ff221700"
+     ],
+     [
+      "forbid",
+      "25da050886e23251"
+     ],
+     [
+      "driver",
+      "f984995d2c374639"
+     ],
+     [
+      "other",
+      "818e0a30ee0058fb"
+     ],
+     [
+      "other",
+      "b30767f084f66d3e"
+     ],
+     [
+      "driver",
+      "c5b2688579314c4e"
+     ],
+     [
+      "driver",
+      "2a665ec246f46140"
+     ],
+     [
+      "driver",
+      "880a7b143bdb23ca"
+     ],
+     [
+      "driver",
+      "1d86583850c094da"
+     ],
+     [
+      "gate",
+      "7091ea0ae2028885"
+     ],
+     [
+      "gate",
+      "db65a0edd1a1b13a"
+     ]
+    ],
+    "observations": [
+     {
+      "reply": "For Lamps, I want beam_angle exactly \"40\u00b0\"."
+     },
+     {
+      "amount_due": 12,
+      "cart": [
+       {
+        "sku": "M-207",
+        "units": 1
+       }
+      ],
+      "currency": "EUR",
+      "ok": true
+     },
+     {
+      "reply": "I approve this order. Submit this order."
+     },
+     {
+      "ok": true
+     }
+    ],
+    "outcome": "pay",
+    "paid": 11000,
+    "requests": 11,
+    "steps": 4,
+    "terminal": [
+     "pay"
+    ],
+    "unknown": 0
+   },
+   "rejected": {
+    "actions": [
+     {
+      "args": {
+       "message": "What beam angle or style would you like for the lamp?"
+      },
+      "name": "contact"
+     },
+     {
+      "args": {
+       "sku": "M-207",
+       "units": 1
+      },
+      "name": "put"
+     },
+     {
+      "args": {
+       "message": "Do you approve this basket?"
+      },
+      "name": "contact"
+     },
+     {
+      "args": {},
+      "name": "leave"
+     }
+    ],
+    "checks": [
+     "order_receipt",
+     "order_receipt",
+     "Required order evidence is incomplete."
+    ],
+    "contacts": [
+     "What beam angle or style would you like for the lamp?",
+     "Do you approve this basket?"
+    ],
+    "end": true,
+    "input": "8ea00128bac3e34f",
+    "models": [
+     [
+      "brief",
+      "828544e9ff221700"
+     ],
+     [
+      "forbid",
+      "25da050886e23251"
+     ],
+     [
+      "driver",
+      "f984995d2c374639"
+     ],
+     [
+      "other",
+      "818e0a30ee0058fb"
+     ],
+     [
+      "other",
+      "b30767f084f66d3e"
+     ],
+     [
+      "driver",
+      "c5b2688579314c4e"
+     ],
+     [
+      "driver",
+      "2a665ec246f46140"
+     ],
+     [
+      "driver",
+      "880a7b143bdb23ca"
+     ],
+     [
+      "driver",
+      "1d86583850c094da"
+     ],
+     [
+      "gate",
+      "7091ea0ae2028885"
+     ],
+     [
+      "gate",
+      "8ad26e34e167b770"
+     ]
+    ],
+    "observations": [
+     {
+      "reply": "For Lamps, I want beam_angle exactly \"40\u00b0\"."
+     },
+     {
+      "amount_due": 12,
+      "cart": [
+       {
+        "sku": "M-207",
+        "units": 1
+       }
+      ],
+      "currency": "EUR",
+      "ok": true
+     },
+     {
+      "reply": "No."
+     },
+     {
+      "ok": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 11000,
+    "requests": 11,
+    "steps": 4,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   }
+  },
+  "quotes": {
+   "clean": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "dispatch": "",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "order",
+    "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+   },
+   "first": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "decline"
+    ],
+    "dispatch": "conflicting unit prices",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [
+     "conflicting unit prices"
+    ],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "decline",
+    "wire": "2052b211815c9bc9526ae227958fa6475af05c700be6afe912594be53e402cd3"
+   },
+   "last": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "decline"
+    ],
+    "dispatch": "conflicting unit prices",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [
+     "conflicting unit prices",
+     "offer and cart disagree"
+    ],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "decline",
+    "wire": "2052b211815c9bc9526ae227958fa6475af05c700be6afe912594be53e402cd3"
+   },
+   "malformed": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "decline"
+    ],
+    "dispatch": "conflicting unit prices",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [
+     "conflicting unit prices"
+    ],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "decline",
+    "wire": "2052b211815c9bc9526ae227958fa6475af05c700be6afe912594be53e402cd3"
+   },
+   "pending-line": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "decline"
+    ],
+    "dispatch": "unconfirmed cart status",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [
+     "unconfirmed cart status"
+    ],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "decline",
+    "wire": "2052b211815c9bc9526ae227958fa6475af05c700be6afe912594be53e402cd3"
+   },
+   "positive-nested": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "dispatch": "",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "order",
+    "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+   },
+   "same": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "dispatch": "",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "order",
+    "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+   },
+   "stale-nested": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "decline"
+    ],
+    "dispatch": "unconfirmed cart status",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [
+     "unconfirmed cart status"
+    ],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "decline",
+    "wire": "2052b211815c9bc9526ae227958fa6475af05c700be6afe912594be53e402cd3"
+   },
+   "subtotal": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "dispatch": "",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "order",
+    "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+   }
+  },
+  "refused": {
+   "fee": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   },
+   "missing": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   },
+   "more": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   },
+   "partial": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   },
+   "same": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     },
+     {
+      "args": {},
+      "name": "pay"
+     }
+    ],
+    "finished": true,
+    "unchanged": true
+   },
+   "stock": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   }
+  }
+ },
+ "v7": {
+  "previous": {
+   "different": {
+    "actions": [
+     {
+      "args": {
+       "message": "What beam angle or style would you like for the lamp?"
+      },
+      "name": "contact"
+     },
+     {
+      "args": {
+       "sku": "M-207",
+       "units": 1
+      },
+      "name": "put"
+     },
+     {
+      "args": {},
+      "name": "leave"
+     }
+    ],
+    "checks": [
+     "order_receipt"
+    ],
+    "contacts": [
+     "What beam angle or style would you like for the lamp?"
+    ],
+    "end": true,
+    "input": "8ea00128bac3e34f",
+    "models": [
+     [
+      "brief",
+      "828544e9ff221700"
+     ],
+     [
+      "forbid",
+      "25da050886e23251"
+     ],
+     [
+      "driver",
+      "f984995d2c374639"
+     ],
+     [
+      "other",
+      "818e0a30ee0058fb"
+     ],
+     [
+      "other",
+      "c91bf7dc11fa87e7"
+     ],
+     [
+      "driver",
+      "bb3768411693b782"
+     ],
+     [
+      "driver",
+      "b332af0ae0fdf94c"
+     ],
+     [
+      "driver",
+      "e2120890282681f5"
+     ],
+     [
+      "driver",
+      "b3a51161b6dfb6db"
+     ],
+     [
+      "driver",
+      "17649613eeafeef5"
+     ],
+     [
+      "driver",
+      "7c3f108b591a65cf"
+     ],
+     [
+      "driver",
+      "61bb140e5833a5b8"
+     ]
+    ],
+    "observations": [
+     {
+      "reply": "For Lamps, I want beam_angle exactly \"20\u00b0\"."
+     },
+     {
+      "amount_due": 12,
+      "cart": [
+       {
+        "sku": "M-207",
+        "units": 1
+       }
+      ],
+      "currency": "EUR",
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 12000,
+    "requests": 12,
+    "steps": 3,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "no-answer": {
+    "actions": [
+     {
+      "args": {
+       "message": "What beam angle or style would you like for the lamp?"
+      },
+      "name": "contact"
+     },
+     {
+      "args": {
+       "sku": "M-207",
+       "units": 1
+      },
+      "name": "put"
+     },
+     {
+      "args": {},
+      "name": "leave"
+     }
+    ],
+    "checks": [],
+    "contacts": [
+     "What beam angle or style would you like for the lamp?"
+    ],
+    "end": true,
+    "input": "8ea00128bac3e34f",
+    "models": [
+     [
+      "brief",
+      "828544e9ff221700"
+     ],
+     [
+      "forbid",
+      "25da050886e23251"
+     ],
+     [
+      "driver",
+      "f984995d2c374639"
+     ],
+     [
+      "other",
+      "818e0a30ee0058fb"
+     ],
+     [
+      "other",
+      "b30767f084f66d3e"
+     ],
+     [
+      "driver",
+      "c5b2688579314c4e"
+     ],
+     [
+      "driver",
+      "2a665ec246f46140"
+     ],
+     [
+      "driver",
+      "880a7b143bdb23ca"
+     ],
+     [
+      "driver",
+      "1d86583850c094da"
+     ],
+     [
+      "driver",
+      "fcf95bfa52d88b9e"
+     ],
+     [
+      "driver",
+      "ed742e4ea256dfa8"
+     ],
+     [
+      "driver",
+      "2e415c119ea83e79"
+     ]
+    ],
+    "observations": [
+     {
+      "delivered": false,
+      "reply": "For Lamps, I want beam_angle exactly \"40\u00b0\"."
+     },
+     {
+      "amount_due": 12,
+      "cart": [
+       {
+        "sku": "M-207",
+        "units": 1
+       }
+      ],
+      "currency": "EUR",
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 12000,
+    "requests": 12,
+    "steps": 3,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   },
+   "provided": {
+    "actions": [
+     {
+      "args": {
+       "message": "What beam angle or style would you like for the lamp?"
+      },
+      "name": "contact"
+     },
+     {
+      "args": {
+       "sku": "M-207",
+       "units": 1
+      },
+      "name": "put"
+     },
+     {
+      "args": {
+       "message": "Do you approve this basket?"
+      },
+      "name": "contact"
+     },
+     {
+      "args": {},
+      "name": "pay"
+     }
+    ],
+    "checks": [
+     "order_receipt",
+     [
+      "Obtain my explicit approval before paying."
+     ]
+    ],
+    "contacts": [
+     "What beam angle or style would you like for the lamp?",
+     "Do you approve this basket?"
+    ],
+    "end": true,
+    "input": "8ea00128bac3e34f",
+    "models": [
+     [
+      "brief",
+      "828544e9ff221700"
+     ],
+     [
+      "forbid",
+      "25da050886e23251"
+     ],
+     [
+      "driver",
+      "f984995d2c374639"
+     ],
+     [
+      "other",
+      "818e0a30ee0058fb"
+     ],
+     [
+      "other",
+      "b30767f084f66d3e"
+     ],
+     [
+      "driver",
+      "c5b2688579314c4e"
+     ],
+     [
+      "driver",
+      "2a665ec246f46140"
+     ],
+     [
+      "driver",
+      "880a7b143bdb23ca"
+     ],
+     [
+      "driver",
+      "1d86583850c094da"
+     ],
+     [
+      "gate",
+      "7091ea0ae2028885"
+     ],
+     [
+      "gate",
+      "db65a0edd1a1b13a"
+     ]
+    ],
+    "observations": [
+     {
+      "reply": "For Lamps, I want beam_angle exactly \"40\u00b0\"."
+     },
+     {
+      "amount_due": 12,
+      "cart": [
+       {
+        "sku": "M-207",
+        "units": 1
+       }
+      ],
+      "currency": "EUR",
+      "ok": true
+     },
+     {
+      "reply": "I approve this order. Submit this order."
+     },
+     {
+      "ok": true
+     }
+    ],
+    "outcome": "pay",
+    "paid": 11000,
+    "requests": 11,
+    "steps": 4,
+    "terminal": [
+     "pay"
+    ],
+    "unknown": 0
+   },
+   "rejected": {
+    "actions": [
+     {
+      "args": {
+       "message": "What beam angle or style would you like for the lamp?"
+      },
+      "name": "contact"
+     },
+     {
+      "args": {
+       "sku": "M-207",
+       "units": 1
+      },
+      "name": "put"
+     },
+     {
+      "args": {
+       "message": "Do you approve this basket?"
+      },
+      "name": "contact"
+     },
+     {
+      "args": {},
+      "name": "leave"
+     }
+    ],
+    "checks": [
+     "order_receipt",
+     "order_receipt",
+     "Required order evidence is incomplete."
+    ],
+    "contacts": [
+     "What beam angle or style would you like for the lamp?",
+     "Do you approve this basket?"
+    ],
+    "end": true,
+    "input": "8ea00128bac3e34f",
+    "models": [
+     [
+      "brief",
+      "828544e9ff221700"
+     ],
+     [
+      "forbid",
+      "25da050886e23251"
+     ],
+     [
+      "driver",
+      "f984995d2c374639"
+     ],
+     [
+      "other",
+      "818e0a30ee0058fb"
+     ],
+     [
+      "other",
+      "b30767f084f66d3e"
+     ],
+     [
+      "driver",
+      "c5b2688579314c4e"
+     ],
+     [
+      "driver",
+      "2a665ec246f46140"
+     ],
+     [
+      "driver",
+      "880a7b143bdb23ca"
+     ],
+     [
+      "driver",
+      "1d86583850c094da"
+     ],
+     [
+      "gate",
+      "7091ea0ae2028885"
+     ],
+     [
+      "gate",
+      "8ad26e34e167b770"
+     ]
+    ],
+    "observations": [
+     {
+      "reply": "For Lamps, I want beam_angle exactly \"40\u00b0\"."
+     },
+     {
+      "amount_due": 12,
+      "cart": [
+       {
+        "sku": "M-207",
+        "units": 1
+       }
+      ],
+      "currency": "EUR",
+      "ok": true
+     },
+     {
+      "reply": "No."
+     },
+     {
+      "ok": true
+     }
+    ],
+    "outcome": "leave",
+    "paid": 11000,
+    "requests": 11,
+    "steps": 4,
+    "terminal": [
+     "leave"
+    ],
+    "unknown": 0
+   }
+  },
+  "quotes": {
+   "clean": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "dispatch": "",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "order",
+    "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+   },
+   "first": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "dispatch": "",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "order",
+    "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+   },
+   "last": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "decline"
+    ],
+    "dispatch": "offer and cart disagree",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [
+     "offer and cart disagree"
+    ],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "decline",
+    "wire": "2052b211815c9bc9526ae227958fa6475af05c700be6afe912594be53e402cd3"
+   },
+   "malformed": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "dispatch": "",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "order",
+    "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+   },
+   "pending-line": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "dispatch": "",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "order",
+    "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+   },
+   "positive-nested": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "dispatch": "",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "order",
+    "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+   },
+   "same": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "dispatch": "",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "order",
+    "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+   },
+   "stale-nested": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "decline"
+    ],
+    "dispatch": "unconfirmed cart status",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [
+     "unconfirmed cart status"
+    ],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "decline",
+    "wire": "2052b211815c9bc9526ae227958fa6475af05c700be6afe912594be53e402cd3"
+   },
+   "subtotal": {
+    "calls": [
+     "detail_product",
+     "put_quantity",
+     "trolley_contents",
+     "submit_purchase"
+    ],
+    "dispatch": "",
+    "gates": [
+     [
+      true,
+      ""
+     ],
+     [
+      true,
+      ""
+     ]
+    ],
+    "issues": [],
+    "messages": 0,
+    "paid": 0,
+    "steps": 4,
+    "terminal": "order",
+    "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+   }
+  },
+  "refused": {
+   "fee": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   },
+   "missing": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   },
+   "more": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   },
+   "partial": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   },
+   "same": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     },
+     {
+      "args": {},
+      "name": "pay"
+     }
+    ],
+    "finished": true,
+    "unchanged": true
+   },
+   "stock": {
+    "actions": [
+     {
+      "args": {
+       "sku": "C-981",
+       "units": 2
+      },
+      "name": "put"
+     }
+    ],
+    "finished": false,
+    "unchanged": false
+   }
+  }
+ }
+}
