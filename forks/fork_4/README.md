@@ -305,3 +305,7 @@ The [v22 decision](update-plan-agent-v22-2026-12-18.md) selects `OTPRADLHVY` in 
 ## December 18 · v22 implementation
 
 The [v22 build](analysis/v22-build/README.md) implements the [approved plan](update-plan-agent-v22-2026-12-18.md) byte for byte. [Both physical files](analysis/v22-build/out/verified.json) reproduce all 46 planning panels and retain 504 correct outcomes in 511 graded cases. New checks preserve all ten required payment retries and recover two late replacements and four authorized purchases. [The currency comparison](analysis/v22-build/out/new-currency.json) isolates a remaining CZK gap. The open issues keep release on hold.
+
+## December 18 · v22 freeze
+
+The [shared writer](analysis/v22-build/freeze.py) froze [v22](agent_v22.py) from `a7fc97c79e0c0c3899c9cf3d1950e57c16d0cdfe`. The source, distribution and version file are identical at 886,559 bytes with SHA-256 `6d62cc5da8a83227d373fb4f349c4bf5512bbf05d397d8d81a0067c5196967d5`. The [freeze gate](dist/gate-v22.json) passed 426 comparisons. Only the comparison count changed from the [build gate](analysis/v22-build/out/build.json). The v20 and v21 archives, records and gates still match their earlier commits. The [version record](agent_v22.json) has no paid evaluation or submission. [Known limitations](analysis/v22-build/README.md) keep release on hold.
