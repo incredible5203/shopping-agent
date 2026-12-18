@@ -52,3 +52,14 @@ These are findings about the reference. No repair, plan approval, new release or
 The working source and distribution now match v1. The original v0 remains byte-identical to MAGIC v3. The update binds required approval and reporting to the current order, checks quantities, competing item assignments, stock, price and currency before payment, and separates a rejected checkout from one whose result is unknown. Every inference attempt shares a per-episode reservation ledger. Search, interview scheduling and ranking remain separate work.
 
 The 36 paired simulations changed 21 action sequences and raised inference requests from 198 to 224. Two uncertain payments and one ambiguous ending stayed open. No duplicate payment or conflicting decline followed either uncertain payment. These unresolved outcomes and the effect of shorter model outputs on task quality remain release concerns. No live score or run cost was measured.
+
+## v2 development decision · 2026-12-18
+
+[Final scope, dependencies and rollback](update-plan-agent-v2-Codex-2026-12-18.md) · [protocol](analysis/v2-plan/protocol.md) · [caller and state map](analysis/v2-plan/dependencies.json) · [public observations](analysis/v2-plan/released.json) · [68 paired episodes](analysis/v2-plan/paired.csv) · [trials](analysis/v2-plan/study.json) · [adverse cases](analysis/v2-plan/challenge.json) · [decision](analysis/v2-plan/decision.json) · [verify](analysis/v2-plan/verify.py)
+
+| Decision | Evidence and limits |
+| --- | --- |
+| Couple single-action transport, same-step recovery and terminal state. Resolve roles from explicit schema evidence. | A lost receipt can be recovered without a second accepted purchase. A confirmed pending order and an opaque terminal remain open. Three public families use a shared tool, including 46 passing episodes. |
+| Verify the operation the shopper authorized. Check decline receipts, unresolved fees and partial cart writes together with freshness. | An inference shortcut paid after consent to search. Reject it. Keep required verification even at a short clock. Preserve an explicit unchanged refusal and require fresh evidence after ambiguous edits. |
+| Pause only when the current order check finds a problem and the remaining steps cannot cover repair. | The selected trial reduces simulated requests from 224 to 193 on the original 36. A blanket stop loses three feasible corrections. In 32 further runs, ordinary completions rise from 22 to 25, including three newly open cases where earlier completion lacked evidence. |
+| Keep other work separate and release on hold. | No general interview, search, ranking or model-budget change is selected. These are disposable comparisons. v1 remains the latest frozen artifact. No paid result, v2 artifact or submission was created. |
