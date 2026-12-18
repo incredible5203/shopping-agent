@@ -1,6 +1,6 @@
 # fork_5 · MAGIC v3
 
-**Frozen at [v9](agent_v9.py) on 2026-12-18.** Release remains on hold. [Checks and limitations](analysis/v9/README.md) · [Version record](agent_v9.json)
+**Frozen at [v10](agent_v10.py) on 2026-12-18.** Release remains on hold. [Checks and limitations](analysis/v10/README.md) · [Version record](agent_v10.json)
 
 | Provenance | Record |
 | --- | --- |
@@ -27,6 +27,7 @@ The user selected MAGIC v3 and requested an exact reference. Its public record c
 | [v7](agent_v7.py) · 2026-12-18 | `d66f521a97c90edaada6ce50bf31035fa23a8954` · no added identity | 842,685 · `2db9f1e14fa37b78d51eff21e834889f2232fd70769132fb1fc317b9bce199e7` | [Record](agent_v7.json) · [build](analysis/v7/build.json) · [comparison](analysis/v7/audit.json) · [offline checks](analysis/v7/checks.json) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 | [v8](agent_v8.py) · 2026-12-18 | `fcb2d0b1ebec0bdb2ffa6782bd31d6b9bd6963b9` · no added identity | 848,776 · `a606f7568c9fac7fa21a077067a3531e44aaa109a16533c462b034038acd161e` | [Record](agent_v8.json) · [build](analysis/v8/gates.json) · [comparison](analysis/v8/audit.json) · [offline checks](analysis/v8/checks.json) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 | [v9](agent_v9.py) · 2026-12-18 | `5b7937aaa2f98c709e53c17d155bb7fbfdbcf513` · no added identity | 849,561 · `0d517997b66e372b8e01c858816b23aa5a2b58791c8d0a88f9077befcf08c654` | [Record](agent_v9.json) · [build](analysis/v9/gates.json) · [comparison](analysis/v9/audit.json) · [offline checks](analysis/v9/checks.json) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
+| [v10](agent_v10.py) · 2026-12-18 | `e4ed20c7c3f9eca699ef716888e512b060a004ff` · no added identity | 852,898 · `a440004065b50b7faa932db829fe39ca3614fa04133a2944739f34ad266703d7` | [Record](agent_v10.json) · [build](analysis/v10/gates.json) · [comparison](analysis/v10/audit.json) · [offline checks](analysis/v10/README.md) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 
 All four v0 copies matched at capture. The 900,000-byte exclusive limit leaves room for 77,976 bytes. The builder found 495 comments and no new team identity, task-identity or security findings. Structural and prompt Jaccard against the source both equal 1.0. No substantive change was made. The builder's diagnostic similarity flag does not establish originality. Its closest other fork by structure was fork_2 v0 (0.478304 structural, 0.914701 prompt, 728 normalized function matches). These measurements alone cannot establish lineage.
 
@@ -216,3 +217,13 @@ The 37 planned store histories, 25 sequences, 12 selected interaction cases, 2,6
 The next implementation will validate an assigned basket reader at dispatch, separate availability from ordered quantity and bind a narrow class of additional shopper instructions to an observed product key. The frozen v9 source and distribution remain unchanged.
 
 The selected offline trial prevents all 18 risky reader calls, recovers six healthy stock cases and stops eleven payments with unreliable evidence. In 216 property cases it preserves all 105 previously verified purchases. Of 84 unsupported purchases, 21 become verified purchases, 48 stop and 15 remain. Eighteen feasible refusals also remain. A looser quote policy violated explicit inventory floors. Both proposed early loop exits lost later recoveries. Those changes and expanded price advice are excluded. Release remains on hold. No paid v9 run, v10 build or submission occurred.
+
+## v10 freeze · 2026-12-18
+
+[Implementation and verification](analysis/v10/README.md) · [Decision](update-plan-agent-v10-Codex-2026-12-18.md) · [Additional traces](analysis/v10/additional.json) · [Source comparisons](analysis/v10/audit.json) · [Verifier](analysis/v10/verify.py)
+
+The working source, distribution and frozen v10 match. The dispatcher checks the authority of the assigned basket reader before a tool call. Count learning, cart summaries and payment validation separate inventory from the ordered quantity. Product selection and payment share proof of a narrowly scoped final shopper instruction. The summary change closes an additional path where availability alone could appear as an ordered count.
+
+All 378 primary cases, 69 planned boundary probes and 10,703 earlier decision records reproduce the selected results. Eight new paired stores exercise the five changed methods. Twelve additional reader checks and fourteen instruction controls also pass. Risky simulated calls fall from 18 to zero, with seven fewer payments and 224 additional scripted model requests on that schedule. Six healthy stock cases recover and eleven unreliable payments stop. Verified purchases in the property comparison rise from 105 to 126, with 15 unsupported purchases and 18 feasible refusals remaining.
+
+The reader vocabulary is restrictive. Repeated proposals, missed properties, missing-line recovery and price coverage remain open. No new paid evaluation or submission occurred. Release remains on hold.
