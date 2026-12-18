@@ -10,6 +10,13 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 18, 2026.** The [v40 paid simulation and safety review](analysis/v41-plan/review-agent-v40-Codex.md)
+traces false declines, field mismatches, approval and intervening edits.
+The [v41 plan](update-plan-agent-v41-Codex-2026-12-18.md) selects five tested
+safety changes and excludes broader payment recognition after wrong purchases.
+See the [offline evidence audit](analysis/v41-plan/audit-Codex.py) and
+[reproduction procedure](analysis/v41-plan/reproduce-Codex.sh). Submission remains blocked.
+
 **December 18, 2026.** [Frozen v40](freeze-agent-v40-Codex-2026-12-18.md)
 matches the [verified build](build-log-agent-v40-Codex.md) and the
 [approved selection and payment changes](update-plan-agent-v40-Codex-2026-12-18.md).
