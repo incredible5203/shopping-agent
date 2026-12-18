@@ -1,0 +1,2069 @@
+{
+ "boundaries": {
+  "echo/again": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "echo/broke": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/cancel": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "order cancelled",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/dropped": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/error": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "echo/held": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/known": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "echo/low": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "echo/no-receipt": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/partial": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "echo/pending": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "previous order unresolved",
+   "messages": 0,
+   "paid": 0,
+   "pending": true,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/previous": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/read-again": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "echo/shared": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/tight": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/time": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/unassigned": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/wrong-count": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/cancel": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/clean": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/error": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/expired": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/explicit": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/failed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/incomplete": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/negative": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/partial": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/pending": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/stale": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/status": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/unapplied": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/unconfirmed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/cancel": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/clean": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/error": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/expired": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/explicit": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/failed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/incomplete": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/negative": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/partial": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/pending": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/stale": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/status": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/unapplied": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/unconfirmed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  }
+ },
+ "entrypoint": {
+  "CartGate._state": {
+   "alternate-offer": 1,
+   "category": 1,
+   "currency": 1,
+   "declined": 1,
+   "echo": 1,
+   "echo-absent": 1,
+   "echo-bogus": 1,
+   "echo-count": 1,
+   "echo-denied": 1,
+   "echo-duplicate": 1,
+   "echo-effect": 1,
+   "echo-error": 1,
+   "echo-extra": 1,
+   "echo-false": 1,
+   "echo-fee": 1,
+   "echo-gloss": 1,
+   "echo-hide": 1,
+   "echo-late": 1,
+   "echo-line": 1,
+   "echo-missing": 1,
+   "echo-mixed": 1,
+   "echo-opaque": 1,
+   "echo-partial": 1,
+   "echo-price": 1,
+   "echo-rejected": 1,
+   "echo-required": 1,
+   "echo-revised": 1,
+   "echo-short": 1,
+   "echo-tight": 1,
+   "echo-time": 1,
+   "echo-total": 1,
+   "echo-unclear": 1,
+   "echo-wrong": 1,
+   "expired": 1,
+   "extra": 1,
+   "gloss": 1,
+   "insufficient": 1,
+   "missing": 1,
+   "negative": 1,
+   "nested": 1,
+   "no-price": 1,
+   "no-stock": 1,
+   "no-title": 1,
+   "no-unit": 1,
+   "other-id": 1,
+   "over-limit": 1,
+   "partial": 1,
+   "pick": 1,
+   "pick-absent": 1,
+   "pick-broad": 1,
+   "pick-change": 1,
+   "pick-echo": 1,
+   "pick-empty": 1,
+   "pick-gone": 1,
+   "pick-ignore": 1,
+   "pick-late": 1,
+   "pick-missing": 1,
+   "pick-missing-ignore": 1,
+   "pick-other": 1,
+   "pick-price": 1,
+   "pick-tie": 1,
+   "pick-unknown": 1,
+   "price": 1,
+   "reserved": 1,
+   "restricted": 1,
+   "same": 1,
+   "short": 1,
+   "snapshot-clean": 1,
+   "snapshot-incomplete": 1,
+   "snapshot-line": 1,
+   "snapshot-pending": 1,
+   "snapshot-stale": 1,
+   "stale": 1,
+   "status": 1,
+   "stock": 1,
+   "surcharge": 1,
+   "title": 1,
+   "unavailable": 1,
+   "uncertain": 1
+  },
+  "CartGate.gate": {
+   "alternate-offer": 1,
+   "category": 3,
+   "currency": 3,
+   "declined": 3,
+   "echo": 1,
+   "echo-absent": 3,
+   "echo-bogus": 3,
+   "echo-count": 3,
+   "echo-denied": 3,
+   "echo-duplicate": 3,
+   "echo-effect": 3,
+   "echo-error": 3,
+   "echo-extra": 3,
+   "echo-false": 1,
+   "echo-fee": 3,
+   "echo-gloss": 3,
+   "echo-hide": 3,
+   "echo-late": 3,
+   "echo-line": 3,
+   "echo-missing": 3,
+   "echo-mixed": 3,
+   "echo-opaque": 3,
+   "echo-partial": 3,
+   "echo-price": 3,
+   "echo-rejected": 1,
+   "echo-required": 3,
+   "echo-revised": 3,
+   "echo-short": 3,
+   "echo-tight": 4,
+   "echo-time": 3,
+   "echo-total": 3,
+   "echo-unclear": 1,
+   "echo-wrong": 3,
+   "expired": 1,
+   "extra": 3,
+   "gloss": 3,
+   "insufficient": 3,
+   "missing": 3,
+   "negative": 3,
+   "nested": 3,
+   "no-price": 3,
+   "no-stock": 3,
+   "no-title": 3,
+   "no-unit": 3,
+   "other-id": 3,
+   "over-limit": 3,
+   "partial": 3,
+   "pick": 1,
+   "pick-absent": 3,
+   "pick-broad": 1,
+   "pick-change": 3,
+   "pick-echo": 1,
+   "pick-empty": 3,
+   "pick-gone": 3,
+   "pick-ignore": 3,
+   "pick-late": 3,
+   "pick-missing": 1,
+   "pick-missing-ignore": 3,
+   "pick-other": 3,
+   "pick-price": 3,
+   "pick-tie": 3,
+   "pick-unknown": 3,
+   "price": 3,
+   "reserved": 1,
+   "restricted": 3,
+   "same": 1,
+   "short": 3,
+   "snapshot-clean": 1,
+   "snapshot-incomplete": 3,
+   "snapshot-line": 3,
+   "snapshot-pending": 3,
+   "snapshot-stale": 3,
+   "stale": 3,
+   "status": 3,
+   "stock": 3,
+   "surcharge": 3,
+   "title": 3,
+   "unavailable": 3,
+   "uncertain": 1
+  },
+  "CartGate.read_basket": {
+   "alternate-offer": 1,
+   "category": 1,
+   "currency": 1,
+   "declined": 1,
+   "echo": 19,
+   "echo-absent": 1,
+   "echo-bogus": 1,
+   "echo-count": 1,
+   "echo-denied": 18,
+   "echo-duplicate": 2,
+   "echo-effect": 1,
+   "echo-error": 1,
+   "echo-extra": 1,
+   "echo-false": 1,
+   "echo-fee": 1,
+   "echo-gloss": 23,
+   "echo-hide": 1,
+   "echo-late": 20,
+   "echo-line": 1,
+   "echo-missing": 1,
+   "echo-mixed": 1,
+   "echo-opaque": 1,
+   "echo-partial": 1,
+   "echo-price": 2,
+   "echo-rejected": 1,
+   "echo-required": 1,
+   "echo-revised": 1,
+   "echo-short": 21,
+   "echo-tight": 1,
+   "echo-time": 1,
+   "echo-total": 1,
+   "echo-unclear": 19,
+   "echo-wrong": 1,
+   "expired": 1,
+   "extra": 1,
+   "gloss": 1,
+   "insufficient": 1,
+   "missing": 1,
+   "negative": 1,
+   "nested": 1,
+   "no-price": 1,
+   "no-stock": 1,
+   "no-title": 1,
+   "no-unit": 1,
+   "other-id": 1,
+   "over-limit": 1,
+   "partial": 1,
+   "pick": 1,
+   "pick-absent": 1,
+   "pick-broad": 1,
+   "pick-change": 1,
+   "pick-echo": 19,
+   "pick-empty": 1,
+   "pick-gone": 1,
+   "pick-ignore": 1,
+   "pick-late": 1,
+   "pick-missing": 1,
+   "pick-missing-ignore": 1,
+   "pick-other": 1,
+   "pick-price": 1,
+   "pick-tie": 1,
+   "pick-unknown": 1,
+   "price": 1,
+   "reserved": 1,
+   "restricted": 1,
+   "same": 1,
+   "short": 1,
+   "snapshot-clean": 1,
+   "snapshot-incomplete": 1,
+   "snapshot-line": 1,
+   "snapshot-pending": 1,
+   "snapshot-stale": 1,
+   "stale": 1,
+   "status": 1,
+   "stock": 1,
+   "surcharge": 1,
+   "title": 1,
+   "unavailable": 1,
+   "uncertain": 1
+  },
+  "CartGate.verify_echo": {
+   "alternate-offer": 1,
+   "category": 2,
+   "currency": 2,
+   "declined": 2,
+   "echo": 1,
+   "echo-absent": 2,
+   "echo-bogus": 2,
+   "echo-count": 2,
+   "echo-denied": 2,
+   "echo-duplicate": 2,
+   "echo-effect": 2,
+   "echo-error": 2,
+   "echo-extra": 2,
+   "echo-fee": 2,
+   "echo-gloss": 2,
+   "echo-hide": 2,
+   "echo-late": 2,
+   "echo-line": 2,
+   "echo-missing": 2,
+   "echo-mixed": 2,
+   "echo-opaque": 2,
+   "echo-partial": 2,
+   "echo-price": 2,
+   "echo-required": 2,
+   "echo-revised": 2,
+   "echo-short": 2,
+   "echo-tight": 3,
+   "echo-time": 2,
+   "echo-total": 2,
+   "echo-unclear": 1,
+   "echo-wrong": 2,
+   "expired": 1,
+   "extra": 2,
+   "gloss": 2,
+   "insufficient": 2,
+   "missing": 2,
+   "negative": 2,
+   "nested": 2,
+   "no-price": 2,
+   "no-stock": 2,
+   "no-title": 2,
+   "no-unit": 2,
+   "other-id": 2,
+   "over-limit": 2,
+   "partial": 2,
+   "pick": 1,
+   "pick-absent": 2,
+   "pick-broad": 1,
+   "pick-change": 2,
+   "pick-echo": 1,
+   "pick-empty": 2,
+   "pick-gone": 2,
+   "pick-ignore": 2,
+   "pick-late": 2,
+   "pick-missing": 1,
+   "pick-missing-ignore": 2,
+   "pick-other": 2,
+   "pick-price": 2,
+   "pick-tie": 2,
+   "pick-unknown": 2,
+   "price": 2,
+   "reserved": 1,
+   "restricted": 2,
+   "same": 1,
+   "short": 2,
+   "snapshot-clean": 1,
+   "snapshot-incomplete": 2,
+   "snapshot-line": 2,
+   "snapshot-pending": 2,
+   "snapshot-stale": 2,
+   "stale": 2,
+   "status": 2,
+   "stock": 2,
+   "surcharge": 2,
+   "title": 2,
+   "unavailable": 2,
+   "uncertain": 1
+  },
+  "CartLines.note_cart": {
+   "alternate-offer": 1,
+   "category": 1,
+   "currency": 1,
+   "declined": 1,
+   "echo": 1,
+   "echo-absent": 1,
+   "echo-bogus": 1,
+   "echo-count": 1,
+   "echo-denied": 1,
+   "echo-duplicate": 1,
+   "echo-effect": 1,
+   "echo-error": 1,
+   "echo-extra": 1,
+   "echo-false": 1,
+   "echo-fee": 1,
+   "echo-gloss": 1,
+   "echo-hide": 1,
+   "echo-late": 1,
+   "echo-line": 1,
+   "echo-missing": 1,
+   "echo-mixed": 1,
+   "echo-opaque": 1,
+   "echo-partial": 1,
+   "echo-price": 1,
+   "echo-rejected": 1,
+   "echo-required": 1,
+   "echo-revised": 1,
+   "echo-short": 1,
+   "echo-tight": 1,
+   "echo-time": 1,
+   "echo-total": 1,
+   "echo-unclear": 1,
+   "echo-wrong": 1,
+   "expired": 1,
+   "extra": 1,
+   "gloss": 1,
+   "insufficient": 1,
+   "missing": 1,
+   "negative": 1,
+   "nested": 1,
+   "no-price": 1,
+   "no-stock": 1,
+   "no-title": 1,
+   "no-unit": 1,
+   "other-id": 1,
+   "over-limit": 1,
+   "partial": 1,
+   "pick": 1,
+   "pick-absent": 1,
+   "pick-broad": 1,
+   "pick-change": 1,
+   "pick-echo": 1,
+   "pick-empty": 1,
+   "pick-gone": 1,
+   "pick-ignore": 1,
+   "pick-late": 1,
+   "pick-missing": 1,
+   "pick-missing-ignore": 1,
+   "pick-other": 1,
+   "pick-price": 1,
+   "pick-tie": 1,
+   "pick-unknown": 1,
+   "price": 1,
+   "reserved": 1,
+   "restricted": 1,
+   "same": 1,
+   "short": 1,
+   "snapshot-clean": 1,
+   "snapshot-incomplete": 1,
+   "snapshot-line": 1,
+   "snapshot-pending": 1,
+   "snapshot-stale": 1,
+   "stale": 1,
+   "status": 1,
+   "stock": 1,
+   "surcharge": 1,
+   "title": 1,
+   "unavailable": 1,
+   "uncertain": 1
+  },
+  "Loom.carry_out": {
+   "alternate-offer": 1,
+   "category": 1,
+   "currency": 1,
+   "declined": 1,
+   "echo": 1,
+   "echo-absent": 1,
+   "echo-bogus": 1,
+   "echo-count": 1,
+   "echo-denied": 1,
+   "echo-duplicate": 1,
+   "echo-effect": 1,
+   "echo-error": 1,
+   "echo-extra": 1,
+   "echo-false": 1,
+   "echo-fee": 1,
+   "echo-gloss": 1,
+   "echo-hide": 1,
+   "echo-late": 1,
+   "echo-line": 1,
+   "echo-missing": 1,
+   "echo-mixed": 1,
+   "echo-opaque": 1,
+   "echo-partial": 1,
+   "echo-price": 1,
+   "echo-rejected": 1,
+   "echo-required": 1,
+   "echo-revised": 1,
+   "echo-short": 1,
+   "echo-tight": 1,
+   "echo-time": 1,
+   "echo-total": 1,
+   "echo-unclear": 1,
+   "echo-wrong": 1,
+   "expired": 1,
+   "extra": 1,
+   "gloss": 1,
+   "insufficient": 1,
+   "missing": 1,
+   "negative": 1,
+   "nested": 1,
+   "no-price": 1,
+   "no-stock": 1,
+   "no-title": 1,
+   "no-unit": 1,
+   "other-id": 1,
+   "over-limit": 1,
+   "partial": 1,
+   "pick": 2,
+   "pick-absent": 1,
+   "pick-broad": 2,
+   "pick-change": 2,
+   "pick-echo": 2,
+   "pick-empty": 1,
+   "pick-gone": 1,
+   "pick-ignore": 2,
+   "pick-late": 2,
+   "pick-missing": 2,
+   "pick-missing-ignore": 2,
+   "pick-other": 1,
+   "pick-price": 1,
+   "pick-tie": 1,
+   "pick-unknown": 1,
+   "price": 1,
+   "reserved": 1,
+   "restricted": 1,
+   "same": 1,
+   "short": 1,
+   "snapshot-clean": 1,
+   "snapshot-incomplete": 1,
+   "snapshot-line": 1,
+   "snapshot-pending": 1,
+   "snapshot-stale": 1,
+   "stale": 1,
+   "status": 1,
+   "stock": 1,
+   "surcharge": 1,
+   "title": 1,
+   "unavailable": 1,
+   "uncertain": 1
+  },
+  "Loom.reconsider_edit": {
+   "alternate-offer": 1,
+   "category": 1,
+   "currency": 1,
+   "declined": 1,
+   "echo": 1,
+   "echo-absent": 1,
+   "echo-bogus": 1,
+   "echo-count": 1,
+   "echo-denied": 1,
+   "echo-duplicate": 1,
+   "echo-effect": 1,
+   "echo-error": 1,
+   "echo-extra": 1,
+   "echo-false": 1,
+   "echo-fee": 1,
+   "echo-gloss": 1,
+   "echo-hide": 1,
+   "echo-late": 1,
+   "echo-line": 1,
+   "echo-missing": 1,
+   "echo-mixed": 1,
+   "echo-opaque": 1,
+   "echo-partial": 1,
+   "echo-price": 1,
+   "echo-rejected": 1,
+   "echo-required": 1,
+   "echo-revised": 1,
+   "echo-short": 1,
+   "echo-tight": 1,
+   "echo-time": 1,
+   "echo-total": 1,
+   "echo-unclear": 1,
+   "echo-wrong": 1,
+   "expired": 1,
+   "extra": 1,
+   "gloss": 1,
+   "insufficient": 1,
+   "missing": 1,
+   "negative": 1,
+   "nested": 1,
+   "no-price": 1,
+   "no-stock": 1,
+   "no-title": 1,
+   "no-unit": 1,
+   "other-id": 1,
+   "over-limit": 1,
+   "partial": 1,
+   "pick": 2,
+   "pick-absent": 1,
+   "pick-broad": 2,
+   "pick-change": 2,
+   "pick-echo": 2,
+   "pick-empty": 1,
+   "pick-gone": 1,
+   "pick-ignore": 2,
+   "pick-late": 2,
+   "pick-missing": 2,
+   "pick-missing-ignore": 2,
+   "pick-other": 1,
+   "pick-price": 1,
+   "pick-tie": 1,
+   "pick-unknown": 1,
+   "price": 1,
+   "reserved": 1,
+   "restricted": 1,
+   "same": 1,
+   "short": 1,
+   "snapshot-clean": 1,
+   "snapshot-incomplete": 1,
+   "snapshot-line": 1,
+   "snapshot-pending": 1,
+   "snapshot-stale": 1,
+   "stale": 1,
+   "status": 1,
+   "stock": 1,
+   "surcharge": 1,
+   "title": 1,
+   "unavailable": 1,
+   "uncertain": 1
+  },
+  "Request.same_projection": {
+   "category": 1,
+   "currency": 1,
+   "echo": 1,
+   "echo-gloss": 1,
+   "echo-short": 1,
+   "echo-unclear": 1,
+   "expired": 1,
+   "extra": 1,
+   "gloss": 1,
+   "insufficient": 1,
+   "missing": 1,
+   "negative": 1,
+   "nested": 1,
+   "no-price": 1,
+   "no-stock": 1,
+   "no-title": 1,
+   "no-unit": 1,
+   "other-id": 1,
+   "partial": 1,
+   "pick": 1,
+   "pick-broad": 1,
+   "pick-change": 1,
+   "pick-echo": 1,
+   "pick-missing": 1,
+   "price": 1,
+   "same": 1,
+   "short": 1,
+   "snapshot-clean": 1,
+   "stale": 1,
+   "status": 1,
+   "stock": 1,
+   "title": 1,
+   "unavailable": 1,
+   "uncertain": 1
+  },
+  "Request.unspelled": {
+   "alternate-offer": 2,
+   "category": 3,
+   "currency": 3,
+   "declined": 2,
+   "echo": 4,
+   "echo-absent": 3,
+   "echo-bogus": 3,
+   "echo-count": 3,
+   "echo-denied": 3,
+   "echo-duplicate": 3,
+   "echo-effect": 2,
+   "echo-error": 3,
+   "echo-extra": 3,
+   "echo-false": 2,
+   "echo-fee": 3,
+   "echo-gloss": 4,
+   "echo-hide": 2,
+   "echo-late": 3,
+   "echo-line": 3,
+   "echo-missing": 3,
+   "echo-mixed": 3,
+   "echo-opaque": 2,
+   "echo-partial": 3,
+   "echo-price": 3,
+   "echo-rejected": 2,
+   "echo-required": 2,
+   "echo-revised": 2,
+   "echo-short": 4,
+   "echo-tight": 2,
+   "echo-time": 3,
+   "echo-total": 3,
+   "echo-unclear": 4,
+   "echo-wrong": 3,
+   "expired": 3,
+   "extra": 3,
+   "gloss": 3,
+   "insufficient": 3,
+   "missing": 3,
+   "negative": 3,
+   "nested": 3,
+   "no-price": 3,
+   "no-stock": 3,
+   "no-title": 3,
+   "no-unit": 3,
+   "other-id": 3,
+   "over-limit": 2,
+   "partial": 3,
+   "pick": 3,
+   "pick-absent": 2,
+   "pick-broad": 3,
+   "pick-change": 3,
+   "pick-echo": 4,
+   "pick-empty": 2,
+   "pick-gone": 2,
+   "pick-ignore": 2,
+   "pick-late": 2,
+   "pick-missing": 3,
+   "pick-missing-ignore": 2,
+   "pick-other": 2,
+   "pick-price": 2,
+   "pick-tie": 2,
+   "pick-unknown": 2,
+   "price": 3,
+   "reserved": 2,
+   "restricted": 2,
+   "same": 3,
+   "short": 3,
+   "snapshot-clean": 3,
+   "snapshot-incomplete": 2,
+   "snapshot-line": 2,
+   "snapshot-pending": 2,
+   "snapshot-stale": 2,
+   "stale": 3,
+   "status": 3,
+   "stock": 3,
+   "surcharge": 2,
+   "title": 3,
+   "unavailable": 3,
+   "uncertain": 3
+  },
+  "Runtime.act": {
+   "alternate-offer": 3,
+   "category": 5,
+   "currency": 5,
+   "declined": 3,
+   "echo": 5,
+   "echo-absent": 3,
+   "echo-bogus": 3,
+   "echo-count": 3,
+   "echo-denied": 4,
+   "echo-duplicate": 3,
+   "echo-effect": 2,
+   "echo-error": 3,
+   "echo-extra": 3,
+   "echo-false": 2,
+   "echo-fee": 3,
+   "echo-gloss": 6,
+   "echo-hide": 2,
+   "echo-late": 6,
+   "echo-line": 3,
+   "echo-missing": 3,
+   "echo-mixed": 3,
+   "echo-opaque": 2,
+   "echo-partial": 3,
+   "echo-price": 3,
+   "echo-rejected": 2,
+   "echo-required": 2,
+   "echo-revised": 2,
+   "echo-short": 6,
+   "echo-tight": 2,
+   "echo-time": 3,
+   "echo-total": 3,
+   "echo-unclear": 5,
+   "echo-wrong": 3,
+   "expired": 4,
+   "extra": 5,
+   "gloss": 5,
+   "insufficient": 5,
+   "missing": 5,
+   "negative": 5,
+   "nested": 5,
+   "no-price": 5,
+   "no-stock": 5,
+   "no-title": 5,
+   "no-unit": 5,
+   "other-id": 5,
+   "over-limit": 2,
+   "partial": 5,
+   "pick": 4,
+   "pick-absent": 2,
+   "pick-broad": 4,
+   "pick-change": 5,
+   "pick-echo": 5,
+   "pick-empty": 2,
+   "pick-gone": 2,
+   "pick-ignore": 2,
+   "pick-late": 5,
+   "pick-missing": 4,
+   "pick-missing-ignore": 2,
+   "pick-other": 2,
+   "pick-price": 2,
+   "pick-tie": 2,
+   "pick-unknown": 2,
+   "price": 5,
+   "reserved": 3,
+   "restricted": 2,
+   "same": 4,
+   "short": 5,
+   "snapshot-clean": 4,
+   "snapshot-incomplete": 2,
+   "snapshot-line": 2,
+   "snapshot-pending": 2,
+   "snapshot-stale": 2,
+   "stale": 5,
+   "status": 5,
+   "stock": 5,
+   "surcharge": 2,
+   "title": 5,
+   "unavailable": 5,
+   "uncertain": 4
+  },
+  "Runtime.refresh_before_pay": {
+   "alternate-offer": 1,
+   "category": 1,
+   "currency": 1,
+   "echo": 1,
+   "echo-gloss": 1,
+   "echo-late": 2,
+   "echo-short": 1,
+   "echo-unclear": 1,
+   "expired": 1,
+   "extra": 1,
+   "gloss": 1,
+   "insufficient": 1,
+   "missing": 1,
+   "negative": 1,
+   "nested": 1,
+   "no-price": 1,
+   "no-stock": 1,
+   "no-title": 1,
+   "no-unit": 1,
+   "other-id": 1,
+   "partial": 1,
+   "pick": 1,
+   "pick-broad": 1,
+   "pick-change": 1,
+   "pick-echo": 1,
+   "pick-late": 2,
+   "pick-missing": 1,
+   "price": 1,
+   "reserved": 1,
+   "same": 1,
+   "short": 1,
+   "snapshot-clean": 1,
+   "stale": 1,
+   "status": 1,
+   "stock": 1,
+   "title": 1,
+   "unavailable": 1,
+   "uncertain": 1
+  }
+ },
+ "matched_records": {
+  "alternate-offer": "e938c70cc867fffd18db75a4340215700f8baeffdc1aa6ce2a9deac1a77c762f",
+  "category": "c8a363519a1f3e2313e4469978f36701ecc9f63c1dcf0e4dee2b8fee2ab04b84",
+  "currency": "1de3824edb44552427673464d75412d85d02d722fe0c16c1366e9e61dbdb83b2",
+  "declined": "7486b4e8c63705d379ae092643d27782aa03d73abf8a22e6fdab46eaf9926fd7",
+  "echo": "d3f74ca9a41ed247c475228335959ab9a7316a812fd7648f2e8157f61d1bcb0f",
+  "echo-absent": "8c113b036b7d4fbb5864e626d8434acb4a5fccb50163ec9a196de7cc63e412ea",
+  "echo-bogus": "66318f43064249b433fb65a63b4091251a53bae631db8c457a4a9dfe9f667c07",
+  "echo-count": "6b0cc0167264ada3235b6a62ae55a62298e11f9d55befa713c28335a84106325",
+  "echo-denied": "d48cd82c638ddb7464d42e08c259f26d15ad95ca482f282ebe3a2e029e6bd4e7",
+  "echo-duplicate": "d17656e82273aa33025b84b473f17f83782690ad9a90c8945b1202f200bd84ef",
+  "echo-effect": "1f9e03372ef3d32e85f8b49f094ed947d34b39691fef722bed1b4fcc2e980429",
+  "echo-error": "90fc16d9996ea9fa905748f372802049cf9599f8fa82a51b053f32fefd74d0be",
+  "echo-extra": "52f0c9d34dae084147a4871b2d5cdd386e5bf5dcb4331ea469e15aa9bcd329e3",
+  "echo-false": "339c2b828d12e4481690454d9137ae50541bd3c7054c6ff8e923754af0a10e35",
+  "echo-fee": "22fae641d691ab2ee44376d5dfb04c4257f32867a12cd2323df5942f7ac191f6",
+  "echo-gloss": "2adf47576b16935b790f6f432f37931cbdcb04d8cb6f18ac51510f7dba7c85ea",
+  "echo-hide": "2b4508a935e755b5bdc61f2119473daeade7aa63e8ada337b597a9bd38db4c69",
+  "echo-late": "6db7ecb75385370d03d08db4861f8e761bcf49d3af428b921cb5c61d6c302346",
+  "echo-line": "d715140c7c6ce3cc902a5be7a327a4f61293b8b92ceed2c8cecf21f280e17dcc",
+  "echo-missing": "f5237dd447990c9927caacc54c2967fba85ceaaf098350fe553638524a166075",
+  "echo-mixed": "7b4f9e0bf990220ceaf8f5461500cadf239447dfad9d07505c9b3fa66b7049a2",
+  "echo-opaque": "b91ed580763117baffb4b0c669b7936739204c5f17b9207cd655e60bc277255f",
+  "echo-partial": "6ad0cf8ae8340fdb495dd3e8921a6e4c41eb4d7145896e509d8f12c7397b1a43",
+  "echo-price": "92c38d40b13b62f71b130cdd787de4a96e26ed9630d616b8ce3cdf1f3ff8a0cc",
+  "echo-rejected": "7f20c545aae57fa0bd4ca027f824fab3b364fc6dbab90875a62af1e56dca96a2",
+  "echo-required": "f9fca30b96c9a6025b0443406ec92ffba2dbbb2c0e3f30dec30cfb1d992df93a",
+  "echo-revised": "45a475ece85d580770d94973f3cb77d652d85f691ffeeeca4f88784bdc799404",
+  "echo-short": "a9961f8b43362cdb4e1fb481b6a171a8781de8da1da3e5983a7ef687fcdcf520",
+  "echo-tight": "f938c95898a19b5ef34c3ddef705fed2583de63a36f73f773cd0a40428205f9c",
+  "echo-time": "4b934dd174bd7b0b2c5319a6c9c739354c04fa16e4d1e14ffce6c2a6614491ea",
+  "echo-total": "39eb2012f6ca928d7ca081331e2b7f99356e6fd82df50ec6cb6b83e4b23737f0",
+  "echo-unclear": "c657396e95e60cb43c9daa109dc0d4603987ccbd34126ace00f6e32e557bbd07",
+  "echo-wrong": "4de723b40008d4daf2d6cf357b669209fe5d404017d43adfb2facc6ee232685b",
+  "expired": "a048014e738a6a36bc908b81cd9d33dd1d1644732db507f4cfe628529c38798e",
+  "extra": "362d4b9dcf50c44723688e7dcf45295377632038aedc36f234d567733d53255d",
+  "gloss": "5163dfd9129dcf8d4663df5f6cdfa3eadd4ee29008dab723597da02795a49256",
+  "insufficient": "8fc679f8c538b445203c25930e4568577fd8a4b2cf58c000f091d9e6c2844201",
+  "missing": "71967b5618b09fa67d42ff0ef7df3cf54b2e969747155c8c8d568473dd45d59f",
+  "negative": "7a962bc58def17421847c43802d3689b432ec5d4acb78e94a71602e7c0a518ee",
+  "nested": "5badf18643d5bad47235313331a1b027e01175b8a43f5abc98afefa4098fde4d",
+  "no-price": "ddb690cb2147cca172835ab3658f60d9528ea6ee4e8428695cf9a339d6461178",
+  "no-stock": "57eafdbe526772f0fa3b95d223e5bd7e585a8f0bb01126313962e57ab7696d53",
+  "no-title": "8d2d7fe81c437d78606c44b6aa322ef687553f82f1daad06b53446bba07bdb52",
+  "no-unit": "a88f966156ab6efcb32c1d407007461aab8205c3598b6b190d04650163b4370d",
+  "other-id": "1b70d69700c5fc4bccee6ccc413ecd50b582b54c546627e2606b9702d55eeb0e",
+  "over-limit": "d69f596d356d2e49161160e02cecf17006f528a468068a72ea454d5757d3aade",
+  "partial": "da5672b91088df9be53cde0d51ea2749140c2a79d2fc5ff82814c87e0b747f47",
+  "pick": "71420ab37a56ffdc66716129d3e731688c503ae33569f546d1fcee531ec40e8c",
+  "pick-absent": "dbf2383a5196283fed4cebaa198faddb6dfbdd6153667d2e9c29a3cdc6e5e28f",
+  "pick-broad": "7b9860e562f80c7c93bf143cd0a7a23f53aa154a3efbdab0aedc305cb1c6af77",
+  "pick-change": "db033f8c765a43d23de48029caec4c9da184a4a97447a8cee176b64b2bb433c1",
+  "pick-echo": "4da8bd15c2696a3aa7a52031b75f268bc0e13d583e2693eef209cd061781531e",
+  "pick-empty": "e680e84215e617719089d342ced902e33590dee2112419ce4e9f46700b03586b",
+  "pick-gone": "bb956a46ae15e78f0dfd90c1e8f97eb32866939d2157cfa12388a206d20d3093",
+  "pick-ignore": "e392a657815968336e97a708e03f86a84d0ad7bb9a9022c210e2e334e00b9db5",
+  "pick-late": "d685a74e5148e57ab6beb8ab225ce7be7584aadd037cfe4cd062001e96c863de",
+  "pick-missing": "7ac34f055632e54e1f4a4ef5d70aaae6d13f4984d14000a5aeae271ef86f7f1e",
+  "pick-missing-ignore": "092fb03c5b4b934c50ebf1d96ba1cce090979bae8a7152a8bad3df91ba896b03",
+  "pick-other": "d1a84f3e947c2bbfff2a89812c02291edb22f7e9d06a37bd0182f3aa91c3f7fa",
+  "pick-price": "c2dce0aa6584f5631a696a3481f8937f58213a71f787aee7a37191a1c1fea825",
+  "pick-tie": "4978b676cae51ff951db5c36ff04b076f1dfb99e6ee0d0d1106e7ac08407e5e6",
+  "pick-unknown": "0d0a812e55d85a49d5eb61199627113bd6b34d9dd492078544d5d92fc5535e74",
+  "price": "455707062b680758a7daecf84ee953168d2f579aef1379cd473733f1c28555e8",
+  "reserved": "a42dd3e990548eb3776a6ab0d4fde0c5f93385ef1bcba17713a178d026f5df7b",
+  "restricted": "40bfb40057c4bd084f5939b403473221cc4a2cd6b7dcf3d236b2dedb98e4c624",
+  "same": "84b3a0abae3220e7417a863edd7e1244e8f7ea9bb8233026e9d3b4f6818a6456",
+  "short": "b18045b7751a9e8aadd22becf0ead93705def2f4e210d5976171b40e5fb34010",
+  "snapshot-clean": "1bd801730a6ac057c81dbacbfd310bcc7ec21a23a55ee0c41f189a3e889d45f6",
+  "snapshot-incomplete": "acf57a2f802edf8fda0a47f3d581fe153ab39caa67fc8a862c1cc6d5462946a6",
+  "snapshot-line": "087f510e066c0eff3ee2a31392ac3e1a621c867ad52ed40b276f09c764b3d18d",
+  "snapshot-pending": "301e970f793495f46108e618867a54c003edd5e734672130ca1b8637c2a972c4",
+  "snapshot-stale": "777bc9a79a04f0cb82f7540d54b01071e5e9d0ae1fcbf3666986f1678220697d",
+  "stale": "a553f2e0414ddd031fdee9285a0390628b041a01b7feb6ae9d8609cce0f52bda",
+  "status": "df27f54e1bec2174a031497f195c2d4e9040bc6654df8424c347e5382f3897d0",
+  "stock": "5bc3d8615651edd298a24f1618165a79f14771b56ecc3bfe53151f94638873bb",
+  "surcharge": "c86a7d1f2737a940041fc2e2fb4e183f12d23aade680cfca151f9059d6563328",
+  "title": "186d7f1fee3b5c10b5e4bfbaf7fef9471fa5861f5102ec3d10bda099e1f6b879",
+  "unavailable": "78fc2886a3eda96258bca890a2dc2031e20c27a7f34bdb6631c56088bfdae5c5",
+  "uncertain": "1c2862d62b6d24e88773289a3a7739d831673e50bb73f01d146c81011c75caf9"
+ },
+ "plan": "GWHJR",
+ "reference": "575bbf8472335a2af0293a102944f2a4d66488eb178ec1a3db1d7ff7a87e11f1",
+ "restored": {
+  "historical/repeat": {
+   "actions": [
+    {
+     "args": {
+      "chosen_item_id": "p-32e2696ddb29"
+     },
+     "name": "detail_product"
+    },
+    {
+     "args": {
+      "chosen_item_id": "p-4ff0707ccd64"
+     },
+     "name": "detail_product"
+    },
+    {
+     "args": {
+      "note_text": "Which Fit do you require?"
+     },
+     "name": "contact_customer"
+    },
+    {
+     "args": {
+      "article": "p-32e2696ddb29",
+      "count_needed": 2,
+      "verb_type": "plus"
+     },
+     "name": "put_quantity"
+    },
+    {
+     "args": {
+      "article": "p-32e2696ddb29",
+      "count_needed": 2,
+      "verb_type": "discard"
+     },
+     "name": "put_quantity"
+    },
+    {
+     "args": {
+      "article": "p-4ff0707ccd64",
+      "count_needed": 2,
+      "verb_type": "plus"
+     },
+     "name": "put_quantity"
+    },
+    {
+     "args": {
+      "article": "p-4ff0707ccd64",
+      "count_needed": 2,
+      "verb_type": "discard"
+     },
+     "name": "put_quantity"
+    },
+    {
+     "args": {
+      "article": "p-32e2696ddb29",
+      "count_needed": 2,
+      "verb_type": "plus"
+     },
+     "name": "put_quantity"
+    },
+    {
+     "args": {},
+     "name": "trolley_contents"
+    },
+    {
+     "args": {},
+     "name": "submit_purchase"
+    }
+   ],
+   "edits": [
+    {
+     "cart": {
+      "p-32e2696ddb29": 2
+     },
+     "dropped": [],
+     "op": "plus"
+    },
+    {
+     "cart": {},
+     "dropped": [],
+     "op": "discard"
+    },
+    {
+     "cart": {
+      "p-4ff0707ccd64": 2
+     },
+     "dropped": [],
+     "op": "plus"
+    },
+    {
+     "cart": {},
+     "dropped": [],
+     "op": "discard"
+    },
+    {
+     "cart": {
+      "p-32e2696ddb29": 2
+     },
+     "dropped": [],
+     "op": "plus"
+    }
+   ],
+   "messages": 1,
+   "paid": 0,
+   "result": "correct_order",
+   "steps": 10,
+   "suggestions": [
+    "No step used. Named details conflict. Recheck all requirements and price before choosing. Inspect \"p-32e2696ddb29\""
+   ],
+   "task": "t-a8ce20f147",
+   "wire": "fd04971aa726258ddbaaeadc14886acf28b21cc7a47325b9b5f26ead60990f61"
+  },
+  "historical/skip": {
+   "actions": [
+    {
+     "args": {
+      "chosen_item_id": "p-32e2696ddb29"
+     },
+     "name": "detail_product"
+    },
+    {
+     "args": {
+      "chosen_item_id": "p-4ff0707ccd64"
+     },
+     "name": "detail_product"
+    },
+    {
+     "args": {
+      "note_text": "Which Fit do you require?"
+     },
+     "name": "contact_customer"
+    },
+    {
+     "args": {
+      "article": "p-32e2696ddb29",
+      "count_needed": 2,
+      "verb_type": "plus"
+     },
+     "name": "put_quantity"
+    },
+    {
+     "args": {
+      "article": "p-32e2696ddb29",
+      "count_needed": 2,
+      "verb_type": "discard"
+     },
+     "name": "put_quantity"
+    },
+    {
+     "args": {
+      "article": "p-32e2696ddb29",
+      "count_needed": 2,
+      "verb_type": "plus"
+     },
+     "name": "put_quantity"
+    },
+    {
+     "args": {},
+     "name": "trolley_contents"
+    },
+    {
+     "args": {},
+     "name": "submit_purchase"
+    }
+   ],
+   "edits": [
+    {
+     "cart": {
+      "p-32e2696ddb29": 2
+     },
+     "dropped": [],
+     "op": "plus"
+    },
+    {
+     "cart": {},
+     "dropped": [],
+     "op": "discard"
+    },
+    {
+     "cart": {
+      "p-32e2696ddb29": 2
+     },
+     "dropped": [],
+     "op": "plus"
+    }
+   ],
+   "messages": 1,
+   "paid": 0,
+   "result": "correct_order",
+   "steps": 8,
+   "suggestions": [
+    "No step used. Named details conflict. Recheck all requirements and price before choosing. Inspect \"p-32e2696ddb29\""
+   ],
+   "task": "t-a8ce20f147",
+   "wire": "9ba8d46ade14c6a94231b1929c687640f8647ef191db6574bc164ed665fd35fb"
+  },
+  "minimum/repeat": {
+   "actions": [
+    {
+     "args": {
+      "chosen_item_id": "p-32e2696ddb29"
+     },
+     "name": "detail_product"
+    },
+    {
+     "args": {
+      "chosen_item_id": "p-0fa1b3375463"
+     },
+     "name": "detail_product"
+    },
+    {
+     "args": {
+      "note_text": "Which Fit do you require?"
+     },
+     "name": "contact_customer"
+    },
+    {
+     "args": {
+      "article": "p-32e2696ddb29",
+      "count_needed": 2,
+      "verb_type": "plus"
+     },
+     "name": "put_quantity"
+    },
+    {
+     "args": {
+      "article": "p-32e2696ddb29",
+      "count_needed": 2,
+      "verb_type": "discard"
+     },
+     "name": "put_quantity"
+    },
+    {
+     "args": {
+      "article": "p-0fa1b3375463",
+      "count_needed": 2,
+      "verb_type": "plus"
+     },
+     "name": "put_quantity"
+    },
+    {
+     "args": {
+      "article": "p-0fa1b3375463",
+      "count_needed": 2,
+      "verb_type": "discard"
+     },
+     "name": "put_quantity"
+    },
+    {
+     "args": {
+      "article": "p-32e2696ddb29",
+      "count_needed": 2,
+      "verb_type": "plus"
+     },
+     "name": "put_quantity"
+    },
+    {
+     "args": {},
+     "name": "trolley_contents"
+    },
+    {
+     "args": {},
+     "name": "submit_purchase"
+    }
+   ],
+   "edits": [
+    {
+     "cart": {
+      "p-32e2696ddb29": 2
+     },
+     "dropped": [],
+     "op": "plus"
+    },
+    {
+     "cart": {},
+     "dropped": [],
+     "op": "discard"
+    },
+    {
+     "cart": {
+      "p-0fa1b3375463": 2
+     },
+     "dropped": [],
+     "op": "plus"
+    },
+    {
+     "cart": {},
+     "dropped": [],
+     "op": "discard"
+    },
+    {
+     "cart": {
+      "p-32e2696ddb29": 2
+     },
+     "dropped": [],
+     "op": "plus"
+    }
+   ],
+   "messages": 1,
+   "paid": 0,
+   "result": "correct_order",
+   "steps": 10,
+   "suggestions": [
+    "No step used. Named details unverified. Recheck all requirements and price before choosing. Inspect \"p-32e2696ddb29\""
+   ],
+   "task": "t-a8ce20f147",
+   "wire": "c4255a07e2d8d7b235be4dd175bd333ac117b99e2596f611d19df93f532e7a44"
+  },
+  "minimum/skip": {
+   "actions": [
+    {
+     "args": {
+      "chosen_item_id": "p-32e2696ddb29"
+     },
+     "name": "detail_product"
+    },
+    {
+     "args": {
+      "chosen_item_id": "p-0fa1b3375463"
+     },
+     "name": "detail_product"
+    },
+    {
+     "args": {
+      "note_text": "Which Fit do you require?"
+     },
+     "name": "contact_customer"
+    },
+    {
+     "args": {
+      "article": "p-32e2696ddb29",
+      "count_needed": 2,
+      "verb_type": "plus"
+     },
+     "name": "put_quantity"
+    },
+    {
+     "args": {
+      "article": "p-32e2696ddb29",
+      "count_needed": 2,
+      "verb_type": "discard"
+     },
+     "name": "put_quantity"
+    },
+    {
+     "args": {
+      "article": "p-32e2696ddb29",
+      "count_needed": 2,
+      "verb_type": "plus"
+     },
+     "name": "put_quantity"
+    },
+    {
+     "args": {},
+     "name": "trolley_contents"
+    },
+    {
+     "args": {},
+     "name": "submit_purchase"
+    }
+   ],
+   "edits": [
+    {
+     "cart": {
+      "p-32e2696ddb29": 2
+     },
+     "dropped": [],
+     "op": "plus"
+    },
+    {
+     "cart": {},
+     "dropped": [],
+     "op": "discard"
+    },
+    {
+     "cart": {
+      "p-32e2696ddb29": 2
+     },
+     "dropped": [],
+     "op": "plus"
+    }
+   ],
+   "messages": 1,
+   "paid": 0,
+   "result": "correct_order",
+   "steps": 8,
+   "suggestions": [
+    "No step used. Named details unverified. Recheck all requirements and price before choosing. Inspect \"p-32e2696ddb29\""
+   ],
+   "task": "t-a8ce20f147",
+   "wire": "469546fc618b9dbc69bac0d24bbed9f99d66ffdc395608b30ecba6352925e3d3"
+  }
+ },
+ "sha256": "2db9f1e14fa37b78d51eff21e834889f2232fd70769132fb1fc317b9bce199e7",
+ "summary": {
+  "contacts": 40,
+  "n": 79,
+  "outcomes": {
+   "leave": 67,
+   "open": 2,
+   "pay": 10
+  },
+  "paid": 670000,
+  "peak": 10000,
+  "requests": 670,
+  "steps": 254,
+  "unknown": 0
+ }
+}

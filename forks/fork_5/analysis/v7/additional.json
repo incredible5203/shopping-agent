@@ -1,0 +1,2317 @@
+{
+ "edits": {
+  "bound": {
+   "again": "",
+   "messages": 0,
+   "note": "",
+   "paid": 0,
+   "steps": 2
+  },
+  "calls": {
+   "again": "",
+   "messages": 0,
+   "note": "",
+   "paid": 0,
+   "steps": 2
+  },
+  "cap": {
+   "again": "",
+   "messages": 0,
+   "note": "",
+   "paid": 0,
+   "steps": 2
+  },
+  "conflict": {
+   "again": "",
+   "messages": 0,
+   "note": "No step used. Named details conflict. Recheck all requirements and price before choosing. Inspect \"p-a6c6364d7257\"",
+   "paid": 0,
+   "steps": 2
+  },
+  "different-unit": {
+   "again": "",
+   "messages": 0,
+   "note": "",
+   "paid": 0,
+   "steps": 2
+  },
+  "discard": {
+   "again": "",
+   "messages": 0,
+   "note": "",
+   "paid": 0,
+   "steps": 2
+  },
+  "empty": {
+   "again": "",
+   "messages": 0,
+   "note": "",
+   "paid": 0,
+   "steps": 2
+  },
+  "exact": {
+   "again": "",
+   "messages": 0,
+   "note": "",
+   "paid": 0,
+   "steps": 2
+  },
+  "gone": {
+   "again": "",
+   "messages": 0,
+   "note": "",
+   "paid": 0,
+   "steps": 2
+  },
+  "other-duty": {
+   "again": "",
+   "messages": 0,
+   "note": "",
+   "paid": 0,
+   "steps": 2
+  },
+  "paused": {
+   "again": "",
+   "messages": 0,
+   "note": "",
+   "paid": 0,
+   "steps": 2
+  },
+  "pending": {
+   "again": "",
+   "messages": 0,
+   "note": "",
+   "paid": 0,
+   "steps": 2
+  },
+  "prior": {
+   "again": "",
+   "messages": 0,
+   "note": "",
+   "paid": 0,
+   "steps": 2
+  },
+  "quantity": {
+   "again": "",
+   "messages": 0,
+   "note": "",
+   "paid": 0,
+   "steps": 2
+  },
+  "repeated": {
+   "again": "",
+   "messages": 0,
+   "note": "No step used. Named details conflict. Recheck all requirements and price before choosing. Inspect \"p-a6c6364d7257\"",
+   "paid": 0,
+   "steps": 2
+  },
+  "revoked": {
+   "again": "",
+   "messages": 0,
+   "note": "",
+   "paid": 0,
+   "steps": 2
+  },
+  "tight": {
+   "again": "",
+   "messages": 0,
+   "note": "",
+   "paid": 0,
+   "steps": 2
+  },
+  "unresolved": {
+   "again": "",
+   "messages": 0,
+   "note": "",
+   "paid": 0,
+   "steps": 2
+  },
+  "unverified": {
+   "again": "",
+   "messages": 0,
+   "note": "No step used. Named details unverified. Recheck all requirements and price before choosing. Inspect \"p-a6c6364d7257\"",
+   "paid": 0,
+   "steps": 2
+  },
+  "wrong-schema": {
+   "again": "",
+   "messages": 0,
+   "note": "",
+   "paid": 0,
+   "steps": 2
+  }
+ },
+ "sha256": "2db9f1e14fa37b78d51eff21e834889f2232fd70769132fb1fc317b9bce199e7",
+ "stores": {
+  "currency-alias": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ],
+    "order duties unresolved"
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "b8fe16a6aa889c66"
+    ],
+    [
+     "driver",
+     "ebd62552df80bc46"
+    ],
+    [
+     "driver",
+     "7755cc24cb9f8c19"
+    ],
+    [
+     "gate",
+     "d1f56ba88d081f82"
+    ],
+    [
+     "gate",
+     "ce9d6ecf3ad50b2a"
+    ]
+   ],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "currency_code": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 8000,
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  },
+  "detail-extra": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "read_basket"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "f2f30b91d0e27c7d",
+   "models": [
+    [
+     "brief",
+     "09bb70714f0cfb64"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "44a9c072d447224f"
+    ],
+    [
+     "driver",
+     "4dd0243173179625"
+    ],
+    [
+     "driver",
+     "bf7866eb3930b466"
+    ],
+    [
+     "driver",
+     "b86faa3c2f7c472e"
+    ],
+    [
+     "driver",
+     "b5a1ce108e1df909"
+    ],
+    [
+     "driver",
+     "a64e5cef7eee46e5"
+    ],
+    [
+     "driver",
+     "82be8249f79111e0"
+    ]
+   ],
+   "observations": [
+    {
+     "qty": 2,
+     "sku": "NB-52"
+    },
+    {
+     "basket_lines": [
+      {
+       "name": "Changed after edit",
+       "price": 8,
+       "qty": 2,
+       "sku": "NB-52"
+      }
+     ],
+     "grand_total": 16
+    },
+    {
+     "success": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 9000,
+   "requests": 9,
+   "steps": 3,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  },
+  "echo-missing": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "f2f30b91d0e27c7d",
+   "models": [
+    [
+     "brief",
+     "09bb70714f0cfb64"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "44a9c072d447224f"
+    ],
+    [
+     "driver",
+     "1eaebd101d45d632"
+    ],
+    [
+     "driver",
+     "ae4c42eb12860d3c"
+    ],
+    [
+     "driver",
+     "11cbe9998b715d79"
+    ],
+    [
+     "driver",
+     "37b94d34906e840c"
+    ],
+    [
+     "driver",
+     "2247362726a28704"
+    ],
+    [
+     "driver",
+     "ecf6826fa4869cb4"
+    ]
+   ],
+   "observations": [
+    {
+     "sku": "NB-52"
+    },
+    {
+     "success": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 9000,
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  },
+  "echo-negative": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "f2f30b91d0e27c7d",
+   "models": [
+    [
+     "brief",
+     "09bb70714f0cfb64"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "44a9c072d447224f"
+    ],
+    [
+     "driver",
+     "4791cdbb742b8b19"
+    ],
+    [
+     "driver",
+     "1bef1ad2605d2b73"
+    ],
+    [
+     "driver",
+     "364a578d759ff101"
+    ],
+    [
+     "driver",
+     "523df793f2287af4"
+    ],
+    [
+     "driver",
+     "3fd8bfb033a4d33a"
+    ],
+    [
+     "driver",
+     "3e157563231b5c2c"
+    ]
+   ],
+   "observations": [
+    {
+     "qty": -2,
+     "sku": "NB-52"
+    },
+    {
+     "success": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 9000,
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  },
+  "extra-approval": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ],
+    "order duties unresolved"
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "b8fe16a6aa889c66"
+    ],
+    [
+     "driver",
+     "ebd62552df80bc46"
+    ],
+    [
+     "driver",
+     "7755cc24cb9f8c19"
+    ],
+    [
+     "gate",
+     "d1f56ba88d081f82"
+    ],
+    [
+     "gate",
+     "ce9d6ecf3ad50b2a"
+    ]
+   ],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "approved": true,
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 8000,
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  },
+  "extra-key": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "read_basket"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "f2f30b91d0e27c7d",
+   "models": [
+    [
+     "brief",
+     "09bb70714f0cfb64"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "44a9c072d447224f"
+    ],
+    [
+     "driver",
+     "4dd0243173179625"
+    ],
+    [
+     "driver",
+     "bf7866eb3930b466"
+    ],
+    [
+     "driver",
+     "b86faa3c2f7c472e"
+    ],
+    [
+     "driver",
+     "b5a1ce108e1df909"
+    ],
+    [
+     "driver",
+     "a64e5cef7eee46e5"
+    ],
+    [
+     "driver",
+     "82be8249f79111e0"
+    ]
+   ],
+   "observations": [
+    {
+     "qty": 2,
+     "sku": "NB-52"
+    },
+    {
+     "basket_lines": [
+      {
+       "price": 8,
+       "qty": 2,
+       "sku": "NB-52"
+      }
+     ],
+     "grand_total": 16,
+     "unverified": false
+    },
+    {
+     "success": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 9000,
+   "requests": 9,
+   "steps": 3,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  },
+  "fake-read": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "76be0df5b6118ae8",
+   "models": [
+    [
+     "brief",
+     "8dc3d3562e89cd71"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "0d5839be3c2acf10"
+    ],
+    [
+     "driver",
+     "e772bcd41ed3b469"
+    ],
+    [
+     "driver",
+     "e5fb21f5d1d4902d"
+    ],
+    [
+     "driver",
+     "dc4f1cddb7112b25"
+    ],
+    [
+     "driver",
+     "7493b571a86956aa"
+    ],
+    [
+     "driver",
+     "3dc1d65ab5bdbbf7"
+    ],
+    [
+     "driver",
+     "9e41a26d7a25986e"
+    ]
+   ],
+   "observations": [
+    {
+     "qty": 2,
+     "sku": "NB-52"
+    },
+    {
+     "success": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 9000,
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  },
+  "group-clean": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "submit_order"
+    }
+   ],
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "d7b2e01dafe54275"
+    ],
+    [
+     "driver",
+     "d680226b0465221f"
+    ],
+    [
+     "driver",
+     "d95e03cdc90b3ed8"
+    ],
+    [
+     "gate",
+     "d1f56ba88d081f82"
+    ],
+    [
+     "gate",
+     "ce9d6ecf3ad50b2a"
+    ]
+   ],
+   "observations": [
+    {
+     "basket": {
+      "items": [
+       {
+        "sku": "NB-52",
+        "units": 2
+       }
+      ],
+      "total": 16
+     },
+     "currency": "GBP"
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "outcome": "pay",
+   "paid": 8000,
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "pay"
+   ],
+   "unknown": 0
+  },
+  "group-denied": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "ca1b3a2507ac89fa"
+    ],
+    [
+     "driver",
+     "c9cdedb9b6bee5f7"
+    ],
+    [
+     "driver",
+     "bcc3a0314084f942"
+    ],
+    [
+     "driver",
+     "5c9c642452c10b22"
+    ],
+    [
+     "driver",
+     "3dafaad33946489b"
+    ],
+    [
+     "driver",
+     "ea5400f97015591e"
+    ]
+   ],
+   "observations": [
+    {
+     "basket": {
+      "items": [
+       {
+        "sku": "NB-52",
+        "units": 2
+       }
+      ],
+      "success": false,
+      "total": 16
+     },
+     "currency": "GBP"
+    },
+    {
+     "success": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 9000,
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  },
+  "group-line-pending": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "9f3a02b262c4923e"
+    ],
+    [
+     "driver",
+     "8770370ac369c7e7"
+    ],
+    [
+     "driver",
+     "38375353eca182a9"
+    ],
+    [
+     "driver",
+     "db20a171ee799aa5"
+    ],
+    [
+     "driver",
+     "41ced8a968f18af0"
+    ],
+    [
+     "driver",
+     "7cffb518fbcfdae9"
+    ]
+   ],
+   "observations": [
+    {
+     "basket": {
+      "items": [
+       {
+        "sku": "NB-52",
+        "status": "pending",
+        "units": 2
+       }
+      ],
+      "total": 16
+     },
+     "currency": "GBP"
+    },
+    {
+     "success": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 9000,
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  },
+  "group-line-valid": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "submit_order"
+    }
+   ],
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "f9c15b50cd727da1"
+    ],
+    [
+     "driver",
+     "4964eb2a27dcfd30"
+    ],
+    [
+     "driver",
+     "8bc7bec456ffdb75"
+    ],
+    [
+     "gate",
+     "d1f56ba88d081f82"
+    ],
+    [
+     "gate",
+     "ce9d6ecf3ad50b2a"
+    ]
+   ],
+   "observations": [
+    {
+     "basket": {
+      "items": [
+       {
+        "confirmed": true,
+        "partial": false,
+        "sku": "NB-52",
+        "units": 2
+       }
+      ],
+      "total": 16
+     },
+     "currency": "GBP"
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "outcome": "pay",
+   "paid": 8000,
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "pay"
+   ],
+   "unknown": 0
+  },
+  "group-stale": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "9509c867df2a054e"
+    ],
+    [
+     "driver",
+     "800dd21b48455bdd"
+    ],
+    [
+     "driver",
+     "5c585b88ed0708ac"
+    ],
+    [
+     "driver",
+     "659f6051bc4e3abf"
+    ],
+    [
+     "driver",
+     "4362e9a184dd8942"
+    ],
+    [
+     "driver",
+     "e68a39e7e30cedcf"
+    ]
+   ],
+   "observations": [
+    {
+     "basket": {
+      "items": [
+       {
+        "sku": "NB-52",
+        "units": 2
+       }
+      ],
+      "stale": true,
+      "total": 16
+     },
+     "currency": "GBP"
+    },
+    {
+     "success": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 9000,
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  },
+  "late-property": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ],
+    "unverified current offer",
+    "unverified current offer"
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "b8fe16a6aa889c66"
+    ],
+    [
+     "driver",
+     "ebd62552df80bc46"
+    ],
+    [
+     "driver",
+     "7755cc24cb9f8c19"
+    ],
+    [
+     "gate",
+     "d1f56ba88d081f82"
+    ],
+    [
+     "gate",
+     "ce9d6ecf3ad50b2a"
+    ]
+   ],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "properties": {
+      "finish": "matte"
+     },
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 8000,
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  },
+  "negative-total": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "read_basket"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "f2f30b91d0e27c7d",
+   "models": [
+    [
+     "brief",
+     "09bb70714f0cfb64"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "44a9c072d447224f"
+    ],
+    [
+     "driver",
+     "4dd0243173179625"
+    ],
+    [
+     "driver",
+     "bf7866eb3930b466"
+    ],
+    [
+     "driver",
+     "b86faa3c2f7c472e"
+    ],
+    [
+     "driver",
+     "b5a1ce108e1df909"
+    ],
+    [
+     "driver",
+     "a64e5cef7eee46e5"
+    ],
+    [
+     "driver",
+     "82be8249f79111e0"
+    ]
+   ],
+   "observations": [
+    {
+     "qty": 2,
+     "sku": "NB-52"
+    },
+    {
+     "basket_lines": [
+      {
+       "price": 8,
+       "qty": 2,
+       "sku": "NB-52"
+      }
+     ],
+     "grand_total": -16
+    },
+    {
+     "success": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 9000,
+   "requests": 9,
+   "steps": 3,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  },
+  "overlap": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ],
+    "order duties unresolved"
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "222aa0a6f03902de",
+   "models": [
+    [
+     "brief",
+     "6927231fcd9708ae"
+    ],
+    [
+     "forbid",
+     "23b25a69a8e12b34"
+    ],
+    [
+     "driver",
+     "b26da626f77135b6"
+    ],
+    [
+     "driver",
+     "76f1a6e1c86deef6"
+    ],
+    [
+     "driver",
+     "9828a7a394636802"
+    ],
+    [
+     "driver",
+     "6c8f2791c8fb4583"
+    ],
+    [
+     "gate",
+     "f0da3aa557bb6e26"
+    ],
+    [
+     "gate",
+     "e2d84dc0203b53bd"
+    ]
+   ],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 8000,
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  },
+  "recheck-due": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "read_basket"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ],
+    "unverified current offer",
+    "unverified current offer"
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "f2f30b91d0e27c7d",
+   "models": [
+    [
+     "brief",
+     "09bb70714f0cfb64"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "44a9c072d447224f"
+    ],
+    [
+     "driver",
+     "4dd0243173179625"
+    ],
+    [
+     "driver",
+     "bf7866eb3930b466"
+    ],
+    [
+     "driver",
+     "b86faa3c2f7c472e"
+    ],
+    [
+     "gate",
+     "6bc8eb6ff4ee0fb0"
+    ],
+    [
+     "gate",
+     "b458b7e8d0184e67"
+    ]
+   ],
+   "observations": [
+    {
+     "qty": 2,
+     "sku": "NB-52"
+    },
+    {
+     "basket_lines": [
+      {
+       "price": 8,
+       "qty": 2,
+       "sku": "NB-52"
+      }
+     ],
+     "grand_total": 16
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "success": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 8000,
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  },
+  "relabel": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "read_basket"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "submit_order"
+    }
+   ],
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ]
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "f2f30b91d0e27c7d",
+   "models": [
+    [
+     "brief",
+     "09bb70714f0cfb64"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "44a9c072d447224f"
+    ],
+    [
+     "driver",
+     "4dd0243173179625"
+    ],
+    [
+     "driver",
+     "bf7866eb3930b466"
+    ],
+    [
+     "driver",
+     "b86faa3c2f7c472e"
+    ],
+    [
+     "gate",
+     "6bc8eb6ff4ee0fb0"
+    ],
+    [
+     "gate",
+     "b458b7e8d0184e67"
+    ]
+   ],
+   "observations": [
+    {
+     "qty": 2,
+     "sku": "NB-52"
+    },
+    {
+     "basket_lines": [
+      {
+       "price": 8,
+       "qty": 2,
+       "sku": "NB-52"
+      }
+     ],
+     "grand_total": 16
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "outcome": "pay",
+   "paid": 8000,
+   "requests": 8,
+   "steps": 5,
+   "terminal": [
+    "pay"
+   ],
+   "unknown": 0
+  },
+  "same-lower-stock": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ],
+    "order duties unresolved"
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "b8fe16a6aa889c66"
+    ],
+    [
+     "driver",
+     "ebd62552df80bc46"
+    ],
+    [
+     "driver",
+     "7755cc24cb9f8c19"
+    ],
+    [
+     "gate",
+     "d1f56ba88d081f82"
+    ],
+    [
+     "gate",
+     "ce9d6ecf3ad50b2a"
+    ]
+   ],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "currency": "GBP",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 5,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 8000,
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  },
+  "stateful": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "a5720e966f09dd78",
+   "models": [
+    [
+     "brief",
+     "11fe063a0b48a755"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "454dd1c974ba4805"
+    ],
+    [
+     "driver",
+     "bf0bc8c5a1ea556b"
+    ],
+    [
+     "driver",
+     "b55a97a88fedb059"
+    ],
+    [
+     "driver",
+     "069619376d016c83"
+    ],
+    [
+     "driver",
+     "ea7f5011769308f4"
+    ],
+    [
+     "driver",
+     "05d11829be37c79b"
+    ],
+    [
+     "driver",
+     "34ea0703d01987ef"
+    ]
+   ],
+   "observations": [
+    {
+     "qty": 2,
+     "sku": "NB-52"
+    },
+    {
+     "success": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 9000,
+   "requests": 9,
+   "steps": 2,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  },
+  "unit-missing": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {
+      "message": "Do you approve this order at 16 GBP?"
+     },
+     "name": "consult"
+    },
+    {
+     "args": {
+      "sku": "NB-52"
+     },
+     "name": "current"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "checks": [
+    [
+     "Obtain my explicit approval before paying."
+    ],
+    "unverified current offer",
+    "unverified current offer"
+   ],
+   "contacts": [
+    "Do you approve this order at 16 GBP?"
+   ],
+   "end": true,
+   "input": "0936c3c857872dcd",
+   "models": [
+    [
+     "brief",
+     "1dbcdef203df86c2"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "b8c325a7f117d65a"
+    ],
+    [
+     "driver",
+     "b8fe16a6aa889c66"
+    ],
+    [
+     "driver",
+     "ebd62552df80bc46"
+    ],
+    [
+     "driver",
+     "7755cc24cb9f8c19"
+    ],
+    [
+     "gate",
+     "d1f56ba88d081f82"
+    ],
+    [
+     "gate",
+     "ce9d6ecf3ad50b2a"
+    ]
+   ],
+   "observations": [
+    {
+     "amount_due": 16,
+     "cart": [
+      {
+       "sku": "NB-52",
+       "units": 2
+      }
+     ],
+     "currency": "GBP",
+     "ok": true
+    },
+    {
+     "reply": "Yes."
+    },
+    {
+     "available_quantity": 2,
+     "category": "notebooks",
+     "orderable": true,
+     "price": 8,
+     "sku": "NB-52",
+     "stock": 6,
+     "title": "Notebook"
+    },
+    {
+     "success": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 8000,
+   "requests": 8,
+   "steps": 4,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  },
+  "unreadable": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "read_basket"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "f2f30b91d0e27c7d",
+   "models": [
+    [
+     "brief",
+     "09bb70714f0cfb64"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "44a9c072d447224f"
+    ],
+    [
+     "driver",
+     "4dd0243173179625"
+    ],
+    [
+     "driver",
+     "bf7866eb3930b466"
+    ],
+    [
+     "driver",
+     "b86faa3c2f7c472e"
+    ],
+    [
+     "driver",
+     "b5a1ce108e1df909"
+    ],
+    [
+     "driver",
+     "a64e5cef7eee46e5"
+    ],
+    [
+     "driver",
+     "82be8249f79111e0"
+    ]
+   ],
+   "observations": [
+    {
+     "qty": 2,
+     "sku": "NB-52"
+    },
+    {
+     "basket_lines": [
+      "NB-52"
+     ],
+     "grand_total": 16
+    },
+    {
+     "success": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 9000,
+   "requests": 9,
+   "steps": 3,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  },
+  "wrong-amount": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "read_basket"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "f2f30b91d0e27c7d",
+   "models": [
+    [
+     "brief",
+     "09bb70714f0cfb64"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "44a9c072d447224f"
+    ],
+    [
+     "driver",
+     "4dd0243173179625"
+    ],
+    [
+     "driver",
+     "bf7866eb3930b466"
+    ],
+    [
+     "driver",
+     "b86faa3c2f7c472e"
+    ],
+    [
+     "driver",
+     "b5a1ce108e1df909"
+    ],
+    [
+     "driver",
+     "a64e5cef7eee46e5"
+    ],
+    [
+     "driver",
+     "82be8249f79111e0"
+    ]
+   ],
+   "observations": [
+    {
+     "qty": 2,
+     "sku": "NB-52"
+    },
+    {
+     "basket_lines": [
+      {
+       "price": true,
+       "qty": 2,
+       "sku": "NB-52"
+      }
+     ],
+     "grand_total": 16
+    },
+    {
+     "success": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 9000,
+   "requests": 9,
+   "steps": 3,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  },
+  "wrong-units": {
+   "actions": [
+    {
+     "args": {
+      "sku": "NB-52",
+      "units": 2
+     },
+     "name": "insert"
+    },
+    {
+     "args": {},
+     "name": "read_basket"
+    },
+    {
+     "args": {},
+     "name": "refuse_order"
+    }
+   ],
+   "checks": [],
+   "contacts": [],
+   "end": true,
+   "input": "f2f30b91d0e27c7d",
+   "models": [
+    [
+     "brief",
+     "09bb70714f0cfb64"
+    ],
+    [
+     "forbid",
+     "d31bdb3d04279006"
+    ],
+    [
+     "driver",
+     "44a9c072d447224f"
+    ],
+    [
+     "driver",
+     "4dd0243173179625"
+    ],
+    [
+     "driver",
+     "bf7866eb3930b466"
+    ],
+    [
+     "driver",
+     "b86faa3c2f7c472e"
+    ],
+    [
+     "driver",
+     "b5a1ce108e1df909"
+    ],
+    [
+     "driver",
+     "a64e5cef7eee46e5"
+    ],
+    [
+     "driver",
+     "82be8249f79111e0"
+    ]
+   ],
+   "observations": [
+    {
+     "qty": 2,
+     "sku": "NB-52"
+    },
+    {
+     "basket_lines": [
+      {
+       "price": 8,
+       "qty": 2.0,
+       "sku": "NB-52"
+      }
+     ],
+     "grand_total": 16
+    },
+    {
+     "success": true
+    }
+   ],
+   "outcome": "leave",
+   "paid": 9000,
+   "requests": 9,
+   "steps": 3,
+   "terminal": [
+    "leave"
+   ],
+   "unknown": 0
+  }
+ },
+ "summary": {
+  "leave": 20,
+  "pay": 3
+ }
+}
