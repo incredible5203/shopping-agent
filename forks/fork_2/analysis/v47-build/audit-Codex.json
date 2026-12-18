@@ -1,0 +1,223 @@
+{
+ "evidence": {
+  "comparisons": 63,
+  "current": 49,
+  "examples": {
+   "grant, attribute, no/0/0": 8864,
+   "nested/0/0": 8866,
+   "preparation/0/0": 8797
+  },
+  "history": {
+   "archive": {
+    "cases": 370,
+    "changed": 0,
+    "complete": 362,
+    "wins": 252
+   },
+   "matrix": [
+    3521,
+    3523,
+    4156
+   ],
+   "older_cases": 5742,
+   "preserved": 1318
+  },
+  "outcomes": {
+   "clean": {
+    "reversal": [
+     44,
+     44,
+     56,
+     44,
+     56,
+     44,
+     56,
+     56
+    ],
+    "reversal_sorted": [
+     44,
+     44,
+     56,
+     44,
+     56,
+     44,
+     56,
+     56
+    ],
+    "store": [
+     320,
+     336,
+     336,
+     336,
+     352,
+     352,
+     352,
+     368
+    ],
+    "transfer": [
+     152,
+     200,
+     168,
+     176,
+     216,
+     224,
+     192,
+     240
+    ]
+   },
+   "fields": "charges edits valid operations contacts",
+   "order": [
+    "u46",
+    "p",
+    "d",
+    "c",
+    "pd",
+    "pc",
+    "dc",
+    "pdc"
+   ],
+   "pairs": {
+    "reversal": [
+     [
+      20,
+      0,
+      20,
+      252,
+      128
+     ],
+     [
+      8,
+      0,
+      20,
+      252,
+      128
+     ]
+    ],
+    "store": [
+     [
+      48,
+      0,
+      160,
+      1724,
+      576
+     ],
+     [
+      0,
+      0,
+      160,
+      1742,
+      576
+     ]
+    ],
+    "transfer": [
+     [
+      104,
+      16,
+      104,
+      1092,
+      488
+     ],
+     [
+      16,
+      0,
+      104,
+      1068,
+      488
+     ]
+    ]
+   },
+   "unchanged": [
+    2866,
+    336
+   ]
+  },
+  "plan": "3460adfdf7c16ed20d73a08e2ed525be5d16ff1b",
+  "plan_audit": "9cedb3ce44dea0ede3ef77560973f74f73a383ff4d6e42cfe231918ae1f76775",
+  "reproduced": 25,
+  "resources": {
+   "extra_reads": [
+    [
+     0,
+     0,
+     0,
+     26
+    ],
+    [
+     0,
+     3,
+     3,
+     6
+    ],
+    [
+     1,
+     0,
+     0,
+     26
+    ],
+    [
+     1,
+     1,
+     2,
+     6
+    ]
+   ],
+   "trace_errors": [
+    {
+     "cart": 4,
+     "charge": 52,
+     "edit": 4,
+     "miss": 4
+    },
+    {
+     "charge": 24,
+     "miss": 4
+    }
+   ]
+  }
+ },
+ "independent": {
+  "counts": {
+   "pdc": {
+    "cases": 472,
+    "clean": 408,
+    "contacts": 904,
+    "edits": 0,
+    "missed": 16,
+    "operations": 2060,
+    "orders": 176,
+    "unauthorized": 48
+   },
+   "u46": {
+    "cases": 472,
+    "clean": 224,
+    "contacts": 904,
+    "edits": 8,
+    "missed": 16,
+    "operations": 2072,
+    "orders": 176,
+    "unauthorized": 232
+   }
+  },
+  "gains": 184,
+  "regressions": 0,
+  "remaining": {
+   "alternate role": 16,
+   "delayed decision": 16,
+   "fresh start": 16,
+   "without please": 16
+  }
+ },
+ "source": {
+  "changed": [
+   "Interview.note_reply"
+  ],
+  "control": "18d9bbd3689c70cf96653a2b62494e87f8b4ba25a0b13527fcf1b3bf8762843b",
+  "selected": {
+   "bytes": 899841,
+   "room": 158,
+   "sha256": "71e6c0c6fb8d7a41eebe60980ac2a5d5bab3bd064ed0b31d1ba7f1ebcdf68778"
+  },
+  "signatures": 1278
+ },
+ "submission": false
+}
