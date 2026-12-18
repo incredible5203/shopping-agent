@@ -1,6 +1,6 @@
 # fork_5 · MAGIC v3
 
-**Frozen at [v10](agent_v10.py) on 2026-12-18.** Release remains on hold. [Checks and limitations](analysis/v10/README.md) · [Version record](agent_v10.json)
+**Frozen at [v11](agent_v11.py) on 2026-12-18.** Release remains on hold. [Checks and limitations](analysis/v11/README.md) · [Version record](agent_v11.json)
 
 | Provenance | Record |
 | --- | --- |
@@ -28,6 +28,7 @@ The user selected MAGIC v3 and requested an exact reference. Its public record c
 | [v8](agent_v8.py) · 2026-12-18 | `fcb2d0b1ebec0bdb2ffa6782bd31d6b9bd6963b9` · no added identity | 848,776 · `a606f7568c9fac7fa21a077067a3531e44aaa109a16533c462b034038acd161e` | [Record](agent_v8.json) · [build](analysis/v8/gates.json) · [comparison](analysis/v8/audit.json) · [offline checks](analysis/v8/checks.json) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 | [v9](agent_v9.py) · 2026-12-18 | `5b7937aaa2f98c709e53c17d155bb7fbfdbcf513` · no added identity | 849,561 · `0d517997b66e372b8e01c858816b23aa5a2b58791c8d0a88f9077befcf08c654` | [Record](agent_v9.json) · [build](analysis/v9/gates.json) · [comparison](analysis/v9/audit.json) · [offline checks](analysis/v9/checks.json) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 | [v10](agent_v10.py) · 2026-12-18 | `e4ed20c7c3f9eca699ef716888e512b060a004ff` · no added identity | 852,898 · `a440004065b50b7faa932db829fe39ca3614fa04133a2944739f34ad266703d7` | [Record](agent_v10.json) · [build](analysis/v10/gates.json) · [comparison](analysis/v10/audit.json) · [offline checks](analysis/v10/README.md) · [paid simulation, 279/540](analysis/v10-paid/README.md) | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
+| [v11](agent_v11.py) · 2026-12-18 | `bf2f03d599712c78cd681a3db5f99db3e5ef89da` · no added identity | 858,816 · `3dbcb459399a711f731e736d8b5aca4a39d209f490002487d5a825bd45fa627a` | [Record](agent_v11.json) · [build](analysis/v11/gates.json) · [comparison](analysis/v11/audit.json) · [offline checks](analysis/v11/README.md) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 
 All four v0 copies matched at capture. The 900,000-byte exclusive limit leaves room for 77,976 bytes. The builder found 495 comments and no new team identity, task-identity or security findings. Structural and prompt Jaccard against the source both equal 1.0. No substantive change was made. The builder's diagnostic similarity flag does not establish originality. Its closest other fork by structure was fork_2 v0 (0.478304 structural, 0.914701 prompt, 728 normalized function matches). These measurements alone cannot establish lineage.
 
@@ -243,3 +244,11 @@ OpenRouter reported $10.636649810 across 10,792 model requests. One HTTP 503 res
 The 261 missed purchases comprise 137 with a recorded grant, 43 without a required grant, 30 other suitable final baskets and 51 other unsuitable ones. None of the 137 actual questions passed the frozen approval-question parser under the reconstructed brief. The original label, contact route and internal reason for refusal are unavailable. Fifty-one earlier fitting baskets were lost before the end.
 
 The v11 development scope pairs guarded guidance at question generation with narrow validation before sending. Only five original texts meet the strict rewrite rule. The effect of guidance on real model behavior remains unknown. Preserve receipt and payment checks. Broader approval acceptance, unconditional guidance and looser edit advice failed adverse controls. The working, distribution and frozen v10 files remain identical. Release stays on hold.
+
+## v11 freeze · 2026-12-18
+
+[Implementation and verification](analysis/v11/README.md) · [Decision](update-plan-agent-v11-Codex-2026-12-18.md) · [Execution traces](analysis/v11/independent.json) · [Source comparisons](analysis/v11/audit.json) · [Verifier](analysis/v11/verify.py)
+
+The working source, distribution and frozen v11 match. Question guidance and pre-send simplification share a check for one explicit, contactable approval duty on a verified cart. The new rewrite requires the current amount and currency. It retains the existing proof, stock and payment checks. Additional trials exposed seven unsafe simplifications in the experimental version. The build rejects those contexts, including short prohibitions, an unattached property question and a seller condition.
+
+In the 80 alternate stores, two earlier successes survived and nine more purchases completed. One payment remained pending and a simulated deadline expired. The 42 prompt histories, ten revision probes, two advice probes, 2,786 decision histories and eleven prior suites reproduced. The 25 additional cases exercise the three changed methods. The effectiveness of guidance with real model responses remains unmeasured. There was no v11 paid evaluation or submission. Release remains on hold.
