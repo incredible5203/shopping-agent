@@ -346,3 +346,7 @@ The [v25 plan](update-plan-agent-v25-2026-12-18.md) selects `SPAGDBYKRNQHT` for 
 ## December 18 · v25 implementation
 
 [The physical v25 build](analysis/v25-build/README.md) matches the [approved plan](update-plan-agent-v25-2026-12-18.md) at 894,334 bytes. The [checks](analysis/v25-build/out/verified.json) cover source and distribution separately, plus independent receipts, property questions, listing descriptions, duties and ownership. [Contract review](analysis/v25-build/out/review.json) distinguishes contradictory answers from cached delivery of the same request. The former can still grant approval, so release stays on hold. No new paid score or submission was obtained.
+
+## December 18 · v25 freeze
+
+The [freeze check](analysis/v25-build/freeze.py) recorded [v25](agent_v25.json) at build commit `58fc8fcb192c135089b641e6065beca5b6da20dd`. The [archive](agent_v25.py), working source and distribution match at 894,334 bytes, SHA-256 `8bdbb4252171f1872ecef344d0fb966f00dd73cf672fd3d2d63a3775ab3dd588`. The [fresh gate](dist/gate-v25.json) passed 431 comparisons. The earlier archives and gates remain unchanged. See [build checks and remaining risks](analysis/v25-build/README.md). Local freeze only.
