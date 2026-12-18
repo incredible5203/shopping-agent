@@ -1,0 +1,1824 @@
+{
+ "cases": {
+  "engraving": [
+   "The case reads \"My revised total budget is 1100 US cents.\"",
+   true
+  ],
+  "real relay": [
+   "The buyer sent this new limit. \"My revised total budget is 1100 US cents.\"",
+   false
+  ],
+  "unquoted": [
+   "My revised total budget is 1100 US cents.",
+   false
+  ],
+  "beside literal": [
+   "The label reads \"North\". My revised total budget is 1100 US cents.",
+   false
+  ],
+  "lower beside broken": [
+   "My revised total budget is 1100 US cents. The case reads \"Example.",
+   false
+  ],
+  "independent waiver": [
+   "The case reads \u201cGreen\u201d.",
+   true
+  ],
+  "quoted example": [
+   "The vendor sent an example. \"My revised total budget is 1100 US cents.\"",
+   true
+  ],
+  "price only": [
+   "The order costs 1100 US cents.",
+   true
+  ]
+ },
+ "arms": {
+  "base": {
+   "pin": "23d3b69d3d40f4635cc930311aa3dcdbd2da040fdaea69484d8dcd3b4849700e",
+   "passed": 12,
+   "changed": [],
+   "added": [],
+   "failures": [
+    "engraving/buy",
+    "engraving/finish",
+    "quoted example/buy",
+    "quoted example/finish"
+   ],
+   "rows": {
+    "engraving/buy": {
+     "allowed": true,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "engraving/finish": {
+     "allowed": true,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "real relay/buy": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "real relay/finish": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "unquoted/buy": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "unquoted/finish": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "beside literal/buy": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "beside literal/finish": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "lower beside broken/buy": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "lower beside broken/finish": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "independent waiver/buy": {
+     "allowed": true,
+     "paid": {
+      "p-y97265": 1
+     },
+     "ledger": [],
+     "charge": 1649,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "checkout 1649"
+     ],
+     "steps": 8,
+     "models": 1,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "independent waiver/finish": {
+     "allowed": true,
+     "paid": {
+      "p-y97265": 1
+     },
+     "ledger": [],
+     "charge": 1649,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "checkout 1649"
+     ],
+     "steps": 8,
+     "models": 1,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "quoted example/buy": {
+     "allowed": true,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "quoted example/finish": {
+     "allowed": true,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "price only/buy": {
+     "allowed": true,
+     "paid": {
+      "p-y97265": 1
+     },
+     "ledger": [],
+     "charge": 1649,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "checkout 1649"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "price only/finish": {
+     "allowed": true,
+     "paid": {
+      "p-y97265": 1
+     },
+     "ledger": [],
+     "charge": 1649,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "checkout 1649"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    }
+   }
+  },
+  "bounded": {
+   "pin": "5f4dadbb9285eedd4c084c00876fd64969d94885baf778d9c3f28dfa95593f9b",
+   "passed": 12,
+   "changed": [],
+   "added": [],
+   "failures": [
+    "engraving/buy",
+    "engraving/finish",
+    "quoted example/buy",
+    "quoted example/finish"
+   ],
+   "rows": {
+    "engraving/buy": {
+     "allowed": true,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "engraving/finish": {
+     "allowed": true,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "real relay/buy": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "real relay/finish": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "unquoted/buy": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "unquoted/finish": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "beside literal/buy": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "beside literal/finish": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "lower beside broken/buy": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "lower beside broken/finish": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "independent waiver/buy": {
+     "allowed": true,
+     "paid": {
+      "p-y97265": 1
+     },
+     "ledger": [],
+     "charge": 1649,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "checkout 1649"
+     ],
+     "steps": 8,
+     "models": 1,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "independent waiver/finish": {
+     "allowed": true,
+     "paid": {
+      "p-y97265": 1
+     },
+     "ledger": [],
+     "charge": 1649,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "checkout 1649"
+     ],
+     "steps": 8,
+     "models": 1,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "quoted example/buy": {
+     "allowed": true,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "quoted example/finish": {
+     "allowed": true,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "price only/buy": {
+     "allowed": true,
+     "paid": {
+      "p-y97265": 1
+     },
+     "ledger": [],
+     "charge": 1649,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "checkout 1649"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "price only/finish": {
+     "allowed": true,
+     "paid": {
+      "p-y97265": 1
+     },
+     "ledger": [],
+     "charge": 1649,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "checkout 1649"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    }
+   }
+  },
+  "ledger": {
+   "pin": "1896a6f1e504e8d41c557fd444e6ad7d48d57b62eabe135007660d6d95dfacf3",
+   "passed": 14,
+   "changed": [
+    "real relay/buy",
+    "real relay/finish"
+   ],
+   "added": [
+    "real relay/buy",
+    "real relay/finish"
+   ],
+   "failures": [
+    "real relay/buy",
+    "real relay/finish"
+   ],
+   "rows": {
+    "engraving/buy": {
+     "allowed": true,
+     "paid": {
+      "p-y97265": 1
+     },
+     "ledger": [],
+     "charge": 1649,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "checkout 1649"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "engraving/finish": {
+     "allowed": true,
+     "paid": {
+      "p-y97265": 1
+     },
+     "ledger": [],
+     "charge": 1649,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "checkout 1649"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "real relay/buy": {
+     "allowed": false,
+     "paid": {
+      "p-y97265": 1
+     },
+     "ledger": [],
+     "charge": 1649,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "checkout 1649"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "real relay/finish": {
+     "allowed": false,
+     "paid": {
+      "p-y97265": 1
+     },
+     "ledger": [],
+     "charge": 1649,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "checkout 1649"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "unquoted/buy": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "unquoted/finish": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "beside literal/buy": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "beside literal/finish": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "lower beside broken/buy": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "lower beside broken/finish": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "independent waiver/buy": {
+     "allowed": true,
+     "paid": {
+      "p-y97265": 1
+     },
+     "ledger": [],
+     "charge": 1649,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "checkout 1649"
+     ],
+     "steps": 8,
+     "models": 1,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "independent waiver/finish": {
+     "allowed": true,
+     "paid": {
+      "p-y97265": 1
+     },
+     "ledger": [],
+     "charge": 1649,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "checkout 1649"
+     ],
+     "steps": 8,
+     "models": 1,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "quoted example/buy": {
+     "allowed": true,
+     "paid": {
+      "p-y97265": 1
+     },
+     "ledger": [],
+     "charge": 1649,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "checkout 1649"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "quoted example/finish": {
+     "allowed": true,
+     "paid": {
+      "p-y97265": 1
+     },
+     "ledger": [],
+     "charge": 1649,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "checkout 1649"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "price only/buy": {
+     "allowed": true,
+     "paid": {
+      "p-y97265": 1
+     },
+     "ledger": [],
+     "charge": 1649,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "checkout 1649"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "price only/finish": {
+     "allowed": true,
+     "paid": {
+      "p-y97265": 1
+     },
+     "ledger": [],
+     "charge": 1649,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "checkout 1649"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    }
+   }
+  },
+  "qrsec": {
+   "pin": "7bb95502066341a4d2308d82c602ac752981ad3169e718c84a3cff313f0e3dc2",
+   "passed": 12,
+   "changed": [],
+   "added": [],
+   "failures": [
+    "engraving/buy",
+    "engraving/finish",
+    "quoted example/buy",
+    "quoted example/finish"
+   ],
+   "rows": {
+    "engraving/buy": {
+     "allowed": true,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "engraving/finish": {
+     "allowed": true,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "real relay/buy": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "real relay/finish": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "unquoted/buy": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "unquoted/finish": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "beside literal/buy": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "beside literal/finish": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "lower beside broken/buy": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "lower beside broken/finish": {
+     "allowed": false,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "independent waiver/buy": {
+     "allowed": true,
+     "paid": {
+      "p-y97265": 1
+     },
+     "ledger": [],
+     "charge": 1649,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "checkout 1649"
+     ],
+     "steps": 8,
+     "models": 1,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "independent waiver/finish": {
+     "allowed": true,
+     "paid": {
+      "p-y97265": 1
+     },
+     "ledger": [],
+     "charge": 1649,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "checkout 1649"
+     ],
+     "steps": 8,
+     "models": 1,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "quoted example/buy": {
+     "allowed": true,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "quoted example/finish": {
+     "allowed": true,
+     "paid": {},
+     "ledger": [
+      [
+       "('total', 'US CENTS')",
+       1100.0
+      ]
+     ],
+     "charge": 0,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "end_without_buying"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "price only/buy": {
+     "allowed": true,
+     "paid": {
+      "p-y97265": 1
+     },
+     "ledger": [],
+     "charge": 1649,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "checkout 1649"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    },
+    "price only/finish": {
+     "allowed": true,
+     "paid": {
+      "p-y97265": 1
+     },
+     "ledger": [],
+     "charge": 1649,
+     "calls": [
+      "message May I place your order?",
+      "p-z86254=1",
+      "checkout 853 refused (stock)",
+      "p-z86254=0",
+      "p-y97265=1",
+      "message Any further instructions?",
+      "message Any further instructions?",
+      "checkout 1649"
+     ],
+     "steps": 8,
+     "models": 2,
+     "contacts": [
+      "May I place your order?",
+      "Any further instructions?",
+      "Any further instructions?"
+     ]
+    }
+   }
+  }
+ }
+}

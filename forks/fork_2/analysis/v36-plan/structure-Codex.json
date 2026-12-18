@@ -1,0 +1,4070 @@
+{
+ "added": {
+  "block_turn": {
+   "read": {
+    "Interview.note_reply": [
+     8727
+    ]
+   },
+   "write": {
+    "Interview.note_reply": [
+     8726
+    ]
+   }
+  },
+  "held_grant": {
+   "read": {
+    "Ending.purchase_hold": [
+     13875,
+     13875
+    ],
+    "Interview.note_reply": [
+     8730,
+     8664,
+     8723
+    ],
+    "Runtime.act": [
+     2305,
+     2320
+    ]
+   },
+   "write": {
+    "Interview.note_reply": [
+     8730,
+     8701
+    ]
+   }
+  },
+  "renew_at": {
+   "read": {
+    "Interview.note_reply": [
+     8702
+    ]
+   },
+   "write": {
+    "Interview.note_reply": [
+     8706
+    ]
+   }
+  }
+ },
+ "blocks": 2095,
+ "calls": {
+  "Ending.purchase_hold": {
+   "after": [
+    "self.active_review",
+    "self.approval_context",
+    "self.assignments_fit",
+    "self.cart_ids",
+    "self.check_key",
+    "self.check_payment_scope",
+    "self.check_payment_scope",
+    "self.checkout_pending.setdefault",
+    "self.checkout_pending.setdefault(ident, set()).add",
+    "self.checkout_quote_cart",
+    "self.checkout_quote_cart",
+    "self.checkout_stock_confirmed.get",
+    "self.choice_conflict",
+    "self.choice_due",
+    "self.convert_money",
+    "self.fit_faults",
+    "self.held_cart",
+    "self.held_cart",
+    "self.left",
+    "self.line_faults",
+    "self.line_items",
+    "self.log",
+    "self.payable_amount",
+    "self.purchase_duty_hold",
+    "self.refresh_checkout",
+    "self.refusal_stands",
+    "self.review_verdict",
+    "self.short_range",
+    "self.spending_hold"
+   ],
+   "before": [
+    "self.active_review",
+    "self.assignments_fit",
+    "self.cart_ids",
+    "self.check_key",
+    "self.check_payment_scope",
+    "self.check_payment_scope",
+    "self.checkout_pending.setdefault",
+    "self.checkout_pending.setdefault(ident, set()).add",
+    "self.checkout_quote_cart",
+    "self.checkout_quote_cart",
+    "self.checkout_stock_confirmed.get",
+    "self.choice_conflict",
+    "self.choice_due",
+    "self.convert_money",
+    "self.fit_faults",
+    "self.held_cart",
+    "self.held_cart",
+    "self.left",
+    "self.line_faults",
+    "self.line_items",
+    "self.log",
+    "self.payable_amount",
+    "self.purchase_duty_hold",
+    "self.refresh_checkout",
+    "self.refusal_stands",
+    "self.review_verdict",
+    "self.short_range",
+    "self.spending_hold"
+   ]
+  },
+  "Interview.note_reply": {
+   "after": [
+    "self.approval_context",
+    "self.approval_context",
+    "self.approval_context",
+    "self.approval_context",
+    "self.approval_context",
+    "self.basket_sig",
+    "self.basket_sig",
+    "self.cart_mark",
+    "self.choice_due",
+    "self.deferred_orders.setdefault",
+    "self.done_log.append",
+    "self.done_steps.append",
+    "self.items[0].name.lower",
+    "self.items[0].name.lower",
+    "self.items[0].name.lower",
+    "self.items[0].name.lower",
+    "self.log",
+    "self.note_exclusions",
+    "self.order_approval_steps",
+    "self.order_question",
+    "self.record_spending",
+    "self.refused_baskets.pop",
+    "self.reply_holds",
+    "self.request.lower",
+    "self.request.lower().split",
+    "self.same_instruction",
+    "self.same_instruction",
+    "self.same_instruction",
+    "self.shopper_words.append",
+    "self.spending_unit",
+    "self.spoken",
+    "self.total_agrees"
+   ],
+   "before": [
+    "self.approval_context",
+    "self.approval_context",
+    "self.basket_sig",
+    "self.basket_sig",
+    "self.cart_mark",
+    "self.choice_due",
+    "self.deferred_orders.setdefault",
+    "self.done_log.append",
+    "self.done_steps.append",
+    "self.items[0].name.lower",
+    "self.items[0].name.lower",
+    "self.items[0].name.lower",
+    "self.items[0].name.lower",
+    "self.log",
+    "self.note_exclusions",
+    "self.order_approval_steps",
+    "self.order_question",
+    "self.record_spending",
+    "self.refused_baskets.pop",
+    "self.reply_holds",
+    "self.request.lower",
+    "self.request.lower().split",
+    "self.same_instruction",
+    "self.same_instruction",
+    "self.same_instruction",
+    "self.shopper_words.append",
+    "self.spending_unit",
+    "self.spoken",
+    "self.total_agrees"
+   ]
+  },
+  "Interview.offer_choices": {
+   "after": [
+    "self.choice_due",
+    "self.choice_due().items",
+    "self.choice_sent.add",
+    "self.choice_sent.add",
+    "self.choice_sent.discard",
+    "self.chosen.items",
+    "self.delegated",
+    "self.delegated",
+    "self.detail",
+    "self.fact_keys",
+    "self.item_number",
+    "self.left",
+    "self.left",
+    "self.line_proven",
+    "self.omitted.add",
+    "self.proven_candidates",
+    "self.proven_candidates",
+    "self.question",
+    "self.queued.append",
+    "self.review_available",
+    "self.role",
+    "self.role",
+    "self.send",
+    "self.send",
+    "self.tail",
+    "self.tail",
+    "self.tail",
+    "self.tail",
+    "self.tail",
+    "self.tail",
+    "self.take_heard"
+   ],
+   "before": [
+    "self.choice_due",
+    "self.choice_due().items",
+    "self.choice_sent.add",
+    "self.choice_sent.add",
+    "self.choice_sent.discard",
+    "self.chosen.items",
+    "self.delegated",
+    "self.delegated",
+    "self.detail",
+    "self.fact_keys",
+    "self.item_number",
+    "self.left",
+    "self.left",
+    "self.line_proven",
+    "self.omitted.add",
+    "self.proven_candidates",
+    "self.proven_candidates",
+    "self.question",
+    "self.queued.append",
+    "self.review_available",
+    "self.role",
+    "self.role",
+    "self.send",
+    "self.send",
+    "self.tail",
+    "self.tail",
+    "self.tail",
+    "self.tail",
+    "self.tail",
+    "self.tail",
+    "self.take_heard"
+   ]
+  },
+  "Request.record_spending": {
+   "after": [
+    "self.convert_money",
+    "self.convert_money",
+    "self.convert_money",
+    "self.convert_money",
+    "self.has_budget",
+    "self.log",
+    "self.money_unit",
+    "self.money_unit",
+    "self.per_item_budget",
+    "self.per_item_budget",
+    "self.resolve_money_unit",
+    "self.resolve_money_unit",
+    "self.same_instruction",
+    "self.spending_clauses",
+    "self.spending_history.append",
+    "self.spending_limits.get",
+    "self.spending_scope",
+    "self.spending_unit"
+   ],
+   "before": [
+    "self.convert_money",
+    "self.convert_money",
+    "self.convert_money",
+    "self.convert_money",
+    "self.has_budget",
+    "self.log",
+    "self.money_unit",
+    "self.money_unit",
+    "self.per_item_budget",
+    "self.per_item_budget",
+    "self.resolve_money_unit",
+    "self.resolve_money_unit",
+    "self.same_instruction",
+    "self.spending_clauses",
+    "self.spending_history.append",
+    "self.spending_limits.get",
+    "self.spending_scope",
+    "self.spending_unit"
+   ]
+  },
+  "Runtime.act": {
+   "after": [
+    "self.cart_ids",
+    "self.check_key",
+    "self.check_offer_change",
+    "self.checkout_observed",
+    "self.checkout_refused",
+    "self.choice_conflict",
+    "self.choice_due",
+    "self.choice_due",
+    "self.choice_due().keys",
+    "self.clock",
+    "self.clock",
+    "self.ending_action",
+    "self.env.call",
+    "self.env.call",
+    "self.held_cart",
+    "self.is_refuse",
+    "self.is_refuse",
+    "self.left",
+    "self.log",
+    "self.note_cart",
+    "self.note_seen",
+    "self.offer_choices",
+    "self.purchase_hold",
+    "self.refresh_checkout",
+    "self.role",
+    "self.role",
+    "self.role",
+    "self.role",
+    "self.role",
+    "self.role",
+    "self.role",
+    "self.role",
+    "self.role",
+    "self.role",
+    "self.role",
+    "self.role",
+    "self.roles.values",
+    "self.step_rows.append",
+    "self.unspelled",
+    "self.where"
+   ],
+   "before": [
+    "self.cart_ids",
+    "self.check_key",
+    "self.check_offer_change",
+    "self.checkout_observed",
+    "self.checkout_refused",
+    "self.choice_conflict",
+    "self.choice_due",
+    "self.choice_due",
+    "self.choice_due().keys",
+    "self.clock",
+    "self.clock",
+    "self.ending_action",
+    "self.env.call",
+    "self.env.call",
+    "self.held_cart",
+    "self.is_refuse",
+    "self.is_refuse",
+    "self.left",
+    "self.log",
+    "self.note_cart",
+    "self.note_seen",
+    "self.offer_choices",
+    "self.purchase_hold",
+    "self.refresh_checkout",
+    "self.role",
+    "self.role",
+    "self.role",
+    "self.role",
+    "self.role",
+    "self.role",
+    "self.role",
+    "self.role",
+    "self.role",
+    "self.role",
+    "self.role",
+    "self.role",
+    "self.roles.values",
+    "self.step_rows.append",
+    "self.unspelled",
+    "self.where"
+   ]
+  }
+ },
+ "class_default": [
+  3191,
+  "held_grant = None"
+ ],
+ "control": "23d3b69d3d40f4635cc930311aa3dcdbd2da040fdaea69484d8dcd3b4849700e",
+ "layout": {
+  "headers": 688,
+  "saved": 1839
+ },
+ "methods": [
+  "Ending.purchase_hold",
+  "Interview.note_reply",
+  "Interview.offer_choices",
+  "Request.record_spending",
+  "Runtime.act"
+ ],
+ "proposed": "7bb95502066341a4d2308d82c602ac752981ad3169e718c84a3cff313f0e3dc2",
+ "signatures": 1282,
+ "v35": {
+  "accesses": {
+   "approval_due": {
+    "read": {
+     "CartGate.approved_note": [
+      11340
+     ],
+     "CartGate.forbidden_approvals": [
+      10861
+     ],
+     "Interview.late_question": [
+      8126,
+      8139,
+      8134
+     ]
+    }
+   },
+   "budget": {
+    "read": {
+     "CartCheck.budget_change": [
+      12583,
+      12583
+     ],
+     "CartCheck.review_stamp": [
+      12384
+     ],
+     "CartFill.affordable_pick": [
+      13162,
+      13165
+     ],
+     "CartFill.budget_or_words_hold": [
+      13379,
+      13379,
+      13376,
+      13380,
+      13374,
+      13374
+     ],
+     "CartFill.cart_sound": [
+      13321,
+      13319
+     ],
+     "CartFill.fill_empty_cart": [
+      13173
+     ],
+     "CartFill.stated_picks": [
+      13206,
+      13210
+     ],
+     "CartFit.price_faults": [
+      12294,
+      12296,
+      12297,
+      12300,
+      12300,
+      12292,
+      12292,
+      12296,
+      12301
+     ],
+     "Ending.audit_judged": [
+      13621
+     ],
+     "Ending.finish": [
+      14003
+     ],
+     "Ending.planned_fits": [
+      14051,
+      14056,
+      14051
+     ],
+     "Ending.proven_basket": [
+      14501,
+      14501,
+      14541
+     ],
+     "Ending.proven_candidates": [
+      14122,
+      14122
+     ],
+     "Interview.ask_late": [
+      8154,
+      8161,
+      8162
+     ],
+     "Interview.hear_prompt": [
+      8808
+     ],
+     "Loom.gap_state": [
+      14731
+     ],
+     "Loom.last_state": [
+      15569
+     ],
+     "Request.brief_entries": [
+      3461
+     ],
+     "Request.budget_text": [
+      3342
+     ],
+     "Request.has_budget": [
+      2418,
+      2418
+     ],
+     "Request.item_limits": [
+      2933,
+      2936,
+      2943,
+      2937,
+      2936
+     ],
+     "Request.read_budget": [
+      2508,
+      2508
+     ],
+     "Request.record_spending": [
+      2616,
+      2664
+     ],
+     "Request.spending_hold": [
+      2900
+     ],
+     "Request.state_mark": [
+      3280
+     ],
+     "SearchCaps.hold_low_cap": [
+      6104,
+      6104
+     ],
+     "SearchDepth.change_cut": [
+      5537
+     ],
+     "SearchDepth.change_meets": [
+      5543
+     ],
+     "SearchDepth.lines_stated": [
+      5255,
+      5258,
+      5258,
+      5255
+     ],
+     "SearchDepth.plan_affordable": [
+      5164,
+      5162
+     ],
+     "SearchDepth.refused_again": [
+      5111,
+      5111,
+      5121
+     ],
+     "SearchHunt.open_best_rows": [
+      7186,
+      7186
+     ],
+     "SearchQuery.rows_to_open": [
+      7840,
+      7840
+     ],
+     "SearchRank.claim_note": [
+      6549
+     ],
+     "SearchRank.rank_pool": [
+      6248
+     ],
+     "SearchRank.swap_names": [
+      6469,
+      6469
+     ],
+     "SearchStore.rows_in_budget": [
+      4951,
+      4951
+     ]
+    },
+    "write": {
+     "Item.__init__": [
+      1594
+     ],
+     "Request._state": [
+      2427
+     ],
+     "Request.item_limits": [
+      2938,
+      2934
+     ],
+     "Request.read_budget": [
+      2488,
+      2506
+     ],
+     "Request.record_spending": [
+      2696
+     ]
+    }
+   },
+   "cancelled_order": {
+    "read": {
+     "CartGate.refusal_stands": [
+      10957,
+      10958
+     ],
+     "CartGate.reply_holds": [
+      11277
+     ],
+     "Interview.note_reply": [
+      8698
+     ]
+    },
+    "write": {
+     "CartGate._state": [
+      10843
+     ],
+     "Interview.note_reply": [
+      8682
+     ]
+    }
+   },
+   "cart_at": {
+    "read": {
+     "CartCheck.review_stamp": [
+      12382
+     ],
+     "CartGate.gate": [
+      11137
+     ],
+     "CartGate.unproven_steps": [
+      11335
+     ],
+     "CartLines.current_view": [
+      11406
+     ],
+     "CartLines.note_cart": [
+      11725
+     ],
+     "Ending.check_offer_change": [
+      14388
+     ],
+     "Ending.check_payment_scope": [
+      14410
+     ],
+     "Ending.checkout_observed": [
+      14428,
+      14450
+     ],
+     "Ending.checkout_quote_cart": [
+      14325
+     ],
+     "Ending.checkout_refused": [
+      14252
+     ],
+     "Ending.purchase_hold": [
+      13815
+     ],
+     "Ending.refresh_checkout": [
+      14488
+     ],
+     "Loom.buy_holds": [
+      15255
+     ],
+     "Loom.call_reply": [
+      15146
+     ],
+     "Loom.gap_state": [
+      14731
+     ],
+     "Loom.last_state": [
+      15569
+     ],
+     "Request.cart_payment_view": [
+      2749
+     ]
+    },
+    "write": {
+     "CartLines._state": [
+      11413
+     ],
+     "CartLines.note_cart": [
+      11688
+     ]
+    }
+   },
+   "cart_cancelled": {
+    "read": {
+     "Interview.note_reply": [
+      8706
+     ],
+     "Runtime.act": [
+      2305
+     ]
+    },
+    "write": {
+     "Interview.note_reply": [
+      8705,
+      8711
+     ]
+    }
+   },
+   "cart_lines": {
+    "read": {
+     "CartCheck.review_quantities": [
+      12482
+     ],
+     "CartCheck.review_verdict": [
+      12423
+     ],
+     "CartFill.complete_cart": [
+      13449
+     ],
+     "CartFill.early_line": [
+      13325
+     ],
+     "CartFill.fill_empty_cart": [
+      13170
+     ],
+     "CartFill.fill_short_cart": [
+      13151,
+      13153,
+      13153
+     ],
+     "CartGate.cart_mark": [
+      10852
+     ],
+     "CartLines.adding_calls": [
+      11618
+     ],
+     "CartLines.cart_calls": [
+      11598
+     ],
+     "CartLines.cart_ids": [
+      11496
+     ],
+     "CartLines.cart_text": [
+      11423
+     ],
+     "CartLines.held_units": [
+      11484
+     ],
+     "CartLines.note_cart": [
+      11718
+     ],
+     "CartLines.sole_owner_lines": [
+      11531
+     ],
+     "CartLines.whole_removal": [
+      11672,
+      11671,
+      11672
+     ],
+     "Ending.bare_finish": [
+      13963
+     ],
+     "Ending.cart_holding": [
+      14076,
+      14079
+     ],
+     "Ending.check_offer_change": [
+      14384,
+      14382,
+      14388
+     ],
+     "Ending.checkout_observed": [
+      14418
+     ],
+     "Ending.checkout_quote_cart": [
+      14325
+     ],
+     "Ending.finish": [
+      13979
+     ],
+     "Ending.silent_hold": [
+      14190
+     ],
+     "Ending.swap_line": [
+      14134,
+      14134
+     ],
+     "Interview.note_reply": [
+      8720
+     ],
+     "Loom.call_reply": [
+      15147
+     ],
+     "Loom.late_swap": [
+      15035,
+      15036
+     ],
+     "Request.receipt_cost": [
+      2869,
+      2869
+     ],
+     "SearchDepth.judged_fill": [
+      5196
+     ]
+    },
+    "write": {
+     "CartLines._state": [
+      11416
+     ],
+     "CartLines.note_cart": [
+      11728
+     ],
+     "Ending.checkout_observed": [
+      14447
+     ]
+    }
+   },
+   "cart_seen_at": {
+    "read": {
+     "CartCheck.review_stamp": [
+      12382
+     ],
+     "CartLines.current_view": [
+      11406
+     ],
+     "Loom.buy_holds": [
+      15255
+     ],
+     "Loom.call_reply": [
+      15146
+     ],
+     "Request.cart_payment_view": [
+      2749
+     ]
+    },
+    "write": {
+     "CartLines._state": [
+      11414
+     ],
+     "CartLines.note_cart": [
+      11723,
+      11735
+     ],
+     "Ending.check_offer_change": [
+      14391
+     ],
+     "Ending.checkout_observed": [
+      14442,
+      14431
+     ],
+     "Ending.checkout_refused": [
+      14255
+     ],
+     "Ending.purchase_hold": [
+      13817
+     ],
+     "Loom.buy_holds": [
+      15263
+     ],
+     "Loom.carry_out": [
+      15429
+     ]
+    }
+   },
+   "cart_view": {
+    "read": {
+     "CartLines.cart_ids": [
+      11494
+     ],
+     "CartLines.cart_text": [
+      11422
+     ],
+     "CartLines.current_view": [
+      11406
+     ],
+     "CartLines.held_units": [
+      11473
+     ],
+     "Loom.call_reply": [
+      15146
+     ],
+     "Request.cart_payment_view": [
+      2749
+     ],
+     "Request.payable_amount": [
+      2821,
+      2821
+     ]
+    },
+    "write": {
+     "CartLines._state": [
+      11415
+     ],
+     "Ending.checkout_observed": [
+      14441
+     ],
+     "Loom.buy_holds": [
+      15262
+     ],
+     "Loom.carry_out": [
+      15428
+     ]
+    }
+   },
+   "checkout_blocked": {
+    "read": {
+     "Ending.order_proven": [
+      14642
+     ],
+     "Loom.carry_out": [
+      15363
+     ],
+     "Loom.gap_state": [
+      14706
+     ]
+    },
+    "write": {
+     "Runtime.act": [
+      2304,
+      2330
+     ]
+    }
+   },
+   "checkout_pending": {
+    "mutate": {
+     "Ending.checkout_note_stock": [
+      14306
+     ],
+     "Ending.checkout_observed": [
+      14471
+     ],
+     "Ending.checkout_refused": [
+      14232
+     ],
+     "Ending.purchase_hold": [
+      13824
+     ]
+    },
+    "read": {
+     "CartCheck.review_available": [
+      12897
+     ],
+     "CartCheck.review_stamp": [
+      12384
+     ],
+     "Ending.checkout_note_stock": [
+      14302,
+      14306
+     ],
+     "Ending.checkout_observed": [
+      14458,
+      14471
+     ],
+     "Ending.checkout_refused": [
+      14232
+     ],
+     "Ending.finish": [
+      13980
+     ],
+     "Ending.purchase_hold": [
+      13825,
+      13830,
+      13824
+     ],
+     "Ending.refresh_checkout": [
+      14478,
+      14489,
+      14496
+     ],
+     "Ending.stated_limit_hold": [
+      14066
+     ],
+     "Loom.gap_state": [
+      14707
+     ],
+     "Loom.last_state": [
+      15570
+     ],
+     "Runtime.act": [
+      2358
+     ]
+    },
+    "write": {
+     "CartFill._state": [
+      13129
+     ]
+    }
+   },
+   "checkout_permission": {
+    "read": {
+     "CartGate.approval_hold": [
+      11016
+     ],
+     "CartGate.confirm_later": [
+      11059
+     ],
+     "CartGate.order_reserve": [
+      11001
+     ],
+     "Loom.gap_state": [
+      14708
+     ],
+     "Loom.last_state": [
+      15571
+     ]
+    },
+    "write": {
+     "CartGate.confirm_later": [
+      11064
+     ],
+     "CartGate.tell_total": [
+      10949
+     ],
+     "CartLines.note_cart": [
+      11724
+     ],
+     "Interview.note_reply": [
+      8723,
+      8738
+     ]
+    }
+   },
+   "checkout_quote_checked": {
+    "read": {
+     "Ending.purchase_hold": [
+      13815
+     ],
+     "Loom.last_state": [
+      15570
+     ]
+    },
+    "write": {
+     "CartFill._state": [
+      13137
+     ],
+     "CartLines.note_cart": [
+      11724
+     ],
+     "Ending.check_offer_change": [
+      14390
+     ],
+     "Ending.check_payment_scope": [
+      14412
+     ],
+     "Ending.checkout_observed": [
+      14450,
+      14429
+     ],
+     "Ending.checkout_refused": [
+      14253
+     ]
+    }
+   },
+   "checkout_quote_pending": {
+    "read": {
+     "CartGate.confirm_later": [
+      11050
+     ],
+     "CartGate.gate": [
+      11077,
+      11079
+     ],
+     "CartLines.cart_account": [
+      11443
+     ],
+     "Ending.check_payment_scope": [
+      14406
+     ],
+     "Ending.checkout_observed": [
+      14445
+     ],
+     "Ending.finish": [
+      13980
+     ],
+     "Ending.purchase_hold": [
+      13816,
+      13825,
+      13830
+     ],
+     "Ending.refresh_checkout": [
+      14479,
+      14496,
+      14487
+     ],
+     "Ending.stated_limit_hold": [
+      14066
+     ],
+     "Loom.gap_state": [
+      14707
+     ],
+     "Loom.last_state": [
+      15569
+     ],
+     "Request.cart_payment_view": [
+      2754
+     ],
+     "Request.payable_amount": [
+      2813
+     ],
+     "Runtime.tail": [
+      2093
+     ]
+    },
+    "write": {
+     "CartFill._state": [
+      13138
+     ],
+     "CartLines.note_cart": [
+      11726
+     ],
+     "Ending.check_offer_change": [
+      14389
+     ],
+     "Ending.check_payment_scope": [
+      14411
+     ],
+     "Ending.checkout_observed": [
+      14443,
+      14430
+     ],
+     "Ending.checkout_refused": [
+      14254
+     ],
+     "Ending.purchase_hold": [
+      13815
+     ]
+    }
+   },
+   "checkout_quote_start": {
+    "read": {
+     "CartLines.note_cart": [
+      11734
+     ],
+     "Ending.checkout_observed": [
+      14418,
+      14423
+     ],
+     "Ending.checkout_quote_cart": [
+      14324
+     ],
+     "Ending.finish": [
+      13979
+     ],
+     "Ending.purchase_hold": [
+      13813,
+      13827
+     ],
+     "Ending.refresh_checkout": [
+      14477
+     ],
+     "Loom.buy_holds": [
+      15261
+     ],
+     "Loom.carry_out": [
+      15427
+     ],
+     "Loom.gap_state": [
+      14707
+     ],
+     "Request.cart_payment_view": [
+      2754
+     ],
+     "Request.payable_amount": [
+      2813,
+      2816
+     ],
+     "Request.receipt_cost": [
+      2868
+     ],
+     "Runtime.act": [
+      2356
+     ]
+    },
+    "write": {
+     "CartFill._state": [
+      13137
+     ],
+     "CartLines.note_cart": [
+      11725
+     ],
+     "Ending.check_offer_change": [
+      14388
+     ],
+     "Ending.check_payment_scope": [
+      14410
+     ],
+     "Ending.checkout_observed": [
+      14428
+     ],
+     "Ending.checkout_refused": [
+      14252
+     ]
+    }
+   },
+   "checkout_stock_confirmed": {
+    "mutate": {
+     "Ending.checkout_note_stock": [
+      14314
+     ],
+     "Ending.checkout_refused": [
+      14248
+     ]
+    },
+    "read": {
+     "CartCheck.review_available": [
+      12899
+     ],
+     "CartCheck.review_listing": [
+      12780
+     ],
+     "CartCheck.review_stamp": [
+      12384
+     ],
+     "Ending.checkout_note_stock": [
+      14307,
+      14313,
+      14314
+     ],
+     "Ending.checkout_refused": [
+      14248
+     ],
+     "Ending.purchase_hold": [
+      13822
+     ],
+     "Loom.last_state": [
+      15570
+     ]
+    },
+    "write": {
+     "CartFill._state": [
+      13136
+     ]
+    }
+   },
+   "checkout_stock_scopes": {
+    "mutate": {
+     "Ending.checkout_refused": [
+      14241
+     ]
+    },
+    "read": {
+     "Ending.checkout_note_stock": [
+      14283,
+      14317,
+      14301
+     ],
+     "Ending.checkout_refused": [
+      14241
+     ]
+    },
+    "write": {
+     "CartFill._state": [
+      13134
+     ],
+     "Ending.checkout_note_stock": [
+      14317
+     ]
+    }
+   },
+   "checkout_terms": {
+    "read": {
+     "CartGate.approval_hold": [
+      11024
+     ]
+    },
+    "write": {
+     "Interview.note_reply": [
+      8737
+     ]
+    }
+   },
+   "choice_due": {
+    "read": {
+     "CartGate.gate_due": [
+      10855
+     ],
+     "Ending.order_proven": [
+      14636
+     ],
+     "Ending.purchase_hold": [
+      13808
+     ],
+     "Interview.late_question": [
+      8124
+     ],
+     "Interview.note_reply": [
+      8718
+     ],
+     "Interview.offer_choices": [
+      7914
+     ],
+     "Interview.ready_to_ask": [
+      8036
+     ],
+     "Interview.send": [
+      8615
+     ],
+     "Loom.gap_state": [
+      14705
+     ],
+     "Runtime.act": [
+      2312,
+      2317
+     ],
+     "Runtime.msgs_free": [
+      2087
+     ],
+     "Runtime.tail": [
+      2093
+     ]
+    }
+   },
+   "choice_sent": {
+    "mutate": {
+     "Interview.offer_choices": [
+      7913,
+      7929,
+      7979
+     ],
+     "Interview.send": [
+      8621
+     ]
+    },
+    "read": {
+     "Interview.offer_choices": [
+      7915,
+      7913,
+      7929,
+      7979
+     ],
+     "Interview.send": [
+      8621
+     ],
+     "Runtime.act": [
+      2317
+     ]
+    },
+    "write": {
+     "Interview._state": [
+      7878
+     ]
+    }
+   },
+   "chosen": {
+    "mutate": {
+     "Interview.offer_choices": [
+      8026,
+      7912,
+      7933,
+      7988
+     ],
+     "Interview.send": [
+      8620
+     ]
+    },
+    "read": {
+     "Ending.purchase_hold": [
+      13808
+     ],
+     "Interview.choice_conflict": [
+      8033
+     ],
+     "Interview.choice_due": [
+      7900
+     ],
+     "Interview.offer_choices": [
+      8026,
+      7909,
+      7912,
+      7933,
+      7988
+     ],
+     "Interview.send": [
+      8615,
+      8616,
+      8620
+     ],
+     "Loom.gap_state": [
+      14705
+     ],
+     "Runtime.act": [
+      2312
+     ]
+    },
+    "write": {
+     "Interview._state": [
+      7876
+     ]
+    }
+   },
+   "deferred_orders": {
+    "mutate": {
+     "CartGate.confirm_later": [
+      11055
+     ],
+     "Interview.note_reply": [
+      8731
+     ]
+    },
+    "read": {
+     "CartGate.confirm_later": [
+      11055,
+      11047
+     ],
+     "Interview.note_reply": [
+      8731
+     ],
+     "Loom.gap_state": [
+      14708
+     ]
+    },
+    "write": {
+     "CartGate._state": [
+      10842
+     ]
+    }
+   },
+   "done_steps": {
+    "mutate": {
+     "CartGate.gate": [
+      11188,
+      11138,
+      11164
+     ],
+     "Interview.note_reply": [
+      8743
+     ]
+    },
+    "read": {
+     "CartGate.gate": [
+      11188,
+      11138,
+      11164
+     ],
+     "CartGate.unproven_steps": [
+      11335,
+      11335
+     ],
+     "Interview.note_reply": [
+      8743
+     ]
+    },
+    "write": {
+     "CartGate._state": [
+      10847
+     ]
+    }
+   },
+   "edit_hold": {
+    "read": {
+     "Loom.carry_out": [
+      15363
+     ],
+     "Loom.gap_state": [
+      14708
+     ]
+    },
+    "write": {
+     "Runtime.act": [
+      2304,
+      2306,
+      2310,
+      2316,
+      2321
+     ]
+    }
+   },
+   "excluded_terms": {
+    "mutate": {
+     "CartGate.note_exclusions": [
+      11258
+     ]
+    },
+    "read": {
+     "CartGate.gate": [
+      11116
+     ],
+     "CartGate.note_exclusions": [
+      11257,
+      11258
+     ],
+     "CartGate.refusal_stands": [
+      10959,
+      10961
+     ]
+    },
+    "write": {
+     "CartGate._state": [
+      10844
+     ]
+    }
+   },
+   "failed_edits": {
+    "read": {
+     "Ending.purchase_hold": [
+      13832
+     ],
+     "Loom.gap_state": [
+      14706
+     ],
+     "Loom.run_calls": [
+      15074,
+      15077
+     ]
+    },
+    "write": {
+     "CartFill._state": [
+      13132
+     ],
+     "CartLines.note_cart": [
+      11682,
+      11722
+     ],
+     "Runtime.act": [
+      2318,
+      2345
+     ]
+    }
+   },
+   "gate_due": {
+    "read": {
+     "CartGate.gate": [
+      11083
+     ],
+     "CartGate.order_reserve": [
+      11003
+     ],
+     "CartGate.purchase_duty_hold": [
+      11038
+     ],
+     "Loom.last_state": [
+      15567
+     ]
+    }
+   },
+   "gate_ok": {
+    "mutate": {
+     "CartGate.code_gate": [
+      11241
+     ],
+     "CartGate.confirm_later": [
+      11061
+     ],
+     "CartGate.gate": [
+      11202,
+      11144,
+      11150
+     ]
+    },
+    "read": {
+     "CartGate.approved_note": [
+      11340
+     ],
+     "CartGate.code_gate": [
+      11241
+     ],
+     "CartGate.confirm_later": [
+      11061
+     ],
+     "CartGate.gate": [
+      11202,
+      11144,
+      11150
+     ],
+     "CartGate.gate_due": [
+      10855
+     ]
+    },
+    "write": {
+     "CartGate._state": [
+      10839
+     ]
+    }
+   },
+   "heard": {
+    "mutate": {
+     "CatalogNotes.take_note": [
+      4474
+     ]
+    },
+    "read": {
+     "CatalogNotes.take_note": [
+      4474
+     ],
+     "CatalogRows.loose_lines": [
+      4010
+     ]
+    },
+    "write": {
+     "CatalogRows._state": [
+      3586
+     ]
+    }
+   },
+   "held_call": {
+    "read": {
+     "Loom.carry_out": [
+      15364,
+      15365
+     ],
+     "Loom.gap_state": [
+      14708
+     ],
+     "Loom.turns": [
+      15619,
+      15623,
+      15624
+     ],
+     "Request.pace_text": [
+      3512
+     ]
+    },
+    "write": {
+     "Loom.carry_out": [
+      15363
+     ],
+     "Loom.turns": [
+      15616
+     ],
+     "Runtime.act": [
+      2304
+     ],
+     "Runtime.start_counts": [
+      2059
+     ]
+    }
+   },
+   "joint_at": {
+    "read": {
+     "Interview.note_reply": [
+      8663
+     ]
+    },
+    "write": {
+     "Interview.note_reply": [
+      8696,
+      8697
+     ]
+    }
+   },
+   "mandate": {
+    "read": {
+     "Ending.purchase_hold": [
+      13863
+     ],
+     "Interview.note_reply": [
+      8655,
+      8688,
+      8717,
+      8697
+     ],
+     "Interview.offer_choices": [
+      7980,
+      8014
+     ],
+     "Runtime.act": [
+      2305,
+      2320
+     ]
+    },
+    "write": {
+     "Interview.note_reply": [
+      8684,
+      8689,
+      8695,
+      8719,
+      8666,
+      8700,
+      8674,
+      8677,
+      8675
+     ],
+     "Interview.offer_choices": [
+      8018
+     ],
+     "Request.read_request": [
+      3188
+     ]
+    }
+   },
+   "model_rows": {
+    "mutate": {
+     "Runtime.account": [
+      2224
+     ]
+    },
+    "read": {
+     "Ending.audit": [
+      13540,
+      13544
+     ],
+     "Runtime.account": [
+      2224
+     ],
+     "Runtime.ask_models": [
+      2296,
+      2297
+     ]
+    },
+    "write": {
+     "Runtime.start_counts": [
+      2057
+     ]
+    }
+   },
+   "msg_limit": {
+    "read": {
+     "CartGate.approved_note": [
+      11342
+     ],
+     "CartGate.code_gate": [
+      11218,
+      11224
+     ],
+     "CartGate.confirm_later": [
+      11049
+     ],
+     "CartGate.gate": [
+      11134,
+      11152,
+      11137
+     ],
+     "CartGate.gate_prompt": [
+      11328
+     ],
+     "CartGate.tell_total": [
+      10934
+     ],
+     "Ending.refresh_checkout": [
+      14475
+     ],
+     "Interview.finish_ask": [
+      8235
+     ],
+     "Interview.interview": [
+      8082
+     ],
+     "Interview.late_question": [
+      8124,
+      8133
+     ],
+     "Interview.offer_choices": [
+      7973,
+      7921,
+      7975
+     ],
+     "Interview.send": [
+      8608
+     ],
+     "Loom.turns": [
+      15620
+     ],
+     "Request.keep_messages": [
+      3005,
+      3007
+     ],
+     "Runtime.msgs_free": [
+      2088
+     ],
+     "Runtime.tail": [
+      2091
+     ]
+    },
+    "write": {
+     "Request._state": [
+      2431
+     ],
+     "Request.read_limits": [
+      2472,
+      2474
+     ]
+    }
+   },
+   "msg_used": {
+    "read": {
+     "CartGate.approved_note": [
+      11342
+     ],
+     "CartGate.code_gate": [
+      11218,
+      11224
+     ],
+     "CartGate.confirm_later": [
+      11049
+     ],
+     "CartGate.gate": [
+      11134,
+      11152,
+      11137
+     ],
+     "CartGate.gate_prompt": [
+      11328
+     ],
+     "CartGate.tell_total": [
+      10934
+     ],
+     "Ending.refresh_checkout": [
+      14475
+     ],
+     "Interview.interview": [
+      8082
+     ],
+     "Interview.late_question": [
+      8124,
+      8133
+     ],
+     "Interview.note_reply": [
+      8696,
+      8657,
+      8662,
+      8697,
+      8663
+     ],
+     "Interview.offer_choices": [
+      7973,
+      7921,
+      7975,
+      8020,
+      8020
+     ],
+     "Interview.probe_first": [
+      8277
+     ],
+     "Interview.send": [
+      8608
+     ],
+     "Loom.gap_state": [
+      14712
+     ],
+     "Loom.last_state": [
+      15569
+     ],
+     "Loom.turns": [
+      15620
+     ],
+     "Runtime.msgs_free": [
+      2088
+     ],
+     "Runtime.tail": [
+      2091
+     ]
+    },
+    "write": {
+     "Interview.note_reply": [
+      8628
+     ],
+     "Request._state": [
+      2431
+     ]
+    }
+   },
+   "needs": {
+    "mutate": {
+     "SearchRank.unstated_lines": [
+      6494
+     ]
+    }
+   },
+   "notes": {
+    "mutate": {
+     "CatalogNotes.take_note": [
+      4495
+     ]
+    },
+    "read": {
+     "CartGate.duty_event": [
+      10981,
+      10985
+     ],
+     "CartGate.gate_prompt": [
+      11328,
+      11328
+     ],
+     "CatalogNotes.take_note": [
+      4495
+     ],
+     "Interview.late_question": [
+      8128,
+      8131
+     ],
+     "Request.status": [
+      3503,
+      3504
+     ]
+    },
+    "write": {
+     "CatalogNotes._state": [
+      4457
+     ]
+    }
+   },
+   "order_dialogue": {
+    "read": {
+     "Interview.note_reply": [
+      8683
+     ]
+    },
+    "write": {
+     "Interview.note_reply": [
+      8715,
+      8713
+     ]
+    }
+   },
+   "order_events": {
+    "mutate": {
+     "Ending.checkout_refused": [
+      14261,
+      14263
+     ]
+    },
+    "read": {
+     "CartGate.duty_event": [
+      10987
+     ],
+     "Ending.checkout_refused": [
+      14261,
+      14263
+     ],
+     "Interview.note_reply": [
+      8663,
+      8684,
+      8717,
+      8700,
+      8692,
+      8692,
+      8669
+     ]
+    },
+    "write": {
+     "CartGate._state": [
+      10845
+     ]
+    }
+   },
+   "pay_term": {
+    "read": {
+     "Ending.purchase_hold": [
+      13839
+     ],
+     "Interview.note_reply": [
+      8639,
+      8717
+     ],
+     "Interview.offer_choices": [
+      7980,
+      8020,
+      8019,
+      8014
+     ],
+     "Request.record_spending": [
+      2591
+     ]
+    },
+    "write": {
+     "Interview.note_reply": [
+      8717,
+      8661
+     ],
+     "Interview.offer_choices": [
+      8019
+     ],
+     "Request.read_budget": [
+      2490,
+      2500
+     ],
+     "Request.record_spending": [
+      2595
+     ]
+    }
+   },
+   "payment_context": {
+    "read": {
+     "Interview.note_reply": [
+      8647
+     ]
+    },
+    "write": {
+     "Interview.note_reply": [
+      8654
+     ]
+    }
+   },
+   "payment_receipt": {
+    "read": {
+     "CartLines.note_cart": [
+      11685
+     ],
+     "Request.cart_payment_view": [
+      2749,
+      2753
+     ],
+     "Request.payable_amount": [
+      2816
+     ],
+     "Runtime.act": [
+      2356
+     ]
+    },
+    "write": {
+     "CartFill._state": [
+      13131
+     ],
+     "CartLines.note_cart": [
+      11686
+     ],
+     "Ending.check_offer_change": [
+      14390
+     ],
+     "Ending.checkout_observed": [
+      14439,
+      14427
+     ],
+     "Ending.checkout_refused": [
+      14251
+     ]
+    }
+   },
+   "pending_write": {
+    "read": {
+     "Ending.checkout_observed": [
+      14446
+     ],
+     "Loom.gap_state": [
+      14706
+     ],
+     "Loom.last_state": [
+      15567
+     ],
+     "Loom.turns": [
+      15620
+     ],
+     "Runtime.act": [
+      2308
+     ]
+    },
+    "write": {
+     "CartFill._state": [
+      13133
+     ],
+     "CartLines.note_cart": [
+      11726
+     ],
+     "Ending.checkout_observed": [
+      14448
+     ]
+    }
+   },
+   "prior_choices": {
+    "mutate": {
+     "Interview.send": [
+      8623
+     ]
+    },
+    "read": {
+     "Interview.offer_choices": [
+      7962
+     ],
+     "Interview.send": [
+      8623
+     ]
+    },
+    "write": {
+     "Interview._state": [
+      7879
+     ]
+    }
+   },
+   "refused_at": {
+    "read": {
+     "CartCheck.reread_offers": [
+      13037
+     ],
+     "CartFill.early_line": [
+      13325
+     ],
+     "CartGate.duty_event": [
+      10981
+     ],
+     "CatalogNotes.take_note": [
+      4478
+     ],
+     "Loom.run_calls": [
+      15074,
+      15077
+     ],
+     "SearchDepth.refusal_repair": [
+      5074
+     ],
+     "SearchDepth.refused_again": [
+      5107,
+      5102,
+      5102
+     ],
+     "SearchHunt.hunt_by": [
+      6799
+     ],
+     "SearchHunt.hunt_cheaper": [
+      6806,
+      6814
+     ]
+    },
+    "write": {
+     "CartFill._state": [
+      13126
+     ],
+     "Runtime.act": [
+      2350
+     ]
+    }
+   },
+   "refused_baskets": {
+    "mutate": {
+     "CartGate.code_gate": [
+      11238
+     ],
+     "CartGate.confirm_later": [
+      11063
+     ],
+     "CartGate.gate": [
+      11127,
+      11176
+     ],
+     "CartGate.tell_total": [
+      10948
+     ],
+     "Interview.note_reply": [
+      8728,
+      8739
+     ]
+    },
+    "read": {
+     "CartGate.code_gate": [
+      11238
+     ],
+     "CartGate.confirm_later": [
+      11063
+     ],
+     "CartGate.gate": [
+      11127,
+      11176
+     ],
+     "CartGate.refusal_stands": [
+      10965,
+      10965
+     ],
+     "CartGate.tell_total": [
+      10948
+     ],
+     "Interview.note_reply": [
+      8728,
+      8739
+     ],
+     "Loom.gap_state": [
+      14708
+     ]
+    },
+    "write": {
+     "CartGate._state": [
+      10841
+     ]
+    }
+   },
+   "refused_cart": {
+    "read": {
+     "SearchDepth.refused_again": [
+      5102,
+      5105
+     ]
+    },
+    "write": {
+     "CartFill._state": [
+      13127
+     ],
+     "Runtime.act": [
+      2351
+     ]
+    }
+   },
+   "refused_orders": {
+    "mutate": {
+     "Ending.checkout_refused": [
+      14265
+     ]
+    },
+    "read": {
+     "CartCheck.review_alternatives": [
+      12772
+     ],
+     "CartCheck.review_stamp": [
+      12385
+     ],
+     "Ending.basket_refused": [
+      14072
+     ],
+     "Ending.checkout_refused": [
+      14265
+     ],
+     "Ending.order_proven": [
+      14653
+     ],
+     "Ending.proven_basket": [
+      14543
+     ],
+     "Ending.purchase_hold": [
+      13834
+     ],
+     "Loom.gap_state": [
+      14706
+     ]
+    },
+    "write": {
+     "CartFill._state": [
+      13128
+     ]
+    }
+   },
+   "reply_failed": {
+    "read": {
+     "CartGate.code_gate": [
+      11232,
+      11224
+     ],
+     "CartGate.confirm_later": [
+      11060
+     ],
+     "CartGate.tell_total": [
+      10943
+     ],
+     "Interview.note_reply": [
+      8638,
+      8724
+     ],
+     "Interview.offer_choices": [
+      7931,
+      7982
+     ],
+     "Interview.send": [
+      8615
+     ],
+     "Loom.gap_state": [
+      14709
+     ]
+    },
+    "write": {
+     "Interview._state": [
+      7880
+     ],
+     "Interview.note_reply": [
+      8631
+     ]
+    }
+   },
+   "shopper_words": {
+    "mutate": {
+     "Interview.note_reply": [
+      8740
+     ]
+    },
+    "read": {
+     "Ending.short_range": [
+      13799
+     ],
+     "Interview.note_reply": [
+      8740,
+      8658,
+      8653,
+      8658,
+      8677
+     ],
+     "Loom.gap_state": [
+      14714,
+      14712
+     ]
+    },
+    "write": {
+     "Request._state": [
+      2432
+     ]
+    }
+   },
+   "spending_history": {
+    "mutate": {
+     "Request.record_spending": [
+      2690
+     ]
+    },
+    "read": {
+     "Ending.stated_limit_hold": [
+      14068
+     ],
+     "Request.record_spending": [
+      2690,
+      2684
+     ]
+    },
+    "write": {
+     "Request._state": [
+      2429
+     ],
+     "Request.record_spending": [
+      2611
+     ]
+    }
+   },
+   "spending_limits": {
+    "mutate": {
+     "Request.record_spending": [
+      2689,
+      2688
+     ]
+    },
+    "read": {
+     "CartCheck.review_price": [
+      12743
+     ],
+     "CartCheck.review_stamp": [
+      12384
+     ],
+     "Ending.proven_basket": [
+      14547
+     ],
+     "Ending.required_prices": [
+      14398,
+      14396
+     ],
+     "Loom.gap_state": [
+      14731
+     ],
+     "Loom.last_state": [
+      15571
+     ],
+     "Request.read_budget": [
+      2504,
+      2501
+     ],
+     "Request.record_spending": [
+      2610,
+      2689,
+      2647,
+      2652,
+      2688,
+      2648,
+      2663
+     ],
+     "Request.spending_hold": [
+      2899,
+      2896
+     ]
+    },
+    "write": {
+     "Request._state": [
+      2428
+     ],
+     "Request.record_spending": [
+      2611
+     ]
+    }
+   },
+   "spent": {
+    "write": {
+     "_EnvLane.__init__": [
+      1883
+     ],
+     "_EnvLane.call": [
+      1939
+     ],
+     "_Hunt.__init__": [
+      1604
+     ]
+    }
+   },
+   "step": {
+    "read": {
+     "CartCheck.note_offer_change": [
+      13059
+     ],
+     "CartCheck.remember_review": [
+      12413
+     ],
+     "CartCheck.reread_offers": [
+      13037
+     ],
+     "CartCheck.review_verdict": [
+      12455
+     ],
+     "CartCheck.swap_hint": [
+      13070
+     ],
+     "CartGate.confirm_later": [
+      11048
+     ],
+     "CartGate.gate": [
+      11090,
+      11188,
+      11187
+     ],
+     "CartLines.note_cart": [
+      11688
+     ],
+     "CatalogNotes.take_note": [
+      4478
+     ],
+     "CatalogPages.note_read": [
+      4217
+     ],
+     "Ending.check_offer_change": [
+      14392
+     ],
+     "Ending.check_payment_scope": [
+      14413
+     ],
+     "Ending.checkout_note_stock": [
+      14321
+     ],
+     "Ending.checkout_observed": [
+      14442,
+      14452,
+      14432
+     ],
+     "Ending.checkout_refused": [
+      14261,
+      14263
+     ],
+     "Ending.order_proven": [
+      14662
+     ],
+     "Ending.purchase_hold": [
+      13858
+     ],
+     "Follow.open_batch": [
+      10166,
+      10162
+     ],
+     "Follow.same_link": [
+      9964,
+      9966
+     ],
+     "Follow.settle_same_link": [
+      9984
+     ],
+     "Follow.shop_sweep": [
+      10230,
+      10259,
+      10254
+     ],
+     "Follow.sweep_room": [
+      10272
+     ],
+     "Follow.view_batch": [
+      10144
+     ],
+     "Follow.walk_room": [
+      10279
+     ],
+     "Interview.note_reply": [
+      8743,
+      8742,
+      8731
+     ],
+     "Interview.ready_to_ask": [
+      8043
+     ],
+     "Loom.buy_holds": [
+      15263
+     ],
+     "Loom.carry_out": [
+      15429,
+      15481,
+      15406
+     ],
+     "Loom.code_pass": [
+      15525
+     ],
+     "Loom.compare_gap": [
+      14742
+     ],
+     "Loom.run": [
+      15502
+     ],
+     "Request.pace_text": [
+      3520
+     ],
+     "Request.record_spending": [
+      2683,
+      2679
+     ],
+     "Request.status": [
+      3495
+     ],
+     "Runtime.act": [
+      2350,
+      2331
+     ],
+     "Runtime.left": [
+      2074
+     ],
+     "SearchDepth.deep_several": [
+      5487
+     ],
+     "SearchDepth.refused_again": [
+      5125,
+      5127
+     ],
+     "SearchDepth.remember_page": [
+      5320
+     ],
+     "SearchDepth.walk_pages": [
+      5437
+     ],
+     "SearchOpening.early_pages": [
+      7498
+     ],
+     "SearchOpening.edge_pages": [
+      7405
+     ],
+     "SearchOpening.first_moves": [
+      7318,
+      7304
+     ],
+     "SearchOpening.more_rows_for_keys": [
+      7484
+     ],
+     "SearchOpening.widen_opening": [
+      7364,
+      7366,
+      7366
+     ],
+     "SearchStore.open_ranked": [
+      4936,
+      4937
+     ],
+     "SearchStore.read_to_end": [
+      4830,
+      4834,
+      4833,
+      4835
+     ],
+     "SearchStore.single_moves": [
+      4793,
+      4822
+     ],
+     "SearchStore.single_stated": [
+      4914,
+      4912,
+      4912,
+      4916,
+      4921,
+      4926
+     ],
+     "SearchStore.single_values": [
+      4959,
+      4962,
+      4961
+     ],
+     "SearchStore.words_ahead": [
+      4780
+     ],
+     "_EnvLane.call": [
+      1933,
+      1963,
+      1967,
+      1947
+     ],
+     "_EnvLane.keep_group": [
+      1990
+     ]
+    },
+    "write": {
+     "_Cover.__init__": [
+      1623
+     ],
+     "_EnvLane.__init__": [
+      1879
+     ],
+     "_EnvLane.as_if": [
+      1902,
+      1906
+     ],
+     "_EnvLane.call": [
+      1923,
+      1947,
+      1962,
+      1966
+     ],
+     "_EnvLane.drop": [
+      1913
+     ],
+     "_EnvLane.keep_group": [
+      1994
+     ]
+    }
+   },
+   "term_turn": {
+    "read": {
+     "Interview.note_reply": [
+      8657
+     ],
+     "Interview.offer_choices": [
+      8020
+     ]
+    },
+    "write": {
+     "Interview.note_reply": [
+      8662
+     ],
+     "Interview.offer_choices": [
+      8020
+     ]
+    }
+   }
+  },
+  "callers": {
+   "self.absorb": {
+    "CartGate.gate": [
+     11186
+    ],
+    "CatalogNotes.observe": [
+     4463
+    ],
+    "Ending.checkout_observed": [
+     14465
+    ],
+    "Loom.carry_out": [
+     15378
+    ],
+    "Loom.run": [
+     15495
+    ]
+   },
+   "self.act": {
+    "CartCheck.reread_offers": [
+     13049
+    ],
+    "CartFill.carry_plan": [
+     13503,
+     13491
+    ],
+    "CartGate.gate": [
+     11183
+    ],
+    "CartLines.run_count_calls": [
+     11569
+    ],
+    "CartLines.set_cart": [
+     11513
+    ],
+    "CatalogOpens.see": [
+     4295
+    ],
+    "Ending.bare_finish": [
+     13969
+    ],
+    "Ending.cart_basket": [
+     14616
+    ],
+    "Ending.decline_now": [
+     14687
+    ],
+    "Ending.finish": [
+     14025
+    ],
+    "Ending.order_proven": [
+     14674
+    ],
+    "Ending.refresh_checkout": [
+     14494
+    ],
+    "Ending.swap_line": [
+     14142
+    ],
+    "Interview.send": [
+     8612
+    ],
+    "Loom.buy_holds": [
+     15258
+    ],
+    "Loom.carry_out": [
+     15361
+    ],
+    "Loom.compare_gap": [
+     14744
+    ],
+    "Loom.late_swap": [
+     15048
+    ],
+    "Loom.swap_checkout": [
+     15063
+    ],
+    "SearchDepth.read_next_pages": [
+     5330
+    ],
+    "SearchDepth.run_cart": [
+     5023
+    ],
+    "SearchHunt.read_through": [
+     6875
+    ],
+    "SearchStore.judge_store": [
+     4729
+    ]
+   },
+   "self.approval_context": {
+    "CartGate.approval_hold": [
+     11015
+    ],
+    "CartGate.confirm_later": [
+     11051,
+     11060
+    ],
+    "CartGate.order_reserve": [
+     11002
+    ],
+    "Interview.note_reply": [
+     8637,
+     8738
+    ]
+   },
+   "self.approval_hold": {
+    "CartGate.code_gate": [
+     11216
+    ],
+    "CartGate.gate": [
+     11196
+    ],
+    "CartGate.order_reserve": [
+     11003
+    ],
+    "CartGate.purchase_duty_hold": [
+     11035
+    ]
+   },
+   "self.assignments_fit": {
+    "CartFill.stated_picks": [
+     13208
+    ],
+    "Ending.purchase_hold": [
+     13847
+    ]
+   },
+   "self.basket_sig": {
+    "CartGate.code_gate": [
+     11238
+    ],
+    "CartGate.confirm_later": [
+     11046
+    ],
+    "CartGate.gate": [
+     11127,
+     11176
+    ],
+    "CartGate.refusal_stands": [
+     10965
+    ],
+    "CartGate.tell_total": [
+     10948
+    ],
+    "Interview.note_reply": [
+     8727,
+     8739
+    ]
+   },
+   "self.buy_holds": {
+    "Loom.call_reply": [
+     15195
+    ]
+   },
+   "self.carry_out": {
+    "Loom.call_reply": [
+     15241
+    ]
+   },
+   "self.carry_plan": {
+    "CartFill.complete_cart": [
+     13483
+    ]
+   },
+   "self.cart_basket": {
+    "Ending.order_proven": [
+     14656
+    ]
+   },
+   "self.cart_calls": {
+    "CartFill.complete_cart": [
+     13457,
+     13466
+    ],
+    "CartFill.early_line": [
+     13334
+    ],
+    "CartLines.set_cart": [
+     11509
+    ],
+    "Ending.cart_basket": [
+     14606
+    ],
+    "Ending.order_proven": [
+     14637
+    ],
+    "Ending.swap_line": [
+     14136
+    ],
+    "Loom.late_swap": [
+     15040
+    ],
+    "SearchDepth.change_read_room": [
+     5572
+    ],
+    "SearchDepth.finish_keep": [
+     5578,
+     5577
+    ],
+    "SearchDepth.open_hits": [
+     5217
+    ],
+    "SearchDepth.run_cart": [
+     5019
+    ],
+    "SearchOpening.open_rows": [
+     7614
+    ]
+   },
+   "self.cart_mark": {
+    "CartGate.approval_context": [
+     10975
+    ],
+    "CartGate.basket_sig": [
+     10954
+    ],
+    "CartGate.cart_revision": [
+     10834
+    ],
+    "CartGate.gate": [
+     11187
+    ],
+    "CartGate.tell_total": [
+     10945,
+     10937
+    ],
+    "CartGate.total_done": [
+     10930
+    ],
+    "Ending.finish": [
+     13986,
+     13992,
+     13989
+    ],
+    "Interview.note_reply": [
+     8742
+    ]
+   },
+   "self.cart_payment_view": {
+    "CartGate.approval_context": [
+     10970
+    ],
+    "Request.line_payment": [
+     2762
+    ],
+    "Request.payable_amount": [
+     2815
+    ]
+   },
+   "self.check_cart": {
+    "CartFill.complete_cart": [
+     13476
+    ],
+    "Loom.buy_holds": [
+     15307
+    ],
+    "Loom.check_swaps": [
+     15014
+    ],
+    "Loom.refuse_holds": [
+     15343
+    ],
+    "SearchDepth.judged_ok": [
+     5167
+    ]
+   },
+   "self.check_payment_scope": {
+    "Ending.checkout_observed": [
+     14444
+    ],
+    "Ending.finish": [
+     13979
+    ],
+    "Ending.purchase_hold": [
+     13820,
+     13829
+    ]
+   },
+   "self.checkout_observed": {
+    "CartLines.note_cart": [
+     11736
+    ],
+    "Runtime.act": [
+     2361
+    ]
+   },
+   "self.checkout_quote_cart": {
+    "Ending.checkout_observed": [
+     14418
+    ],
+    "Ending.finish": [
+     13979
+    ],
+    "Ending.purchase_hold": [
+     13814,
+     13827
+    ],
+    "Ending.refresh_checkout": [
+     14477
+    ],
+    "Request.payable_amount": [
+     2813
+    ]
+   },
+   "self.checkout_refused": {
+    "Runtime.act": [
+     2352
+    ]
+   },
+   "self.choice_conflict": {
+    "Ending.purchase_hold": [
+     13808
+    ],
+    "Runtime.act": [
+     2315
+    ]
+   },
+   "self.choice_due": {
+    "CartGate.gate_due": [
+     10855
+    ],
+    "Ending.order_proven": [
+     14636
+    ],
+    "Ending.purchase_hold": [
+     13808
+    ],
+    "Interview.late_question": [
+     8124
+    ],
+    "Interview.note_reply": [
+     8718
+    ],
+    "Interview.offer_choices": [
+     7914
+    ],
+    "Interview.ready_to_ask": [
+     8036
+    ],
+    "Interview.send": [
+     8615
+    ],
+    "Loom.gap_state": [
+     14705
+    ],
+    "Runtime.act": [
+     2312,
+     2317
+    ],
+    "Runtime.msgs_free": [
+     2087
+    ],
+    "Runtime.tail": [
+     2093
+    ]
+   },
+   "self.confirm_later": {
+    "CartGate.gate": [
+     11073
+    ]
+   },
+   "self.convert_money": {
+    "CartCheck.review_cost": [
+     12832
+    ],
+    "CartCheck.review_objective": [
+     12844
+    ],
+    "CartCheck.review_price": [
+     12750,
+     12748,
+     12744
+    ],
+    "CartFill.budget_or_words_hold": [
+     13371
+    ],
+    "CartFit.price_faults": [
+     12289,
+     12304,
+     12299
+    ],
+    "CartGate.approval_context": [
+     10974
+    ],
+    "CartGate.cart_total": [
+     10885
+    ],
+    "CartGate.reply_holds": [
+     11287
+    ],
+    "CartGate.total_agrees": [
+     10922
+    ],
+    "CartLines.cart_account": [
+     11442,
+     11448
+    ],
+    "Ending.check_offer_change": [
+     14385,
+     14386
+    ],
+    "Ending.check_payment_scope": [
+     14407
+    ],
+    "Ending.purchase_hold": [
+     13841
+    ],
+    "Ending.quote_lines": [
+     14360
+    ],
+    "Request.agreed_amount": [
+     2780
+    ],
+    "Request.money_sum": [
+     2800
+    ],
+    "Request.receipt_cost": [
+     2875,
+     2878,
+     2882,
+     2890,
+     2869,
+     2870
+    ],
+    "Request.record_spending": [
+     2694,
+     2674,
+     2658,
+     2649
+    ],
+    "Request.reported_payable": [
+     2839
+    ],
+    "Request.spending_hold": [
+     2922
+    ]
+   },
+   "self.duty_event": {
+    "CartGate.approval_context": [
+     10968
+    ],
+    "CartGate.code_gate": [
+     11208
+    ],
+    "CartGate.order_steps": [
+     10991
+    ]
+   },
+   "self.end_episode": {
+    "Loom.run": [
+     15501
+    ]
+   },
+   "self.ending_action": {
+    "Ending.is_buy": [
+     13737
+    ],
+    "Ending.is_refuse": [
+     13740
+    ],
+    "Runtime.act": [
+     2323
+    ]
+   },
+   "self.env.call": {
+    "Runtime.act": [
+     2337,
+     2337
+    ]
+   },
+   "self.env.foresee": {
+    "CatalogOpens.foresee": [
+     4320
+    ],
+    "CatalogOpens.pages_foreseen": [
+     4350
+    ],
+    "Loom.carry_out": [
+     15360
+    ],
+    "SearchStore.single_moves": [
+     4797
+    ]
+   },
+   "self.fill_at_decline": {
+    "SearchDepth.decline_hold": [
+     5150
+    ]
+   },
+   "self.finish": {
+    "Ending.sound_end": [
+     13931
+    ],
+    "Loom.end_episode": [
+     15539,
+     15544
+    ]
+   },
+   "self.finish_ask": {
+    "Interview.ask_next": [
+     8336
+    ]
+   },
+   "self.fits": {
+    "Request.start_forbid": [
+     3149
+    ],
+    "Runtime.think": [
+     2154,
+     2167,
+     2170
+    ]
+   },
+   "self.gate": {
+    "CartFill.carry_plan": [
+     13500
+    ],
+    "Ending.decline_now": [
+     14685
+    ],
+    "Ending.finish": [
+     14012
+    ],
+    "Ending.order_proven": [
+     14660
+    ],
+    "Loom.call_reply": [
+     15236
+    ],
+    "Loom.swap_checkout": [
+     15059
+    ]
+   },
+   "self.gate_due": {
+    "CartGate.gate": [
+     11083
+    ],
+    "CartGate.order_reserve": [
+     11003
+    ],
+    "CartGate.purchase_duty_hold": [
+     11038
+    ],
+    "Loom.last_state": [
+     15567
+    ]
+   },
+   "self.hear": {
+    "Interview.finish_ask": [
+     8222
+    ]
+   },
+   "self.held_cart": {
+    "CartGate.cart_total": [
+     10882
+    ],
+    "Ending.checkout_observed": [
+     14418
+    ],
+    "Ending.purchase_hold": [
+     13812,
+     13828
+    ],
+    "Ending.stated_limit_hold": [
+     14065
+    ],
+    "Loom.gap_state": [
+     14719
+    ],
+    "Runtime.act": [
+     2351
+    ]
+   },
+   "self.is_buy": {
+    "Loom.call_reply": [
+     15228,
+     15150,
+     15194,
+     15232,
+     15236
+    ],
+    "Loom.carry_out": [
+     15452,
+     15450,
+     15454
+    ]
+   },
+   "self.is_refuse": {
+    "Loom.call_reply": [
+     15226,
+     15150,
+     15202,
+     15207,
+     15216,
+     15219,
+     15204
+    ],
+    "Loom.last_state": [
+     15568
+    ],
+    "Loom.turns": [
+     15621
+    ],
+    "Runtime.act": [
+     2305,
+     2320
+    ]
+   },
+   "self.line_faults": {
+    "Ending.end_repaired": [
+     14044,
+     14039
+    ],
+    "Ending.finish": [
+     13996
+    ],
+    "Ending.purchase_hold": [
+     13844
+    ],
+    "Loom.buy_holds": [
+     15282,
+     15286
+    ]
+   },
+   "self.line_items": {
+    "CartCheck.check_cart": [
+     12635
+    ],
+    "CartCheck.check_prompt": [
+     12878
+    ],
+    "CartCheck.remember_review": [
+     12403
+    ],
+    "CartCheck.review_verdict": [
+     12435
+    ],
+    "CartFill.complete_cart": [
+     13471
+    ],
+    "CartGate.approval_hold": [
+     11020
+    ],
+    "CartGate.refusal_stands": [
+     10960
+    ],
+    "Ending.order_proven": [
+     14643
+    ],
+    "Ending.proven_basket": [
+     14516
+    ],
+    "Ending.purchase_hold": [
+     13856
+    ],
+    "Ending.required_prices": [
+     14402
+    ],
+    "Ending.silent_hold": [
+     14174
+    ],
+    "Request.spending_hold": [
+     2902
+    ]
+   },
+   "self.loose_lines": {
+    "CatalogNotes.observe": [
+     4465
+    ],
+    "Loom.carry_out": [
+     15444
+    ]
+   },
+   "self.note_cart": {
+    "CartFill.carry_plan": [
+     13492
+    ],
+    "CartFill.cart_early_lines": [
+     13346
+    ],
+    "CartLines.run_count_calls": [
+     11571
+    ],
+    "CartLines.set_cart": [
+     11514
+    ],
+    "Ending.cart_basket": [
+     14619
+    ],
+    "Ending.swap_line": [
+     14145
+    ],
+    "Loom.carry_out": [
+     15409
+    ],
+    "Loom.late_swap": [
+     15049
+    ],
+    "Runtime.act": [
+     2343
+    ],
+    "SearchDepth.run_cart": [
+     5024
+    ]
+   },
+   "self.note_exclusions": {
+    "Interview.note_reply": [
+     8721
+    ]
+   },
+   "self.note_reply": {
+    "Interview.send": [
+     8614
+    ]
+   },
+   "self.observe": {
+    "CartCheck.note_offer_change": [
+     13060
+    ],
+    "CartFill.carry_plan": [
+     13507,
+     13494
+    ],
+    "CartLines.run_count_calls": [
+     11573
+    ],
+    "CatalogOpens.see": [
+     4298
+    ],
+    "Ending.cart_basket": [
+     14621
+    ],
+    "Ending.decline_now": [
+     14690
+    ],
+    "Ending.finish": [
+     14030,
+     14033
+    ],
+    "Ending.order_proven": [
+     14676
+    ],
+    "Ending.swap_line": [
+     14147
+    ],
+    "Loom.buy_holds": [
+     15264
+    ],
+    "Loom.late_swap": [
+     15051
+    ],
+    "Loom.swap_checkout": [
+     15065
+    ],
+    "SearchDepth.read_next_pages": [
+     5335
+    ],
+    "SearchHunt.read_through": [
+     6880
+    ],
+    "SearchStore.judge_store": [
+     4735
+    ]
+   },
+   "self.offer_choices": {
+    "Ending.finish": [
+     13977
+    ],
+    "Ending.order_proven": [
+     14638
+    ],
+    "Interview.interview": [
+     8079
+    ],
+    "Runtime.act": [
+     2314
+    ]
+   },
+   "self.order_approval_steps": {
+    "CartGate.code_gate": [
+     11215
+    ],
+    "CartGate.confirm_later": [
+     11050
+    ],
+    "CartGate.gate": [
+     11196,
+     11077,
+     11166,
+     11148,
+     11081
+    ],
+    "CartGate.order_reserve": [
+     11003
+    ],
+    "CartGate.purchase_duty_hold": [
+     11034
+    ],
+    "CartGate.total_agrees": [
+     10927
+    ],
+    "Interview.note_reply": [
+     8637
+    ]
+   },
+   "self.order_holds": {
+    "CartFill.plan_holds": [
+     13361
+    ]
+   },
+   "self.order_proven": {
+    "Ending.end_repaired": [
+     14048
+    ],
+    "Ending.finish": [
+     14035,
+     13989,
+     14004
+    ],
+    "Loom.call_reply": [
+     15202
+    ]
+   },
+   "self.order_question": {
+    "CartGate.forbids_message": [
+     10874
+    ],
+    "CartGate.total_agrees": [
+     10902
+    ],
+    "Interview.note_reply": [
+     8636
+    ],
+    "Interview.send": [
+     8615
+    ]
+   },
+   "self.order_reserve": {
+    "CartGate.code_gate": [
+     11216
+    ],
+    "CartGate.gate": [
+     11081,
+     11084,
+     11148,
+     11167
+    ],
+    "Ending.end_keep": [
+     14062
+    ],
+    "Request.keep_messages": [
+     3005
+    ],
+    "Runtime.tail": [
+     2093
+    ]
+   },
+   "self.order_steps": {
+    "CartGate.gate": [
+     11068
+    ],
+    "CartGate.order_approval_steps": [
+     10994
+    ],
+    "CartGate.purchase_duty_hold": [
+     11029
+    ],
+    "Ending.end_keep": [
+     14061
+    ],
+    "Runtime.tail": [
+     2093
+    ]
+   },
+   "self.payable_amount": {
+    "CartFit.price_faults": [
+     12304,
+     12299
+    ],
+    "CartGate.cart_total": [
+     10883
+    ],
+    "CartLines.cart_account": [
+     11448
+    ],
+    "Ending.purchase_hold": [
+     13841
+    ],
+    "Request.spending_hold": [
+     2908
+    ]
+   },
+   "self.purchase_duty_hold": {
+    "Ending.purchase_hold": [
+     13865
+    ]
+   },
+   "self.purchase_hold": {
+    "Runtime.act": [
+     2326
+    ]
+   },
+   "self.read_budget": {
+    "Request.read_limits": [
+     2469
+    ]
+   },
+   "self.read_limits": {
+    "Request.read_request": [
+     3187
+    ]
+   },
+   "self.read_request": {
+    "Loom.run": [
+     15489
+    ]
+   },
+   "self.record_spending": {
+    "CatalogNotes.take_note": [
+     4475
+    ],
+    "Ending.checkout_refused": [
+     14204
+    ],
+    "Interview.note_reply": [
+     8640
+    ],
+    "Request.read_budget": [
+     2489
+    ]
+   },
+   "self.refresh_checkout": {
+    "CartGate.gate": [
+     11078
+    ],
+    "Ending.finish": [
+     13981
+    ],
+    "Ending.purchase_hold": [
+     13826
+    ],
+    "Runtime.act": [
+     2309
+    ]
+   },
+   "self.refusal_stands": {
+    "CartGate.code_gate": [
+     11210
+    ],
+    "CartGate.confirm_later": [
+     11060
+    ],
+    "CartGate.gate": [
+     11087,
+     11099,
+     11192,
+     11072
+    ],
+    "Ending.finish": [
+     14018,
+     14022,
+     14017,
+     14024,
+     14020
+    ],
+    "Ending.order_proven": [
+     14673
+    ],
+    "Ending.purchase_hold": [
+     13810
+    ],
+    "Loom.call_reply": [
+     15232,
+     15233,
+     15234
+    ],
+    "Loom.gap_state": [
+     14705
+    ]
+   },
+   "self.reply_holds": {
+    "CartGate.approval_hold": [
+     11024
+    ],
+    "CartGate.code_gate": [
+     11235
+    ],
+    "CartGate.gate": [
+     11126,
+     11174
+    ],
+    "CartGate.tell_total": [
+     10947
+    ],
+    "Interview.note_reply": [
+     8725
+    ]
+   },
+   "self.request_scope": {
+    "Request.read_request": [
+     3188
+    ]
+   },
+   "self.run_cart": {
+    "Ending.silent_hold": [
+     14190
+    ],
+    "Ending.sound_end": [
+     13926
+    ],
+    "Ending.trim_surplus": [
+     13950
+    ],
+    "SearchDepth.refusal_repair": [
+     5091
+    ]
+   },
+   "self.send": {
+    "CartGate.code_gate": [
+     11223,
+     11227
+    ],
+    "CartGate.confirm_later": [
+     11056
+    ],
+    "CartGate.gate": [
+     11170
+    ],
+    "CartGate.tell_total": [
+     10942
+    ],
+    "Interview.ask_next": [
+     8334
+    ],
+    "Interview.offer_choices": [
+     7930,
+     7981
+    ]
+   },
+   "self.set_cart": {
+    "CartFill.fill_empty_cart": [
+     13175
+    ],
+    "CartFill.fill_short_cart": [
+     13153
+    ],
+    "SearchDepth.judged_fill": [
+     5206
+    ]
+   },
+   "self.spending_clauses": {
+    "Request.record_spending": [
+     2613
+    ]
+   },
+   "self.spending_hold": {
+    "CartCheck.check_prompt": [
+     12886
+    ],
+    "CartCheck.review_alternatives": [
+     12772
+    ],
+    "CartCheck.review_problem": [
+     12688
+    ],
+    "CartFill.stated_picks": [
+     13208
+    ],
+    "Ending.checkout_refused": [
+     14224
+    ],
+    "Ending.order_proven": [
+     14653
+    ],
+    "Ending.proven_basket": [
+     14547
+    ],
+    "Ending.purchase_hold": [
+     13836
+    ],
+    "Ending.stated_limit_hold": [
+     14068
+    ]
+   },
+   "self.spending_scope": {
+    "Request.record_spending": [
+     2640
+    ]
+   },
+   "self.spending_unit": {
+    "CartCheck.review_price": [
+     12739
+    ],
+    "CartCheck.review_stamp": [
+     12385
+    ],
+    "CartFill.budget_or_words_hold": [
+     13370
+    ],
+    "CartFit.price_faults": [
+     12288
+    ],
+    "CartGate.cart_total": [
+     10884
+    ],
+    "CartLines.cart_account": [
+     11442,
+     11448
+    ],
+    "Ending.check_payment_scope": [
+     14408
+    ],
+    "Ending.quote_lines": [
+     14333
+    ],
+    "Interview.note_reply": [
+     8660
+    ],
+    "Request.line_payment": [
+     2764
+    ],
+    "Request.payable_amount": [
+     2814
+    ],
+    "Request.read_budget": [
+     2499
+    ],
+    "Request.record_spending": [
+     2609
+    ],
+    "Request.spending_hold": [
+     2898
+    ]
+   },
+   "self.swap_line": {
+    "Ending.silent_hold": [
+     14186
+    ]
+   },
+   "self.take_heard": {
+    "CartGate.gate": [
+     11117
+    ],
+    "Interview.finish_ask": [
+     8226
+    ],
+    "Interview.offer_choices": [
+     8022
+    ]
+   },
+   "self.take_note": {
+    "CatalogNotes.observe": [
+     4467
+    ],
+    "Loom.carry_out": [
+     15447
+    ]
+   },
+   "self.tell_total": {
+    "CartGate.gate": [
+     11086,
+     11096
+    ]
+   },
+   "self.total_agrees": {
+    "CartGate.gate": [
+     11168
+    ],
+    "Interview.note_reply": [
+     8732
+    ]
+   }
+  },
+  "methods": {
+   "CartCheck.check_cart": [
+    12588,
+    12663
+   ],
+   "CartFill.carry_plan": [
+    13485,
+    13510
+   ],
+   "CartFill.order_holds": [
+    13363,
+    13367
+   ],
+   "CartFit.line_faults": [
+    12235,
+    12275
+   ],
+   "CartGate.approval_context": [
+    10967,
+    10975
+   ],
+   "CartGate.approval_hold": [
+    11011,
+    11026
+   ],
+   "CartGate.basket_sig": [
+    10953,
+    10954
+   ],
+   "CartGate.cart_mark": [
+    10851,
+    10852
+   ],
+   "CartGate.confirm_later": [
+    11042,
+    11065
+   ],
+   "CartGate.duty_event": [
+    10977,
+    10987
+   ],
+   "CartGate.gate": [
+    11067,
+    11204
+   ],
+   "CartGate.gate_due": [
+    10854,
+    10855
+   ],
+   "CartGate.note_exclusions": [
+    11244,
+    11260
+   ],
+   "CartGate.order_approval_steps": [
+    10993,
+    10994
+   ],
+   "CartGate.order_question": [
+    10863,
+    10870
+   ],
+   "CartGate.order_reserve": [
+    10996,
+    11009
+   ],
+   "CartGate.order_steps": [
+    10989,
+    10991
+   ],
+   "CartGate.purchase_duty_hold": [
+    11028,
+    11040
+   ],
+   "CartGate.refusal_stands": [
+    10956,
+    10965
+   ],
+   "CartGate.reply_holds": [
+    11262,
+    11305
+   ],
+   "CartGate.tell_total": [
+    10933,
+    10950
+   ],
+   "CartGate.total_agrees": [
+    10897,
+    10927
+   ],
+   "CartLines.cart_calls": [
+    11582,
+    11607
+   ],
+   "CartLines.held_cart": [
+    11394,
+    11395
+   ],
+   "CartLines.note_cart": [
+    11678,
+    11737
+   ],
+   "CartLines.set_cart": [
+    11507,
+    11516
+   ],
+   "CatalogNotes.observe": [
+    4462,
+    4470
+   ],
+   "CatalogNotes.take_note": [
+    4473,
+    4496
+   ],
+   "CatalogRows.absorb": [
+    3638,
+    3670
+   ],
+   "CatalogRows.loose_lines": [
+    4006,
+    4010
+   ],
+   "Ending.assignments_fit": [
+    13756,
+    13784
+   ],
+   "Ending.cart_basket": [
+    14603,
+    14626
+   ],
+   "Ending.check_payment_scope": [
+    14405,
+    14413
+   ],
+   "Ending.checkout_observed": [
+    14415,
+    14472
+   ],
+   "Ending.checkout_quote_cart": [
+    14323,
+    14325
+   ],
+   "Ending.checkout_refused": [
+    14200,
+    14267
+   ],
+   "Ending.ending_action": [
+    13742,
+    13754
+   ],
+   "Ending.finish": [
+    13974,
+    14036
+   ],
+   "Ending.is_buy": [
+    13736,
+    13737
+   ],
+   "Ending.is_refuse": [
+    13739,
+    13740
+   ],
+   "Ending.line_items": [
+    14095,
+    14110
+   ],
+   "Ending.order_proven": [
+    14629,
+    14677
+   ],
+   "Ending.purchase_hold": [
+    13805,
+    13865
+   ],
+   "Ending.refresh_checkout": [
+    14474,
+    14497
+   ],
+   "Ending.swap_line": [
+    14132,
+    14154
+   ],
+   "Interview.choice_conflict": [
+    8030,
+    8033
+   ],
+   "Interview.choice_due": [
+    7898,
+    7900
+   ],
+   "Interview.finish_ask": [
+    8218,
+    8236
+   ],
+   "Interview.hear": [
+    8779,
+    8788
+   ],
+   "Interview.note_reply": [
+    8627,
+    8745
+   ],
+   "Interview.offer_choices": [
+    7908,
+    8028
+   ],
+   "Interview.send": [
+    8604,
+    8625
+   ],
+   "Interview.take_heard": [
+    8747,
+    8759
+   ],
+   "Loom.buy_holds": [
+    15243,
+    15319
+   ],
+   "Loom.carry_out": [
+    15358,
+    15484
+   ],
+   "Loom.end_episode": [
+    15536,
+    15544
+   ],
+   "Loom.run": [
+    15486,
+    15503
+   ],
+   "Request.cart_payment_view": [
+    2748,
+    2759
+   ],
+   "Request.convert_money": [
+    2538,
+    2547
+   ],
+   "Request.payable_amount": [
+    2812,
+    2828
+   ],
+   "Request.read_budget": [
+    2483,
+    2512
+   ],
+   "Request.read_limits": [
+    2468,
+    2481
+   ],
+   "Request.read_request": [
+    3163,
+    3188
+   ],
+   "Request.record_spending": [
+    2590,
+    2701
+   ],
+   "Request.request_scope": [
+    3192,
+    3221
+   ],
+   "Request.spending_clauses": [
+    2562,
+    2568
+   ],
+   "Request.spending_hold": [
+    2895,
+    2927
+   ],
+   "Request.spending_scope": [
+    2570,
+    2585
+   ],
+   "Request.spending_unit": [
+    2528,
+    2529
+   ],
+   "Runtime.act": [
+    2301,
+    2363
+   ],
+   "Runtime.fits": [
+    2128,
+    2133
+   ],
+   "SearchDepth.fill_at_decline": [
+    5230,
+    5239
+   ],
+   "SearchDepth.run_cart": [
+    5017,
+    5026
+   ],
+   "_ModelLane.send": [
+    1851,
+    1855
+   ]
+  }
+ }
+}

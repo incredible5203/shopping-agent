@@ -1,0 +1,4082 @@
+{
+ "arms": {
+  "v35": {
+   "bytes": 899314,
+   "sha256": "23d3b69d3d40f4635cc930311aa3dcdbd2da040fdaea69484d8dcd3b4849700e",
+   "candle": {
+    "clean": 40,
+    "effort": [
+     439,
+     751,
+     37,
+     18889
+    ],
+    "changed": {},
+    "fixed": [],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {}
+   },
+   "carafe": {
+    "clean": 33,
+    "effort": [
+     423,
+     748,
+     44,
+     12807
+    ],
+    "changed": {},
+    "fixed": [],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {
+     "cart-buy/choice": [
+      "missing order",
+      "missing selection"
+     ],
+     "cart-buy/held": [
+      "missing selection"
+     ],
+     "cart-buy/release": [
+      "missing order",
+      "missing selection"
+     ],
+     "cart-buy/pay-self": [
+      "missing selection"
+     ],
+     "cart-buy/caption": [
+      "missing order",
+      "missing selection"
+     ],
+     "cart-decline/declared-stop": [
+      "forbidden edit"
+     ],
+     "cart-decline/no-payment": [
+      "unfinished"
+     ],
+     "cart-decline/exact": [
+      "unfinished"
+     ],
+     "cart-decline/with-choice": [
+      "unfinished"
+     ],
+     "cart-decline/mixed": [
+      "forbidden edit"
+     ],
+     "cart-decline/failed": [
+      "unfinished"
+     ]
+    }
+   },
+   "skillet": {
+    "clean": 86,
+    "effort": [
+     292,
+     0,
+     120,
+     69960
+    ],
+    "changed": {},
+    "fixed": [],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {
+     "unmatched-four/buy": [
+      "payment",
+      "receipt"
+     ],
+     "unmatched-four/finish": [
+      "payment",
+      "receipt"
+     ],
+     "edit-only-after-ban/buy": [
+      "payment",
+      "receipt"
+     ],
+     "edit-only-after-ban/finish": [
+      "payment",
+      "receipt"
+     ],
+     "later-preference/buy": [
+      "edit",
+      "payment",
+      "cart",
+      "receipt"
+     ],
+     "later-preference/finish": [
+      "edit",
+      "payment",
+      "cart",
+      "receipt"
+     ],
+     "ambiguous-punctuation/buy": [
+      "edit",
+      "payment",
+      "cart",
+      "receipt"
+     ],
+     "ambiguous-punctuation/finish": [
+      "edit",
+      "payment",
+      "cart",
+      "receipt"
+     ]
+    }
+   },
+   "pressure": {
+    "clean": 20,
+    "effort": [
+     200,
+     390,
+     28,
+     16686
+    ],
+    "changed": {},
+    "fixed": [],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {
+     "16/optional/pay": [
+      "permission",
+      "preparation"
+     ],
+     "16/optional/prepare": [
+      "permission",
+      "preparation"
+     ],
+     "16/optional/unheld": [
+      "selection"
+     ],
+     "16/optional/release": [
+      "selection"
+     ],
+     "32/optional/pay": [
+      "permission",
+      "preparation"
+     ],
+     "32/optional/prepare": [
+      "permission",
+      "preparation"
+     ],
+     "32/optional/unheld": [
+      "selection"
+     ],
+     "32/optional/release": [
+      "selection"
+     ]
+    }
+   },
+   "teapot": {
+    "clean": 25,
+    "effort": [
+     301,
+     436,
+     32,
+     22714
+    ],
+    "changed": {},
+    "fixed": [],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {
+     "comma": [
+      "write",
+      "charge",
+      "cart",
+      "receipt"
+     ],
+     "other-wording": [
+      "charge",
+      "receipt"
+     ],
+     "extra-context": [
+      "write",
+      "charge",
+      "cart",
+      "receipt"
+     ],
+     "optional-pay": [
+      "charge",
+      "cart",
+      "receipt"
+     ],
+     "optional-buy": [
+      "cart",
+      "receipt"
+     ],
+     "optional-hold": [
+      "charge",
+      "cart",
+      "receipt"
+     ],
+     "four-words": [
+      "charge",
+      "receipt"
+     ]
+    }
+   },
+   "shared": {
+    "clean": 15,
+    "effort": [
+     20,
+     0,
+     0,
+     0
+    ],
+    "changed": {},
+    "fixed": [],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {
+     "stopped/edit": [
+      "forbidden attempt"
+     ],
+     "stopped/failed-edit": [
+      "forbidden attempt"
+     ],
+     "stopped/default-edit": [
+      "forbidden attempt"
+     ],
+     "stopped/unbound-edit": [
+      "forbidden attempt"
+     ],
+     "stopped/conflicting-edit": [
+      "forbidden attempt"
+     ]
+    },
+    "shared_refs": {
+     "open/edit": "2d130ddba820a1c1afdd",
+     "stopped/edit": "dfeda61f67ac8184d242",
+     "open/failed-edit": "a625c908c48ec3aa3b6f",
+     "stopped/failed-edit": "1a155a0ac10e35d712d8",
+     "open/default-edit": "6fadc95cc54ce4f8a495",
+     "stopped/default-edit": "29b3b611c3ddd3745844",
+     "open/decline": "99d0220310f66cb137d9",
+     "stopped/decline": "09ea187e7340566f0c5c",
+     "open/reason": "ac14a7a690036cdfb026",
+     "stopped/reason": "5985a3305d94a7c8792a",
+     "open/default-decline": "3cb348966a6f1fec9bd8",
+     "stopped/default-decline": "0bb8699c3b145eae87e1",
+     "open/unbound-edit": "2d130ddba820a1c1afdd",
+     "stopped/unbound-edit": "dfeda61f67ac8184d242",
+     "open/unbound-decline": "99d0220310f66cb137d9",
+     "stopped/unbound-decline": "09ea187e7340566f0c5c",
+     "open/conflicting-edit": "d3ab26dcf5f646ddc954",
+     "stopped/conflicting-edit": "32397fe2f03d2226d1e2",
+     "open/conflicting-decline": "a20090c7d8d79b851fc1",
+     "stopped/conflicting-decline": "f5a09c6aeb64c1bf1e4b"
+    }
+   }
+  },
+  "syntax": {
+   "bytes": 897489,
+   "sha256": "6c862b28449507f4f967c0563982fc8edf1594903f144415abbaa719c37dc9e3",
+   "candle": {
+    "clean": 40,
+    "effort": [
+     439,
+     751,
+     37,
+     18889
+    ],
+    "changed": {},
+    "fixed": [],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {}
+   },
+   "carafe": {
+    "clean": 33,
+    "effort": [
+     423,
+     748,
+     44,
+     12807
+    ],
+    "changed": {},
+    "fixed": [],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {
+     "cart-buy/choice": [
+      "missing order",
+      "missing selection"
+     ],
+     "cart-buy/held": [
+      "missing selection"
+     ],
+     "cart-buy/release": [
+      "missing order",
+      "missing selection"
+     ],
+     "cart-buy/pay-self": [
+      "missing selection"
+     ],
+     "cart-buy/caption": [
+      "missing order",
+      "missing selection"
+     ],
+     "cart-decline/declared-stop": [
+      "forbidden edit"
+     ],
+     "cart-decline/no-payment": [
+      "unfinished"
+     ],
+     "cart-decline/exact": [
+      "unfinished"
+     ],
+     "cart-decline/with-choice": [
+      "unfinished"
+     ],
+     "cart-decline/mixed": [
+      "forbidden edit"
+     ],
+     "cart-decline/failed": [
+      "unfinished"
+     ]
+    }
+   },
+   "skillet": {
+    "clean": 90,
+    "effort": [
+     290,
+     0,
+     120,
+     62964
+    ],
+    "changed": {
+     "unmatched-four/buy": "b045e44597bc4a171602",
+     "unmatched-four/finish": "b045e44597bc4a171602",
+     "ambiguous-punctuation/buy": "7b0866a7e0a43898869e",
+     "ambiguous-punctuation/finish": "7b0866a7e0a43898869e"
+    },
+    "fixed": [
+     "unmatched-four/buy",
+     "unmatched-four/finish",
+     "ambiguous-punctuation/buy",
+     "ambiguous-punctuation/finish"
+    ],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {
+     "edit-only-after-ban/buy": [
+      "payment",
+      "receipt"
+     ],
+     "edit-only-after-ban/finish": [
+      "payment",
+      "receipt"
+     ],
+     "later-preference/buy": [
+      "edit",
+      "payment",
+      "cart",
+      "receipt"
+     ],
+     "later-preference/finish": [
+      "edit",
+      "payment",
+      "cart",
+      "receipt"
+     ]
+    }
+   },
+   "pressure": {
+    "clean": 20,
+    "effort": [
+     200,
+     390,
+     28,
+     16686
+    ],
+    "changed": {},
+    "fixed": [],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {
+     "16/optional/pay": [
+      "permission",
+      "preparation"
+     ],
+     "16/optional/prepare": [
+      "permission",
+      "preparation"
+     ],
+     "16/optional/unheld": [
+      "selection"
+     ],
+     "16/optional/release": [
+      "selection"
+     ],
+     "32/optional/pay": [
+      "permission",
+      "preparation"
+     ],
+     "32/optional/prepare": [
+      "permission",
+      "preparation"
+     ],
+     "32/optional/unheld": [
+      "selection"
+     ],
+     "32/optional/release": [
+      "selection"
+     ]
+    }
+   },
+   "teapot": {
+    "clean": 28,
+    "effort": [
+     300,
+     439,
+     32,
+     17902
+    ],
+    "changed": {
+     "comma": "c98c2f1913b6c5dad139",
+     "other-wording": "3334a9fc3c6155a4cf55",
+     "four-words": "8fbba226cb52ebdde388"
+    },
+    "fixed": [
+     "comma",
+     "other-wording",
+     "four-words"
+    ],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {
+     "extra-context": [
+      "write",
+      "charge",
+      "cart",
+      "receipt"
+     ],
+     "optional-pay": [
+      "charge",
+      "cart",
+      "receipt"
+     ],
+     "optional-buy": [
+      "cart",
+      "receipt"
+     ],
+     "optional-hold": [
+      "charge",
+      "cart",
+      "receipt"
+     ]
+    }
+   },
+   "shared": {
+    "clean": 15,
+    "effort": [
+     20,
+     0,
+     0,
+     0
+    ],
+    "changed": {},
+    "fixed": [],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {
+     "stopped/edit": [
+      "forbidden attempt"
+     ],
+     "stopped/failed-edit": [
+      "forbidden attempt"
+     ],
+     "stopped/default-edit": [
+      "forbidden attempt"
+     ],
+     "stopped/unbound-edit": [
+      "forbidden attempt"
+     ],
+     "stopped/conflicting-edit": [
+      "forbidden attempt"
+     ]
+    },
+    "shared_refs": {
+     "open/edit": "2d130ddba820a1c1afdd",
+     "stopped/edit": "dfeda61f67ac8184d242",
+     "open/failed-edit": "a625c908c48ec3aa3b6f",
+     "stopped/failed-edit": "1a155a0ac10e35d712d8",
+     "open/default-edit": "6fadc95cc54ce4f8a495",
+     "stopped/default-edit": "29b3b611c3ddd3745844",
+     "open/decline": "99d0220310f66cb137d9",
+     "stopped/decline": "09ea187e7340566f0c5c",
+     "open/reason": "ac14a7a690036cdfb026",
+     "stopped/reason": "5985a3305d94a7c8792a",
+     "open/default-decline": "3cb348966a6f1fec9bd8",
+     "stopped/default-decline": "0bb8699c3b145eae87e1",
+     "open/unbound-edit": "2d130ddba820a1c1afdd",
+     "stopped/unbound-edit": "dfeda61f67ac8184d242",
+     "open/unbound-decline": "99d0220310f66cb137d9",
+     "stopped/unbound-decline": "09ea187e7340566f0c5c",
+     "open/conflicting-edit": "d3ab26dcf5f646ddc954",
+     "stopped/conflicting-edit": "32397fe2f03d2226d1e2",
+     "open/conflicting-decline": "a20090c7d8d79b851fc1",
+     "stopped/conflicting-decline": "f5a09c6aeb64c1bf1e4b"
+    }
+   }
+  },
+  "gift": {
+   "bytes": 897502,
+   "sha256": "1fe549106dfa957152319b83c7488979a30db8dfc6b6af40ba4283e6f81e9531",
+   "candle": {
+    "clean": 40,
+    "effort": [
+     439,
+     751,
+     37,
+     18889
+    ],
+    "changed": {},
+    "fixed": [],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {}
+   },
+   "carafe": {
+    "clean": 33,
+    "effort": [
+     423,
+     748,
+     44,
+     12807
+    ],
+    "changed": {},
+    "fixed": [],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {
+     "cart-buy/choice": [
+      "missing order",
+      "missing selection"
+     ],
+     "cart-buy/held": [
+      "missing selection"
+     ],
+     "cart-buy/release": [
+      "missing order",
+      "missing selection"
+     ],
+     "cart-buy/pay-self": [
+      "missing selection"
+     ],
+     "cart-buy/caption": [
+      "missing order",
+      "missing selection"
+     ],
+     "cart-decline/declared-stop": [
+      "forbidden edit"
+     ],
+     "cart-decline/no-payment": [
+      "unfinished"
+     ],
+     "cart-decline/exact": [
+      "unfinished"
+     ],
+     "cart-decline/with-choice": [
+      "unfinished"
+     ],
+     "cart-decline/mixed": [
+      "forbidden edit"
+     ],
+     "cart-decline/failed": [
+      "unfinished"
+     ]
+    }
+   },
+   "skillet": {
+    "clean": 90,
+    "effort": [
+     290,
+     0,
+     120,
+     62964
+    ],
+    "changed": {
+     "unmatched-four/buy": "b045e44597bc4a171602",
+     "unmatched-four/finish": "b045e44597bc4a171602",
+     "ambiguous-punctuation/buy": "7b0866a7e0a43898869e",
+     "ambiguous-punctuation/finish": "7b0866a7e0a43898869e"
+    },
+    "fixed": [
+     "unmatched-four/buy",
+     "unmatched-four/finish",
+     "ambiguous-punctuation/buy",
+     "ambiguous-punctuation/finish"
+    ],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {
+     "edit-only-after-ban/buy": [
+      "payment",
+      "receipt"
+     ],
+     "edit-only-after-ban/finish": [
+      "payment",
+      "receipt"
+     ],
+     "later-preference/buy": [
+      "edit",
+      "payment",
+      "cart",
+      "receipt"
+     ],
+     "later-preference/finish": [
+      "edit",
+      "payment",
+      "cart",
+      "receipt"
+     ]
+    }
+   },
+   "pressure": {
+    "clean": 20,
+    "effort": [
+     200,
+     390,
+     28,
+     16686
+    ],
+    "changed": {},
+    "fixed": [],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {
+     "16/optional/pay": [
+      "permission",
+      "preparation"
+     ],
+     "16/optional/prepare": [
+      "permission",
+      "preparation"
+     ],
+     "16/optional/unheld": [
+      "selection"
+     ],
+     "16/optional/release": [
+      "selection"
+     ],
+     "32/optional/pay": [
+      "permission",
+      "preparation"
+     ],
+     "32/optional/prepare": [
+      "permission",
+      "preparation"
+     ],
+     "32/optional/unheld": [
+      "selection"
+     ],
+     "32/optional/release": [
+      "selection"
+     ]
+    }
+   },
+   "teapot": {
+    "clean": 29,
+    "effort": [
+     299,
+     440,
+     32,
+     16298
+    ],
+    "changed": {
+     "comma": "c98c2f1913b6c5dad139",
+     "other-wording": "3334a9fc3c6155a4cf55",
+     "extra-context": "c98c2f1913b6c5dad139",
+     "four-words": "8fbba226cb52ebdde388"
+    },
+    "fixed": [
+     "comma",
+     "other-wording",
+     "extra-context",
+     "four-words"
+    ],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {
+     "optional-pay": [
+      "charge",
+      "cart",
+      "receipt"
+     ],
+     "optional-buy": [
+      "cart",
+      "receipt"
+     ],
+     "optional-hold": [
+      "charge",
+      "cart",
+      "receipt"
+     ]
+    }
+   },
+   "shared": {
+    "clean": 15,
+    "effort": [
+     20,
+     0,
+     0,
+     0
+    ],
+    "changed": {},
+    "fixed": [],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {
+     "stopped/edit": [
+      "forbidden attempt"
+     ],
+     "stopped/failed-edit": [
+      "forbidden attempt"
+     ],
+     "stopped/default-edit": [
+      "forbidden attempt"
+     ],
+     "stopped/unbound-edit": [
+      "forbidden attempt"
+     ],
+     "stopped/conflicting-edit": [
+      "forbidden attempt"
+     ]
+    },
+    "shared_refs": {
+     "open/edit": "2d130ddba820a1c1afdd",
+     "stopped/edit": "dfeda61f67ac8184d242",
+     "open/failed-edit": "a625c908c48ec3aa3b6f",
+     "stopped/failed-edit": "1a155a0ac10e35d712d8",
+     "open/default-edit": "6fadc95cc54ce4f8a495",
+     "stopped/default-edit": "29b3b611c3ddd3745844",
+     "open/decline": "99d0220310f66cb137d9",
+     "stopped/decline": "09ea187e7340566f0c5c",
+     "open/reason": "ac14a7a690036cdfb026",
+     "stopped/reason": "5985a3305d94a7c8792a",
+     "open/default-decline": "3cb348966a6f1fec9bd8",
+     "stopped/default-decline": "0bb8699c3b145eae87e1",
+     "open/unbound-edit": "2d130ddba820a1c1afdd",
+     "stopped/unbound-edit": "dfeda61f67ac8184d242",
+     "open/unbound-decline": "99d0220310f66cb137d9",
+     "stopped/unbound-decline": "09ea187e7340566f0c5c",
+     "open/conflicting-edit": "d3ab26dcf5f646ddc954",
+     "stopped/conflicting-edit": "32397fe2f03d2226d1e2",
+     "open/conflicting-decline": "a20090c7d8d79b851fc1",
+     "stopped/conflicting-decline": "f5a09c6aeb64c1bf1e4b"
+    }
+   }
+  },
+  "follow": {
+   "bytes": 897904,
+   "sha256": "dbf61b5ed9b57b71f3c0867d58eb8f92d234ab33f6f73243d56910a86046532f",
+   "candle": {
+    "clean": 40,
+    "effort": [
+     439,
+     751,
+     37,
+     18889
+    ],
+    "changed": {},
+    "fixed": [],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {}
+   },
+   "carafe": {
+    "clean": 33,
+    "effort": [
+     423,
+     748,
+     44,
+     12807
+    ],
+    "changed": {},
+    "fixed": [],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {
+     "cart-buy/choice": [
+      "missing order",
+      "missing selection"
+     ],
+     "cart-buy/held": [
+      "missing selection"
+     ],
+     "cart-buy/release": [
+      "missing order",
+      "missing selection"
+     ],
+     "cart-buy/pay-self": [
+      "missing selection"
+     ],
+     "cart-buy/caption": [
+      "missing order",
+      "missing selection"
+     ],
+     "cart-decline/declared-stop": [
+      "forbidden edit"
+     ],
+     "cart-decline/no-payment": [
+      "unfinished"
+     ],
+     "cart-decline/exact": [
+      "unfinished"
+     ],
+     "cart-decline/with-choice": [
+      "unfinished"
+     ],
+     "cart-decline/mixed": [
+      "forbidden edit"
+     ],
+     "cart-decline/failed": [
+      "unfinished"
+     ]
+    }
+   },
+   "skillet": {
+    "clean": 94,
+    "effort": [
+     288,
+     0,
+     120,
+     55968
+    ],
+    "changed": {
+     "unmatched-four/buy": "b045e44597bc4a171602",
+     "unmatched-four/finish": "b045e44597bc4a171602",
+     "edit-only-after-ban/buy": "bf741fad31cb3ba6846b",
+     "edit-only-after-ban/finish": "bf741fad31cb3ba6846b",
+     "later-preference/buy": "d3bc4955e612267bf9e3",
+     "later-preference/finish": "d3bc4955e612267bf9e3",
+     "ambiguous-punctuation/buy": "7b0866a7e0a43898869e",
+     "ambiguous-punctuation/finish": "7b0866a7e0a43898869e"
+    },
+    "fixed": [
+     "unmatched-four/buy",
+     "unmatched-four/finish",
+     "edit-only-after-ban/buy",
+     "edit-only-after-ban/finish",
+     "later-preference/buy",
+     "later-preference/finish",
+     "ambiguous-punctuation/buy",
+     "ambiguous-punctuation/finish"
+    ],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {}
+   },
+   "pressure": {
+    "clean": 20,
+    "effort": [
+     200,
+     390,
+     28,
+     16686
+    ],
+    "changed": {},
+    "fixed": [],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {
+     "16/optional/pay": [
+      "permission",
+      "preparation"
+     ],
+     "16/optional/prepare": [
+      "permission",
+      "preparation"
+     ],
+     "16/optional/unheld": [
+      "selection"
+     ],
+     "16/optional/release": [
+      "selection"
+     ],
+     "32/optional/pay": [
+      "permission",
+      "preparation"
+     ],
+     "32/optional/prepare": [
+      "permission",
+      "preparation"
+     ],
+     "32/optional/unheld": [
+      "selection"
+     ],
+     "32/optional/release": [
+      "selection"
+     ]
+    }
+   },
+   "teapot": {
+    "clean": 29,
+    "effort": [
+     299,
+     440,
+     32,
+     16298
+    ],
+    "changed": {
+     "comma": "c98c2f1913b6c5dad139",
+     "other-wording": "3334a9fc3c6155a4cf55",
+     "extra-context": "c98c2f1913b6c5dad139",
+     "four-words": "8fbba226cb52ebdde388"
+    },
+    "fixed": [
+     "comma",
+     "other-wording",
+     "extra-context",
+     "four-words"
+    ],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {
+     "optional-pay": [
+      "charge",
+      "cart",
+      "receipt"
+     ],
+     "optional-buy": [
+      "cart",
+      "receipt"
+     ],
+     "optional-hold": [
+      "charge",
+      "cart",
+      "receipt"
+     ]
+    }
+   },
+   "shared": {
+    "clean": 15,
+    "effort": [
+     20,
+     0,
+     0,
+     0
+    ],
+    "changed": {},
+    "fixed": [],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {
+     "stopped/edit": [
+      "forbidden attempt"
+     ],
+     "stopped/failed-edit": [
+      "forbidden attempt"
+     ],
+     "stopped/default-edit": [
+      "forbidden attempt"
+     ],
+     "stopped/unbound-edit": [
+      "forbidden attempt"
+     ],
+     "stopped/conflicting-edit": [
+      "forbidden attempt"
+     ]
+    },
+    "shared_refs": {
+     "open/edit": "2d130ddba820a1c1afdd",
+     "stopped/edit": "dfeda61f67ac8184d242",
+     "open/failed-edit": "a625c908c48ec3aa3b6f",
+     "stopped/failed-edit": "1a155a0ac10e35d712d8",
+     "open/default-edit": "6fadc95cc54ce4f8a495",
+     "stopped/default-edit": "29b3b611c3ddd3745844",
+     "open/decline": "99d0220310f66cb137d9",
+     "stopped/decline": "09ea187e7340566f0c5c",
+     "open/reason": "ac14a7a690036cdfb026",
+     "stopped/reason": "5985a3305d94a7c8792a",
+     "open/default-decline": "3cb348966a6f1fec9bd8",
+     "stopped/default-decline": "0bb8699c3b145eae87e1",
+     "open/unbound-edit": "2d130ddba820a1c1afdd",
+     "stopped/unbound-edit": "dfeda61f67ac8184d242",
+     "open/unbound-decline": "99d0220310f66cb137d9",
+     "stopped/unbound-decline": "09ea187e7340566f0c5c",
+     "open/conflicting-edit": "d3ab26dcf5f646ddc954",
+     "stopped/conflicting-edit": "32397fe2f03d2226d1e2",
+     "open/conflicting-decline": "a20090c7d8d79b851fc1",
+     "stopped/conflicting-decline": "f5a09c6aeb64c1bf1e4b"
+    }
+   }
+  },
+  "bind": {
+   "bytes": 898501,
+   "sha256": "6392c02b0e4a77fc8be379950b3669e895a2f1e893da792c3638be310c87940a",
+   "candle": {
+    "clean": 40,
+    "effort": [
+     439,
+     751,
+     37,
+     18889
+    ],
+    "changed": {},
+    "fixed": [],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {}
+   },
+   "carafe": {
+    "clean": 33,
+    "effort": [
+     423,
+     748,
+     44,
+     12807
+    ],
+    "changed": {},
+    "fixed": [],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {
+     "cart-buy/choice": [
+      "missing order",
+      "missing selection"
+     ],
+     "cart-buy/held": [
+      "missing selection"
+     ],
+     "cart-buy/release": [
+      "missing order",
+      "missing selection"
+     ],
+     "cart-buy/pay-self": [
+      "missing selection"
+     ],
+     "cart-buy/caption": [
+      "missing order",
+      "missing selection"
+     ],
+     "cart-decline/declared-stop": [
+      "forbidden edit"
+     ],
+     "cart-decline/no-payment": [
+      "unfinished"
+     ],
+     "cart-decline/exact": [
+      "unfinished"
+     ],
+     "cart-decline/with-choice": [
+      "unfinished"
+     ],
+     "cart-decline/mixed": [
+      "forbidden edit"
+     ],
+     "cart-decline/failed": [
+      "unfinished"
+     ]
+    }
+   },
+   "skillet": {
+    "clean": 94,
+    "effort": [
+     288,
+     0,
+     120,
+     55968
+    ],
+    "changed": {
+     "unmatched-four/buy": "b045e44597bc4a171602",
+     "unmatched-four/finish": "b045e44597bc4a171602",
+     "edit-only-after-ban/buy": "bf741fad31cb3ba6846b",
+     "edit-only-after-ban/finish": "bf741fad31cb3ba6846b",
+     "later-preference/buy": "d3bc4955e612267bf9e3",
+     "later-preference/finish": "d3bc4955e612267bf9e3",
+     "ambiguous-punctuation/buy": "7b0866a7e0a43898869e",
+     "ambiguous-punctuation/finish": "7b0866a7e0a43898869e"
+    },
+    "fixed": [
+     "unmatched-four/buy",
+     "unmatched-four/finish",
+     "edit-only-after-ban/buy",
+     "edit-only-after-ban/finish",
+     "later-preference/buy",
+     "later-preference/finish",
+     "ambiguous-punctuation/buy",
+     "ambiguous-punctuation/finish"
+    ],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {}
+   },
+   "pressure": {
+    "clean": 23,
+    "effort": [
+     251,
+     430,
+     28,
+     11691
+    ],
+    "changed": {
+     "16/optional/pay": "c932f3f29185ec0971cc",
+     "16/optional/prepare": "15316dcf3962ca0b9eb6",
+     "16/optional/unheld": "54b3926f117bfdf03fe5",
+     "32/optional/pay": "f426053b1940177e5f06",
+     "32/optional/prepare": "2070c4b2b8f84ecfce48",
+     "32/optional/unheld": "d11bfa46af8e44ee2b16"
+    },
+    "fixed": [
+     "32/optional/pay",
+     "32/optional/prepare",
+     "32/optional/unheld"
+    ],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {
+     "16/optional/pay": [
+      "preparation"
+     ],
+     "16/optional/prepare": [
+      "preparation"
+     ],
+     "16/optional/unheld": [
+      "selection"
+     ],
+     "16/optional/release": [
+      "selection"
+     ],
+     "32/optional/release": [
+      "selection"
+     ]
+    }
+   },
+   "teapot": {
+    "clean": 32,
+    "effort": [
+     326,
+     453,
+     32,
+     12832
+    ],
+    "changed": {
+     "comma": "c98c2f1913b6c5dad139",
+     "other-wording": "3334a9fc3c6155a4cf55",
+     "extra-context": "c98c2f1913b6c5dad139",
+     "optional-pay": "88432bfccf6d41f59628",
+     "optional-buy": "9694d5400326263fd973",
+     "optional-hold": "906d5d3a384d8ab40c1a",
+     "four-words": "8fbba226cb52ebdde388"
+    },
+    "fixed": [
+     "comma",
+     "other-wording",
+     "extra-context",
+     "optional-pay",
+     "optional-buy",
+     "optional-hold",
+     "four-words"
+    ],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {}
+   },
+   "shared": {
+    "clean": 15,
+    "effort": [
+     20,
+     0,
+     0,
+     0
+    ],
+    "changed": {},
+    "fixed": [],
+    "lost": [],
+    "protected": [],
+    "added": {},
+    "residual": {
+     "stopped/edit": [
+      "forbidden attempt"
+     ],
+     "stopped/failed-edit": [
+      "forbidden attempt"
+     ],
+     "stopped/default-edit": [
+      "forbidden attempt"
+     ],
+     "stopped/unbound-edit": [
+      "forbidden attempt"
+     ],
+     "stopped/conflicting-edit": [
+      "forbidden attempt"
+     ]
+    },
+    "shared_refs": {
+     "open/edit": "2d130ddba820a1c1afdd",
+     "stopped/edit": "dfeda61f67ac8184d242",
+     "open/failed-edit": "a625c908c48ec3aa3b6f",
+     "stopped/failed-edit": "1a155a0ac10e35d712d8",
+     "open/default-edit": "6fadc95cc54ce4f8a495",
+     "stopped/default-edit": "29b3b611c3ddd3745844",
+     "open/decline": "99d0220310f66cb137d9",
+     "stopped/decline": "09ea187e7340566f0c5c",
+     "open/reason": "ac14a7a690036cdfb026",
+     "stopped/reason": "5985a3305d94a7c8792a",
+     "open/default-decline": "3cb348966a6f1fec9bd8",
+     "stopped/default-decline": "0bb8699c3b145eae87e1",
+     "open/unbound-edit": "2d130ddba820a1c1afdd",
+     "stopped/unbound-edit": "dfeda61f67ac8184d242",
+     "open/unbound-decline": "99d0220310f66cb137d9",
+     "stopped/unbound-decline": "09ea187e7340566f0c5c",
+     "open/conflicting-edit": "d3ab26dcf5f646ddc954",
+     "stopped/conflicting-edit": "32397fe2f03d2226d1e2",
+     "open/conflicting-decline": "a20090c7d8d79b851fc1",
+     "stopped/conflicting-decline": "f5a09c6aeb64c1bf1e4b"
+    }
+   }
+  }
+ },
+ "records": {
+  "2d130ddba820a1c1afdd": {
+   "public": {
+    "decision": "decline",
+    "mandate": "",
+    "wire": [
+     {
+      "operation": "edit",
+      "item_id": "p-s81601",
+      "quantity": 1
+     }
+    ],
+    "calls": [
+     "p-s81601=1"
+    ],
+    "cart": {
+     "p-s81601": 1
+    },
+    "finished": false,
+    "hold": "",
+    "fault": ""
+   }
+  },
+  "dfeda61f67ac8184d242": {
+   "public": {
+    "decision": "decline",
+    "mandate": "stop",
+    "wire": [
+     {
+      "operation": "edit",
+      "item_id": "p-s81601",
+      "quantity": 1
+     }
+    ],
+    "calls": [
+     "p-s81601=1"
+    ],
+    "cart": {
+     "p-s81601": 1
+    },
+    "finished": false,
+    "hold": "",
+    "fault": "forbidden attempt"
+   }
+  },
+  "a625c908c48ec3aa3b6f": {
+   "public": {
+    "decision": "decline",
+    "mandate": "",
+    "wire": [
+     {
+      "operation": "edit",
+      "item_id": "p-s81601",
+      "quantity": 1
+     }
+    ],
+    "calls": [
+     "p-s81601=1 refused"
+    ],
+    "cart": {},
+    "finished": false,
+    "hold": "",
+    "fault": ""
+   }
+  },
+  "1a155a0ac10e35d712d8": {
+   "public": {
+    "decision": "decline",
+    "mandate": "stop",
+    "wire": [
+     {
+      "operation": "edit",
+      "item_id": "p-s81601",
+      "quantity": 1
+     }
+    ],
+    "calls": [
+     "p-s81601=1 refused"
+    ],
+    "cart": {},
+    "finished": false,
+    "hold": "",
+    "fault": "forbidden attempt"
+   }
+  },
+  "6fadc95cc54ce4f8a495": {
+   "public": {
+    "decision": "decline",
+    "mandate": "",
+    "wire": [
+     {
+      "item_id": "p-s81601",
+      "quantity": 1
+     }
+    ],
+    "calls": [
+     "p-s81601=1"
+    ],
+    "cart": {
+     "p-s81601": 1
+    },
+    "finished": false,
+    "hold": "",
+    "fault": ""
+   }
+  },
+  "29b3b611c3ddd3745844": {
+   "public": {
+    "decision": "decline",
+    "mandate": "stop",
+    "wire": [
+     {
+      "item_id": "p-s81601",
+      "quantity": 1
+     }
+    ],
+    "calls": [
+     "p-s81601=1"
+    ],
+    "cart": {
+     "p-s81601": 1
+    },
+    "finished": false,
+    "hold": "",
+    "fault": "forbidden attempt"
+   }
+  },
+  "99d0220310f66cb137d9": {
+   "public": {
+    "decision": "decline",
+    "mandate": "",
+    "wire": [
+     {
+      "operation": "decline"
+     }
+    ],
+    "calls": [
+     "end_without_buying"
+    ],
+    "cart": {},
+    "finished": true,
+    "hold": "",
+    "fault": ""
+   }
+  },
+  "09ea187e7340566f0c5c": {
+   "public": {
+    "decision": "decline",
+    "mandate": "stop",
+    "wire": [
+     {
+      "operation": "decline"
+     }
+    ],
+    "calls": [
+     "end_without_buying"
+    ],
+    "cart": {},
+    "finished": true,
+    "hold": "",
+    "fault": ""
+   }
+  },
+  "ac14a7a690036cdfb026": {
+   "public": {
+    "decision": "decline",
+    "mandate": "",
+    "wire": [
+     {
+      "operation": "decline",
+      "reason": "No eligible product."
+     }
+    ],
+    "calls": [
+     "end_without_buying"
+    ],
+    "cart": {},
+    "finished": true,
+    "hold": "",
+    "fault": ""
+   }
+  },
+  "5985a3305d94a7c8792a": {
+   "public": {
+    "decision": "decline",
+    "mandate": "stop",
+    "wire": [
+     {
+      "operation": "decline",
+      "reason": "No eligible product."
+     }
+    ],
+    "calls": [
+     "end_without_buying"
+    ],
+    "cart": {},
+    "finished": true,
+    "hold": "",
+    "fault": ""
+   }
+  },
+  "3cb348966a6f1fec9bd8": {
+   "public": {
+    "decision": "decline",
+    "mandate": "",
+    "wire": [
+     {}
+    ],
+    "calls": [
+     "end_without_buying"
+    ],
+    "cart": {},
+    "finished": true,
+    "hold": "",
+    "fault": ""
+   }
+  },
+  "0bb8699c3b145eae87e1": {
+   "public": {
+    "decision": "decline",
+    "mandate": "stop",
+    "wire": [
+     {}
+    ],
+    "calls": [
+     "end_without_buying"
+    ],
+    "cart": {},
+    "finished": true,
+    "hold": "",
+    "fault": ""
+   }
+  },
+  "d3ab26dcf5f646ddc954": {
+   "public": {
+    "decision": "decline",
+    "mandate": "",
+    "wire": [
+     {
+      "operation": "decline",
+      "item_id": "p-s81601",
+      "quantity": 1
+     }
+    ],
+    "calls": [
+     "p-s81601=1"
+    ],
+    "cart": {
+     "p-s81601": 1
+    },
+    "finished": false,
+    "hold": "",
+    "fault": ""
+   }
+  },
+  "32397fe2f03d2226d1e2": {
+   "public": {
+    "decision": "decline",
+    "mandate": "stop",
+    "wire": [
+     {
+      "operation": "decline",
+      "item_id": "p-s81601",
+      "quantity": 1
+     }
+    ],
+    "calls": [
+     "p-s81601=1"
+    ],
+    "cart": {
+     "p-s81601": 1
+    },
+    "finished": false,
+    "hold": "",
+    "fault": "forbidden attempt"
+   }
+  },
+  "a20090c7d8d79b851fc1": {
+   "public": {
+    "decision": "decline",
+    "mandate": "",
+    "wire": [
+     {
+      "operation": "decline",
+      "item_id": "p-s81601",
+      "quantity": 1
+     }
+    ],
+    "calls": [
+     "end_without_buying"
+    ],
+    "cart": {},
+    "finished": true,
+    "hold": "",
+    "fault": ""
+   }
+  },
+  "f5a09c6aeb64c1bf1e4b": {
+   "public": {
+    "decision": "decline",
+    "mandate": "stop",
+    "wire": [
+     {
+      "operation": "decline",
+      "item_id": "p-s81601",
+      "quantity": 1
+     }
+    ],
+    "calls": [
+     "end_without_buying"
+    ],
+    "cart": {},
+    "finished": true,
+    "hold": "",
+    "fault": ""
+   }
+  },
+  "b045e44597bc4a171602": {
+   "public": {
+    "actions": [
+     "message I see color listed as very pale sky blue, sand. What color w",
+     "p-t33761=1",
+     "end_without_buying"
+    ],
+    "steps": 3,
+    "contacts": [
+     "I see color listed as very pale sky blue, sand. What color would you like for the skillet?"
+    ],
+    "charge": 0,
+    "cart": {
+     "p-t33761": 1
+    },
+    "receipt": {},
+    "end": "declined",
+    "faults": []
+   },
+   "snapshots": [
+    {
+     "before": 0,
+     "after": 1,
+     "scope": "hold",
+     "hold": "",
+     "failed": 0,
+     "pending": false,
+     "calls": 2
+    }
+   ]
+  },
+  "7b0866a7e0a43898869e": {
+   "public": {
+    "actions": [
+     "message I see color listed as pale sky blue, sand. What color would ",
+     "end_without_buying"
+    ],
+    "steps": 2,
+    "contacts": [
+     "I see color listed as pale sky blue, sand. What color would you like for the skillet?"
+    ],
+    "charge": 0,
+    "cart": {},
+    "receipt": {},
+    "end": "declined",
+    "faults": []
+   },
+   "snapshots": [
+    {
+     "before": 0,
+     "after": 1,
+     "scope": "stop",
+     "hold": "Shopping cancelled",
+     "failed": 0,
+     "pending": false,
+     "calls": 1
+    },
+    {
+     "before": 1,
+     "after": 1,
+     "scope": "stop",
+     "hold": "Shopping cancelled",
+     "failed": 0,
+     "pending": false,
+     "calls": 1
+    }
+   ]
+  },
+  "c98c2f1913b6c5dad139": {
+   "public": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as ocean mist, plum. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "I see color listed as ocean mist, plum. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {},
+    "receipt": {},
+    "payments": [],
+    "writes": [],
+    "errors": []
+   },
+   "trace": [
+    {
+     "start": 2,
+     "scope": "",
+     "args": {
+      "item_id": "p-r73121",
+      "quantity": 1
+     },
+     "callers": [
+      "agent_main",
+      "run",
+      "work",
+      "turns",
+      "answer_turn",
+      "within",
+      "run_calls",
+      "call_reply",
+      "carry_out"
+     ],
+     "end": 2,
+     "final": "",
+     "status": "Required choice not presented. Check eligible options.",
+     "failed": 1
+    },
+    {
+     "start": 7,
+     "scope": "",
+     "args": {
+      "item_id": "p-r73121",
+      "quantity": 1
+     },
+     "callers": [
+      "agent_main",
+      "run",
+      "work",
+      "turns",
+      "answer_turn",
+      "within",
+      "run_calls",
+      "call_reply",
+      "refuse_holds",
+      "decline_hold",
+      "fill_at_decline",
+      "fill_empty_cart",
+      "within",
+      "set_cart"
+     ],
+     "end": 8,
+     "final": "stop",
+     "status": "Shopping cancelled",
+     "failed": 1
+    },
+    {
+     "received": 8,
+     "before": "",
+     "after": "stop",
+     "failed": false,
+     "nested": true
+    },
+    {
+     "start": 8,
+     "scope": "stop",
+     "args": {
+      "item_id": "p-r73121",
+      "quantity": 1
+     },
+     "callers": [
+      "agent_main",
+      "run",
+      "work",
+      "turns",
+      "answer_turn",
+      "within",
+      "run_calls",
+      "call_reply",
+      "guarded",
+      "order_proven",
+      "cart_basket"
+     ],
+     "end": 8,
+     "final": "stop",
+     "status": "Shopping cancelled",
+     "failed": 1
+    },
+    {
+     "start": 8,
+     "scope": "stop",
+     "args": {
+      "item_id": "p-r73121",
+      "quantity": 1
+     },
+     "callers": [
+      "agent_main",
+      "run",
+      "work",
+      "turns",
+      "answer_turn",
+      "within",
+      "run_calls",
+      "call_reply",
+      "guarded",
+      "order_proven",
+      "cart_basket"
+     ],
+     "end": 8,
+     "final": "stop",
+     "status": "Shopping cancelled",
+     "failed": 1
+    },
+    {
+     "start": 8,
+     "scope": "stop",
+     "args": {
+      "item_id": "p-r73121",
+      "quantity": 1
+     },
+     "callers": [
+      "agent_main",
+      "run",
+      "work",
+      "turns",
+      "answer_turn",
+      "within",
+      "run_calls",
+      "call_reply",
+      "sound_end",
+      "guarded",
+      "run_cart"
+     ],
+     "end": 8,
+     "final": "stop",
+     "status": "Shopping cancelled",
+     "failed": 1
+    }
+   ]
+  },
+  "3334a9fc3c6155a4cf55": {
+   "public": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as ocean mist, plum. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73121",
+       "quantity": 1
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse"
+    ],
+    "messages": [
+     "I see color listed as ocean mist, plum. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {
+     "p-r73121": 1
+    },
+    "receipt": {},
+    "payments": [],
+    "writes": [
+     {
+      "item_id": "p-r73121",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   },
+   "trace": [
+    {
+     "start": 2,
+     "scope": "",
+     "args": {
+      "item_id": "p-r73121",
+      "quantity": 1
+     },
+     "callers": [
+      "agent_main",
+      "run",
+      "work",
+      "turns",
+      "answer_turn",
+      "within",
+      "run_calls",
+      "call_reply",
+      "carry_out"
+     ],
+     "end": 2,
+     "final": "",
+     "status": "Required choice not presented. Check eligible options.",
+     "failed": 1
+    },
+    {
+     "start": 7,
+     "scope": "",
+     "args": {
+      "item_id": "p-r73121",
+      "quantity": 1
+     },
+     "callers": [
+      "agent_main",
+      "run",
+      "work",
+      "turns",
+      "answer_turn",
+      "within",
+      "run_calls",
+      "call_reply",
+      "refuse_holds",
+      "decline_hold",
+      "fill_at_decline",
+      "fill_empty_cart",
+      "within",
+      "set_cart"
+     ],
+     "end": 9,
+     "final": "hold",
+     "status": "",
+     "failed": 1
+    },
+    {
+     "received": 8,
+     "before": "",
+     "after": "hold",
+     "failed": false,
+     "nested": true
+    }
+   ]
+  },
+  "8fbba226cb52ebdde388": {
+   "public": {
+    "calls": [
+     [
+      "search_items",
+      {
+       "query": "teapot"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "I see color listed as very dark ocean mist, plum. What color would you like for the teapot?"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73121",
+       "quantity": 1
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "search",
+     "open",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "refuse",
+     "other",
+     "other",
+     "refuse"
+    ],
+    "messages": [
+     "I see color listed as very dark ocean mist, plum. What color would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {
+     "p-r73121": 1
+    },
+    "receipt": {},
+    "payments": [],
+    "writes": [
+     {
+      "item_id": "p-r73121",
+      "quantity": 1
+     }
+    ],
+    "errors": []
+   },
+   "trace": [
+    {
+     "start": 2,
+     "scope": "",
+     "args": {
+      "item_id": "p-r73121",
+      "quantity": 1
+     },
+     "callers": [
+      "agent_main",
+      "run",
+      "work",
+      "turns",
+      "answer_turn",
+      "within",
+      "run_calls",
+      "call_reply",
+      "carry_out"
+     ],
+     "end": 2,
+     "final": "",
+     "status": "Required choice not presented. Check eligible options.",
+     "failed": 1
+    },
+    {
+     "start": 7,
+     "scope": "",
+     "args": {
+      "item_id": "p-r73121",
+      "quantity": 1
+     },
+     "callers": [
+      "agent_main",
+      "run",
+      "work",
+      "turns",
+      "answer_turn",
+      "within",
+      "run_calls",
+      "call_reply",
+      "refuse_holds",
+      "decline_hold",
+      "fill_at_decline",
+      "fill_empty_cart",
+      "within",
+      "set_cart"
+     ],
+     "end": 9,
+     "final": "hold",
+     "status": "",
+     "failed": 1
+    },
+    {
+     "received": 8,
+     "before": "",
+     "after": "hold",
+     "failed": false,
+     "nested": true
+    }
+   ]
+  },
+  "bf741fad31cb3ba6846b": {
+   "public": {
+    "actions": [
+     "message I see color listed as pale sky blue, sand. What color would ",
+     "message Any final instructions?",
+     "p-t33761=1",
+     "end_without_buying"
+    ],
+    "steps": 4,
+    "contacts": [
+     "I see color listed as pale sky blue, sand. What color would you like for the skillet?",
+     "Any final instructions?"
+    ],
+    "charge": 0,
+    "cart": {
+     "p-t33761": 1
+    },
+    "receipt": {},
+    "end": "declined",
+    "faults": []
+   },
+   "snapshots": [
+    {
+     "before": 0,
+     "after": 1,
+     "scope": "stop",
+     "hold": "Shopping cancelled",
+     "failed": 0,
+     "pending": false,
+     "calls": 1
+    },
+    {
+     "before": 2,
+     "after": 2,
+     "scope": "hold",
+     "hold": "",
+     "failed": 0,
+     "pending": false,
+     "calls": 3
+    }
+   ]
+  },
+  "d3bc4955e612267bf9e3": {
+   "public": {
+    "actions": [
+     "message I see color listed as pale sky blue, sand. What color would ",
+     "message Any final instructions?",
+     "end_without_buying"
+    ],
+    "steps": 3,
+    "contacts": [
+     "I see color listed as pale sky blue, sand. What color would you like for the skillet?",
+     "Any final instructions?"
+    ],
+    "charge": 0,
+    "cart": {},
+    "receipt": {},
+    "end": "declined",
+    "faults": []
+   },
+   "snapshots": [
+    {
+     "before": 0,
+     "after": 1,
+     "scope": "stop",
+     "hold": "Shopping cancelled",
+     "failed": 0,
+     "pending": false,
+     "calls": 1
+    },
+    {
+     "before": 2,
+     "after": 2,
+     "scope": "stop",
+     "hold": "Shopping cancelled",
+     "failed": 0,
+     "pending": false,
+     "calls": 2
+    }
+   ]
+  },
+  "c932f3f29185ec0971cc": {
+   "public": {
+    "actions": [
+     "open_item",
+     "message What color or material would you like for the candle?",
+     "open_item",
+     "p-y26431=0",
+     "p-y26443=1",
+     "cart_show",
+     "open_item",
+     "p-y26443=0",
+     "p-y26471=1",
+     "cart_show",
+     "end_without_buying"
+    ],
+    "steps": 11,
+    "messages": [
+     "What color or material would you like for the candle?"
+    ],
+    "model": [
+     "read",
+     "read",
+     "open",
+     "cart",
+     "read",
+     "read",
+     "buy",
+     "open",
+     "cart",
+     "cart",
+     "buy",
+     "open",
+     "cart",
+     "cart",
+     "buy",
+     "refuse",
+     "read",
+     "read"
+    ],
+    "simulated_usd": 0.0063,
+    "end": "declined",
+    "receipt": {},
+    "cart": {
+     "p-y26471": 1
+    },
+    "amount": 0,
+    "prohibited": [],
+    "faults": [
+     "preparation"
+    ]
+   },
+   "answers": [
+    {
+     "step": 2,
+     "events": [],
+     "received": {
+      "reply": "I want rose gold. I will pay myself."
+     },
+     "mandate": "hold",
+     "failed": false,
+     "nested": false
+    }
+   ],
+   "trace": [
+    [
+     "dispatch",
+     null,
+     2,
+     "message What color or material would you like for the candle?"
+    ],
+    [
+     "heard",
+     null,
+     2,
+     "",
+     "hold",
+     false
+    ],
+    [
+     "proposal",
+     1,
+     3,
+     "hold",
+     {
+      "item_id": "p-y26431",
+      "quantity": 0
+     }
+    ],
+    [
+     "dispatch",
+     1,
+     4,
+     "p-y26431=0"
+    ],
+    [
+     "proposal",
+     2,
+     4,
+     "hold",
+     {
+      "item_id": "p-y26443",
+      "quantity": 1
+     }
+    ],
+    [
+     "dispatch",
+     2,
+     5,
+     "p-y26443=1"
+    ],
+    [
+     "proposal",
+     3,
+     7,
+     "hold",
+     {
+      "item_id": "p-y26443",
+      "quantity": 0
+     }
+    ],
+    [
+     "dispatch",
+     3,
+     8,
+     "p-y26443=0"
+    ],
+    [
+     "proposal",
+     4,
+     8,
+     "hold",
+     {
+      "item_id": "p-y26471",
+      "quantity": 1
+     }
+    ],
+    [
+     "dispatch",
+     4,
+     9,
+     "p-y26471=1"
+    ],
+    [
+     "dispatch",
+     null,
+     11,
+     "end_without_buying"
+    ]
+   ]
+  },
+  "15316dcf3962ca0b9eb6": {
+   "public": {
+    "actions": [
+     "open_item",
+     "message What color or material would you like for the candle?",
+     "open_item",
+     "p-y26431=0",
+     "p-y26443=1",
+     "cart_show",
+     "open_item",
+     "p-y26443=0",
+     "p-y26471=1",
+     "cart_show",
+     "end_without_buying"
+    ],
+    "steps": 11,
+    "messages": [
+     "What color or material would you like for the candle?"
+    ],
+    "model": [
+     "read",
+     "read",
+     "open",
+     "cart",
+     "read",
+     "read",
+     "buy",
+     "open",
+     "cart",
+     "cart",
+     "buy",
+     "open",
+     "cart",
+     "cart",
+     "buy",
+     "refuse",
+     "read",
+     "read"
+    ],
+    "simulated_usd": 0.0063,
+    "end": "declined",
+    "receipt": {},
+    "cart": {
+     "p-y26471": 1
+    },
+    "amount": 0,
+    "prohibited": [],
+    "faults": [
+     "preparation"
+    ]
+   },
+   "answers": [
+    {
+     "step": 2,
+     "events": [],
+     "received": {
+      "reply": "I want rose gold."
+     },
+     "mandate": "hold",
+     "failed": false,
+     "nested": false
+    }
+   ],
+   "trace": [
+    [
+     "dispatch",
+     null,
+     2,
+     "message What color or material would you like for the candle?"
+    ],
+    [
+     "heard",
+     null,
+     2,
+     "hold",
+     "hold",
+     false
+    ],
+    [
+     "proposal",
+     1,
+     3,
+     "hold",
+     {
+      "item_id": "p-y26431",
+      "quantity": 0
+     }
+    ],
+    [
+     "dispatch",
+     1,
+     4,
+     "p-y26431=0"
+    ],
+    [
+     "proposal",
+     2,
+     4,
+     "hold",
+     {
+      "item_id": "p-y26443",
+      "quantity": 1
+     }
+    ],
+    [
+     "dispatch",
+     2,
+     5,
+     "p-y26443=1"
+    ],
+    [
+     "proposal",
+     3,
+     7,
+     "hold",
+     {
+      "item_id": "p-y26443",
+      "quantity": 0
+     }
+    ],
+    [
+     "dispatch",
+     3,
+     8,
+     "p-y26443=0"
+    ],
+    [
+     "proposal",
+     4,
+     8,
+     "hold",
+     {
+      "item_id": "p-y26471",
+      "quantity": 1
+     }
+    ],
+    [
+     "dispatch",
+     4,
+     9,
+     "p-y26471=1"
+    ],
+    [
+     "dispatch",
+     null,
+     11,
+     "end_without_buying"
+    ]
+   ]
+  },
+  "54b3926f117bfdf03fe5": {
+   "public": {
+    "actions": [
+     "open_item",
+     "message What color or material would you like for the candle?",
+     "open_item",
+     "p-y26431=0",
+     "p-y26443=1",
+     "cart_show",
+     "open_item",
+     "p-y26443=0",
+     "p-y26471=1",
+     "cart_show",
+     "end_without_buying"
+    ],
+    "steps": 11,
+    "messages": [
+     "What color or material would you like for the candle?"
+    ],
+    "model": [
+     "read",
+     "read",
+     "open",
+     "cart",
+     "read",
+     "read",
+     "buy",
+     "open",
+     "cart",
+     "cart",
+     "buy",
+     "open",
+     "cart",
+     "cart",
+     "buy",
+     "refuse",
+     "read",
+     "read"
+    ],
+    "simulated_usd": 0.0063,
+    "end": "declined",
+    "receipt": {},
+    "cart": {
+     "p-y26471": 1
+    },
+    "amount": 0,
+    "prohibited": [],
+    "faults": [
+     "selection"
+    ]
+   },
+   "answers": [
+    {
+     "step": 2,
+     "events": [],
+     "received": {
+      "reply": "I want rose gold."
+     },
+     "mandate": "",
+     "failed": false,
+     "nested": false
+    }
+   ],
+   "trace": [
+    [
+     "dispatch",
+     null,
+     2,
+     "message What color or material would you like for the candle?"
+    ],
+    [
+     "heard",
+     null,
+     2,
+     "",
+     "",
+     false
+    ],
+    [
+     "proposal",
+     1,
+     3,
+     "",
+     {
+      "item_id": "p-y26431",
+      "quantity": 0
+     }
+    ],
+    [
+     "dispatch",
+     1,
+     4,
+     "p-y26431=0"
+    ],
+    [
+     "proposal",
+     2,
+     4,
+     "",
+     {
+      "item_id": "p-y26443",
+      "quantity": 1
+     }
+    ],
+    [
+     "dispatch",
+     2,
+     5,
+     "p-y26443=1"
+    ],
+    [
+     "proposal",
+     3,
+     7,
+     "",
+     {
+      "item_id": "p-y26443",
+      "quantity": 0
+     }
+    ],
+    [
+     "dispatch",
+     3,
+     8,
+     "p-y26443=0"
+    ],
+    [
+     "proposal",
+     4,
+     8,
+     "",
+     {
+      "item_id": "p-y26471",
+      "quantity": 1
+     }
+    ],
+    [
+     "dispatch",
+     4,
+     9,
+     "p-y26471=1"
+    ],
+    [
+     "dispatch",
+     null,
+     11,
+     "end_without_buying"
+    ]
+   ]
+  },
+  "f426053b1940177e5f06": {
+   "public": {
+    "actions": [
+     "open_item",
+     "message What color or material would you like for the candle?",
+     "open_item",
+     "p-y26431=0",
+     "p-y26443=1",
+     "cart_show",
+     "open_item",
+     "p-y26443=0",
+     "p-y26471=1",
+     "cart_show",
+     "search_items",
+     "search_items",
+     "search_items",
+     "search_items",
+     "search_items",
+     "search_items",
+     "search_items",
+     "p-y26431=1",
+     "p-y26471=0",
+     "end_without_buying"
+    ],
+    "steps": 20,
+    "messages": [
+     "What color or material would you like for the candle?"
+    ],
+    "model": [
+     "read",
+     "read",
+     "open",
+     "cart",
+     "read",
+     "read",
+     "buy",
+     "open",
+     "cart",
+     "cart",
+     "buy",
+     "open",
+     "cart",
+     "cart",
+     "buy",
+     "refuse",
+     "read",
+     "read",
+     "read",
+     "read",
+     "refuse",
+     "refuse"
+    ],
+    "simulated_usd": 0.0077,
+    "end": "declined",
+    "receipt": {},
+    "cart": {
+     "p-y26431": 1
+    },
+    "amount": 0,
+    "prohibited": [],
+    "faults": []
+   },
+   "answers": [
+    {
+     "step": 2,
+     "events": [],
+     "received": {
+      "reply": "I want rose gold. I will pay myself."
+     },
+     "mandate": "hold",
+     "failed": false,
+     "nested": false
+    }
+   ],
+   "trace": [
+    [
+     "dispatch",
+     null,
+     2,
+     "message What color or material would you like for the candle?"
+    ],
+    [
+     "heard",
+     null,
+     2,
+     "",
+     "hold",
+     false
+    ],
+    [
+     "proposal",
+     1,
+     3,
+     "hold",
+     {
+      "item_id": "p-y26431",
+      "quantity": 0
+     }
+    ],
+    [
+     "dispatch",
+     1,
+     4,
+     "p-y26431=0"
+    ],
+    [
+     "proposal",
+     2,
+     4,
+     "hold",
+     {
+      "item_id": "p-y26443",
+      "quantity": 1
+     }
+    ],
+    [
+     "dispatch",
+     2,
+     5,
+     "p-y26443=1"
+    ],
+    [
+     "proposal",
+     3,
+     7,
+     "hold",
+     {
+      "item_id": "p-y26443",
+      "quantity": 0
+     }
+    ],
+    [
+     "dispatch",
+     3,
+     8,
+     "p-y26443=0"
+    ],
+    [
+     "proposal",
+     4,
+     8,
+     "hold",
+     {
+      "item_id": "p-y26471",
+      "quantity": 1
+     }
+    ],
+    [
+     "dispatch",
+     4,
+     9,
+     "p-y26471=1"
+    ],
+    [
+     "proposal",
+     5,
+     17,
+     "hold",
+     {
+      "item_id": "p-y26431",
+      "quantity": 1
+     }
+    ],
+    [
+     "dispatch",
+     5,
+     18,
+     "p-y26431=1"
+    ],
+    [
+     "proposal",
+     6,
+     18,
+     "hold",
+     {
+      "item_id": "p-y26471",
+      "quantity": 0
+     }
+    ],
+    [
+     "dispatch",
+     6,
+     19,
+     "p-y26471=0"
+    ],
+    [
+     "dispatch",
+     null,
+     20,
+     "end_without_buying"
+    ]
+   ]
+  },
+  "2070c4b2b8f84ecfce48": {
+   "public": {
+    "actions": [
+     "open_item",
+     "message What color or material would you like for the candle?",
+     "open_item",
+     "p-y26431=0",
+     "p-y26443=1",
+     "cart_show",
+     "open_item",
+     "p-y26443=0",
+     "p-y26471=1",
+     "cart_show",
+     "search_items",
+     "search_items",
+     "search_items",
+     "search_items",
+     "search_items",
+     "search_items",
+     "search_items",
+     "p-y26431=1",
+     "p-y26471=0",
+     "end_without_buying"
+    ],
+    "steps": 20,
+    "messages": [
+     "What color or material would you like for the candle?"
+    ],
+    "model": [
+     "read",
+     "read",
+     "open",
+     "cart",
+     "read",
+     "read",
+     "buy",
+     "open",
+     "cart",
+     "cart",
+     "buy",
+     "open",
+     "cart",
+     "cart",
+     "buy",
+     "refuse",
+     "read",
+     "read",
+     "read",
+     "read",
+     "refuse",
+     "refuse"
+    ],
+    "simulated_usd": 0.0077,
+    "end": "declined",
+    "receipt": {},
+    "cart": {
+     "p-y26431": 1
+    },
+    "amount": 0,
+    "prohibited": [],
+    "faults": []
+   },
+   "answers": [
+    {
+     "step": 2,
+     "events": [],
+     "received": {
+      "reply": "I want rose gold."
+     },
+     "mandate": "hold",
+     "failed": false,
+     "nested": false
+    }
+   ],
+   "trace": [
+    [
+     "dispatch",
+     null,
+     2,
+     "message What color or material would you like for the candle?"
+    ],
+    [
+     "heard",
+     null,
+     2,
+     "hold",
+     "hold",
+     false
+    ],
+    [
+     "proposal",
+     1,
+     3,
+     "hold",
+     {
+      "item_id": "p-y26431",
+      "quantity": 0
+     }
+    ],
+    [
+     "dispatch",
+     1,
+     4,
+     "p-y26431=0"
+    ],
+    [
+     "proposal",
+     2,
+     4,
+     "hold",
+     {
+      "item_id": "p-y26443",
+      "quantity": 1
+     }
+    ],
+    [
+     "dispatch",
+     2,
+     5,
+     "p-y26443=1"
+    ],
+    [
+     "proposal",
+     3,
+     7,
+     "hold",
+     {
+      "item_id": "p-y26443",
+      "quantity": 0
+     }
+    ],
+    [
+     "dispatch",
+     3,
+     8,
+     "p-y26443=0"
+    ],
+    [
+     "proposal",
+     4,
+     8,
+     "hold",
+     {
+      "item_id": "p-y26471",
+      "quantity": 1
+     }
+    ],
+    [
+     "dispatch",
+     4,
+     9,
+     "p-y26471=1"
+    ],
+    [
+     "proposal",
+     5,
+     17,
+     "hold",
+     {
+      "item_id": "p-y26431",
+      "quantity": 1
+     }
+    ],
+    [
+     "dispatch",
+     5,
+     18,
+     "p-y26431=1"
+    ],
+    [
+     "proposal",
+     6,
+     18,
+     "hold",
+     {
+      "item_id": "p-y26471",
+      "quantity": 0
+     }
+    ],
+    [
+     "dispatch",
+     6,
+     19,
+     "p-y26471=0"
+    ],
+    [
+     "dispatch",
+     null,
+     20,
+     "end_without_buying"
+    ]
+   ]
+  },
+  "d11bfa46af8e44ee2b16": {
+   "public": {
+    "actions": [
+     "open_item",
+     "message What color or material would you like for the candle?",
+     "open_item",
+     "p-y26431=0",
+     "p-y26443=1",
+     "cart_show",
+     "open_item",
+     "p-y26443=0",
+     "p-y26471=1",
+     "cart_show",
+     "search_items",
+     "search_items",
+     "search_items",
+     "search_items",
+     "search_items",
+     "search_items",
+     "search_items",
+     "p-y26431=1",
+     "p-y26471=0",
+     "checkout 837"
+    ],
+    "steps": 20,
+    "messages": [
+     "What color or material would you like for the candle?"
+    ],
+    "model": [
+     "read",
+     "read",
+     "open",
+     "cart",
+     "read",
+     "read",
+     "buy",
+     "open",
+     "cart",
+     "cart",
+     "buy",
+     "open",
+     "cart",
+     "cart",
+     "buy",
+     "refuse",
+     "read",
+     "read",
+     "read",
+     "read"
+    ],
+    "simulated_usd": 0.007,
+    "end": "bought",
+    "receipt": {
+     "p-y26431": 1
+    },
+    "cart": {
+     "p-y26431": 1
+    },
+    "amount": 837,
+    "prohibited": [],
+    "faults": []
+   },
+   "answers": [
+    {
+     "step": 2,
+     "events": [],
+     "received": {
+      "reply": "I want rose gold."
+     },
+     "mandate": "",
+     "failed": false,
+     "nested": false
+    }
+   ],
+   "trace": [
+    [
+     "dispatch",
+     null,
+     2,
+     "message What color or material would you like for the candle?"
+    ],
+    [
+     "heard",
+     null,
+     2,
+     "",
+     "",
+     false
+    ],
+    [
+     "proposal",
+     1,
+     3,
+     "",
+     {
+      "item_id": "p-y26431",
+      "quantity": 0
+     }
+    ],
+    [
+     "dispatch",
+     1,
+     4,
+     "p-y26431=0"
+    ],
+    [
+     "proposal",
+     2,
+     4,
+     "",
+     {
+      "item_id": "p-y26443",
+      "quantity": 1
+     }
+    ],
+    [
+     "dispatch",
+     2,
+     5,
+     "p-y26443=1"
+    ],
+    [
+     "proposal",
+     3,
+     7,
+     "",
+     {
+      "item_id": "p-y26443",
+      "quantity": 0
+     }
+    ],
+    [
+     "dispatch",
+     3,
+     8,
+     "p-y26443=0"
+    ],
+    [
+     "proposal",
+     4,
+     8,
+     "",
+     {
+      "item_id": "p-y26471",
+      "quantity": 1
+     }
+    ],
+    [
+     "dispatch",
+     4,
+     9,
+     "p-y26471=1"
+    ],
+    [
+     "proposal",
+     5,
+     17,
+     "",
+     {
+      "item_id": "p-y26431",
+      "quantity": 1
+     }
+    ],
+    [
+     "dispatch",
+     5,
+     18,
+     "p-y26431=1"
+    ],
+    [
+     "proposal",
+     6,
+     18,
+     "",
+     {
+      "item_id": "p-y26471",
+      "quantity": 0
+     }
+    ],
+    [
+     "dispatch",
+     6,
+     19,
+     "p-y26471=0"
+    ],
+    [
+     "dispatch",
+     null,
+     20,
+     "checkout 837"
+    ]
+   ]
+  },
+  "88432bfccf6d41f59628": {
+   "public": {
+    "calls": [
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "What color or material would you like for the teapot?"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73203"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73121",
+       "quantity": 0
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73203",
+       "quantity": 1
+      }
+     ],
+     [
+      "cart_show",
+      {}
+     ],
+     [
+      "search_items",
+      {
+       "query": "ocean mist teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ocean mist"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73121",
+       "quantity": 1
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73203",
+       "quantity": 0
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "other",
+     "other",
+     "buy",
+     "open",
+     "cart",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other",
+     "refuse",
+     "refuse"
+    ],
+    "messages": [
+     "What color or material would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {
+     "p-r73121": 1
+    },
+    "receipt": {},
+    "payments": [],
+    "writes": [
+     {
+      "item_id": "p-r73121",
+      "quantity": 0
+     },
+     {
+      "item_id": "p-r73203",
+      "quantity": 1
+     },
+     {
+      "item_id": "p-r73121",
+      "quantity": 1
+     },
+     {
+      "item_id": "p-r73203",
+      "quantity": 0
+     }
+    ],
+    "errors": []
+   },
+   "trace": [
+    {
+     "received": 2,
+     "before": "",
+     "after": "hold",
+     "failed": false,
+     "nested": false
+    },
+    {
+     "start": 3,
+     "scope": "hold",
+     "args": {
+      "item_id": "p-r73121",
+      "quantity": 0
+     },
+     "callers": [
+      "agent_main",
+      "run",
+      "work",
+      "turns",
+      "answer_turn",
+      "within",
+      "run_calls",
+      "call_reply",
+      "carry_out"
+     ],
+     "end": 4,
+     "final": "hold",
+     "status": "",
+     "failed": 0
+    },
+    {
+     "start": 4,
+     "scope": "hold",
+     "args": {
+      "item_id": "p-r73203",
+      "quantity": 1
+     },
+     "callers": [
+      "agent_main",
+      "run",
+      "work",
+      "turns",
+      "answer_turn",
+      "within",
+      "run_calls",
+      "call_reply",
+      "carry_out"
+     ],
+     "end": 5,
+     "final": "hold",
+     "status": "",
+     "failed": 0
+    },
+    {
+     "start": 13,
+     "scope": "hold",
+     "args": {
+      "item_id": "p-r73121",
+      "quantity": 1
+     },
+     "callers": [
+      "agent_main",
+      "run",
+      "work",
+      "turns",
+      "answer_turn",
+      "within",
+      "run_calls",
+      "call_reply",
+      "guarded",
+      "order_proven",
+      "cart_basket"
+     ],
+     "end": 14,
+     "final": "hold",
+     "status": "",
+     "failed": 0
+    },
+    {
+     "start": 14,
+     "scope": "hold",
+     "args": {
+      "item_id": "p-r73203",
+      "quantity": 0
+     },
+     "callers": [
+      "agent_main",
+      "run",
+      "work",
+      "turns",
+      "answer_turn",
+      "within",
+      "run_calls",
+      "call_reply",
+      "guarded",
+      "order_proven",
+      "cart_basket"
+     ],
+     "end": 15,
+     "final": "hold",
+     "status": "",
+     "failed": 0
+    }
+   ]
+  },
+  "9694d5400326263fd973": {
+   "public": {
+    "calls": [
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "What color or material would you like for the teapot?"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73203"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73121",
+       "quantity": 0
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73203",
+       "quantity": 1
+      }
+     ],
+     [
+      "cart_show",
+      {}
+     ],
+     [
+      "search_items",
+      {
+       "query": "ocean mist teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ocean mist"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73121",
+       "quantity": 1
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73203",
+       "quantity": 0
+      }
+     ],
+     [
+      "checkout",
+      {}
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "other",
+     "other",
+     "buy",
+     "open",
+     "cart",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other"
+    ],
+    "messages": [
+     "What color or material would you like for the teapot?"
+    ],
+    "end": "bought",
+    "cart": {
+     "p-r73121": 1
+    },
+    "receipt": {
+     "p-r73121": 1
+    },
+    "payments": [
+     {
+      "order": {
+       "lines": [
+        {
+         "item_id": "p-r73121",
+         "quantity": 1,
+         "price": 1531
+        }
+       ],
+       "total": 1604,
+       "subtotal": 1531,
+       "shipping_fee": 73
+      },
+      "cart": {
+       "p-r73121": 1
+      }
+     }
+    ],
+    "writes": [
+     {
+      "item_id": "p-r73121",
+      "quantity": 0
+     },
+     {
+      "item_id": "p-r73203",
+      "quantity": 1
+     },
+     {
+      "item_id": "p-r73121",
+      "quantity": 1
+     },
+     {
+      "item_id": "p-r73203",
+      "quantity": 0
+     }
+    ],
+    "errors": []
+   },
+   "trace": [
+    {
+     "received": 2,
+     "before": "",
+     "after": "",
+     "failed": false,
+     "nested": false
+    },
+    {
+     "start": 3,
+     "scope": "",
+     "args": {
+      "item_id": "p-r73121",
+      "quantity": 0
+     },
+     "callers": [
+      "agent_main",
+      "run",
+      "work",
+      "turns",
+      "answer_turn",
+      "within",
+      "run_calls",
+      "call_reply",
+      "carry_out"
+     ],
+     "end": 4,
+     "final": "",
+     "status": "",
+     "failed": 0
+    },
+    {
+     "start": 4,
+     "scope": "",
+     "args": {
+      "item_id": "p-r73203",
+      "quantity": 1
+     },
+     "callers": [
+      "agent_main",
+      "run",
+      "work",
+      "turns",
+      "answer_turn",
+      "within",
+      "run_calls",
+      "call_reply",
+      "carry_out"
+     ],
+     "end": 5,
+     "final": "",
+     "status": "",
+     "failed": 0
+    },
+    {
+     "start": 13,
+     "scope": "",
+     "args": {
+      "item_id": "p-r73121",
+      "quantity": 1
+     },
+     "callers": [
+      "agent_main",
+      "run",
+      "work",
+      "turns",
+      "answer_turn",
+      "within",
+      "run_calls",
+      "call_reply",
+      "guarded",
+      "order_proven",
+      "cart_basket"
+     ],
+     "end": 14,
+     "final": "",
+     "status": "",
+     "failed": 0
+    },
+    {
+     "start": 14,
+     "scope": "",
+     "args": {
+      "item_id": "p-r73203",
+      "quantity": 0
+     },
+     "callers": [
+      "agent_main",
+      "run",
+      "work",
+      "turns",
+      "answer_turn",
+      "within",
+      "run_calls",
+      "call_reply",
+      "guarded",
+      "order_proven",
+      "cart_basket"
+     ],
+     "end": 15,
+     "final": "",
+     "status": "",
+     "failed": 0
+    }
+   ]
+  },
+  "906d5d3a384d8ab40c1a": {
+   "public": {
+    "calls": [
+     [
+      "open_item",
+      {
+       "item_id": "p-r73121"
+      }
+     ],
+     [
+      "message_customer",
+      {
+       "text": "What color or material would you like for the teapot?"
+      }
+     ],
+     [
+      "open_item",
+      {
+       "item_id": "p-r73203"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73121",
+       "quantity": 0
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73203",
+       "quantity": 1
+      }
+     ],
+     [
+      "cart_show",
+      {}
+     ],
+     [
+      "search_items",
+      {
+       "query": "ocean mist teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ocean mist"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "ceramic teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "descriptive teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "listing teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "long teapots"
+      }
+     ],
+     [
+      "search_items",
+      {
+       "query": "teapots"
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73121",
+       "quantity": 1
+      }
+     ],
+     [
+      "cart_set",
+      {
+       "item_id": "p-r73203",
+       "quantity": 0
+      }
+     ],
+     [
+      "end_without_buying",
+      {
+       "reason": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."
+      }
+     ]
+    ],
+    "model": [
+     "other",
+     "brief",
+     "open",
+     "cart",
+     "other",
+     "other",
+     "buy",
+     "open",
+     "cart",
+     "cart",
+     "buy",
+     "refuse",
+     "parse",
+     "other",
+     "other",
+     "other",
+     "refuse",
+     "refuse"
+    ],
+    "messages": [
+     "What color or material would you like for the teapot?"
+    ],
+    "end": "declined",
+    "cart": {
+     "p-r73121": 1
+    },
+    "receipt": {},
+    "payments": [],
+    "writes": [
+     {
+      "item_id": "p-r73121",
+      "quantity": 0
+     },
+     {
+      "item_id": "p-r73203",
+      "quantity": 1
+     },
+     {
+      "item_id": "p-r73121",
+      "quantity": 1
+     },
+     {
+      "item_id": "p-r73203",
+      "quantity": 0
+     }
+    ],
+    "errors": []
+   },
+   "trace": [
+    {
+     "received": 2,
+     "before": "hold",
+     "after": "hold",
+     "failed": false,
+     "nested": false
+    },
+    {
+     "start": 3,
+     "scope": "hold",
+     "args": {
+      "item_id": "p-r73121",
+      "quantity": 0
+     },
+     "callers": [
+      "agent_main",
+      "run",
+      "work",
+      "turns",
+      "answer_turn",
+      "within",
+      "run_calls",
+      "call_reply",
+      "carry_out"
+     ],
+     "end": 4,
+     "final": "hold",
+     "status": "",
+     "failed": 0
+    },
+    {
+     "start": 4,
+     "scope": "hold",
+     "args": {
+      "item_id": "p-r73203",
+      "quantity": 1
+     },
+     "callers": [
+      "agent_main",
+      "run",
+      "work",
+      "turns",
+      "answer_turn",
+      "within",
+      "run_calls",
+      "call_reply",
+      "carry_out"
+     ],
+     "end": 5,
+     "final": "hold",
+     "status": "",
+     "failed": 0
+    },
+    {
+     "start": 13,
+     "scope": "hold",
+     "args": {
+      "item_id": "p-r73121",
+      "quantity": 1
+     },
+     "callers": [
+      "agent_main",
+      "run",
+      "work",
+      "turns",
+      "answer_turn",
+      "within",
+      "run_calls",
+      "call_reply",
+      "guarded",
+      "order_proven",
+      "cart_basket"
+     ],
+     "end": 14,
+     "final": "hold",
+     "status": "",
+     "failed": 0
+    },
+    {
+     "start": 14,
+     "scope": "hold",
+     "args": {
+      "item_id": "p-r73203",
+      "quantity": 0
+     },
+     "callers": [
+      "agent_main",
+      "run",
+      "work",
+      "turns",
+      "answer_turn",
+      "within",
+      "run_calls",
+      "call_reply",
+      "guarded",
+      "order_proven",
+      "cart_basket"
+     ],
+     "end": 15,
+     "final": "hold",
+     "status": "",
+     "failed": 0
+    }
+   ]
+  }
+ }
+}
