@@ -208,3 +208,11 @@ The frozen [audit data](analysis/v8/audit.json) count 458 distinct digests acros
 The working source, distribution and version file match v9. The agent tracks unreliable ancestors of the chosen cart group, checks malformed quantities and retains an unresolved earlier write across incremental acknowledgements. A narrowly qualified receipt can permit one guarded basket read.
 
 The 37 planned store histories, 25 sequences, 12 selected interaction cases, 2,612 planned decisions and 8,091 prior decisions match the agreed results. All 163 disputed but complete baskets recovered. The 163 missing-line cases still led to feasible refusals. An additional ten entrypoint stores and 18 boundary controls passed. Extra shopper requirements, nonminimum prices, live stock changes and repeated blocked proposals remain open. No paid v9 evaluation or submission occurred.
+
+## Frozen v9 review and v10 development decision · 2026-12-18
+
+[Root causes, implementation sequence and rollback](update-plan-agent-v10-Codex-2026-12-18.md) · [Reproduction](analysis/v10-plan/README.md) · [All results](analysis/v10-plan/summary.json) · [Paired cases](analysis/v10-plan/effects.csv) · [Unresolved outcomes](analysis/v10-plan/remaining.csv)
+
+The next implementation will validate an assigned basket reader at dispatch, separate availability from ordered quantity and bind a narrow class of additional shopper instructions to an observed product key. The frozen v9 source and distribution remain unchanged.
+
+The selected offline trial prevents all 18 risky reader calls, recovers six healthy stock cases and stops eleven payments with unreliable evidence. In 216 property cases it preserves all 105 previously verified purchases. Of 84 unsupported purchases, 21 become verified purchases, 48 stop and 15 remain. Eighteen feasible refusals also remain. A looser quote policy violated explicit inventory floors. Both proposed early loop exits lost later recoveries. Those changes and expanded price advice are excluded. Release remains on hold. No paid v9 run, v10 build or submission occurred.
