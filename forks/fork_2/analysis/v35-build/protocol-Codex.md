@@ -1,0 +1,9 @@
+# v35 development verification
+
+December 18, 2026 in Berlin · [Approved scope](../../update-plan-agent-v35-Codex-2026-12-18.md) · [Frozen control](../../freeze-agent-v34-Codex-2026-12-18.md)
+
+A buyer's independent price condition can disappear during a store observation, an order exchange or an exact product choice. The buyer may also restrict a pending edit while answering a nested question, or renew a prohibition after granting partial consent. Verify the five scoped changes in the approved order on the working pair at `a0eddfd3a`. Require both inputs and the immutable v34 record to match the 899,816-byte control. Recreate all subsets. The proposed source must match the 899,314-byte digest `23d3b69d3d40f4635cc930311aa3dcdbd2da040fdaea69484d8dcd3b4849700e`. Require a strict size pass, the repository build and the originality checks before accepting a behavioral result.
+
+Use the actual distribution for the central comparisons, including adverse designs and component removals. Check stored trace signatures, real shop writes, charged items, quantities, buyer contacts, retries, cost and termination. Reproduce the specialist studies and independently vary entry, stock, choices and the source of a price revision. Keep a valid change of limit next to a quoted instruction and test genuine payment permission separately. Reject a lost clean path, new unauthorized action or additional work on a protected trace. Do not recover a lost recorded continuation by supplying another model response. Investigate every discrepancy before accepting this development build.
+
+Leave the earlier immutable files intact. Exclude the experimental cart snapshot, blanket restrictions and wider choice reader. Record any remaining unauthorized actions as blockers to submission. Use local simulations and historical records only. This task does not request a freeze, paid evaluation or submission.

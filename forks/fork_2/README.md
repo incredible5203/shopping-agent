@@ -10,10 +10,16 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 18, 2026.** The [v35 development build](build-log-agent-v35-Codex.md)
+keeps buyer limits across more store notes and product choices, recognizes renewed
+restrictions and rechecks pending edits after a buyer reply. [Offline verification](analysis/v35-build/README.md)
+reproduced 46 reports and preserved all previous clean paths in four new shops.
+Prohibited payments and edits remain. The latest frozen version is v34.
+
 **December 18, 2026.** The [v35 development plan](update-plan-agent-v35-Codex-2026-12-18.md)
 traces remaining payment and cart authorization failures on frozen v34.
 [Offline comparisons](analysis/v35-plan/README.md) support five changes for development.
-The installed version remains v34. Unauthorized actions still block submission.
+The plan used frozen v34 as its control. Unauthorized actions still block submission.
 
 **December 18, 2026.** [Frozen v34](freeze-agent-v34-Codex-2026-12-18.md)
 matches both files from `c1076dc42` and the independently regenerated candidate.
