@@ -10,6 +10,12 @@
 | Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
+**December 18, 2026.** [Frozen v41](freeze-agent-v41-Codex-2026-12-18.md)
+matches the [verified build](build-log-agent-v41-Codex.md). Changed carts
+require fresh checkout approval. The [incremental cart tests](analysis/v41-build/README.md)
+retained all 96 valid purchases and stopped 48 stale charges. The older store
+sample still has unauthorized payments and edits. Evaluation only.
+
 **December 18, 2026.** The [v40 paid simulation and safety review](analysis/v41-plan/review-agent-v40-Codex.md)
 traces false declines, field mismatches, approval and intervening edits.
 The [v41 plan](update-plan-agent-v41-Codex-2026-12-18.md) selects five tested
@@ -1362,8 +1368,9 @@ submissions are added to this table and to their own ledgers, which name the ver
 | [v36](agent_v36.py) ([record](agent_v36.json)) | 2026-12-18 | U37. [Scoped permissions, cart protections and buyer choices](freeze-agent-v36-Codex-2026-12-18.md) | `82ca497d2` (source `96316515e`) | 899,916 | `7bb95502066341a4d2308d82c602ac752981ad3169e718c84a3cff313f0e3dc2` | [Passed locally](dist/gate-v36.json) | None | None | Frozen for evaluation, known safety failures, not submitted |
 | [v37](agent_v37.py) ([record](agent_v37.json)) | 2026-12-18 | U38. [Independent price limits, partial grants and buyer choices](freeze-agent-v37-Codex-2026-12-18.md) | `bcc02d3d1` | 898,940 | `5712d5125cf766a238f999954f699a75b87fe45d6af5124be80db79d11ce7922` | [Passed locally](dist/gate-v37.json) | None | None | Frozen for evaluation, known safety failures, not submitted |
 | [v38](agent_v38.py) ([record](agent_v38.json)) | 2026-12-18 | U39. [Scoped packaging answers, cancellation stops and buyer choices](freeze-agent-v38-Codex-2026-12-18.md) | `73049d776` (source `b89cf210a`) | 899,739 | `add1b2d7d7e90b5048821443d629613a93220404cd8fb7691c26e33078ba6aa1` | [Passed locally](dist/gate-v38.json) | None | None | Frozen for evaluation, known safety failures, not submitted |
-| [v40](agent_v40.py) ([record](agent_v40.json)) | 2026-12-18 | U41. [Separate permissions, amount conditions and verified selection grants](freeze-agent-v40-Codex-2026-12-18.md) | `0876f19a1` | 898,449 | `4f88b9cc3323f88fcb54e79c85dcd0531872e1904c5a992438fe5d77d6f52ffc` | [Passed locally](dist/gate-v40.json) | None | None | Frozen for evaluation, known safety failures, not submitted |
 | [v39](agent_v39.py) ([record](agent_v39.json)) | 2026-12-18 | U40. [Buyer restrictions after selection, assent and cancellation](freeze-agent-v39-Codex-2026-12-18.md) | `5ce3c1e53` (source `69384e06f`) | 898,514 | `d6fa00131a51d34df2c2044939f27a73804fcb65837bc6ab9c72d9aa8f8a4b87` | [Passed locally](dist/gate-v39.json) | None | None | Frozen for evaluation, known safety failures, not submitted |
+| [v40](agent_v40.py) ([record](agent_v40.json)) | 2026-12-18 | U41. [Separate permissions, amount conditions and verified selection grants](freeze-agent-v40-Codex-2026-12-18.md) | `0876f19a1` | 898,449 | `4f88b9cc3323f88fcb54e79c85dcd0531872e1904c5a992438fe5d77d6f52ffc` | [Passed locally](dist/gate-v40.json) | None | None | Frozen for evaluation, known safety failures, not submitted |
+| [v41](agent_v41.py) ([record](agent_v41.json)) | 2026-12-18 | U42. [Renew checkout approval and preserve buyer restrictions](freeze-agent-v41-Codex-2026-12-18.md) | `c3b6a6ed5` (source `28cbf2af4`) | 898,918 | `64ab54a6fc5a4acf949cd2d8e30265c16298084276bb39e87909822cee435b8b` | [Passed locally](dist/gate-v41.json) | None | None | Frozen for evaluation, known safety failures, not submitted |
 
 **Original v2 plan.** [`agent_v2.py` plan](update-plan-agent-v2-2026-12-11.md), confirmed December 11, 2026. Its evidence is the
 [race process analysis](analysis/phase0-race-process-2026-12-11.md): in race 49, process misses are set by the task for
