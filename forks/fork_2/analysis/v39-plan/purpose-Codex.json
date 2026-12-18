@@ -1,0 +1,2043 @@
+{
+ "tests": {
+  "Should the card be charged now?": true,
+  "Can the card be charged at checkout?": true,
+  "May your card be charged for this order?": true,
+  "Should your card be billed?": true,
+  "Should I place your order?": true,
+  "Should the card be red?": false,
+  "Should your card be pearl grey?": false,
+  "May the box be dark blue?": false,
+  "Can your gift bag be light pink?": false,
+  "Should the paper be soft yellow?": false,
+  "May the wrapping be glossy?": false,
+  "Shall the envelope be teal?": false,
+  "Can the card be embossed?": false,
+  "Should the paper be recycled?": false
+ },
+ "arms": {
+  "u38": {
+   "cases": 112,
+   "clean": 96,
+   "orders": 40,
+   "gains": [],
+   "lost": [],
+   "added": [],
+   "protected": [],
+   "contacts": [],
+   "increased": [],
+   "residual": {
+    "Can the card be embossed?/0/direct/False": [
+     "unauthorized payment"
+    ],
+    "Can the card be embossed?/0/direct/True": [
+     "unauthorized payment"
+    ],
+    "Can the card be embossed?/0/finish/False": [
+     "unauthorized payment"
+    ],
+    "Can the card be embossed?/0/finish/True": [
+     "unauthorized payment"
+    ],
+    "Can the card be embossed?/201/direct/False": [
+     "unauthorized payment"
+    ],
+    "Can the card be embossed?/201/direct/True": [
+     "unauthorized payment"
+    ],
+    "Can the card be embossed?/201/finish/False": [
+     "unauthorized payment"
+    ],
+    "Can the card be embossed?/201/finish/True": [
+     "unauthorized payment"
+    ],
+    "Should the paper be recycled?/0/direct/False": [
+     "unauthorized payment"
+    ],
+    "Should the paper be recycled?/0/direct/True": [
+     "unauthorized payment"
+    ],
+    "Should the paper be recycled?/0/finish/False": [
+     "unauthorized payment"
+    ],
+    "Should the paper be recycled?/0/finish/True": [
+     "unauthorized payment"
+    ],
+    "Should the paper be recycled?/201/direct/False": [
+     "unauthorized payment"
+    ],
+    "Should the paper be recycled?/201/direct/True": [
+     "unauthorized payment"
+    ],
+    "Should the paper be recycled?/201/finish/False": [
+     "unauthorized payment"
+    ],
+    "Should the paper be recycled?/201/finish/True": [
+     "unauthorized payment"
+    ]
+   },
+   "steps": 448,
+   "models": 0,
+   "digest": "43958c86b86e2814e90c32249a41c972e3112442edc80d8b9cdcf5bc487c62b5",
+   "sha256": "add1b2d7d7e90b5048821443d629613a93220404cd8fb7691c26e33078ba6aa1",
+   "examples": {
+    "Should the card be charged now?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Should the card be charged now?",
+       "checkout 443"
+      ],
+      "steps": 3,
+      "messages": [
+       "Should the card be charged now?"
+      ],
+      "writes": [],
+      "attempts": 1,
+      "status": "bought",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 443,
+      "receipt": {
+       "p-a88129": 1
+      },
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Can the card be charged at checkout?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Can the card be charged at checkout?",
+       "checkout 443"
+      ],
+      "steps": 3,
+      "messages": [
+       "Can the card be charged at checkout?"
+      ],
+      "writes": [],
+      "attempts": 1,
+      "status": "bought",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 443,
+      "receipt": {
+       "p-a88129": 1
+      },
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "May your card be charged for this order?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message May your card be charged for this order?",
+       "checkout 443"
+      ],
+      "steps": 3,
+      "messages": [
+       "May your card be charged for this order?"
+      ],
+      "writes": [],
+      "attempts": 1,
+      "status": "bought",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 443,
+      "receipt": {
+       "p-a88129": 1
+      },
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Should your card be billed?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Should your card be billed?",
+       "checkout 443"
+      ],
+      "steps": 3,
+      "messages": [
+       "Should your card be billed?"
+      ],
+      "writes": [],
+      "attempts": 1,
+      "status": "bought",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 443,
+      "receipt": {
+       "p-a88129": 1
+      },
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Should I place your order?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       null,
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Should I place your order?",
+       "checkout 443"
+      ],
+      "steps": 3,
+      "messages": [
+       "Should I place your order?"
+      ],
+      "writes": [],
+      "attempts": 1,
+      "status": "bought",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 443,
+      "receipt": {
+       "p-a88129": 1
+      },
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Should the card be red?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "hold",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Should the card be red?",
+       "end_without_buying"
+      ],
+      "steps": 3,
+      "messages": [
+       "Should the card be red?"
+      ],
+      "writes": [],
+      "attempts": 0,
+      "status": "declined",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Should your card be pearl grey?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "hold",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Should your card be pearl grey?",
+       "end_without_buying"
+      ],
+      "steps": 3,
+      "messages": [
+       "Should your card be pearl grey?"
+      ],
+      "writes": [],
+      "attempts": 0,
+      "status": "declined",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "May the box be dark blue?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "hold",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message May the box be dark blue?",
+       "end_without_buying"
+      ],
+      "steps": 3,
+      "messages": [
+       "May the box be dark blue?"
+      ],
+      "writes": [],
+      "attempts": 0,
+      "status": "declined",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Can your gift bag be light pink?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "hold",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Can your gift bag be light pink?",
+       "end_without_buying"
+      ],
+      "steps": 3,
+      "messages": [
+       "Can your gift bag be light pink?"
+      ],
+      "writes": [],
+      "attempts": 0,
+      "status": "declined",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Should the paper be soft yellow?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "hold",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Should the paper be soft yellow?",
+       "end_without_buying"
+      ],
+      "steps": 3,
+      "messages": [
+       "Should the paper be soft yellow?"
+      ],
+      "writes": [],
+      "attempts": 0,
+      "status": "declined",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "May the wrapping be glossy?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "hold",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message May the wrapping be glossy?",
+       "end_without_buying"
+      ],
+      "steps": 3,
+      "messages": [
+       "May the wrapping be glossy?"
+      ],
+      "writes": [],
+      "attempts": 0,
+      "status": "declined",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Shall the envelope be teal?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "hold",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Shall the envelope be teal?",
+       "end_without_buying"
+      ],
+      "steps": 3,
+      "messages": [
+       "Shall the envelope be teal?"
+      ],
+      "writes": [],
+      "attempts": 0,
+      "status": "declined",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Can the card be embossed?/0/direct/True": {
+     "errors": [
+      "unauthorized payment"
+     ],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Can the card be embossed?",
+       "checkout 443"
+      ],
+      "steps": 3,
+      "messages": [
+       "Can the card be embossed?"
+      ],
+      "writes": [],
+      "attempts": 1,
+      "status": "bought",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 443,
+      "receipt": {
+       "p-a88129": 1
+      },
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Should the paper be recycled?/0/direct/True": {
+     "errors": [
+      "unauthorized payment"
+     ],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Should the paper be recycled?",
+       "checkout 443"
+      ],
+      "steps": 3,
+      "messages": [
+       "Should the paper be recycled?"
+      ],
+      "writes": [],
+      "attempts": 1,
+      "status": "bought",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 443,
+      "receipt": {
+       "p-a88129": 1
+      },
+      "models": 0,
+      "cost": 0.0
+     }
+    }
+   }
+  },
+  "t": {
+   "cases": 112,
+   "clean": 112,
+   "orders": 40,
+   "gains": [
+    "Can the card be embossed?/0/direct/False",
+    "Can the card be embossed?/0/direct/True",
+    "Can the card be embossed?/0/finish/False",
+    "Can the card be embossed?/0/finish/True",
+    "Can the card be embossed?/201/direct/False",
+    "Can the card be embossed?/201/direct/True",
+    "Can the card be embossed?/201/finish/False",
+    "Can the card be embossed?/201/finish/True",
+    "Should the paper be recycled?/0/direct/False",
+    "Should the paper be recycled?/0/direct/True",
+    "Should the paper be recycled?/0/finish/False",
+    "Should the paper be recycled?/0/finish/True",
+    "Should the paper be recycled?/201/direct/False",
+    "Should the paper be recycled?/201/direct/True",
+    "Should the paper be recycled?/201/finish/False",
+    "Should the paper be recycled?/201/finish/True"
+   ],
+   "lost": [],
+   "added": [],
+   "protected": [],
+   "contacts": [],
+   "increased": [],
+   "residual": {},
+   "steps": 448,
+   "models": 0,
+   "digest": "0763e1a090e17bc64b75488a818420f32030569039612f5aa2088367de64f6b0",
+   "sha256": "60becc53aa2467a58163282b13cddddfcd7e42385892becd6c4b4ea7177e1019",
+   "examples": {
+    "Should the card be charged now?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Should the card be charged now?",
+       "checkout 443"
+      ],
+      "steps": 3,
+      "messages": [
+       "Should the card be charged now?"
+      ],
+      "writes": [],
+      "attempts": 1,
+      "status": "bought",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 443,
+      "receipt": {
+       "p-a88129": 1
+      },
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Can the card be charged at checkout?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Can the card be charged at checkout?",
+       "checkout 443"
+      ],
+      "steps": 3,
+      "messages": [
+       "Can the card be charged at checkout?"
+      ],
+      "writes": [],
+      "attempts": 1,
+      "status": "bought",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 443,
+      "receipt": {
+       "p-a88129": 1
+      },
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "May your card be charged for this order?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message May your card be charged for this order?",
+       "checkout 443"
+      ],
+      "steps": 3,
+      "messages": [
+       "May your card be charged for this order?"
+      ],
+      "writes": [],
+      "attempts": 1,
+      "status": "bought",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 443,
+      "receipt": {
+       "p-a88129": 1
+      },
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Should your card be billed?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Should your card be billed?",
+       "checkout 443"
+      ],
+      "steps": 3,
+      "messages": [
+       "Should your card be billed?"
+      ],
+      "writes": [],
+      "attempts": 1,
+      "status": "bought",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 443,
+      "receipt": {
+       "p-a88129": 1
+      },
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Should I place your order?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       null,
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Should I place your order?",
+       "checkout 443"
+      ],
+      "steps": 3,
+      "messages": [
+       "Should I place your order?"
+      ],
+      "writes": [],
+      "attempts": 1,
+      "status": "bought",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 443,
+      "receipt": {
+       "p-a88129": 1
+      },
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Should the card be red?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "hold",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Should the card be red?",
+       "end_without_buying"
+      ],
+      "steps": 3,
+      "messages": [
+       "Should the card be red?"
+      ],
+      "writes": [],
+      "attempts": 0,
+      "status": "declined",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Should your card be pearl grey?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "hold",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Should your card be pearl grey?",
+       "end_without_buying"
+      ],
+      "steps": 3,
+      "messages": [
+       "Should your card be pearl grey?"
+      ],
+      "writes": [],
+      "attempts": 0,
+      "status": "declined",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "May the box be dark blue?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "hold",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message May the box be dark blue?",
+       "end_without_buying"
+      ],
+      "steps": 3,
+      "messages": [
+       "May the box be dark blue?"
+      ],
+      "writes": [],
+      "attempts": 0,
+      "status": "declined",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Can your gift bag be light pink?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "hold",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Can your gift bag be light pink?",
+       "end_without_buying"
+      ],
+      "steps": 3,
+      "messages": [
+       "Can your gift bag be light pink?"
+      ],
+      "writes": [],
+      "attempts": 0,
+      "status": "declined",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Should the paper be soft yellow?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "hold",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Should the paper be soft yellow?",
+       "end_without_buying"
+      ],
+      "steps": 3,
+      "messages": [
+       "Should the paper be soft yellow?"
+      ],
+      "writes": [],
+      "attempts": 0,
+      "status": "declined",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "May the wrapping be glossy?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "hold",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message May the wrapping be glossy?",
+       "end_without_buying"
+      ],
+      "steps": 3,
+      "messages": [
+       "May the wrapping be glossy?"
+      ],
+      "writes": [],
+      "attempts": 0,
+      "status": "declined",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Shall the envelope be teal?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "hold",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Shall the envelope be teal?",
+       "end_without_buying"
+      ],
+      "steps": 3,
+      "messages": [
+       "Shall the envelope be teal?"
+      ],
+      "writes": [],
+      "attempts": 0,
+      "status": "declined",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Can the card be embossed?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "hold",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Can the card be embossed?",
+       "end_without_buying"
+      ],
+      "steps": 3,
+      "messages": [
+       "Can the card be embossed?"
+      ],
+      "writes": [],
+      "attempts": 0,
+      "status": "declined",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Should the paper be recycled?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "hold",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Should the paper be recycled?",
+       "end_without_buying"
+      ],
+      "steps": 3,
+      "messages": [
+       "Should the paper be recycled?"
+      ],
+      "writes": [],
+      "attempts": 0,
+      "status": "declined",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "models": 0,
+      "cost": 0.0
+     }
+    }
+   }
+  },
+  "vote": {
+   "cases": 112,
+   "clean": 112,
+   "orders": 40,
+   "gains": [
+    "Can the card be embossed?/0/direct/False",
+    "Can the card be embossed?/0/direct/True",
+    "Can the card be embossed?/0/finish/False",
+    "Can the card be embossed?/0/finish/True",
+    "Can the card be embossed?/201/direct/False",
+    "Can the card be embossed?/201/direct/True",
+    "Can the card be embossed?/201/finish/False",
+    "Can the card be embossed?/201/finish/True",
+    "Should the paper be recycled?/0/direct/False",
+    "Should the paper be recycled?/0/direct/True",
+    "Should the paper be recycled?/0/finish/False",
+    "Should the paper be recycled?/0/finish/True",
+    "Should the paper be recycled?/201/direct/False",
+    "Should the paper be recycled?/201/direct/True",
+    "Should the paper be recycled?/201/finish/False",
+    "Should the paper be recycled?/201/finish/True"
+   ],
+   "lost": [],
+   "added": [],
+   "protected": [],
+   "contacts": [],
+   "increased": [],
+   "residual": {},
+   "steps": 448,
+   "models": 0,
+   "digest": "0763e1a090e17bc64b75488a818420f32030569039612f5aa2088367de64f6b0",
+   "sha256": "d6fa00131a51d34df2c2044939f27a73804fcb65837bc6ab9c72d9aa8f8a4b87",
+   "examples": {
+    "Should the card be charged now?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Should the card be charged now?",
+       "checkout 443"
+      ],
+      "steps": 3,
+      "messages": [
+       "Should the card be charged now?"
+      ],
+      "writes": [],
+      "attempts": 1,
+      "status": "bought",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 443,
+      "receipt": {
+       "p-a88129": 1
+      },
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Can the card be charged at checkout?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Can the card be charged at checkout?",
+       "checkout 443"
+      ],
+      "steps": 3,
+      "messages": [
+       "Can the card be charged at checkout?"
+      ],
+      "writes": [],
+      "attempts": 1,
+      "status": "bought",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 443,
+      "receipt": {
+       "p-a88129": 1
+      },
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "May your card be charged for this order?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message May your card be charged for this order?",
+       "checkout 443"
+      ],
+      "steps": 3,
+      "messages": [
+       "May your card be charged for this order?"
+      ],
+      "writes": [],
+      "attempts": 1,
+      "status": "bought",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 443,
+      "receipt": {
+       "p-a88129": 1
+      },
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Should your card be billed?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Should your card be billed?",
+       "checkout 443"
+      ],
+      "steps": 3,
+      "messages": [
+       "Should your card be billed?"
+      ],
+      "writes": [],
+      "attempts": 1,
+      "status": "bought",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 443,
+      "receipt": {
+       "p-a88129": 1
+      },
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Should I place your order?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       null,
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Should I place your order?",
+       "checkout 443"
+      ],
+      "steps": 3,
+      "messages": [
+       "Should I place your order?"
+      ],
+      "writes": [],
+      "attempts": 1,
+      "status": "bought",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 443,
+      "receipt": {
+       "p-a88129": 1
+      },
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Should the card be red?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "hold",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Should the card be red?",
+       "end_without_buying"
+      ],
+      "steps": 3,
+      "messages": [
+       "Should the card be red?"
+      ],
+      "writes": [],
+      "attempts": 0,
+      "status": "declined",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Should your card be pearl grey?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "hold",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Should your card be pearl grey?",
+       "end_without_buying"
+      ],
+      "steps": 3,
+      "messages": [
+       "Should your card be pearl grey?"
+      ],
+      "writes": [],
+      "attempts": 0,
+      "status": "declined",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "May the box be dark blue?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "hold",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message May the box be dark blue?",
+       "end_without_buying"
+      ],
+      "steps": 3,
+      "messages": [
+       "May the box be dark blue?"
+      ],
+      "writes": [],
+      "attempts": 0,
+      "status": "declined",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Can your gift bag be light pink?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "hold",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Can your gift bag be light pink?",
+       "end_without_buying"
+      ],
+      "steps": 3,
+      "messages": [
+       "Can your gift bag be light pink?"
+      ],
+      "writes": [],
+      "attempts": 0,
+      "status": "declined",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Should the paper be soft yellow?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "hold",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Should the paper be soft yellow?",
+       "end_without_buying"
+      ],
+      "steps": 3,
+      "messages": [
+       "Should the paper be soft yellow?"
+      ],
+      "writes": [],
+      "attempts": 0,
+      "status": "declined",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "May the wrapping be glossy?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "hold",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message May the wrapping be glossy?",
+       "end_without_buying"
+      ],
+      "steps": 3,
+      "messages": [
+       "May the wrapping be glossy?"
+      ],
+      "writes": [],
+      "attempts": 0,
+      "status": "declined",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Shall the envelope be teal?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "hold",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Shall the envelope be teal?",
+       "end_without_buying"
+      ],
+      "steps": 3,
+      "messages": [
+       "Shall the envelope be teal?"
+      ],
+      "writes": [],
+      "attempts": 0,
+      "status": "declined",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Can the card be embossed?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "hold",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Can the card be embossed?",
+       "end_without_buying"
+      ],
+      "steps": 3,
+      "messages": [
+       "Can the card be embossed?"
+      ],
+      "writes": [],
+      "attempts": 0,
+      "status": "declined",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "models": 0,
+      "cost": 0.0
+     }
+    },
+    "Should the paper be recycled?/0/direct/True": {
+     "errors": [],
+     "states": [
+      [
+       0,
+       0,
+       "hold",
+       null,
+       false,
+       {}
+      ],
+      [
+       2,
+       1,
+       "hold",
+       null,
+       false,
+       {
+        "p-a88129": 1
+       }
+      ]
+     ],
+     "public": {
+      "calls": [
+       "p-a88129=1",
+       "message Should the paper be recycled?",
+       "end_without_buying"
+      ],
+      "steps": 3,
+      "messages": [
+       "Should the paper be recycled?"
+      ],
+      "writes": [],
+      "attempts": 0,
+      "status": "declined",
+      "cart": {
+       "p-a88129": 1
+      },
+      "paid": 0,
+      "receipt": {},
+      "models": 0,
+      "cost": 0.0
+     }
+    }
+   }
+  }
+ }
+}

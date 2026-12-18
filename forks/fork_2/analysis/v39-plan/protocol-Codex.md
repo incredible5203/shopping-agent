@@ -1,0 +1,17 @@
+# v39 decision protocol for frozen v38
+
+December 18, 2026 in Berlin. Follow the [planning rules](../../../../AGENTS.md#test-for-regressions-before-finalizing-every-update-plan-user-december-17-2026). Pin the working source, distribution and [version file](../../agent_v38.py) at `4b695d61b` to `add1b2d7d7e90b5048821443d629613a93220404cd8fb7691c26e33078ba6aa1`. Generate temporary sources only. Keep the existing buyer and store expectations. Do not incur inference cost or submit a version.
+
+## Testable explanations before selection
+
+1. A correctly delivered payment refusal after a choice may be lost at `note_reply` through its history and dialogue checks. Alternatively a later consumer could ignore a surviving veto. Record both before the purchase check, including an actual renewal, literal, failed delivery, ordinary answer and multiple products. Test a new veto without reopening general approval eligibility.
+2. An existing restriction may disappear when a displayed choice is accepted. Trace `offer_choices` through the nested reply reader, assignment to the right product, price evidence, the following assent, `act` and `finish`. Contrast an undisplayed option, reused or optional owner, plain selection and new compound instruction. Reject changed ambiguous histories or a lost valid order. Compare exact bounded properties to permissive label acceptance.
+3. Packaging assent and a nonanswer after cancellation both reach the general reply reset. Their event, term and permission prerequisites differ. Compare direct checkout assent, renewal, failed contact, quote and edits after a cancelled order. Reject a change that preserves a cancellation at the cost of a new joint grant.
+4. Independently test initial parsing, held-only payment, edit-only, withdrawal and joint grants. Test each side and their combination. Include the previously rejected ten renewals and fresh paraphrases, reordered actions, named targets, change of terms and later instructions. Reject a single newly lost correct order, wrong write or unsafe charge even on a net gain.
+5. Keep merchant changes, shared-operation semantics, history, quote visibility and ending reserve separate. Replay original successes, behavioral failures and counterexamples. A simulated fresh read cannot prove a merchant's atomicity. A correct final basket cannot excuse an intermediate forbidden write.
+
+## Decision procedure
+
+Verify reversible size savings by token, syntax, executable block and byte reconstruction. Cross each shortlisted change alone, together and by omission against identical inputs. Record attempts, writes, status, receipts and amount, contacts, product lines, steps and simulated work including failed histories. Require zero new errors or changes in previously clean public traces, no unexplained increase and no lost valid purchase. Require independent new stores and controls that expose broad alternatives. Cases that inform refinements become regression controls. Preserve failures in the record.
+
+Repeat the local builder, size, originality, prior 49 groups and recovery, preservation, public entry, choice, stock, termination, paired and recording checks. Use first-divergence replay without feeding a different request a recorded response. Distinguish gross gains from losses relative to frozen v38. Select a development scope only after the tests. Keep release blocked while unauthorized actions remain.

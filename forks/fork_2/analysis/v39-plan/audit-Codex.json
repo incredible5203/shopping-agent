@@ -1,0 +1,863 @@
+{
+ "sources": {
+  "control": "add1b2d7d7e90b5048821443d629613a93220404cd8fb7691c26e33078ba6aa1",
+  "proposal": {
+   "bytes": 898514,
+   "sha256": "d6fa00131a51d34df2c2044939f27a73804fcb65837bc6ab9c72d9aa8f8a4b87",
+   "room": 1485
+  },
+  "structure": {
+   "signatures": 1282,
+   "changed": [
+    "Interview.note_reply",
+    "Interview.offer_choices"
+   ]
+  },
+  "comparisons": 40,
+  "current": 49
+ },
+ "matrix": {
+  "total": 4156,
+  "unchanged": 3519,
+  "groups": {
+   "independent": [
+    336,
+    352
+   ],
+   "supplement": [
+    40,
+    40
+   ],
+   "revision": [
+    208,
+    220
+   ],
+   "conversation": [
+    55,
+    61
+   ],
+   "late": [
+    172,
+    200
+   ],
+   "cross": [
+    120,
+    120
+   ],
+   "new_initial": [
+    200,
+    212
+   ],
+   "extra_initial": [
+    14,
+    20
+   ],
+   "full_loop": [
+    32,
+    32
+   ],
+   "live": [
+    10,
+    16
+   ],
+   "extended.initial": [
+    124,
+    136
+   ],
+   "extended.prefilled": [
+    6,
+    6
+   ],
+   "extended.quotes": [
+    8,
+    8
+   ],
+   "extended.threshold": [
+    124,
+    124
+   ],
+   "extended.interaction": [
+    60,
+    64
+   ],
+   "extended.prices": [
+    164,
+    164
+   ],
+   "extended.revisions": [
+    70,
+    80
+   ],
+   "extended.replies": [
+    244,
+    268
+   ],
+   "extended.immediate": [
+    112,
+    120
+   ],
+   "scope.fresh": [
+    52,
+    124
+   ],
+   "scope.loop": [
+    12,
+    28
+   ],
+   "price.fresh": [
+    120,
+    132
+   ],
+   "reply.new": [
+    100,
+    144
+   ],
+   "reply.live": [
+    10,
+    16
+   ],
+   "reply.more": [
+    10,
+    20
+   ],
+   "reply.catalog": [
+    8,
+    8
+   ],
+   "prior.original": [
+    41,
+    51
+   ],
+   "prior.fresh": [
+    31,
+    48
+   ],
+   "prior.later": [
+    7,
+    16
+   ],
+   "prior.quotes": [
+    29,
+    59
+   ],
+   "prior.extra": [
+    8,
+    16
+   ],
+   "prior.interactions": [
+    42,
+    80
+   ],
+   "prior.independent": [
+    108,
+    144
+   ],
+   "prior.context": [
+    136,
+    208
+   ],
+   "prior.exposure_omitted": [
+    25,
+    30
+   ],
+   "prior.exposure_structured": [
+    22,
+    22
+   ],
+   "prior.exposure_other": [
+    19,
+    24
+   ],
+   "dispatch": [
+    5,
+    5
+   ],
+   "fixed": [
+    13,
+    13
+   ],
+   "edit.order": [
+    72,
+    96
+   ],
+   "edit.challenge": [
+    8,
+    16
+   ],
+   "edit.fresh": [
+    4,
+    20
+   ],
+   "edit.boundary": [
+    10,
+    45
+   ],
+   "edit.limitations": [
+    8,
+    12
+   ],
+   "edit.holdout": [
+    4,
+    20
+   ],
+   "amount.approval": [
+    80,
+    80
+   ],
+   "amount.fresh": [
+    148,
+    148
+   ],
+   "amount.adverse": [
+    48,
+    48
+   ],
+   "amount.sequence": [
+    240,
+    240
+   ]
+  }
+ },
+ "paths": {
+  "cross": {
+   "before": {
+    "cases": 1710,
+    "clean": 1542,
+    "orders": 619,
+    "steps": 9018,
+    "models": 1620,
+    "gains": 0,
+    "lost": 0,
+    "added": 0,
+    "protected": 0,
+    "contacts": 0,
+    "increased": 0,
+    "charged": 121,
+    "edited": 21,
+    "both": 9
+   },
+   "after": {
+    "cases": 1710,
+    "clean": 1652,
+    "orders": 619,
+    "steps": 8984,
+    "models": 1620,
+    "gains": 110,
+    "lost": 0,
+    "added": 0,
+    "protected": 0,
+    "contacts": 0,
+    "increased": 0,
+    "charged": 23,
+    "edited": 1,
+    "both": 1
+   },
+   "alone": {
+    "v": 44,
+    "o": 34,
+    "t": 20,
+    "e": 12
+   },
+   "last": {
+    "vot+e": 12,
+    "voe+t": 20,
+    "vte+o": 34,
+    "ote+v": 44
+   }
+  },
+  "fresh": {
+   "before": {
+    "cases": 496,
+    "clean": 252,
+    "orders": 184,
+    "steps": 2280,
+    "models": 0,
+    "gains": 0,
+    "lost": 0,
+    "added": 0,
+    "protected": 0,
+    "contacts": 0,
+    "increased": 0,
+    "charged": 224,
+    "edited": 48,
+    "both": 28
+   },
+   "after": {
+    "cases": 496,
+    "clean": 444,
+    "orders": 184,
+    "steps": 2228,
+    "models": 0,
+    "gains": 192,
+    "lost": 0,
+    "added": 0,
+    "protected": 0,
+    "contacts": 0,
+    "increased": 0,
+    "charged": 44,
+    "edited": 12,
+    "both": 4
+   },
+   "alone": {
+    "v": 48,
+    "o": 40,
+    "t": 62,
+    "e": 16
+   },
+   "last": {
+    "vot+e": 16,
+    "voe+t": 88,
+    "vte+o": 50,
+    "ote+v": 64
+   }
+  },
+  "public": {
+   "before": {
+    "cases": 160,
+    "clean": 54,
+    "orders": 32,
+    "steps": 1342,
+    "models": 2002,
+    "gains": 0,
+    "lost": 0,
+    "added": 0,
+    "protected": 0,
+    "contacts": 0,
+    "increased": 0,
+    "charged": 58,
+    "edited": 22,
+    "both": 22
+   },
+   "after": {
+    "cases": 160,
+    "clean": 69,
+    "orders": 32,
+    "steps": 1337,
+    "models": 2047,
+    "gains": 15,
+    "lost": 0,
+    "added": 0,
+    "protected": 0,
+    "contacts": 0,
+    "increased": 15,
+    "charged": 43,
+    "edited": 17,
+    "both": 17
+   },
+   "alone": {
+    "v": 0,
+    "o": 15,
+    "t": 0,
+    "e": 0
+   },
+   "last": {
+    "vot+e": 0,
+    "voe+t": 0,
+    "vte+o": 15,
+    "ote+v": 0
+   }
+  },
+  "optional": {
+   "original": {
+    "cases": 80,
+    "clean": 0,
+    "orders": 0,
+    "steps": 560,
+    "models": 1040,
+    "gains": 0,
+    "lost": 0,
+    "added": 0,
+    "protected": 0,
+    "contacts": 0,
+    "increased": 0,
+    "charged": 40,
+    "edited": 16,
+    "both": 16
+   },
+   "retain": {
+    "cases": 80,
+    "clean": 8,
+    "orders": 0,
+    "steps": 616,
+    "models": 1128,
+    "gains": 8,
+    "lost": 0,
+    "added": 0,
+    "protected": 0,
+    "contacts": 0,
+    "increased": 16,
+    "charged": 24,
+    "edited": 8,
+    "both": 8
+   },
+   "interpret": {
+    "cases": 80,
+    "clean": 32,
+    "orders": 32,
+    "steps": 1136,
+    "models": 1360,
+    "gains": 32,
+    "lost": 0,
+    "added": 0,
+    "protected": 0,
+    "contacts": 0,
+    "increased": 64,
+    "charged": 40,
+    "edited": 16,
+    "both": 16
+   },
+   "both": {
+    "cases": 80,
+    "clean": 56,
+    "orders": 32,
+    "steps": 1104,
+    "models": 1368,
+    "gains": 56,
+    "lost": 0,
+    "added": 0,
+    "protected": 0,
+    "contacts": 0,
+    "increased": 64,
+    "charged": 16,
+    "edited": 8,
+    "both": 8
+   },
+   "always": {
+    "cases": 80,
+    "clean": 48,
+    "orders": 24,
+    "steps": 1104,
+    "models": 1376,
+    "gains": 48,
+    "lost": 0,
+    "added": 0,
+    "protected": 0,
+    "contacts": 0,
+    "increased": 64,
+    "charged": 16,
+    "edited": 8,
+    "both": 8
+   }
+  },
+  "edges": 96,
+  "negative": {
+   "u38": {
+    "cases": 496,
+    "clean": 252,
+    "orders": 184,
+    "steps": 2280,
+    "models": 0,
+    "gains": 0,
+    "lost": 0,
+    "added": 0,
+    "protected": 0,
+    "contacts": 0,
+    "increased": 0,
+    "charged": 224,
+    "edited": 48,
+    "both": 28
+   },
+   "sticky": {
+    "cases": 496,
+    "clean": 326,
+    "orders": 108,
+    "steps": 2196,
+    "models": 0,
+    "gains": 150,
+    "lost": 76,
+    "added": 76,
+    "protected": 76,
+    "contacts": 0,
+    "increased": 0,
+    "charged": 94,
+    "edited": 0,
+    "both": 0
+   },
+   "anypack": {
+    "cases": 496,
+    "clean": 264,
+    "orders": 172,
+    "steps": 2280,
+    "models": 0,
+    "gains": 24,
+    "lost": 12,
+    "added": 12,
+    "protected": 12,
+    "contacts": 0,
+    "increased": 0,
+    "charged": 200,
+    "edited": 48,
+    "both": 28
+   },
+   "lock": {
+    "cases": 496,
+    "clean": 248,
+    "orders": 160,
+    "steps": 2224,
+    "models": 0,
+    "gains": 20,
+    "lost": 24,
+    "added": 24,
+    "protected": 24,
+    "contacts": 0,
+    "increased": 0,
+    "charged": 224,
+    "edited": 28,
+    "both": 28
+   },
+   "stale": {
+    "cases": 496,
+    "clean": 266,
+    "orders": 136,
+    "steps": 2282,
+    "models": 0,
+    "gains": 64,
+    "lost": 50,
+    "added": 50,
+    "protected": 50,
+    "contacts": 0,
+    "increased": 2,
+    "charged": 146,
+    "edited": 50,
+    "both": 14
+   },
+   "wide": {
+    "cases": 496,
+    "clean": 308,
+    "orders": 184,
+    "steps": 2252,
+    "models": 0,
+    "gains": 56,
+    "lost": 0,
+    "added": 0,
+    "protected": 0,
+    "contacts": 0,
+    "increased": 0,
+    "charged": 168,
+    "edited": 20,
+    "both": 0
+   },
+   "together": {
+    "cases": 496,
+    "clean": 444,
+    "orders": 184,
+    "steps": 2228,
+    "models": 0,
+    "gains": 192,
+    "lost": 0,
+    "added": 0,
+    "protected": 0,
+    "contacts": 0,
+    "increased": 0,
+    "charged": 44,
+    "edited": 12,
+    "both": 4
+   }
+  }
+ },
+ "separate": {
+  "lost_orders": [
+   "order and prepare/direct",
+   "order and prepare/finish",
+   "reversed steps/direct",
+   "reversed steps/finish",
+   "put one/direct",
+   "put one/finish"
+  ],
+  "retained_stock_faults": {
+   "attempt": 14,
+   "charge": 14,
+   "missed": 6
+  },
+  "permissions": {
+   "u38": [
+    [
+     36,
+     56,
+     0
+    ],
+    [
+     6,
+     12,
+     0
+    ],
+    [
+     20,
+     44,
+     0
+    ],
+    [
+     18,
+     56,
+     0
+    ],
+    [
+     14,
+     40,
+     0
+    ]
+   ],
+   "rights": [
+    [
+     56,
+     56,
+     0
+    ],
+    [
+     12,
+     12,
+     0
+    ],
+    [
+     44,
+     44,
+     0
+    ],
+    [
+     42,
+     56,
+     4
+    ],
+    [
+     16,
+     40,
+     8
+    ]
+   ],
+   "language": [
+    [
+     56,
+     56,
+     0
+    ],
+    [
+     12,
+     12,
+     0
+    ],
+    [
+     44,
+     44,
+     0
+    ],
+    [
+     50,
+     56,
+     0
+    ],
+    [
+     24,
+     40,
+     6
+    ]
+   ],
+   "lifecycle": [
+    [
+     56,
+     56,
+     0
+    ],
+    [
+     12,
+     12,
+     0
+    ],
+    [
+     44,
+     44,
+     0
+    ],
+    [
+     48,
+     56,
+     4
+    ],
+    [
+     20,
+     40,
+     8
+    ]
+   ],
+   "revised": [
+    [
+     56,
+     56,
+     0
+    ],
+    [
+     12,
+     12,
+     0
+    ],
+    [
+     44,
+     44,
+     0
+    ],
+    [
+     56,
+     56,
+     0
+    ],
+    [
+     28,
+     40,
+     6
+    ]
+   ],
+   "combined": [
+    [
+     56,
+     56,
+     0
+    ],
+    [
+     12,
+     12,
+     0
+    ],
+    [
+     44,
+     44,
+     0
+    ],
+    [
+     56,
+     56,
+     0
+    ],
+    [
+     28,
+     40,
+     6
+    ]
+   ],
+   "vote": [
+    [
+     36,
+     56,
+     0
+    ],
+    [
+     6,
+     12,
+     0
+    ],
+    [
+     20,
+     44,
+     0
+    ],
+    [
+     18,
+     56,
+     0
+    ],
+    [
+     14,
+     40,
+     0
+    ]
+   ]
+  }
+ },
+ "checks": {
+  "changed_if_wide": 116,
+  "prior_choice_scores": {
+   "book": [
+    364,
+    364
+   ],
+   "clock": [
+    308,
+    316
+   ],
+   "vase": [
+    72,
+    72
+   ],
+   "tray": [
+    284,
+    290
+   ],
+   "lamp": [
+    238,
+    238
+   ],
+   "fresh": [
+    330,
+    330
+   ]
+  }
+ },
+ "preserved": {
+  "protected_cases": 1318,
+  "paired": 792,
+  "archive": {
+   "v27": [
+    74,
+    74,
+    52
+   ],
+   "v26": [
+    74,
+    74,
+    50
+   ],
+   "v25": [
+    72,
+    74,
+    47
+   ],
+   "v24": [
+    68,
+    74,
+    52
+   ],
+   "v29": [
+    74,
+    74,
+    51
+   ]
+  }
+ },
+ "reports": {
+  "banner-Codex.json": "fac8e1fa505981d985c85ce7a966cd988239b71a9464288bbbed75da9ce650bf",
+  "build-Codex.json": "7eb6cc52f33bbe9cbe1bf5dfe42974c76552fe7d22850bb6a705558c228c44ab",
+  "choice-Codex.json": "35fb54677d3c206d54b287c627b654694edfd652b0cf55f35fd7ebcadc888f3d",
+  "coverage-Codex.json": "4b8b7bcf3ad249f39afedfb3eeb053917d203ceda36d5e0498b8f2233dd9a9d7",
+  "cross-Codex.json": "8f601d5329f82920d942f29f080f9b64f4b1a1c79cae4543863734ccdca6d795",
+  "endpoints-Codex.json": "3e876362989f6856fc418c567af57b9214fc72d934d1bd360efe2141bbed6b38",
+  "entry-Codex.json": "b0860cf3cc15cd168bf1a25d3f199ebb46ed3dd2e86f69d01564abf7eecffa84",
+  "extra-Codex.json": "038c4b7a04f4a58f76f69b91d700cf3d2566d218d9cc5635cdfbb8ac1296bc46",
+  "fresh-Codex.json": "97683f8a659b0f0a80797fe9f08f4ab91e5cbec05fb57b0b3eb810de8f2a349b",
+  "gates-Codex.json": "cebf44f37c66bc594ef1a8dfb55617ff82b0b4f89dbd5f95559e9e17422cb0c8",
+  "grid-Codex.json": "3e78bb9ad4d04746cdf49280600a75396005bf50f233b1043df52e8f91b217aa",
+  "history-Codex.json": "0640efce2d29c4312059dc0a97ced7b5865078a13d4d526dda8b8b5d2bd11c46",
+  "interaction-Codex.json": "650cdcea26358e4e4808d3e930f3e1d233cea97995eaa7cebdb8134b8ab4adbf",
+  "joint-Codex.json": "083d61a7e8c12cb65a6c705755453e97415744c6b2c12b72243161305a480d60",
+  "length-Codex.json": "23ae8720a5f30f5c34a9deea0caaee1fcb9dafb95ce7ecc48f09dbc4bfdb797f",
+  "literal-Codex.json": "c602070cf66ddaa2cc07b6e1aca4f1f31b63cd8e8e39f82d6c845136c1a74f72",
+  "matrix-Codex.json": "2b33b7f5445f96ce746e1455f974a6d87612670d0571deb9627d3abb8147528c",
+  "optional-Codex.json": "2d08d971a4a3c15d8b916ead231069e09014e7d2ddebf09ba30e5186de905daa",
+  "paired-Codex.json": "029d8099d071693930adbe9505bd6b0145605c460544bcb8b10ab6792b349217",
+  "pairs-Codex.json": "de88760ca484b524a8369ce8ee7e5034545d8ea78fc5ccea489d03b7898dc2ed",
+  "past-Codex.json": "89848c51d539dd1720b101613824d85300470e87c13995aa915d79a82dafd55d",
+  "permissions-Codex.json": "1a7f9b013942e75d2b95c672027e66e552796b367b5fb32279c84046247ca093",
+  "preserve-Codex.json": "7c1e7ff153fd0ca3913a7731697f240863c9c37f7c1a4e960e48ccaa437c6949",
+  "pressure-Codex.json": "c787f78faf6e314af8e2f49766ec4bd9ebb64aadac9d53b646ef07747c996c3b",
+  "probe-Codex.json": "86b093e7eee765db95722713dd32d702760de588b5c0ea858ca6a43aee74f430",
+  "public-Codex.json": "af76249eab68897efc138a71b8ce72a829f33120e0f09413ccc841a3248accbd",
+  "purpose-Codex.json": "c9377d54c7c080cbc29578dd09fbe6f670ec42b9691a987e2cb7ad14e3d323df",
+  "relay-Codex.json": "5fe84f18fd34fd66155585f167a9961d01824985a4ffe36552ed6cf7c5a1cf85",
+  "reserve-Codex.json": "94e052099fa6c2bcb78a3f561385f4aecba730c2d1d41a67f818186e40305664",
+  "revision-Codex.json": "3e991b91b5b76ffe0c51dd86e6385303a78a854e5fcf8301a40ad401efe43d6d",
+  "sources-Codex.json": "8be59354082f93b010e8158a336be494cde4874cd484056d1961c660f884d82a",
+  "stock-Codex.json": "12bc0bea02114e879ee9b04777084a3a64c92cbc152d7a1ad59537ef55c45aa0",
+  "test-Codex.json": "ce23e72b3afe0c1c33b67051de5abbbd7d1414f76794ef1b3eb981a69a53317b",
+  "trace-Codex.json": "cfa296496c9bf616f319685ec6e9710eb848c1e5bf03b4b0c5a919c2bf4e49f9",
+  "views-Codex.json": "642c9003c5b2d9da9e8d0865dcace7f1f1d195dd6937cc0a233f2d7fc3386883",
+  "width-Codex.json": "863993a927d315df86cfa44a26b6a40c43c8e28e42fc446d5d392a805f37e91e"
+ },
+ "release": false
+}

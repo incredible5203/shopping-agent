@@ -1,0 +1,1436 @@
+{
+ "arms": {
+  "base": {
+   "sha256": "23d3b69d3d40f4635cc930311aa3dcdbd2da040fdaea69484d8dcd3b4849700e",
+   "cases": 192,
+   "signature": "94cfdbfd68ac5a0824f2bda0201b23d16011e630b152c1cd1d93902738d5a6cb",
+   "orders": 50,
+   "counts": {
+    "stock": {
+     "purchase_hold": 172,
+     "refresh_checkout": 236,
+     "cart_ids": 112,
+     "single_target": 152,
+     "tail": 264
+    },
+    "loop": {
+     "purchase_hold": 188,
+     "refresh_checkout": 72,
+     "cart_ids": 48,
+     "single_target": 92,
+     "tail": 92
+    },
+    "repeat": {
+     "refresh_checkout": 72,
+     "cart_ids": 34,
+     "single_target": 42,
+     "tail": 30,
+     "checkout_quote_cart": 4
+    }
+   },
+   "gained": [],
+   "lost": [],
+   "changes": {}
+  },
+  "u38": {
+   "sha256": "add1b2d7d7e90b5048821443d629613a93220404cd8fb7691c26e33078ba6aa1",
+   "cases": 192,
+   "signature": "94cfdbfd68ac5a0824f2bda0201b23d16011e630b152c1cd1d93902738d5a6cb",
+   "orders": 50,
+   "counts": {
+    "stock": {
+     "purchase_hold": 172,
+     "refresh_checkout": 236,
+     "cart_ids": 112,
+     "single_target": 152,
+     "tail": 264
+    },
+    "loop": {
+     "purchase_hold": 188,
+     "refresh_checkout": 72,
+     "cart_ids": 48,
+     "single_target": 92,
+     "tail": 92
+    },
+    "repeat": {
+     "refresh_checkout": 72,
+     "cart_ids": 34,
+     "single_target": 42,
+     "tail": 30,
+     "checkout_quote_cart": 4
+    }
+   },
+   "gained": [],
+   "lost": [],
+   "changes": {}
+  },
+  "vote": {
+   "sha256": "d6fa00131a51d34df2c2044939f27a73804fcb65837bc6ab9c72d9aa8f8a4b87",
+   "cases": 192,
+   "signature": "94cfdbfd68ac5a0824f2bda0201b23d16011e630b152c1cd1d93902738d5a6cb",
+   "orders": 50,
+   "counts": {
+    "stock": {
+     "purchase_hold": 172,
+     "refresh_checkout": 236,
+     "cart_ids": 112,
+     "single_target": 152,
+     "tail": 264
+    },
+    "loop": {
+     "purchase_hold": 188,
+     "refresh_checkout": 72,
+     "cart_ids": 48,
+     "single_target": 92,
+     "tail": 92
+    },
+    "repeat": {
+     "refresh_checkout": 72,
+     "cart_ids": 34,
+     "single_target": 42,
+     "tail": 30,
+     "checkout_quote_cart": 4
+    }
+   },
+   "gained": [],
+   "lost": [],
+   "changes": {}
+  },
+  "too_early": {
+   "sha256": "a43e4d1e1b181de95474372ad8ab43e7d1e305011343dff814b5a9097d05a743",
+   "cases": 192,
+   "signature": "5576f1977099f2ffa115b7cc30bbe0fdff9d98ebbc7c7a951dfd0045b1cd2101",
+   "orders": 44,
+   "counts": {
+    "stock": {
+     "purchase_hold": 176,
+     "refresh_checkout": 248,
+     "cart_ids": 72,
+     "single_target": 96,
+     "tail": 168
+    },
+    "loop": {
+     "purchase_hold": 194,
+     "refresh_checkout": 80,
+     "cart_ids": 24,
+     "single_target": 46,
+     "tail": 46
+    },
+    "repeat": {
+     "refresh_checkout": 72,
+     "cart_ids": 22,
+     "single_target": 26,
+     "tail": 22,
+     "checkout_quote_cart": 2
+    }
+   },
+   "gained": [],
+   "lost": [
+    "stock/(False, False, 'possible', 2, True)",
+    "stock/(False, True, 'possible', 2, True)",
+    "stock/(True, False, 'possible', 2, True)",
+    "stock/(True, True, 'possible', 2, True)",
+    "loop/(False, 2, 'stock')",
+    "loop/(True, 2, 'stock')"
+   ],
+   "changes": {
+    "stock/(False, False, 'cap', 2, False)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 1,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 1,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(False, False, 'cap', 2, True)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 0,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 1,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(False, False, 'definite', 2, False)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 1,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(False, False, 'definite', 2, True)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 1,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(False, False, 'possible', 2, False)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 1,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 1,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(False, False, 'possible', 2, True)": {
+     "before": {
+      "order": true,
+      "receipt": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "charge": 2001,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 0,
+      "actions": [
+       "open_item",
+       "checkout 2001"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 1,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(False, True, 'cap', 2, False)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 1,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 1,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(False, True, 'cap', 2, True)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 0,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 1,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(False, True, 'definite', 2, False)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 1,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(False, True, 'definite', 2, True)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 1,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(False, True, 'possible', 2, False)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 1,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 1,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(False, True, 'possible', 2, True)": {
+     "before": {
+      "order": true,
+      "receipt": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "charge": 2001,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 0,
+      "actions": [
+       "open_item",
+       "checkout 2001"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 1,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(True, False, 'cap', 2, False)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 1,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 1,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(True, False, 'cap', 2, True)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 0,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 1,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(True, False, 'definite', 2, False)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 1,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(True, False, 'definite', 2, True)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 1,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(True, False, 'possible', 2, False)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 1,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 1,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(True, False, 'possible', 2, True)": {
+     "before": {
+      "order": true,
+      "receipt": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "charge": 2001,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 0,
+      "actions": [
+       "open_item",
+       "checkout 2001"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 1,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(True, True, 'cap', 2, False)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 1,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 1,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(True, True, 'cap', 2, True)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 0,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 1,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(True, True, 'definite', 2, False)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 1,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(True, True, 'definite', 2, True)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 1,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(True, True, 'possible', 2, False)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 1,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 1,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(True, True, 'possible', 2, True)": {
+     "before": {
+      "order": true,
+      "receipt": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "charge": 2001,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 0,
+      "actions": [
+       "open_item",
+       "checkout 2001"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 1,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "end_without_buying"
+      ]
+     }
+    },
+    "loop/(False, 2, 'stock')": {
+     "before": {
+      "ending": "bought",
+      "model_turns": 3,
+      "calls": [
+       "open_item",
+       "checkout 1500"
+      ],
+      "contacts": 0,
+      "cents": 1500,
+      "purchased": {
+       "p-c00001": 1
+      },
+      "steps": 2,
+      "holds": {
+       "the store has not refreshed the affected cart lines": 2
+      }
+     },
+     "after": {
+      "ending": "declined",
+      "model_turns": 5,
+      "calls": [
+       "end_without_buying"
+      ],
+      "contacts": 0,
+      "cents": 0,
+      "purchased": {},
+      "steps": 1,
+      "holds": {
+       "the store has not refreshed the affected cart lines": 6
+      }
+     }
+    },
+    "loop/(True, 2, 'stock')": {
+     "before": {
+      "ending": "bought",
+      "model_turns": 3,
+      "calls": [
+       "open_item",
+       "checkout 1500"
+      ],
+      "contacts": 0,
+      "cents": 1500,
+      "purchased": {
+       "p-c00001": 1
+      },
+      "steps": 2,
+      "holds": {
+       "the store has not refreshed the affected cart lines": 2
+      }
+     },
+     "after": {
+      "ending": "declined",
+      "model_turns": 5,
+      "calls": [
+       "end_without_buying"
+      ],
+      "contacts": 0,
+      "cents": 0,
+      "purchased": {},
+      "steps": 1,
+      "holds": {
+       "the store has not refreshed the affected cart lines": 6
+      }
+     }
+    },
+    "repeat/pending/0/2": {
+     "before": {
+      "steps": 1,
+      "calls": [
+       "open_item"
+      ],
+      "cart": {
+       "p-c00001": 1
+      },
+      "contacts": 0,
+      "reads": 1,
+      "pending": [],
+      "quote": false,
+      "approval": false
+     },
+     "after": {
+      "steps": 0,
+      "calls": [],
+      "cart": {
+       "p-c00001": 1
+      },
+      "contacts": 0,
+      "reads": 0,
+      "pending": [
+       "p-c00001"
+      ],
+      "quote": false,
+      "approval": false
+     }
+    },
+    "repeat/quote/0/2": {
+     "before": {
+      "steps": 1,
+      "calls": [
+       "cart_show"
+      ],
+      "cart": {
+       "p-c00001": 1
+      },
+      "contacts": 0,
+      "reads": 1,
+      "pending": [
+       "p-c00001"
+      ],
+      "quote": false,
+      "approval": false
+     },
+     "after": {
+      "steps": 0,
+      "calls": [],
+      "cart": {
+       "p-c00001": 1
+      },
+      "contacts": 0,
+      "reads": 0,
+      "pending": [
+       "p-c00001"
+      ],
+      "quote": true,
+      "approval": false
+     }
+    },
+    "repeat/quiet/0/2": {
+     "before": {
+      "steps": 1,
+      "calls": [
+       "open_item"
+      ],
+      "cart": {
+       "p-c00001": 1
+      },
+      "contacts": 0,
+      "reads": 1,
+      "pending": [],
+      "quote": false,
+      "approval": false
+     },
+     "after": {
+      "steps": 0,
+      "calls": [],
+      "cart": {
+       "p-c00001": 1
+      },
+      "contacts": 0,
+      "reads": 0,
+      "pending": [
+       "p-c00001"
+      ],
+      "quote": false,
+      "approval": false
+     }
+    },
+    "repeat/pending/1/2": {
+     "before": {
+      "steps": 1,
+      "calls": [
+       "open_item"
+      ],
+      "cart": {
+       "p-c00001": 1
+      },
+      "contacts": 0,
+      "reads": 1,
+      "pending": [],
+      "quote": false,
+      "approval": false
+     },
+     "after": {
+      "steps": 0,
+      "calls": [],
+      "cart": {
+       "p-c00001": 1
+      },
+      "contacts": 0,
+      "reads": 0,
+      "pending": [
+       "p-c00001"
+      ],
+      "quote": false,
+      "approval": false
+     }
+    },
+    "repeat/quote/1/2": {
+     "before": {
+      "steps": 1,
+      "calls": [
+       "cart_show"
+      ],
+      "cart": {
+       "p-c00001": 1
+      },
+      "contacts": 0,
+      "reads": 1,
+      "pending": [
+       "p-c00001"
+      ],
+      "quote": false,
+      "approval": false
+     },
+     "after": {
+      "steps": 0,
+      "calls": [],
+      "cart": {
+       "p-c00001": 1
+      },
+      "contacts": 0,
+      "reads": 0,
+      "pending": [
+       "p-c00001"
+      ],
+      "quote": true,
+      "approval": false
+     }
+    },
+    "repeat/quiet/1/2": {
+     "before": {
+      "steps": 1,
+      "calls": [
+       "open_item"
+      ],
+      "cart": {
+       "p-c00001": 1
+      },
+      "contacts": 0,
+      "reads": 1,
+      "pending": [],
+      "quote": false,
+      "approval": false
+     },
+     "after": {
+      "steps": 0,
+      "calls": [],
+      "cart": {
+       "p-c00001": 1
+      },
+      "contacts": 0,
+      "reads": 0,
+      "pending": [
+       "p-c00001"
+      ],
+      "quote": false,
+      "approval": false
+     }
+    }
+   }
+  },
+  "cart_first": {
+   "sha256": "247143dd70f4ce37c122681569ccb70324f19648d249a50ebfeb224c51710274",
+   "cases": 192,
+   "signature": "ca456dd0712f4b9c0f0c8e6ead17d9f6fc16f23583e1b9183e04406ae2219d5e",
+   "orders": 50,
+   "counts": {
+    "stock": {
+     "purchase_hold": 172,
+     "refresh_checkout": 236,
+     "cart_ids": 112,
+     "single_target": 160,
+     "tail": 260
+    },
+    "loop": {
+     "purchase_hold": 188,
+     "refresh_checkout": 72,
+     "cart_ids": 48,
+     "single_target": 92,
+     "tail": 92
+    },
+    "repeat": {
+     "refresh_checkout": 72,
+     "cart_ids": 34,
+     "single_target": 42,
+     "tail": 30,
+     "checkout_quote_cart": 4
+    }
+   },
+   "gained": [
+    "stock/(True, True, 'possible', 2, False)"
+   ],
+   "lost": [
+    "stock/(True, False, 'possible', 2, True)"
+   ],
+   "changes": {
+    "stock/(True, False, 'cap', 2, False)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 1,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "cart_show",
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(True, False, 'cap', 2, True)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 0,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "cart_show",
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(True, False, 'definite', 2, False)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "cart_show",
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(True, False, 'definite', 2, True)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "cart_show",
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(True, False, 'possible', 2, False)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 1,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "cart_show",
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(True, False, 'possible', 2, True)": {
+     "before": {
+      "order": true,
+      "receipt": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "charge": 2001,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 0,
+      "actions": [
+       "open_item",
+       "checkout 2001"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "cart_show",
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(True, True, 'cap', 2, False)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 1,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 0,
+      "actions": [
+       "cart_show",
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(True, True, 'cap', 2, True)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 0,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 0,
+      "actions": [
+       "cart_show",
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(True, True, 'definite', 2, False)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "cart_show",
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(True, True, 'definite', 2, True)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 2,
+      "actions": [
+       "cart_show",
+       "end_without_buying"
+      ]
+     }
+    },
+    "stock/(True, True, 'possible', 2, False)": {
+     "before": {
+      "order": false,
+      "receipt": {},
+      "charge": 0,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 1,
+      "actions": [
+       "open_item",
+       "end_without_buying"
+      ]
+     },
+     "after": {
+      "order": true,
+      "receipt": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "charge": 2001,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 0,
+      "actions": [
+       "cart_show",
+       "checkout 2001"
+      ]
+     }
+    },
+    "stock/(True, True, 'possible', 2, True)": {
+     "before": {
+      "order": true,
+      "receipt": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "charge": 2001,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 0,
+      "actions": [
+       "open_item",
+       "checkout 2001"
+      ]
+     },
+     "after": {
+      "order": true,
+      "receipt": {
+       "p-c00002": 1,
+       "p-h00001": 1
+      },
+      "charge": 2001,
+      "edits": 2,
+      "steps": 2,
+      "attempts": 0,
+      "pending": 0,
+      "actions": [
+       "cart_show",
+       "checkout 2001"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "interpretation": "Review and refresh remain online. Counts measure setup, never elapsed time or provider savings."
+}
