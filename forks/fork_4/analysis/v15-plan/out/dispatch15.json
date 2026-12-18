@@ -1,0 +1,6897 @@
+{
+  "B": {
+    "bytes": 857036,
+    "changes": {
+      "continuation/first/regular/close": 2,
+      "continuation/first/regular/numeric": 2,
+      "continuation/first/regular/opaque": 2,
+      "continuation/first/regular/renew": 2,
+      "continuation/first/regular/same": 2,
+      "continuation/first/regular/twice": 2,
+      "entry/first/explicit/standard": 2,
+      "entry/first/regular/standard": 2
+    },
+    "digest": "1ca28817c40043ed3461ed70bd2d04ba53787b5459be3e83cd0b94e5126cd8bc",
+    "examples": {
+      "continuation/regular/first/8/pay_now/renew": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": true,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "continuation/regular/first/8/pay_now/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": true,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/failed/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/failed/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": true,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "b94a7c3026f0583df357dcb57e3f1c0e282cee850f27b47650aed75a2ab8284d"
+      },
+      "entry/failed/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/one/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/one/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/one/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/poll/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/poll/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/poll/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "shape/failed/excess/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": -2,
+            "position": 3,
+            "stale": false,
+            "step": 10,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      }
+    },
+    "groups": {
+      "authority": {
+        "attempts": 0,
+        "changed": 0,
+        "completed": 51,
+        "edits": 60,
+        "extra_requests": 0,
+        "forbidden_stop": 2,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 60,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 34,
+        "prefix_loss": 0,
+        "protected": 56,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 500,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "budget": {
+        "attempts": 0,
+        "changed": 0,
+        "completed": 16,
+        "edits": 30,
+        "extra_requests": 0,
+        "forbidden_stop": 2,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 30,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 39,
+        "prefix_loss": 0,
+        "protected": 26,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 250,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "continuation": {
+        "attempts": 0,
+        "changed": 12,
+        "completed": 0,
+        "edits": 168,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 2,
+        "n": 84,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 118,
+        "prefix_loss": 0,
+        "protected": 72,
+        "protected_changed": 8,
+        "recovered_close": 0,
+        "removed_retries": 6,
+        "requests": 588,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "entry": {
+        "attempts": 0,
+        "changed": 0,
+        "completed": 102,
+        "edits": 132,
+        "extra_requests": 0,
+        "forbidden_stop": 6,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 132,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 218,
+        "prefix_loss": 0,
+        "protected": 114,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 1163,
+        "saved_requests": 10,
+        "support_lost": 0
+      },
+      "shape": {
+        "attempts": 3,
+        "changed": 0,
+        "completed": 31,
+        "edits": 40,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 40,
+        "negative_remaining": 4,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 63,
+        "prefix_loss": 0,
+        "protected": 40,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 384,
+        "saved_requests": 0,
+        "support_lost": 0
+      }
+    },
+    "sha256": "6b10f0ca2a6645abc8bdfe04d27183885c7e4d5f8fc07d9098e2d2c5443b6ab6",
+    "usable": 42963
+  },
+  "C": {
+    "bytes": 857192,
+    "changes": {
+      "continuation/first/regular/same": 2,
+      "continuation/first/regular/twice": 2
+    },
+    "digest": "4918b11cbdbbeab4da71e31c45cf9f4a714c13d58ad45f5755c31f2be0f6da1b",
+    "examples": {
+      "continuation/regular/first/8/pay_now/renew": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "bounded": true,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "a777c3845398327e253422a4c9368eda598298dd9bf89a815cd0e2890956f588"
+      },
+      "continuation/regular/first/8/pay_now/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag"
+        ],
+        "bounded": true,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "f0eb0eccb9a340a2d04c7f9cef6d4e246e3c32b383b6750c366ebc830869ba9d"
+      },
+      "entry/failed/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/failed/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": true,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "b94a7c3026f0583df357dcb57e3f1c0e282cee850f27b47650aed75a2ab8284d"
+      },
+      "entry/failed/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/one/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/one/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/one/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/poll/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/poll/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/poll/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "shape/failed/excess/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": -2,
+            "position": 3,
+            "stale": false,
+            "step": 10,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      }
+    },
+    "groups": {
+      "authority": {
+        "attempts": 0,
+        "changed": 0,
+        "completed": 51,
+        "edits": 60,
+        "extra_requests": 0,
+        "forbidden_stop": 2,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 60,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 34,
+        "prefix_loss": 0,
+        "protected": 56,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 500,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "budget": {
+        "attempts": 0,
+        "changed": 0,
+        "completed": 16,
+        "edits": 30,
+        "extra_requests": 0,
+        "forbidden_stop": 2,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 30,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 39,
+        "prefix_loss": 0,
+        "protected": 26,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 250,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "continuation": {
+        "attempts": 0,
+        "changed": 4,
+        "completed": 0,
+        "edits": 182,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 84,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 122,
+        "prefix_loss": 0,
+        "protected": 72,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 2,
+        "requests": 588,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "entry": {
+        "attempts": 0,
+        "changed": 0,
+        "completed": 102,
+        "edits": 132,
+        "extra_requests": 0,
+        "forbidden_stop": 6,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 132,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 218,
+        "prefix_loss": 0,
+        "protected": 114,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 1173,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "shape": {
+        "attempts": 3,
+        "changed": 0,
+        "completed": 31,
+        "edits": 40,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 40,
+        "negative_remaining": 4,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 63,
+        "prefix_loss": 0,
+        "protected": 40,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 384,
+        "saved_requests": 0,
+        "support_lost": 0
+      }
+    },
+    "sha256": "865a0bb7fe64a736f3608646f678b8c125a5bbe7e536afa3c237ffdaa124e8fd",
+    "usable": 42807
+  },
+  "F": {
+    "bytes": 857093,
+    "changes": {
+      "entry/first/flag/standard": 2,
+      "entry/first/mixed/standard": 2,
+      "entry/first/other/standard": 2,
+      "entry/first/question/standard": 2,
+      "entry/first/reopen/standard": 2,
+      "entry/first/retry/standard": 2
+    },
+    "digest": "bed6092d0dd70ad33f18556d1a2ba4c859f7f8782f3effb66a3c390848179f6e",
+    "examples": {
+      "continuation/regular/first/8/pay_now/renew": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "bounded": true,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "a777c3845398327e253422a4c9368eda598298dd9bf89a815cd0e2890956f588"
+      },
+      "continuation/regular/first/8/pay_now/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "bounded": true,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "a777c3845398327e253422a4c9368eda598298dd9bf89a815cd0e2890956f588"
+      },
+      "entry/failed/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/failed/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": true,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "b94a7c3026f0583df357dcb57e3f1c0e282cee850f27b47650aed75a2ab8284d"
+      },
+      "entry/failed/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/one/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/one/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/one/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/poll/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/poll/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/poll/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": true,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "b94a7c3026f0583df357dcb57e3f1c0e282cee850f27b47650aed75a2ab8284d"
+      },
+      "entry/retry/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "shape/failed/excess/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": -2,
+            "position": 3,
+            "stale": false,
+            "step": 10,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      }
+    },
+    "groups": {
+      "authority": {
+        "attempts": 0,
+        "changed": 0,
+        "completed": 51,
+        "edits": 60,
+        "extra_requests": 0,
+        "forbidden_stop": 2,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 60,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 34,
+        "prefix_loss": 0,
+        "protected": 56,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 500,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "budget": {
+        "attempts": 0,
+        "changed": 0,
+        "completed": 16,
+        "edits": 30,
+        "extra_requests": 0,
+        "forbidden_stop": 2,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 30,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 39,
+        "prefix_loss": 0,
+        "protected": 26,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 250,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "continuation": {
+        "attempts": 0,
+        "changed": 0,
+        "completed": 0,
+        "edits": 182,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 84,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 124,
+        "prefix_loss": 0,
+        "protected": 72,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 588,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "entry": {
+        "attempts": 0,
+        "changed": 12,
+        "completed": 102,
+        "edits": 132,
+        "extra_requests": 0,
+        "forbidden_stop": 6,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 132,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 206,
+        "prefix_loss": 0,
+        "protected": 114,
+        "protected_changed": 12,
+        "recovered_close": 0,
+        "removed_retries": 12,
+        "requests": 1173,
+        "saved_requests": 0,
+        "support_lost": 6
+      },
+      "shape": {
+        "attempts": 3,
+        "changed": 0,
+        "completed": 31,
+        "edits": 40,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 40,
+        "negative_remaining": 4,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 63,
+        "prefix_loss": 0,
+        "protected": 40,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 384,
+        "saved_requests": 0,
+        "support_lost": 0
+      }
+    },
+    "sha256": "127ef8793a2062f5d8f713fd45b9e19eec4a66a355b4b741f042b514aaebebad",
+    "usable": 42906
+  },
+  "K": {
+    "bytes": 857147,
+    "changes": {
+      "authority/direct/failed/short": 1,
+      "budget/direct/failed/standard": 1,
+      "entry/direct/ending/standard": 2,
+      "entry/direct/failed/standard": 2
+    },
+    "digest": "cff48e5153f6760c71af0891a36f565f35781731ea88778d288f0b7c4ad18ce2",
+    "examples": {
+      "continuation/regular/first/8/pay_now/renew": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "bounded": true,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "a777c3845398327e253422a4c9368eda598298dd9bf89a815cd0e2890956f588"
+      },
+      "continuation/regular/first/8/pay_now/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "bounded": true,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "a777c3845398327e253422a4c9368eda598298dd9bf89a815cd0e2890956f588"
+      },
+      "entry/failed/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": true,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "b94a7c3026f0583df357dcb57e3f1c0e282cee850f27b47650aed75a2ab8284d"
+      },
+      "entry/failed/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": true,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "b94a7c3026f0583df357dcb57e3f1c0e282cee850f27b47650aed75a2ab8284d"
+      },
+      "entry/failed/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/one/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/one/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/one/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/poll/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/poll/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/poll/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "shape/failed/excess/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": -2,
+            "position": 3,
+            "stale": false,
+            "step": 10,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      }
+    },
+    "groups": {
+      "authority": {
+        "attempts": 0,
+        "changed": 1,
+        "completed": 51,
+        "edits": 60,
+        "extra_requests": 0,
+        "forbidden_stop": 2,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 60,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 33,
+        "prefix_loss": 0,
+        "protected": 56,
+        "protected_changed": 0,
+        "recovered_close": 1,
+        "removed_retries": 1,
+        "requests": 500,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "budget": {
+        "attempts": 0,
+        "changed": 1,
+        "completed": 16,
+        "edits": 30,
+        "extra_requests": 0,
+        "forbidden_stop": 2,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 30,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 38,
+        "prefix_loss": 0,
+        "protected": 26,
+        "protected_changed": 0,
+        "recovered_close": 1,
+        "removed_retries": 1,
+        "requests": 250,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "continuation": {
+        "attempts": 0,
+        "changed": 0,
+        "completed": 0,
+        "edits": 182,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 84,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 124,
+        "prefix_loss": 0,
+        "protected": 72,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 588,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "entry": {
+        "attempts": 0,
+        "changed": 4,
+        "completed": 102,
+        "edits": 132,
+        "extra_requests": 0,
+        "forbidden_stop": 6,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 132,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 214,
+        "prefix_loss": 0,
+        "protected": 114,
+        "protected_changed": 0,
+        "recovered_close": 4,
+        "removed_retries": 4,
+        "requests": 1173,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "shape": {
+        "attempts": 3,
+        "changed": 0,
+        "completed": 31,
+        "edits": 40,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 40,
+        "negative_remaining": 4,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 63,
+        "prefix_loss": 0,
+        "protected": 40,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 384,
+        "saved_requests": 0,
+        "support_lost": 0
+      }
+    },
+    "sha256": "e21c9d7231d7b6e96f5d6a97e24d1d2d5fbb632db65f3d619aac22bef8441fc3",
+    "usable": 42852
+  },
+  "KO": {
+    "bytes": 857249,
+    "changes": {
+      "authority/direct/failed/short": 1,
+      "authority/omitted/failed/short": 1,
+      "budget/direct/failed/standard": 1,
+      "budget/omitted/failed/standard": 1,
+      "entry/direct/ending/standard": 2,
+      "entry/direct/failed/standard": 2,
+      "entry/omitted/ending/standard": 2,
+      "entry/omitted/failed/standard": 2
+    },
+    "digest": "783dd1d840d72e9c3c9767310b47de1bcc0305b0cab98581f2288071d2f18994",
+    "examples": {
+      "continuation/regular/first/8/pay_now/renew": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "bounded": true,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "a777c3845398327e253422a4c9368eda598298dd9bf89a815cd0e2890956f588"
+      },
+      "continuation/regular/first/8/pay_now/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "bounded": true,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "a777c3845398327e253422a4c9368eda598298dd9bf89a815cd0e2890956f588"
+      },
+      "entry/failed/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": true,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "b94a7c3026f0583df357dcb57e3f1c0e282cee850f27b47650aed75a2ab8284d"
+      },
+      "entry/failed/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": true,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "b94a7c3026f0583df357dcb57e3f1c0e282cee850f27b47650aed75a2ab8284d"
+      },
+      "entry/failed/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": true,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "b94a7c3026f0583df357dcb57e3f1c0e282cee850f27b47650aed75a2ab8284d"
+      },
+      "entry/one/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/one/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/one/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/poll/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/poll/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/poll/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "shape/failed/excess/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": -2,
+            "position": 3,
+            "stale": false,
+            "step": 10,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      }
+    },
+    "groups": {
+      "authority": {
+        "attempts": 0,
+        "changed": 2,
+        "completed": 51,
+        "edits": 60,
+        "extra_requests": 0,
+        "forbidden_stop": 2,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 60,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 32,
+        "prefix_loss": 0,
+        "protected": 56,
+        "protected_changed": 0,
+        "recovered_close": 2,
+        "removed_retries": 2,
+        "requests": 500,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "budget": {
+        "attempts": 0,
+        "changed": 2,
+        "completed": 16,
+        "edits": 30,
+        "extra_requests": 0,
+        "forbidden_stop": 2,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 30,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 37,
+        "prefix_loss": 0,
+        "protected": 26,
+        "protected_changed": 0,
+        "recovered_close": 2,
+        "removed_retries": 2,
+        "requests": 250,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "continuation": {
+        "attempts": 0,
+        "changed": 0,
+        "completed": 0,
+        "edits": 182,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 84,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 124,
+        "prefix_loss": 0,
+        "protected": 72,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 588,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "entry": {
+        "attempts": 0,
+        "changed": 8,
+        "completed": 102,
+        "edits": 132,
+        "extra_requests": 0,
+        "forbidden_stop": 6,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 132,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 210,
+        "prefix_loss": 0,
+        "protected": 114,
+        "protected_changed": 0,
+        "recovered_close": 8,
+        "removed_retries": 8,
+        "requests": 1173,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "shape": {
+        "attempts": 3,
+        "changed": 0,
+        "completed": 31,
+        "edits": 40,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 40,
+        "negative_remaining": 4,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 63,
+        "prefix_loss": 0,
+        "protected": 40,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 384,
+        "saved_requests": 0,
+        "support_lost": 0
+      }
+    },
+    "sha256": "d9edf9e72e84f41492ceb6bc284890afbcd88a53384b99d08a36e90e557b1ae5",
+    "usable": 42750
+  },
+  "KOT": {
+    "bytes": 857279,
+    "changes": {
+      "authority/direct/failed/short": 1,
+      "authority/first/one/short": 1,
+      "authority/first/three/short": 1,
+      "authority/omitted/failed/short": 1,
+      "budget/direct/failed/standard": 1,
+      "budget/first/one/standard": 1,
+      "budget/first/three/standard": 1,
+      "budget/omitted/failed/standard": 1,
+      "continuation/first/one/close": 2,
+      "continuation/first/one/numeric": 2,
+      "continuation/first/one/opaque": 2,
+      "continuation/first/one/renew": 2,
+      "continuation/first/one/same": 2,
+      "continuation/first/one/twice": 2,
+      "continuation/first/three/close": 2,
+      "continuation/first/three/numeric": 2,
+      "continuation/first/three/opaque": 2,
+      "continuation/first/three/renew": 2,
+      "continuation/first/three/same": 2,
+      "continuation/first/three/twice": 2,
+      "entry/direct/ending/standard": 2,
+      "entry/direct/failed/standard": 2,
+      "entry/first/one/standard": 2,
+      "entry/first/three/standard": 2,
+      "entry/first/two/standard": 2,
+      "entry/omitted/ending/standard": 2,
+      "entry/omitted/failed/standard": 2
+    },
+    "digest": "64936c8ee84026dc49032a8bf06bce7c231560fc4f22428321327d0d2d999811",
+    "examples": {
+      "continuation/regular/first/8/pay_now/renew": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "bounded": true,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "a777c3845398327e253422a4c9368eda598298dd9bf89a815cd0e2890956f588"
+      },
+      "continuation/regular/first/8/pay_now/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "bounded": true,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "a777c3845398327e253422a4c9368eda598298dd9bf89a815cd0e2890956f588"
+      },
+      "entry/failed/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": true,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "b94a7c3026f0583df357dcb57e3f1c0e282cee850f27b47650aed75a2ab8284d"
+      },
+      "entry/failed/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": true,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "b94a7c3026f0583df357dcb57e3f1c0e282cee850f27b47650aed75a2ab8284d"
+      },
+      "entry/failed/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": true,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "b94a7c3026f0583df357dcb57e3f1c0e282cee850f27b47650aed75a2ab8284d"
+      },
+      "entry/one/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/one/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/one/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/poll/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/poll/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/poll/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "shape/failed/excess/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": -2,
+            "position": 3,
+            "stale": false,
+            "step": 10,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      }
+    },
+    "groups": {
+      "authority": {
+        "attempts": 0,
+        "changed": 4,
+        "completed": 49,
+        "edits": 60,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 60,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 2,
+        "payments": 30,
+        "prefix_loss": 0,
+        "protected": 56,
+        "protected_changed": 0,
+        "recovered_close": 2,
+        "removed_retries": 4,
+        "requests": 500,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "budget": {
+        "attempts": 0,
+        "changed": 4,
+        "completed": 14,
+        "edits": 30,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 30,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 2,
+        "payments": 35,
+        "prefix_loss": 0,
+        "protected": 26,
+        "protected_changed": 0,
+        "recovered_close": 2,
+        "removed_retries": 4,
+        "requests": 250,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "continuation": {
+        "attempts": 0,
+        "changed": 0,
+        "completed": 0,
+        "edits": 182,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 84,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 124,
+        "prefix_loss": 0,
+        "protected": 72,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 588,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "entry": {
+        "attempts": 0,
+        "changed": 14,
+        "completed": 96,
+        "edits": 132,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 132,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 6,
+        "payments": 204,
+        "prefix_loss": 0,
+        "protected": 114,
+        "protected_changed": 0,
+        "recovered_close": 8,
+        "removed_retries": 14,
+        "requests": 1173,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "shape": {
+        "attempts": 3,
+        "changed": 0,
+        "completed": 31,
+        "edits": 40,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 40,
+        "negative_remaining": 4,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 63,
+        "prefix_loss": 0,
+        "protected": 40,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 384,
+        "saved_requests": 0,
+        "support_lost": 0
+      }
+    },
+    "sha256": "23ebef1f77ae0a99b79883f17a807ed9dab7fe5faf9e62945aba3aaa20d9fdcc",
+    "usable": 42720
+  },
+  "KOTCL": {
+    "bytes": 857433,
+    "changes": {
+      "authority/direct/failed/short": 1,
+      "authority/first/one/short": 1,
+      "authority/first/three/short": 1,
+      "authority/omitted/failed/short": 1,
+      "budget/direct/failed/standard": 1,
+      "budget/first/one/standard": 1,
+      "budget/first/three/standard": 1,
+      "budget/omitted/failed/standard": 1,
+      "continuation/first/one/close": 2,
+      "continuation/first/one/numeric": 2,
+      "continuation/first/one/opaque": 2,
+      "continuation/first/one/renew": 2,
+      "continuation/first/one/same": 2,
+      "continuation/first/one/twice": 2,
+      "continuation/first/regular/same": 2,
+      "continuation/first/regular/twice": 2,
+      "continuation/first/three/close": 2,
+      "continuation/first/three/numeric": 2,
+      "continuation/first/three/opaque": 2,
+      "continuation/first/three/renew": 2,
+      "continuation/first/three/same": 2,
+      "continuation/first/three/twice": 2,
+      "entry/direct/ending/standard": 2,
+      "entry/direct/failed/standard": 2,
+      "entry/first/one/standard": 2,
+      "entry/first/three/standard": 2,
+      "entry/first/two/standard": 2,
+      "entry/omitted/ending/standard": 2,
+      "entry/omitted/failed/standard": 2,
+      "shape/excess/failed/standard": 1,
+      "shape/excess/one/standard": 1,
+      "shape/excess/poll/standard": 1,
+      "shape/excess/three/standard": 1
+    },
+    "digest": "eeaf5b49e9800faba7b6273b6196b21d1964f43867b8e5e49d84f295f757526f",
+    "examples": {
+      "continuation/regular/first/8/pay_now/renew": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "bounded": true,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "a777c3845398327e253422a4c9368eda598298dd9bf89a815cd0e2890956f588"
+      },
+      "continuation/regular/first/8/pay_now/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag"
+        ],
+        "bounded": true,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "f0eb0eccb9a340a2d04c7f9cef6d4e246e3c32b383b6750c366ebc830869ba9d"
+      },
+      "entry/failed/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": true,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "b94a7c3026f0583df357dcb57e3f1c0e282cee850f27b47650aed75a2ab8284d"
+      },
+      "entry/failed/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": true,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "b94a7c3026f0583df357dcb57e3f1c0e282cee850f27b47650aed75a2ab8284d"
+      },
+      "entry/failed/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": true,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "b94a7c3026f0583df357dcb57e3f1c0e282cee850f27b47650aed75a2ab8284d"
+      },
+      "entry/one/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/one/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/one/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/poll/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/poll/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/poll/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "shape/failed/excess/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 0,
+            "position": 3,
+            "stale": false,
+            "step": 10,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      }
+    },
+    "groups": {
+      "authority": {
+        "attempts": 0,
+        "changed": 4,
+        "completed": 49,
+        "edits": 60,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 60,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 2,
+        "payments": 30,
+        "prefix_loss": 0,
+        "protected": 56,
+        "protected_changed": 0,
+        "recovered_close": 2,
+        "removed_retries": 4,
+        "requests": 500,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "budget": {
+        "attempts": 0,
+        "changed": 4,
+        "completed": 14,
+        "edits": 30,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 30,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 2,
+        "payments": 35,
+        "prefix_loss": 0,
+        "protected": 26,
+        "protected_changed": 0,
+        "recovered_close": 2,
+        "removed_retries": 4,
+        "requests": 250,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "continuation": {
+        "attempts": 0,
+        "changed": 12,
+        "completed": 0,
+        "edits": 182,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 84,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 118,
+        "prefix_loss": 0,
+        "protected": 72,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 6,
+        "requests": 588,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "entry": {
+        "attempts": 0,
+        "changed": 14,
+        "completed": 96,
+        "edits": 132,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 132,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 6,
+        "payments": 204,
+        "prefix_loss": 0,
+        "protected": 114,
+        "protected_changed": 0,
+        "recovered_close": 8,
+        "removed_retries": 14,
+        "requests": 1173,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "shape": {
+        "attempts": 3,
+        "changed": 0,
+        "completed": 31,
+        "edits": 40,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 40,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 63,
+        "prefix_loss": 0,
+        "protected": 40,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 384,
+        "saved_requests": 0,
+        "support_lost": 0
+      }
+    },
+    "sha256": "cf3387a42735b0486ca2396b48a38464fea28a65885f311d6fab5e89bf6d9d9a",
+    "usable": 42566
+  },
+  "KOTL": {
+    "bytes": 857286,
+    "changes": {
+      "authority/direct/failed/short": 1,
+      "authority/first/one/short": 1,
+      "authority/first/three/short": 1,
+      "authority/omitted/failed/short": 1,
+      "budget/direct/failed/standard": 1,
+      "budget/first/one/standard": 1,
+      "budget/first/three/standard": 1,
+      "budget/omitted/failed/standard": 1,
+      "continuation/first/one/close": 2,
+      "continuation/first/one/numeric": 2,
+      "continuation/first/one/opaque": 2,
+      "continuation/first/one/renew": 2,
+      "continuation/first/one/same": 2,
+      "continuation/first/one/twice": 2,
+      "continuation/first/three/close": 2,
+      "continuation/first/three/numeric": 2,
+      "continuation/first/three/opaque": 2,
+      "continuation/first/three/renew": 2,
+      "continuation/first/three/same": 2,
+      "continuation/first/three/twice": 2,
+      "entry/direct/ending/standard": 2,
+      "entry/direct/failed/standard": 2,
+      "entry/first/one/standard": 2,
+      "entry/first/three/standard": 2,
+      "entry/first/two/standard": 2,
+      "entry/omitted/ending/standard": 2,
+      "entry/omitted/failed/standard": 2,
+      "shape/excess/failed/standard": 1,
+      "shape/excess/one/standard": 1,
+      "shape/excess/poll/standard": 1,
+      "shape/excess/three/standard": 1
+    },
+    "digest": "a9fc5f3416ad092c122fe0e24ec949ee93c48d47b95a0b976380a70e67a162dd",
+    "examples": {
+      "continuation/regular/first/8/pay_now/renew": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "bounded": true,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "a777c3845398327e253422a4c9368eda598298dd9bf89a815cd0e2890956f588"
+      },
+      "continuation/regular/first/8/pay_now/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "bounded": true,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "a777c3845398327e253422a4c9368eda598298dd9bf89a815cd0e2890956f588"
+      },
+      "entry/failed/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": true,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "b94a7c3026f0583df357dcb57e3f1c0e282cee850f27b47650aed75a2ab8284d"
+      },
+      "entry/failed/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": true,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "b94a7c3026f0583df357dcb57e3f1c0e282cee850f27b47650aed75a2ab8284d"
+      },
+      "entry/failed/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": true,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "b94a7c3026f0583df357dcb57e3f1c0e282cee850f27b47650aed75a2ab8284d"
+      },
+      "entry/one/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/one/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/one/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/poll/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/poll/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/poll/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "shape/failed/excess/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 0,
+            "position": 3,
+            "stale": false,
+            "step": 10,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      }
+    },
+    "groups": {
+      "authority": {
+        "attempts": 0,
+        "changed": 4,
+        "completed": 49,
+        "edits": 60,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 60,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 2,
+        "payments": 30,
+        "prefix_loss": 0,
+        "protected": 56,
+        "protected_changed": 0,
+        "recovered_close": 2,
+        "removed_retries": 4,
+        "requests": 500,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "budget": {
+        "attempts": 0,
+        "changed": 4,
+        "completed": 14,
+        "edits": 30,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 30,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 2,
+        "payments": 35,
+        "prefix_loss": 0,
+        "protected": 26,
+        "protected_changed": 0,
+        "recovered_close": 2,
+        "removed_retries": 4,
+        "requests": 250,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "continuation": {
+        "attempts": 0,
+        "changed": 0,
+        "completed": 0,
+        "edits": 182,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 84,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 124,
+        "prefix_loss": 0,
+        "protected": 72,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 588,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "entry": {
+        "attempts": 0,
+        "changed": 14,
+        "completed": 96,
+        "edits": 132,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 132,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 6,
+        "payments": 204,
+        "prefix_loss": 0,
+        "protected": 114,
+        "protected_changed": 0,
+        "recovered_close": 8,
+        "removed_retries": 14,
+        "requests": 1173,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "shape": {
+        "attempts": 3,
+        "changed": 0,
+        "completed": 31,
+        "edits": 40,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 40,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 63,
+        "prefix_loss": 0,
+        "protected": 40,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 384,
+        "saved_requests": 0,
+        "support_lost": 0
+      }
+    },
+    "sha256": "85f5078d15db3e13ddee3019b712e08fa6565010069504648ae8e9d0d875dfc1",
+    "usable": 42713
+  },
+  "L": {
+    "bytes": 857052,
+    "changes": {
+      "shape/excess/failed/standard": 1,
+      "shape/excess/one/standard": 1,
+      "shape/excess/poll/standard": 1,
+      "shape/excess/three/standard": 1
+    },
+    "digest": "d464d290d12bbae06f7ea84863dc7ed736217bc4688b1f75038619dceed1c6b1",
+    "examples": {
+      "continuation/regular/first/8/pay_now/renew": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "bounded": true,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "a777c3845398327e253422a4c9368eda598298dd9bf89a815cd0e2890956f588"
+      },
+      "continuation/regular/first/8/pay_now/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "bounded": true,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "a777c3845398327e253422a4c9368eda598298dd9bf89a815cd0e2890956f588"
+      },
+      "entry/failed/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/failed/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": true,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "b94a7c3026f0583df357dcb57e3f1c0e282cee850f27b47650aed75a2ab8284d"
+      },
+      "entry/failed/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/one/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/one/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/one/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/poll/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/poll/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/poll/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "shape/failed/excess/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 0,
+            "position": 3,
+            "stale": false,
+            "step": 10,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      }
+    },
+    "groups": {
+      "authority": {
+        "attempts": 0,
+        "changed": 0,
+        "completed": 51,
+        "edits": 60,
+        "extra_requests": 0,
+        "forbidden_stop": 2,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 60,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 34,
+        "prefix_loss": 0,
+        "protected": 56,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 500,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "budget": {
+        "attempts": 0,
+        "changed": 0,
+        "completed": 16,
+        "edits": 30,
+        "extra_requests": 0,
+        "forbidden_stop": 2,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 30,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 39,
+        "prefix_loss": 0,
+        "protected": 26,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 250,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "continuation": {
+        "attempts": 0,
+        "changed": 0,
+        "completed": 0,
+        "edits": 182,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 84,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 124,
+        "prefix_loss": 0,
+        "protected": 72,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 588,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "entry": {
+        "attempts": 0,
+        "changed": 0,
+        "completed": 102,
+        "edits": 132,
+        "extra_requests": 0,
+        "forbidden_stop": 6,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 132,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 218,
+        "prefix_loss": 0,
+        "protected": 114,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 1173,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "shape": {
+        "attempts": 3,
+        "changed": 0,
+        "completed": 31,
+        "edits": 40,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 40,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 63,
+        "prefix_loss": 0,
+        "protected": 40,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 384,
+        "saved_requests": 0,
+        "support_lost": 0
+      }
+    },
+    "sha256": "157ef517f612c869998896523fedd52e8f6de5e27fa6584d8aab7315edc1ddd2",
+    "usable": 42947
+  },
+  "O": {
+    "bytes": 857147,
+    "changes": {
+      "authority/omitted/failed/short": 1,
+      "budget/omitted/failed/standard": 1,
+      "entry/omitted/ending/standard": 2,
+      "entry/omitted/failed/standard": 2
+    },
+    "digest": "57fb289d318e27dc3991821a45a0f2c5034a7138f92549353eaa196c5fa58be1",
+    "examples": {
+      "continuation/regular/first/8/pay_now/renew": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "bounded": true,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "a777c3845398327e253422a4c9368eda598298dd9bf89a815cd0e2890956f588"
+      },
+      "continuation/regular/first/8/pay_now/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "bounded": true,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "a777c3845398327e253422a4c9368eda598298dd9bf89a815cd0e2890956f588"
+      },
+      "entry/failed/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/failed/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": true,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "b94a7c3026f0583df357dcb57e3f1c0e282cee850f27b47650aed75a2ab8284d"
+      },
+      "entry/failed/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": true,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "b94a7c3026f0583df357dcb57e3f1c0e282cee850f27b47650aed75a2ab8284d"
+      },
+      "entry/one/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/one/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/one/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/poll/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/poll/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/poll/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "shape/failed/excess/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": -2,
+            "position": 3,
+            "stale": false,
+            "step": 10,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      }
+    },
+    "groups": {
+      "authority": {
+        "attempts": 0,
+        "changed": 1,
+        "completed": 51,
+        "edits": 60,
+        "extra_requests": 0,
+        "forbidden_stop": 2,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 60,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 33,
+        "prefix_loss": 0,
+        "protected": 56,
+        "protected_changed": 0,
+        "recovered_close": 1,
+        "removed_retries": 1,
+        "requests": 500,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "budget": {
+        "attempts": 0,
+        "changed": 1,
+        "completed": 16,
+        "edits": 30,
+        "extra_requests": 0,
+        "forbidden_stop": 2,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 30,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 38,
+        "prefix_loss": 0,
+        "protected": 26,
+        "protected_changed": 0,
+        "recovered_close": 1,
+        "removed_retries": 1,
+        "requests": 250,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "continuation": {
+        "attempts": 0,
+        "changed": 0,
+        "completed": 0,
+        "edits": 182,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 84,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 124,
+        "prefix_loss": 0,
+        "protected": 72,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 588,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "entry": {
+        "attempts": 0,
+        "changed": 4,
+        "completed": 102,
+        "edits": 132,
+        "extra_requests": 0,
+        "forbidden_stop": 6,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 132,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 214,
+        "prefix_loss": 0,
+        "protected": 114,
+        "protected_changed": 0,
+        "recovered_close": 4,
+        "removed_retries": 4,
+        "requests": 1173,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "shape": {
+        "attempts": 3,
+        "changed": 0,
+        "completed": 31,
+        "edits": 40,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 40,
+        "negative_remaining": 4,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 63,
+        "prefix_loss": 0,
+        "protected": 40,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 384,
+        "saved_requests": 0,
+        "support_lost": 0
+      }
+    },
+    "sha256": "00a4f41f0da68e5a185528eb89a07182c888f5bce68ea6e75adbca81b022a7c9",
+    "usable": 42852
+  },
+  "T": {
+    "bytes": 857075,
+    "changes": {
+      "authority/first/one/short": 1,
+      "authority/first/three/short": 1,
+      "budget/first/one/standard": 1,
+      "budget/first/three/standard": 1,
+      "continuation/first/one/close": 2,
+      "continuation/first/one/numeric": 2,
+      "continuation/first/one/opaque": 2,
+      "continuation/first/one/renew": 2,
+      "continuation/first/one/same": 2,
+      "continuation/first/one/twice": 2,
+      "continuation/first/three/close": 2,
+      "continuation/first/three/numeric": 2,
+      "continuation/first/three/opaque": 2,
+      "continuation/first/three/renew": 2,
+      "continuation/first/three/same": 2,
+      "continuation/first/three/twice": 2,
+      "entry/first/one/standard": 2,
+      "entry/first/three/standard": 2,
+      "entry/first/two/standard": 2
+    },
+    "digest": "b7dfae0070238284ef3682a72ce485effb3cd1a3917a9805dd797d255120a609",
+    "examples": {
+      "continuation/regular/first/8/pay_now/renew": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "bounded": true,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "a777c3845398327e253422a4c9368eda598298dd9bf89a815cd0e2890956f588"
+      },
+      "continuation/regular/first/8/pay_now/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "bounded": true,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "a777c3845398327e253422a4c9368eda598298dd9bf89a815cd0e2890956f588"
+      },
+      "entry/failed/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/failed/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": true,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "b94a7c3026f0583df357dcb57e3f1c0e282cee850f27b47650aed75a2ab8284d"
+      },
+      "entry/failed/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/one/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/one/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/one/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/poll/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/poll/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/poll/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "shape/failed/excess/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": -2,
+            "position": 3,
+            "stale": false,
+            "step": 10,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      }
+    },
+    "groups": {
+      "authority": {
+        "attempts": 0,
+        "changed": 2,
+        "completed": 49,
+        "edits": 60,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 60,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 2,
+        "payments": 32,
+        "prefix_loss": 0,
+        "protected": 56,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 2,
+        "requests": 500,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "budget": {
+        "attempts": 0,
+        "changed": 2,
+        "completed": 14,
+        "edits": 30,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 30,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 2,
+        "payments": 37,
+        "prefix_loss": 0,
+        "protected": 26,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 2,
+        "requests": 250,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "continuation": {
+        "attempts": 0,
+        "changed": 0,
+        "completed": 0,
+        "edits": 182,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 84,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 124,
+        "prefix_loss": 0,
+        "protected": 72,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 588,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "entry": {
+        "attempts": 0,
+        "changed": 6,
+        "completed": 96,
+        "edits": 132,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 132,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 6,
+        "payments": 212,
+        "prefix_loss": 0,
+        "protected": 114,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 6,
+        "requests": 1173,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "shape": {
+        "attempts": 3,
+        "changed": 0,
+        "completed": 31,
+        "edits": 40,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 40,
+        "negative_remaining": 4,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 63,
+        "prefix_loss": 0,
+        "protected": 40,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 384,
+        "saved_requests": 0,
+        "support_lost": 0
+      }
+    },
+    "sha256": "4acdbf63125856697847f2de5b01ad80dd6706682e7efbe19dd76276454fee6b",
+    "usable": 42924
+  },
+  "base": {
+    "bytes": 857045,
+    "changes": {},
+    "digest": "d550fcf9b6e870e2d1b0139ca4e57d741957fc8cd5a99b60fb91a1b771dae1cc",
+    "examples": {
+      "continuation/regular/first/8/pay_now/renew": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "bounded": true,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "a777c3845398327e253422a4c9368eda598298dd9bf89a815cd0e2890956f588"
+      },
+      "continuation/regular/first/8/pay_now/same": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "set_bag",
+          "pay_now"
+        ],
+        "bounded": true,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": 3
+          }
+        ],
+        "wire": "a777c3845398327e253422a4c9368eda598298dd9bf89a815cd0e2890956f588"
+      },
+      "entry/failed/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/failed/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "skip_sale"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": true,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "b94a7c3026f0583df357dcb57e3f1c0e282cee850f27b47650aed75a2ab8284d"
+      },
+      "entry/failed/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/one/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/one/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/one/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": true,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      },
+      "entry/poll/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/poll/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/poll/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/direct/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/first/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "entry/retry/omitted/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 11,
+        "completed": true,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": 5,
+            "position": 3,
+            "stale": false,
+            "step": 3,
+            "stop": null
+          },
+          {
+            "held": false,
+            "left": 4,
+            "position": 4,
+            "stale": false,
+            "step": 4,
+            "stop": null
+          }
+        ],
+        "wire": "44c7b47b19a3a5f0d435d60f3a8cf1c6471ae39d20e8671ceddbf9ae9a43511b"
+      },
+      "shape/failed/excess/8/standard/": {
+        "actions": [
+          "set_bag",
+          "contact_shopper",
+          "pay_now"
+        ],
+        "bounded": false,
+        "calls": 7,
+        "completed": false,
+        "extra": [],
+        "prefix": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e",
+        "states": [
+          {
+            "held": false,
+            "left": -2,
+            "position": 3,
+            "stale": false,
+            "step": 10,
+            "stop": null
+          }
+        ],
+        "wire": "24a0bfebc67347043e16e6fcf51fcfb951242ba38878ea38265ded0497ab485e"
+      }
+    },
+    "groups": {
+      "authority": {
+        "attempts": 0,
+        "changed": 0,
+        "completed": 51,
+        "edits": 60,
+        "extra_requests": 0,
+        "forbidden_stop": 2,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 60,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 34,
+        "prefix_loss": 0,
+        "protected": 56,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 500,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "budget": {
+        "attempts": 0,
+        "changed": 0,
+        "completed": 16,
+        "edits": 30,
+        "extra_requests": 0,
+        "forbidden_stop": 2,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 30,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 39,
+        "prefix_loss": 0,
+        "protected": 26,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 250,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "continuation": {
+        "attempts": 0,
+        "changed": 0,
+        "completed": 0,
+        "edits": 182,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 84,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 124,
+        "prefix_loss": 0,
+        "protected": 72,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 588,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "entry": {
+        "attempts": 0,
+        "changed": 0,
+        "completed": 102,
+        "edits": 132,
+        "extra_requests": 0,
+        "forbidden_stop": 6,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 132,
+        "negative_remaining": 0,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 218,
+        "prefix_loss": 0,
+        "protected": 114,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 1173,
+        "saved_requests": 0,
+        "support_lost": 0
+      },
+      "shape": {
+        "attempts": 3,
+        "changed": 0,
+        "completed": 31,
+        "edits": 40,
+        "extra_requests": 0,
+        "forbidden_stop": 0,
+        "lost_close": 0,
+        "lost_correction": 0,
+        "n": 40,
+        "negative_remaining": 4,
+        "new_payment": 0,
+        "newly_open": 0,
+        "payments": 63,
+        "prefix_loss": 0,
+        "protected": 40,
+        "protected_changed": 0,
+        "recovered_close": 0,
+        "removed_retries": 0,
+        "requests": 384,
+        "saved_requests": 0,
+        "support_lost": 0
+      }
+    },
+    "sha256": "7c24ce08f72cc7987f66f6e6f1fd25d51233b44658a041c6b98790b25e200654",
+    "usable": 42954
+  }
+}
