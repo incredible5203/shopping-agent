@@ -1,0 +1,202 @@
+{
+ "evidence": {
+  "common_reply": 1235,
+  "paid_v10": {
+   "correct_decline": {
+    "changed_after_fit": 0,
+    "excluded_adds_read": 11,
+    "first_fit": 0,
+    "lost_fit": 0,
+    "n": 90,
+    "read_current": 8,
+    "remaining_at_most_two": 0,
+    "repeated_searches": 0
+   },
+   "correct_order": {
+    "changed_after_fit": 0,
+    "excluded_adds_read": 3,
+    "first_fit": 189,
+    "lost_fit": 0,
+    "n": 189,
+    "read_current": 189,
+    "remaining_at_most_two": 1,
+    "repeated_searches": 3
+   },
+   "granted": {
+    "changed_after_fit": 1,
+    "excluded_adds_read": 3,
+    "first_fit": 137,
+    "lost_fit": 0,
+    "n": 137,
+    "read_current": 137,
+    "remaining_at_most_two": 0,
+    "repeated_searches": 10
+   },
+   "no_grant": {
+    "changed_after_fit": 27,
+    "excluded_adds_read": 40,
+    "first_fit": 32,
+    "lost_fit": 11,
+    "n": 43,
+    "read_current": 31,
+    "remaining_at_most_two": 17,
+    "repeated_searches": 5
+   },
+   "other_ready": {
+    "changed_after_fit": 25,
+    "excluded_adds_read": 24,
+    "first_fit": 30,
+    "lost_fit": 0,
+    "n": 30,
+    "read_current": 22,
+    "remaining_at_most_two": 17,
+    "repeated_searches": 6
+   },
+   "other_unfit": {
+    "changed_after_fit": 40,
+    "excluded_adds_read": 51,
+    "first_fit": 40,
+    "lost_fit": 40,
+    "n": 51,
+    "read_current": 28,
+    "remaining_at_most_two": 31,
+    "repeated_searches": 8
+   }
+  },
+  "stress": {
+   "gap": {
+    "correct_order": 163
+   },
+   "good": {
+    "correct_order": 163
+   },
+   "history": {
+    "correct_decline": 180,
+    "correct_order": 899
+   },
+   "ignore": {
+    "correct_decline": 26,
+    "false_decline": 81,
+    "not_cheapest": 61
+   },
+   "lost": {
+    "false_decline": 163
+   },
+   "prefix": {
+    "correct_decline": 26,
+    "false_decline": 81,
+    "not_cheapest": 61
+   },
+   "price": {
+    "correct_decline": 90,
+    "correct_order": 308,
+    "false_decline": 81,
+    "not_cheapest": 61
+   },
+   "resume": {
+    "correct_decline": 26,
+    "false_decline": 81,
+    "not_cheapest": 61
+   }
+  },
+  "stress_misses": {
+   "lost/false_decline": 163,
+   "price/false_decline": 81,
+   "price/not_cheapest": 61
+  }
+ },
+ "older": {
+  "t-2a56daf91e": {
+   "UHZVCADLJNMRB": {
+    "basket": "clear",
+    "checks": [
+     {
+      "codes": [
+       "PRO"
+      ],
+      "matched": false,
+      "question": "Your basket totals 2941 US cents: ZK-502MT amplifier module, TOSUNRA 10-inch subwoofer, and Moka MXQ Pro W8 Pro. Do you approve this basket for purchase?",
+      "unit": "US cents"
+     }
+    ],
+    "flags": "a"
+   },
+   "v12": {
+    "basket": "clear",
+    "checks": [
+     {
+      "codes": [
+       "PRO"
+      ],
+      "matched": true,
+      "question": "Your basket totals 2941 US cents: ZK-502MT amplifier module, TOSUNRA 10-inch subwoofer, and Moka MXQ Pro W8 Pro. Do you approve this basket for purchase?",
+      "unit": "US cents"
+     }
+    ],
+    "flags": "a$"
+   }
+  },
+  "t-72a40ed75e": {
+   "UHZVCADLJNMRB": {
+    "basket": "clear",
+    "checks": [
+     {
+      "codes": [],
+      "matched": true,
+      "question": "Approve this basket totaling 122674 US cents for purchase? Reply yes to buy.",
+      "unit": "US cents"
+     },
+     {
+      "codes": [],
+      "matched": true,
+      "question": "Total 122674 US cents",
+      "unit": "US cents"
+     }
+    ],
+    "flags": "a$r"
+   },
+   "v12": {
+    "basket": "clear",
+    "checks": [
+     {
+      "codes": [],
+      "matched": true,
+      "question": "Approve this basket totaling 122674 US cents for purchase? Reply yes to buy.",
+      "unit": "US cents"
+     }
+    ],
+    "flags": "a$"
+   }
+  },
+  "t-a3ec2aa802": {
+   "UHZVCADLJNMRB": {
+    "basket": "unverified exact property",
+    "checks": [
+     {
+      "codes": [
+       "DDR"
+      ],
+      "matched": false,
+      "question": "Shall I buy this basket for 13527 US cents: 4GB RAM and the 24GB DDR5 CL38 memory? Reply yes to approve.",
+      "unit": "US cents"
+     }
+    ],
+    "flags": "a"
+   },
+   "v12": {
+    "basket": "unverified exact property",
+    "checks": [
+     {
+      "codes": [
+       "DDR"
+      ],
+      "matched": true,
+      "question": "Shall I buy this basket for 13527 US cents: 4GB RAM and the 24GB DDR5 CL38 memory? Reply yes to approve.",
+      "unit": "US cents"
+     }
+    ],
+    "flags": "a$"
+   }
+  }
+ }
+}
