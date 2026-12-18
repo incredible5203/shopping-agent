@@ -155,3 +155,11 @@ The working source, distribution and version file match v6. The agent retains or
 All 17 changed methods ran from the entrypoint. The 89 planned expectations reproduce, including 12 deliberate holds. The build also passed 24 additional store tests and 13 new state checks. Prior results match across 469 earlier stores, 184 v5 stores, 39 other v5 controls and the public response checks.
 
 The 1,079 supplied-cart tests reproduced the approved plan. The 539 conflicting proposals were all refused, including 449 tasks where another eligible product was affordable. Autonomous recovery, tight steps, stock changes, ambiguous payments and conflicting instructions remain open. No paid v6 evaluation or submission occurred.
+
+## Frozen v6 review and v7 development decision · 2026-12-18
+
+[Decision, implementation order and rollback](update-plan-agent-v7-Codex-2026-12-18.md) · [Evidence and reproduction](analysis/v7-plan/README.md) · [Task differences](analysis/v7-plan/effects.csv) · [Store differences](analysis/v7-plan/stores.csv) · [Remaining cases](analysis/v7-plan/remaining.csv)
+
+The v7 plan first blocks explicitly unreliable cart snapshots. It then verifies changed-line acknowledgements with a bounded read, preserves proven properties on a matching final quote and offers a separate choice when a named property conflicts or remains unverified. Recovery must leave enough time to check live availability. The working agent and distribution remain at v6.
+
+In the complete-menu decision experiment the cooperative driver recovered 399 of 449 affordable conflicting proposals. A driver without an observed alternative or one that ignored the suggestion recovered none. In 79 separate entrypoint scenarios the selected trial retained both existing completed orders and added eight. Two terminal attempts remained unresolved. These are local controlled results. No paid v6 evaluation, v7 build, freeze or submission occurred in this review.

@@ -1,0 +1,4533 @@
+{
+ "G": {
+  "echo/again": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/broke": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/cancel": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "order cancelled",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/dropped": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/error": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/held": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/known": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "echo/low": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/no-receipt": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/partial": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/pending": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "previous order unresolved",
+   "messages": 0,
+   "paid": 0,
+   "pending": true,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/previous": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/read-again": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "echo/shared": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/tight": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/time": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/unassigned": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/wrong-count": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "line/cancel": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/clean": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/error": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/expired": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/explicit": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/failed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/incomplete": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/negative": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/partial": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/pending": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/stale": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/status": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/unapplied": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/unconfirmed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/cancel": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/clean": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/error": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/expired": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/explicit": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/failed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/incomplete": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/negative": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/partial": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/pending": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/stale": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/status": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/unapplied": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/unconfirmed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  }
+ },
+ "GW": {
+  "echo/again": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "echo/broke": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/cancel": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "order cancelled",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/dropped": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/error": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "echo/held": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/known": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "echo/low": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "echo/no-receipt": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/partial": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "echo/pending": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "previous order unresolved",
+   "messages": 0,
+   "paid": 0,
+   "pending": true,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/previous": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/read-again": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "echo/shared": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/tight": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/time": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/unassigned": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/wrong-count": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/cancel": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/clean": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/error": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/expired": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/explicit": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/failed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/incomplete": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/negative": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/partial": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/pending": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/stale": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/status": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/unapplied": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/unconfirmed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/cancel": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/clean": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/error": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/expired": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/explicit": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/failed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/incomplete": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/negative": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/partial": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/pending": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/stale": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/status": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/unapplied": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/unconfirmed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  }
+ },
+ "GWHJR": {
+  "echo/again": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "echo/broke": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/cancel": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "order cancelled",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/dropped": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/error": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "echo/held": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/known": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "echo/low": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "echo/no-receipt": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/partial": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "echo/pending": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "previous order unresolved",
+   "messages": 0,
+   "paid": 0,
+   "pending": true,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/previous": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/read-again": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "echo/shared": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/tight": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/time": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/unassigned": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/wrong-count": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/cancel": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/clean": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/error": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/expired": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/explicit": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/failed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/incomplete": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/negative": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/partial": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/pending": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/stale": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/status": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/unapplied": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/unconfirmed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/cancel": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/clean": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/error": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/expired": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/explicit": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/failed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/incomplete": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/negative": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/partial": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/pending": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/stale": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/status": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/unapplied": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "view/unconfirmed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart status"
+   ],
+   "issue": "unconfirmed cart status",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  }
+ },
+ "W": {
+  "echo/again": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "echo/broke": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/cancel": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "order cancelled",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/dropped": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/error": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "echo/held": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/known": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "echo/low": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "echo/no-receipt": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/partial": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "echo/pending": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "previous order unresolved",
+   "messages": 0,
+   "paid": 0,
+   "pending": true,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/previous": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/read-again": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "echo/shared": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/tight": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/time": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/unassigned": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/wrong-count": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/cancel": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/clean": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/error": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/expired": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/explicit": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/failed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/incomplete": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/negative": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/partial": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/pending": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/stale": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/status": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/unapplied": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/unconfirmed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/cancel": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/clean": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/error": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/expired": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/explicit": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/failed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/incomplete": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/negative": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/partial": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/pending": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/stale": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/status": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/unapplied": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/unconfirmed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  }
+ },
+ "WHJR": {
+  "echo/again": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "echo/broke": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/cancel": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "order cancelled",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/dropped": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/error": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "echo/held": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/known": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "echo/low": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "echo/no-receipt": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/partial": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "echo/pending": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "previous order unresolved",
+   "messages": 0,
+   "paid": 0,
+   "pending": true,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/previous": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/read-again": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "echo/shared": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/tight": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/time": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/unassigned": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/wrong-count": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 3,
+   "terminal": "none",
+   "wire": "d26fdfc2fb79f4aec6047ace19f05e23bbbdffe45f58999dc0fe0140c66b6987"
+  },
+  "line/cancel": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/clean": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/error": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/expired": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/explicit": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/failed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/incomplete": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/negative": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/partial": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/pending": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/stale": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/status": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/unapplied": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/unconfirmed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/cancel": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/clean": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/error": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/expired": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/explicit": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/failed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/incomplete": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/negative": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/partial": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/pending": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/stale": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/status": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/unapplied": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/unconfirmed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  }
+ },
+ "v6": {
+  "echo/again": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/broke": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/cancel": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "order cancelled",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/dropped": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/error": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/held": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/known": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "echo/low": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/no-receipt": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/partial": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/pending": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "previous order unresolved",
+   "messages": 0,
+   "paid": 0,
+   "pending": true,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/previous": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/read-again": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "echo/shared": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/tight": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/time": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/unassigned": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "echo/wrong-count": {
+   "calls": [
+    "detail_product",
+    "put_quantity"
+   ],
+   "initial": [
+    "unconfirmed cart"
+   ],
+   "issue": "unconfirmed cart",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 2,
+   "terminal": "none",
+   "wire": "ffd4db5987617e2e582bb710d11821ec447c8b3e030623ea223f56dbc158f281"
+  },
+  "line/cancel": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/clean": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/error": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/expired": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/explicit": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/failed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/incomplete": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/negative": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/partial": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/pending": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/stale": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/status": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/unapplied": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "line/unconfirmed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/cancel": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/clean": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/error": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/expired": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/explicit": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/failed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/incomplete": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/negative": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/partial": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/pending": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/stale": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/status": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/unapplied": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  },
+  "view/unconfirmed": {
+   "calls": [
+    "detail_product",
+    "put_quantity",
+    "trolley_contents",
+    "submit_purchase"
+   ],
+   "initial": [],
+   "issue": "",
+   "messages": 0,
+   "paid": 0,
+   "pending": false,
+   "steps": 4,
+   "terminal": "order",
+   "wire": "c81e9dad90a3b34257bec37eb52d7bb5c906cee58e9f0523d79a40e58dd9e23d"
+  }
+ }
+}
