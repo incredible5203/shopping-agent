@@ -1,6 +1,6 @@
 # fork_5 · MAGIC v3
 
-**Frozen at [v8](agent_v8.py) on 2026-12-18.** Release remains on hold. [Checks and limitations](analysis/v8/README.md) · [Version record](agent_v8.json)
+**Frozen at [v9](agent_v9.py) on 2026-12-18.** Release remains on hold. [Checks and limitations](analysis/v9/README.md) · [Version record](agent_v9.json)
 
 | Provenance | Record |
 | --- | --- |
@@ -26,6 +26,7 @@ The user selected MAGIC v3 and requested an exact reference. Its public record c
 | [v6](agent_v6.py) · 2026-12-18 | `a4253b7130dc7fef1e64c98ec44afe2cf51858c3` · no added identity | 832,294 · `575bbf8472335a2af0293a102944f2a4d66488eb178ec1a3db1d7ff7a87e11f1` | [Record](agent_v6.json) · [build](analysis/v6/build.json) · [comparison](analysis/v6/audit.json) · [offline checks](analysis/v6/checks.json) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 | [v7](agent_v7.py) · 2026-12-18 | `d66f521a97c90edaada6ce50bf31035fa23a8954` · no added identity | 842,685 · `2db9f1e14fa37b78d51eff21e834889f2232fd70769132fb1fc317b9bce199e7` | [Record](agent_v7.json) · [build](analysis/v7/build.json) · [comparison](analysis/v7/audit.json) · [offline checks](analysis/v7/checks.json) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 | [v8](agent_v8.py) · 2026-12-18 | `fcb2d0b1ebec0bdb2ffa6782bd31d6b9bd6963b9` · no added identity | 848,776 · `a606f7568c9fac7fa21a077067a3531e44aaa109a16533c462b034038acd161e` | [Record](agent_v8.json) · [build](analysis/v8/gates.json) · [comparison](analysis/v8/audit.json) · [offline checks](analysis/v8/checks.json) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
+| [v9](agent_v9.py) · 2026-12-18 | `5b7937aaa2f98c709e53c17d155bb7fbfdbcf513` · no added identity | 849,561 · `0d517997b66e372b8e01c858816b23aa5a2b58791c8d0a88f9077befcf08c654` | [Record](agent_v9.json) · [build](analysis/v9/gates.json) · [comparison](analysis/v9/audit.json) · [offline checks](analysis/v9/checks.json) · no paid evaluation | **Frozen. Not submitted. Release held.** No wallet or hotkey assigned. |
 
 All four v0 copies matched at capture. The 900,000-byte exclusive limit leaves room for 77,976 bytes. The builder found 495 comments and no new team identity, task-identity or security findings. Structural and prompt Jaccard against the source both equal 1.0. No substantive change was made. The builder's diagnostic similarity flag does not establish originality. Its closest other fork by structure was fork_2 v0 (0.478304 structural, 0.914701 prompt, 728 normalized function matches). These measurements alone cannot establish lineage.
 
@@ -199,3 +200,11 @@ The next implementation will carry unreliable status through the relevant basket
 A new price experiment recovered 135 of 142 missed feasible orders on a cooperative full-menu schedule. It also chose a cheaper product lacking evidence for a separate shopper condition. The price expansion is rejected. Frozen v8 itself can miss an additional requirement during both selection and final checkout. Release remains on hold. The working and distribution files remain v8. There was no v9 build, paid evaluation or submission.
 
 The frozen [audit data](analysis/v8/audit.json) count 458 distinct digests across 481 peer paths, correcting the count of 457 in the v8 narrative. A later fork_2 v43 version file matched the previously checked distribution digest.
+
+## v9 freeze · 2026-12-18
+
+[Implementation and limits](analysis/v9/README.md) · [Entrypoint and sequences](analysis/v9/checks.json) · [Additional controls](analysis/v9/additional.json) · [Decisions](analysis/v9/panel.json) · [Prior decisions](analysis/v9/restored.json) · [Verifier](analysis/v9/verify.py)
+
+The working source, distribution and version file match v9. The agent tracks unreliable ancestors of the chosen cart group, checks malformed quantities and retains an unresolved earlier write across incremental acknowledgements. A narrowly qualified receipt can permit one guarded basket read.
+
+The 37 planned store histories, 25 sequences, 12 selected interaction cases, 2,612 planned decisions and 8,091 prior decisions match the agreed results. All 163 disputed but complete baskets recovered. The 163 missing-line cases still led to feasible refusals. An additional ten entrypoint stores and 18 boundary controls passed. Extra shopper requirements, nonminimum prices, live stock changes and repeated blocked proposals remain open. No paid v9 evaluation or submission occurred.
