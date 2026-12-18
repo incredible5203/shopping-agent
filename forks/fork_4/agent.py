@@ -2259,7 +2259,7 @@ class Runtime:
         else:
           self.paid_delivery=self.step,self.consent
           self.stale_order=self.cart_lines.copy()
-      if (data and len(self.tools) in (4,8) and data.get('replayed') is False and data.get('finished') is False
+      if (data and data.get('replayed') is False and data.get('finished') is False
           and set(data)=={'step','observation','finished','replayed'} and type(data['step']) is int
           and data['step']==self.step==len(self.step_rows)+1==self.env.count==count+1
           and 1<=self.step<=min(3,self.max_steps) and getattr(self,'checkout_step',0)==self.step-1
@@ -2396,6 +2396,10 @@ class Runtime:
         self.msg_used += 1
       if data is not None:
         self.message_evidence(text,data.get('observation'),(direct:=self.direct_result(data)))
+        if self.field_terms():
+          current=(direct or set(data)=={'step','observation','finished','replayed'} and data.get('replayed') is False
+                   and data['finished'] is False and type(data['step']) is int)
+          self.field_answer(data['observation'] if current and data['step']==self.step==self.env.count==len(self.step_rows) else None)
         if (self.cancelled and direct and self.msg_used==data['step']==self.step==self.env.count==len(self.step_rows)
             and isinstance(self.last_message,str) and data['observation']==dict(reply=self.last_message)):
           if (self.gate_stage=='choose' and self.step==1
@@ -2415,6 +2419,8 @@ class Runtime:
         if name==edit and getattr(self,'free_delivery',None):
           self.delivery_step=data['step'] if (set(data)=={'step','observation','finished','replayed'} and data['replayed'] is False
                   and data['finished'] is False and type(data['step']) is int) else None
+        if (name in reads and name in (r.get('open'),r.get('offer'),r.get('compare'))
+            and data.get('replayed',False) is False):self.field_details(data.get('observation'))
         data['observation'] = self.unspelled(name, data.get('observation'))
         if name==buy and order and not data.get('finished'):
           o=data['observation']
@@ -10451,7 +10457,7 @@ class CartGate:
     if re.fullmatch(article+' '+gone+'[.!]?',text):return True
     change=r'(?:(?:the )?(?:price|total) (?:has )?(?:changed|increased)|cannot proceed at the specified price)'
     price=re.fullmatch(change+r'[.,;!] (?:the )?new total(?: is|:)? '+ORDER_AMOUNT+r'[.!]?',text)
-    return bool('source' not in o and price and (price[2].upper()==self.money and float(price[1])>self.payable or price[2].upper()!=self.money and price[2].upper() in ('USD','EUR','GBP','CHF','CAD','AUD','NZD','JPY','CNY','INR','KRW','SEK','NOK','DKK')))
+    return bool('source' not in o and price and (price[2].upper()==self.money and float(price[1])>self.payable or price[2].upper()!=self.money and price[2].upper() in ('USD','EUR','GBP','CHF','CAD','AUD','NZD','JPY','CNY','INR','KRW','SEK','NOK','DKK','MXN','BRL','PLN','SGD','HKD','ZAR')))
 
   def grants(self,reply,question,plain=False):
     if not self.quote_matches(question) or not self.quote_matches(reply):
@@ -11147,7 +11153,72 @@ class CartLines:
       return [j for j,t in enumerate(self.items,1) if self.owns(t,label)]
     return self.line_owners([i])[i] or ([1] if len(self.items)==1 else [])
 
+
+  def field_terms(self):
+    if not hasattr(self,'named_terms'):
+      self.named_terms={}
+      self.named_rows={}
+      query=self.request
+      if '"' not in query or 'category' not in query.lower():return {}
+      if re.search(r'\b(?:prefer(?:red|ably)?|optional|instead|unless|either|ignore|except|example|alternatively|if possible|if available|can be|may substitute|as an alternative|otherwise use|waive|replace|disregard)\b',query,re.I):return {}
+      if re.search(r'(?:^|[.!?])\s*(?:or|instead|alternatively)\b',query,re.I):return {}
+      lead=r'(?:^|[.!\n]\s*)(?:(?:please )?(?:buy |order |get )?(?:(?:[1-9]\d?|one|two|three) (?:units? |items? )?(?:from |in |of )?)?(?:the )?(?:exact )?(?:store )?category )"([^"\n]{1,90})"'
+      field=r'"([\w][\w /&().%-]{0,62})"'
+      explicit=r'(?: with |,? where |,? )'+field+r' (?:is |must be )?exactly "([^"\n]{1,100})"'
+      deferred=r'[.!]\s*ask me (?:which|what) '+field+r' (?:I (?:require|want|need)|to use)[^.\n!?]{0,60}'
+      for m in re.finditer(lead+r'(?:'+explicit+'|'+deferred+r')(?=[.!]|\s*$)',query,re.I):
+        cat=m[1].casefold()
+        if re.search(r'or',m[0].split('"',1)[0],re.I) or query.casefold().count('"'+cat+'"')!=1:continue
+        if m[2] and m[3].strip():self.named_terms[cat]=(m[2],m[3].strip().casefold(),False)
+        elif m[4]:self.named_terms[cat]=(m[4],None,True)
+    return self.named_terms
+
+  def field_answer(self,obs):
+    terms=self.field_terms()
+    if not terms:return
+    if not isinstance(obs,dict) or len(obs)!=1 or not set(obs)<={'value','answer','response','reply'} or not isinstance(words:=next(iter(obs.values())),str):
+      terms.clear()
+      return
+    words=words.strip()
+    if re.fullmatch(r'(?:yes[,.!]?|(?:yes[,.!] )?I approve (?:this|the) (?:basket|order)[.!]?(?: go ahead and place the order[.!]?)?|(?:I have )?no (?:other |more )?preferences?[.!]?(?: follow my original requirements[.!]?)?|ask for approval once the basket is ready[.!]?)',words,re.I):return
+    for cat,(field,value,later) in terms.items():
+      m=re.fullmatch(r'for '+re.escape(cat)+r', I (?:need|require|want) "?'+re.escape(field)+r'"? (?:to be )?exactly "([^"\n]{1,100})"[.!]?',words,re.I)
+      if m and m[1].strip() and later:
+        terms[cat]=(field,m[1].strip().casefold(),True)
+        return
+    terms.clear()
+
+  def field_details(self,obs):
+    terms=self.field_terms()
+    if not terms:return
+    if not isinstance(obs,(list,dict)) or isinstance(obs,dict) and (obs.get('error') or obs.get('truncated') or obs.get('ok') is False):return
+    for ident,row in self.records_in(obs):
+      cats=[v.strip().casefold() for k,v in row.items() if isinstance(k,str) and _words(k) in ('aisle','aisle name','category','category name','product category','shelf') and isinstance(v,str)]
+      if not cats:continue
+      if len(set(cats))!=1 or cats[0] not in terms:
+        self.named_rows.pop(ident,None)
+        continue
+      cat=cats[0]
+      field=terms[cat][0]
+      blocks=[v for k,v in row.items() if k in ('facts','details','specs','specifications','attributes','properties') and isinstance(v,dict)]
+      values=[d[field] for d in [row]+blocks if field in d]
+      if not values and not blocks:continue
+      if values==[None]:values=[]
+      if len(values)>1 or values and not isinstance(values[0],str):
+        self.named_rows.pop(ident,None)
+        continue
+      self.named_rows[ident]=(cat,values[0].strip().casefold() if values else None)
+
+  def field_conflict(self,ident,origins):
+    terms=self.field_terms()
+    if not terms or ident not in self.named_rows:return False
+    cat,actual=self.named_rows[ident]
+    if cat not in terms:return False
+    field,want,later=terms[cat]
+    return later in origins and want is not None and actual!=want
+
   def basket_ok(self):
+    if any(self.field_conflict(i,(False, True)) for i in self.cart_lines):return False
     if self.uncertain_terms or self.replaced.intersection(self.cart_lines):
       return False
     if self.order_limit is not None and (self.cart_total() is None or self.cart_total()>self.order_limit):
@@ -14865,6 +14936,7 @@ class HrBriefWords:
 class HvBestEffort:
 
   def hv_effort_rank(self, ident, number):
+    if self.field_conflict(ident,(False,True)):return None
     rows = self.hr_line_report(ident, number)
     musts = [(told, v) for need, told, v in rows if need != '(item name)']
     if any(v in ('contra', 'soft') for _, v in musts):
@@ -15263,7 +15335,7 @@ class HxOwnKey:
 class HrUpgrade:
 
   def hr_candidates(self, number):
-    return [i for i, record in self.full.items() if isinstance(record, dict) and self.hr_owner(i) == number and self.buyable(i)
+    return [i for i, record in self.full.items() if isinstance(record, dict) and self.hr_owner(i) == number and self.buyable(i) and not self.field_conflict(i,(False,True))
             and not self.sold_out(i) and i not in self.dropped and self.price_of(i) is not None]
 
   def hr_rank(self, ident, number):
@@ -16235,6 +16307,7 @@ HR_UNSAID = frozenset(('not', 'no', 'least', 'most', 'under', 'over', 'unlike', 
 class HrStated:
 
   def states_needs(self, ident, number):
+    if self.field_conflict(ident,(False,True)):return False
     if self.hr_key_states(ident, number):
       return True
     try:
