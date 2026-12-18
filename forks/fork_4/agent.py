@@ -1735,6 +1735,12 @@ class _EnvLane:
             for action,row in zip(group,seen))):
       self.supply_extra=extra+len(group)-1
     else:self.supply_extra=None
+    if (self.safe_read and not self.grouped and self.step+1==self.count and len(group)==len(seen)>1
+        and set(data)=={'step','observations','finished','replayed'} and data['finished'] is False
+        and data['replayed'] is False and type(data['step']) is int and last==self.step+len(group)
+        and all(a['name']==group[0]['name'] and isinstance(r,dict) and isinstance(r.get('id'),str)
+            and isinstance(a.get('args'),dict) and list(a['args'].values())==[r['id']] for a,r in zip(group,seen))):
+      self.read_extra=len(group)-1
     self.grouped += 1
     self.kept = [(known, {'observation': shown, 'finished': bool(data.get('finished')) and n == len(seen) - 1, 'step': last - len(seen) + 1 + n, 'replayed': data.get('replayed')}) for n, (known, shown) in enumerate(zip(group, seen))]
     _, data = self.kept.pop(0)
@@ -2300,10 +2306,10 @@ class Runtime:
                             and self.step==self.env.count==len(self.step_rows)+1==count+1
                             and [r[3] for r in self.step_rows]==[edit,ask] and self.consent==self.order_key() else None)
       if (name==buy and order and data and set(data)=={'step','observation','finished','replayed'}
-          and data['replayed'] is True and data['finished'] is False and type(data['step']) is int
-          and self.step==data['step']==self.env.count==len(self.step_rows)+1==count+1==3 and getattr(self,'checkout_step',0)==2
+          and type(data['replayed']) is bool and data['finished'] is False and type(data['step']) is int
+          and self.step==data['step']==self.env.count==len(self.step_rows)+1==count+1==3 and getattr(self,'checkout_step',0)==(2 if data['replayed'] else 3)
           and self.consent and self.consent==self.order_key() and self.msg_used==self.msg_limit==1
-          and self.permanent_stock_loss(data['observation'])):
+          and (data['replayed'] and self.permanent_stock_loss(data['observation']) or self.required_payment_exit(data['observation']))):
         self.stale_order=self.pending_lines=self.cart_lines.copy()
         self.pending_key=self.consent
       if len(self.tools)==4 and name in (edit,ask) and len(self.step_rows)<2:
@@ -2432,6 +2438,8 @@ class Runtime:
           current=(direct or set(data)=={'step','observation','finished','replayed'} and data.get('replayed') is False
                    and data['finished'] is False and type(data['step']) is int)
           reply=data['observation'] if (current and data['step']==self.step==len(self.step_rows) and (self.step==self.env.count
+                 or self.env.grouped==1 and not self.env.unused and not self.env.kept and data.get('replayed') is False
+                 and self.step>self.env.count and self.step==self.env.count+getattr(self.env,'read_extra',0)
                  or self.env.count==self.step+1 and data.get('replayed') is False and not self.env.unused
                  and 0<getattr(self.env,'rejected_read',0)<self.step)) else None
           deferred=(not hasattr(self,'waiting_field') and self.msg_used==self.msg_limit==1 and not self.process and not self.cart_lines
@@ -2440,14 +2448,14 @@ class Runtime:
                     and (cat:=next(iter(self.named_terms)))==next(iter(self.named_rows.values()))[0]
                     and isinstance(self.items[0].shelf,str) and self.items[0].shelf.casefold()==cat and term[0].casefold() in text.casefold())
           self.field_answer(reply)
-          fabrics=('cotton','polyester','silk','rayon','linen','denim','velvet','tweed','wool','nylon','hemp','leather','jute')
+          fabrics=('cotton','polyester','silk','rayon','linen','denim','velvet','tweed','wool','nylon','hemp','leather','jute','bamboo')
           open_field=deferred and re.fullmatch(r'\s*(?:which|what)\s+[^.!?\n]{1,120}\s+(?:do you (?:need|require|want)|would you (?:like|prefer)|should (?:I|the \w+))\b[^.!?\n]{0,80}\?\s*',text,re.I)
           need_value=open_field or deferred and (re.fullmatch(r'\s*'+re.escape(term[0])+r' preference\?\s*',text,re.I)
               or re.fullmatch(r'\s*(?:for [^,.!?\n]{1,60},\s+)?(?:which|what) '+re.escape(term[0])+r' (?:do you (?:need|require|want|prefer)|would you (?:like|prefer))\?\s*',text,re.I))
           if (deferred and (proposal:=re.fullmatch(r'\s*(?:would|do) you (?:prefer|like|want) (?:a |an )?([a-z]{3,30})(?: or ([a-z]{3,30}))? '+re.escape(term[0])+r'\?\s*',text,re.I))
               and (proposal[2] or term[0].casefold()=='fabric' and proposal[1].casefold() in fabrics and proposal[1].casefold()!=next(iter(self.named_rows.values()))[1])):need_value=True
-          if (deferred and term[0].casefold()=='fabric' and (offer:=re.fullmatch(r'\s*would (?:a |an )?([a-z]{3,30}) fabric be acceptable\?\s*',text,re.I))
-              and offer[1].casefold() in fabrics and offer[1].casefold()!=next(iter(self.named_rows.values()))[1]):need_value=True
+          if (deferred and term[0].casefold()=='fabric' and (offer:=re.fullmatch(r'\s*would (?:a |an )?([a-z]{3,30})(?: or ([a-z]{3,30}))? fabric be acceptable\?\s*',text,re.I))
+              and {s.casefold() for s in offer.groups() if s}<=set(fabrics)-{next(iter(self.named_rows.values()))[1]}):need_value=True
           if (deferred and need_value and self.named_terms.get(cat)==term and isinstance(reply,dict) and len(reply)==1
               and re.fullmatch(r'\s*yes[.!]?\s*',str(next(iter(reply.values()))),re.I)):self.waiting_field=True
           if (deferred and not self.named_terms and (not isinstance(reply,dict) or len(reply)!=1
@@ -10715,7 +10723,7 @@ class CartGate:
       if self.order_question(text):
         if (not hasattr(self,'confirming_key') and not self.gate_due('end') and isinstance(obs,dict) and any(k in ('value','reply','answer','response') and isinstance(v,str)
             and v.strip().casefold()!=words.strip().casefold()
-            and re.fullmatch(r"\s*(?:no(?:pe)?|(?:no[,!] )?(?:please )?(?:wait(?: a minute)?|stop|hold off|reject|decline|do not(?: order| proceed)?|don['’]t|cancel (?:this |the |my )?order))[.!]?\s*",v,re.I)
+            and re.fullmatch(r"\s*(?:i (?:revoke|withdraw|rescind) my (?:approval|permission|consent)|(?:please )?(?:wait for my confirmation|wait until (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|next week)|hold off for (?:a|one) day|put (?:my|this|the) order on hold|wait a minute, please)|no(?:pe)?|(?:no[,!] )?(?:please )?(?:wait(?: a minute)?|stop|hold off|reject|decline|do not(?: order| proceed)?|don['’]t|cancel (?:this |the |my )?order))[.!]?\s*",v,re.I)
             for k,v in obs.items())):
           self.consent,self.denied_key='',key
           return
