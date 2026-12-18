@@ -2207,6 +2207,7 @@ class Runtime:
             self.paid_delivery=self.step,self.consent
           elif self.permanent_stock_loss(data['observation']):
             self.stale_order=self.cart_lines.copy()
+            self.paid_delivery=self.step,self.consent
           elif self.required_payment_exit(data['observation']):
             self.stale_order=self.cart_lines.copy()
           elif (self.cart_view.get('currency')==self.money==self.rows[next(iter(self.cart_lines))].get('currency')
@@ -2297,6 +2298,13 @@ class Runtime:
           self.pending_key=(self.consent if self.step==3 and (getattr(self,'checkout_step',0)==2 or data.get('replayed') is False and type(data.get('step')) is int and data['step']==3)
                             and self.step==self.env.count==len(self.step_rows)+1==count+1
                             and [r[3] for r in self.step_rows]==[edit,ask] and self.consent==self.order_key() else None)
+      if (name==buy and order and data and set(data)=={'step','observation','finished','replayed'}
+          and data['replayed'] is True and data['finished'] is False and type(data['step']) is int
+          and self.step==data['step']==self.env.count==len(self.step_rows)+1==count+1==3 and getattr(self,'checkout_step',0)==2
+          and self.consent and self.consent==self.order_key() and self.msg_used==self.msg_limit==1
+          and self.permanent_stock_loss(data['observation'])):
+        self.stale_order=self.pending_lines=self.cart_lines.copy()
+        self.pending_key=self.consent
       if len(self.tools)==4 and name in (edit,ask) and len(self.step_rows)<2:
         fields={'ok','cart','currency','total'} if name==edit else {'reply'}
         o=(data or {}).get('observation')
@@ -2429,12 +2437,20 @@ class Runtime:
                     and (cat:=next(iter(self.named_terms)))==next(iter(self.named_rows.values()))[0]
                     and isinstance(self.items[0].shelf,str) and self.items[0].shelf.casefold()==cat and term[0].casefold() in text.casefold())
           self.field_answer(reply)
+          fabrics=('cotton','polyester','silk','rayon','linen','denim','velvet','tweed','wool','nylon','hemp','leather')
           open_field=deferred and re.fullmatch(r'\s*(?:which|what)\s+[^.!?\n]{1,120}\s+(?:do you (?:need|require|want)|would you (?:like|prefer)|should (?:I|the \w+))\b[^.!?\n]{0,80}\?\s*',text,re.I)
-          if (deferred and open_field and self.named_terms.get(cat)==term and isinstance(reply,dict) and len(reply)==1
+          need_value=open_field or deferred and (re.fullmatch(r'\s*'+re.escape(term[0])+r' preference\?\s*',text,re.I)
+              or re.fullmatch(r'\s*(?:for [^,.!?\n]{1,60},\s+)?(?:which|what) '+re.escape(term[0])+r' (?:do you (?:need|require|want|prefer)|would you (?:like|prefer))\?\s*',text,re.I))
+          if (deferred and (proposal:=re.fullmatch(r'\s*(?:would|do) you (?:prefer|like|want) (?:a |an )?([a-z]{3,30})(?: or ([a-z]{3,30}))? '+re.escape(term[0])+r'\?\s*',text,re.I))
+              and (proposal[2] or term[0].casefold()=='fabric' and proposal[1].casefold() in fabrics and proposal[1].casefold()!=next(iter(self.named_rows.values()))[1])):need_value=True
+          if (deferred and need_value and self.named_terms.get(cat)==term and isinstance(reply,dict) and len(reply)==1
               and re.fullmatch(r'\s*yes[.!]?\s*',str(next(iter(reply.values()))),re.I)):self.waiting_field=True
           if (deferred and not self.named_terms and (not isinstance(reply,dict) or len(reply)!=1
               or not set(reply)<={'value','answer','response','reply'} or not isinstance((answer:=next(iter(reply.values()))),str)
-              or not answer.strip() or re.fullmatch(r'\s*[a-z]{3,30} instead[.!]?\s*',answer,re.I) or (re.fullmatch(r'\s*[a-z]{3,30}[.!]?\s*',answer,re.I) and open_field and answer.strip().rstrip('!.').casefold() not in ('thanks','please','okay','sure','fine','agreed',next(iter(self.named_rows.values()))[1])) or re.match(r'\s*(?:defer|suspend|refuse|disregard|avoid|do not|don.t|change|hold off|please cancel)\b',answer,re.I) or re.fullmatch(r'\s*(?:do nothing|buy now|maybe later)[.!]?\s*',answer,re.I) or open_field and re.fullmatch(r'\s*yes,? please[.!]?\s*',answer,re.I) or re.fullmatch(r'\s*for (?!'+re.escape(cat)+r', )[^,\n]+, I (?:need|require|want) [a-z -]+[.!]?\s*',answer,re.I)
+              or re.match(r'\s*please (?:hold off|wait|stop|pause)\b',answer,re.I)
+              or re.search(r'\b(?:as long as|provided that|on condition that)\b',answer,re.I)
+              or not answer.strip() or re.fullmatch(r'\s*[a-z]{3,30} instead[.!]?\s*',answer,re.I) or (re.fullmatch(r'\s*[a-z]{3,30}[.!]?\s*',answer,re.I) and (open_field or term[0].casefold()=='fabric'
+              and answer.strip().rstrip('!.').casefold() in fabrics) and answer.strip().rstrip('!.').casefold() not in ('thanks','please','okay','sure','fine','agreed',next(iter(self.named_rows.values()))[1])) or re.match(r'\s*(?:defer|suspend|refuse|disregard|avoid|do not|don.t|change|hold off|please cancel)\b',answer,re.I) or re.fullmatch(r'\s*(?:do nothing|buy now|maybe later)[.!]?\s*',answer,re.I) or need_value and re.fullmatch(r'\s*yes,? please[.!]?\s*',answer,re.I) or re.fullmatch(r'\s*for (?!'+re.escape(cat)+r', )[^,\n]+, I (?:need|require|want) [a-z -]+[.!]?\s*',answer,re.I)
               or self.field_halt(answer) or re.fullmatch(r'\s*for [^,\n]+, I (?:need|require|want) [^.\n]+ exactly "[^"\n]+"[.!]?\s*',answer,re.I))):
             self.waiting_field=True
         if (self.cancelled and direct and self.msg_used==data['step']==self.step==self.env.count==len(self.step_rows)
@@ -10690,6 +10706,12 @@ class CartGate:
       if total is not None and self.quote_matches(text,True):
         self.told_key=key
       if self.order_question(text):
+        if (not hasattr(self,'confirming_key') and not self.gate_due('end') and isinstance(obs,dict) and any(k in ('value','reply','answer','response') and isinstance(v,str)
+            and v.strip().casefold()!=words.strip().casefold()
+            and re.fullmatch(r"\s*(?:no(?:pe)?|(?:no[,!] )?(?:please )?(?:wait(?: a minute)?|stop|hold off|reject|decline|do not(?: order| proceed)?|don['’]t|cancel (?:this |the |my )?order))[.!]?\s*",v,re.I)
+            for k,v in obs.items())):
+          self.consent,self.denied_key='',key
+          return
         if ((not hasattr(self,'confirming_key') or self.confirming_key==key and text=='May I place this order?'
              and (obs==dict(reply=words) and re.fullmatch(r'yes(?:,? i approve this order)?[.!]?',reply)
                   or isinstance(obs,dict) and len(obs)==1 and set(obs)<={'value','answer','response','reply'}
@@ -17594,6 +17616,7 @@ class HrCore:
             known=('red','orange','yellow','green','blue','purple','pink','brown','black','white','gray')
             listed_tone,offered_tone=(tone.lower().replace('grey','gray') for tone in (row['color'],tint[1]))
             if listed_tone in known and offered_tone in known and listed_tone!=offered_tone:break
+            if offered_tone in ('maroon','coral') and listed_tone in ('green','blue','yellow','white','black'):break
             shades={'turquoise':('green','blue'),'teal':('green','blue'),'navy':('blue','black'),'scarlet':('red','orange'),'crimson':('red','purple'),'ivory':('white','yellow'),'burgundy':('red','purple','brown'),'magenta':('pink','red','purple'),'lilac':('purple','pink'),'lavender':('purple','pink','blue'),'peach':('pink','orange','yellow')}
             if listed_tone in known and offered_tone in shades and listed_tone not in shades[offered_tone]:break
           if re.fullmatch(r'the '+subject+r' costs '+money+r' and (?:includes|comes with) (?:a|an) free [a-z]+(?: [a-z]+)?[.!] (?:do you want it|would you like it)\?',claim,re.I):break
