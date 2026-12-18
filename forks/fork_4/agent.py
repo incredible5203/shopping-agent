@@ -1723,6 +1723,17 @@ class _EnvLane:
 
   def keep_group(self, data, seen, group):
     last = data['step'] if isinstance(data.get('step'), int) else self.step + len(seen)
+    extra=getattr(self,'supply_extra',0)
+    if (extra is not None and not self.unused and self.safe_read and self.step+1==self.count+extra
+        and set(data)=={'step','observations','finished','replayed'} and data['finished'] is False
+        and data['replayed'] is False and type(data['step']) is int and last==self.step+len(group)
+        and len(group)==len(seen)>1 and all(action.get('name')==group[0]['name']
+            and isinstance(row,dict) and isinstance(row.get('sku'),str) and action.get('args')==dict(sku=row['sku'])
+            and not set(row)-{'sku','title','category','price','stock','currency'}
+            and type(row.get('price')) in (int,float) and type(row.get('stock')) is int
+            for action,row in zip(group,seen))):
+      self.supply_extra=extra+len(group)-1
+    else:self.supply_extra=None
     self.grouped += 1
     self.kept = [(known, {'observation': shown, 'finished': bool(data.get('finished')) and n == len(seen) - 1, 'step': last - len(seen) + 1 + n, 'replayed': data.get('replayed')}) for n, (known, shown) in enumerate(zip(group, seen))]
     _, data = self.kept.pop(0)
@@ -2352,6 +2363,11 @@ class Runtime:
         self.msg_used += 1
       if data is not None:
         self.message_evidence(text,data.get('observation'),self.direct_result(data))
+        if self.gate_stage=='choose' and self.last_message is not None:
+          self.offer_deferred=bool(self.direct_result(data)
+              and 1<=data['step']==self.step==self.env.count==len(self.step_rows)<=self.max_steps
+              and isinstance(self.last_message,str) and data['observation']==dict(reply=self.last_message)
+              and (row:=self.display_row()) and self.deferred_offer(text,row,self.last_message.strip().lower()))
     else:
       if data is not None:
         if name==edit:self.direct_edit=self.direct_result(data)
@@ -2380,7 +2396,9 @@ class Runtime:
 
   def current_supply_reply(self,data):
     return (data and data.get('finished') is False and type(data.get('step')) is int
-        and 1<=data['step']==self.step==self.env.count==len(self.step_rows)<=self.max_steps
+        and 1<=data['step']==self.step==len(self.step_rows)<=self.max_steps
+        and (self.step==self.env.count or not self.env.unused and getattr(self.env,'supply_extra',None)
+             and self.step==self.env.count+self.env.supply_extra-len(self.env.kept))
         and not set(data)-{'step','observation','finished','replayed'} and data.get('replayed',False) is False)
 
   def same_listing(self,data,args):
@@ -17196,13 +17214,24 @@ class HrCore:
       return False, 'Check the basket, selection requirements and shopper reply.'
     if not self.gate_due(stage):
       return True, ''
-    if stage=='choose' and self.msg_used>=self.msg_limit and all(p['messages'] for p in self.due(stage)) and not any(k=='send' and s==stage for _,k,s in self.duty_lines.values()):
+    if stage=='choose' and self.msg_used>=self.msg_limit and all(p['messages'] for p in self.due(stage)) and (getattr(self,'offer_deferred',False) or not any(k=='send' and s==stage for _,k,s in self.duty_lines.values())):
       return False, 'No message left for the required step.'
     self.gate_stage, self.in_gate_step = stage, False
     try:
       return self.check_duties(stage)
     finally:
       self.gate_stage, self.in_gate_step = '', False
+
+  def deferred_offer(self,text,row,reply):
+    subject=re.escape(row['color']+' '+row['title'])
+    price=str(row['price'])+' '+row['currency']
+    if not re.fullmatch(r'(?:(?:i found|i have) (?:an? |the )'+subject+r' (?:at|for) |the '+subject+r' (?:costs |is priced at |is ))'+price+r'[.!] (?:would you like (?:it|the '+subject+r')|do you want it)\?',text.strip(),re.I):return False
+    if re.fullmatch(r'(?:no[,!.]? )?(?:please )?(?:(?:wait|hold off)(?: for now| until (?:tomorrow|next week|(?:mon|tues|wednes|thurs|fri|satur|sun)day))?|leave (?:it|that '+re.escape(row['title'].lower())+r'|the '+re.escape(row['title'].lower())+r') on the shelf)[.!]?',reply):return True
+    colors=r'(red|orange|yellow|green|blue|purple|pink|brown|black|white|grey|gray)'
+    other=re.fullmatch(r'(?:no[,.!] (?:i (?:really )?(?:want|need)|please (?:pick|choose)) (?:an?|the)|(?:please )?(?:choose|pick|select) the) '+colors+r' (?:one|'+re.escape(row['title'].lower())+r')(?: instead)?[.!]?',reply)
+    color=row['color'].lower()
+    if other and re.fullmatch(colors,color) and other[1].replace('grey','gray')!=color.replace('grey','gray'):return True
+    return False
 
   def display_row(self):
     if (len(self.process)!=1 or len(self.items)!=1 or self.cart_lines or len(self.rows)!=1
@@ -17284,6 +17313,7 @@ class HrCore:
             break
         if not self.send([(1,'',proposal)],1):
           break
+        if stage=='choose' and self.msg_used>=self.msg_limit and getattr(self,'offer_deferred',False):break
       else:
         if name == self.cart_tool and stage != 'order':
           break
@@ -17310,7 +17340,7 @@ class HrCore:
           if stage!='choose' and mark!=key:
             continue
           if count:
-            if kind!='send' or where!=stage:
+            if kind!='send' or where!=stage or stage=='choose' and getattr(self,'offer_deferred',False):
               continue
             text = self.done_log[n-1].partition(' -> reply')[0]
             if stage=='end' and re.search(r'\b(declin\w*|without|nothing)\b',step,re.I) and not re.search(r'\b(no|nothing|without|declin\w*|unable|cannot|not|won.t)\b',text,re.I):
