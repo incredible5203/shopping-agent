@@ -412,3 +412,7 @@ The [freeze check](analysis/v26-build/freeze.py) recorded [v26](agent_v26.json) 
 ## December 18 · v30 freeze
 
 [The immutable record](agent_v30.json) identifies build `580150680f86fb2e9bcc9cd0aac7f186fea88a23`. [The archive](agent_v30.py), working source and distribution match at 894,404 bytes with SHA-256 `9a160c3897a793555493cebc445c255a5e7ad3d7a43b5f45ce1576e098c5fbe9`. [The fresh gate](dist/gate-v30.json) passed 439 comparisons. All 25 preceding versions and their records remain unchanged. See [the build report](analysis/v30-build/README.md) for reproduction and limitations. No paid v30 run, registration or submission. Release remains on hold.
+
+## December 18 · v30 findings and v31 decision
+
+[The plan](update-plan-agent-v31-2026-12-18.md) selects the disposable `ILFJG` trial for scoped approval checks, explicit delays, preference retention, product conflicts and acetate offers. [The evidence](analysis/v31-plan/README.md) includes the [verified comparisons](analysis/v31-plan/out/verified.json), [rejected combinations](analysis/v31-plan/out/rejections.json), [caller and state index](analysis/v31-plan/out/chosen-audit-index.json) and [reproduction commands](analysis/v31-plan/replay.md). The trial is 896,175 bytes. It retains the earlier supported orders but adds some inference requests to prevent unauthorized submissions. First-contact authority, end obligations, settlement, incomplete product facts and lost normal purchases remain open. v30 stays frozen. No v31 installation, new paid evaluation, registration or submission.

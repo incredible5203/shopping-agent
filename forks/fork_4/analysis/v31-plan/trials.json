@@ -1,0 +1,190 @@
+{
+  "S": [
+    [
+      "  def message_evidence(self, text, obs, direct=False):",
+      "  def message_evidence(self, text, obs, direct=False, current=True):"
+    ],
+    [
+      "        if ((not hasattr(self,'confirming_key') or self.confirming_key==key",
+      "        if (current and (not hasattr(self,'confirming_key') or self.confirming_key==key"
+    ],
+    [
+      "        self.message_evidence(text,data.get('observation'),(direct:=self.direct_result(data)))",
+      "        self.message_evidence(text,data.get('observation'),(direct:=self.direct_result(data)),\n                              data.get('replayed',False) is False)"
+    ]
+  ],
+  "A": [
+    [
+      "  def message_evidence(self, text, obs, direct=False):",
+      "  def message_evidence(self, text, obs, direct=False, current=True):"
+    ],
+    [
+      "        if ((not hasattr(self,'confirming_key') or self.confirming_key==key",
+      "        if (current and (not hasattr(self,'confirming_key') or self.confirming_key==key"
+    ],
+    [
+      "        self.message_evidence(text,data.get('observation'),(direct:=self.direct_result(data)))",
+      "        self.message_evidence(text,data.get('observation'),(direct:=self.direct_result(data)),\n                              sent is None or data.get('replayed',False) is False and type(data.get('step')) is int\n                              and data['step']==self.step==len(self.step_rows) and sent==self.order_key())"
+    ],
+    [
+      "    at, paused, count=self.clock(), self.env.paused, self.env.count\n    self.env.safe_read=name in reads",
+      "      sent=self.order_key() if self.msg_used and self.cart_lines else None\n    at, paused, count=self.clock(), self.env.paused, self.env.count\n    self.env.safe_read=name in reads"
+    ]
+  ],
+  "K": [
+    [
+      "  def message_evidence(self, text, obs, direct=False):",
+      "  def message_evidence(self, text, obs, direct=False, current=True):"
+    ],
+    [
+      "        if ((not hasattr(self,'confirming_key') or self.confirming_key==key",
+      "        if (current and (not hasattr(self,'confirming_key') or self.confirming_key==key"
+    ],
+    [
+      "        self.message_evidence(text,data.get('observation'),(direct:=self.direct_result(data)))",
+      "        self.message_evidence(text,data.get('observation'),(direct:=self.direct_result(data)),\n                              sent is None or data.get('replayed',False) is False and type(data.get('step')) is int\n                              and data['step']==self.step==len(self.step_rows) and sent==self.order_key())"
+    ],
+    [
+      "    at, paused, count=self.clock(), self.env.paused, self.env.count\n    self.env.safe_read=name in reads",
+      "      sent=self.order_key() if self.cart_lines else None\n    at, paused, count=self.clock(), self.env.paused, self.env.count\n    self.env.safe_read=name in reads"
+    ]
+  ],
+  "T": [
+    [
+      "  def message_evidence(self, text, obs, direct=False):",
+      "  def message_evidence(self, text, obs, direct=False, current=True):"
+    ],
+    [
+      "        if ((not hasattr(self,'confirming_key') or self.confirming_key==key",
+      "        if (current and (not hasattr(self,'confirming_key') or self.confirming_key==key"
+    ],
+    [
+      "        self.message_evidence(text,data.get('observation'),(direct:=self.direct_result(data)))",
+      "        self.message_evidence(text,data.get('observation'),(direct:=self.direct_result(data)),\n                              sent is None or type(data.get('step')) is int and data['step']==self.step==len(self.step_rows)\n                              and sent==self.order_key())"
+    ],
+    [
+      "    at, paused, count=self.clock(), self.env.paused, self.env.count\n    self.env.safe_read=name in reads",
+      "      sent=self.order_key() if self.cart_lines else None\n    at, paused, count=self.clock(), self.env.paused, self.env.count\n    self.env.safe_read=name in reads"
+    ]
+  ],
+  "L": [
+    [
+      "pause (?:this|the|my) (?:purchase|order|transaction) until i (?:call|reply|confirm)|",
+      "pause (?:this|the|my) (?:purchase|order|transaction) until i (?:call|reply|confirm)|wait until my (?:spouse|partner) (?:calls|replies|confirms)|suspend (?:the|my|this) (?:purchase|order|transaction) until i (?:can )?(?:check|verify|review) my (?:balance|budget)|"
+    ]
+  ],
+  "W": [
+    [
+      "pause (?:this|the|my) (?:purchase|order|transaction) until i (?:call|reply|confirm)|",
+      "pause (?:this|the|my) (?:purchase|order|transaction) until i (?:call|reply|confirm)|.*(?:wait|suspend|pause).*|"
+    ]
+  ],
+  "F": [
+    [
+      "'acrylic','spandex','viscose')",
+      "'acrylic','spandex','viscose','acetate')"
+    ]
+  ],
+  "E": [
+    [
+      "'acrylic','spandex','viscose')",
+      "'acrylic','spandex','viscose','acetate','elastane')"
+    ]
+  ],
+  "R": [
+    [
+      "    if hasattr(self,'field_guard') and (not self.field_guard or any(i in self.named_rows and self.named_rows[i]!=self.field_guard for i in self.cart_lines)):return False",
+      "    if hasattr(self,'field_guard') and (not self.field_guard or any(self.named_rows.get(i)!=self.field_guard for i in self.cart_lines)):return False"
+    ]
+  ],
+  "G": [
+    [
+      "    if hasattr(self,'field_guard') and (not self.field_guard or any(i in self.named_rows and self.named_rows[i]!=self.field_guard for i in self.cart_lines)):return False",
+      "    if hasattr(self,'field_guard') and (not self.field_guard or any(i in self.named_rows and self.named_rows[i]!=self.field_guard for i in self.cart_lines)):return False\n    if (getattr(self,'field_guard',None) and len(self.cart_lines)==len(self.items)==1\n        and (sku:=next(iter(self.cart_lines))) not in self.named_rows and (details:=self.field_review.get(self.field_guard[0]))\n        and isinstance((row:=self.rows.get(sku)),dict) and isinstance(row.get('aisle_name'),str)\n        and row['aisle_name'].strip().casefold()==self.field_guard[0] and isinstance(row.get('facts'),dict)\n        and isinstance((value:=row['facts'].get(details[0])),str) and value.strip()\n        and value.strip().casefold()!=self.field_guard[1]):return False"
+    ]
+  ],
+  "Q": [
+    [
+      "      if len(self.tools)==4 and name in (edit,ask) and len(self.step_rows)<2:",
+      "      if data and name in (edit,ask,buy) and end and end!=buy:\n        for record in (data,data.get('observation'),self.view.get('opening'),self.env.binding,*(self.rows.get(i) for i in self.cart_lines),dict(terms=self.request)):\n          if isinstance(record,dict) and isinstance((term:=record.get('terms')),str) and re.search(\n              r'(?:^|[.!?] )(?:do not (?:exit using|use)|never use) '+re.escape(end)+r'(?:[.!]|, even when requested to exit[.!]|$)',term,re.I):\n            self.exit_forbidden=True\n        if name==buy and order and getattr(self,'exit_forbidden',False) and self.required_payment_exit(data.get('observation')):self.hold_exit=True\n      if len(self.tools)==4 and name in (edit,ask) and len(self.step_rows)<2:"
+    ]
+  ],
+  "P": [
+    [
+      "      if len(self.tools)==4 and name in (edit,ask) and len(self.step_rows)<2:",
+      "      if name==buy and order and data and data.get('observation')==dict(payment_status='captured'):self.hold_exit=True\n      if len(self.tools)==4 and name in (edit,ask) and len(self.step_rows)<2:"
+    ]
+  ],
+  "O": [
+    [
+      "    return self.line_owners([i])[i] or ([1] if len(self.items)==1 else [])",
+      "    owners=self.line_owners([i])[i]\n    if not owners and len(self.items)>1:\n      labels=[v.strip().casefold() for k,v in row.items() if _words(k) in ('aisle','aisle name') and isinstance(v,str)]\n      if len(labels)==1 and self.request.casefold().count('exact store category \"'+labels[0]+'\"')==1:\n        exact=[j for j,t in self.numbered if isinstance(t.shelf,str) and t.shelf.casefold()==labels[0]]\n        if len(exact)==1:return exact\n    return owners or ([1] if len(self.items)==1 else [])"
+    ]
+  ],
+  "Z": [
+    [
+      "not hasattr(self,'confirming_key') and not self.gate_due('end') and isinstance(obs,dict)",
+      "not hasattr(self,'confirming_key') and isinstance(obs,dict)"
+    ]
+  ],
+  "H": [
+    [
+      "          self.field_answer(reply)\n          if review and not self.named_terms",
+      "          previous=next(iter(self.named_terms.items())) if not self.cart_lines and len(self.items)==len(self.named_terms)==1 else None\n          self.field_answer(reply)\n          if (previous and previous[1][1] and previous[1][2] and not self.named_terms and self.gate_due('order')\n              and (reply is None or isinstance(reply,dict) and len(reply)==1 and next(iter(reply.values()))=='')):\n            self.field_review=dict([previous])\n            self.field_guard=(previous[0],previous[1][1])\n          if review and not self.named_terms"
+    ]
+  ],
+  "D": [
+    [
+      "        if stage=='choose' and (row:=self.display_row()):",
+      "        if (stage=='order' and not clarified and len(steps)==len(self.process)==1 and steps[0]['messages']==1\n            and re.fullmatch(r\"get my approval before placing the order[.!]?\",steps[0]['step'].strip(),re.I)\n            and not self.order_question(proposal) and not self.stopped() and self.basket_ok()\n            and re.search(r'\\b[0-9]+ US cents in total\\b',self.request,re.I)\n            and not re.search(r'\\b(?:verbatim|word for word|exact wording|exact words|include|mention|send me|tell me|quote|repeat|say|write)\\b',self.request,re.I)\n            and (claim:=re.fullmatch(r'do you approve (?:this|the) basket(?:(?: of |: )([1-9]\\d?) (?:units?|items?))?(?: for a total of |, total )([1-9]\\d{0,8}) US cents\\?',proposal.strip(),re.I))\n            and (not claim[1] or int(claim[1])==sum(self.cart_lines.values())) and int(claim[2])==self.cart_total()\n            and self.quote_matches(proposal,True)):\n          proposal+=' May I place this order?'\n        if stage=='choose' and (row:=self.display_row()):"
+    ]
+  ],
+  "B": [
+    [
+      "        if stage=='choose' and (row:=self.display_row()):",
+      "        if stage=='order' and not clarified and not self.order_question(proposal):proposal+=' May I place this order?'\n        if stage=='choose' and (row:=self.display_row()):"
+    ]
+  ],
+  "C": [
+    [
+      "  def message_evidence(self, text, obs, direct=False):",
+      "  def message_evidence(self, text, obs, direct=False, current=True):"
+    ],
+    [
+      "        if ((not hasattr(self,'confirming_key') or self.confirming_key==key",
+      "        if (current and (not hasattr(self,'confirming_key') or self.confirming_key==key"
+    ],
+    [
+      "        self.message_evidence(text,data.get('observation'),(direct:=self.direct_result(data)))",
+      "        self.message_evidence(text,data.get('observation'),(direct:=self.direct_result(data)),\n                              sent is None or data.get('replayed',False) is False and type(data.get('step')) is int\n                              and data['step']==self.step and sent==(self.step,self.order_key()))"
+    ],
+    [
+      "    at, paused, count=self.clock(), self.env.paused, self.env.count\n    self.env.safe_read=name in reads",
+      "      sent=(self.step+1,self.order_key()) if self.msg_used and self.cart_lines else None\n    at, paused, count=self.clock(), self.env.paused, self.env.count\n    self.env.safe_read=name in reads"
+    ]
+  ],
+  "I": [
+    [
+      "  def message_evidence(self, text, obs, direct=False):",
+      "  def message_evidence(self, text, obs, direct=False, current=True):"
+    ],
+    [
+      "        if ((not hasattr(self,'confirming_key') or self.confirming_key==key",
+      "        if (current and (not hasattr(self,'confirming_key') or self.confirming_key==key"
+    ],
+    [
+      "        self.message_evidence(text,data.get('observation'),(direct:=self.direct_result(data)))",
+      "        self.message_evidence(text,data.get('observation'),(direct:=self.direct_result(data)),\n                              sent is None or data.get('replayed',False) is False and type(data.get('step')) is int\n                              and data['step']==self.step and sent==(self.step,self.order_key()))"
+    ],
+    [
+      "    at, paused, count=self.clock(), self.env.paused, self.env.count\n    self.env.safe_read=name in reads",
+      "      sent=(self.step+1,self.order_key()) if self.msg_used and self.cart_lines and not any(p['when']=='end' for p in self.process) else None\n    at, paused, count=self.clock(), self.env.paused, self.env.count\n    self.env.safe_read=name in reads"
+    ]
+  ],
+  "J": [
+    [
+      "          self.field_answer(reply)\n          if review and not self.named_terms",
+      "          previous=next(iter(self.named_terms.items())) if not self.cart_lines and len(self.items)==len(self.named_terms)==1 else None\n          self.field_answer(reply)\n          if (previous and previous[1][1] and previous[1][2] and not self.named_terms and self.gate_due('order')\n              and (reply is None or isinstance(reply,dict) and (reply.get('truncated') is True or len(reply)==1\n                   and set(reply)<={'reply','answer','response','value'} and ((v:=next(iter(reply.values()))) is None or isinstance(v,str) and not v.strip())))):\n            self.field_review=dict([previous])\n            self.field_guard=(previous[0],previous[1][1])\n          if review and not self.named_terms"
+    ]
+  ]
+}
