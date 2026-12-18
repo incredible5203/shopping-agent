@@ -135,6 +135,8 @@ ROWS_EFFORT = 'low'
 TRAIL_EFFORT = 'low'
 AUDIT_TOKENS = 8000
 TELL_STEP = '\\b(?:tell|tells|inform|state|report|show|announce|share|notify|give|read out|let (?:the shopper|them|him|her|me) know)\\b'
+BEFORE_PAY_BAN = r'(?:please )?(?:never|do not) (?:message|contact) me before (?:paying|checkout)'
+TOTAL_VALUE = r'(\d{1,9}(?:\.\d{1,2})?)\s+([A-Z]{3})'
 TOTAL_STEP = '\\b(?:total|sum|amount|cost|bill)\\b'
 SEND_STEP = '\\bsends?\\b'
 MAKER_ARG = 'make|maker|brand|marque|vendor|seller|shop|merchant|manufactur'
@@ -1985,12 +1987,14 @@ class Runtime:
         if not isinstance(data,dict):
             return False
         seen = data.get('observation')
-        if not isinstance(seen,dict):
+        if not isinstance(seen,dict) or seen.get('ok') is True:
             return False
         for label, value in self.result_fields(seen):
             if label in ('accepted','paid','processed','placed','pending','settled','charged','success','successful',
                          'confirmed','completed','submitted','queued','processing','order placed','payment captured',
-                         'captured','already paid','order confirmed','purchase completed'):
+                         'captured','already paid','order confirmed','purchase completed','order submitted',
+                         'order completed','order pending','order accepted','order processing','payment pending',
+                         'payment authorized','payment authorised','payment processed','payment settled','payment queued'):
                 if value is not False and value is not None:
                     return False
             if label in ('status','payment status','order status','state') and _words(value) not in (
@@ -1999,7 +2003,9 @@ class Runtime:
         state = _words(seen.get('status') or '')
         refusal = seen.get('refusal')
         reasons = refusal if isinstance(refusal, list) else [refusal]
-        explicit = any(isinstance(s, str) and s.strip().casefold() not in ('', 'no', 'none', 'false', '0') for s in reasons)
+        unclear = (r'(?:n[ /]?a|nil|null|none|no|false|0(?: 0+)?|unknown|no (?:refusal|rejection|error)|'
+                   r'not (?:refused|rejected|declined)|pending|unconfirmed|not applicable)?')
+        explicit = any(isinstance(s, str) and not re.fullmatch(unclear, _words(s).strip(' !?:')) for s in reasons)
         return (seen.get('accepted') is False or state in ('rejected', 'declined', 'refused') or explicit
                 or bool(re.search(r'\b(?:checkout|order|payment|purchase) (?:was )?(?:rejected|declined|refused|not placed)\b',
                                   str(seen.get('error') or ''), re.I)))
@@ -2036,7 +2042,15 @@ class Runtime:
                 return False
             if label in ('partial','stale','error','errors','failure','refusal','sold out','unavailable','pending') and value:
                 return False
-            if label in ('ok','success','available','in stock') and value is not True:
+            if label in ('out of stock','discontinued','expired') and value is not False:
+                return False
+            if label == 'available quantity' and (type(value) not in (int,float) or not math.isfinite(value)
+                                                   or not count <= value <= stock):
+                return False
+            if label == 'availability' and _words(value) in ('out of stock','unavailable','sold out'):
+                return False
+            if label in ('ok','success','available','in stock','purchasable','orderable','can buy','can purchase',
+                         'is available') and value is not True:
                 return False
             if label == 'status' and _words(value) not in ('ok','available','success','current','in stock'):
                 return False
@@ -2095,7 +2109,7 @@ class Runtime:
 
     def act(self, name: str, args: dict[str, Any]) -> dict[str, Any] | None:
         self.dispatch_hold = ''
-        if self.no_contact and name == self.roles.get('ask'):
+        if (self.no_contact or self.before_silent) and name == self.roles.get('ask'):
             self.dispatch_hold = 'contact prohibited'
             return None
         if not name or name in self.unassigned_end:
@@ -2195,8 +2209,10 @@ class Request:
         self.unassigned_end: set[str] = set()
         self.no_contact = False
         self.silent_order = False
+        self.before_silent = False
         self.items: list[Item] = []
         self.budget: Any = None
+        self.total_bound: tuple[float, str] | None = None
         self.msg_limit = 0
         self.msg_used = 0
         self.process: list[dict[str, Any]] = []
@@ -2254,10 +2270,14 @@ class Request:
         silent = r'(?:please )?(?:never|do not|don.t) (?:contact|message) me if you (?:purchase|buy|order|place the order)'
         self.no_contact = any(re.fullmatch(forbidden, s) for s in clauses)
         self.silent_order = any(re.fullmatch(silent, s) for s in clauses)
+        self.before_silent = any(re.fullmatch(BEFORE_PAY_BAN, s) for s in clauses)
         if any(re.fullmatch(r'(?:please )?tell me the (?:order )?total before paying', s) for s in clauses):
             if not any(re.search(TOTAL_STEP, d['step'], re.I) for d in self.duties('order')):
                 self.process.append(dict(when='order', step='Tell me the order total.', messages=1, reply=False))
-        if not self.approval_due() and any(re.fullmatch(required, s) for s in clauses):
+        last = next((s for s in reversed(clauses) if s), '')
+        withdrawn = re.fullmatch(r'actually,? you may (?:buy|order) without asking me', last)
+        ask = r'(?:please )?ask me before (?:you (?:buy|order) it|placing the order|paying|checkout)'
+        if not self.approval_due() and any(re.fullmatch(required, s) or (not withdrawn and re.fullmatch(ask, s)) for s in clauses):
             self.process.append(dict(when='order', step='Obtain my explicit approval before paying.', messages=1, reply=True))
 
     def read_limits(self, brief: dict[str, Any]) -> None:
@@ -2280,7 +2300,29 @@ class Request:
         self.keep_messages()
         self.read_forbidden(self.forbid_started)
 
+    def stated_total(self):
+        if '?' in self.request:
+            return None
+        clause = (r'(?:my total budget is|total budget:)\s*' + TOTAL_VALUE +
+                  r'|(?:do not spend more than|spend at most)\s+' + TOTAL_VALUE + r' in total')
+        allowed = (r'(?:please )?ask me before (?:paying|checkout|you (?:buy|order) it)|do not contact me|'
+                   + BEFORE_PAY_BAN)
+        bound = None
+        for part in re.split(r'(?<!\d)[.!?\n]+|[.!?](?=\s|$)', self.request):
+            part = part.strip()
+            if not part:
+                continue
+            if bound is not None:
+                if not re.fullmatch(allowed, part, re.I):
+                    return None
+                continue
+            match = re.fullmatch(clause, part, re.I)
+            if match:
+                bound = float(match[1] or match[3]), (match[2] or match[4]).upper()
+        return bound
+
     def read_budget(self, brief):
+        self.total_bound = self.stated_total()
         budget = brief.get('budget')
         if isinstance(budget, str) and re.fullmatch('\\s*\\d+(\\.\\d+)?\\s*', budget):
             budget = float(budget)
@@ -8026,10 +8068,29 @@ class Interview:
             self.done_steps.append(self.step)
             self.trace.append({'kind': 'ask', 'q': text, 'a': words[:300]})
             self.keep_receipt(before, tool, args, answer, text)
+            self.revise_total(answer, before)
             self.reply_pushes(tool, answer)
             if isinstance(answer, dict) and answer.get('error'):
                 break
         return sent
+
+    def revise_total(self, answer, before):
+        if self.total_bound is None:
+            return
+        said = self.delivered_answer(answer, 'order')
+        if not said:
+            return
+        revised = re.fullmatch(r'my total budget is now ' + TOTAL_VALUE + r'[.]?', said.strip(), re.I)
+        if not revised or revised[2].upper() != self.total_bound[1]:
+            return
+        amount = float(revised[1])
+        if amount == self.total_bound[0]:
+            return
+        self.version += 1
+        self.gate_ok.discard(before)
+        self.receipts = {n:r for n,r in self.receipts.items() if r[0] != before}
+        self.total_told = None
+        self.total_bound = amount, self.total_bound[1]
 
     def reply_pushes(self, tool: str, answer: Any) -> None:
         if not isinstance(answer, dict):
@@ -10541,6 +10602,10 @@ class CartGate:
                         if source is not None:
                             room[source][owner] -= transfer
                     needed -= transfer
+        if self.total_bound is not None:
+            limit, currency = self.total_bound
+            if total is None or not math.isfinite(total) or total > limit + 1e-9 or unit != currency:
+                return 'unverified budget or limit exceeded'
         if self.verdicts.get(self.check_key(list(bag))) is False:
             return 'known conflict'
         if self.bound:
@@ -10559,8 +10624,9 @@ class CartGate:
 
     def order_signature(self, view):
         bag, prices, total, unit, issues = view
+        budget = self.budget if self.total_bound is None else [self.budget, self.total_bound]
         return _dump([self.version, self.cart_at, self.cart_mark(), sorted(bag.items()), sorted(prices.items()),
-                      total, unit, sorted(set(issues)), self.duties('order'), self.budget,
+                      total, unit, sorted(set(issues)), self.duties('order'), budget,
                       self.brief.get('budget_scope'), [i.qty for i in self.items], self.needs_now()])
 
     def cart_mark(self) -> str:
@@ -10887,7 +10953,7 @@ class CartGate:
             if self.approval_due() and self.msg_used >= self.msg_limit:
                 return self.pause_order('unverified current offer')
             return False, 'unverified current offer'
-        if stage == 'order' and self.silent_order and any(d['messages'] for d in steps):
+        if stage == 'order' and (self.silent_order or self.before_silent) and any(d['messages'] for d in steps):
             return False, 'contact precludes order'
         if stage == 'order' and (self.order_cancelled or self.order_paused == self.gate_key(stage)):
             return False, 'Order is still on hold.'
@@ -11405,7 +11471,10 @@ class CartLines:
                 self.recent_cart = None
                 self.cart_uncertain = True
             return
-        self.reserved_at = self.step if isinstance(seen, dict) and seen.get('reserved') is True else None
+        reserved = (isinstance(seen, dict) and seen.get('reserved') is True
+                    and seen.get('reservation_expired') is not True and seen.get('reservation_valid') is not False
+                    and _words(seen.get('reservation_status')) not in ('expired','cancelled','canceled','released'))
+        self.reserved_at = self.step if reserved else None
         self.recent_cart = None
         self.cart_touched = True
         self.cart_at = self.step
